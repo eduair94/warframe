@@ -23,6 +23,13 @@ actions (`market_open`, guide-to-tool navigation, watchlists) and retention. Mis
 data is not zero traffic. Do not claim that a deployment caused growth from a short before/after window.
 Keep raw private analytics exports under ignored `tmp/`, outside version control.
 
+## 2026-11-29 — recover analytics categories and preserve unknown vault status
+
+- Ten baseline public checks passed. Of 3,893 analytics records, only 290 had tags, although all catalogue records had categories. The analytics builder ignored stored `items_in_set` metadata, routing most items into Other across the screener, movers and related tools. It also converted 3,099 absent vault flags into false, hiding the source coverage gap identified yesterday.
+- Analytics now resolves missing/empty top-level tags from the matching member's slug or stable id, without borrowing the first sibling's category. Valid direct tags retain precedence. Unknown vault status is explicitly null; confirmed true/false values remain intact. No new availability claims, importer changes or database writes are involved. Independently verified upstream Prime vault-status coverage remains a follow-up.
+- Six backend regression cases cover sibling order, stable ids, missing matches, direct metadata precedence, malformed tags, explicit/unknown vault status and unchanged price calculations. Full blocking gates and API compilation are required before deployment. Post-deploy evidence under ignored `tmp/nov29-*` checks category recovery against the baseline, tri-state flags against the public catalogue, health and 52 localized pages.
+- Official news and patch index reviewed on November 29: latest news remains the November 27 Kullervo Prime announcement (December 9 release); latest listed hotfix remains 44.1.4.1. Sources: https://www.warframe.com/en/news and https://www.warframe.com/en/patch-notes. No guide review dates were changed. GA4/Search Console still require reauthentication; missing analytics access is not zero traffic and no growth attribution is claimed.
+
 ## 2026-11-28 — reject relics in vaulted Prime recommendations
 
 - Public catalogue and analytics evidence: all 694 records marked vaulted were relics; none of the 821 names containing Prime had confirmed vault status. The previous predicate therefore recommended relics on pages promising Prime equipment. This is a source coverage gap, not evidence that no Primes are vaulted.

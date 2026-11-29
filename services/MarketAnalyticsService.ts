@@ -33,10 +33,12 @@ export interface IHistoryDoc {
 
 /** Minimal shape of an item needed for analytics (from the items collection) */
 export interface IAnalyticsItemInput {
+  id?: string;
   url_name: string;
   item_name: string;
   thumb?: string;
   tags?: string[];
+  items_in_set?: Array<{ id?: string; url_name?: string; tags?: string[] }>;
   vaulted?: boolean;
   ducats?: number;
   market?: {
@@ -53,7 +55,8 @@ export interface IItemAnalytics {
   item_name: string;
   thumb: string;
   tags: string[];
-  vaulted: boolean;
+  /** null means the source has not confirmed this item's vault status. */
+  vaulted: boolean | null;
   ducats: number;
   /** Current live snapshot (from the items collection, authoritative) */
   buy: number;
@@ -93,6 +96,20 @@ const SPARK_POINTS = 30;
 const MS_PER_DAY = 86_400_000;
 
 export class MarketAnalyticsService {
+  private static tagsOf(item: IAnalyticsItemInput): string[] {
+    const clean = (tags: unknown): string[] => Array.isArray(tags)
+      ? [...new Set(tags.filter((tag): tag is string => typeof tag === 'string').map(tag => tag.trim()).filter(Boolean))]
+      : [];
+    const direct = clean(item.tags);
+    if (direct.length) return direct;
+    // Stored v2 enrichment keeps tags on set members. Match this item rather
+    // than borrowing the first sibling's category (e.g. a sentinel's weapon).
+    const members = Array.isArray(item.items_in_set) ? item.items_in_set : [];
+    const own = members.find(member => member?.url_name === item.url_name)
+      ?? members.find(member => item.id && member?.id === item.id);
+    return clean(own?.tags);
+  }
+
   /**
    * The price a data point represents. avg_price (from completed trades) is the
    * truest signal; fall back to the sell order when there were no trades.
@@ -201,8 +218,8 @@ export class MarketAnalyticsService {
         url_name: item.url_name,
         item_name: item.item_name,
         thumb: item.thumb || '',
-        tags: item.tags || [],
-        vaulted: !!item.vaulted,
+        tags: MarketAnalyticsService.tagsOf(item),
+        vaulted: typeof item.vaulted === 'boolean' ? item.vaulted : null,
         ducats: Number(item.ducats) || 0,
         buy,
         sell,
