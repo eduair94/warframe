@@ -213,13 +213,21 @@ jobs:
 
             # Same for the Nuxt frontend: a broken SSR bundle boots fine and then
             # 500s on the first request.
-            app_code=$(curl -s -o /dev/null --max-time 25 -w '%{http_code}' "http://127.0.0.1:3312/" || true)
-            if [ "$app_code" != "200" ]; then
-              echo "Frontend returned ${app_code} after deploy" >&2
-              pm2 logs warframe-app --lines 40 --nostream || true
-              exit 1
-            fi
-            echo "Frontend healthy (200)"
+            # PM2 may return before Nuxt binds its socket. Retry readiness just
+            # as for the API; a persistent SSR failure must still fail deploy.
+            for i in $(seq 1 12); do
+              app_code=$(curl -s -o /dev/null --max-time 25 -w '%{http_code}' "http://127.0.0.1:3312/" || true)
+              if [ "$app_code" = "200" ]; then
+                echo "Frontend healthy (200) after ${i} attempt(s)"
+                break
+              fi
+              if [ "$i" = "12" ]; then
+                echo "Frontend did not become healthy (last code=${app_code})" >&2
+                pm2 logs warframe-app --lines 40 --nostream || true
+                exit 1
+              fi
+              sleep 5
+            done
 
       # Public-edge check, run from GitHub rather than from the box: proves the
       # tunnel and Cloudflare are actually carrying the new build to visitors.
