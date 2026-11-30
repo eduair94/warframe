@@ -23,6 +23,13 @@ actions (`market_open`, guide-to-tool navigation, watchlists) and retention. Mis
 data is not zero traffic. Do not claim that a deployment caused growth from a short before/after window.
 Keep raw private analytics exports under ignored `tmp/`, outside version control.
 
+## 2026-11-30 — useful navigation when Prime vault coverage is missing
+
+- The remaining empty-state defect on `/vaulted-worth` told users to switch to All even when the full eligible dataset was empty. It now uses the existing 13-language message explaining that some items may lack vault-status data, in both SSR and the interactive page. The narrower filter guidance remains when eligible items exist but filters hide them.
+- Added a localized Set Prices link to the shared reference panel on `/vaulted` and `/vaulted-worth`. Users can continue to the working set catalogue without relying on unconfirmed vault availability. The internal link is crawlable before JavaScript, uses the actual `/set` route and retains the existing 44px target/focus styles. No new availability claims or hand-written locale translations.
+- Updated the existing real-template SSR checks for empty/populated pages and link destinations derived from navigation. Full blocking gates and API build run before release; post-deploy checks cover both source routes and the destination in all 13 locales, plus browser navigation and public health. Evidence: ignored `tmp/nov30-*`.
+- All ten baseline public checks passed. Official news and patch index reviewed November 30: newest news remains November 27's Kullervo Prime announcement for December 9; newest listed hotfix is 44.1.4.1. Sources: https://www.warframe.com/en/news and https://www.warframe.com/en/patch-notes. No guide review dates changed. GA4/Search Console discovery still requires reauthentication, so no traffic-growth measurement or attribution is claimed. Independently confirmed Prime vault-status coverage remains unresolved upstream.
+
 ## 2026-11-29 — recover analytics categories and preserve unknown vault status
 
 - Ten baseline public checks passed. Of 3,893 analytics records, only 290 had tags, although all catalogue records had categories. The analytics builder ignored stored `items_in_set` metadata, routing most items into Other across movers, volatility and timing tools. It also converted 3,099 absent vault flags into false, hiding the source coverage gap identified yesterday.

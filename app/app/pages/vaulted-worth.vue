@@ -31,7 +31,7 @@
 
       <client-only>
         <template #fallback>
-          <p v-if="!fallbackRows.length" class="an-empty">{{ t('vaultedWorth.empty') }}</p>
+          <p v-if="!fallbackRows.length" class="an-empty">{{ t('vaultedPage.empty') }}</p>
           <SeoFallbackTable
             :caption="t('vaultedWorth.hero.title', { worth: t('vaultedWorth.hero.titleWorth') })"
             :name-label="t('vaultedWorth.table.item')"
@@ -79,7 +79,7 @@
           {{ t('vaultedWorth.loadError') }}
         </v-alert>
         <div v-else-if="!filtered.length" class="an-empty">
-          {{ t('vaultedWorth.empty') }}
+          {{ t(decorated.length ? 'vaultedWorth.empty' : 'vaultedPage.empty') }}
         </div>
 
         <div v-else-if="!isMobile" class="an-tablewrap">

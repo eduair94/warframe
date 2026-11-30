@@ -11,6 +11,7 @@ import ts from 'typescript'
 import { loadSsrComponent } from './helpers/ssr-component.mjs'
 import navMessages from '../i18n/messages/nav.ts'
 import worthMessages from '../i18n/messages/vaultedWorth.ts'
+import vaultedMessages from '../i18n/messages/vaultedPage.ts'
 
 const pages = [
   ['comparison', 'comparison', { set: 'titleSet', parts: 'titleParts' }],
@@ -44,13 +45,15 @@ const fallbackTable = await loadSsrComponent(new URL('../app/components/SeoFallb
 const layout = await readFile(new URL('../app/layouts/default.vue', import.meta.url), 'utf8')
 const relicPricesRoute = layout.match(/to:\s*'([^']+)',\s*key:\s*'relicPrices'/)?.[1]
 assert.ok(relicPricesRoute, 'Resolve the actual relic catalogue route from navigation')
+const setPricesRoute = layout.match(/to:\s*'([^']+)',\s*key:\s*'setPrices'/)?.[1]
+assert.ok(setPricesRoute, 'Resolve the actual set catalogue route from navigation')
 
 for (const [page, namespace, slots] of pages) {
   test(`${page}: localized heading and introduction precede real rows even without client JavaScript`, async () => {
     const template = parse(await readFile(new URL(`../app/pages/${page}.vue`, import.meta.url), 'utf8')).descriptor.template
     const originalMessages = (await import(`../i18n/messages/${namespace}.ts`)).default
     const messages = Object.fromEntries(Object.entries(originalMessages).map(([locale, values]) => [locale, {
-      ...values, nav: navMessages[locale].nav, vaultedWorth: worthMessages[locale].vaultedWorth,
+      ...values, nav: navMessages[locale].nav, vaultedWorth: worthMessages[locale].vaultedWorth, vaultedPage: vaultedMessages[locale].vaultedPage,
     }]))
     const ssrRender = renderTemplate(template.content, `${page}.vue`)
     for (const locale of ['en', 'es']) for (const hasData of [true, false]) {
@@ -86,11 +89,12 @@ for (const [page, namespace, slots] of pages) {
       if (page === 'comparison') paragraphs.push(messages[locale][namespace].pricingNote)
       if (hasResurgenceLinks) {
         paragraphs.push(messages[locale].vaultedWorth.reason.resurgence)
-        if (!hasData) paragraphs.push(messages[locale][namespace].empty)
+        if (!hasData) paragraphs.push(messages[locale].vaultedPage.empty)
         const panel = elements(tree, 'section').find(node => node.props.some(prop => prop.name === 'aria-labelledby' && prop.value?.content === 'prime-resurgence-title'))
         assert.ok(panel, 'Reference links must render even without market data or client JavaScript')
         assert.deepEqual(elements(panel, 'a').map(node => node.props.find(prop => prop.name === 'href')?.value?.content), [
           'https://www.warframe.com/en/shop/prime/resurgence',
+          (locale === 'en' ? '' : '/' + locale) + setPricesRoute,
           (locale === 'en' ? '' : '/' + locale) + relicPricesRoute,
           (locale === 'en' ? '' : '/' + locale) + '/guides/relics#vaulting',
         ])
