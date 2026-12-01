@@ -23,6 +23,13 @@ actions (`market_open`, guide-to-tool navigation, watchlists) and retention. Mis
 data is not zero traffic. Do not claim that a deployment caused growth from a short before/after window.
 Keep raw private analytics exports under ignored `tmp/`, outside version control.
 
+## 2026-12-01 — prevent broken guide destinations before publishing
+
+- Investigated earlier `/guides/null` requests without assuming they came from the site. No literal reference exists in app source; an offline audit of 25 canonical guides found 169 distinct-per-guide internal guide destinations and no missing routes or sections. There is no evidence to attribute those requests to a generated link.
+- Extended the existing blocking `guides:check` gate to validate internal guide card and Markdown destinations against actual Vue routes and rendered section ids (including conditional FAQ/video anchors). It handles query strings, trailing slashes, encoded fragments and local anchors. External links and non-guide tools are outside this offline check; no network requests or speculative redirects are introduced. Existing translation structure guards preserve the canonical destinations in displayed translations.
+- Two regression tests verify valid destinations and rejection of missing routes, renamed anchors and malformed fragments. Guide tests now pass 28 cases; all 25 guides pass the extended gate. Full blocking checks/API build precede the complete deployment, followed by public English/Spanish guide checks, metadata/indexability and health verification. Evidence: ignored `tmp/dec01-*`.
+- Official news reviewed December 1: Tennobaum 2026 and Companion Calendar contest announcements are new, alongside November 30's Devstream 199 overview. Patch index still lists 44.1.4.1. Sources: https://www.warframe.com/en/news and https://www.warframe.com/en/patch-notes. No guide review dates or game availability claims changed. All ten baseline public checks passed. GA4/Search Console still require reauthentication; no traffic attribution claimed. Pre-existing local tunnel script edits and backup are preserved and excluded from commits/deployment.
+
 ## 2026-11-30 — useful navigation when Prime vault coverage is missing
 
 - The remaining empty-state defect on `/vaulted-worth` told users to switch to All even when the full eligible dataset was empty. It now uses the existing 13-language message explaining that some items may lack vault-status data, in both SSR and the interactive page. The narrower filter guidance remains when eligible items exist but filters hide them.

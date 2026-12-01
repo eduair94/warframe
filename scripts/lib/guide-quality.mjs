@@ -6,6 +6,36 @@ export const ALLOWED_BLOCK_TYPES = new Set(['p', 'list', 'steps', 'tip', 'warn',
 const hasText = (value) => typeof value === 'string' && value.trim().length > 0
 const videoId = (value) => typeof value === 'string' && /^[A-Za-z0-9_-]{11}$/.test(value)
 
+// Validate only local guide destinations. External URLs and tool routes have
+// separate lifecycles; this offline check must not infer their availability.
+export function validateGuideLinks(guide, targets) {
+  const links = new Set()
+  const visit = (value, key = '') => {
+    if (typeof value === 'string') {
+      if (key === 'to' || key === 'href') links.add(value)
+      for (const match of value.matchAll(/\[[^\]]*\]\(([^\s)]+)\)/g)) links.add(match[1])
+    } else if (Array.isArray(value)) value.forEach(entry => visit(entry))
+    else if (value && typeof value === 'object') Object.entries(value).forEach(([k, v]) => visit(v, k))
+  }
+  visit(guide)
+  const errors = []
+  for (const link of links) {
+    if (!link.startsWith('#') && !/^\/guides(?:\/|[?#]|$)/.test(link)) continue
+    let url
+    try { url = new URL(link, `https://guide.invalid/guides/${guide.slug}`) }
+    catch { errors.push(`${guide.slug}: malformed guide link ${link}`); continue }
+    const route = url.pathname.replace(/\/$/, '')
+    const ids = targets.get(route)
+    if (!ids) errors.push(`${guide.slug}: missing guide route ${link}`)
+    else if (url.hash) {
+      try {
+        if (!ids.has(decodeURIComponent(url.hash.slice(1)))) errors.push(`${guide.slug}: missing guide section ${link}`)
+      } catch { errors.push(`${guide.slug}: malformed guide fragment ${link}`) }
+    }
+  }
+  return errors
+}
+
 // Guides are data, but some use ordinary TypeScript object syntax rather than
 // JSON. Read literals through the TS parser; never execute generated content.
 export function extractGuideJson(source) {

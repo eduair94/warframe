@@ -1,7 +1,23 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { extractGuideJson, validateGuide, oembedOk, verifyVideos, preserveUnchangedReviewDate, hasSearchGrounding, translationNeedsRefresh } from './guide-quality.mjs'
+import { extractGuideJson, validateGuide, validateGuideLinks, oembedOk, verifyVideos, preserveUnchangedReviewDate, hasSearchGrounding, translationNeedsRefresh } from './guide-quality.mjs'
+
+test('guide links resolve cards, markdown, queries and encoded fragments against real targets', () => {
+  const targets = new Map([['/guides/a', new Set(['intro'])], ['/guides/b', new Set(['farm'])]])
+  const guide = { slug: 'a', related: [{ to: '/guides/b#farm' }], sections: [{ text: '[Read](/guides/b/?mode=x#%66arm) [Intro](#intro)' }] }
+  assert.deepEqual(validateGuideLinks(guide, targets), [])
+  assert.deepEqual(validateGuideLinks({ slug: 'a', text: '[Bad](/guides/null)', related: [{ href: '/guides/b#missing' }] }, targets), [
+    'a: missing guide route /guides/null', 'a: missing guide section /guides/b#missing',
+  ])
+})
+
+test('guide link check rejects renamed local anchors and malformed fragments without checking external/tools', () => {
+  const targets = new Map([['/guides/a', new Set(['faq'])]])
+  assert.deepEqual(validateGuideLinks({ slug: 'a', text: '[FAQ](#faq) [Old](#old) [Bad](#%xx)', related: [{ href: 'https://example.com/guides/missing' }, { to: '/relic' }] }, targets), [
+    'a: missing guide section #old', 'a: malformed guide fragment #%xx',
+  ])
+})
 
 const video = { id: 'abcdefghijk', title: 'Guide', channel: 'Creator' }
 const guide = () => ({
