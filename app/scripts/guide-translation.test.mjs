@@ -42,7 +42,7 @@ test('English, missing overrides and failed chunks retain the canonical guide', 
   assert.deepEqual(await load('es'), { ...guide, contentLanguage: 'en' })
   assert.deepEqual(await load('es', async () => { throw Error('chunk unavailable') }), { ...guide, contentLanguage: 'en' })
 })
-test('all 300 stored snapshots agree with editorial gate; four known mismatches fall back', async () => {
+test('all 300 stored snapshots agree with editorial gate; known stale snapshots fall back', async () => {
   const rejected = []
   const names = readdirSync(new URL('locales/', directory)).filter(name => name.endsWith('.json'))
   assert.equal(names.length, 300)
@@ -55,7 +55,7 @@ test('all 300 stored snapshots agree with editorial gate; four known mismatches 
     assert.deepEqual(await load(locale, async () => ({ default: translated }), en), { ...(accepted ? translated : en), contentLanguage: accepted ? locale : 'en' }, name)
     if (!accepted) rejected.push(name)
   }
-  assert.deepEqual(rejected, ['archon-shards.ru.json', 'focus.zh-hans.json', 'resources.zh-hans.json', 'standing.pl.json'])
+  assert.deepEqual(rejected, ['archon-shards.ru.json', 'focus.zh-hans.json', ...['de', 'es', 'fr', 'it', 'ja', 'ko', 'pl', 'pt', 'ru', 'uk', 'zh-hans', 'zh-hant'].map(locale => 'platinum.' + locale + '.json'), 'resources.zh-hans.json', 'standing.pl.json'])
 })
 
 test('actual Article schema records content language and original review date on a localized route', () => {

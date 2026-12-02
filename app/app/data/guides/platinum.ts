@@ -9,7 +9,7 @@ const guide: Guide = {
   "slug": "platinum",
   "eyebrow": "Knowledge Center · Platinum",
   "title": "How to Make Platinum (Free-to-Play)",
-  "lede": "Platinum is a premium currency you never have to pay for. Everything you farm can be sold to other players — here's exactly what sells, how trading works, and how to earn your first plat safely.",
+  "lede": "Earn platinum by selling eligible items to other players. Learn the trading requirements, how to price unbuilt Prime sets and spare mods, and how to check an offer before accepting.",
   "category": "farming",
   "readMins": 11,
   "stats": [
@@ -19,8 +19,8 @@ const guide: Guide = {
       "tone": "good"
     },
     {
-      "num": "= MR",
-      "label": "Trades allowed per 24h",
+      "num": "MR",
+      "label": "Daily trade allowance basis",
       "tone": "alt"
     },
     {
@@ -29,8 +29,8 @@ const guide: Guide = {
       "tone": "good"
     },
     {
-      "num": "10k+",
-      "label": "F2P plat is realistic",
+      "num": "6",
+      "label": "Slots per side in one trade",
       "tone": "gold"
     }
   ],
@@ -41,12 +41,12 @@ const guide: Guide = {
       "blocks": [
         {
           "type": "p",
-          "text": "Platinum (plat) is Warframe's premium currency, but here's the secret every veteran knows: it's fully **player-tradeable**. Prime parts, mods, rivens, arcanes — nearly everything you farm can be sold to other players for plat. The entire economy runs on items you get for free. Learn what's worth selling and where, and you never need to open your wallet. Players routinely reach **thousands of plat entirely free-to-play**."
+          "text": "You can earn **platinum without buying it** by trading eligible items to other players. Prime blueprints, weapon components and many mods are examples; not every farmed item can be sold. Check eligibility in the trade window before planning a farm."
         },
         {
           "type": "info",
           "title": "The one catch",
-          "text": "The ~50 platinum every new account starts with — plus any platinum won through **giveaways or promotions** — is **'Personal Platinum'**: it's untradeable and shows with a small lock icon. Only platinum you **earn by trading**, or **buy** (even at a discount), can be traded onward. So your first *real* plat comes from selling items, not from that starter stash."
+          "text": "Starter and promotional platinum cannot be traded. Purchased platinum can circulate through player trades, so selling an eligible item is a way to earn tradeable plat. A player giveaway using tradeable platinum is different from promotional currency credited by Digital Extremes."
         },
         {
           "type": "p",
@@ -60,22 +60,22 @@ const guide: Guide = {
       "blocks": [
         {
           "type": "p",
-          "text": "A few gates stand between you and trading. None are hard — an afternoon clears them all."
+          "text": "Check these requirements before contacting a buyer. For PC and Cross Platform Save accounts, enable [TennoGuard 2FA](https://www.warframe.com/en/2fa-faq) through Account Management."
         },
         {
           "type": "kv",
           "kv": [
             {
               "k": "Unlock requirement",
-              "v": "Mastery Rank 2 — finish a couple of MR tests"
+              "v": "Mastery Rank 2 or higher, plus the applicable account authentication requirements"
             },
             {
               "k": "Daily trade limit",
-              "v": "Equal to your Mastery Rank (MR2 = 2 trades/day, MR15 = 15, etc.)"
+              "v": "Based on Mastery Rank; Founders receive two additional daily trades. Check your remaining allowance in-game."
             },
             {
               "k": "What counts as a trade",
-              "v": "One transaction — up to five items per side — counts as a single trade, so bundle to save slots"
+              "v": "Up to six slots per side in one transaction; a platinum offer occupies one slot"
             },
             {
               "k": "Trade tax",
@@ -89,12 +89,17 @@ const guide: Guide = {
         },
         {
           "type": "p",
-          "text": "The daily limit matters most when your Mastery Rank is low, so early on plan bigger sales around it — as your MR climbs, the ceiling stops being a problem. Every trade also charges a **credit tax** to both sides: cheap prime parts cost a few thousand credits, while [rivens](/guides/riven) and other rare items cost the most. Keep a credit buffer — if you're short, see the [credits guide](/guides/credits)."
+          "text": "Both players need credits for the tax on the items they receive; a clan can add its own tax. Check the displayed amount before confirming. Keep a buffer with the [credits guide](/guides/credits), especially for costly mod trades such as [rivens](/guides/riven)."
         },
         {
           "type": "tip",
           "title": "No clan? No problem",
-          "text": "You don't need anyone else. Grab a free **Clan Key** from the in-game Market, found a one-person 'Ghost' clan, and build a **Trading Post** in your own Dojo. Or skip clans entirely and trade at **Maroo's Bazaar**, the public hub on Mars where anyone can set up a selling stall."
+          "text": "You can use another player's Dojo Trading Post without joining their clan, or trade at **Maroo's Bazaar**. At the Bazaar, use Gear → Set up shop or approach an existing shop. Creating your own Dojo requires construction and resources; it is not necessary for your first trade."
+        },
+        {
+          "type": "info",
+          "title": "Trading across platforms",
+          "text": "Enable Cross Platform Play for cross-platform trades. **Platinum cannot be traded between Nintendo Switch and other platforms**. Check the [official Cross Platform guide](https://www.warframe.com/en/crossprogression) for account requirements before arranging a trade."
         }
       ]
     },
@@ -143,7 +148,7 @@ const guide: Guide = {
       "blocks": [
         {
           "type": "p",
-          "text": "Not everything deserves a trade slot. Here's the beginner-to-veteran hierarchy of what other players pay real plat for, roughly ordered by how *reliably* it sells. When you have a full set of parts, check whether to sell them loose or assembled with the [set vs parts calculator](/comparison)."
+          "text": "Start with eligible items you already own, then compare demand before spending time farming more. A Prime set means a complete bundle of **unbuilt blueprints and components**, not a crafted Warframe or weapon. Compare the bundle against separate sales with the [set vs parts calculator](/comparison)."
         },
         {
           "type": "table",
@@ -159,12 +164,12 @@ const guide: Guide = {
                 "Prime parts",
                 "Cracking Void Relics",
                 "~5 to 100+ plat each",
-                "Bread-and-butter F2P income; vaulted parts pay most"
+                "Check current demand; vaulting does not guarantee a higher price"
               ],
               [
                 "Prime sets",
-                "Assembling a full set of parts",
-                "Sum of parts, often + a premium",
+                "Collecting all required unbuilt blueprints and components",
+                "Compare current bundle and part prices",
                 "Buyers pay for the convenience of one purchase"
               ],
               [
@@ -181,7 +186,7 @@ const guide: Guide = {
               ],
               [
                 "Arcanes",
-                "Eidolons, Netracells, Profit-Taker, events",
+                "Check the specific arcane in the [arcanes guide](/guides/arcanes)",
                 "~5 to 100s plat",
                 "Steady demand; meta picks spike"
               ],
@@ -192,18 +197,18 @@ const guide: Guide = {
                 "Buyers want them for Endo"
               ],
               [
-                "Converted Liches & weapons",
+                "Converted adversaries",
                 "Kuva Liches / Sisters of Parvos",
                 "Varies widely",
-                "Advanced — only Converted (not Vanquished) can be traded"
+                "Advanced: check eligibility and Dojo requirements before arranging a transfer"
               ]
             ],
-            "note": "Prices swing constantly — always confirm live on the screener or live feed before you list."
+            "note": "Illustrative ranges, not current quotes or guaranteed income. Compare current orders and recent sales for the exact item and rank; listing an item does not guarantee a buyer."
           }
         },
         {
           "type": "tip",
-          "text": "Low-demand prime parts ('prime junk') often sell to **Baro Ki'Teer for ducats** for more than any player will pay in plat. Sort the best ducat-per-part picks with the [ducat calculator](/ducats), and use [relic value: crack or sell](/relics-value) to know a relic's expected payout before you open it."
+          "text": "Ducats and platinum serve different purposes. Use the [ducat calculator](/ducats) to weigh a player sale against converting eligible Prime items at a Relay kiosk for Baro purchases. Ducats are not platinum income. Use [relic value: crack or sell](/relics-value) to compare opening a relic with selling it."
         }
       ]
     },
@@ -213,7 +218,7 @@ const guide: Guide = {
       "blocks": [
         {
           "type": "p",
-          "text": "New account, zero plat, freshly MR2? Here's the safest path to your first sellable stack — no gambling, no risk."
+          "text": "Start with spare items and small trades. Reaching 100 plat depends on your drops, available play time, prices and finding buyers; it is a goal, not a promised payout."
         },
         {
           "type": "steps",
@@ -249,19 +254,19 @@ const guide: Guide = {
     },
     {
       "id": "relic-engine",
-      "title": "The Prime & Relic Engine (Your F2P Salary)",
+      "title": "The Prime & Relic Loop",
       "blocks": [
         {
           "type": "p",
-          "text": "If you master only one plat source, make it **relic cracking**. Void Relics drop from missions across the star chart, and opening them at Void Fissures yields prime parts — the single most liquid item in the economy. It's endlessly repeatable, involves no luck-based gambling, and scales with your gear."
+          "text": "Void Fissures are a repeatable source of Prime items, but the reward is random. Some relic rewards are Forma blueprints rather than tradeable Prime parts. Use expected value as a comparison over many runs, not as a promise for your next relic."
         },
         {
           "type": "list",
           "items": [
             "**Farm, then refine** relics with Void Traces to boost the odds of the valuable drop — full walkthrough in the [relics guide](/guides/relics).",
             "**Crack in a squad**: in a four-player fissure everyone opens a relic and you all choose from the four rewards on the table — run the *same* relic as your squadmates to stack the odds of the specific part you want.",
-            "**Sell the part or the set**: assembled prime sets usually fetch a premium over loose parts — the [set vs parts calculator](/comparison) does the math.",
-            "**Chase vaulted primes**: when DE vaults a prime, its parts stop dropping and prices climb. Track them on the [vaulted tracker](/vaulted) and catch [spiking vaulted primes](/vault-spikes)."
+            "**Compare a bundle with separate sales**: keep the parts unbuilt and check the [set vs parts calculator](/comparison); a set premium is not guaranteed.",
+            "**Understand vaulting**: existing relics can still be opened or traded after they leave mission drop tables. Compare available data on the [vaulted tracker](/vaulted) and [vault spikes](/vault-spikes), but do not assume missing vault status means an item is available or that prices must rise."
           ]
         },
         {
@@ -280,7 +285,7 @@ const guide: Guide = {
         },
         {
           "type": "p",
-          "text": "**Arcanes** (from Eidolon hunts, Netracells, Profit-Taker and events) have steady demand, and meta picks spike in value. **Ayatan sculptures and Amber/Cyan stars** trade to players hunting [Endo](/endo). And once you're deep in the game, **converted Kuva Liches and Sisters of Parvos** — plus their signature weapons — become a lucrative, if fiddly, market."
+          "text": "For **Arcanes**, check the specific item's source and trade eligibility in the [arcanes guide](/guides/arcanes). Ayatan sculptures and stars can be useful to players seeking [Endo](/endo). Converted adversary trading is a separate advanced system; do not list a built Kuva or Tenet weapon as an ordinary tradeable weapon."
         },
         {
           "type": "warn",
@@ -294,7 +299,7 @@ const guide: Guide = {
       "blocks": [
         {
           "type": "p",
-          "text": "The gap between plat that sits forever and plat that sells today is pricing. Undercut the current lowest **online** seller by a small margin and your item moves quickly; match the highest price and it rots. Fast turnover beats squeezing every last plat out of one trade."
+          "text": "Compare online orders for the exact item and rank, then check recent completed-sale statistics where available. A lower asking price may attract buyers, but no price guarantees a quick sale. Decide whether waiting for a better offer is worth your time."
         },
         {
           "type": "list",
@@ -322,7 +327,7 @@ const guide: Guide = {
         {
           "type": "list",
           "items": [
-            "**Look up every item's price first.** A new player recently handed over a **Legendary Core** (easily worth 100p+, often several hundred) for just 20p because they didn't know its value. When in doubt, check warframe.market before you accept anything.",
+            "**Look up every item's price first.** Compare the exact item and rank against multiple current offers before accepting a trade. An unfamiliar item deserves a price check, not an instant sale.",
             "**Never do 'trust trades.'** Anyone asking you to hand over items first and 'trust' them to pay after is scamming you. All items and plat go into the **same** trade window, at the same time.",
             "**Read the final confirm screen.** Scammers swap the offer at the last second — fewer plat, or a different item. Re-read the exact item and amount before the second confirmation.",
             "**Ignore 'middlemen' and off-platform deals.** Real-money sales, account trades, and third-party 'middlemen' are against the rules and a common scam vector."
@@ -340,7 +345,7 @@ const guide: Guide = {
       "blocks": [
         {
           "type": "p",
-          "text": "Set honest expectations. Plat income is bursty — you farm items across several sessions, then sell them in a flurry. Rough real-world ranges:"
+          "text": "Measure completed sales against all the time spent farming, listing and trading. Asking prices alone do not establish an hourly return."
         },
         {
           "type": "table",
@@ -348,36 +353,36 @@ const guide: Guide = {
             "columns": [
               "Method",
               "Effort / skill",
-              "Rough return"
+              "What limits the return"
             ],
             "rows": [
               [
                 "Relic cracking → sell parts",
                 "Low, beginner-friendly",
-                "Steady, a few dozen plat per focused session"
+                "Random rewards and time to find a buyer"
               ],
               [
                 "Prime set flipping",
                 "Medium — know prices, buy low",
-                "Higher, scales with market knowledge"
+                "Capital tied up in unsold sets; spreads can shrink"
               ],
               [
                 "Riven rolling & selling",
                 "High risk, high skill",
-                "Swingy — big wins, many misses"
+                "Kuva spent on rolls that may not find a buyer"
               ],
               [
                 "Arcane / lich selling",
                 "Medium–high, needs progression",
-                "Solid once you can farm the source"
+                "Progression, eligibility and demand for the exact item"
               ]
             ],
-            "note": "Numbers are ballpark and shift constantly — treat plat as a byproduct of playing, not a wage."
+            "note": "Compare methods using your own completed sales; none has a fixed hourly payout."
           }
         },
         {
           "type": "p",
-          "text": "What's worth spending it on? The wiki and veterans agree: **inventory slots** and **Orokin Reactors/Catalysts** first — slots are essentially plat-only, and both are permanent — then cosmetics if you enjoy them. Everything else can be farmed. Manage your stack and alerts in the [portfolio](/portfolio)."
+          "text": "Consider inventory slots when space blocks your progress, then compare other purchases with available in-game rewards. Keep a reserve instead of spending every sale immediately. Manage your holdings in the [portfolio](/portfolio)."
         }
       ]
     }
@@ -385,15 +390,15 @@ const guide: Guide = {
   "faqs": [
     {
       "q": "How do you make platinum in Warframe without spending money?",
-      "a": "Farm tradeable items — mainly prime parts from Void Relics, plus rare mods, rivens, and arcanes — and sell them to other players for plat on warframe.market or in Trade Chat. It's entirely free-to-play; the whole economy runs on farmed items, and players regularly reach thousands of plat without paying a cent. Start with the [relic cracking loop](/relic-farming)."
+      "a": "Sell eligible spare items to other players. Compare current prices, confirm trade requirements, then arrange the exchange through the in-game trade interface. The [relic farming guide](/relic-farming) helps you choose where to begin; earnings depend on rewards and buyers."
     },
     {
       "q": "What Mastery Rank do you need to trade in Warframe?",
-      "a": "Trading unlocks at **Mastery Rank 2**, which takes only a couple of MR tests. After that, your daily trade limit equals your Mastery Rank — MR2 allows 2 trades per day, MR10 allows 10, and so on. A single trade can bundle multiple items (up to five per side), so use each slot well while your MR is low."
+      "a": "You need **Mastery Rank 2 or higher**. PC and Cross Platform Save accounts also require TennoGuard 2FA. One transaction has **six slots per side**, and a platinum offer uses one slot. Check your remaining daily allowance in-game."
     },
     {
       "q": "Is the free starter platinum tradeable?",
-      "a": "No. The ~50 starter platinum, plus any platinum won through **giveaways or promotions**, is **'Personal Platinum'** — locked and untradeable (it shows a small lock icon). Platinum you **buy** (even at a discount) or **earn by trading** with other players can be traded onward. So your first tradeable plat comes from selling items."
+      "a": "No. Starter and promotional platinum is not tradeable. Eligible platinum earned through player trades can be traded onward; this differs from promotional currency credited to an account."
     },
     {
       "q": "What sells for the most platinum?",
@@ -401,7 +406,7 @@ const guide: Guide = {
     },
     {
       "q": "Do you need a clan to trade in Warframe?",
-      "a": "No. You can trade at **Maroo's Bazaar**, a public relay on Mars, with no clan at all, or create your own free one-person clan and build a Trading Post in your Dojo. Both work fine — Maroo's Bazaar also lets you set up a selling stall for buyers to browse."
+      "a": "No. Use another player's Dojo Trading Post or **Maroo's Bazaar**. You do not need to build a personal Dojo to begin trading."
     },
     {
       "q": "How do I avoid getting scammed while trading?",
@@ -409,7 +414,7 @@ const guide: Guide = {
     },
     {
       "q": "How much platinum can you make per hour in Warframe?",
-      "a": "It varies a lot and comes in bursts rather than a steady wage. A new player cracking relics might net a few dozen plat per focused session; experienced players flipping sets, rivens, or arcanes make much more. Treat plat as a byproduct of playing the game you enjoy, not a job."
+      "a": "There is no fixed platinum-per-hour rate. Rewards, prices, waiting for buyers and trade limits all affect your result. Track completed sales and total time, including listing and trading, before judging a farming method."
     }
   ],
   "videos": [
@@ -436,6 +441,22 @@ const guide: Guide = {
   ],
   "sources": [
     {
+      "label": "Warframe Support — Trading FAQ & Safe Trading Tips",
+      "href": "https://support.warframe.com/hc/en-us/articles/37999066923533-Trading-FAQ-Safe-Trading-Tips"
+    },
+    {
+      "label": "Warframe — TennoGuard 2FA FAQ",
+      "href": "https://www.warframe.com/en/2fa-faq"
+    },
+    {
+      "label": "Warframe — Cross Platform Guide",
+      "href": "https://www.warframe.com/en/crossprogression"
+    },
+    {
+      "label": "Warframe — Relic Hunting 101",
+      "href": "https://www.warframe.com/en/news/reliktjagd-fur-anfanger"
+    },
+    {
       "label": "r/Warframe — Finally reached 10k plat as a F2P player",
       "href": "https://reddit.com/r/Warframe/comments/1tqyo3m/finally_reached_10k_plat_as_a_f2p_player/"
     },
@@ -450,6 +471,10 @@ const guide: Guide = {
     {
       "label": "Warframe Wiki — Trading",
       "href": "https://wiki.warframe.com/w/Trading"
+    },
+    {
+      "label": "Warframe community forums — Warframe, Trading, and You! (six trade slots)",
+      "href": "https://forums.warframe.com/topic/1216131-warframe-trading-and-you/"
     }
   ],
   "related": [
@@ -481,7 +506,7 @@ const guide: Guide = {
       "label": "Set vs Parts Calculator",
       "to": "/comparison",
       "icon": "scale-balance",
-      "note": "Sell the assembled set or the loose parts?"
+      "note": "Compare an unbuilt set bundle with separate part sales"
     },
     {
       "label": "Community FAQ",
@@ -490,7 +515,7 @@ const guide: Guide = {
       "note": "Quick answers to common Tenno questions"
     }
   ],
-  "updated": "2026-07-18"
+  "updated": "2026-12-02"
 }
 
 export default guide

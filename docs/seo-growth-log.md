@@ -23,6 +23,13 @@ actions (`market_open`, guide-to-tool navigation, watchlists) and retention. Mis
 data is not zero traffic. Do not claim that a deployment caused growth from a short before/after window.
 Keep raw private analytics exports under ignored `tmp/`, outside version control.
 
+## 2026-12-02 — correct platinum trading guidance and misleading earning claims
+
+- Reviewed the platinum guide against Digital Extremes' Trading FAQ, TennoGuard FAQ, Cross Platform guide and Relic Hunting 101, plus the community trading walkthrough for six slots. Corrected five-slot claims, missing authentication, the unnecessary free-clan-key instructions, built Prime set ambiguity, promotional/player-giveaway distinction and the claim that vaulted rewards stop dropping from existing relics. Added direct authoritative sources and the Nintendo Switch platinum restriction.
+- Replaced unsupported income promises and the alleged recent Legendary Core anecdote with practical price comparisons and completed-sale measurement. Clarified ducats are not platinum income, random relic rewards, bundle pricing and specialized adversary trades; removed unsupported Profit-Taker arcane sourcing. Existing guide/tool links and route remain intact. The December 2 update date reflects this actual editorial correction, not a blanket refresh of other guides.
+- Gemini translation attempt stopped on access denial; all 12 older platinum translations intentionally fall back to the corrected English article, with English content-language/schema, rather than publishing old trading rules. No manual locale translations. Updated the existing snapshot inventory assertion to include those 12 stale files; four older unrelated mismatches remain. Translation recovery is pending provider access.
+- Ten baseline public checks passed. GA4/Search Console still require reconnection; no traffic improvement claimed. Official news and patch indexes checked. Preserve unrelated tunnel script edits and backup. Full blocking gates and API build precede the complete API/frontend/live deployment; public metadata, guide content and health checks follow. Evidence under ignored tmp/dec02-*.
+
 ## 2026-12-01 — prevent broken guide destinations before publishing
 
 - Investigated earlier `/guides/null` requests without assuming they came from the site. No literal reference exists in app source; an offline audit of 25 canonical guides found 169 distinct-per-guide internal guide destinations and no missing routes or sections. There is no evidence to attribute those requests to a generated link.
