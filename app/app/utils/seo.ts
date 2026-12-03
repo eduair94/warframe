@@ -361,6 +361,14 @@ const PREFIX_SEO: Array<[string, string]> = [
 const LOCALE_PREFIX_RE =
   /^\/(es|pt|de|fr|ru|ko|ja|zh-hans|zh-hant|pl|it|uk)(?=\/|$)/
 
+/** Account management is useful to visitors, but is not a search landing page.
+ * Leave other routes unset so page-specific rules (e.g. thin missions) win.
+ */
+export function resolveRobots(path: string): string | undefined {
+  const base = path.split(/[?#]/, 1)[0].replace(LOCALE_PREFIX_RE, '').replace(/\/+$/, '')
+  return base === '/account' ? 'noindex, follow' : undefined
+}
+
 /** Turn a route slug like "ash_prime_set" into a readable "Ash Prime Set". */
 export function prettifySlug(slug?: string | null): string {
   if (!slug) return ''

@@ -174,6 +174,7 @@ const seo = computed(() => resolveSeo(route.path, locale.value))
 useHead(useLocaleHead({ seo: true }))
 
 useSeoMeta({
+  robots: () => resolveRobots(route.path),
   title: () => seo.value.title,
   description: () => seo.value.description,
   ogType: 'website',

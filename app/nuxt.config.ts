@@ -466,7 +466,12 @@ export default defineNuxtConfig({
   // optional-catch-all routes rendered from the live catalogue — so a server
   // source (server/api/__sitemap__/urls.ts) enumerates them with i18n alternates.
   sitemap: {
-    urls: TOOL_ROUTES.map((loc) => ({ loc, _i18nTransform: true })),
+    // Account management has no public search content. Keep every locale out
+    // of discovery; its HTML remains crawlable so crawlers can read noindex.
+    exclude: ['/account', ...NON_DEFAULT_LOCALES.map((code) => `/${code}/account`)],
+    // Optional catch-all pages do not expose their bare catalogue routes to
+    // automatic page discovery, even though their individual items are listed.
+    urls: ['/set', '/relic', ...TOOL_ROUTES].map((loc) => ({ loc, _i18nTransform: true })),
     sources: ['/api/__sitemap__/urls']
   },
 

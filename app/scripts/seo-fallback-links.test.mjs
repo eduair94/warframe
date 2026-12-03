@@ -69,3 +69,71 @@ test('SSR link destinations cannot inject attributes', async () => {
   assert.equal(attr(anchors[0], 'onclick'), undefined)
   assert.match(html, /&quot;/)
 })
+
+// Exercise the real central layout callback, including client route changes.
+test('account robots policy follows all locales without overriding public or mission metadata', async () => {
+  const { compile, declarations, locales } = await import('./helpers/locale-routing.mjs')
+  const source = await readFile(new URL('../app/utils/seo.ts', import.meta.url), 'utf8')
+  const context = { exports: {} }
+  runInNewContext(compile(declarations(source, ['LOCALE_PREFIX_RE', 'resolveRobots'])), context)
+  const layout = parse(await readFile(new URL('../app/layouts/default.vue', import.meta.url), 'utf8')).descriptor.scriptSetup.content
+  const ast = ts.createSourceFile('layout.ts', layout, ts.ScriptTarget.Latest, true)
+  const call = ast.statements.find(node => ts.isExpressionStatement(node) && ts.isCallExpression(node.expression) && node.expression.expression.getText(ast) === 'useSeoMeta')
+  assert.ok(call, 'central layout registers metadata')
+  const route = vue.reactive({ path: '/' })
+  const captured = { route, resolveRobots: context.exports.resolveRobots, seo: { value: { title: 'Test', description: 'Test' } }, useSeoMeta: value => { captured.meta = value } }
+  runInNewContext(compile(call.getText(ast)), captured)
+  for (const locale of locales) {
+    const prefix = locale === 'en' ? '' : '/' + locale
+    for (const suffix of ['', '/', '?tab=sync', '#profile']) {
+      route.path = prefix + '/account' + suffix
+      assert.equal(captured.meta.robots(), 'noindex, follow', route.path)
+    }
+    for (const path of ['/', '/guides/platinum', '/portfolio', '/set', '/relic', '/mission/earth-e-prime', '/accounting', '/tools/account']) {
+      route.path = prefix + path
+      assert.equal(captured.meta.robots(), undefined, route.path)
+    }
+  }
+  const { createHead, renderSSRHead } = await import('@unhead/vue/server')
+  const { useSeoMeta, useHead } = await import('@unhead/vue')
+  for (const [path, pageNoindex, expected] of [
+    ['/es/account', false, 'noindex, follow'],
+    ['/guides/platinum', false, 'index, follow'],
+    ['/mission/earth-e-prime', true, 'noindex'],
+  ]) {
+    route.path = path
+    const head = createHead()
+    head.push({ meta: [{ name: 'robots', content: 'index, follow' }] })
+    const app = vue.createSSRApp({ setup() {
+      useSeoMeta(captured.meta)
+      if (pageNoindex) useHead({ meta: [{ name: 'robots', content: 'noindex' }] })
+      return () => vue.h('main')
+    } })
+    app.use(head)
+    await renderer.renderToString(app)
+    const { headTags } = await renderSSRHead(head)
+    const tags = elements(parseHtml(headTags), 'meta').filter(node => attr(node, 'name') === 'robots')
+    assert.equal(tags.length, 1, path)
+    assert.equal(attr(tags[0], 'content'), expected, path)
+  }
+})
+
+test('sitemap excludes only the 13 account routes and robots.txt permits their noindex to be read', async () => {
+  const { compile, declarations, locales } = await import('./helpers/locale-routing.mjs')
+  const source = await readFile(new URL('../nuxt.config.ts', import.meta.url), 'utf8')
+  const ast = ts.createSourceFile('config.ts', source, ts.ScriptTarget.Latest, true)
+  const config = ast.statements.find(ts.isExportAssignment).expression.arguments[0]
+  const property = (node, name) => node.properties.find(p => p.name?.text === name).initializer
+  const exclude = property(property(config, 'sitemap'), 'exclude')
+  const context = { exports: {} }
+  runInNewContext(compile(declarations(source, ['LOCALES', 'NON_DEFAULT_LOCALES']) + '\nexports.exclude = ' + exclude.getText(ast)), context)
+  assert.deepEqual(Array.from(context.exports.exclude).sort(), locales.map(locale => (locale === 'en' ? '' : '/' + locale) + '/account').sort())
+  const urls = property(property(config, 'sitemap'), 'urls')
+  const routeContext = { exports: {}, TOOL_ROUTES: ['/tools/best', '/tools/example'] }
+  runInNewContext(compile('exports.urls = ' + urls.getText(ast)), routeContext)
+  assert.deepEqual(JSON.parse(JSON.stringify(routeContext.exports.urls)),
+    ['/set', '/relic', '/tools/best', '/tools/example'].map(loc => ({ loc, _i18nTransform: true })))
+  const robots = await readFile(new URL('../public/robots.txt', import.meta.url), 'utf8')
+  const disallowed = [...robots.matchAll(/^Disallow:\s*(.+)$/gm)].map(m => m[1].trim())
+  assert.deepEqual(disallowed, ['/live-io/', '/*?source='])
+})
