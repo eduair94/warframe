@@ -44,6 +44,8 @@ const STATUS_INTERVAL_MS = 60_000;
 const IDLE_POLL_MS = 5_000;
 /** Exit cleanly after this long; pm2 starts a fresh process. */
 const MAX_RUN_MS = int(process.env.PRICE_SYNC_MAX_RUN_MIN, 360, 10) * 60_000;
+/** A pending HTTP/DB operation must not hold a planned restart indefinitely. */
+const SHUTDOWN_GRACE_MS = 30_000;
 /** Consecutive database failures before exiting so pm2 restarts the process (e.g. tunnel down). */
 const MAX_DB_ERRORS = 20;
 
@@ -64,6 +66,14 @@ function stop(reason: string) {
   if (!running) return;
   running = false;
   log("🛑", `Stopping: ${reason}`);
+  // Promise.all below can wait forever for an in-flight operation. Stop
+  // scheduling immediately, allow outstanding writes to finish, then let PM2
+  // replace this process if draining (including the final status write) hangs.
+  const deadline = setTimeout(() => {
+    log("⚠️", "Shutdown grace period expired; exiting for PM2 recovery");
+    process.exit(1);
+  }, SHUTDOWN_GRACE_MS);
+  deadline.unref();
   for (const wake of [...wakers]) wake();
 }
 
