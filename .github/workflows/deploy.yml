@@ -101,6 +101,16 @@ jobs:
       && vars.DEPLOY_ENABLED == 'true'
     runs-on: ubuntu-latest
     steps:
+      # The prod box's SSH is reachable from GitHub-hosted runners only over the
+      # tailnet; SSH_HOST holds its tailnet address.
+      - name: Join the tailnet (prod SSH is reachable only there)
+        uses: tailscale/github-action@v4
+        with:
+          oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}
+          oauth-secret: ${{ secrets.TS_OAUTH_SECRET }}
+          tags: tag:ci
+          ping: 100.74.237.41
+
       # Fail fast and legibly when the box itself is gone. Without this the run
       # dies on a bare "connect timeout" from the SSH action, which reads like a
       # credentials problem and sends you looking in the wrong place — that is
