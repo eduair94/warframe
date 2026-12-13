@@ -107,8 +107,8 @@
                     density="compact"
                   />
                   <v-btn
-                    v-if="watchedCount"
                     class="watch-filter"
+                    :disabled="!watchedCount"
                     :variant="watchedOnly ? 'flat' : 'tonal'"
                     :aria-pressed="watchedOnly"
                     :aria-label="t('portfolio.watching', { n: watchedCount })"
@@ -1374,7 +1374,10 @@ onBeforeUnmount(() => {
   min-width: 0;
 }
 .market-search__query { flex: 1 1 0; min-width: 0; }
+/* Render the filter even before local storage is available, so restoring
+   the watchlist never adds a control or moves the table. */
 .market-search > .v-btn, .watch-filter { height: 44px; }
+.watch-filter { font-variant-numeric: tabular-nums; }
 .watch-filter.v-btn[aria-pressed="true"] { color: #14162a !important; }
 .market-search > .v-btn--icon { width: 44px; }
 .market-filters > .v-input { flex: 1 1 0; min-width: 0; }
@@ -1385,9 +1388,11 @@ onBeforeUnmount(() => {
 @media (max-width: 600px) {
   .market-search > .v-btn { padding-inline: 8px; min-width: 44px; }
   .market-search__query :deep(.v-field__prepend-inner) { display: none; }
-  /* Saved items arrive from local storage. Keep their counter on the same
-     row so the market doesn't move down when returning visitors hydrate. */
-  .watch-filter { min-width: 52px; padding-inline: 10px; }
+  .market-filters :deep(.v-field) {
+    --v-field-padding-start: 8px;
+    --v-field-padding-end: 8px;
+  }
+  .watch-filter { min-width: 54px; padding-inline: 8px; }
   .filter-container :deep(.v-expansion-panel-title) { min-height: 60px; }
 }
 .clickable-tag {

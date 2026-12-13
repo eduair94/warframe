@@ -92,6 +92,10 @@ async function renderHome(q = '') {
   const nodes = elements(parseHtml(await renderer.renderToString(app)))
   const tags = tag => nodes.filter(node => node.tag === tag)
   assert.equal(tags('table').length, 1)
+  // The saved count comes from local storage after mount. The toolbar
+  // must already reserve its button, with no action until items exist.
+  const watch = tags('button').find(node => attribute(node, 'class')?.split(' ').includes('watch-filter'))
+  assert.ok(watch?.props.some(prop => prop.name === 'disabled'))
   const forms = tags('form').filter(node => text(node).includes('home.filters.search'))
   assert.equal(forms.length, 1)
   assert.ok(elements(forms[0]).some(node => node.tag === 'input' && (attribute(node, 'value') || '') === q))
