@@ -1,7 +1,48 @@
 <template>
-  <div class="mt-md-4">
-    <div class="my-4">
-      <h1 class="visually-hidden">{{ t('home.h1') }}</h1>
+  <div class="market-home">
+    <div>
+      <header class="market-hero">
+        <picture class="market-hero__art">
+          <source media="(max-width: 720px)" srcset="/img/market-void-sm.webp" />
+          <img src="/img/market-void.webp" width="1984" height="794" fetchpriority="high" alt="" />
+        </picture>
+        <div class="market-hero__copy">
+          <h1>{{ t('home.landing.title') }}</h1>
+          <p>{{ t('home.landing.intro') }}</p>
+          <form id="form_warframe" role="search" class="market-search" @submit.prevent="onFilterSubmit" @keydown.enter="onSearchEnter">
+            <v-combobox
+              v-model="search"
+              class="market-search__query"
+              :aria-label="t('home.landing.placeholder')"
+              :placeholder="t('home.landing.placeholder')"
+              :items="suggestions"
+              :menu-props="marketMenu"
+              menu-icon=""
+              persistent-placeholder
+              prepend-inner-icon="mdi-magnify"
+              hide-details
+              variant="outlined"
+              :clearable="!!search"
+              density="compact"
+            />
+            <v-btn type="submit" variant="flat" class="market-submit" color="primary">
+              {{ t('home.filters.search') }}
+            </v-btn>
+          </form>
+          <div v-if="popularSets.length" class="market-popular">
+            <span>{{ t('home.landing.popular') }}</span>
+            <button
+              v-for="item in popularSets"
+              :key="item.url_name"
+              type="button"
+              :title="localItemName(item)"
+              @click="searchPopular(item)"
+            >
+              {{ item.item_name.slice(0, -4) }}
+            </button>
+          </div>
+        </div>
+      </header>
       <nav class="market-shortcuts" :aria-label="t('nav.heading')">
         <NuxtLink
           v-for="link in shortcuts"
@@ -11,12 +52,13 @@
           @click="trackAction('home_shortcut', { target_route: link.to })"
         >
           <v-icon size="20" aria-hidden="true">{{ link.icon }}</v-icon>
-          {{ t(link.label) }}
+          <span>{{ t(link.label) }}</span>
+          <v-icon class="shortcut-arrow" size="18" aria-hidden="true">mdi-chevron-right</v-icon>
         </NuxtLink>
       </nav>
       <!-- Keep the same table through hydration. CSS selects the visible
            header and lays out cards without guessing the viewport on the server. -->
-      <section class="market-board" :aria-label="t('home.h1')">
+      <section id="market-prices" class="market-board" tabindex="-1" :aria-label="t('home.h1')">
         <v-data-table
           hide-default-header
           :mobile="false"
@@ -28,12 +70,13 @@
           v-model:expanded="expandedRows"
           :multi-sort="multiSort"
           v-model:sort-by="sortBy"
+          v-model:page="marketPage"
           :row-props="rowProps"
           :headers="headers"
           :items="all_items"
           :items-per-page="50"
           :items-per-page-options="[10, 20, 30, 40, 50]"
-          class="elevation-1 money_table"
+          class="money_table"
           @update:page="onPageUpdate"
           @update:sort-by="onSortBy"
         >
@@ -41,7 +84,53 @@
             <thead>
               <VDataTableHeaders :multi-sort="multiSort" select-all-label="home.a11y.selectAll" />
               <!-- Stacked cells share one column, including the sort control. -->
-              <VDataTableHeaders mobile :header-props="{ colspan: 1 }" :multi-sort="multiSort" select-all-label="home.a11y.selectAll" />
+              <VDataTableHeaders mobile :header-props="{ colspan: 1 }" :multi-sort="multiSort" select-all-label="home.a11y.selectAll">
+                <template #mobile.header="{ columns, toggleSort, getSortIcon, allSelected, someSelected, selectAll }">
+                  <div class="market-sort">
+                    <v-select
+                      :model-value="multiSort ? sortBy.map(sort => sort.key) : sortBy[0]?.key"
+                      :multiple="multiSort"
+                      :chips="multiSort"
+                      :label="t('home.landing.sort')"
+                      :items="columns.filter(column => column.sortable)"
+                      item-value="key"
+                      :menu-props="marketMenu"
+                      hide-details
+                      density="compact"
+                      variant="outlined"
+                      :clearable="multiSort"
+                      @update:model-value="updateMobileSort"
+                    >
+                      <template v-if="multiSort" #chip="{ item }">
+                        <v-chip
+                          size="small"
+                          :append-icon="getSortIcon(item)"
+                          @mousedown.stop.prevent
+                          @click.stop="toggleSort(item, undefined, true)"
+                        >
+                          {{ item.title }}
+                        </v-chip>
+                      </template>
+                    </v-select>
+                    <v-btn
+                      v-if="!multiSort"
+                      variant="outlined"
+                      class="market-icon"
+                      :icon="sortBy[0]?.order === 'desc' ? 'mdi-sort-descending' : 'mdi-sort-ascending'"
+                      :aria-label="sortDirectionLabel"
+                      :title="sortDirectionLabel"
+                      :disabled="!sortBy.length"
+                      @click="reverseMobileSort"
+                    />
+                    <v-checkbox-btn
+                      :aria-label="t('home.a11y.selectAll')"
+                      :model-value="allSelected"
+                      :indeterminate="someSelected && !allSelected"
+                      @update:model-value="selectAll"
+                    />
+                  </div>
+                </template>
+              </VDataTableHeaders>
             </thead>
           </template>
           <template #item.data-table-select="{ internalItem, isSelected, toggleSelect }">
@@ -67,34 +156,19 @@
               </div>
             </div>
             <v-theme-provider theme="dark" with-background>
-              <div class="filter-container pa-3 text-white">
-                <form id="form_warframe" class="market-search" @submit.prevent="onFilterSubmit">
-                  <v-combobox
-                    v-model="search"
-                    :label="t('home.filters.search')"
-                    class="market-search__query"
-                    :items="suggestions"
-                    prepend-inner-icon="mdi-magnify"
-                    hide-details
-                    variant="outlined"
-                    :clearable="!!search"
-                    density="compact"
-                  />
-                  <v-btn type="submit" color="primary">{{ t('home.filters.search') }}</v-btn>
-                  <v-btn
-                    variant="tonal"
-                    icon="mdi-restore"
-                    :title="t('home.a11y.resetFilters')"
-                    :aria-label="t('home.a11y.resetFilters')"
-                    @click="reset"
-                  />
-                </form>
-                <div class="market-filters">
+              <div class="market-toolbar">
+                <h2 :title="t('home.landing.board')">
+                  <v-icon aria-hidden="true" size="24">mdi-chart-line</v-icon>
+                  {{ t('home.landing.eyebrow') }}
+                </h2>
+                <div class="market-filters" :class="{ 'market-filters--open': filtersOpen }">
                   <v-select
                     v-model="selection"
-                    :label="t('home.filters.select')"
+                    :label="t('home.landing.category')"
                     :items="selectionOptions"
+                    :menu-props="marketMenu"
                     hide-details
+                    variant="outlined"
                     density="compact"
                     @update:model-value="trackFilter('category', $event)"
                   />
@@ -104,105 +178,106 @@
                     min="0"
                     :label="t('home.filters.minVolume')"
                     hide-details
+                    variant="outlined"
                     density="compact"
                   />
+                </div>
+                <div class="market-tools">
+                  <v-btn
+                    variant="outlined"
+                    class="filter-toggle"
+                    :aria-label="t('home.landing.filters')"
+                    :title="t('home.landing.filters')"
+                    :aria-expanded="filtersOpen"
+                    aria-controls="market-advanced"
+                    prepend-icon="mdi-tune-variant"
+                    @click="toggleFilters"
+                  >
+                    {{ t('home.landing.filters') }}
+                    <span v-if="activeFilters" class="filter-count">{{ activeFilters }}</span>
+                  </v-btn>
                   <v-btn
                     class="watch-filter"
                     :disabled="!watchedCount"
-                    :variant="watchedOnly ? 'flat' : 'tonal'"
+                    variant="outlined"
                     :aria-pressed="watchedOnly"
                     :aria-label="t('portfolio.watching', { n: watchedCount })"
                     :title="t('portfolio.watching', { n: watchedCount })"
                     :prepend-icon="watchedOnly ? 'mdi-star' : 'mdi-star-outline'"
-                    color="#e7cf95"
                     @click="toggleWatched"
                   >
-                    <span class="d-none d-sm-inline">{{ t('portfolio.watching', { n: watchedCount }) }}</span>
-                    <span class="d-sm-none">{{ watchedCount }}</span>
+                    {{ watchedCount }}
                   </v-btn>
+                  <v-btn
+                    variant="outlined"
+                    icon="mdi-restore"
+                    class="market-icon"
+                    :title="t('home.a11y.resetFilters')"
+                    :aria-label="t('home.a11y.resetFilters')"
+                    @click="reset"
+                  />
                 </div>
-
-                <!-- Advanced Filters Section -->
-                <v-expansion-panels class="mt-2 mb-2" flat @update:model-value="onAdvancedToggle">
-                  <v-expansion-panel>
-                    <v-expansion-panel-title>
-                      {{ t('home.advanced.title') }}
-                    </v-expansion-panel-title>
-                    <v-expansion-panel-text>
-                      <v-row density="compact">
-                        <v-col cols="12" md="4">
-                          <v-autocomplete
-                            v-model="includedTags"
-                            :items="availableTags"
-                            item-title="text"
-                            item-value="value"
-                            :label="t('home.advanced.includeTags')"
-                            multiple
-                            chips
-                            closable-chips
-                            density="compact"
-                            hide-details
-                            @update:model-value="trackFilter('include_tags', $event?.length ?? 0)"
-                          ></v-autocomplete>
-                        </v-col>
-                        <v-col cols="12" md="2">
-                          <v-radio-group v-model="tagLogic" inline density="compact" hide-details class="mt-0">
-                            <v-radio :label="t('home.advanced.and')" value="AND"></v-radio>
-                            <v-radio :label="t('home.advanced.or')" value="OR"></v-radio>
-                          </v-radio-group>
-                        </v-col>
-                        <v-col cols="12" md="4">
-                          <v-autocomplete
-                            v-model="excludedTags"
-                            :items="availableTags"
-                            item-title="text"
-                            item-value="value"
-                            :label="t('home.advanced.excludeTags')"
-                            multiple
-                            chips
-                            closable-chips
-                            density="compact"
-                            hide-details
-                            @update:model-value="trackFilter('exclude_tags', $event?.length ?? 0)"
-                          ></v-autocomplete>
-                        </v-col>
-                        <v-col cols="12" md="2" class="d-flex align-center justify-end">
-                          <v-btn
-                            size="small"
-                            color="error"
-                            @click="clearTags"
-                            :disabled="includedTags.length === 0 && excludedTags.length === 0"
-                          >
-                            {{ t('home.advanced.clearTags') }}
-                          </v-btn>
-                        </v-col>
-                      </v-row>
-                      <div class="d-flex flex-wrap">
-                        <v-checkbox v-model="avgPrice" :label="t('home.options.avgPrices')" class="mr-4" hide-details />
-                        <v-checkbox v-model="multiSort" :label="t('home.options.multiSort')" hide-details />
-                      </div>
-                    </v-expansion-panel-text>
-                  </v-expansion-panel>
-                </v-expansion-panels>
-
-                <!-- Comparison Action -->
-                <div v-if="selectedItems.length > 0" class="d-flex align-center my-2 pa-2 bg-blue-darken-4 rounded">
-                  <span class="text-white mr-4">{{ t('home.compare.selected', { n: selectedItems.length }, selectedItems.length) }}</span>
-                  <v-btn size="small" color="white" @click="openCompare">
+                <div id="market-advanced" v-show="filtersOpen" class="market-advanced">
+                  <v-autocomplete
+                    v-model="includedTags"
+                    :items="availableTags"
+                    item-title="text"
+                    item-value="value"
+                    :label="t('home.advanced.includeTags')"
+                    :menu-props="marketMenu"
+                    multiple
+                    chips
+                    closable-chips
+                    density="compact"
+                    variant="outlined"
+                    hide-details
+                    @update:model-value="trackFilter('include_tags', $event?.length ?? 0)"
+                  />
+                  <v-radio-group v-model="tagLogic" inline density="compact" hide-details>
+                    <v-radio :label="t('home.advanced.and')" value="AND" />
+                    <v-radio :label="t('home.advanced.or')" value="OR" />
+                  </v-radio-group>
+                  <v-autocomplete
+                    v-model="excludedTags"
+                    :items="availableTags"
+                    item-title="text"
+                    item-value="value"
+                    :label="t('home.advanced.excludeTags')"
+                    :menu-props="marketMenu"
+                    multiple
+                    chips
+                    closable-chips
+                    density="compact"
+                    variant="outlined"
+                    hide-details
+                    @update:model-value="trackFilter('exclude_tags', $event?.length ?? 0)"
+                  />
+                  <v-btn
+                    variant="outlined"
+                    @click="clearTags"
+                    :disabled="includedTags.length === 0 && excludedTags.length === 0"
+                  >
+                    {{ t('home.advanced.clearTags') }}
+                  </v-btn>
+                  <div class="market-advanced__options">
+                    <v-checkbox v-model="avgPrice" :label="t('home.options.avgPrices')" hide-details />
+                    <v-checkbox v-model="multiSort" :label="t('home.options.multiSort')" hide-details />
+                  </div>
+                </div>
+                <div v-if="selectedItems.length" class="market-compare">
+                  <span>{{ t('home.compare.selected', { n: selectedItems.length }, selectedItems.length) }}</span>
+                  <v-btn variant="flat" color="primary" @click="openCompare">
                     {{ t('home.compare.compareBtn') }}
                   </v-btn>
-                  <v-btn icon size="small" variant="text" color="white" class="ml-2" :aria-label="t('home.a11y.clearSelection')" @click="clearSelection">
-                    <v-icon>mdi-close</v-icon>
-                  </v-btn>
+                  <v-btn class="market-icon" icon="mdi-close" variant="outlined" :aria-label="t('home.a11y.clearSelection')" @click="clearSelection" />
                 </div>
-
               </div>
             </v-theme-provider>
           </template>
           <template #no-data>
             <div class="py-5">
               <p role="status" class="mb-2">{{ t('portfolio.noMatches') }}</p>
-              <v-btn variant="tonal" prepend-icon="mdi-restore" @click="reset">
+              <v-btn variant="outlined" prepend-icon="mdi-restore" @click="reset">
                 {{ t('home.a11y.resetFilters') }}
               </v-btn>
             </div>
@@ -288,17 +363,16 @@
             </tr>
           </template>
           <template #item.item_name="{ item, index }">
-            <div class="d-flex justify-start align-center py-3">
+            <div class="market-item">
               <img
-                class="mr-3"
                 width="50"
                 height="50"
                 loading="lazy"
                 style="object-fit: contain"
-                :alt="localItemName(item)"
+                alt=""
                 :src="'https://warframe.market/static/assets/' + item.thumb"
               />
-              <div>
+              <div class="market-item__body">
                 <span class="item-name-line">
                   <a
                     class="no_link"
@@ -306,12 +380,14 @@
                     :href="'https://warframe.market/items/' + item.url_name"
                     @click="onMarketLink(item, index)"
                   >{{ localItemName(item) }}</a>
+                </span>
+                <div class="item-actions">
+                  <MarketWatchButton :url-name="item.url_name" :item-name="item.item_name" source="home" />
                   <v-btn
                     v-if="isRankableItem(item)"
                     class="rank-toggle"
-                    size="x-small"
-                    variant="text"
-                    color="primary"
+                    size="small"
+                    variant="outlined"
                     :aria-expanded="isRankExpanded(item)"
                     :aria-label="rankToggleAria(item)"
                     @click.stop="toggleRankRow(item)"
@@ -319,13 +395,10 @@
                     <v-icon size="small">{{ isRankExpanded(item) ? 'mdi-chevron-up' : 'mdi-chevron-down' }}</v-icon>
                     <span class="rank-toggle__label">{{ rankToggleText(item) }}</span>
                   </v-btn>
-                </span>
-                <div class="item-actions">
-                  <MarketWatchButton :url-name="item.url_name" :item-name="item.item_name" source="home" />
                   <v-btn
                     v-if="item.item_name.endsWith(' Set')"
                     size="small"
-                    color="primary"
+                    variant="outlined"
                     :to="localePath('/set/' + item.url_name)"
                     @click="trackAction('set_page_nav', { item_name: item.item_name })"
                     >{{ t('nav.items.setVsParts') }}</v-btn
@@ -333,16 +406,24 @@
                   <v-btn
                     v-if="item.tags.includes('relic')"
                     size="small"
-                    color="primary"
+                    variant="outlined"
                     :to="localePath('/relic/' + item.url_name)"
                     @click="trackAction('relic_page_nav', { item_name: item.item_name })"
                     >{{ t('home.row.relicCalculator') }}</v-btn
                   >
                 </div>
               </div>
+              <v-btn
+                class="detail-toggle market-icon"
+                variant="outlined"
+                :icon="hasDetails(item) ? 'mdi-chevron-up' : 'mdi-chevron-down'"
+                :aria-label="t(hasDetails(item) ? 'home.landing.hide' : 'home.landing.details') + ' · ' + localItemName(item)"
+                :aria-expanded="hasDetails(item)"
+                @click="toggleDetails(item)"
+              />
             </div>
           </template>
-          <template #item.thumb="{ item }"> </template>
+
           <!-- Live buy/sell open the order-book dialog (5 best buyers/sellers +
                whisper). Clicking the number shows the depth behind it. -->
           <template #item.market.buy="{ item }">
@@ -400,9 +481,8 @@
           <template #item.drops="{ item }">
             <v-btn
               size="small"
-              variant="text"
-              color="primary"
-              class="px-2"
+              variant="outlined"
+              class="market-drops"
               @click="openDrops(item)"
             >
               {{ t('col_drops') }}
@@ -491,43 +571,25 @@
         </v-card>
       </v-dialog>
 
-      <div class="px-0 pt-3">
-        <div>
-          <div
-            class="d-flex flex-wrap align-center top_container justify-space-between mb-md-4"
-          >
-            <div
-              class="my-3 mb-0 md-md-3 bg-grey-darken-3 pa-3 px-lg-5 text-subtitle-1 d-flex align-center flex-wrap donation_container"
-            >
-              <div class="d-flex mt-2 align-center">
-                <div class="text-white mr-3">{{ t('relic_help_donate') }}</div>
-                <a
-                  target="_blank"
-                  :aria-label="t('home.donate.paypalAria')"
-                  class="text-white d-flex mr-4 align-center justify-content-left donation_logo"
-                  href="https://ko-fi.com/cambio_uruguay"
-                >
-                  <picture>
-                    <source srcset="/img/paypal_icon.webp" type="image/webp" />
-                    <img src="/img/paypal_icon.png" alt="PayPal" width="50" height="50" class="donation_icon" />
-                  </picture>
-                </a>
-                <a
-                  :aria-label="t('home.donate.mercadopagoAria')"
-                  class="text-white d-flex align-center justify-content-left donation_logo"
-                  target="_blank"
-                  href="https://mpago.la/19j46vX"
-                >
-                  <picture>
-                    <source srcset="/img/mercadopago_icon.webp" type="image/webp" />
-                    <img src="/img/mercadopago_icon.png" alt="Mercado Pago" width="50" height="50" class="donation_icon" />
-                  </picture>
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+      <aside class="market-support">
+        <span>{{ t('relic_help_donate') }}</span>
+        <a
+          target="_blank"
+          rel="noopener noreferrer"
+          :aria-label="t('home.donate.paypalAria')"
+          href="https://ko-fi.com/cambio_uruguay"
+        >
+          <img src="/img/paypal_icon.webp" alt="PayPal" width="32" height="32" loading="lazy" />
+        </a>
+        <a
+          target="_blank"
+          rel="noopener noreferrer"
+          :aria-label="t('home.donate.mercadopagoAria')"
+          href="https://mpago.la/19j46vX"
+        >
+          <img src="/img/mercadopago_icon.webp" alt="Mercado Pago" width="32" height="32" loading="lazy" />
+        </a>
+      </aside>
     </div>
 
     <!-- Community signal: Reddit feedback banner (Orokin voidglass, reddit-accented) -->
@@ -554,7 +616,7 @@
     </div>
 
     <!-- Open Source Project Information -->
-    <v-card class="mt-4 mb-3" color="#2c2c54">
+    <v-card class="market-source mt-4 mb-3" variant="outlined">
       <v-card-text class="text-center">
         <div class="d-flex align-center justify-center mb-3">
           <v-icon size="large" class="mr-3" color="white">mdi-open-source-initiative</v-icon>
@@ -562,9 +624,9 @@
         </div>
         <p class="mb-3">{{ t('github_description') }}</p>
         <div class="d-flex flex-wrap justify-center gap-2">
-          <GitHubButton :text="t('view_source_code')" />
+          <GitHubButton variant="outlined" :text="t('view_source_code')" />
           <v-btn
-            color="amber-darken-1"
+            color="primary"
             variant="flat"
             href="https://github.com/eduair94/warframe"
             target="_blank"
@@ -588,7 +650,7 @@
 import { fetchMarketData } from '~/utils/market-fetch'
 import { formatRelativeTime, parseRecordedTimestamp } from '~/utils/relative-time'
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
-import { useGoTo } from 'vuetify'
+import { useGoTo, useLocale } from 'vuetify'
 import { VDataTableHeaders } from 'vuetify/components'
 import type { OrderBook } from '~/composables/useOrderBook'
 
@@ -599,6 +661,7 @@ const marketClock = useState<number>('market-freshness-clock', () => Date.now())
 const localePath = useLocalePath()
 const { localItemName } = useLocalizedName()
 const goTo = useGoTo()
+const { t: vuetifyText } = useLocale()
 const { trackAction, trackDialog, trackFilter, trackMarketOpen, trackSearch, trackSort } = useAnalytics()
 
 const items = useItemsStore()
@@ -607,6 +670,13 @@ const { watchlist } = useUserData()
 const watchedCount = computed(() => Object.keys(watchlist.value).length)
 const watchedOnly = ref(false)
 const suggestions = computed(() => allItems.value.map((item) => localItemName(item)))
+// Use the same 48-hour market volume as the default table, independently
+// of the current search. The displayed Prime names are the canonical game names.
+const popularSets = computed(() => allItems.value
+  .filter(item => item.item_name.endsWith(' Prime Set') && item.market.volume > 0)
+  .sort((a, b) => b.market.volume - a.market.volume)
+  .slice(0, 3))
+const marketMenu = { contentClass: 'market-popover' }
 const shortcuts = [
   { to: '/comparison', label: 'nav.items.setVsParts', icon: 'mdi-scale-balance' },
   { to: '/relics-value', label: 'nav.items.relicValue', icon: 'mdi-diamond-stone' },
@@ -623,7 +693,7 @@ const all_items = ref<any[]>([])
 const min_volume = ref(0)
 // Deep-linkable search (?q=…): powers the WebSite SearchAction / sitelinks
 // searchbox declared in app.vue and lets any /?q=ash+prime link land pre-filtered.
-const search = ref<string | null>(typeof route.query.q === 'string' ? route.query.q : '')
+const search = ref<string | null>(typeof route.query.q === 'string' && route.query.q ? route.query.q : null)
 const avgPrice = ref(false)
 const selection = ref('All')
 const hasScroll = ref(false)
@@ -644,6 +714,19 @@ const sortBy = ref<{ key: string; order: 'asc' | 'desc' }[]>([
   { key: 'market.volume', order: 'desc' },
 ])
 const multiSort = ref(false)
+const marketPage = ref(1)
+const sortDirectionLabel = computed(() => vuetifyText(
+  sortBy.value[0]?.order === 'desc'
+    ? '$vuetify.dataTable.ariaLabel.activateAscending'
+    : '$vuetify.dataTable.ariaLabel.activateDescending',
+))
+const filtersOpen = ref(false)
+const activeFilters = computed(() =>
+  Number(selection.value !== 'All') + Number(min_volume.value > 0)
+  + includedTags.value.length + excludedTags.value.length
+  + Number(avgPrice.value) + Number(multiSort.value),
+)
+const detailedItems = ref(new Set<string>())
 const transactionDialog = ref(false)
 const selectedTransactionItem = ref<any>(null)
 const priceHistoryPoints = ref<any[]>([])
@@ -708,10 +791,10 @@ const headers = computed(() => {
       },
     },
     { title: t('col_diff'), key: 'market.diff', width: 'auto' },
-    { title: t('col_volume'), key: 'market.volume', width: 'auto' },
+    { title: t('home.landing.volume'), key: 'market.volume', width: 'auto' },
     { title: t('col_tags'), key: 'tags' },
     { title: t('home.headers.updated'), key: 'priceUpdate' },
-    { title: t('col_drops'), key: 'drops' },
+    { title: t('col_drops'), key: 'drops', sortable: false },
   ]
   if (avgPrice.value) {
     toReturn[1] = { title: t('home.headers.buyAvg'), key: 'market.buyAvg', width: 'auto' }
@@ -837,7 +920,7 @@ function isRankExpanded(item: any): boolean {
 }
 
 async function scrollToRankDetail(key: string) {
-  if (!import.meta.client || !window.matchMedia('(max-width: 599px)').matches) return
+  if (!import.meta.client || !window.matchMedia('(max-width: 1199.98px)').matches) return
   await nextTick()
   const detail = [...document.querySelectorAll<HTMLElement>('[data-rank-item]')]
     .find((element) => element.dataset.rankItem === key)
@@ -924,16 +1007,24 @@ function toggleWatched() {
 }
 
 function reset() {
-  watchedOnly.value = false
   trackAction('filters_reset')
+  marketPage.value = 1
+  avgPrice.value = false
+  multiSort.value = false
+  sortBy.value = [{ key: 'market.volume', order: 'desc' }]
+  selectedItems.value = []
+  clearConstraints()
+  search.value = null
+  filter()
+}
+
+function clearConstraints() {
+  watchedOnly.value = false
   selection.value = 'All'
-  search.value = ''
   min_volume.value = 0
   includedTags.value = []
   excludedTags.value = []
   tagLogic.value = 'AND'
-  selectedItems.value = []
-  all_items.value = allItems.value
 }
 
 function filterSelect(el: any) {
@@ -1018,11 +1109,24 @@ function filter() {
 if (search.value) filter()
 else all_items.value = allItems.value
 
-// Analytics only. filter() itself is also driven by the tag watchers, the chip
-// shortcut and the 2-min store refresh, so instrumenting it directly would
-// report "filter applied" events the user never triggered — the submit wrapper
-// is the only place that maps 1:1 to a deliberate apply.
+// Record explicit searches here. Background catalogue updates also call filter().
+function searchPopular(item: { item_name: string; url_name: string }) {
+  clearConstraints()
+  search.value = localItemName(item)
+  trackAction('home_popular', { item_name: item.item_name })
+  onFilterSubmit()
+}
+
+function onSearchEnter(event: KeyboardEvent) {
+  // Listen on the form so the combobox can finish its own keyboard selection first.
+  if (event.isComposing || !(event.target instanceof HTMLInputElement)) return
+  event.preventDefault()
+  event.target.blur()
+  nextTick(onFilterSubmit)
+}
+
 function onFilterSubmit() {
+  marketPage.value = 1
   filter()
   trackFilter('home_filters', selection.value, {
     min_volume: Number(min_volume.value) || 0,
@@ -1030,18 +1134,22 @@ function onFilterSubmit() {
     has_search: !!search.value,
     results_count: all_items.value.length,
   })
-  // Report explicit submissions only, never keystrokes or live refreshes.
   if (search.value?.trim()) {
     trackSearch(String(search.value), all_items.value.length, { method: 'submit' })
   }
+  nextTick(() => {
+    const board = document.getElementById('market-prices')
+    board?.focus({ preventScroll: true })
+    board?.scrollIntoView({
+      block: 'start',
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+    })
+  })
 }
 
-// v-expansion-panels emits the open panel's value, or undefined when it
-// collapses again — we only care that the advanced filters were revealed.
-function onAdvancedToggle(val: unknown) {
-  if (val === undefined || val === null) return
-  if (Array.isArray(val) && val.length === 0) return
-  trackAction('advanced_filters_open')
+function toggleFilters() {
+  filtersOpen.value = !filtersOpen.value
+  if (filtersOpen.value) trackAction('advanced_filters_open')
 }
 
 function openCompare() {
@@ -1061,12 +1169,41 @@ function onSortBy(val: any[]) {
   trackSort(first?.key ?? 'none', first?.order ? String(first.order) : undefined)
 }
 
-function marketCellProps({ column }: { column: { title?: string } }) {
-  return column.title ? { 'data-label': column.title } : {}
+// Vuetify's built-in mobile sort is always underlined. Keep the same
+// column model, including priority and direction, in the outlined control.
+function updateMobileSort(value: string | string[] | null) {
+  const keys = Array.isArray(value) ? value : value ? [value] : []
+  sortBy.value = keys.map(key => sortBy.value.find(sort => sort.key === key) ?? { key, order: 'asc' })
+  marketPage.value = 1
+  onSortBy(sortBy.value)
+}
+
+function reverseMobileSort() {
+  const current = sortBy.value[0]
+  if (!current) return
+  current.order = current.order === 'asc' ? 'desc' : 'asc'
+  marketPage.value = 1
+  onSortBy(sortBy.value)
+}
+
+function hasDetails(item: { url_name: string }) {
+  return detailedItems.value.has(item.url_name)
+}
+
+function toggleDetails(item: { url_name: string }) {
+  if (hasDetails(item)) detailedItems.value.delete(item.url_name)
+  else detailedItems.value.add(item.url_name)
+}
+
+function marketCellProps({ column }: { column: { key?: string | null; title?: string } }) {
+  const key = column.key
+  const label = key === 'market.buy' ? t('home.landing.buy')
+    : key === 'market.sell' ? t('home.landing.sell') : column.title
+  return { 'data-col': key, 'data-label': label }
 }
 
 function tableSource() {
-  return window.matchMedia('(max-width: 599.98px)').matches ? 'mobile_card' : 'table'
+  return window.matchMedia('(max-width: 1199.98px)').matches ? 'mobile_card' : 'table'
 }
 
 function onMarketLink(item: any, index?: number) {
@@ -1084,7 +1221,7 @@ function row_classes(item: any) {
 
 // Vuetify 3 replaces :item-class with :row-props
 function rowProps({ item }: { item: any }) {
-  return { class: row_classes(item) }
+  return { class: [row_classes(item), { 'market-row--open': hasDetails(item) }] }
 }
 
 // Debounced: paging through a 4k-row table fires update:page on every click,
@@ -1092,7 +1229,7 @@ function rowProps({ item }: { item: any }) {
 let pageTrackTimer: ReturnType<typeof setTimeout> | null = null
 
 function onPageUpdate(page?: number) {
-  goTo('.money_table')
+  goTo('.market-board', { offset: -72 })
   if (pageTrackTimer) clearTimeout(pageTrackTimer)
   pageTrackTimer = setTimeout(() => {
     trackAction('table_page', { page: typeof page === 'number' ? page : undefined })
@@ -1230,82 +1367,9 @@ onBeforeUnmount(() => {
 })
 </script>
 
-<style scoped>
-/* Only the main price board changes layout here. Expanded rank tables keep
-   Vuetify's own headers and responsive behaviour. */
-.money_table :deep(> .v-table__wrapper > table > thead > tr:last-child) {
-  display: none;
-}
-@media (max-width: 599.98px) {
-  .money_table :deep(> .v-table__wrapper > table > thead > tr:first-child) {
-    display: none;
-  }
-  .money_table :deep(> .v-table__wrapper > table > thead > tr:last-child) {
-    display: table-row;
-  }
-  .money_table :deep(> .v-table__wrapper > table) {
-    table-layout: fixed;
-  }
-  .money_table :deep(> .v-table__wrapper > table > tbody > .v-data-table__tr > td) {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
-    align-items: center;
-    column-gap: 8px;
-    height: auto;
-    min-height: var(--v-table-row-height);
-    text-align: end;
-    overflow-wrap: anywhere;
-  }
-  .money_table :deep(td[data-label])::before {
-    content: attr(data-label);
-    font-weight: 500;
-    text-align: start;
-  }
-  .money_table :deep(> .v-table__wrapper > table > tbody > .v-data-table__tr > td:first-child) {
-    display: flex;
-    justify-content: flex-end;
-    width: 100% !important;
-    max-width: none !important;
-  }
-  .money_table :deep(> .v-table__wrapper > table > tbody > .v-data-table__tr > td:nth-child(2)) {
-    display: block;
-    text-align: start;
-  }
-  .money_table :deep(td[data-label]:nth-child(2))::before { content: none; }
-  .money_table :deep(.v-data-table__tr > td:first-child .v-selection-control) { flex-grow: 0; }
-  .money_table :deep(.v-chip) { max-width: 100%; }
-  .item-name-line, .item-actions { justify-content: flex-start; }
-  .tag-cell { justify-content: flex-end; }
-  .price-open { justify-self: end; }
-}
-.market-shortcuts {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  background: #101220;
-  border-block: 1px solid rgba(200, 168, 92, 0.35);
-}
-.market-shortcuts a {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  padding: 10px 12px;
-  min-height: 50px;
-  color: #e7cf95;
-  font: 600 1.05rem/1.15 'Rajdhani', sans-serif;
-  text-decoration: none;
-  overflow-wrap: anywhere;
-}
-.market-shortcuts a + a { border-left: 1px solid rgba(200, 168, 92, 0.18); }
-.market-shortcuts a:hover, .market-shortcuts a:focus-visible { background: #1b2131; color: #35d6d0; }
-.market-shortcuts .v-icon { color: #35d6d0; }
-@media (max-width: 700px) {
-  .market-shortcuts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .market-shortcuts a { justify-content: flex-start; gap: 7px; font-size: 0.95rem; padding: 7px 10px; }
-  .market-shortcuts a:nth-child(3) { border-left: 0; }
-  .market-shortcuts a:nth-child(n+3) { border-top: 1px solid rgba(200, 168, 92, 0.18); }
-}
+<style scoped src="~/assets/market-home.css"></style>
 
+<style scoped>
 /* Reddit community-feedback banner — voidglass card,
    with a reddit-orange signal node so it reads as an outside voice rather
    than a second internal promo. */
@@ -1344,124 +1408,18 @@ onBeforeUnmount(() => {
   font-size: 0.82rem !important;
   color: #17130a !important;
   background: #c8a85c !important;
-  border-radius: 0 !important;
-  box-shadow: none !important;
-  clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+  min-height: var(--control-size);
+  height: auto;
+  padding-block: 8px;
+  max-width: 100%;
+  border-radius: var(--control-radius);
+  box-shadow: none;
 }
+.rd-banner__cta :deep(.v-btn__content) { white-space: normal; text-align: center; }
 .rd-banner__cta.v-btn:hover { background: #e7cf95 !important; }
 @media (max-width: 700px) {
   .rd-banner { flex-wrap: wrap; }
   .rd-banner__cta.v-btn { width: 100%; }
-}
-.donation_icon {
-  display: block;
-  width: 50px;
-  height: 50px;
-  object-fit: contain;
-}
-.filter-container {
-  background: #14162a;
-  display: grid;
-  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-  gap: 4px 16px;
-}
-.filter-container > .v-expansion-panels,
-.filter-container > .bg-blue-darken-4 { grid-column: 1 / -1; }
-.market-search, .market-filters, .item-actions {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  min-width: 0;
-}
-.market-search__query { flex: 1 1 0; min-width: 0; }
-/* Render the filter even before local storage is available, so restoring
-   the watchlist never adds a control or moves the table. */
-.market-search > .v-btn, .watch-filter { height: 44px; }
-.watch-filter { font-variant-numeric: tabular-nums; }
-.watch-filter.v-btn[aria-pressed="true"] { color: #14162a !important; }
-.market-search > .v-btn--icon { width: 44px; }
-.market-filters > .v-input { flex: 1 1 0; min-width: 0; }
-.item-actions { flex-wrap: wrap; gap: 5px; margin-top: 6px; }
-@media (max-width: 1150px) {
-  .filter-container { grid-template-columns: minmax(0, 1fr); row-gap: 10px; }
-}
-@media (max-width: 600px) {
-  .market-search > .v-btn { padding-inline: 8px; min-width: 44px; }
-  .market-search__query :deep(.v-field__prepend-inner) { display: none; }
-  .market-filters :deep(.v-field) {
-    --v-field-padding-start: 8px;
-    --v-field-padding-end: 8px;
-  }
-  .watch-filter { min-width: 54px; padding-inline: 8px; }
-  .filter-container :deep(.v-expansion-panel-title) { min-height: 60px; }
-}
-.clickable-tag {
-  cursor: pointer;
-}
-/* Clickable buy/sell price → opens the order-book dialog (best buyers/sellers). */
-.price-open {
-  display: inline-flex;
-  align-items: center;
-  gap: 3px;
-  background: none;
-  border: none;
-  padding: 0;
-  font: inherit;
-  color: inherit;
-  cursor: pointer;
-  font-variant-numeric: tabular-nums;
-}
-.price-open:hover {
-  color: #c8a85c;
-  text-decoration: underline;
-}
-.price-open:focus-visible {
-  outline: 2px solid #35d6d0;
-  outline-offset: 2px;
-}
-.tag-cell {
-  gap: 4px;
-  padding: 4px 0;
-}
-.item-name-line {
-  display: inline-flex;
-  align-items: center;
-  gap: 2px;
-}
-.rank-toggle.v-btn {
-  flex: 0 0 auto;
-  width: 32px;
-  min-width: 32px;
-  height: 32px;
-  padding: 0;
-}
-.rank-toggle__label { display: none; }
-@media (max-width: 700px) {
-  .item-name-line {
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 7px;
-  }
-  .rank-toggle.v-btn {
-    width: auto;
-    min-width: 44px;
-    min-height: 44px;
-    padding: 0 12px;
-    border: 1px solid rgba(200, 168, 92, 0.55);
-    background: rgba(200, 168, 92, 0.08);
-    color: #e7cf95 !important;
-    border-radius: 2px;
-  }
-  .rank-toggle__label {
-    display: inline;
-    margin-left: 6px;
-    font-family: 'Rajdhani', sans-serif;
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    white-space: nowrap;
-  }
 }
 .rank-detail-row td {
   background: #0d0f1b !important;
@@ -1520,18 +1478,5 @@ onBeforeUnmount(() => {
   color: #7ce4e0;
   border-color: rgba(53, 214, 208, 0.45);
   background: rgba(53, 214, 208, 0.08);
-}
-/* Screen-reader-only H1: keeps the real page heading in the DOM (SEO + a11y)
-   without altering the visual layout, which leads with the data table. */
-.visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
 }
 </style>

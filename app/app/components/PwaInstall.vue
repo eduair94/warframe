@@ -36,7 +36,6 @@ async function onInstallClick() {
   <v-btn
     v-if="showButton"
     icon
-    size="small"
     variant="text"
     class="pwa-install-btn"
     :aria-label="t('components.pwa.installApp')"
@@ -78,12 +77,6 @@ async function onInstallClick() {
 </template>
 
 <style scoped>
-/* App-bar button — Orokin gold, compact so it never crowds the header. */
-.pwa-install-btn.v-btn {
-  color: #c8a85c !important;
-  flex: 0 0 auto;
-}
-
 /* iOS dialog */
 .pwa-ios {
   background: linear-gradient(180deg, #14162a 0%, #0c0d18 100%);

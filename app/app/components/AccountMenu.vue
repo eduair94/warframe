@@ -1,10 +1,12 @@
 <template>
-  <client-only>
-    <!-- When Firebase is not configured on this deployment there is nothing to
-         sign in to, so the whole account affordance is hidden. The tools it
-         links to (/vault, /goals, /ledger, /foundry) still work as local-only
-         and stay reachable from the nav drawer. -->
-    <div v-if="configured" class="acct">
+  <!-- The account slot is present on the first paint when configured. -->
+  <div v-if="configured" class="acct">
+    <client-only>
+      <template #fallback>
+        <v-btn class="acct__btn" icon variant="text" aria-hidden="true" tabindex="-1">
+          <v-icon>mdi-account-circle-outline</v-icon>
+        </v-btn>
+      </template>
       <v-menu location="bottom end" :close-on-content-click="true">
         <template #activator="{ props: menuProps }">
           <v-btn
@@ -13,6 +15,7 @@
             variant="text"
             class="acct__btn"
             :aria-label="signedIn ? t('account.menuAria') : t('account.signInAria')"
+            :title="signedIn ? t('account.menuAria') : t('account.signInAria')"
             @click="onOpen"
           >
             <v-avatar v-if="signedIn" size="28" class="acct__avatar">
@@ -67,8 +70,8 @@
       </v-menu>
 
       <AuthDialog v-model="dialog" />
-    </div>
-  </client-only>
+    </client-only>
+  </div>
 </template>
 
 <script setup lang="ts">
@@ -78,10 +81,6 @@ import { computed, onMounted, ref } from 'vue'
  * App-bar account entry point. Client-only: Firebase Auth is a browser API and
  * the whole account layer is local-first, so SSR always renders the signed-out
  * shell and this hydrates over it.
- *
- * It deliberately renders as a single 38x38 icon button — the mobile app-bar
- * cluster (menu, logo, tour, GitHub, PWA install, language) already runs tight
- * at 320px, so this adds exactly one slot and no label.
  */
 const { t } = useI18n()
 const localePath = useLocalePath()
@@ -146,7 +145,6 @@ async function onSignOut() {
   display: inline-flex;
 }
 .acct__btn.v-btn {
-  color: #c8a85c !important;
   position: relative;
 }
 .acct__avatar {

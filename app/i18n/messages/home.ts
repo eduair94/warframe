@@ -9,6 +9,22 @@ export default {
   en: {
     home: {
       h1: "Warframe Market Analytics — live prime prices, ducat, relic & riven values",
+      landing: {
+        eyebrow: "Warframe market",
+        title: "What’s your loot worth?",
+        intro: "Compare Warframe prices in platinum and get alerts to know when to buy or sell.",
+        placeholder: "Search for an item",
+        popular: "Popular",
+        board: "Market prices",
+        filters: "Filters",
+        sort: "Sort by",
+        details: "Show details",
+        hide: "Hide details",
+        buy: "Buy",
+        sell: "Sell",
+        volume: "48h volume",
+        category: "Category",
+      },
       a11y: {
         selectAll: "Select all rows",
         selectRow: "Select row",
@@ -96,6 +112,22 @@ export default {
   es: {
     home: {
       h1: "Analíticas de Warframe Market — precios prime en vivo, valores de ducados, reliquias y riven",
+      landing: {
+        eyebrow: "Mercado de Warframe",
+        title: "¿Cuánto vale tu botín?",
+        intro: "Compará precios de Warframe en platino y recibí alertas para saber cuándo comprar o vender.",
+        placeholder: "Buscar un objeto",
+        popular: "Populares",
+        board: "Precios del mercado",
+        filters: "Filtros",
+        sort: "Ordenar por",
+        details: "Ver detalles",
+        hide: "Ocultar detalles",
+        buy: "Compra",
+        sell: "Venta",
+        volume: "Volumen 48 h",
+        category: "Categoría",
+      },
       a11y: {
         selectAll: "Seleccionar todas las filas",
         selectRow: "Seleccionar fila",
@@ -183,6 +215,22 @@ export default {
   pt: {
     home: {
       h1: "Análises do Warframe Market — preços prime ao vivo, valores de ducados, relíquias e riven",
+      landing: {
+        eyebrow: "Mercado de Warframe",
+        title: "Quanto vale o seu saque?",
+        intro: "Compare preços de itens em platina, decida o que vender e receba alertas de preços.",
+        placeholder: "Procure um item",
+        popular: "Itens populares",
+        board: "Preços de mercado",
+        filters: "Filtros",
+        sort: "Ordenar por",
+        details: "Mostrar detalhes",
+        hide: "Ocultar detalhes",
+        buy: "Compra",
+        sell: "Venda",
+        volume: "Volume 48h",
+        category: "Categoria",
+      },
       a11y: {
         selectAll: "Selecionar todas as linhas",
         selectRow: "Selecionar linha",
@@ -270,6 +318,22 @@ export default {
   de: {
     home: {
       h1: "Warframe Market Analysen — Live-Prime-Preise, Werte für Dukaten, Relikte & Riven",
+      landing: {
+        eyebrow: "Warframe-Markt",
+        title: "Was ist deine Beute wert?",
+        intro: "Vergleichen Sie die Artikelpreise in Platin, entscheiden Sie, was Sie verkaufen möchten, und erhalten Sie Preisbenachrichtigungen.",
+        placeholder: "Suchen Sie nach einem Artikel",
+        popular: "Beliebte Artikel",
+        board: "Marktpreise",
+        filters: "Filter",
+        sort: "Sortieren nach",
+        details: "Details anzeigen",
+        hide: "Details ausblenden",
+        buy: "Kauf",
+        sell: "Verkauf",
+        volume: "Volumen 48 Std.",
+        category: "Kategorie",
+      },
       a11y: {
         selectAll: "Alle Zeilen auswählen",
         selectRow: "Zeile auswählen",
@@ -357,6 +421,22 @@ export default {
   fr: {
     home: {
       h1: "Analyses de Warframe Market — prix prime en direct, valeurs des ducats, reliques et riven",
+      landing: {
+        eyebrow: "Marché de Warframe",
+        title: "Que vaut votre butin ?",
+        intro: "Comparez les prix des articles en platine, décidez quoi vendre et recevez des alertes de prix.",
+        placeholder: "Rechercher un article",
+        popular: "Articles populaires",
+        board: "Prix du marché",
+        filters: "Filtres",
+        sort: "Trier par",
+        details: "Afficher les détails",
+        hide: "Masquer les détails",
+        buy: "Achat",
+        sell: "Vente",
+        volume: "Volume 48 h",
+        category: "Catégorie",
+      },
       a11y: {
         selectAll: "Sélectionner toutes les lignes",
         selectRow: "Sélectionner la ligne",
@@ -444,6 +524,22 @@ export default {
   ru: {
     home: {
       h1: "Аналитика Warframe Market — цены Prime в реальном времени, стоимость дукатов, реликвий и Riven",
+      landing: {
+        eyebrow: "Рынок в Warframe",
+        title: "Сколько стоит твоя добыча?",
+        intro: "Сравните цены на предметы в платине, решите, что продавать, и получайте оповещения о ценах.",
+        placeholder: "Поиск предмета",
+        popular: "Популярные товары",
+        board: "Рыночные цены",
+        filters: "Фильтры",
+        sort: "Сортировать по",
+        details: "Показать детали",
+        hide: "Скрыть детали",
+        buy: "Покупка",
+        sell: "Продажа",
+        volume: "Объём 48 ч",
+        category: "Категория",
+      },
       a11y: {
         selectAll: "Выбрать все строки",
         selectRow: "Выбрать строку",
@@ -531,6 +627,22 @@ export default {
   ko: {
     home: {
       h1: "Warframe Market 분석 — 실시간 Prime 가격, 두캇·유물·Riven 가치",
+      landing: {
+        eyebrow: "Warframe 시장",
+        title: "당신의 전리품 가치는 얼마입니까?",
+        intro: "플래티넘으로 품목 가격을 비교하고, 무엇을 판매할지 결정하고, 가격 알림을 받으세요.",
+        placeholder: "항목 검색",
+        popular: "인기상품",
+        board: "시장 가격",
+        filters: "필터",
+        sort: "정렬 기준",
+        details: "세부정보 표시",
+        hide: "세부정보 숨기기",
+        buy: "구매",
+        sell: "판매",
+        volume: "48시간 거래량",
+        category: "범주",
+      },
       a11y: {
         selectAll: "모든 행 선택",
         selectRow: "행 선택",
@@ -618,6 +730,22 @@ export default {
   ja: {
     home: {
       h1: "Warframe Market 分析 — リアルタイムの Prime 価格、ダカット・レリック・Riven の価値",
+      landing: {
+        eyebrow: "Warframeの市場",
+        title: "あなたの戦利品の価値は何ですか？",
+        intro: "プラチナの商品価格を比較し、何を売るかを決定し、価格アラートを受け取ります。",
+        placeholder: "アイテムを検索する",
+        popular: "人気のアイテム",
+        board: "市場価格",
+        filters: "フィルター",
+        sort: "並べ替え",
+        details: "詳細を表示",
+        hide: "詳細を隠す",
+        buy: "買い",
+        sell: "売り",
+        volume: "48時間 取引量",
+        category: "カテゴリ",
+      },
       a11y: {
         selectAll: "すべての行を選択",
         selectRow: "行を選択",
@@ -705,6 +833,22 @@ export default {
   'zh-hans': {
     home: {
       h1: "Warframe Market 分析 — 实时 Prime 价格，杜卡德、遗物与 Riven 价值",
+      landing: {
+        eyebrow: "Warframe 市场",
+        title: "你的战利品值多少钱？",
+        intro: "比较白金商品价格，决定出售什么，并获取价格提醒。",
+        placeholder: "搜索商品",
+        popular: "热门商品",
+        board: "市场价格",
+        filters: "过滤器",
+        sort: "排序方式",
+        details: "显示详情",
+        hide: "隐藏详细信息",
+        buy: "买入",
+        sell: "卖出",
+        volume: "48小时 交易量",
+        category: "类别",
+      },
       a11y: {
         selectAll: "选择所有行",
         selectRow: "选择行",
@@ -792,6 +936,22 @@ export default {
   'zh-hant': {
     home: {
       h1: "Warframe Market 分析 — 即時 Prime 價格，杜卡德、遺物與 Riven 價值",
+      landing: {
+        eyebrow: "Warframe 市場",
+        title: "你的戰利品值多少錢？",
+        intro: "比較白金商品價格，決定出售什麼，並取得價格提醒。",
+        placeholder: "搜尋商品",
+        popular: "熱門商品",
+        board: "市場價格",
+        filters: "過濾器",
+        sort: "排序方式",
+        details: "顯示詳情",
+        hide: "隱藏詳細訊息",
+        buy: "買入",
+        sell: "賣出",
+        volume: "48小時 交易量",
+        category: "類別",
+      },
       a11y: {
         selectAll: "選擇所有列",
         selectRow: "選擇列",
@@ -875,6 +1035,22 @@ export default {
   pl: {
     home: {
       h1: "Analityka Warframe Market — ceny prime na żywo, wartości dukatów, reliktów i riven",
+      landing: {
+        eyebrow: "Rynek w Warframe",
+        title: "Jaka jest wartość twojego łupu?",
+        intro: "Porównuj ceny przedmiotów w platynie, decyduj, co sprzedać i otrzymuj powiadomienia cenowe.",
+        placeholder: "Wyszukaj przedmiot",
+        popular: "Popularne przedmioty",
+        board: "Ceny rynkowe",
+        filters: "Filtry",
+        sort: "Sortuj według",
+        details: "Pokaż szczegóły",
+        hide: "Ukryj szczegóły",
+        buy: "Kupno",
+        sell: "Sprzedaż",
+        volume: "Wolumen 48 h",
+        category: "Kategoria",
+      },
       a11y: {
         selectAll: "Zaznacz wszystkie wiersze",
         selectRow: "Zaznacz wiersz",
@@ -962,6 +1138,22 @@ export default {
   it: {
     home: {
       h1: "Analisi di Warframe Market — prezzi prime in tempo reale, valori di ducati, reliquie e riven",
+      landing: {
+        eyebrow: "Mercato di Warframe",
+        title: "Quanto vale il tuo bottino?",
+        intro: "Confronta i prezzi degli articoli in platino, decidi cosa vendere e ricevi avvisi sui prezzi.",
+        placeholder: "Cerca un oggetto",
+        popular: "Articoli popolari",
+        board: "Prezzi di mercato",
+        filters: "Filtri",
+        sort: "Ordina per",
+        details: "Mostra dettagli",
+        hide: "Nascondi dettagli",
+        buy: "Acquisto",
+        sell: "Vendita",
+        volume: "Volume 48h",
+        category: "Categoria",
+      },
       a11y: {
         selectAll: "Seleziona tutte le righe",
         selectRow: "Seleziona riga",
@@ -1049,6 +1241,22 @@ export default {
   uk: {
     home: {
       h1: "Аналітика Warframe Market — ціни на Prime у реальному часі, вартість дукатів, реліквій та Riven",
+      landing: {
+        eyebrow: "Ринок у Warframe",
+        title: "Скільки коштує ваша здобич?",
+        intro: "Порівнюйте ціни на товари в платині, вирішуйте, що продавати, і отримуйте сповіщення про ціни.",
+        placeholder: "Пошук предмета",
+        popular: "Популярні речі",
+        board: "Ринкові ціни",
+        filters: "Фільтри",
+        sort: "Сортувати за",
+        details: "Показати деталі",
+        hide: "Приховати деталі",
+        buy: "Купівля",
+        sell: "Продаж",
+        volume: "Обсяг 48 год",
+        category: "Категорія",
+      },
       a11y: {
         selectAll: "Вибрати всі рядки",
         selectRow: "Вибрати рядок",

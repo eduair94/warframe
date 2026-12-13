@@ -117,6 +117,23 @@ test('the homepage serves one searchable table with 50 localized rows ordered by
   assert.equal(cells.filter(value => value === '17.5').length, 50)
 })
 
+test('the first render explains the market, offers a real popular set and keeps mobile price labels', async () => {
+  const { tags } = await renderHome()
+  assert.equal(tags('h1').length, 1)
+  assert.equal(text(tags('h1')[0]).trim(), 'home.landing.title')
+  assert.ok(tags('p').some(node => text(node).trim() === 'home.landing.intro'))
+  assert.ok(tags('input').some(node => attribute(node, 'placeholder') === 'home.landing.placeholder'))
+  const image = tags('img').find(node => attribute(node, 'fetchpriority') === 'high')
+  assert.equal(attribute(image, 'src'), '/img/market-void.webp')
+  assert.ok(tags('button').some(node => text(node).trim() === 'Nami Skyla Prime'))
+  const labels = new Map(tags('td').map(node => [attribute(node, 'data-col'), attribute(node, 'data-label')]))
+  assert.equal(labels.get('market.buy'), 'home.landing.buy')
+  assert.equal(labels.get('market.sell'), 'home.landing.sell')
+  assert.equal(labels.get('market.volume'), 'home.landing.volume')
+  const filters = tags('button').find(node => attribute(node, 'aria-controls') === 'market-advanced')
+  assert.equal(attribute(filters, 'aria-expanded'), 'false')
+})
+
 test('initial homepage searches filter SSR rows by localized or English names, including no matches', async () => {
   assert.deepEqual((await renderHome('reliquia')).hrefs, [marketHref(fixtures[1])])
   assert.deepEqual((await renderHome('Relic')).hrefs, [marketHref(fixtures[1])])

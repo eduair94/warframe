@@ -1,66 +1,64 @@
 <template>
   <v-app>
     <v-app-bar color="#0b0c16" class="app-bar-orokin" style="z-index: 100">
-      <v-btn
-        variant="text"
-        class="app-menu-btn mr-2"
-        :aria-label="t('nav.openMenu')"
-        @click.stop="toggleDrawer"
-      >
-        <v-icon>mdi-menu</v-icon>
-        <span class="app-menu-btn__label d-none d-sm-inline">{{ t('nav.menu') }}</span>
-      </v-btn>
-      <!-- 441x57 source. `aspect-ratio` makes the browser reserve the right box
-           before the file arrives; without it the app bar reflowed on load and
-           pushed the whole page down (measured as 0.078 CLS). -->
-      <v-img
-        max-height="90%"
-        max-width="65vw"
-        contain
-        :aspect-ratio="441 / 57"
-        alt="logo warframe analytics"
-        class="logo_image"
-        position="left center"
-        src="/img/logo.webp"
-        fetchpriority="high"
-        @click="scrollTop"
-      />
-      <v-tooltip
-        text="Warframe Market Analytics"
-        location="bottom"
-        open-on-click
-      >
-        <template #activator="{ props }">
-          <button
-            v-bind="props"
-            type="button"
-            class="mobile-brand"
-            aria-label="Warframe Market Analytics"
-            @click="scrollTop"
+      <div class="app-bar-row">
+        <v-btn
+          variant="text"
+          class="app-menu-btn"
+          :aria-label="t('nav.openMenu')"
+          :aria-expanded="drawer"
+          aria-controls="site-navigation"
+          @click.stop="toggleDrawer"
+        >
+          <v-icon>mdi-menu</v-icon>
+          <span class="app-bar-label">{{ t('nav.menu') }}</span>
+        </v-btn>
+        <v-tooltip text="Warframe Market Analytics" location="bottom" open-on-click>
+          <template #activator="{ props }">
+            <button
+              v-bind="props"
+              type="button"
+              class="app-brand"
+              aria-label="Warframe Market Analytics"
+              @click="scrollTop"
+            >
+              <img src="/favicon.svg" alt="" width="34" height="34" />
+              <span class="app-brand__short">WMA</span>
+              <span class="app-brand__name">Warframe <span>Market Analytics</span></span>
+            </button>
+          </template>
+        </v-tooltip>
+        <div class="app-bar-tools">
+          <!-- Install availability is browser-only. Let its button grow into
+               the free space on the left, keeping every other action fixed. -->
+          <PwaInstall />
+          <v-btn
+            variant="text"
+            class="app-tour-btn"
+            :aria-label="t('nav.tourAria')"
+            :title="t('nav.tourAria')"
+            @click="startTour"
           >
-            <img src="/favicon.svg" alt="" aria-hidden="true" />
-            <span>WMA</span>
-          </button>
-        </template>
-      </v-tooltip>
-      <v-spacer />
-      <v-btn
-        variant="text"
-        class="app-tour-btn mr-1"
-        :aria-label="t('nav.tourAria')"
-        @click="startTour"
-      >
-        <v-icon>mdi-compass-outline</v-icon>
-        <span class="app-tour-btn__label d-none d-md-inline">{{ t('nav.tour') }}</span>
-      </v-btn>
-      <GitHubButton icon color="white" class="mr-2" :text="t('star_on_github')" :title="t('star_on_github')" />
-      <PwaInstall />
-      <AccountMenu />
-      <LanguageMenu />
+            <v-icon>mdi-compass-outline</v-icon>
+            <span class="app-bar-label">{{ t('nav.tour') }}</span>
+          </v-btn>
+          <GitHubButton
+            icon
+            variant="text"
+            class="app-github-btn"
+            :text="t('star_on_github')"
+            :title="t('star_on_github')"
+          />
+          <DonationFab />
+          <AccountMenu />
+          <LanguageMenu />
+        </div>
+      </div>
     </v-app-bar>
 
     <!-- Mobile / tablet navigation: full page list, grouped and visible at once -->
     <v-navigation-drawer
+      id="site-navigation"
       v-model="drawer"
       :temporary="!tourActive"
       color="#0a0b14"
@@ -148,9 +146,6 @@
     <!-- Browser-language suggestion (client-only, cache-safe): offers a one-tap
          switch when the visitor's browser language differs from the current one. -->
     <LocaleSuggestion />
-
-    <!-- Persistent "support the project" heart button (every page). -->
-    <DonationFab />
   </v-app>
 </template>
 
@@ -381,110 +376,131 @@ async function startTour() {
     linear-gradient(180deg, #0c0d17 0%, #080910 100%);
   min-height: 100vh;
 }
-/* The logo is a wide banner (441x57). In the flex app-bar it collapsed to ~67px
-   wide (tiny). Give it an explicit width so it renders at a legible size, and
-   keep it from being squeezed by neighbouring buttons. */
-.logo_image.v-img {
-  cursor: pointer;
-  width: 220px !important;
-  max-width: 56vw !important;
-  flex: 0 0 auto;
-}
-.mobile-brand { display: none; }
-@media (max-width: 600px) {
-  /* Keep the brand readable without letting the full-width banner crowd the
-     mobile action cluster. The compact mark spells out its meaning on focus
-     or tap through the Vuetify tooltip above. */
-  .logo_image.v-img {
-    display: none !important;
-  }
-  .mobile-brand {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    flex: 0 0 auto;
-    min-width: 44px;
-    min-height: 44px;
-    padding: 4px 6px;
-    border: 0;
-    background: transparent;
-    color: #e7cf95;
-    cursor: pointer;
-  }
-  .mobile-brand img {
-    width: 30px;
-    height: 30px;
-    display: block;
-  }
-  .mobile-brand span {
-    font-family: 'Rajdhani', sans-serif;
-    font-size: 1.2rem;
-    font-weight: 700;
-    line-height: 1;
-    letter-spacing: 0.08em;
-  }
-  .mobile-brand:focus-visible {
-    outline: 2px solid #35d6d0;
-    outline-offset: 2px;
-  }
-  /* Tighten the action cluster so the row fits even at 320px with the
-     (conditionally shown) PWA install button present. */
-  .app-bar-orokin .app-menu-btn.v-btn {
-    padding: 0 9px !important;
-    margin-right: 4px !important;
-  }
-  .app-bar-orokin .app-tour-btn.v-btn {
-    margin-right: 0 !important;
-  }
-  .app-bar-orokin .v-toolbar__content > .v-btn {
-    margin-right: 2px !important;
-  }
-  .app-bar-orokin .v-btn--icon {
-    width: 38px !important;
-    height: 38px !important;
-  }
-  .app-bar-orokin .text-center .v-btn {
-    min-width: auto !important;
-    padding: 0 6px !important;
-  }
-}
-
-/* Orokin app-bar: voidglass with a gold underline */
+/* Shared control geometry for the complete header, including the optional
+   install and account actions. Its outer edges follow the market container. */
 .app-bar-orokin.v-app-bar {
-  border-bottom: 1px solid rgba(200, 168, 92, 0.35) !important;
-  box-shadow: 0 2px 20px rgba(0, 0, 0, 0.5) !important;
+  border-bottom: 1px solid rgba(200, 168, 92, 0.3);
+  box-shadow: none;
 }
-/* Primary nav trigger — always visible, opens the grouped drawer */
-.app-menu-btn.v-btn {
-  color: #c8a85c !important;
-  font-family: 'Rajdhani', sans-serif;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  height: 40px !important;
-  padding: 0 14px !important;
-  min-width: auto !important;
-  border: 1px solid rgba(200, 168, 92, 0.4);
-  border-radius: 0 !important;
-  clip-path: polygon(7px 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%, 0 7px);
+.app-bar-row {
+  --bar-size: 44px;
+  --bar-gap: 8px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  max-width: 1680px;
+  margin-inline: auto;
+  padding-inline: 16px;
 }
-.app-menu-btn.v-btn:hover {
-  background: rgba(200, 168, 92, 0.14) !important;
+.app-bar-tools {
+  display: flex;
+  align-items: center;
+  margin-inline-start: auto;
+  gap: var(--bar-gap);
 }
-.app-menu-btn__label {
-  margin-left: 8px;
+.app-bar-row .v-btn {
+  flex: none;
+  height: var(--bar-size);
+  min-width: var(--bar-size);
+  padding-inline: 0;
+  color: #dfe3f0 !important;
+  background: rgba(25, 28, 48, 0.5);
+  border: 1px solid rgba(195, 200, 220, 0.22);
+  border-radius: 6px;
+  font: 600 1rem/1 var(--font-hud);
+  letter-spacing: 0.02em;
+  text-transform: none;
+  box-shadow: none;
+  transition: background-color 150ms, border-color 150ms;
 }
-/* Guided-tour trigger */
-.app-tour-btn.v-btn {
-  color: #35d6d0 !important;
-  font-family: 'Rajdhani', sans-serif;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  min-width: auto !important;
+.app-bar-row .v-btn--icon {
+  width: var(--bar-size);
 }
-.app-tour-btn__label {
-  margin-left: 6px;
+.app-bar-row .v-btn .v-icon {
+  font-size: 21px;
+}
+.app-bar-row .app-menu-btn,
+.app-bar-row .app-language-btn {
+  color: var(--gold-ink) !important;
+  border-color: rgba(200, 168, 92, 0.36);
+}
+.app-bar-row .app-language-btn {
+  width: 64px;
+}
+.app-bar-row .app-language-btn .v-icon {
+  font-size: 16px;
+}
+.app-bar-row .app-tour-btn .v-icon {
+  color: var(--energy);
+}
+.app-bar-row .v-btn:is(:hover, [aria-expanded="true"]) {
+  border-color: var(--orokin);
+  background: rgba(200, 168, 92, 0.11);
+  box-shadow: none;
+  transform: none;
+}
+.app-bar-row :is(.v-btn, .app-brand):focus-visible {
+  outline: 2px solid var(--energy);
+  outline-offset: 1px;
+}
+.app-brand {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: var(--gold-ink);
+  font: 700 1.2rem/1 var(--font-hud);
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+.app-brand__name {
+  display: none;
+  font: 600 1.125rem/1.2 var(--font-display);
+  letter-spacing: 0.025em;
+}
+.app-brand__name span {
+  color: var(--ink);
+}
+.app-bar-label {
+  display: none;
+  margin-inline-start: 8px;
+}
+@media (min-width: 840px) {
+  .app-brand__short { display: none; }
+  .app-brand__name { display: inline; }
+}
+@media (min-width: 960px) {
+  .app-bar-row :is(.app-menu-btn, .app-tour-btn) { padding-inline: 14px; }
+  .app-bar-label { display: inline; }
+}
+@media (max-width: 495px) {
+  /* Source is also linked in the drawer and footer. */
+  .app-bar-row .app-github-btn { display: none; }
+  .app-bar-row {
+    --bar-gap: 4px;
+    padding-inline: 10px;
+    gap: 8px;
+  }
+  .app-bar-row .app-language-btn { width: 50px; }
+  .app-brand { gap: 4px; font-size: 1.05rem; }
+  .app-brand img { width: 26px; height: 26px; }
+}
+@media (max-width: 399px) {
+  .app-bar-row { --bar-gap: 3px; padding-inline: 8px; }
+  .app-brand { letter-spacing: 0; }
+}
+@media (max-width: 389px) {
+  .app-brand img { display: none; }
+}
+@media (max-width: 359px) {
+  .app-bar-row { --bar-size: 40px; --bar-gap: 2px; gap: 5px; padding-inline: 6px; }
+  .app-bar-row .app-language-btn { width: 46px; font-size: 0.875rem; }
 }
 
 /* driver.js popover → Orokin */
@@ -572,7 +588,7 @@ body .v-app-bar.v-app-bar--fixed {
 
 @media (max-width: 768px) {
   body .v-footer {
-    padding-bottom: 80px;
+    padding-bottom: max(16px, env(safe-area-inset-bottom));
     height: auto !important;
   }
   body .v-data-table > .v-data-table__wrapper > table > tbody > tr > td,

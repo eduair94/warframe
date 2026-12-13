@@ -1,11 +1,11 @@
 <template>
-  <div>
-    <!-- Persistent heart FAB — every page gets a one-tap way to support the project. -->
+  <div class="d-inline-flex">
+    <!-- Keep support in the header so it never overlaps a market price. -->
     <v-btn
       class="don-fab"
       icon
-      size="large"
-      elevation="0"
+      variant="text"
+      :title="t('donation.fabAria')"
       :aria-label="t('donation.fabAria')"
       data-tour="donate"
       @click="onOpen"
@@ -91,7 +91,7 @@ const { t } = useI18n()
 const { trackAction } = useAnalytics()
 const open = ref(false)
 
-// The FAB rides every page, so the open is the funnel step that tells us where
+// The button appears on every page, so the open is the funnel step that tells us where
 // support intent actually comes from (`tool` is stamped on by the event layer).
 function onOpen() {
   open.value = true
@@ -100,44 +100,8 @@ function onOpen() {
 </script>
 
 <style scoped>
-/* --- Floating heart button (Orokin gold ring, void-red heart) --------------- */
-.don-fab {
-  position: fixed;
-  right: 20px;
-  bottom: 20px;
-  z-index: 90;
-  width: 54px;
-  height: 54px;
-  background: linear-gradient(160deg, #191c30, #0d0e17) !important;
-  border: 1px solid rgba(200, 168, 92, 0.55);
-  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(0, 0, 0, 0.3);
-  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
-}
-.don-fab:hover {
-  transform: translateY(-2px);
-  border-color: rgba(231, 207, 149, 0.9);
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55), 0 0 18px rgba(255, 90, 110, 0.25);
-}
-.don-fab:focus-visible {
-  outline: 2px solid #35d6d0;
-  outline-offset: 3px;
-}
 .don-fab__heart {
-  color: #ff5a6e;
-  animation: donpulse 2.4s ease-in-out infinite;
-}
-@keyframes donpulse {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.14); }
-}
-
-@media (max-width: 600px) {
-  .don-fab {
-    right: 14px;
-    bottom: 14px;
-    width: 48px;
-    height: 48px;
-  }
+  color: var(--rose);
 }
 
 /* --- Dialog card ----------------------------------------------------------- */
@@ -253,14 +217,5 @@ function onOpen() {
 }
 .don__reviews .v-icon {
   color: #e7cf95;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .don-fab__heart {
-    animation: none;
-  }
-  .don-fab {
-    transition: none;
-  }
 }
 </style>
