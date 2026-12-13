@@ -74,6 +74,12 @@
               <template v-if="mix.vaulted"><span class="rl-meta__dot"></span><span class="rl-vtag">{{ t('relicLedger.meta.partsVaulted', { n: mix.vaulted, total: relic.rewards.length }) }}</span></template>
             </div>
             <p class="rl-lede">{{ verdict.lede }}</p>
+            <MarketWatchButton
+              class="mt-3"
+              :url-name="relic.url_name"
+              :item-name="relic.relicName + ' Relic'"
+              source="relic"
+            />
           </div>
 
           <div class="rl-verdict" :class="'is-' + verdict.side">
@@ -296,7 +302,7 @@ import {
 const base = useApiBase() as string
 const route = useRoute()
 const router = useRouter()
-const { t } = useI18n()
+const { t, locale } = useI18n()
 const localePath = useLocalePath()
 const { localItemName } = useLocalizedName()
 const { itemThumb, THUMB_PLACEHOLDER } = useItemThumb()
@@ -307,22 +313,6 @@ const allSets = computed(() => items.allRelics)
 
 const relicSlug = computed(() => route.params.relic as string | undefined)
 const relicName = computed(() => prettifySlug(relicSlug.value))
-
-// Entity-specific SEO — overrides the layout's generic /relic title/description
-// + OG card. Canonical/hreflang stay centralised in the layout.
-const relicSeo = PAGE_SEO['/relic']
-useSeoPage({
-  // prettifySlug('lith_t11_relic') already yields "Lith T11 Relic" — don't append
-  // "Relic" again (that produced "Lith T11 Relic Relic").
-  title: () =>
-    relicName.value
-      ? `${relicName.value} — Rewards, Drop Odds & Platinum Value (Warframe)`
-      : relicSeo?.title ?? '',
-  description: () =>
-    relicName.value
-      ? `Every drop the ${relicName.value} yields with real drop chances, plus the expected platinum from cracking it (Intact & Radiant) versus selling it — so you can decide to open, sell, or keep.`
-      : relicSeo?.description ?? '',
-})
 
 // SSR fetch of the single relic's EV row (rewards + authoritative chances +
 // market book). Server-rendered so the numbers are in the initial HTML for SEO.
@@ -381,12 +371,32 @@ const sellNow = computed(() => relicSellNow(relic.value))
 const mix = computed(() => dropMix(relic.value))
 const farmable = computed(() => isFarmable(relic.value))
 
+// Use the same drop and odds as the visible table, independent of the visitor's
+// current refinement. The catalogue keeps its own localized title and summary.
+const localizedRelicName = computed(() => localItemName({ url_name: relicSlug.value, item_name: relicName.value }))
+const relicSeo = computed(() => {
+  const catalogue = resolveSeo('/relic', locale.value)
+  if (!relicName.value) return catalogue
+  const name = localizedRelicName.value
+  const rare = relic.value?.rewards.find((reward) => trueRarity(reward) === 'Rare')
+  const odds = ['Intact', 'Radiant'].map((tier) =>
+    `${t('relicsValue.filters.' + tier.toLowerCase())} ${RELIC_CHANCES[tier]!.Rare}%`,
+  )
+  return {
+    title: `${t('relicDetail.h1Titled', { name })} (Warframe)`,
+    description: rare
+      ? `${name} — ${t('relicLedger.rarity.rare')}: ${localItemName(rare)} (${odds.join(' · ')}). ${t('relicLedger.odds.legend')}`
+      : `${name} — ${catalogue.description}`,
+  }
+})
+useSeoPage({
+  title: () => relicSeo.value.title,
+  description: () => relicSeo.value.description,
+})
+
 useMarketItemLd({
-  name: () => (displayName.value ? `${displayName.value} Relic` : ''),
-  description: () =>
-    displayName.value
-      ? `Expected platinum payout from cracking the ${displayName.value} relic, versus selling it unopened.`
-      : '',
+  name: () => relic.value ? localizedRelicName.value : '',
+  description: () => relic.value ? relicSeo.value.description : '',
   image: () =>
     relic.value
       ? itemThumb({ urlName: relic.value.url_name, itemName: relic.value.relicName, thumb: relic.value.thumb })

@@ -1,6 +1,6 @@
 <template>
   <NuxtLayout>
-    <MarketFreshnessNotice v-if="showMarketFreshness" />
+    <MarketFreshnessNotice v-if="currentNeedsCatalogue" />
     <NuxtPage />
   </NuxtLayout>
   <!-- Global route-loading overlay (#spinner-wrapper). Shown on navigation by
@@ -125,9 +125,9 @@ useHead({
 // were paying the full download-and-revive cost for a store they never read.
 const CATALOGUE_FETCH = { retry: 2, retryDelay: 400, timeout: 25000 } as const
 const route = useRoute()
-const needsCatalogue = routeNeedsCatalogue(route.name)
-// Re-evaluate on navigation even when a previous market page filled the store.
-const showMarketFreshness = computed(() => routeNeedsCatalogue(route.name))
+const currentNeedsCatalogue = computed(() => routeNeedsCatalogue(route.name))
+// Bootstrap belongs to the initial route. Refreshes follow the current one.
+const needsCatalogue = currentNeedsCatalogue.value
 const { data } = await useAsyncData('app-items', async () => {
   if (!needsCatalogue) return null
   const list = await fetchMarketData<WarframeItem[]>(catalogueUrl, CATALOGUE_FETCH).catch(() => null)
@@ -174,31 +174,33 @@ const newestPriceAt = (list: readonly WarframeItem[]): number => {
   return newest
 }
 let refreshTimer: ReturnType<typeof setInterval> | undefined
-let lastRefreshAt = 0
+let lastRefreshAt = catalogue.length ? Date.now() : 0
+let refreshing = false
 const refreshCatalogue = (force = false) => {
+  if (!currentNeedsCatalogue.value || refreshing) return
   if (!force && Date.now() - lastRefreshAt < REFRESH_MIN_GAP_MS) return
+  refreshing = true
   lastRefreshAt = Date.now()
   fetchMarketData<WarframeItem[]>(catalogueUrl, CATALOGUE_FETCH)
     .then((list) => {
       if (list?.length) items.setItems(list)
     })
     .catch(() => {})
+    .finally(() => { refreshing = false })
 }
 const onVisibilityChange = () => {
   if (!document.hidden) refreshCatalogue()
 }
 
-// Catalogue-free routes (guides, FAQ, …) never fetched it, so the store is
-// empty. app.vue's setup runs once per hard load, so a CLIENT navigation from
-// one of those pages to a market page would otherwise land on an empty store.
-// Two safeguards: warm it in the background once the current page is idle (so
-// the click that leaves a guide already has the data), and catch the navigation
-// itself in case the warm-up hasn't landed.
+// Polling pauses on guides, FAQ, etc. Catch up on return to the market,
+// including back/forward navigation. An empty store bypasses the cooldown
+// so an earlier failed request cannot leave the next market page blank.
 watch(
   () => route.name,
-  (name) => {
+  (name, previous) => {
     if (!routeNeedsCatalogue(name)) return
     if (!items.allItems.length) refreshCatalogue(true)
+    else if (!routeNeedsCatalogue(previous)) refreshCatalogue()
     // Localized item names come from the same skipped-on-content-pages fetch.
     translations.ensureScope('items', locale.value)
   }
@@ -230,11 +232,7 @@ onMounted(() => {
     // Today this outage is silent — the page just looks empty. Report it so the
     // blank-render rate is visible instead of only showing up as bounces.
     trackAction('catalogue_empty')
-    fetchMarketData<WarframeItem[]>(catalogueUrl, CATALOGUE_FETCH)
-      .then((list) => {
-        if (list?.length) items.setItems(list)
-      })
-      .catch(() => {})
+    refreshCatalogue(true)
   } else if (needsCatalogue && Date.now() - newestPriceAt(items.allItems) > MOUNT_REFRESH_AFTER_MS) {
     refreshCatalogue(true)
   }

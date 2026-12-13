@@ -132,7 +132,7 @@ test('sitemap excludes only the 13 account routes and robots.txt permits their n
   const routeContext = { exports: {}, TOOL_ROUTES: ['/tools/best', '/tools/example'] }
   runInNewContext(compile('exports.urls = ' + urls.getText(ast)), routeContext)
   assert.deepEqual(JSON.parse(JSON.stringify(routeContext.exports.urls)),
-    ['/set', '/relic', '/tools/best', '/tools/example'].map(loc => ({ loc, _i18nTransform: true })))
+    ['/set', '/relic', '/mission', '/foundry', '/tools/best', '/tools/example'].map(loc => ({ loc, _i18nTransform: true })))
   const robots = await readFile(new URL('../public/robots.txt', import.meta.url), 'utf8')
   const disallowed = [...robots.matchAll(/^Disallow:\s*(.+)$/gm)].map(m => m[1].trim())
   assert.deepEqual(disallowed, ['/live-io/', '/*?source='])

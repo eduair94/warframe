@@ -2,15 +2,18 @@
   <div class="mt-md-4">
     <div class="my-4">
       <h1 class="visually-hidden">{{ t('home.h1') }}</h1>
-      <NuxtLink :to="localePath('/guides')" class="kc-promo an">
-        <span class="kc-promo__node"></span>
-        <div class="kc-promo__text">
-          <div class="kc-promo__eyebrow">{{ t('homePromo.eyebrow') }}</div>
-          <div class="kc-promo__title">{{ t('homePromo.title') }}</div>
-          <div class="kc-promo__sub">{{ t('homePromo.sub') }}</div>
-        </div>
-        <span class="kc-promo__cta">{{ t('homePromo.cta') }} <span class="kc-promo__arrow">→</span></span>
-      </NuxtLink>
+      <nav class="market-shortcuts" :aria-label="t('nav.heading')">
+        <NuxtLink
+          v-for="link in shortcuts"
+          :key="link.to"
+          no-prefetch
+          :to="localePath(link.to)"
+          @click="trackAction('home_shortcut', { target_route: link.to })"
+        >
+          <v-icon size="20" aria-hidden="true">{{ link.icon }}</v-icon>
+          {{ t(link.label) }}
+        </NuxtLink>
+      </nav>
       <client-only>
         <template #fallback>
           <SeoFallbackTable
@@ -72,41 +75,56 @@
             </div>
             <v-theme-provider theme="dark" with-background>
               <div class="filter-container pa-3 text-white">
-                <form
-                  id="form_warframe"
-                  class="d-flex align-center flex-wrap"
-                  @submit.prevent="onFilterSubmit"
-                >
-                  <v-text-field
-                    v-model="min_volume"
-                    type="number"
-                    class="filter-input mr-2"
-                    :label="t('home.filters.minVolume')"
+                <form id="form_warframe" class="market-search" @submit.prevent="onFilterSubmit">
+                  <v-combobox
+                    v-model="search"
+                    :label="t('home.filters.search')"
+                    class="market-search__query"
+                    :items="suggestions"
+                    prepend-inner-icon="mdi-magnify"
                     hide-details
+                    variant="outlined"
+                    :clearable="!!search"
                     density="compact"
-                  ></v-text-field>
+                  />
+                  <v-btn type="submit" color="primary">{{ t('home.filters.search') }}</v-btn>
+                  <v-btn
+                    variant="tonal"
+                    icon="mdi-restore"
+                    :title="t('home.a11y.resetFilters')"
+                    :aria-label="t('home.a11y.resetFilters')"
+                    @click="reset"
+                  />
+                </form>
+                <div class="market-filters">
                   <v-select
                     v-model="selection"
                     :label="t('home.filters.select')"
-                    class="filter-input mr-2"
                     :items="selectionOptions"
                     hide-details
                     density="compact"
                     @update:model-value="trackFilter('category', $event)"
-                  ></v-select>
-                  <v-combobox
-                    v-model="search"
-                    :label="t('home.filters.search')"
-                    class="filter-input mr-2"
-                    :items="allItems.map((el) => localItemName(el))"
+                  />
+                  <v-text-field
+                    v-model="min_volume"
+                    type="number"
+                    min="0"
+                    :label="t('home.filters.minVolume')"
                     hide-details
                     density="compact"
-                  ></v-combobox>
-                  <v-btn type="submit" color="primary" class="mr-2 my-1"> {{ t('home.filters.search') }} </v-btn>
-                  <v-btn color="primary" @click.prevent="reset" class="my-1" :aria-label="t('home.a11y.resetFilters')">
-                    <v-icon>mdi-restore</v-icon>
+                  />
+                  <v-btn
+                    v-if="watchedCount"
+                    class="watch-filter"
+                    :variant="watchedOnly ? 'flat' : 'tonal'"
+                    :aria-pressed="watchedOnly"
+                    :prepend-icon="watchedOnly ? 'mdi-star' : 'mdi-star-outline'"
+                    color="#e7cf95"
+                    @click="toggleWatched"
+                  >
+                    {{ t('portfolio.watching', { n: watchedCount }) }}
                   </v-btn>
-                </form>
+                </div>
 
                 <!-- Advanced Filters Section -->
                 <v-expansion-panels class="mt-2 mb-2" flat @update:model-value="onAdvancedToggle">
@@ -163,6 +181,10 @@
                           </v-btn>
                         </v-col>
                       </v-row>
+                      <div class="d-flex flex-wrap">
+                        <v-checkbox v-model="avgPrice" :label="t('home.options.avgPrices')" class="mr-4" hide-details />
+                        <v-checkbox v-model="multiSort" :label="t('home.options.multiSort')" hide-details />
+                      </div>
                     </v-expansion-panel-text>
                   </v-expansion-panel>
                 </v-expansion-panels>
@@ -178,19 +200,16 @@
                   </v-btn>
                 </div>
 
-                <div class="d-flex">
-                  <v-checkbox
-                    v-model="avgPrice"
-                    :label="t('home.options.avgPrices')"
-                    class="mr-4"
-                  ></v-checkbox>
-                  <v-checkbox
-                    v-model="multiSort"
-                    :label="t('home.options.multiSort')"
-                  ></v-checkbox>
-                </div>
               </div>
             </v-theme-provider>
+          </template>
+          <template #no-data>
+            <div class="py-5">
+              <p role="status" class="mb-2">{{ t('portfolio.noMatches') }}</p>
+              <v-btn variant="tonal" prepend-icon="mdi-restore" @click="reset">
+                {{ t('home.a11y.resetFilters') }}
+              </v-btn>
+            </div>
           </template>
           <template #expanded-row="{ columns, item }">
             <tr class="rank-detail-row">
@@ -305,25 +324,25 @@
                     <span class="rank-toggle__label">{{ rankToggleText(item) }}</span>
                   </v-btn>
                 </span>
-                <br />
-                <v-btn
-                  v-if="item.item_name.includes(' Set')"
-                  size="small"
-                  color="primary"
-                  class="mt-1"
-                  :to="localePath('/set/' + item.url_name)"
-                  @click="trackAction('set_page_nav', { item_name: item.item_name })"
-                  >{{ t('nav.items.setVsParts') }}</v-btn
-                >
-                <v-btn
-                  v-if="item.tags.includes('relic')"
-                  size="small"
-                  color="primary"
-                  class="mt-1"
-                  :to="localePath('/relic/' + item.url_name)"
-                  @click="trackAction('relic_page_nav', { item_name: item.item_name })"
-                  >{{ t('home.row.relicCalculator') }}</v-btn
-                >
+                <div class="item-actions">
+                  <MarketWatchButton :url-name="item.url_name" :item-name="item.item_name" source="home" />
+                  <v-btn
+                    v-if="item.item_name.endsWith(' Set')"
+                    size="small"
+                    color="primary"
+                    :to="localePath('/set/' + item.url_name)"
+                    @click="trackAction('set_page_nav', { item_name: item.item_name })"
+                    >{{ t('nav.items.setVsParts') }}</v-btn
+                  >
+                  <v-btn
+                    v-if="item.tags.includes('relic')"
+                    size="small"
+                    color="primary"
+                    :to="localePath('/relic/' + item.url_name)"
+                    @click="trackAction('relic_page_nav', { item_name: item.item_name })"
+                    >{{ t('home.row.relicCalculator') }}</v-btn
+                  >
+                </div>
               </div>
             </div>
           </template>
@@ -587,6 +606,16 @@ const { trackAction, trackDialog, trackFilter, trackMarketOpen, trackSearch, tra
 
 const items = useItemsStore()
 const allItems = computed<any[]>(() => items.allItems)
+const { watchlist } = useUserData()
+const watchedCount = computed(() => Object.keys(watchlist.value).length)
+const watchedOnly = ref(false)
+const suggestions = computed(() => allItems.value.map((item) => localItemName(item)))
+const shortcuts = [
+  { to: '/comparison', label: 'nav.items.setVsParts', icon: 'mdi-scale-balance' },
+  { to: '/relics-value', label: 'nav.items.relicValue', icon: 'mdi-diamond-stone' },
+  { to: '/guides', label: 'nav.items.knowledgeCenter', icon: 'mdi-book-open-page-variant' },
+  { to: '/portfolio', label: 'account.links.alerts', icon: 'mdi-bell-outline' },
+]
 
 // Live community-feedback thread linked from the reddit banner below.
 const redditThreadUrl =
@@ -602,6 +631,12 @@ const fallbackRows = computed(() =>
     .map((item) => ({
       key: item.url_name,
       href: 'https://warframe.market/items/' + item.url_name,
+      // Keep the same in-app destinations available before hydration.
+      detail: item.item_name.endsWith(' Set')
+        ? { href: localePath('/set/' + item.url_name), label: t('nav.items.setVsParts') }
+        : item.tags?.includes('relic')
+          ? { href: localePath('/relic/' + item.url_name), label: t('home.row.relicCalculator') }
+          : undefined,
       name: localItemName(item),
       cells: [fixPrice(item.market?.buy), fixPrice(item.market?.sell), item.market?.volume || 0],
     })),
@@ -612,7 +647,7 @@ const all_items = ref<any[]>([])
 const min_volume = ref(0)
 // Deep-linkable search (?q=…): powers the WebSite SearchAction / sitelinks
 // searchbox declared in app.vue and lets any /?q=ash+prime link land pre-filtered.
-const search = ref(typeof route.query.q === 'string' ? route.query.q : '')
+const search = ref<string | null>(typeof route.query.q === 'string' ? route.query.q : '')
 const avgPrice = ref(false)
 const selection = ref('All')
 const hasScroll = ref(false)
@@ -726,6 +761,18 @@ const ayatanHeaders = computed(() => [
   { title: t('col_volume'), key: 'volume', align: 'end' as const },
 ])
 
+// The combobox updates while typing and when a suggestion is picked. Keep
+// results current without sending keystrokes to analytics.
+watch(search, (_, __, onCleanup) => {
+  const timer = setTimeout(filter, 180)
+  onCleanup(() => clearTimeout(timer))
+})
+// Suggestions are recomputed on catalogue refresh and name translation.
+watch([selection, min_volume, suggestions], () => filter())
+watch(watchlist, () => {
+  if (!watchedCount.value) watchedOnly.value = false
+  filter()
+})
 watch(includedTags, () => filter())
 watch(excludedTags, () => filter())
 watch(tagLogic, () => filter())
@@ -894,7 +941,14 @@ function clearTags() {
   tagLogic.value = 'AND'
 }
 
+function toggleWatched() {
+  watchedOnly.value = !watchedOnly.value
+  filter()
+  trackFilter('watchlist', watchedOnly.value, { results_count: all_items.value.length })
+}
+
 function reset() {
+  watchedOnly.value = false
   trackAction('filters_reset')
   selection.value = 'All'
   search.value = ''
@@ -948,14 +1002,16 @@ function filterSelect(el: any) {
 }
 
 function filter() {
-  all_items.value = allItems.value.filter((el: any) => {
+  const term = search.value?.trim().toLowerCase() || ''
+  all_items.value = allItems.value.filter((el: any, index) => {
+    if (watchedOnly.value && !watchlist.value[el.url_name]) return false
     // Basic filters
     const basicMatch =
       el.market.volume >= min_volume.value &&
       filterSelect(el) &&
-      (!search.value ||
-        el.item_name.toLowerCase().includes(search.value.toLowerCase()) ||
-        localItemName(el).toLowerCase().includes(search.value.toLowerCase()))
+      (!term ||
+        el.item_name.toLowerCase().includes(term) ||
+        suggestions.value[index]?.toLowerCase().includes(term))
 
     if (!basicMatch) return false
 
@@ -994,9 +1050,8 @@ function onFilterSubmit() {
     has_search: !!search.value,
     results_count: all_items.value.length,
   })
-  // Only the submit carries the search term: the combobox updates its model on
-  // every blur/selection, and it does not apply the filter on its own.
-  if (search.value) {
+  // Report explicit submissions only, never keystrokes or live refreshes.
+  if (search.value?.trim()) {
     trackSearch(String(search.value), all_items.value.length, { method: 'submit' })
   }
 }
@@ -1041,14 +1096,6 @@ function onMarketLink(item: any, index?: number) {
     source: tableSource(),
   })
 }
-
-// Re-apply the active filters whenever the store catalogue refreshes (the
-// 2-min background poll / focus refetch in app.vue, or the hydration
-// self-heal). The table binds the filtered `all_items` snapshot, which would
-// otherwise stay frozen on whatever the store held at mount. Filter state
-// (search, category, tags, volume) is read live inside filter(), so the
-// user's current filtering survives each refresh untouched.
-watch(allItems, () => filter())
 
 function row_classes(item: any) {
   if (item.isInterBank) return 'bg-purple-darken-4'
@@ -1210,41 +1257,35 @@ onBeforeUnmount(() => {
 </script>
 
 <style scoped>
-/* Knowledge Center promo banner (Orokin voidglass) */
-.kc-promo {
+.market-shortcuts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  background: #101220;
+  border-block: 1px solid rgba(200, 168, 92, 0.35);
+}
+.market-shortcuts a {
   display: flex;
   align-items: center;
-  gap: 16px;
-  margin: 4px 0 20px;
-  padding: 16px 20px;
+  justify-content: center;
+  gap: 10px;
+  padding: 10px 12px;
+  min-height: 50px;
+  color: #e7cf95;
+  font: 600 1.05rem/1.15 'Rajdhani', sans-serif;
   text-decoration: none;
-  background:
-    radial-gradient(120% 140% at 0% 0%, rgba(53, 214, 208, 0.08), transparent 55%),
-    linear-gradient(180deg, #14162a 0%, #0e0f1c 100%);
-  border: 1px solid rgba(200, 168, 92, 0.28);
-  clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
-  transition: border-color 0.15s ease, transform 0.15s ease;
+  overflow-wrap: anywhere;
 }
-.kc-promo:hover { border-color: rgba(200, 168, 92, 0.6); transform: translateY(-2px); }
-.kc-promo__node { width: 11px; height: 11px; background: #c8a85c; transform: rotate(45deg); box-shadow: 0 0 10px rgba(200, 168, 92, 0.6); flex: 0 0 auto; }
-.kc-promo__text { flex: 1; min-width: 0; }
-.kc-promo__eyebrow { font-family: 'Rajdhani', sans-serif; text-transform: uppercase; letter-spacing: 0.18em; font-size: 0.66rem; color: #35d6d0; margin-bottom: 3px; }
-.kc-promo__title { font-family: 'Cinzel', serif; color: #e7cf95; font-size: 1.12rem; line-height: 1.2; }
-.kc-promo__sub { color: #b6bcd0; font-size: 0.86rem; margin-top: 3px; }
-.kc-promo__cta {
-  flex: 0 0 auto; font-family: 'Rajdhani', sans-serif; font-weight: 700; letter-spacing: 0.06em;
-  text-transform: uppercase; font-size: 0.82rem; color: #17130a; background: #c8a85c; padding: 10px 18px;
-  clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
-  white-space: nowrap;
-}
-.kc-promo:hover .kc-promo__cta { background: #e7cf95; }
-.kc-promo__arrow { margin-left: 2px; }
+.market-shortcuts a + a { border-left: 1px solid rgba(200, 168, 92, 0.18); }
+.market-shortcuts a:hover, .market-shortcuts a:focus-visible { background: #1b2131; color: #35d6d0; }
+.market-shortcuts .v-icon { color: #35d6d0; }
 @media (max-width: 700px) {
-  .kc-promo { flex-wrap: wrap; }
-  .kc-promo__cta { width: 100%; text-align: center; }
+  .market-shortcuts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .market-shortcuts a { justify-content: flex-start; gap: 7px; font-size: 0.95rem; padding: 7px 10px; }
+  .market-shortcuts a:nth-child(3) { border-left: 0; }
+  .market-shortcuts a:nth-child(n+3) { border-top: 1px solid rgba(200, 168, 92, 0.18); }
 }
 
-/* Reddit community-feedback banner — same voidglass card as the promo above,
+/* Reddit community-feedback banner — voidglass card,
    with a reddit-orange signal node so it reads as an outside voice rather
    than a second internal promo. */
 .rd-banner {
@@ -1298,11 +1339,35 @@ onBeforeUnmount(() => {
   object-fit: contain;
 }
 .filter-container {
-  background: #1f1f2f;
+  background: #14162a;
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 4px 16px;
 }
-.filter-input {
-  min-width: 200px;
-  flex: 1 1 auto;
+.filter-container > .v-expansion-panels,
+.filter-container > .bg-blue-darken-4 { grid-column: 1 / -1; }
+.market-search, .market-filters, .item-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.market-search__query { flex: 1 1 0; min-width: 0; }
+.market-search > .v-btn, .watch-filter { height: 44px; }
+.watch-filter.v-btn[aria-pressed="true"] { color: #14162a !important; }
+.market-search > .v-btn--icon { width: 44px; }
+.market-filters > .v-input { flex: 1 1 0; min-width: 0; }
+.item-actions { flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+@media (max-width: 1150px) {
+  .filter-container { grid-template-columns: minmax(0, 1fr); row-gap: 10px; }
+}
+@media (max-width: 600px) {
+  .market-search > .v-btn { padding-inline: 8px; min-width: 44px; }
+  .market-search__query :deep(.v-field__prepend-inner) { display: none; }
+  .market-filters { flex-wrap: wrap; }
+  .market-filters > .v-input { min-width: 40%; }
+  .watch-filter { width: 100%; }
+  .item-actions { justify-content: flex-end; }
 }
 .clickable-tag {
   cursor: pointer;

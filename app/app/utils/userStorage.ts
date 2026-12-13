@@ -155,7 +155,8 @@ export function emptyUserData(now = new Date().toISOString()): UserData {
 // ---------------------------------------------------------------- storage
 
 function isBrowser(): boolean {
-  return typeof window !== 'undefined' && typeof window.localStorage !== 'undefined'
+  // Accessing the localStorage getter itself can throw when storage is blocked.
+  return typeof window !== 'undefined'
 }
 
 export function readSection<T>(section: UserSection, fallback: T): T {
@@ -177,21 +178,32 @@ export function readSection<T>(section: UserSection, fallback: T): T {
  * either must refresh the other's in-memory copy and trigger a cloud sync.
  * Keeping the fan-out here means neither side has to know about the other.
  */
-type SectionListener = (section: UserSection) => void
+type SectionListener = (section: UserSection, external?: boolean) => void
 const listeners = new Set<SectionListener>()
 
 export function onSectionWrite(fn: SectionListener): () => void {
   listeners.add(fn)
-  return () => listeners.delete(fn)
+  // Other tabs don't share these module listeners. Re-read a changed
+  // watchlist, including a clear, without starting a second cloud write.
+  const onStorage = (e: StorageEvent) => {
+    if (e.key !== STORAGE_KEYS.watchlist && e.key !== null) return
+    if (e.storageArea === window.localStorage) fn('watchlist', true)
+  }
+  if (isBrowser()) window.addEventListener('storage', onStorage)
+  return () => {
+    listeners.delete(fn)
+    if (isBrowser()) window.removeEventListener('storage', onStorage)
+  }
 }
 
-export function writeSection(section: UserSection, value: unknown): void {
-  if (!isBrowser()) return
+export function writeSection(section: UserSection, value: unknown): boolean {
+  if (!isBrowser()) return false
   try {
     window.localStorage.setItem(STORAGE_KEYS[section], JSON.stringify(value))
   } catch {
-    // Storage full / unavailable (private browsing) — fail silently; the tool
-    // keeps working for this session, it just won't survive a reload.
+    // Listeners re-read storage. A failed write must not propagate stale
+    // data to the UI or enqueue it for cloud sync.
+    return false
   }
   for (const fn of listeners) {
     try {
@@ -200,6 +212,7 @@ export function writeSection(section: UserSection, value: unknown): void {
       /* a broken listener must never break a write */
     }
   }
+  return true
 }
 
 /** Reads every section into one payload (what gets merged/uploaded). */

@@ -11,8 +11,8 @@
  * anything about auth. The localStorage key is unchanged
  * (`warframe_portfolio_v1`), so existing visitors keep their watchlist.
  *
- * The exported function signatures are untouched — /portfolio, AlertCard and
- * AlertEditSheet consume them as before.
+ * All add flows are idempotent. Only an explicit remove should ever drop
+ * an existing entry and its alert settings.
  */
 
 import {
@@ -40,15 +40,15 @@ export interface AnalyticsLite {
 const NEAR_ATL_PCT = 3
 
 function isBrowser(): boolean {
-  return typeof window !== 'undefined' && typeof window.localStorage !== 'undefined'
+  return typeof window !== 'undefined'
 }
 
 function readAll(): Record<string, WatchlistEntry> {
   return readSection<Record<string, WatchlistEntry>>('watchlist', {})
 }
 
-function writeAll(entries: Record<string, WatchlistEntry>): void {
-  writeSection('watchlist', entries)
+function writeAll(entries: Record<string, WatchlistEntry>): boolean {
+  return writeSection('watchlist', entries)
 }
 
 export function getWatchlist(): WatchlistEntry[] {
@@ -59,13 +59,10 @@ export function isWatched(urlName: string): boolean {
   return !!readAll()[urlName]
 }
 
-export function toggleWatch(item: { url_name: string; item_name: string }): boolean {
+export function addToWatchlist(item: { url_name: string; item_name: string }) {
+  if (!item.url_name) return 'failed'
   const all = readAll()
-  if (all[item.url_name]) {
-    delete all[item.url_name]
-    writeAll(all)
-    return false
-  }
+  if (Object.hasOwn(all, item.url_name)) return 'existing'
   const nowIso = new Date().toISOString()
   all[item.url_name] = {
     url_name: item.url_name,
@@ -80,27 +77,30 @@ export function toggleWatch(item: { url_name: string; item_name: string }): bool
     alertAtl: false,
     notifiedAtl: false,
   }
-  writeAll(all)
-  return true
+  return writeAll(all) ? 'added' : 'failed'
 }
 
-export function removeFromWatchlist(urlName: string): void {
+export function removeFromWatchlist(urlName: string): boolean {
   const all = readAll()
+  if (!Object.hasOwn(all, urlName)) return false
   delete all[urlName]
-  writeAll(all)
+  return writeAll(all)
 }
 
-export function updateEntry(urlName: string, patch: Partial<WatchlistEntry>): void {
+export function updateEntry(urlName: string, patch: Partial<WatchlistEntry>): boolean {
   const all = readAll()
-  if (!all[urlName]) return
-  // Editing a threshold re-arms that alert so it can fire again.
-  if ('alertBelow' in patch) patch.notifiedBelow = false
-  if ('alertAbove' in patch) patch.notifiedAbove = false
-  if ('alertAtl' in patch) patch.notifiedAtl = false
+  const previous = all[urlName]
+  if (!previous) return false
+  // Re-arm only the changed threshold. Saving quantity or the other
+  // direction must not trigger a second notification at the same price.
+  const next = { ...previous, ...patch, updatedAt: new Date().toISOString() }
+  if (next.alertBelow !== previous.alertBelow) next.notifiedBelow = false
+  if (next.alertAbove !== previous.alertAbove) next.notifiedAbove = false
+  if (!!next.alertAtl !== !!previous.alertAtl) next.notifiedAtl = false
   // Stamp the edit so the cloud merge can tell this copy from a stale one on
   // another device (`addedAt` never changes, so it cannot decide that).
-  all[urlName] = { ...all[urlName], ...patch, updatedAt: new Date().toISOString() }
-  writeAll(all)
+  all[urlName] = next
+  return writeAll(all)
 }
 
 export function markNotified(

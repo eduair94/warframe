@@ -144,9 +144,9 @@ export const PAGE_SEO: Record<string, PageSeo> = {
       'Explore Warframe prime and relic drop locations on an interactive 3D star chart. Find the best node for the part or relic you need.'
   },
   '/mission': {
-    title: 'Warframe Mission Drop Guide — Farm Value, Levels & Access',
+    title: 'Warframe Mission Drops — Rewards and Platinum per Run',
     description:
-      'Every Warframe mission and activity ranked by platinum per run: full reward tables, drop chances, enemy levels, faction, Steel Path scaling and how to unlock each one.'
+      'Compare Warframe missions by estimated platinum per run. Search by node or planet, then check rewards and drop chances for each rotation.'
   },
   '/circuit': {
     title: 'Warframe Circuit & Incarnon Rotation This Week — Duviri',

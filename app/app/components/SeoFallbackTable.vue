@@ -29,6 +29,9 @@
             :target="opensNewTab(row.href) ? '_blank' : undefined"
             :rel="opensNewTab(row.href) ? 'noopener' : undefined"
           >{{ row.name }}</a>
+          <a v-if="row.detail" class="seo-fallback-detail" :href="row.detail.href">
+            {{ row.detail.label }}
+          </a>
         </td>
         <td v-for="(cell, i) in row.cells" :key="i">{{ cell }}</td>
       </tr>
@@ -47,7 +50,13 @@ defineProps<{
   caption: string
   nameLabel: string
   columns: string[]
-  rows: Array<{ key: string; href: string; name: string; cells: Array<string | number> }>
+  rows: Array<{
+    key: string
+    href: string
+    name: string
+    detail?: { href: string; label: string }
+    cells: Array<string | number>
+  }>
 }>()
 </script>
 
@@ -71,6 +80,11 @@ defineProps<{
 .seo-fallback-table th {
   color: #c8a85c;
   font-weight: 700;
+}
+.seo-fallback-table .seo-fallback-detail {
+  display: inline-block;
+  margin-inline-start: 12px;
+  color: #35d6d0;
 }
 .seo-fallback-table a {
   color: #e7cf95;

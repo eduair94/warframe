@@ -12,6 +12,7 @@ import {
   type PriceMap,
 } from './services/pushEval'
 import { parseSubscribeBody } from './services/pushValidate'
+import { TRANSLATION_LANGS } from './constants'
 
 function alert(partial: Partial<StoredAlert>): StoredAlert {
   return {
@@ -26,6 +27,34 @@ function alert(partial: Partial<StoredAlert>): StoredAlert {
     ...partial,
   }
 }
+
+describe('evaluateSubscription — notification destinations', () => {
+  it.each(['en', ...TRANSLATION_LANGS])('opens the correct market page in %s', (locale) => {
+    const alerts = [
+      alert({ below: 100 }),
+      alert({ url_name: 'lith_a1_relic', item_name: 'Lith A1 Relic', above: 4 }),
+      alert({ url_name: 'blind_rage', item_name: 'Blind Rage', atl: true }),
+    ]
+    const { pushes } = evaluateSubscription(alerts, {
+      ash_prime_set: { sell: 95 },
+      lith_a1_relic: { sell: 5 },
+      blind_rage: { pctFromAtl: 1 },
+    }, locale)
+    const prefix = locale === 'en' ? '' : '/' + locale
+    expect(pushes.map(p => p.url)).toEqual([
+      prefix + '/set/ash_prime_set',
+      prefix + '/relic/lith_a1_relic',
+      (prefix || '/') + '?q=Blind+Rage',
+    ])
+  })
+
+  it('keeps regional variants in their language and unknown locales at the English root', () => {
+    const targets = [alert({ url_name: 'silva_and_aegis', item_name: 'Silva & Aegis', above: 1 })]
+    const prices = { silva_and_aegis: { sell: 10 } }
+    expect(evaluateSubscription(targets, prices, 'pt-BR').pushes[0].url).toBe('/pt?q=Silva+%26+Aegis')
+    expect(evaluateSubscription(targets, prices, 'unknown').pushes[0].url).toBe('/?q=Silva+%26+Aegis')
+  })
+})
 
 describe('evaluateSubscription — below', () => {
   it('fires when sell <= below and not yet notified', () => {
@@ -142,6 +171,15 @@ describe('mergeAlerts', () => {
     const merged = mergeAlerts(existing, [{ url_name: 'ash_prime_set', item_name: 'Ash Prime Set', below: 80 }])
     expect(merged[0].below).toBe(80)
     expect(merged[0].notifiedBelow).toBe(false)
+  })
+
+  it('changing the sell target does not repeat a delivered buy or low alert', () => {
+    const existing = alert({
+      below: 100, above: 200, atl: true, notifiedBelow: true, notifiedAbove: true, notifiedAtl: true,
+    })
+    const merged = mergeAlerts([existing], [{ ...existing, above: 220 }])
+    expect(merged[0]).toMatchObject({ notifiedBelow: true, notifiedAbove: false, notifiedAtl: true })
+    expect(evaluateSubscription(merged, { ash_prime_set: { sell: 90, pctFromAtl: 0 } }).pushes).toEqual([])
   })
 
   it('drops alerts no longer present in the incoming list', () => {

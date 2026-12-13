@@ -5,6 +5,8 @@ import { runInNewContext } from 'node:vm'
 import { ofetch } from 'ofetch'
 import ts from 'typescript'
 import { parse } from '@vue/compiler-sfc'
+import { computed, reactive, ref, watch } from 'vue'
+import { packCatalogue, unpackCatalogue, routeNeedsCatalogue } from '../app/utils/catalogue.ts'
 import { fetchMarketData } from '../app/utils/market-fetch.ts'
 
 afterEach(() => { delete globalThis.window; delete globalThis.$fetch })
@@ -119,4 +121,108 @@ test('actual catalogue bootstrap and every analytics page loader pass revalidati
     assert.equal(requests.at(-1).cache, 'no-cache', `${path} reaches fetch with revalidation`)
   }
   assert.equal(requests.length, pages.length)
+})
+
+test('the initial market table receives maxRank, including zero, without padding unranked or breaking v1 rows', () => {
+  const base = { item_name: 'Example', tags: ['mod'], market: { sell: 5 } }
+  const packed = packCatalogue([{ ...base, maxRank: 10 }, { ...base, maxRank: 0 }, base])
+  assert.equal(packed.v, 2)
+  assert.equal(packed.rows[2].length, 17)
+  const [ranked, zero, unranked] = unpackCatalogue(JSON.parse(JSON.stringify(packed)))
+  assert.equal(ranked.maxRank, 10)
+  assert.equal(zero.maxRank, 0)
+  assert.equal(Object.hasOwn(unranked, 'maxRank'), false)
+  const old = unpackCatalogue({ v: 1, tags: packed.tags, rows: [packed.rows[0].slice(0, 17)] })
+  assert.equal(old[0].market.sell, 5)
+  assert.equal(Object.hasOwn(old[0], 'maxRank'), false)
+})
+
+// Run the app's actual setup with Vue's reactive route and controllable browser
+// events. A click and Back/Forward both change the route through the router.
+async function mountCatalogue(name, initial = []) {
+  const source = await readFile(new URL('../app/app.vue', import.meta.url), 'utf8')
+  const script = parse(source).descriptor.scriptSetup.content.replaceAll('import.meta.server', 'false')
+  const compiled = ts.transpileModule(script, {
+    compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS },
+  }).outputText
+  const route = reactive({ name })
+  const store = { allItems: [], setItems(rows) { this.allItems = rows } }
+  const pending = []
+  const actions = []
+  const scopes = []
+  const events = {}
+  let now = Date.parse('2026-01-01T00:00:00Z')
+  const document = {
+    hidden: false,
+    getElementById: () => null,
+    addEventListener: (event, fn) => { events[event] = fn },
+  }
+  await runInNewContext(`(async () => { ${compiled} })()`, {
+    exports: {}, computed, watch, document, routeNeedsCatalogue, unpackCatalogue, packCatalogue,
+    require: (id) => {
+      assert.equal(id, '~/utils/market-fetch')
+      return { fetchMarketData: () => new Promise(resolve => pending.push(resolve)) }
+    },
+    useApiBase: () => 'https://example.test', useSiteConfig: () => ({ url: 'https://example.test' }),
+    useItemsStore: () => store, useRoute: () => route, useI18n: () => ({ locale: ref('es') }),
+    useAnalytics: () => ({ trackAction: action => actions.push(action) }), useHead: () => {},
+    useTranslationsStore: () => ({ ensureScope: (...args) => scopes.push(args) }),
+    useAsyncData: () => ({ data: ref(packCatalogue(initial)) }),
+    Date: class extends Date { static now() { return now } },
+    setInterval: fn => { events.poll = fn }, onMounted: fn => fn(), onBeforeUnmount: () => {},
+  })
+  return {
+    pending, store, actions, scopes, events, document,
+    advance(ms) { now += ms },
+    async navigate(next) { route.name = next; await new Promise(setImmediate) },
+    async answer(rows) { pending.shift()(rows); await new Promise(setImmediate) },
+  }
+}
+
+test('reading a guide or tool never polls the market, and returning to prices refreshes once', async () => {
+  const f = await mountCatalogue('guides-forma___es')
+  for (const route of ['guides___es', 'faq___es', 'creators___es', 'circuit___es', 'tools-slug___es']) {
+    await f.navigate(route)
+    f.advance(120_000)
+    f.events.poll()
+    f.events.visibilitychange()
+  }
+  assert.equal(f.pending.length, 0)
+  assert.equal(f.scopes.length, 0)
+  await f.navigate('index___es')
+  assert.deepEqual(f.scopes, [['items', 'es']])
+  await f.navigate('guides___es')
+  await f.navigate('index___es')
+  assert.equal(f.pending.length, 1, 'history navigation shares the in-flight request')
+  await f.answer([{ item_name: 'Example' }])
+  assert.equal(f.store.allItems[0].item_name, 'Example')
+  await f.navigate('guides___es')
+  f.advance(120_000)
+  f.events.poll()
+  f.events.visibilitychange()
+  assert.equal(f.pending.length, 0, 'previously filled store does not resume polling on guides')
+  await f.navigate('index___es')
+  assert.equal(f.pending.length, 1, 'returning to the market catches up')
+  await f.answer([])
+  assert.equal(f.store.allItems.length, 1, 'an empty response keeps the last good data')
+  f.advance(120_000)
+  f.document.hidden = true
+  f.events.poll()
+  assert.equal(f.pending.length, 0)
+  f.document.hidden = false
+  f.events.visibilitychange()
+  assert.equal(f.pending.length, 1)
+  await f.answer([])
+})
+
+test('empty SSR catalogue recovers immediately and can retry on navigation during cooldown', async () => {
+  const f = await mountCatalogue('index___es')
+  assert.deepEqual(f.actions, ['catalogue_empty'])
+  assert.equal(f.pending.length, 1)
+  await f.answer([])
+  await f.navigate('guides-forma___es')
+  await f.navigate('index___es')
+  assert.equal(f.pending.length, 1)
+  await f.answer([{ item_name: 'Example' }])
+  assert.equal(f.store.allItems.length, 1)
 })

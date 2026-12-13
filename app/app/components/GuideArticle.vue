@@ -5,7 +5,7 @@
      directly in Google and assistants. -->
 <template>
   <div class="an ga">
-    <article class="an-console" :lang="guide.contentLanguage || locale">
+    <article class="an-console" :lang="guide.contentLanguage || locale" @click="onProseClick">
       <!-- ── Hero ─────────────────────────────────────────────────────── -->
       <header class="an-hero ga-hero">
         <div class="an-hero__text">
@@ -224,7 +224,7 @@ const rich = (input: string) => renderRich(input, (path) => localePath(path))
 // Some guide snapshots store internal card destinations in href rather than to.
 // Classify the destination itself, as the inline rich-text renderer does.
 function isInternalLink(link: GuideLink): boolean {
-  return /^\/(?!\/)/.test(link.to || link.href || '')
+  return /^\/(?![\\/])/.test(link.to || link.href || '')
 }
 
 function cardLinkProps(link: GuideLink) {
@@ -242,8 +242,7 @@ function scrollTo(id: string) {
   }
 }
 
-// ── Engagement hooks. One component renders every guide, so these four cover
-// the whole Knowledge Center. ──
+// ── Engagement hooks shared across guides. ──
 const { trackContent } = useAnalytics()
 
 /** Which section a reader jumps to — our best proxy for what they came for. */
@@ -259,14 +258,33 @@ function onFaqToggle(e: Event, index: number) {
   trackContent('faq_expand', `${props.guide.slug}#${index}`)
 }
 
-/** Where a guide sends readers next. The delegated outbound listener sees the
- *  external ones but knows neither the guide nor the internal destinations. */
-function onLinkClick(l: GuideLink, placement: 'inline' | 'related') {
-  trackContent('guide_link_click', l.label, {
-    internal: isInternalLink(l),
+/** Prose hrefs have already been localized, while card destinations usually
+ *  haven't. Group both by route without recording searches or fragments. */
+function guideTargetRoute(destination: string): string {
+  const path = destination.split(/[?#]/, 1)[0]!.replace(/\/+$/, '')
+  const prefix = '/' + locale.value
+  if (path === prefix) return '/'
+  return path.startsWith(prefix + '/') ? path.slice(prefix.length) : path || '/'
+}
+
+function onLinkClick(link: GuideLink, placement: 'inline' | 'related' | 'prose') {
+  const internal = isInternalLink(link)
+  if (!internal && placement === 'prose') return // Already covered by outbound_click.
+  trackContent('guide_link_click', link.label, {
+    internal,
     guide_slug: props.guide.slug,
     placement,
+    ...(internal ? { target_route: guideTargetRoute((link.to || link.href)!) } : {}),
   })
+}
+
+// Only links from renderRich use ga-inline. Cards, sources and the table of
+// contents have their own handlers and must never produce a second hit here.
+function onProseClick(event: MouseEvent) {
+  const anchor = (event.target as Element | null)?.closest?.('a.ga-inline[href]')
+  if (!anchor) return
+  const href = anchor.getAttribute('href')
+  if (href) onLinkClick({ href, label: anchor.textContent?.trim() || props.guide.slug }, 'prose')
 }
 
 // ── Structured data: FAQPage + Article. Huge for the "answer questions"

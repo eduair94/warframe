@@ -15,6 +15,7 @@
  * ever. `mergeAlerts` additionally re-arms when the user changes a threshold.
  */
 import { buildPushMessage } from './pushMessages'
+import { sanitizeLocale } from './userValidate'
 
 export const NEAR_ATL_PCT = 3
 
@@ -60,11 +61,24 @@ export interface EvalResult {
   alerts: StoredAlert[]
 }
 
+// Mirror marketDestination in app/app/utils/marketWatch.ts. Only sets and
+// relics have a detail route. Search matches the English name in every locale.
+function pushDestination(alert: StoredAlert, prefix: string): string {
+  const slug = alert.url_name
+  if (/^[a-z0-9_-]+_set$/.test(slug)) return `${prefix}/set/${slug}`
+  if (/^[a-z0-9_-]+_relic$/.test(slug)) return `${prefix}/relic/${slug}`
+  return `${prefix || '/'}?${new URLSearchParams({ q: alert.item_name })}`
+}
+
 /**
  * Evaluate one subscription's alerts against the latest prices. Returns the
  * notifications to send plus the updated alert state. Does not mutate `alerts`.
  */
 export function evaluateSubscription(alerts: StoredAlert[], priceMap: PriceMap, locale = 'en'): EvalResult {
+  // Nuxt prefixes every language except English. Accept region codes like
+  // pt-BR while retaining the two distinct Chinese scripts (zh-hans/zh-hant).
+  const language = sanitizeLocale((locale || 'en').replace(/-[a-z]{2}$/i, ''))
+  const prefix = language === 'en' ? '' : `/${language}`
   const next = alerts.map((a) => ({ ...a }))
   const pushes: PushPayload[] = []
   let changed = false
@@ -72,13 +86,13 @@ export function evaluateSubscription(alerts: StoredAlert[], priceMap: PriceMap, 
   for (const a of next) {
     const p = priceMap[a.url_name]
     if (!p) continue
-    const url = `/set/${a.url_name}`
+    const url = pushDestination(a, prefix)
     const sell = typeof p.sell === 'number' ? p.sell : null
 
     // --- below ---
     if (a.below != null && sell != null) {
       if (sell <= a.below && !a.notifiedBelow) {
-        const m = buildPushMessage('below', { item: a.item_name, price: sell, target: a.below }, locale)
+        const m = buildPushMessage('below', { item: a.item_name, price: sell, target: a.below }, language)
         pushes.push({ ...m, url, tag: `${a.url_name}-below` })
         a.notifiedBelow = true
         changed = true
@@ -91,7 +105,7 @@ export function evaluateSubscription(alerts: StoredAlert[], priceMap: PriceMap, 
     // --- above ---
     if (a.above != null && sell != null) {
       if (sell >= a.above && !a.notifiedAbove) {
-        const m = buildPushMessage('above', { item: a.item_name, price: sell, target: a.above }, locale)
+        const m = buildPushMessage('above', { item: a.item_name, price: sell, target: a.above }, language)
         pushes.push({ ...m, url, tag: `${a.url_name}-above` })
         a.notifiedAbove = true
         changed = true
@@ -104,7 +118,7 @@ export function evaluateSubscription(alerts: StoredAlert[], priceMap: PriceMap, 
     // --- all-time low ---
     if (a.atl && typeof p.pctFromAtl === 'number') {
       if (p.pctFromAtl <= NEAR_ATL_PCT && !a.notifiedAtl) {
-        const m = buildPushMessage('atl', { item: a.item_name, atl: typeof p.atl === 'number' ? Math.round(p.atl) : null }, locale)
+        const m = buildPushMessage('atl', { item: a.item_name, atl: typeof p.atl === 'number' ? Math.round(p.atl) : null }, language)
         pushes.push({ ...m, url, tag: `${a.url_name}-atl` })
         a.notifiedAtl = true
         changed = true
@@ -130,16 +144,15 @@ export function mergeAlerts(existing: StoredAlert[], incoming: IncomingAlert[]):
     const above = inc.above ?? null
     const atl = !!inc.atl
     const prev = byUrl.get(inc.url_name)
-    const same = !!prev && prev.below === below && prev.above === above && prev.atl === atl
     return {
       url_name: inc.url_name,
       item_name: inc.item_name,
       below,
       above,
       atl,
-      notifiedBelow: same ? prev!.notifiedBelow : false,
-      notifiedAbove: same ? prev!.notifiedAbove : false,
-      notifiedAtl: same ? prev!.notifiedAtl : false,
+      notifiedBelow: prev && prev.below === below ? prev.notifiedBelow : false,
+      notifiedAbove: prev && prev.above === above ? prev.notifiedAbove : false,
+      notifiedAtl: prev && prev.atl === atl ? prev.notifiedAtl : false,
     }
   })
 }

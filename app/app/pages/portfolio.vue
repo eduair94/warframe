@@ -104,19 +104,21 @@
       </v-row>
     </template>
 
+    <v-snackbar v-model="saveFailed" color="error">{{ t('account.sync.error') }}</v-snackbar>
     <AlertEditSheet v-model="sheetOpen" :entry="activeEntry" @save="saveAlert" @delete="removeFromSheet" />
   </div>
 </template>
 
 <script setup lang="ts">
 import { fetchMarketData } from '~/utils/market-fetch'
-import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { alertChange, hasAlert } from '~/utils/marketWatch'
 import {
   checkAlerts,
   getWatchlist,
   removeFromWatchlist,
   requestNotificationPermission,
-  toggleWatch,
+  addToWatchlist,
   updateEntry,
   type WatchlistEntry,
 } from '../services/portfolio'
@@ -136,8 +138,11 @@ const base = useApiBase()
 
 // Long-history analytics (atl / pctFromAtl / spark) power the all-time-low alert
 // and the sheet's price context - a signal warframe.market's 90-day chart lacks.
-const { data } = await useAsyncData('portfolio-market-analytics', () =>
+// The saved list and editor are local. Don't hold navigation or SSR open
+// while the optional, catalogue-wide price history downloads.
+const { data, execute: loadHistory, status: historyState } = await useAsyncData('portfolio-market-analytics', () =>
   fetchMarketData<any>(`${base}/market_analytics`).catch(() => null),
+  { server: false, immediate: false },
 )
 const analytics = computed<any[]>(() => (data.value && data.value.items) || [])
 
@@ -148,7 +153,9 @@ const watchlist = ref<WatchlistEntry[]>([])
 const pickerModel = ref<any>(null)
 const category = ref('All')
 const sheetOpen = ref(false)
-const activeEntry = ref<any>(null)
+const activeUrl = ref('')
+const saveFailed = ref(false)
+let disposed = false
 const notificationPermission = ref<string>('default')
 // When true, the server delivers alerts (even tab-closed) — so the client-side
 // foreground checks below are suppressed to avoid double-notifying.
@@ -209,6 +216,7 @@ const enrichedWatchlist = computed(() =>
     }
   }),
 )
+const activeEntry = computed(() => enrichedWatchlist.value.find((e) => e.url_name === activeUrl.value) ?? null)
 const totalValue = computed<number>(() =>
   enrichedWatchlist.value.reduce((sum, e) => sum + (e.value || 0), 0),
 )
@@ -221,25 +229,25 @@ let offSectionWrite: (() => void) | null = null
 
 function refresh() {
   watchlist.value = getWatchlist()
+  if (watchlist.value.length && historyState.value === 'idle') void loadHistory()
   subscribeWatchlistLive()
-  // Keep the open sheet's entry in sync after a save/refresh.
-  if (activeEntry.value) {
-    activeEntry.value = enrichedWatchlist.value.find((e) => e.url_name === activeEntry.value.url_name) || activeEntry.value
-  }
+  if (!activeEntry.value) sheetOpen.value = false
 }
 
 // Adding from the typeahead immediately opens the editor with the item
 // pre-selected (contextual creation, à la Coinbase/Robinhood/Yahoo).
 function onPick(picked: any) {
   if (!picked || !picked.url_name) return
-  const exists = watchlist.value.some((w) => w.url_name === picked.url_name)
-  if (!exists) {
-    toggleWatch({ url_name: picked.url_name, item_name: picked.item_name })
-    // Only a brand-new row counts as an add — re-picking a watched item just
-    // reopens its editor.
-    trackWatchlist('add', picked.item_name, { category: category.value })
+  const result = addToWatchlist(picked)
+  if (result === 'failed') {
+    saveFailed.value = true
+    return
   }
-  refresh()
+  if (result === 'added') {
+    trackWatchlist('add', picked.item_name, { category: category.value, source: 'portfolio' })
+  } else {
+    refresh()
+  }
   const entry = enrichedWatchlist.value.find((e) => e.url_name === picked.url_name)
   if (entry) openEdit(entry)
   // Reset the field so the same item can be re-picked later.
@@ -249,7 +257,7 @@ function onPick(picked: any) {
 // Build the server payload from the local watchlist (only rows that arm something).
 function alertsPayload() {
   return watchlist.value
-    .filter((w) => w.alertBelow != null || w.alertAbove != null || w.alertAtl)
+    .filter(hasAlert)
     .map((w) => ({
       url_name: w.url_name,
       item_name: w.item_name,
@@ -265,7 +273,7 @@ function syncPush() {
 }
 
 function openEdit(entry: any) {
-  activeEntry.value = entry
+  activeUrl.value = entry.url_name
   sheetOpen.value = true
 }
 
@@ -277,34 +285,39 @@ function saveAlert(patch: {
   ownedQty: number
 }) {
   const prev = watchlist.value.find((w) => w.url_name === patch.url_name)
-  const wasArmed = !!prev && (prev.alertBelow != null || prev.alertAbove != null || !!prev.alertAtl)
-  updateEntry(patch.url_name, {
+  if (!prev) return
+  const change = alertChange(prev, patch)
+  const saved = updateEntry(patch.url_name, {
     alertBelow: patch.alertBelow,
     alertAbove: patch.alertAbove,
     alertAtl: patch.alertAtl,
     ownedQty: patch.ownedQty,
   })
-  refresh()
-  runAlertCheck()
-  syncPush()
-  trackAlert(wasArmed ? 'update' : 'create', {
+  if (!saved) {
+    saveFailed.value = true
+    return
+  }
+  if (!change) return
+  trackAlert(change, {
+    item_name: prev.item_name,
     has_below: patch.alertBelow != null,
     has_above: patch.alertAbove != null,
     has_atl: patch.alertAtl,
     target: patch.alertBelow ?? patch.alertAbove ?? undefined,
   })
+  runAlertCheck()
+  syncPush()
 }
 
 function removeItem(urlName: string, source: 'card' | 'sheet' = 'card') {
   const entry = watchlist.value.find((w) => w.url_name === urlName)
-  const wasArmed = !!entry && (entry.alertBelow != null || entry.alertAbove != null || !!entry.alertAtl)
-  removeFromWatchlist(urlName)
-  if (activeEntry.value?.url_name === urlName) sheetOpen.value = false
-  refresh()
+  if (!entry || !removeFromWatchlist(urlName)) {
+    saveFailed.value = true
+    return
+  }
   syncPush()
-  trackWatchlist('remove', entry?.item_name || urlName, { source })
-  // Dropping a row that had a threshold armed is also the only way to delete an alert.
-  if (wasArmed) trackAlert('delete', { source })
+  trackWatchlist('remove', entry.item_name, { source })
+  if (hasAlert(entry)) trackAlert('delete', { source, item_name: entry.item_name })
 }
 // The card's ✕ and the sheet's Remove land on the same handler; the sheet passes
 // its own source so the funnel can tell the two surfaces apart.
@@ -423,9 +436,26 @@ onMounted(async () => {
     notificationPermission.value = 'unsupported'
   }
 
+  // Resolve the saved item before push setup. A service worker may never
+  // become ready (e.g. in private browsing). Never auto-run a tour over it.
+  const deep = route.query.alert
+  const slug = Array.isArray(deep) ? deep[0] : deep
+  if (slug) {
+    const openTarget = () => {
+      const entry = enrichedWatchlist.value.find((e) => e.url_name === slug)
+      trackAction('alert_deeplink', { found: !!entry })
+      if (entry) openEdit(entry)
+    }
+    if (allItems.value.length) openTarget()
+    else watch(() => allItems.value.length > 0, openTarget, { once: true })
+  } else if (!watchlist.value.length) {
+    maybeAutoStart()
+  }
+
   // If this browser already has a live push subscription, the server delivers
   // alerts (even tab-closed): mark push active and re-sync the current list.
   await push.refreshState()
+  if (disposed) return
   if (push.subscribed.value && push.serverEnabled.value) {
     pushActive.value = true
     notificationPermission.value = 'granted'
@@ -435,19 +465,9 @@ onMounted(async () => {
     runAlertCheck()
     alertInterval = setInterval(() => runAlertCheck(), 60000)
   }
-
-  // Deep-link seam: /portfolio?alert=<url_name> adds & opens that item's editor,
-  // so other pages can later drop a contextual "bell" that lands here.
-  const deep = route.query.alert
-  const deepUrl = Array.isArray(deep) ? deep[0] : deep
-  if (deepUrl) {
-    const it = itemsByUrlName.value[deepUrl as string]
-    trackAction('alert_deeplink', { found: !!it })
-    if (it) onPick({ url_name: it.url_name, item_name: it.item_name })
-  }
-  maybeAutoStart()
 })
 onBeforeUnmount(() => {
+  disposed = true
   if (offSectionWrite) offSectionWrite()
   if (alertInterval) clearInterval(alertInterval)
   for (const [, off] of liveUnsubs) off()

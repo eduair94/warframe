@@ -471,7 +471,7 @@ export default defineNuxtConfig({
     exclude: ['/account', ...NON_DEFAULT_LOCALES.map((code) => `/${code}/account`)],
     // Optional catch-all pages do not expose their bare catalogue routes to
     // automatic page discovery, even though their individual items are listed.
-    urls: ['/set', '/relic', ...TOOL_ROUTES].map((loc) => ({ loc, _i18nTransform: true })),
+    urls: ['/set', '/relic', '/mission', '/foundry', ...TOOL_ROUTES].map((loc) => ({ loc, _i18nTransform: true })),
     sources: ['/api/__sitemap__/urls']
   },
 

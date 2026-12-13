@@ -9,7 +9,7 @@
         cover
       />
       <div class="alert-card__id">
-        <nuxt-link :to="'/set/' + entry.url_name" class="alert-card__name">{{ entry.name }}</nuxt-link>
+        <nuxt-link :to="localePath(marketDestination(entry))" class="alert-card__name" no-prefetch>{{ entry.name }}</nuxt-link>
         <div class="alert-card__price">
           <span v-if="entry.currentSell != null">{{ entry.currentSell }}p</span>
           <span v-else class="text-medium-emphasis">{{ t('portfolio.card.noPrice') }}</span>
@@ -60,6 +60,7 @@
 
 <script setup lang="ts">
 import { computed } from 'vue'
+import { hasAlert, marketDestination } from '~/utils/marketWatch'
 
 interface AlertEntry {
   url_name: string
@@ -78,11 +79,10 @@ const props = defineProps<{ entry: AlertEntry }>()
 const emit = defineEmits<{ edit: [AlertEntry]; delete: [string] }>()
 
 const { t } = useI18n()
+const localePath = useLocalePath()
 const { itemThumb } = useItemThumb()
 
-const hasCondition = computed(
-  () => props.entry.alertBelow != null || props.entry.alertAbove != null || !!props.entry.alertAtl,
-)
+const hasCondition = computed(() => hasAlert(props.entry))
 // "At its low right now" — same 3% threshold the alert engine uses.
 const atLow = computed(() => props.entry.pctFromAtl != null && props.entry.pctFromAtl <= 3)
 </script>

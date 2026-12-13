@@ -28,30 +28,29 @@
           </div>
         </header>
 
-        <!-- Node facts -->
-        <div class="an-stats">
+        <!-- Missing metadata doesn't imply the mission has no Star Chart node. -->
+        <div v-if="detail.node" class="an-stats">
           <div class="an-stat">
-            <div class="an-stat__num">{{ detail.node ? detail.node.faction : '—' }}</div>
+            <div class="an-stat__num">{{ detail.node.faction }}</div>
             <div class="an-stat__lbl">{{ t('mission.faction') }}</div>
           </div>
           <div class="an-stat">
-            <div class="an-stat__num">{{ detail.node ? detail.node.missionType : '—' }}</div>
+            <div class="an-stat__num">{{ detail.node.missionType }}</div>
             <div class="an-stat__lbl">{{ t('mission.missionType') }}</div>
           </div>
           <div class="an-stat">
             <div class="an-stat__num is-alt">
-              {{ detail.node ? detail.node.minLevel + '–' + detail.node.maxLevel : '—' }}
+              {{ detail.node.minLevel }}–{{ detail.node.maxLevel }}
             </div>
             <div class="an-stat__lbl">{{ t('mission.enemyLevel') }}</div>
           </div>
-          <div class="an-stat" v-if="detail.node">
+          <div class="an-stat">
             <div class="an-stat__num is-gold">
               {{ detail.node.steelPath.minLevel }}–{{ detail.node.steelPath.maxLevel }}
             </div>
             <div class="an-stat__lbl">{{ t('mission.steelPath') }}</div>
           </div>
         </div>
-        <p v-if="!detail.node" class="ms-activity">{{ t('mission.activity') }}</p>
 
         <!-- Rewards -->
         <section class="ms-rewards">
@@ -84,6 +83,7 @@
         </section>
 
         <footer class="ms-foot">
+          <nuxt-link :to="localePath('/mission')" class="ms-link">← {{ missionHub.title }}</nuxt-link>
           <a v-if="wikiHref" :href="wikiHref" target="_blank" rel="noopener noreferrer" class="ms-foot__wiki">{{ t('mission.wiki') }} ↗</a>
         </footer>
       </div>
@@ -100,7 +100,7 @@
           </div>
         </header>
         <div class="an-filters"><div class="an-filters__row">
-          <input v-model="q" class="an-search an-field" :placeholder="t('mission.searchPlaceholder')" />
+          <input v-model="q" type="search" class="an-search an-field" :aria-label="t('mission.searchPlaceholder')" :placeholder="t('mission.searchPlaceholder')" />
         </div></div>
         <div class="an-tablewrap">
           <table class="an-table">
@@ -108,8 +108,8 @@
               <th class="col-name">{{ t('mission.col.node') }}</th>
               <th>{{ t('mission.col.planet') }}</th>
               <th>{{ t('mission.col.type') }}</th>
-              <th>{{ t('mission.col.faction') }}</th>
-              <th>{{ t('mission.col.level') }}</th>
+              <th v-if="hasFaction">{{ t('mission.col.faction') }}</th>
+              <th v-if="hasLevels">{{ t('mission.col.level') }}</th>
               <th class="an-num">{{ t('mission.col.value') }}</th>
             </tr></thead>
             <tbody>
@@ -117,8 +117,8 @@
                 <td><nuxt-link :to="localePath('/mission/' + row.slug)" class="ms-link">{{ row.location }}</nuxt-link></td>
                 <td>{{ row.planet }}</td>
                 <td>{{ row.missionType || (row.gameMode !== 'Normal' ? row.gameMode : '—') }}</td>
-                <td>{{ row.faction || '—' }}</td>
-                <td>{{ row.minLevel != null ? row.minLevel + '–' + row.maxLevel : '—' }}</td>
+                <td v-if="hasFaction">{{ row.faction || '—' }}</td>
+                <td v-if="hasLevels">{{ row.minLevel != null ? row.minLevel + '–' + row.maxLevel : '—' }}</td>
                 <td class="an-num an-strong">{{ fmtPlat(row.bestValue) }}p</td>
               </tr>
             </tbody>
@@ -144,7 +144,7 @@ interface Detail {
 }
 interface ListRow { slug: string; planet: string; location: string; gameMode: string; faction: string | null; missionType: string | null; minLevel: number | null; maxLevel: number | null; bestValue: number; indexable: boolean }
 
-const { t } = useI18n()
+const { t, locale } = useI18n()
 const route = useRoute()
 const localePath = useLocalePath()
 const base = useApiBase() as string
@@ -153,19 +153,22 @@ const { itemThumb } = useItemThumb()
 
 const slug = computed(() => route.params.slug as string | undefined)
 
-// Hub list
+// The optional slug shares a page component. A deep link starts with no hub
+// rows, so fetch them when returning to the catalogue, not between details.
 const { data: listData } = await useAsyncData('missions', async () => {
   if (slug.value) return { rows: [] }
   const r = await fetchMarketData<any>(`${base}/missions`)
   return r && Array.isArray(r.rows) ? r : { rows: [] }
-})
+}, { watch: [() => !slug.value] })
 const rows = computed<ListRow[]>(() => listData.value?.rows ?? [])
+const hasFaction = computed(() => rows.value.some(row => row.faction))
+const hasLevels = computed(() => rows.value.some(row => row.minLevel != null && row.maxLevel != null))
 const q = ref('')
 const filteredRows = computed(() => {
   const s = q.value.trim().toLowerCase()
   if (!s) return rows.value
   return rows.value.filter((r) =>
-    (r.location + ' ' + r.planet + ' ' + (r.missionType || '') + ' ' + (r.faction || '')).toLowerCase().includes(s),
+    [r.location, r.planet, r.missionType, r.gameMode, r.faction].join(' ').toLowerCase().includes(s),
   )
 })
 
@@ -201,16 +204,33 @@ const shouldIndex = computed(
 )
 
 // SEO: runtime title from the node; robots noindex for thin activity pages.
-const missionSeo = PAGE_SEO['/mission']
+const missionHub = computed(() => resolveSeo('/mission', locale.value))
+const missionSeo = computed(() => {
+  const mission = detail.value
+  if (!slug.value || !mission) return missionHub.value
+  const { location, planet, node, rotations } = mission
+  const name = `${location} (${planet})`
+  const facts = node
+    ? [node.missionType, node.faction, `${node.minLevel}–${node.maxLevel}`, `Steel Path ${node.steelPath.minLevel}–${node.steelPath.maxLevel}`]
+    : [mission.gameMode]
+  // Show a sample from the actual table. Keep the rotation beside its drop
+  // chance so the snippet never reads as an unconditional chance per run.
+  const rotation = rotations.find((row) => row.rewards.length)
+  if (rotation) {
+    const rewards = rotation.rewards.slice(0, 2).map((reward) =>
+      `${localName('items', reward.url_name, reward.itemName)} (${fmtChance(reward.chance)}%)`,
+    )
+    const label = [t('relicsValue.dialog.footer.dropTable'), rotation.rotation].filter(Boolean).join(' ')
+    facts.push(`${label}: ${rewards.join(', ')}`)
+  }
+  return {
+    title: `${name} — ${t('relicsValue.dialog.footer.dropTable')} | Warframe`,
+    description: `${name} — ${facts.filter(Boolean).join(' · ')}`,
+  }
+})
 useSeoPage({
-  title: () =>
-    slug.value && detail.value
-      ? `${detail.value.location} (${detail.value.planet}) — Drops, Enemy Levels & Access | Warframe`
-      : missionSeo?.title ?? '',
-  description: () =>
-    slug.value && detail.value
-      ? `Where ${detail.value.location} sits on the Warframe star chart: full reward table with platinum value, enemy levels, faction, Steel Path scaling and how to unlock it.`
-      : missionSeo?.description ?? '',
+  title: () => missionSeo.value.title,
+  description: () => missionSeo.value.description,
 })
 useHead(() => (shouldIndex.value ? {} : { meta: [{ name: 'robots', content: 'noindex' }] }))
 
@@ -241,7 +261,6 @@ onMounted(() => {
 <style scoped>
 .ms-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 .ms-badge { display: inline-block; padding: 1px 8px; margin-right: 8px; border-radius: 4px; background: var(--orokin-dim); color: var(--gold-ink); font-family: var(--font-hud); font-size: 0.8rem; }
-.ms-activity { color: var(--ink-dim); font-style: italic; margin: 4px 0 0; }
 .ms-h3 { font-family: var(--font-display); color: var(--gold-ink); font-size: 1.1rem; margin: 24px 0 12px; }
 .ms-rot__lbl { color: var(--energy); font-family: var(--font-hud); font-size: 0.85rem; margin: 12px 0 6px; }
 .ms-list { list-style: none; margin: 0; padding: 0; }
@@ -255,7 +274,7 @@ onMounted(() => {
 .ms-note__tips { color: var(--ink-dim); }
 .ms-note__rel { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 12px; }
 .ms-note__rel-lbl { color: var(--ink-dim); font-family: var(--font-hud); font-size: 0.85rem; }
-.ms-foot { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--orokin-line); }
+.ms-foot { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--orokin-line); }
 .ms-foot__wiki { color: var(--energy); text-decoration: none; font-family: var(--font-hud); }
 .ms-link, .ms-link:visited { color: var(--gold-ink); text-decoration: none; }
 .ms-link:hover { color: var(--energy-hi, #7af0ea); }

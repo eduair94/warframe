@@ -51,14 +51,18 @@ for (const locale of locales) {
 test('homepage SSR rows use localized display names while preserving market identifiers and ordering', () => {
   const allItems = vue.ref(fixtures.map((item, index) => ({ ...item, market: { volume: index, buy: 10, sell: 12 } })))
   const language = vue.ref('es')
-  const scope = { exports: {}, computed: vue.computed, allItems, fixPrice: String, localItemName: item => language.value + ':' + item.item_name }
+  const scope = { exports: {}, computed: vue.computed, allItems, fixPrice: String, t: key => key, localePath: p => '/' + language.value + p, localItemName: item => language.value + ':' + item.item_name }
   runInNewContext(compile(declarations(page.scriptSetup.content, ['fallbackRows']) + '\nexports.rows = fallbackRows;'), scope)
   const rows = scope.exports.rows
   assert.equal(rows.value[0].name, 'es:' + fixtures[2].item_name)
   assert.equal(rows.value[0].href, 'https://warframe.market/items/' + fixtures[2].url_name)
   assert.equal(rows.value[0].key, fixtures[2].url_name)
+  assert.equal(rows.value[0].detail, undefined)
+  assert.equal(rows.value[1].detail.href, '/es/relic/lith_c7_relic')
+  assert.equal(rows.value[2].detail.href, '/es/set/nami_skyla_prime_set')
   assert.equal(allItems.value[0].url_name, fixtures[0].url_name)
   language.value = 'ja'
+  assert.equal(rows.value[1].detail.href, '/ja/relic/lith_c7_relic')
   assert.equal(rows.value[0].name, 'ja:' + fixtures[2].item_name)
   allItems.value = []
   assert.equal(rows.value.length, 0)

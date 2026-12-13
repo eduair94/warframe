@@ -66,14 +66,14 @@ all 30+ pages instead of one event name per page.
 | `dialog_open` | `dialog`, `item_name` | drop locations, order book, relic details, price history, guide |
 | **`market_open`** | `item_name`, `source`, `position` | **primary conversion** — user leaves for warframe.market |
 | **`trade_message_copy`** | `item_name`, `side`, `price` | in-game whisper copied = intent to trade |
-| `watchlist_add` / `watchlist_remove` | `item_name`, `category` | portfolio retention |
+| `watchlist_add` / `watchlist_remove` | `item_name`, `source`, `category` | successful local additions and removals |
 | `alert_create` / `alert_update` / `alert_delete` / `alert_fire` | `target`, `direction`, `item_name` | price-alert funnel |
 | `push_subscribe` / `push_unsubscribe` / `push_denied` / `push_error` | `result` | Web Push opt-in funnel |
 | `pwa_prompt` / `pwa_accepted` / `pwa_dismissed` / `pwa_ios_hint` | `platform` | install funnel |
 | `tour_start` / `tour_complete` / `tour_skip` | `tour`, `trigger` | driver.js onboarding |
 | `share` | `method` | social/share links |
 | `locale_change` | `locale_from`, `locale_to` | which translations actually get used |
-| `content_engage` | `action`, `content_id` | guides, FAQ, videos, creators, tool directory |
+| `content_engage` | `action`, `content_id`, `guide_slug`, `target_route`, `placement` | guides, FAQ, videos, creators, tool directory |
 
 Note: `market_open` and `outbound_click` both fire for a warframe.market link. That is deliberate —
 `outbound_click` gives site-wide outbound volume, `market_open` adds the item/source/position context the
@@ -85,7 +85,8 @@ Custom parameters are **not** reportable until registered as custom dimensions
 (Admin → Custom definitions → Create custom dimension, scope = Event):
 
 `tool`, `item_name`, `source`, `filter_name`, `filter_value`, `sort_by`, `action`, `dialog`, `calc_kind`,
-`position`, `side`, `result`, `metric_name`, `metric_rating`, `link_target`, `content_id`, `locale_to`.
+`position`, `side`, `result`, `metric_name`, `metric_rating`, `link_target`, `content_id`, `locale_to`,
+`guide_slug`, `target_route`, `placement`.
 
 User-scoped dimensions: `app_locale`, `display_mode`, `viewport_class`.
 
@@ -95,6 +96,23 @@ Suggested key events (conversions): `market_open`, `trade_message_copy`, `watchl
 GA4 limits enforced in `useAnalytics.ts`: event name ≤40 chars, param name ≤40, param value ≤100 chars,
 ≤25 params per event; empty/NaN values are dropped, numbers rounded to 2 decimals
 (3 decimals for `metric_value` and `metric_delta`).
+
+## Market discovery and repeat visits
+
+- `tool_action` with `action=home_shortcut` identifies the chosen tool via `target_route`.
+  Guide links use `content_engage` with `action=guide_link_click`, the guide slug, and
+  `placement=inline|related|prose`. Internal destinations omit locale, query and fragment.
+  Count a click separately from the next page view. Prose coverage starts with this release.
+- `watchlist_add` identifies a first successful save per item via `source=home|set|relic|portfolio`.
+  A second click on a saved item emits `tool_action` with `action=watchlist_alert_open`.
+  The destination emits `alert_deeplink` as an action with a boolean `found`.
+- `alert_create` is the first armed condition. Changing conditions emits `alert_update`.
+  Removing the last condition or deleting an armed item emits `alert_delete`.
+  Quantity edits and unchanged saves are excluded. Compare pre-release counts cautiously.
+- `filter_apply` with `filter_name=watchlist` and `filter_value=true` measures intentional
+  reuse of the saved list. The market search event counts submissions only.
+
+See [the growth audit](market-growth-audit.md) for the retention cohort and comparison windows.
 
 ## Adding an event
 

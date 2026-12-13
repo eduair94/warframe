@@ -1,4 +1,6 @@
 import { computed, ref, watch } from 'vue'
+import { replayWatchlistEdits } from '../utils/marketWatch'
+import { addToWatchlist } from '../services/portfolio'
 import {
   emptyFoundryData,
   emptyUserData,
@@ -204,10 +206,10 @@ export function useUserData() {
     // The legacy portfolio service writes the watchlist directly; mirror those
     // writes back into the reactive copy (and into the cloud) instead of
     // letting the two drift apart.
-    onSectionWrite((section) => {
+    onSectionWrite((section, external) => {
       if (writingLocally) return
       loadSection(section)
-      queueSync(section)
+      if (!external) queueSync(section)
     })
   }
 
@@ -232,7 +234,9 @@ export function useUserData() {
       foreign || isEmptyUserData(local)
         ? await api.me(locale.value)
         : await api.merge(local, locale.value)
-    if (!account) {
+    if (!auth.signedIn || auth.profile?.uid !== uid || mergedForUid !== uid) return
+    const currentOwner = readOwnerUid()
+    if (!account || (currentOwner && currentOwner !== uid && currentOwner !== owner)) {
       // Leave the account UNARMED and clear the stamp, so a later syncNow() or
       // the next page load retries the non-destructive merge instead of pushing
       // pre-merge local state over the server copy.
@@ -240,9 +244,18 @@ export function useUserData() {
       syncState.value = 'error'
       return
     }
-    adopt(account.data)
+    // Local saves can happen before the first account request finishes.
+    // Never replay edits from a different account on a shared device.
+    const edited = !foreign && local.watchlist !== watchlist.value && isPlainObject(account.data?.watchlist)
+    if (edited) {
+      const updated = replayWatchlistEdits(local.watchlist, watchlist.value, account.data.watchlist)
+      adopt({ ...account.data, watchlist: updated })
+    } else {
+      adopt(account.data)
+    }
     writeOwnerUid(uid)
     syncArmedForUid = uid
+    if (edited) queueSync('watchlist')
     syncState.value = 'idle'
     lastSyncedAt.value = now()
   }
@@ -312,25 +325,13 @@ export function useUserData() {
 
   // ------------------------------------------------------------- watchlist
 
-  function watchItem(item: { url_name: string; item_name: string }): void {
-    if (!item?.url_name || watchlist.value[item.url_name]) return
-    watchlist.value = {
-      ...watchlist.value,
-      [item.url_name]: {
-        url_name: item.url_name,
-        item_name: item.item_name || item.url_name,
-        addedAt: now(),
-        updatedAt: now(),
-        ownedQty: 0,
-        alertBelow: null,
-        alertAbove: null,
-        notifiedBelow: false,
-        notifiedAbove: false,
-        alertAtl: false,
-        notifiedAtl: false,
-      },
-    }
-    commit('watchlist')
+  function watchItem(item: { url_name: string; item_name: string }) {
+    hydrate()
+    // The storage listener above mirrors successful additions into this
+    // reactive list and queues cloud sync, just like the portfolio editor.
+    const result = addToWatchlist(item)
+    if (result === 'existing') loadSection('watchlist')
+    return result
   }
 
   function unwatchItem(urlName: string): void {

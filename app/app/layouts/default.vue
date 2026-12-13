@@ -112,7 +112,7 @@
       </v-list>
     </v-navigation-drawer>
     <v-main class="main">
-      <v-container>
+      <v-container :class="{ 'market-container': route.path === localePath('/') }">
         <slot />
       </v-container>
     </v-main>
@@ -759,6 +759,8 @@ body .v-app-bar.v-app-bar--fixed {
 .v-main .v-data-table .v-data-table__wrapper {
   background: transparent !important;
 }
+/* Use the available desktop width for the market's price columns. */
+.v-container.market-container { max-width: 1680px; }
 .money_table.v-data-table {
   border: 1px solid rgba(200, 168, 92, 0.18);
 }

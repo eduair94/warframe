@@ -70,7 +70,7 @@ const component = parse(await readFile(new URL('../app/components/GuideArticle.v
 assert.deepEqual(component.errors, [])
 const script = ts.createSourceFile('GuideArticle.vue', component.descriptor.scriptSetup.content, ts.ScriptTarget.Latest, true)
 const functions = new Map(script.statements.filter(ts.isFunctionDeclaration).map(node => [node.name.text, node.getText(script)]))
-const helperNames = ['isInternalLink', 'cardLinkProps', 'onLinkClick']
+const helperNames = ['isInternalLink', 'cardLinkProps', 'guideTargetRoute', 'onLinkClick', 'onProseClick']
 const compile = source => ts.transpileModule(source, {
   compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS },
 }).outputText
@@ -97,7 +97,7 @@ runInNewContext(compile(compiled.code), renderContext)
 function setupCards(locale) {
   const resolved = []
   const events = []
-  const context = { exports: {}, props: { guide: { slug: 'railjack' } },
+  const context = { exports: {}, props: { guide: { slug: 'railjack' } }, locale: { value: locale },
     localePath: path => { resolved.push(path); return locale === 'en' ? path : `/${locale}${path}` },
     trackContent: (...args) => events.push(args),
   }
@@ -173,12 +173,42 @@ test('all 52 affected Railjack cards and existing related cards retain their gui
 
 test('guide click analytics classify internal href cards using the same destination rule', () => {
   const cards = setupCards('es')
-  cards.onLinkClick({ label: 'Relic values', href: '/relics-value' }, 'inline')
-  cards.onLinkClick({ label: 'Kuva', to: '/guides/kuva' }, 'related')
+  cards.onLinkClick({ label: 'Relic values', href: '/relics-value/?q=private#filters' }, 'inline')
+  cards.onLinkClick({ label: 'Kuva', to: '/guides/kuva#rewards', href: '/ignored' }, 'related')
   cards.onLinkClick({ label: 'Source', href: 'https://www.warframe.com/' }, 'inline')
   assert.deepEqual(cards.events.map(args => args[2].internal), [true, true, false])
   assert.deepEqual(cards.events.map(args => args[2].placement), ['inline', 'related', 'inline'])
   assert.ok(cards.events.every(args => args[2].guide_slug === 'railjack'))
+  assert.deepEqual(cards.events.map(args => args[2].target_route), ['/relics-value', '/guides/kuva', undefined])
+  assert.ok(!('target_route' in cards.events[2][2]))
+})
+
+test('delegated guide clicks count only internal prose links, with the same routes in every locale', () => {
+  const [article] = elements(parseHtml(component.descriptor.template.content), 'article')
+  assert.ok(article.props.some(p => p.name === 'on' && p.arg.content === 'click' && p.exp.content === 'onProseClick'))
+  for (const locale of locales) {
+    const guide = setupCards(locale)
+    const html = renderRich('[**Build**](/foundry/?q=private#queue) [Prices](/) [Source](https://example.org/)',
+      path => locale === 'en' ? path : ('/' + locale + path).replace(/\/$/, ''))
+    for (const link of elements(parseHtml(html), 'a')) {
+      // A nested <strong> can be the click target rather than the anchor.
+      guide.onProseClick({ target: { closest: selector => {
+        assert.equal(selector, 'a.ga-inline[href]')
+        assert.equal(attr(link, 'class'), 'ga-inline')
+        return { getAttribute: name => attr(link, name), textContent: text(link) }
+      } } })
+    }
+    // A card's click also bubbles to the article, but it isn't a ga-inline.
+    guide.onLinkClick({ label: 'Set prices', to: '/set' }, 'related')
+    guide.onProseClick({ target: { closest: () => null } })
+    assert.deepEqual(guide.events.map(([action, label, params]) =>
+      [action, label, params.guide_slug, params.placement, params.target_route]), [
+      ['guide_link_click', 'Build', 'railjack', 'prose', '/foundry'],
+      ['guide_link_click', 'Prices', 'railjack', 'prose', '/'],
+      ['guide_link_click', 'Set prices', 'railjack', 'related', '/set'],
+    ])
+    assert.ok(!JSON.stringify(guide.events).includes('private'))
+  }
 })
 
 test('actual guide table notes render localized links and safe rich text during SSR', async () => {

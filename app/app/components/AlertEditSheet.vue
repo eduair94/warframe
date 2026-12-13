@@ -49,9 +49,11 @@
           </v-btn>
         </v-btn-toggle>
 
-        <!-- Target: pre-filled + presets + stepper (minimise typing). -->
+        <!-- Target: suggestion + presets + stepper (minimise typing). -->
         <v-number-input
           v-model="target"
+          clearable
+          :placeholder="suggestedTarget"
           :label="t('portfolio.sheet.targetLabel')"
           :min="0"
           control-variant="split"
@@ -166,7 +168,7 @@ const target = computed<number | null>({
 
 // Seed locals whenever a new entry opens the sheet.
 watch(
-  () => [props.modelValue, props.entry?.url_name] as const,
+  [() => props.modelValue, () => props.entry?.url_name],
   ([openNow]) => {
     if (!openNow || !props.entry) return
     below.value = props.entry.alertBelow ?? null
@@ -176,16 +178,17 @@ watch(
     // Default to whichever direction already has a value, else "below" (the
     // common "tell me when it gets cheap" case).
     direction.value = above.value != null && below.value == null ? 'above' : 'below'
-    // Pre-fill a sensible default (−10% of current) for a brand-new alert so the
-    // target field is never blank — the #1 documented mobile pain point. Local
-    // only; nothing is persisted until the user hits Save.
-    const cur = props.entry.currentSell
-    if (below.value == null && above.value == null && typeof cur === 'number' && cur > 0) {
-      below.value = Math.max(0, Math.round(cur * 0.9))
-    }
   },
   { immediate: true },
 )
+
+// A suggestion must not arm a hidden "below" condition on quantity-only,
+// above-only or historical-low saves. Presets still apply with a single tap.
+const suggestedTarget = computed(() => {
+  const cur = props.entry?.currentSell
+  if (cur == null || cur <= 0) return undefined
+  return String(Math.round(cur * (direction.value === 'below' ? 0.9 : 1.1)))
+})
 
 // `key` is the locale-independent identity of a preset — the label is translated,
 // so it can't be reported on.

@@ -145,8 +145,12 @@ export function usePushAlerts() {
     if (!supported.value) return
     const info = await fetchPublicKey()
     serverEnabled.value = !!info?.enabled
+    if (!serverEnabled.value) return
     try {
-      const reg = await navigator.serviceWorker.ready
+      // A read-only check must also complete when there is no service worker.
+      // Only explicit subscription requests need to wait for activation.
+      const reg = await navigator.serviceWorker.getRegistration()
+      if (!reg?.active) return
       const sub = await reg.pushManager.getSubscription()
       subscribed.value = !!sub
     } catch {

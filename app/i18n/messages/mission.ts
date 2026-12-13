@@ -5,7 +5,7 @@ const en = {
   mission: {
     eyebrow: 'Mission Insight',
     hubTitle: 'Warframe Mission Drop Guide',
-    hubLede: 'Every drop source in Warframe, ranked by platinum per run — with enemy levels, faction, and how to get there.',
+    hubLede: 'Compare estimated platinum per run, then pick a mission to see its rewards and drop chances by rotation.',
     searchPlaceholder: 'Search a node, planet or mission type…',
     col: {
       node: 'Node', planet: 'Planet', type: 'Mission', faction: 'Faction',

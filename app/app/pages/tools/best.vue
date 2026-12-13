@@ -114,12 +114,8 @@ const byCategory = computed(() =>
 
 const avoidList = computed(() => TOOLS.filter((x) => getResearch(x.slug)?.tier === 'avoid'))
 
-useSeoPage({
-  title: () => 'The Best Warframe Tools & Apps — Must-Have Community Picks',
-  description: () =>
-    'The must-have Warframe tools ranked from real community feedback: trading, builds, drop tables, riven pricing, world-state and farming. The essential Tenno toolkit, plus the best pick in every category.',
-  ogType: 'article',
-})
+// The layout already resolves the localized title, description and preview.
+useSeoMeta({ ogType: 'article' })
 
 function finishLoading(attempt = 0) {
   nextTick(() => {

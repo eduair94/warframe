@@ -71,11 +71,12 @@ type PackedRow = [
   number, // 14 market.volume
   number, // 15 market.avg_price
   PackedLastCompleted, // 16
+  number?, // 17 maxRank (v2, omitted for unranked items)
 ]
 
 export interface PackedCatalogue {
   /** Format version — bump if the tuple layout ever changes. */
-  v: 1
+  v: 1 | 2
   /** Tag dictionary; rows reference tags by index. */
   tags: string[]
   rows: PackedRow[]
@@ -108,7 +109,7 @@ export function packCatalogue(items: WarframeItem[]): PackedCatalogue {
       thumbFlags |= THUMB_HAS_SUFFIX
     }
 
-    return [
+    const row: PackedRow = [
       item.item_name,
       (item.url_name as string) ?? '',
       thumb,
@@ -131,9 +132,12 @@ export function packCatalogue(items: WarframeItem[]): PackedCatalogue {
           )
         : 0,
     ]
+    // Keep v1 positions intact and avoid a placeholder on every unranked row.
+    if (typeof item.maxRank === 'number') row.push(item.maxRank)
+    return row
   })
 
-  return { v: 1, tags, rows }
+  return { v: 2, tags, rows }
 }
 
 export function unpackCatalogue(packed: PackedCatalogue | null | undefined): WarframeItem[] {
@@ -143,7 +147,7 @@ export function unpackCatalogue(packed: PackedCatalogue | null | undefined): War
   return packed.rows.map((row) => {
     const [
       itemName, urlName, thumb, thumbFlags, tagIds, set, vaulted, ducats,
-      priceUpdate, buy, sell, diff, buyAvg, sellAvg, volume, avgPrice, last,
+      priceUpdate, buy, sell, diff, buyAvg, sellAvg, volume, avgPrice, last, maxRank,
     ] = row
 
     const market: Record<string, unknown> = {
@@ -175,6 +179,7 @@ export function unpackCatalogue(packed: PackedCatalogue | null | undefined): War
     // `'vaulted' in item` and `item.ducats === undefined` behave as before.
     if (vaulted !== -1) item.vaulted = vaulted === 1
     if (ducats !== null) item.ducats = ducats
+    if (maxRank !== undefined) item.maxRank = maxRank
 
     return item
   })

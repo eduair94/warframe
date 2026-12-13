@@ -19,6 +19,14 @@
               <p class="an-lede">{{ t('foundry.hero.lede') }}</p>
             </div>
           </header>
+          <!-- Public catalogue only. Saved progress is available after hydration. -->
+          <div v-if="!tab && items.length" class="an-stats">
+            <div v-for="category in CATEGORIES" :key="category" class="an-stat">
+              <div class="an-stat__num">{{ counts[category] || 0 }}</div>
+              <div class="an-stat__lbl">{{ t('foundry.cat.' + category) }}</div>
+            </div>
+          </div>
+          <nuxt-link v-if="!tab" :to="localePath('/guides/mastery-rank')" class="fo-tlink">{{ masteryGuideTitle }}</nuxt-link>
         </div>
       </template>
 
@@ -178,7 +186,10 @@
           <!-- Counters -->
           <section class="fo-panel">
             <h2 class="fo-h2">{{ t('foundry.counters.title') }}</h2>
-            <p class="fo-help">{{ t('foundry.counters.lede') }}</p>
+            <p class="fo-help">
+              {{ t('foundry.counters.lede') }}
+              <nuxt-link :to="localePath('/guides/mastery-rank')" class="fo-tlink">{{ masteryGuideTitle }}</nuxt-link>
+            </p>
             <div class="fo-counters">
               <div v-for="c in COUNTERS" :key="c.key" class="fo-counter">
                 <v-text-field
@@ -622,8 +633,9 @@ import {
 } from '~/utils/foundryFormat'
 import type { FoundryData } from '~/utils/userStorage'
 
-const { t } = useI18n()
+const { t, locale } = useI18n()
 const localePath = useLocalePath()
+const masteryGuideTitle = computed(() => resolveSeo('/guides/mastery-rank', locale.value).title)
 const { trackAction, trackFilter, trackSort, trackSearch, trackDialog } = useAnalytics()
 const base = useApiBase()
 const { mobile } = useDisplay()

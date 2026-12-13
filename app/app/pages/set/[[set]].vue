@@ -87,6 +87,12 @@
               <span v-if="payload.set.vaulted" class="st-vault">{{ t('setDetail.vaulted') }}</span>
             </div>
             <p class="an-lede">{{ t('setDetail.lede', { name: displayName }) }}</p>
+            <MarketWatchButton
+              class="mt-3"
+              :url-name="payload.set.url_name"
+              :item-name="payload.set.item_name"
+              source="set"
+            />
           </div>
 
           <div class="st-verdict" :class="'is-' + active.verdict">
@@ -438,16 +444,17 @@ const setName = computed(() => prettifySlug(setSlug.value))
 // Entity-specific SEO — the set name comes from the route param, so it can't
 // live in the static seo.ts map. Canonical/hreflang stay centralised in the
 // layout (do NOT call useLocaleHead here).
-const setSeo = PAGE_SEO['/set']
+const setSeo = computed(() => {
+  if (!setName.value) return resolveSeo('/set', locale.value)
+  const name = localName('items', setSlug.value, setName.value)
+  return {
+    title: `${t('setDetail.h1WithName', { name })} (Warframe Market)`,
+    description: t('setDetail.lede', { name }),
+  }
+})
 useSeoPage({
-  title: () =>
-    setName.value
-      ? `${setName.value} — Price & Set vs Parts (Warframe Market)`
-      : setSeo?.title ?? '',
-  description: () =>
-    setName.value
-      ? `Live Warframe Market platinum prices for the ${setName.value}: assembled set vs individual parts across five pricing bases, order-book depth, 48h volume and 30-day price history.`
-      : setSeo?.description ?? '',
+  title: () => setSeo.value.title,
+  description: () => setSeo.value.description,
 })
 
 interface SetFullPayload {
@@ -550,10 +557,7 @@ const active = computed<BasisResult>(() =>
 
 useMarketItemLd({
   name: displayName,
-  description: () =>
-    payload.value
-      ? `Live Warframe Market platinum price for the assembled ${displayName.value}, versus buying its parts individually.`
-      : '',
+  description: () => payload.value ? setSeo.value.description : '',
   image: () =>
     payload.value
       ? itemThumb({
