@@ -2,12 +2,14 @@ import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import { test } from 'node:test'
 import { runInNewContext } from 'node:vm'
-import { compileTemplate, parse } from '@vue/compiler-sfc'
+import { compileScript, compileTemplate, parse } from '@vue/compiler-sfc'
 import { parse as parseHtml } from '@vue/compiler-dom'
 import * as vue from 'vue'
 import * as renderer from 'vue/server-renderer'
 import { RouterLink } from 'vue-router'
-import { compile, declarations, locales, createLocalizedRouting } from './helpers/locale-routing.mjs'
+import * as vuetify from 'vuetify/dist/vuetify.js'
+import * as relativeTime from '../app/utils/relative-time.ts'
+import { compile, locales, createLocalizedRouting } from './helpers/locale-routing.mjs'
 
 const page = parse(await readFile(new URL('../app/pages/index.vue', import.meta.url), 'utf8')).descriptor
 const elements = node => [node, ...(node.children ?? []).flatMap(elements)]
@@ -48,22 +50,73 @@ for (const locale of locales) {
   })
 }
 
-test('homepage SSR rows use localized display names while preserving market identifiers and ordering', () => {
-  const allItems = vue.ref(fixtures.map((item, index) => ({ ...item, market: { volume: index, buy: 10, sell: 12 } })))
-  const language = vue.ref('es')
-  const scope = { exports: {}, computed: vue.computed, allItems, fixPrice: String, t: key => key, localePath: p => '/' + language.value + p, localItemName: item => language.value + ':' + item.item_name }
-  runInNewContext(compile(declarations(page.scriptSetup.content, ['fallbackRows']) + '\nexports.rows = fallbackRows;'), scope)
-  const rows = scope.exports.rows
-  assert.equal(rows.value[0].name, 'es:' + fixtures[2].item_name)
-  assert.equal(rows.value[0].href, 'https://warframe.market/items/' + fixtures[2].url_name)
-  assert.equal(rows.value[0].key, fixtures[2].url_name)
-  assert.equal(rows.value[0].detail, undefined)
-  assert.equal(rows.value[1].detail.href, '/es/relic/lith_c7_relic')
-  assert.equal(rows.value[2].detail.href, '/es/set/nami_skyla_prime_set')
-  assert.equal(allItems.value[0].url_name, fixtures[0].url_name)
-  language.value = 'ja'
-  assert.equal(rows.value[1].detail.href, '/ja/relic/lith_c7_relic')
-  assert.equal(rows.value[0].name, 'ja:' + fixtures[2].item_name)
-  allItems.value = []
-  assert.equal(rows.value.length, 0)
+// Run actual setup and table slots before onMounted. The bundled Vuetify entry
+// lets Node render the real sort, pagination and search controls without a CSS loader.
+const home = compile(compileScript(page, {
+  id: 'home-ssr', inlineTemplate: true, templateOptions: { ssr: true, ssrCssVars: [] },
+}).content.replaceAll('import.meta.client', 'false'))
+const attribute = (node, name) => node.props.find(p => p.name === name)?.value?.content
+const text = node => node.type === 2 ? node.content : (node.children ?? []).map(text).join('')
+const catalogue = [
+  ...Array.from({ length: 49 }, (_, i) => ({ item_name: 'Part ' + i, url_name: 'part_' + i, tags: [] })),
+  ...fixtures,
+].map((item, index) => ({ ...item, thumb: 'part.png', market: { volume: index + 1, buy: 11.25, sell: 17.5 } }))
+const marketHref = item => 'https://warframe.market/items/' + item.url_name
+
+async function renderHome(q = '') {
+  const { router, localePath, localeRef } = await createLocalizedRouting('es', [
+    '/', '/set/:set?', '/relic/:relic?', '/comparison', '/relics-value', '/guides', '/portfolio',
+  ])
+  if (q) await router.push({ path: '/es', query: { q } })
+  const imports = {
+    vue, 'vue/server-renderer': renderer, vuetify, 'vuetify/components': vuetify.components,
+    '~/utils/market-fetch': {}, '~/utils/relative-time': relativeTime,
+  }
+  const scope = {
+    exports: {}, require: name => { assert.ok(imports[name], name); return imports[name] },
+    useApiBase: () => '', useAnalytics: () => ({}), useState: (_, init) => vue.ref(init()),
+    useRoute: () => router.currentRoute.value, useLocalePath: () => localePath,
+    useI18n: () => ({ t: key => key, locale: localeRef }),
+    useLocalizedName: () => ({ localItemName: item => item.item_name.replace('Lith C7 Relic', 'Reliquia Lith C7') }),
+    useItemsStore: () => ({ allItems: catalogue }), useUserData: () => ({ watchlist: vue.ref({}) }),
+  }
+  runInNewContext(home, scope)
+  const app = vue.createSSRApp(scope.exports.default)
+  app.use(router)
+  app.use(vuetify.createVuetify({ ssr: true, components: vuetify.components, directives: vuetify.directives }))
+  app.component('NuxtLink', RouterLink)
+  for (const name of ['MarketWatchButton', 'LastTransactionCell', 'ItemComparison', 'DropLocationsDialog',
+    'OrderBookDialog', 'PriceHistoryChart', 'TradeMessageButtons', 'GitHubButton']) {
+    app.component(name, { render: () => null })
+  }
+  const nodes = elements(parseHtml(await renderer.renderToString(app)))
+  const tags = tag => nodes.filter(node => node.tag === tag)
+  assert.equal(tags('table').length, 1)
+  const forms = tags('form').filter(node => text(node).includes('home.filters.search'))
+  assert.equal(forms.length, 1)
+  assert.ok(elements(forms[0]).some(node => node.tag === 'input' && (attribute(node, 'value') || '') === q))
+  const links = tags('a').filter(node => attribute(node, 'href')?.startsWith('https://warframe.market/items/'))
+  return { tags, links, hrefs: links.map(link => attribute(link, 'href')) }
+}
+
+test('the homepage serves one searchable table with 50 localized rows ordered by descending volume', async () => {
+  const template = elements(parseHtml(page.template.content))
+  assert.ok(!template.some(node => ['client-only', 'ClientOnly', 'SeoFallbackTable'].includes(node.tag)))
+  const result = await renderHome()
+  assert.deepEqual(result.hrefs, catalogue.slice(-50).reverse().map(marketHref))
+  assert.equal(text(result.links[1]).trim(), 'Reliquia Lith C7')
+  const internal = result.tags('a').map(anchor => attribute(anchor, 'href'))
+  assert.ok(internal.includes('/es/relic/lith_c7_relic'))
+  assert.ok(internal.includes('/es/set/nami_skyla_prime_set'))
+  const cells = result.tags('td').map(cell => text(cell).trim())
+  assert.equal(cells.filter(value => value === '11.25').length, 50)
+  assert.equal(cells.filter(value => value === '17.5').length, 50)
+})
+
+test('initial homepage searches filter SSR rows by localized or English names, including no matches', async () => {
+  assert.deepEqual((await renderHome('reliquia')).hrefs, [marketHref(fixtures[1])])
+  assert.deepEqual((await renderHome('Relic')).hrefs, [marketHref(fixtures[1])])
+  const empty = await renderHome('unlisted')
+  assert.deepEqual(empty.hrefs, [])
+  assert.ok(empty.tags('p').some(node => text(node) === 'portfolio.noMatches'))
 })

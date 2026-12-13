@@ -14,17 +14,13 @@
           {{ t(link.label) }}
         </NuxtLink>
       </nav>
-      <client-only>
-        <template #fallback>
-          <SeoFallbackTable
-            :caption="t('home.h1')"
-            :name-label="t('col_name')"
-            :columns="[t('home.headers.buyLive'), t('home.headers.sellLive'), t('col_volume')]"
-            :rows="fallbackRows"
-          />
-        </template>
+      <!-- Keep the same table through hydration. CSS selects the visible
+           header and lays out cards without guessing the viewport on the server. -->
+      <section class="market-board" :aria-label="t('home.h1')">
         <v-data-table
-          mobile-breakpoint="sm"
+          hide-default-header
+          :mobile="false"
+          :cell-props="marketCellProps"
           show-select
           return-object
           item-value="url_name"
@@ -41,15 +37,12 @@
           @update:page="onPageUpdate"
           @update:sort-by="onSortBy"
         >
-          <!-- Accessible row-select checkboxes (Vuetify's built-ins ship no
-               aria-label, which fails the Lighthouse/axe "label" audit). -->
-          <template #header.data-table-select="{ allSelected, selectAll, someSelected }">
-            <v-checkbox-btn
-              :indeterminate="someSelected && !allSelected"
-              :model-value="allSelected"
-              :aria-label="t('home.a11y.selectAll')"
-              @update:model-value="selectAll(!allSelected)"
-            />
+          <template #thead>
+            <thead>
+              <VDataTableHeaders :multi-sort="multiSort" select-all-label="home.a11y.selectAll" />
+              <!-- Stacked cells share one column, including the sort control. -->
+              <VDataTableHeaders mobile :header-props="{ colspan: 1 }" :multi-sort="multiSort" select-all-label="home.a11y.selectAll" />
+            </thead>
           </template>
           <template #item.data-table-select="{ internalItem, isSelected, toggleSelect }">
             <v-checkbox-btn
@@ -118,11 +111,14 @@
                     class="watch-filter"
                     :variant="watchedOnly ? 'flat' : 'tonal'"
                     :aria-pressed="watchedOnly"
+                    :aria-label="t('portfolio.watching', { n: watchedCount })"
+                    :title="t('portfolio.watching', { n: watchedCount })"
                     :prepend-icon="watchedOnly ? 'mdi-star' : 'mdi-star-outline'"
                     color="#e7cf95"
                     @click="toggleWatched"
                   >
-                    {{ t('portfolio.watching', { n: watchedCount }) }}
+                    <span class="d-none d-sm-inline">{{ t('portfolio.watching', { n: watchedCount }) }}</span>
+                    <span class="d-sm-none">{{ watchedCount }}</span>
                   </v-btn>
                 </div>
 
@@ -413,7 +409,7 @@
             </v-btn>
           </template>
         </v-data-table>
-      </client-only>
+      </section>
 
       <!-- Comparison Dialog -->
       <ItemComparison
@@ -593,6 +589,7 @@ import { fetchMarketData } from '~/utils/market-fetch'
 import { formatRelativeTime, parseRecordedTimestamp } from '~/utils/relative-time'
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useGoTo } from 'vuetify'
+import { VDataTableHeaders } from 'vuetify/components'
 import type { OrderBook } from '~/composables/useOrderBook'
 
 
@@ -620,27 +617,6 @@ const shortcuts = [
 // Live community-feedback thread linked from the reddit banner below.
 const redditThreadUrl =
   'https://www.reddit.com/r/Warframe/comments/1uuu7gj/built_a_free_opensource_market_analytics_tool_to/'
-
-// SSR-only crawlable snapshot for <SeoFallbackTable> (see that component for
-// why): top 40 by 48h volume — same default ordering the live table opens
-// on — capped so the fallback stays a small fraction of page weight.
-const fallbackRows = computed(() =>
-  [...allItems.value]
-    .sort((a, b) => (b?.market?.volume || 0) - (a?.market?.volume || 0))
-    .slice(0, 40)
-    .map((item) => ({
-      key: item.url_name,
-      href: 'https://warframe.market/items/' + item.url_name,
-      // Keep the same in-app destinations available before hydration.
-      detail: item.item_name.endsWith(' Set')
-        ? { href: localePath('/set/' + item.url_name), label: t('nav.items.setVsParts') }
-        : item.tags?.includes('relic')
-          ? { href: localePath('/relic/' + item.url_name), label: t('home.row.relicCalculator') }
-          : undefined,
-      name: localItemName(item),
-      cells: [fixPrice(item.market?.buy), fixPrice(item.market?.sell), item.market?.volume || 0],
-    })),
-)
 
 const route = useRoute()
 const all_items = ref<any[]>([])
@@ -1038,6 +1014,10 @@ function filter() {
   })
 }
 
+// The first page and ?q= links must render the same results on server and client.
+if (search.value) filter()
+else all_items.value = allItems.value
+
 // Analytics only. filter() itself is also driven by the tag watchers, the chip
 // shortcut and the 2-min store refresh, so instrumenting it directly would
 // report "filter applied" events the user never triggered — the submit wrapper
@@ -1081,13 +1061,12 @@ function onSortBy(val: any[]) {
   trackSort(first?.key ?? 'none', first?.order ? String(first.order) : undefined)
 }
 
-// The table swaps to stacked cards below its mobile-breakpoint and the two
-// layouts need to stay separable in GA4. Vuetify 4 puts the `--mobile` modifier
-// on the ROWS (`v-data-table__tr--mobile`, VDataTableRow -> useDisplay(props,
-// 'v-data-table__tr')), never on the table root — probing the root would report
-// every mobile visitor as `table`.
+function marketCellProps({ column }: { column: { title?: string } }) {
+  return column.title ? { 'data-label': column.title } : {}
+}
+
 function tableSource() {
-  return document.querySelector('.money_table .v-data-table__tr--mobile') ? 'mobile_card' : 'table'
+  return window.matchMedia('(max-width: 599.98px)').matches ? 'mobile_card' : 'table'
 }
 
 function onMarketLink(item: any, index?: number) {
@@ -1155,7 +1134,7 @@ function setScrollBar() {
     '.money_table .v-table__wrapper',
   ) as HTMLElement | null
   if (!tableWrapper) {
-    // Table renders async (client-only). Retry a BOUNDED number of times — the
+    // Retry a bounded number of times if the wrapper isn't ready. The
     // old unbounded nextTick recursion could spin forever on a destroyed page.
     if (++scrollRetries > 40) return
     nextTick(() => {
@@ -1164,10 +1143,8 @@ function setScrollBar() {
     return
   }
   scrollRetries = 0
-  // Check if resolution is mobile.
-  const isMobile = document.querySelector('.money_table.v-data-table--mobile')
-  hasScroll.value = tableWrapper.scrollWidth > tableWrapper.clientWidth
-  if (hasScroll.value && !isMobile) {
+  hasScroll.value = tableSource() === 'table' && tableWrapper.scrollWidth > tableWrapper.clientWidth
+  if (hasScroll.value) {
     const wrapper1: any = document.querySelector(
       '.money_table .v-table__wrapper',
     )
@@ -1234,9 +1211,6 @@ onMounted(() => {
   } catch (e) {
     console.error(e)
   }
-  // Honour an initial ?q= deep link (SearchAction target); else show everything.
-  if (search.value) filter()
-  else all_items.value = allItems.value
   finishLoading()
   setScrollBar()
 })
@@ -1257,6 +1231,53 @@ onBeforeUnmount(() => {
 </script>
 
 <style scoped>
+/* Only the main price board changes layout here. Expanded rank tables keep
+   Vuetify's own headers and responsive behaviour. */
+.money_table :deep(> .v-table__wrapper > table > thead > tr:last-child) {
+  display: none;
+}
+@media (max-width: 599.98px) {
+  .money_table :deep(> .v-table__wrapper > table > thead > tr:first-child) {
+    display: none;
+  }
+  .money_table :deep(> .v-table__wrapper > table > thead > tr:last-child) {
+    display: table-row;
+  }
+  .money_table :deep(> .v-table__wrapper > table) {
+    table-layout: fixed;
+  }
+  .money_table :deep(> .v-table__wrapper > table > tbody > .v-data-table__tr > td) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+    align-items: center;
+    column-gap: 8px;
+    height: auto;
+    min-height: var(--v-table-row-height);
+    text-align: end;
+    overflow-wrap: anywhere;
+  }
+  .money_table :deep(td[data-label])::before {
+    content: attr(data-label);
+    font-weight: 500;
+    text-align: start;
+  }
+  .money_table :deep(> .v-table__wrapper > table > tbody > .v-data-table__tr > td:first-child) {
+    display: flex;
+    justify-content: flex-end;
+    width: 100% !important;
+    max-width: none !important;
+  }
+  .money_table :deep(> .v-table__wrapper > table > tbody > .v-data-table__tr > td:nth-child(2)) {
+    display: block;
+    text-align: start;
+  }
+  .money_table :deep(td[data-label]:nth-child(2))::before { content: none; }
+  .money_table :deep(.v-data-table__tr > td:first-child .v-selection-control) { flex-grow: 0; }
+  .money_table :deep(.v-chip) { max-width: 100%; }
+  .item-name-line, .item-actions { justify-content: flex-start; }
+  .tag-cell { justify-content: flex-end; }
+  .price-open { justify-self: end; }
+}
 .market-shortcuts {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -1364,10 +1385,10 @@ onBeforeUnmount(() => {
 @media (max-width: 600px) {
   .market-search > .v-btn { padding-inline: 8px; min-width: 44px; }
   .market-search__query :deep(.v-field__prepend-inner) { display: none; }
-  .market-filters { flex-wrap: wrap; }
-  .market-filters > .v-input { min-width: 40%; }
-  .watch-filter { width: 100%; }
-  .item-actions { justify-content: flex-end; }
+  /* Saved items arrive from local storage. Keep their counter on the same
+     row so the market doesn't move down when returning visitors hydrate. */
+  .watch-filter { min-width: 52px; padding-inline: 10px; }
+  .filter-container :deep(.v-expansion-panel-title) { min-height: 60px; }
 }
 .clickable-tag {
   cursor: pointer;
