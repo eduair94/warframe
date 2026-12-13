@@ -113,7 +113,6 @@ test('actual catalogue bootstrap and every analytics page loader pass revalidati
     ['../app/pages/vaulted-worth.vue', 'vaulted-worth-analytics'],
     ['../app/pages/portfolio.vue', 'portfolio-market-analytics'],
     ['../app/pages/vault.vue', 'vault-market-analytics'],
-    ['../app/pages/foundry/[[tab]].vue', 'foundry-market-analytics'],
   ]
   for (const [path, key] of pages) {
     const load = await loadAsyncDataHandler(path, key)

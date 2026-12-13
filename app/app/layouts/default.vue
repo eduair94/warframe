@@ -761,6 +761,12 @@ body .v-app-bar.v-app-bar--fixed {
 }
 /* Use the available desktop width for the market's price columns. */
 .v-container.market-container { max-width: 1680px; }
+/* Leave room for Drops at laptop widths. Keep narrow mobile cards unchanged. */
+@media (min-width: 600px) and (max-width: 1499px) {
+  .v-container.market-container .money_table > .v-table__wrapper > table > :is(thead, tbody) > tr > :is(th, td) {
+    padding-inline: 7px;
+  }
+}
 .money_table.v-data-table {
   border: 1px solid rgba(200, 168, 92, 0.18);
 }

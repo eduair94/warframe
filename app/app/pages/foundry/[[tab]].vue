@@ -138,7 +138,7 @@
             <p class="fo-help">{{ t('foundry.plat.lede') }}</p>
             <div class="fo-mini">
               <div class="fo-mini__cell">
-                <div class="fo-mini__num is-gold">{{ fmtInt(missingTotals.plat) }}</div>
+                <div class="fo-mini__num is-gold">{{ missingTotals.items && !missingTotals.priced ? '—' : fmtInt(missingTotals.plat) }}</div>
                 <div class="fo-mini__lbl">{{ t('foundry.plat.total') }}</div>
               </div>
               <div class="fo-mini__cell">
@@ -168,7 +168,7 @@
                 <tbody>
                   <tr v-for="row in bestValueRows" :key="row.uniqueKey">
                     <td class="col-name" :data-label="t('foundry.plat.col.item')">
-                      <nuxt-link v-if="row.market" class="fo-tlink" :to="localePath('/set/' + row.market)" @click="trackAction('foundry_price_open', { item_name: row.name })">
+                      <nuxt-link v-if="row.market" class="fo-tlink" :to="priceLink(row.market, row.name)" @click="trackAction('foundry_price_open', { item_name: row.name })">
                         {{ row.name }}
                       </nuxt-link>
                       <span v-else>{{ row.name }}</span>
@@ -512,7 +512,7 @@
                 <nuxt-link
                   v-if="card.market && card.plat !== null"
                   class="fo-price"
-                  :to="localePath('/set/' + card.market)"
+                  :to="priceLink(card.market, card.name)"
                   :title="t('foundry.card.priceTitle', { name: card.name })"
                   @click="trackAction('foundry_price_open', { item_name: card.name })"
                 >{{ t('foundry.card.plat', { n: fmtInt(card.plat) }) }}</nuxt-link>
@@ -607,7 +607,7 @@
 </template>
 
 <script setup lang="ts">
-import { fetchMarketData } from '~/utils/market-fetch'
+import { marketDestination } from '~/utils/marketWatch'
 import { computed, nextTick, onMounted, ref, watch } from 'vue'
 import { useDisplay } from 'vuetify'
 // Explicit imports, not auto-import: `summarize` is also exported by
@@ -683,10 +683,8 @@ const tab = computed<string>(() => {
 const { data: catalogueData, status: catalogueStatus } = await useAsyncData('foundry-catalogue', () =>
   $fetch<Catalogue>(`${base}/foundry/catalogue`),
 )
-// Prices are a bonus layer: a failure must never take the checklist down.
-const { data: marketData } = await useAsyncData('foundry-market-analytics', () =>
-  fetchMarketData<{ items: any[] }>(`${base}/market_analytics`).catch(() => ({ items: [] })),
-)
+// The market catalogue already contains the ask for each tradable item.
+const marketStore = useItemsStore()
 
 const items = computed<CatalogueItem[]>(() => catalogueData.value?.items ?? [])
 const resources = computed<CatalogueResource[]>(() => catalogueData.value?.resources ?? [])
@@ -707,14 +705,24 @@ const itemsByCategory = computed<Map<string, CatalogueItem[]>>(() => {
 const resourceMeta = computed<Map<string, CatalogueResource>>(
   () => new Map(resources.value.map((r) => [r.uniqueKey, r])),
 )
-const priceByUrl = computed<Record<string, any>>(() => {
-  const map: Record<string, any> = {}
-  for (const row of marketData.value?.items ?? []) if (row?.url_name) map[row.url_name] = row
-  return map
+const marketByUrl = computed(() => {
+  const quotes = new Map<string, { item_name: string, sell: number | null }>()
+  for (const row of marketStore.allItems) {
+    if (!row.url_name) continue
+    const sell = (row.market as { sell?: number } | undefined)?.sell
+    quotes.set(row.url_name, {
+      item_name: row.item_name,
+      sell: typeof sell === 'number' && Number.isFinite(sell) && sell > 0 ? sell : null,
+    })
+  }
+  return quotes
 })
 function priceOf(urlName: string): number | null {
-  const v = priceByUrl.value[urlName]?.sell
-  return typeof v === 'number' && Number.isFinite(v) && v > 0 ? v : null
+  return marketByUrl.value.get(urlName)?.sell ?? null
+}
+function priceLink(urlName: string, fallback: string) {
+  const name = marketByUrl.value.get(urlName)?.item_name || fallback
+  return localePath(marketDestination({ url_name: urlName, item_name: name }))
 }
 
 // ------------------------------------------------------------ progress

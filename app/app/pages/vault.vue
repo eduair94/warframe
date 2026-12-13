@@ -34,7 +34,7 @@
           <div v-if="topHolding" class="an-hero__deal">
             <div class="an-hero__deal-label">{{ t('vault.hero.dealLabel') }}</div>
             <div class="an-hero__deal-plat">{{ fmtPlat(topHolding.realizable) }}<span>p</span></div>
-            <nuxt-link class="an-hero__deal-name" :to="localePath('/set/' + topHolding.url_name)">
+            <nuxt-link class="an-hero__deal-name" :to="localePath(marketDestination(topHolding))">
               {{ topHolding.name }} →
             </nuxt-link>
             <div class="an-hero__deal-sub">
@@ -220,7 +220,7 @@
             <tbody>
               <tr v-for="row in paged" :key="row.url_name" :class="{ 'is-top': row.url_name === topHoldingUrl }">
                 <td class="col-name">
-                  <nuxt-link class="an-name" :to="localePath('/set/' + row.url_name)">
+                  <nuxt-link class="an-name" :to="localePath(marketDestination(row))">
                     <img class="an-thumb" :src="row.thumb" :alt="row.name" loading="lazy" />
                     <span>
                       {{ row.name }}
@@ -300,7 +300,7 @@
                 </div>
                 <small class="an-sub">{{ row.category }}</small>
               </div>
-              <nuxt-link class="va-iconbtn" :to="localePath('/set/' + row.url_name)" :title="t('vault.row.open')">
+              <nuxt-link class="va-iconbtn" :to="localePath(marketDestination(row))" :title="t('vault.row.open')">
                 <v-icon size="20" color="#4fb3bf">mdi-chevron-right</v-icon>
               </nuxt-link>
             </div>
@@ -378,6 +378,7 @@
 </template>
 
 <script setup lang="ts">
+import { marketDestination } from '~/utils/marketWatch'
 import { fetchMarketData } from '~/utils/market-fetch'
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import { useDisplay } from 'vuetify'
@@ -408,9 +409,16 @@ const allItems = computed<any[]>(() => itemsStore.allItems as any[])
 // atl/ath/change7d/volume feed the sell-timing verdict; the catalogue alone has
 // no history. Failures are non-fatal — the catalogue's own market block still
 // prices every holding (see `marketFor`).
-const { data } = await useAsyncData('vault-market-analytics', () =>
+const { data, status: historyState, execute: loadHistory } = await useAsyncData('vault-market-analytics', () =>
   fetchMarketData<any>(`${base}/market_analytics`),
+  { server: false, immediate: false },
 )
+// Read private holdings after hydration, including imports and cloud merges.
+// Edits to a populated vault don't need another catalogue-wide request.
+const hasHoldings = computed(() => Object.keys(ud.vault.value).length > 0)
+function loadHoldingHistory() {
+  if (hasHoldings.value && historyState.value === 'idle') void loadHistory()
+}
 const byUrl = computed<Record<string, any>>(() =>
   Object.fromEntries(((data.value && data.value.items) || []).map((i: any) => [i.url_name, i])),
 )
@@ -536,6 +544,7 @@ const rows = computed<VaultViewRow[]>(() =>
     const tags: string[] = (cat && cat.tags) || (analytics && analytics.tags) || []
     return {
       ...valued,
+      verdict: analytics ? valued.verdict : ('unknown' as const),
       name: localItemName({ url_name: entry.url_name, item_name: entry.item_name }) || entry.item_name,
       category: categoryOf(tags),
       thumb: itemThumb({ urlName: entry.url_name, itemName: entry.item_name, thumb: cat?.thumb || analytics?.thumb }),
@@ -796,6 +805,7 @@ function finishLoading(attempt = 0) {
 
 onMounted(() => {
   ud.start()
+  watch(hasHoldings, loadHoldingHistory, { immediate: true })
   finishLoading()
 })
 </script>

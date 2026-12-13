@@ -218,3 +218,54 @@ test('portfolio price history waits for a saved item and is shared across subseq
   context.exports.refresh()
   assert.equal(requests.length, 1)
 })
+
+test('Foundry reuses live catalogue asks, ignores invalid prices and links ordinary gear to search', async () => {
+  const page = await component('pages/foundry/[[tab]].vue')
+  const source = page.scriptSetup.content
+  assert.doesNotMatch(source, /market_analytics/)
+  const marketStore = vue.reactive({ allItems: [] })
+  const context = { exports: {}, computed: vue.computed, marketStore, marketDestination, localePath: path => '/es' + path }
+  runInNewContext(compile(declarations(source, ['marketByUrl', 'priceOf', 'priceLink']) +
+    '\nexports.price = priceOf; exports.link = priceLink'), context)
+  const { price, link } = context.exports
+  assert.equal(price(mod.url_name), null)
+  marketStore.allItems = [{ ...mod, market: { sell: 42 } }, { ...set, market: { sell: 97 } }]
+  assert.equal(price(mod.url_name), 42)
+  assert.equal(link(mod.url_name, 'Otro'), '/es/?q=Blind%20Rage')
+  assert.equal(link(set.url_name, 'Otro'), '/es/set/ash_prime_set')
+  for (const sell of [0, -5, NaN, Infinity, undefined]) {
+    marketStore.allItems = [{ ...mod, market: { sell } }]
+    assert.equal(price(mod.url_name), null)
+  }
+  marketStore.allItems = [{ ...mod, market: { sell: 39 } }]
+  assert.equal(price(mod.url_name), 39)
+})
+
+test('an empty vault loads no history and the first holding starts a single request', async () => {
+  const page = await component('pages/vault.vue')
+  const source = page.scriptSetup.content
+  assert.match(source, /'vault-market-analytics'[\s\S]*?server: false, immediate: false/)
+  assert.doesNotMatch(page.template.content, /localePath\('\/set\//)
+  assert.equal(page.template.content.match(/localePath\(marketDestination/g).length, 3)
+  const vault = vue.ref({})
+  const historyState = vue.ref('idle')
+  let requests = 0
+  const context = {
+    exports: {}, computed: vue.computed, watch: vue.watch, ud: { vault }, historyState,
+    loadHistory() { requests++; historyState.value = 'pending' },
+  }
+  const watcher = source.match(/watch\(hasHoldings, loadHoldingHistory, .*\)/)[0]
+  const stop = runInNewContext(compile(declarations(source, ['hasHoldings', 'loadHoldingHistory']) +
+    '\n' + watcher), context)
+  assert.equal(requests, 0)
+  vault.value = { blind_rage: mod }
+  await vue.nextTick()
+  assert.equal(requests, 1)
+  historyState.value = 'success'
+  vault.value = {}
+  await vue.nextTick()
+  vault.value = { ash_prime_set: set }
+  await vue.nextTick()
+  assert.equal(requests, 1)
+  stop()
+})
