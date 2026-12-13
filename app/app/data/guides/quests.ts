@@ -9,7 +9,7 @@ const guide: Guide = {
   "slug": "quests",
   "eyebrow": "Knowledge Center · Quests & Story",
   "title": "Quest & Story Order",
-  "lede": "Warframe's quests aren't side content — they are how the game hands you the Operator, the Helminth, Railjack, and some of the best twists in gaming. Here's the order to play them in, what each one unlocks, and the single quest almost everyone plays too early.",
+  "lede": "Follow Warframe's story from the early quests to Tau. Check the current Duviri entry requirement, the Prologue to Tau chapters and what to prepare before starting the new quest, without story spoilers.",
   "category": "start",
   "readMins": 10,
   "stats": [
@@ -19,13 +19,13 @@ const guide: Guide = {
       "tone": "good"
     },
     {
-      "num": "None",
-      "label": "Mastery gate on main-story quests",
+      "num": "Codex",
+      "label": "Check your next quest requirement",
       "tone": "gold"
     },
     {
-      "num": "Day 1",
-      "label": "Duviri is playable almost immediately",
+      "num": "Uranus",
+      "label": "Junction required to access Duviri",
       "tone": "alt"
     },
     {
@@ -76,7 +76,7 @@ const guide: Guide = {
     },
     {
       "id": "order-rule",
-      "title": "The one rule: follow the arrow (with a single exception)",
+      "title": "Follow the quest path and check the unlock conditions",
       "blocks": [
         {
           "type": "p",
@@ -84,11 +84,11 @@ const guide: Guide = {
         },
         {
           "type": "p",
-          "text": "The one quest whose timing is genuinely debated is **The Duviri Paradox.** It has almost no prerequisites — you can reach it within your first few hours (new accounts can even begin their journey in Duviri), and DE now lists it *early* in the recommended order — yet its story leans on reveals from much later. That mismatch is the most common quest-order debate on r/Warframe (\"why is this even an option lmao\")."
+          "text": "**The Duviri Paradox requires unlocking the Uranus Junction on Saturn.** It is not a starting option for a fresh account. The [official Duviri guide](https://www.warframe.com/en/guides/quest-guide/the-duviri-paradox) says it becomes a main-story prerequisite at **The Hex**."
         },
         {
           "type": "warn",
-          "text": "Duviri is a fantastic farm you can jump into very early for Incarnon Genesis adapters and resources. But the *story* of Duviri lands best once you've seen the big reveals — so many players do the gameplay early and save the narrative for after **The Second Dream, The War Within and The New War.** Note that Duviri is now a full main quest and a prerequisite for the newest 1999 storyline, so you'll complete it eventually regardless."
+          "text": "Unlocking the Duviri quest is different from unlocking Steel Path Circuit rewards. Incarnon rewards require Steel Path difficulty; starting Duviri does not immediately unlock that farm. Consult the [Duviri guide](/guides/duviri) and check the difficulty available in your Navigation."
         }
       ]
     },
@@ -150,9 +150,14 @@ const guide: Guide = {
                 "Opens the Sanctum Anatomica, Netracells and arcane farming"
               ],
               [
-                "Latest chapters",
-                "Prior story complete",
-                "The Lotus Eaters, The Hex (Warframe: 1999 / Höllvania), The Old Peace and Jade Shadows — new chapters land often, so check the wiki for the current order"
+                "The Void War chapters",
+                "Follow the Codex requirements for each quest",
+                "The Lotus Eaters → The Hex → The Old Peace → Prologue to Tau; complete Duviri before The Hex"
+              ],
+              [
+                "Tau",
+                "Complete the Prologue to Tau chapters",
+                "Opens Fornax and Perita in the Tau system"
               ]
             ],
             "note": "Short 'prologue' quests (Apostasy Prologue, Chimera Prologue) bridge the big ones and trigger automatically when you meet their conditions."
@@ -161,6 +166,42 @@ const guide: Guide = {
         {
           "type": "info",
           "text": "You literally cannot rush all of these on day one — the gates force you to grow. The star-chart progress and quest prerequisites mean the story naturally paces itself across dozens of hours of play."
+        }
+      ]
+    },
+    {
+      "id": "tau",
+      "title": "How to start Tau: prerequisites and preparation",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "**Tau launched with Update 45 on December 9, 2026.** Complete the main quests through all three Prologue to Tau chapters: **Lua, Vessel and Eris Mortem**. Then start Tau from the Codex. See the [official Update 45 notes](https://www.warframe.com/en/patch-notes/pc/45-0-0) for the release requirements."
+        },
+        {
+          "type": "steps",
+          "ordered": true,
+          "steps": [
+            {
+              "h": "Check the missing prerequisite",
+              "p": "Open Codex → Quests and finish the required Prologue chapter before retrying Tau."
+            },
+            {
+              "h": "Prepare your loadouts",
+              "p": "Choose your Warframe, Operator and Drifter equipment and appearance before starting."
+            },
+            {
+              "h": "Set aside time",
+              "p": "Digital Extremes estimates about two hours. Other game content remains accessible while this quest is active."
+            },
+            {
+              "h": "Find the new system",
+              "p": "After completing Tau, use the Tau option at the Navigation console to visit Fornax and Perita."
+            }
+          ]
+        },
+        {
+          "type": "tip",
+          "text": "Returning after a long break? Use the [progression guide](/guides/progression) to identify your earlier unlocks, then follow the requirements shown in your Codex rather than skipping directly to a new farm."
         }
       ]
     },
@@ -208,8 +249,8 @@ const guide: Guide = {
               ],
               [
                 "The Duviri Paradox",
-                "Duviri & Incarnon Genesis adapters",
-                "Great rewards very early — many players save the story beats for later"
+                "Duviri activities and the Circuit",
+                "Uranus Junction unlock; Steel Path rewards have separate requirements"
               ]
             ]
           }
@@ -353,11 +394,11 @@ const guide: Guide = {
   "faqs": [
     {
       "q": "What order should I do Warframe quests in?",
-      "a": "Follow the game's recommended-quest arrow — it matches the intended story order. The cinematic spine runs Vor's Prize → early lead-in quests → The Second Dream → The War Within → Chains of Harrow → The Sacrifice → The New War, then the newer chapters (Whispers in the Walls, The Lotus Eaters, 1999's The Hex and beyond). The one quest whose timing players debate is The Duviri Paradox — you can play it very early, but its story lands better later. See the full breakdown in the [Progression guide](/guides/progression)."
+      "a": "Follow your Codex requirements and the [official quest guide](https://www.warframe.com/en/guides/quest-guide). Later chapters lead through The Lotus Eaters, The Hex, The Old Peace and Prologue to Tau, followed by Tau. See the [progression guide](/guides/progression) for the broader roadmap."
     },
     {
       "q": "Should I do The Duviri Paradox before or after The New War?",
-      "a": "Gameplay-wise you can enter Duviri from your first hours, and it's a great early farm for Incarnon Genesis adapters and resources — DE even lists it early in the recommended order. Story-wise, though, it references reveals from much later, so many players prefer to experience the Duviri narrative only after The New War (or at least after The Second Dream and The War Within). Either way you'll finish it eventually: Duviri is now a main quest and a prerequisite for the newest 1999 storyline."
+      "a": "The entry gate is the Uranus Junction on Saturn. You can choose when to play the quest after unlocking it, but must finish it before The Hex. Incarnon Circuit rewards require Steel Path, not merely completing the quest."
     },
     {
       "q": "What is the most important quest in Warframe?",
@@ -378,6 +419,10 @@ const guide: Guide = {
     {
       "q": "Why isn't a quest showing up for me?",
       "a": "It's gated by something you haven't done yet — usually star-chart progress, a Junction task, or an earlier quest in the chain. Open the nearest Junction node and read its requirement list; it will name the exact quest or task you're missing, which is almost always the fastest path to unlocking the next chapter."
+    },
+    {
+      "q": "How do I unlock the Tau quest?",
+      "a": "Complete the Prologue to Tau chapters Lua, Vessel and Eris Mortem, then start Tau from the Codex. Completing Tau unlocks the new system."
     }
   ],
   "videos": [
@@ -398,6 +443,18 @@ const guide: Guide = {
     }
   ],
   "sources": [
+    {
+      "label": "Warframe — Update 45: Tau (December 9, 2026)",
+      "href": "https://www.warframe.com/en/patch-notes/pc/45-0-0"
+    },
+    {
+      "label": "Warframe — Official Quest Guide",
+      "href": "https://www.warframe.com/en/guides/quest-guide"
+    },
+    {
+      "label": "Warframe — The Duviri Paradox",
+      "href": "https://www.warframe.com/en/guides/quest-guide/the-duviri-paradox"
+    },
     {
       "label": "Official Warframe Wiki — Quest (recommended order & prerequisites)",
       "href": "https://wiki.warframe.com/w/Quest",
@@ -447,7 +504,7 @@ const guide: Guide = {
       "label": "Duviri Guide",
       "to": "/guides/duviri",
       "icon": "sword-cross",
-      "note": "The quest almost everyone plays too early"
+      "note": "Duviri activities and Circuit progression"
     },
     {
       "label": "Steel Path Guide",
@@ -462,7 +519,7 @@ const guide: Guide = {
       "note": "Quick answers to common questions"
     }
   ],
-  "updated": "2026-07-18"
+  "updated": "2026-12-12"
 }
 
 export default guide

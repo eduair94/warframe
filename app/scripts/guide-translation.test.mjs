@@ -55,7 +55,7 @@ test('all 300 stored snapshots agree with editorial gate; known stale snapshots 
     assert.deepEqual(await load(locale, async () => ({ default: translated }), en), { ...(accepted ? translated : en), contentLanguage: accepted ? locale : 'en' }, name)
     if (!accepted) rejected.push(name)
   }
-  assert.deepEqual(rejected, ['archon-shards.ru.json', 'focus.zh-hans.json', ...['de', 'es', 'fr', 'it', 'ja', 'ko', 'pl', 'pt', 'ru', 'uk', 'zh-hans', 'zh-hant'].map(locale => 'platinum.' + locale + '.json'), 'resources.zh-hans.json', 'standing.pl.json'])
+  assert.deepEqual(rejected, ['archon-shards.ru.json', 'focus.zh-hans.json', ...['platinum', 'quests'].flatMap(slug => ['de', 'es', 'fr', 'it', 'ja', 'ko', 'pl', 'pt', 'ru', 'uk', 'zh-hans', 'zh-hant'].map(locale => slug + '.' + locale + '.json')), 'resources.zh-hans.json', 'standing.pl.json'])
 })
 
 test('actual Article schema records content language and original review date on a localized route', () => {
