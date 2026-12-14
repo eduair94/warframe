@@ -357,7 +357,7 @@ const guide: Guide = {
   "sources": [
     {
       "label": "Digital Extremes — The Duviri Paradox quest guide",
-      "href": "https://www.warframe.com/en/guides/quests/the-duviri-paradox"
+      "href": "https://www.warframe.com/en/guides/quest-guide/the-duviri-paradox"
     },
     {
       "label": "Digital Extremes — Hotfix 36.0.8: Uranus Junction access",

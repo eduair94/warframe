@@ -23,6 +23,14 @@ actions (`market_open`, guide-to-tool navigation, watchlists) and retention. Mis
 data is not zero traffic. Do not claim that a deployment caused growth from a short before/after window.
 Keep raw private analytics exports under ignored `tmp/`, outside version control.
 
+## 2026-12-14 — restore direct official quest citations in all locales
+
+- Reviewed Duviri against the current official quest guide: its entry requirements already match. Found three outdated source URLs in Duviri/Railjack that redirect to the generic quest index instead of the cited mission. Verified the official index's destinations for The Duviri Paradox, The Second Dream and Rising Tide at https://www.warframe.com/en/guides/quest-guide. Replaced /en/guides/quests/ with the verified /en/guides/quest-guide/ destinations: 39 references across two English guides and 24 localized snapshots.
+- This is a URL-only metadata migration, not translated prose or a new factual review. Scripted equality checks confirm localized documents differ only in source hrefs; all guide dates and prose remain unchanged. Existing translations remain eligible, avoiding an unnecessary English fallback. Offline integrity: 25 guides, zero failures; the existing 28 stale snapshots remain unchanged. No network-dependent regression test added for this low-impact correction.
+- Baseline: all ten public checks passed; 3990 catalogue items, median price age 10257 seconds, 2054 under three hours, 52 over one day. The long tail still needs monitoring. News index remains December 10; patch index remains Tau 45.0.2 + 2.1 (https://www.warframe.com/en/news and https://www.warframe.com/en/patch-notes). No artificial freshness date changes.
+- GA4 and Search Console discovery both report NOT_AUTHENTICATED today. No traffic comparison or growth claim. Hypothesis: direct citations reduce dead-end navigation and make requirements easier to verify; this is not evidence of ranking improvement.
+- Full blocking gates and complete API/frontend/live deployment run through the existing CI. Postdeploy checks cover 26 affected locale pages (correct source hrefs and retained article language/date), existing 54 guide/hub pages, 13 indexing checks, public health and exact production revision. Preserve unrelated tunnel script/backup. Evidence: ignored tmp/dec14-*.
+
 ## 2026-12-12 — Tau quest entry and current Duviri requirements
 
 - Verified Update 45: Tau launched December 9 and the official patch index now lists Hotfix 45.0.2 + 2.1. Added a spoiler-light Tau section to the existing quest guide: required Prologue chapters (Lua, Vessel, Eris Mortem), Codex entry, loadout preparation, approximate duration, access to other content during the quest and the new Navigation destination. Updated the later-story row and added a direct FAQ, without creating a thin duplicate page. Source: https://www.warframe.com/en/patch-notes/pc/45-0-0.

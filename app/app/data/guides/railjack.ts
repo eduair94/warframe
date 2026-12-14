@@ -430,11 +430,11 @@ const guide: Guide = {
   "sources": [
     {
       "label": "The Second Dream — official quest guide",
-      "href": "https://www.warframe.com/en/guides/quests/the-second-dream"
+      "href": "https://www.warframe.com/en/guides/quest-guide/the-second-dream"
     },
     {
       "label": "Rising Tide — official quest guide",
-      "href": "https://www.warframe.com/en/guides/quests/rising-tide"
+      "href": "https://www.warframe.com/en/guides/quest-guide/rising-tide"
     },
     {
       "label": "Update 29.10: Corpus Proxima & The New Railjack",
