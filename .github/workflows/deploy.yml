@@ -89,6 +89,17 @@ jobs:
       - name: Repo map up to date (API)
         run: npm run repo:index:check
 
+      # BLOCKING — the server builds inside its live checkout, so a build that
+      # breaks must be caught here. Same heap as the deploy step.
+      - name: Production build (API)
+        run: npm run build
+
+      - name: Production build (app)
+        run: npm run build
+        working-directory: app
+        env:
+          NODE_OPTIONS: --max-old-space-size=4096
+
   deploy:
     name: Deploy to prod (pm2)
     needs: ci
