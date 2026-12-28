@@ -6,10 +6,10 @@ const guide: Guide = {
   slug: 'forma',
   eyebrow: 'Knowledge Center · Forma Sources',
   title: 'How to Farm Forma: Relics, Crafting & Free Rewards',
-  lede: 'Farm Forma Blueprints from relics, plan crafting resources and compare built Forma sources. Hotfix 44.1.3 offers all players a login gift of 2 built Forma and 100,000 Kuva through December 31, 2026.',
+  lede: 'Compare repeatable Forma farming with dated login gifts and holiday alerts. Check whether a reward is built Forma or a blueprint before planning your next upgrade.',
   category: 'farming',
   readMins: 9,
-  updated: '2026-10-23',
+  updated: '2026-12-28',
   stats: [
     { num: '1', label: 'reward selection per player per opened relic', tone: 'good' },
     { num: '2×', label: 'blueprints in an Uncommon Forma reward', tone: 'alt' },
@@ -28,6 +28,15 @@ const guide: Guide = {
           '**Use a squad when you want more choices.** Eligible players can choose from the rewards revealed by teammates. Those extra rolls help only when a teammate opens a relic with a reward you want; public matchmaking cannot guarantee Forma.',
         ] },
         { type: 'info', title: 'A practical starting point', text: 'Use the [Forma relic finder](/forma-relics) to find a suitable relic and its farming locations. Keep a Common-slot Forma relic Intact, join a fissure you can finish reliably, and start crafting when you have a blueprint.' },
+      ],
+    },
+    {
+      id: 'holiday-alerts-2026',
+      title: 'Holiday Forma alert: December 26 to January 3',
+      blocks: [
+        { type: 'p', text: 'The [official holiday announcement](https://www.warframe.com/en/news/warframe-over-the-holidays) lists **built Forma** among the Origin System Gift of the Lotus rewards from **December 26, 2026 at 11 a.m. ET until January 3, 2027 at 11 a.m. ET (16:00 UTC)**. Complete the corresponding alert during that window; this is an alert reward, not an automatic login gift.' },
+        { type: 'warn', title: 'The Umbra Forma window has closed', text: 'The first holiday wave offered **built Umbra Forma** and ended on **December 26 at 11 a.m. ET**. The second wave lists standard built Forma instead. Do not confuse the two variants or plan around the expired first wave.' },
+        { type: 'tip', text: 'Check Navigation for the available alert and its requirements. After the stated deadline, use the [Forma relic finder](/forma-relics) and the crafting methods below for a repeatable supply.' },
       ],
     },
     {
@@ -169,6 +178,7 @@ const guide: Guide = {
     },
   ],
   faqs: [
+    { q: 'When does the holiday built Forma alert end?', a: 'January 3, 2027 at 11 a.m. ET (16:00 UTC). Complete the Origin System alert before then; the Umbra Forma window ended December 26.' },
     { q: 'Why did I open several relics and get no Forma?', a: 'Relic rewards are random, so a dry streak can happen. Check that your relic contains Forma, inspect its reward slot, and meet the opening requirements. A squad provides more possible choices but cannot guarantee Forma.' },
     { q: 'Should I make Forma relics Radiant?', a: 'Check the slot first. Intact favors a Common Forma reward; refining improves an Uncommon reward’s chance. Uncommon Forma rewards contain two blueprints. Compare the benefit with the Void Traces required.' },
     { q: 'Does a full squad give me four Forma per round?', a: 'No. Each eligible player chooses one of the revealed rewards. A two-blueprint reward gives you two blueprints, but you cannot take all four squad rewards.' },
@@ -187,6 +197,7 @@ const guide: Guide = {
     { label: 'Resource Farming', to: '/guides/resources', note: 'Prepare the materials for your next Foundry craft.', icon: 'database-outline' },
   ],
   sources: [
+    { label: 'Warframe — Warframe Over the Holidays (December 24, 2026)', href: 'https://www.warframe.com/en/news/warframe-over-the-holidays' },
     { label: 'Warframe — Hotfix 44.1.3: Arsenal Retuning login gift (October 22, 2026)', href: 'https://www.warframe.com/en/patch-notes/pc/44-1-3' },
     { label: 'Warframe — Update 44: Iceblade of Narin (September 23, 2026)', href: 'https://www.warframe.com/en/patch-notes/pc/44-0-0' },
     { label: 'Warframe — Free Banshee login reward (September 23, 2026)', href: 'https://www.warframe.com/en/news/get-banshee-as-a-free-login-reward-to-celebrate-her-evolution' },
