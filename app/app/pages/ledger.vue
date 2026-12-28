@@ -341,7 +341,7 @@
                           </template>
                           <template v-else>—</template>
                         </td>
-                        <td class="le-note">{{ row.note || '' }}</td>
+                        <td class="le-note" data-clarity-mask="true">{{ row.note || '' }}</td>
                         <td class="col-act">
                           <button class="le-del" :title="t('ledger.log.delete')" :aria-label="t('ledger.log.delete')" @click="remove(row)">
                             <v-icon size="16">mdi-trash-can-outline</v-icon>
@@ -373,7 +373,7 @@
                         <b>{{ row.side === 'sell' ? t('ledger.log.realized') + ' ' + signed(row.realized) + 'p' : t('ledger.log.total') }}</b>
                       </span>
                     </div>
-                    <div v-if="row.note" class="le-cardnote">{{ row.note }}</div>
+                    <div v-if="row.note" class="le-cardnote" data-clarity-mask="true">{{ row.note }}</div>
                   </div>
                 </div>
 

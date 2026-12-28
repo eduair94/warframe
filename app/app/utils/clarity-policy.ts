@@ -13,7 +13,7 @@ const EUROPE_WITHOUT_CONSENT_RULE = new Set([
 const EEA_ELSEWHERE = new Set([
   'Atlantic/Canary', 'Atlantic/Madeira', 'Atlantic/Azores', 'Atlantic/Reykjavik', 'Atlantic/Faroe',
   'Africa/Ceuta', 'Asia/Nicosia', 'Asia/Famagusta', 'Arctic/Longyearbyen', 'America/Cayenne',
-  'America/Guadeloupe', 'America/Martinique', 'Indian/Reunion', 'Indian/Mayotte'
+  'America/Guadeloupe', 'America/Martinique', 'America/Marigot', 'Indian/Reunion', 'Indian/Mayotte'
 ])
 
 /** True where recording needs prior consent, and whenever the place is unknown. */

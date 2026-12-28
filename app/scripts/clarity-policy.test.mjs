@@ -8,7 +8,7 @@ afterEach(() => { delete globalThis.window })
 const visit = { projectId: 'abcdefghij', timeZone: 'America/Montevideo', automated: false, path: '/es/circuit', search: '' }
 
 test('recording needs consent in the EEA, the UK and Switzerland, and where the place is unknown', () => {
-  for (const zone of ['Europe/Madrid', 'Europe/London', 'Europe/Zurich', 'Atlantic/Canary', 'Asia/Nicosia', 'UTC', 'Etc/GMT', '', undefined]) {
+  for (const zone of ['Europe/Madrid', 'Europe/London', 'Europe/Zurich', 'Atlantic/Canary', 'Asia/Nicosia', 'America/Marigot', 'UTC', 'Etc/GMT', '', undefined]) {
     assert.equal(needsConsent(zone), true, String(zone))
   }
   for (const zone of ['America/Montevideo', 'Asia/Shanghai', 'Europe/Moscow', 'Europe/Istanbul']) {
