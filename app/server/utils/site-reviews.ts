@@ -80,6 +80,7 @@ export function createSiteReviewsReader(fetchJson: () => Promise<unknown>, now: 
       nextRead = now() + 30 * MINUTE
     }).catch((error) => {
       const noPage = object(error).statusCode === 404
+      if (!noPage) console.warn('[site-reviews] Trustpilot read failed:', object(error).statusCode ?? object(error).message)
       missing = noPage ? missing + 1 : 0
       if (missing >= 2) known = null
       nextRead = now() + (noPage && !known ? 30 : 5) * MINUTE

@@ -45,7 +45,8 @@
         <v-btn icon="mdi-chevron-right" variant="text" :aria-label="t('siteReviews.next')" />
       </template>
       <v-slide-group-item v-for="review in reviews.latest" :key="review.id">
-        <figure class="site-review">
+        <!-- The slide group would take the arrow keys to move a focus these cards do not have. -->
+        <figure class="site-review" @keydown.stop>
           <span class="site-review__stars" role="img" :aria-label="t('siteReviews.stars', { stars: review.stars })">
             <v-icon v-for="n in 5" :key="n" size="18" :icon="n <= review.stars ? 'mdi-star' : 'mdi-star-outline'" />
           </span>
@@ -53,7 +54,7 @@
           <figcaption>
             <span class="site-review__author">{{ review.author || t('siteReviews.anonymous') }}</span>
             <a :href="TRUSTPILOT.review(review.id)" target="_blank" rel="noopener noreferrer">
-              <time :datetime="review.date">{{ day(review.date) }}</time>, Trustpilot
+              <time :datetime="review.date">{{ formatRepositoryDate(review.date, locale) }}</time>, Trustpilot
             </a>
           </figcaption>
         </figure>
@@ -63,6 +64,8 @@
 </template>
 
 <script setup lang="ts">
+import { formatRepositoryDate } from '~/utils/guide-date'
+
 const { t, locale } = useI18n()
 const { trackAction } = useAnalytics()
 const titleId = useId()
@@ -78,9 +81,6 @@ const summary = computed(() => {
     ? t('siteReviews.summary', { score: number.format(score), total: number.format(total) })
     : t('siteReviews.latest')
 })
-// UTC, so the server and every browser write the same day.
-const day = (date: string) =>
-  new Intl.DateTimeFormat(locale.value, { dateStyle: 'medium', timeZone: 'UTC' }).format(new Date(date))
 </script>
 
 <style scoped>
