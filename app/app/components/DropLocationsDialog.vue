@@ -51,8 +51,12 @@
           >{{ t('dropDialog.market.viewOnMarket') }}</a>
         </div>
       </section>
-      <section v-else-if="itemName" class="dld__market dld__market--none">
+      <!-- Only a loaded catalogue can say that an item is not in it -->
+      <section v-else-if="itemName && itemsStore.allItems.length" class="dld__market dld__market--none">
         {{ t('dropDialog.market.notTraded') }}
+      </section>
+      <section v-else-if="itemsStore.requested" class="dld__market" aria-busy="true">
+        <div class="dld__skel"></div>
       </section>
 
       <div class="dld__body">
@@ -232,9 +236,11 @@ const props = withDefaults(
   defineProps<{
     modelValue?: boolean
     itemName?: string
+    /** Localizes the title where the catalogue is not loaded yet. */
+    urlName?: string
     thumb?: string
   }>(),
-  { modelValue: false, itemName: '', thumb: '' },
+  { modelValue: false, itemName: '', urlName: '', thumb: '' },
 )
 const emit = defineEmits<{ (e: 'update:modelValue', value: boolean): void }>()
 
@@ -262,7 +268,7 @@ const marketItem = computed<any>(() =>
 // Header title/alt localized to the active locale via the resolved item's
 // url_name; falls back to the exact English `itemName` (unchanged on `en`).
 const displayName = computed(() =>
-  localName('items', marketItem.value && marketItem.value.url_name, props.itemName),
+  localName('items', (marketItem.value && marketItem.value.url_name) || props.urlName, props.itemName),
 )
 const mkt = computed<any>(() => (marketItem.value && marketItem.value.market) || {})
 const lastTrade = computed<any>(() => (mkt.value && mkt.value.last_completed) || null)
@@ -344,7 +350,6 @@ function toggle(i: number) {
 async function load() {
   const name = props.itemName
   if (!name) return
-  itemsStore.requestCatalogue()
   loading.value = true
   error.value = false
   try {
@@ -362,6 +367,7 @@ async function load() {
 // "how often did it cost the user a second attempt", not just raw exceptions.
 function onRetry() {
   trackAction('drops_retry')
+  itemsStore.requestCatalogue()
   load()
 }
 
@@ -393,16 +399,13 @@ function rarityColor(rarity: string): string {
   return '#c08457'
 }
 
+// Prices are asked for on every open; the drop locations of an item never change.
 watch(
-  () => props.modelValue,
-  (open) => {
-    if (open && props.itemName && props.itemName !== lastLoaded.value) load()
-  },
-)
-watch(
-  () => props.itemName,
+  () => (props.modelValue ? props.itemName : ''),
   (name) => {
-    if (props.modelValue && name && name !== lastLoaded.value) load()
+    if (!name) return
+    itemsStore.requestCatalogue()
+    if (name !== lastLoaded.value) load()
   },
 )
 </script>

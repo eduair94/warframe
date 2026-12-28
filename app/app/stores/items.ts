@@ -14,7 +14,7 @@ interface ItemsState {
   items: WarframeItem[]
   locations: any[]
   fortex: Record<string, any>
-  /** Raised by requestCatalogue(); app.vue owns the fetch and lowers it. */
+  /** Raised by requestCatalogue(); app.vue owns the fetch and lowers it once settled. */
   requested: boolean
 }
 

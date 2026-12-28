@@ -186,7 +186,7 @@ const refreshCatalogue = (force = false, onRequest = false) => {
       if (list?.length) items.setItems(list)
     })
     .catch(() => {})
-    .finally(() => { refreshing = false })
+    .finally(() => { refreshing = items.requested = false })
 }
 // A dialog on a catalogue-free page asked for live prices. Pages that carry the
 // catalogue already keep it fresh, so the request costs them nothing.
@@ -194,9 +194,9 @@ watch(
   () => items.requested,
   (requested) => {
     if (!requested) return
-    items.requested = false
     const empty = !items.allItems.length
     if (empty || !currentNeedsCatalogue.value) refreshCatalogue(empty, true)
+    if (!refreshing) items.requested = false
   }
 )
 const onVisibilityChange = () => {

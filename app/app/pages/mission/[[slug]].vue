@@ -60,7 +60,7 @@
             <ul class="ms-list">
               <li v-for="(rw, wi) in rot.rewards" :key="'rw' + wi" class="ms-row">
                 <img class="an-thumb" :src="itemThumb({ itemName: rw.itemName, thumb: rw.thumb, urlName: rw.url_name })" :alt="rw.itemName" @error="onImgError" />
-                <button class="ms-row__name" type="button" @click="openDrops(rw.itemName, rw.thumb)">{{ localName('items', rw.url_name, rw.itemName) }}</button>
+                <button class="ms-row__name" type="button" @click="openDrops(rw)">{{ localName('items', rw.url_name, rw.itemName) }}</button>
                 <span class="ms-row__chance"><i class="ms-dot" :style="{ background: rarityColor(rw.rarity) }"></i>{{ fmtChance(rw.chance) }}%</span>
                 <span class="ms-row__plat">{{ rw.tradeable ? fmtPlat(rw.price) + 'p' : '—' }}</span>
               </li>
@@ -127,7 +127,7 @@
       </div>
     </template>
 
-    <DropLocationsDialog v-model="dropsDialog" :item-name="dropsItem" :thumb="dropsThumb" />
+    <DropLocationsDialog v-model="dropsDialog" :item-name="dropsItem.itemName" :url-name="dropsItem.url_name" :thumb="dropsItem.thumb" />
   </div>
 </template>
 
@@ -248,9 +248,8 @@ function onImgError(e: Event) { (e.target as HTMLImageElement).src = THUMB_PLACE
 
 // Drop dialog reuse
 const dropsDialog = ref(false)
-const dropsItem = ref('')
-const dropsThumb = ref('')
-function openDrops(name: string, thumb: string) { dropsItem.value = name; dropsThumb.value = thumb || ''; dropsDialog.value = true }
+const dropsItem = ref<Partial<Reward>>({})
+function openDrops(reward: Reward) { dropsItem.value = reward; dropsDialog.value = true }
 
 onMounted(() => {
   const el = document.getElementById('spinner-wrapper')
