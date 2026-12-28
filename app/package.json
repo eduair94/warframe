@@ -27,7 +27,7 @@
     "@nuxtjs/sitemap": "^7.4.0",
     "@pinia/nuxt": "^0.11.0",
     "@sentry/browser": "^11.29.0",
-    "@sentry/node": "^11.29.0",
+    "@sentry/core": "^11.29.0",
     "@takumi-rs/core": "^2.0.0-rc.16",
     "@vite-pwa/nuxt": "^1.0.0",
     "autolinker": "^4.0.0",
