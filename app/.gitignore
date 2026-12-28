@@ -1,5 +1,7 @@
 # Nuxt dev/build outputs
 .output
+.output-next
+.output-previous
 .data
 .nuxt
 .nitro

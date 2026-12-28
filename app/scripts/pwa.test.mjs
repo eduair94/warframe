@@ -39,7 +39,7 @@ async function productionBuildEnv() {
   const workflow = await readFile(new URL('../../.github/workflows/deploy.yml', import.meta.url), 'utf8')
   const resolver = workflow.match(/NUXT_PUBLIC_API_URL="\$\(node -e '([\s\S]*?)'\)"/)?.[1]
   assert.ok(resolver, 'deploy derives the build API origin from PM2 before building the app')
-  assert.match(workflow, /export NUXT_PUBLIC_API_URL\s+export API_URL="\$NUXT_PUBLIC_API_URL"\s+cd app\s+npm ci\s+npm run build/)
+  assert.match(workflow, /export NUXT_PUBLIC_API_URL\s+export API_URL="\$NUXT_PUBLIC_API_URL"\s+cd app\s+npm ci\s+NUXT_BUILD_OUTPUT=\.output-next npm run build/)
   const apiURL = execFileSync(process.execPath, ['-e', resolver], { cwd: new URL('../../', import.meta.url), encoding: 'utf8' })
   return { NUXT_PUBLIC_API_URL: apiURL, API_URL: apiURL }
 }

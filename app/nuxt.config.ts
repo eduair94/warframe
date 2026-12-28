@@ -166,6 +166,8 @@ export default defineNuxtConfig({
   // live port publicly. LIVE_INTERNAL_URL is the server-side (private) target;
   // LIVE_SOCKET_PATH on the live server must match the '/live-io' path below.
   nitro: {
+    // The deploy builds next to the live site: see scripts/swap-build.sh.
+    output: { dir: process.env.NUXT_BUILD_OUTPUT || '.output' },
     // Ship `/_nuxt/*` as pre-compressed .br/.gz siblings so the node server can
     // serve them without compressing on the fly. Rendered (dynamic) responses
     // are compressed by server/plugins/compression.ts instead.

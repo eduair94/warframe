@@ -17,6 +17,8 @@
 // keep their own long-lived `immutable` headers (guarded on text/html here).
 export default defineNitroPlugin((nitro) => {
   nitro.hooks.hook('beforeResponse', (event) => {
+    // The live-feed proxy answers by itself and still passes through here.
+    if (event.handled) return
     const ct = getResponseHeader(event, 'content-type')
     if (typeof ct === 'string' && ct.includes('text/html')) {
       setResponseHeader(event, 'cache-control', 'no-cache, must-revalidate')
