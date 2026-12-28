@@ -5,7 +5,7 @@
     content-class="auth-dialog"
     @update:model-value="$emit('update:modelValue', $event)"
   >
-    <div class="auth">
+    <div class="auth" data-clarity-mask="true">
       <header class="auth__head">
         <span class="auth__node" aria-hidden="true"></span>
         <div class="auth__headtext">

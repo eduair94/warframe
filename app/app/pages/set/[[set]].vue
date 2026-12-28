@@ -329,7 +329,7 @@
         <section class="st-bases">
           <div class="st-bases__lbl">{{ t('setDetail.detail.allBases') }}</div>
           <div class="an-tablewrap">
-            <table class="an-table st-basetable">
+            <table class="an-table st-basetable is-stack">
               <thead>
                 <tr>
                   <th class="col-name">{{ t('setDetail.basisLabel') }}</th>
@@ -350,12 +350,12 @@
                     {{ t('setDetail.basis.' + key) }}
                     <small v-if="!supported[key]" class="an-sub">{{ t('setDetail.partial') }}</small>
                   </td>
-                  <td class="an-num">{{ fmtPlat(allBases[key].setCost) }}p</td>
-                  <td class="an-num">{{ fmtPlat(allBases[key].partsCost) }}p</td>
-                  <td class="an-num an-strong" :class="saveClass(allBases[key].save)">
+                  <td class="an-num" :data-label="t('setDetail.stats.setCost')">{{ fmtPlat(allBases[key].setCost) }}p</td>
+                  <td class="an-num" :data-label="t('setDetail.stats.partsCost')">{{ fmtPlat(allBases[key].partsCost) }}p</td>
+                  <td class="an-num an-strong" :class="saveClass(allBases[key].save)" :data-label="t('setDetail.stats.save')">
                     {{ fmtSigned(allBases[key].save) }}p
                   </td>
-                  <td>
+                  <td :data-label="t('setDetail.cols.verdict')">
                     <span class="pill" :class="verdictPill(allBases[key].verdict)">
                       {{ t('setDetail.verdict.' + allBases[key].verdict) }}
                     </span>
@@ -1127,8 +1127,13 @@ onMounted(() => {
   padding: 26px 26px 8px;
 }
 .st-basetable {
-  min-width: 620px;
   margin-top: 8px;
+}
+/* Below 960px `.is-stack` turns the rows into tiles. */
+@media (min-width: 960px) {
+  .st-basetable {
+    min-width: 620px;
+  }
 }
 .st-basetable tbody tr {
   cursor: pointer;

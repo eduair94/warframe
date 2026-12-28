@@ -94,6 +94,12 @@ function sanitize(params: AnalyticsParams = {}): Record<string, string | number 
   return out
 }
 
+/** Outcomes also sent to Clarity (name only), to filter recordings by them. */
+const CLARITY_EVENTS = new Set([
+  'market_open', 'trade_message_copy', 'watchlist_add', 'alert_create', 'push_subscribe',
+  'pwa_accepted', 'donate_click', 'exception'
+])
+
 /**
  * Send one GA4 event. Safe to call from anywhere, at any time — before the tag
  * has loaded the command queues in `dataLayer` and flushes on load.
@@ -101,6 +107,12 @@ function sanitize(params: AnalyticsParams = {}): Record<string, string | number 
 export function trackEvent(name: string, params: AnalyticsParams = {}) {
   if (typeof window === 'undefined') return
   gtag('event', name.slice(0, MAX_EVENT_NAME), sanitize(params))
+  if (!CLARITY_EVENTS.has(name)) return
+  try {
+    (window as any).clarity?.('event', name)
+  } catch {
+    // Third-party script: its failures stay out of the feature being measured.
+  }
 }
 
 /** Set sticky user properties (available as GA4 user-scoped dimensions). */
@@ -210,6 +222,10 @@ export function useAnalytics() {
 
     trackTour: (action: 'start' | 'complete' | 'skip', extra: AnalyticsParams = {}) =>
       trackEvent(`tour_${action}`, { tool: tool(), ...extra }),
+
+    /** Its own event, not a `tool_action`: GA4 key events are chosen by event name. */
+    trackDonate: (provider: string) =>
+      trackEvent('donate_click', { tool: tool(), provider }),
 
     /** GA4 recommended `share`. `method` = twitter | github | copy_link | … */
     trackShare: (method: string, extra: AnalyticsParams = {}) =>

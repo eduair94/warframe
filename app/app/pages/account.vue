@@ -1,5 +1,5 @@
 <template>
-  <div class="an ac">
+  <div class="an ac" data-clarity-mask="true">
     <div class="an-console">
       <!-- Hero -->
       <header class="an-hero">

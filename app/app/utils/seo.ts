@@ -103,6 +103,11 @@ export const PAGE_SEO: Record<string, PageSeo> = {
     description:
       'Sign in with Google or a one-tap email link to sync your watchlist, vault, farming goals and trade ledger across every device. Export or delete your data anytime.'
   },
+  '/privacy': {
+    title: 'Privacy — Warframe Market Analytics',
+    description:
+      'What this site keeps, what it measures and how to avoid it. Google Analytics, Microsoft Clarity, Sentry, Firebase.'
+  },
   '/portfolio': {
     title: 'Portfolio Tracker — Your Warframe Platinum Holdings',
     description:

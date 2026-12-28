@@ -9,6 +9,10 @@ import type { PageSeo } from './seo'
 
 export const PAGE_SEO_I18N_ACCOUNT: Record<string, Record<string, PageSeo>> = {
   "en": {
+    "/privacy": {
+      "title": "Privacy — Warframe Market Analytics",
+      "description": "What this site keeps, what it measures and how to avoid it. Google Analytics, Microsoft Clarity, Sentry, Firebase."
+    },
     "/foundry": {
       "title": "Warframe Mastery Tracker — Foundry Checklist & MR Calculator",
       "description": "Track every Warframe, weapon and companion you have built and mastered, see the resources you still need, and get your Mastery Rank. Imports warframe-foundry.json."
@@ -31,6 +35,10 @@ export const PAGE_SEO_I18N_ACCOUNT: Record<string, Record<string, PageSeo>> = {
     }
   },
   "es": {
+    "/privacy": {
+      "title": "Privacidad — Warframe Market Analytics",
+      "description": "Qué guarda este sitio, qué mide y cómo evitarlo. Google Analytics, Microsoft Clarity, Sentry, Firebase."
+    },
     "/vault": {
       "title": "Rastreador de inventario Prime: Valor de tu colección de Warframe",
       "description": "Registra cada parte Prime que posees y mira su valor real en platino según el volumen de mercado. Rastreador de inventario y valor neto de Warframe gratis."
@@ -53,6 +61,10 @@ export const PAGE_SEO_I18N_ACCOUNT: Record<string, Record<string, PageSeo>> = {
     }
   },
   "pt": {
+    "/privacy": {
+      "title": "Privacidade — Warframe Market Analytics",
+      "description": "O que este site guarda, o que mede e como evitar isso. Google Analytics, Microsoft Clarity, Sentry, Firebase."
+    },
     "/vault": {
       "title": "Rastreador de Coleção Prime — Valor do seu Inventário Warframe",
       "description": "Rastreie cada parte Prime que possui e veja o valor real em platina, ajustado pelo volume de trocas. Rastreador gratuito de inventário e valor total no Warframe."
@@ -75,6 +87,10 @@ export const PAGE_SEO_I18N_ACCOUNT: Record<string, Record<string, PageSeo>> = {
     }
   },
   "de": {
+    "/privacy": {
+      "title": "Datenschutz — Warframe Market Analytics",
+      "description": "Was diese Website speichert, was sie misst und wie du es vermeidest. Google Analytics, Microsoft Clarity, Sentry, Firebase."
+    },
     "/vault": {
       "title": "Warframe Prime-Sammlungs-Tracker — Wert deiner Sammlung",
       "description": "Erfasse jedes deiner Prime-Teile und sieh ihren echten Wert in Platin, gewichtet nach Handelsvolumen. Kostenloser Warframe-Inventar- und Vermögens-Tracker."
@@ -97,6 +113,10 @@ export const PAGE_SEO_I18N_ACCOUNT: Record<string, Record<string, PageSeo>> = {
     }
   },
   "fr": {
+    "/privacy": {
+      "title": "Confidentialité — Warframe Market Analytics",
+      "description": "Ce que ce site conserve, ce qu’il mesure et comment l’éviter. Google Analytics, Microsoft Clarity, Sentry, Firebase."
+    },
     "/vault": {
       "title": "Suivi d'inventaire Prime — Valeur de votre collection Warframe",
       "description": "Suivez chaque composant Prime possédé et découvrez sa valeur réelle en platine, ajustée selon le volume d'échange. Outil gratuit de suivi d'inventaire Warframe."
@@ -119,6 +139,10 @@ export const PAGE_SEO_I18N_ACCOUNT: Record<string, Record<string, PageSeo>> = {
     }
   },
   "ru": {
+    "/privacy": {
+      "title": "Конфиденциальность — Warframe Market Analytics",
+      "description": "Что хранит этот сайт, что он измеряет и как этого избежать. Google Analytics, Microsoft Clarity, Sentry, Firebase."
+    },
     "/vault": {
       "title": "Трекер Prime-коллекции Warframe — стоимость инвентаря",
       "description": "Отслеживайте свои Prime-детали и узнайте их реальную стоимость в платине с учетом объема торгов. Бесплатный трекер инвентаря Warframe."
@@ -141,6 +165,10 @@ export const PAGE_SEO_I18N_ACCOUNT: Record<string, Record<string, PageSeo>> = {
     }
   },
   "ko": {
+    "/privacy": {
+      "title": "개인정보 보호 — Warframe Market Analytics",
+      "description": "이 사이트가 저장하고 측정하는 정보와 이를 피하는 방법입니다. Google Analytics, Microsoft Clarity, Sentry, Firebase."
+    },
     "/vault": {
       "title": "Warframe Prime 보관함 추적기 — 내 수집품의 가치 확인",
       "description": "보유한 모든 Prime 부품을 추적하고 실제 거래량을 반영한 정확한 플래티넘 가치를 확인하세요. 무료 Warframe 인벤토리 및 자산 가치 추적기."
@@ -163,6 +191,10 @@ export const PAGE_SEO_I18N_ACCOUNT: Record<string, Record<string, PageSeo>> = {
     }
   },
   "ja": {
+    "/privacy": {
+      "title": "プライバシー — Warframe Market Analytics",
+      "description": "このサイトが保存する情報、計測する内容、それを避ける方法について。 Google Analytics, Microsoft Clarity, Sentry, Firebase."
+    },
     "/vault": {
       "title": "Warframe コレクション資産管理｜Prime パーツをplatinum換算",
       "description": "所持しているPrime パーツを登録するだけで、実際の取引量を加味したplatinum価値を自動計算。自分のコレクションの総資産がひと目でわかる無料トラッカーです。"
@@ -185,6 +217,10 @@ export const PAGE_SEO_I18N_ACCOUNT: Record<string, Record<string, PageSeo>> = {
     }
   },
   "zh-hans": {
+    "/privacy": {
+      "title": "隐私 — Warframe Market Analytics",
+      "description": "本站保存哪些信息、统计哪些内容，以及如何避免。 Google Analytics, Microsoft Clarity, Sentry, Firebase."
+    },
     "/vault": {
       "title": "Prime 仓库追踪器 — 估算你的 Warframe 收藏价值",
       "description": "追踪你拥有的每个 Prime 部件，结合实际交易量估算其真实的白金价值。免费的 Warframe 库存与资产追踪工具。"
@@ -207,6 +243,10 @@ export const PAGE_SEO_I18N_ACCOUNT: Record<string, Record<string, PageSeo>> = {
     }
   },
   "zh-hant": {
+    "/privacy": {
+      "title": "隱私權 — Warframe Market Analytics",
+      "description": "本站保存哪些資訊、統計哪些內容，以及如何避免。 Google Analytics, Microsoft Clarity, Sentry, Firebase."
+    },
     "/vault": {
       "title": "Warframe 收藏庫估價 — 你的 Prime 零件值多少白金",
       "description": "追蹤你擁有的每個 Prime 零件，依真實交易量估出實際白金價值。免費的 Warframe 庫存與身家追蹤工具，隨時知道自己的收藏值多少。"
@@ -229,6 +269,10 @@ export const PAGE_SEO_I18N_ACCOUNT: Record<string, Record<string, PageSeo>> = {
     }
   },
   "pl": {
+    "/privacy": {
+      "title": "Prywatność — Warframe Market Analytics",
+      "description": "Co ta strona przechowuje, co mierzy i jak tego uniknąć. Google Analytics, Microsoft Clarity, Sentry, Firebase."
+    },
     "/vault": {
       "title": "Tracker Kolekcji Prime — Ile warta jest Twoja kolekcja Warframe",
       "description": "Śledź każdą posiadaną część Prime i sprawdź jej rzeczywistą wartość w platynie na bazie realnego handlu. Darmowy tracker ekwipunku i wartości konta Warframe."
@@ -251,6 +295,10 @@ export const PAGE_SEO_I18N_ACCOUNT: Record<string, Record<string, PageSeo>> = {
     }
   },
   "it": {
+    "/privacy": {
+      "title": "Privacy — Warframe Market Analytics",
+      "description": "Che cosa conserva questo sito, che cosa misura e come evitarlo. Google Analytics, Microsoft Clarity, Sentry, Firebase."
+    },
     "/vault": {
       "title": "Tracker Collezione Prime — Valore Inventario Warframe",
       "description": "Traccia ogni parte Prime che possiedi e scopri il suo valore reale in platino basato su scambi reali. Tracker gratuito di inventario e valore netto per Warframe."
@@ -273,6 +321,10 @@ export const PAGE_SEO_I18N_ACCOUNT: Record<string, Record<string, PageSeo>> = {
     }
   },
   "uk": {
+    "/privacy": {
+      "title": "Конфіденційність — Warframe Market Analytics",
+      "description": "Що зберігає цей сайт, що він вимірює і як цього уникнути. Google Analytics, Microsoft Clarity, Sentry, Firebase."
+    },
     "/vault": {
       "title": "Warframe: трекер колекції Prime і її ціна в платині",
       "description": "Ведіть облік усіх частин Prime і бачте їхню реальну вартість у платині з поправкою на обсяг торгів. Безкоштовний трекер інвентарю та статків у Warframe."

@@ -53,7 +53,7 @@
         <h2 class="cir-sec__title">{{ t('circuit.incarnonScheduleTitle') }}</h2>
         <p class="cir-sec__sub">{{ t('circuit.incarnonScheduleSub') }}</p>
         <div class="an-tablewrap">
-          <table class="an-table cir-table">
+          <table class="an-table cir-table is-stack">
             <thead>
               <tr>
                 <th>{{ t('circuit.col.group') }}</th>
@@ -63,11 +63,11 @@
             </thead>
             <tbody>
               <tr v-for="(grp, i) in INCARNON_ROTATION" :key="i" :class="{ 'is-now': i === hardIdx }">
-                <td class="cir-grp">{{ INCARNON_GROUP_LABELS[i] }}</td>
-                <td>
+                <td class="col-name cir-grp" :data-label="t('circuit.col.group')">{{ INCARNON_GROUP_LABELS[i] }}</td>
+                <td class="is-wide" :data-label="t('circuit.col.weapons')">
                   <span v-for="w in grp" :key="w" class="cir-inline">{{ w }}</span>
                 </td>
-                <td class="cir-when">{{ whenLabel(i, hardIdx, INCARNON_ROTATION.length) }}</td>
+                <td class="cir-when" :data-label="t('circuit.col.when')">{{ whenLabel(i, hardIdx, INCARNON_ROTATION.length) }}</td>
               </tr>
             </tbody>
           </table>
@@ -79,7 +79,7 @@
         <h2 class="cir-sec__title">{{ t('circuit.warframeScheduleTitle') }}</h2>
         <p class="cir-sec__sub">{{ t('circuit.warframeScheduleSub') }}</p>
         <div class="an-tablewrap">
-          <table class="an-table cir-table">
+          <table class="an-table cir-table is-stack">
             <thead>
               <tr>
                 <th>{{ t('circuit.col.week') }}</th>
@@ -89,11 +89,11 @@
             </thead>
             <tbody>
               <tr v-for="(wk, i) in NORMAL_ROTATION" :key="i" :class="{ 'is-now': i === normalIdx }">
-                <td class="cir-grp">{{ i + 1 }}</td>
-                <td>
+                <td class="col-name cir-grp" :data-label="t('circuit.col.week')">{{ i + 1 }}</td>
+                <td class="is-wide" :data-label="t('circuit.col.warframes')">
                   <span v-for="f in wk" :key="f" class="cir-inline">{{ f }}</span>
                 </td>
-                <td class="cir-when">{{ whenLabel(i, normalIdx, NORMAL_ROTATION.length) }}</td>
+                <td class="cir-when" :data-label="t('circuit.col.when')">{{ whenLabel(i, normalIdx, NORMAL_ROTATION.length) }}</td>
               </tr>
             </tbody>
           </table>

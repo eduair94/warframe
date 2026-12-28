@@ -138,6 +138,7 @@
           Trustpilot
         </a>
         <span>{{ t('siteReviews.contact') }}: <span v-html="contactLink" /></span>
+        <nuxt-link class="footer_star" :to="localePath('/privacy')">{{ t('privacyPage.link') }}</nuxt-link>
         <v-spacer />
         <span
           >{{ t('madeWith') }} <v-icon color="red">mdi-heart</v-icon>

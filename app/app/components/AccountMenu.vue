@@ -35,7 +35,7 @@
 
         <v-list class="acct__list" density="compact">
           <template v-if="signedIn">
-            <div class="acct__head">
+            <div class="acct__head" data-clarity-mask="true">
               <div class="acct__name">{{ auth.profile?.displayName || t('account.tenno') }}</div>
               <div class="acct__email">{{ auth.profile?.email }}</div>
               <div class="acct__sync" :class="`acct__sync--${syncState}`">

@@ -12,8 +12,11 @@ import { firebaseAuth } from "./services/firebaseToken";
 import { UserDataService } from "./services/UserDataService";
 import { isSection } from "./services/userValidate";
 import type { AuthedRequest } from "./Express/Express.interface";
+import { startErrorReporting } from './services/ErrorReporting';
 import { createPriceFreshness } from './services/PriceFreshness';
 import { PRICES_SYNC_ID, SYNC_STATUS_COLLECTION, createSyncStatusReader } from './services/SyncStatus';
+
+startErrorReporting('api');
 
 async function main() {
     await MongooseServer.startConnectionPromise();

@@ -114,6 +114,11 @@ export default defineNuxtConfig({
     trustpilotReader: 'https://trustpilot.digitalshopuy.com/trustpilot/feedbacks/filtered?domain=warframe-app.digitalshopuy.com',
     public: {
       apiURL: PUBLIC_API_URL,
+      // Both stay empty outside production, and empty means inert: the values
+      // are set by ecosystem.config.js as NUXT_PUBLIC_SENTRY_DSN and
+      // NUXT_PUBLIC_CLARITY_ID (public identifiers, not secrets).
+      sentryDsn: '',
+      clarityId: '',
       // Live Socket.IO server (warframe-live process) — separate port/origin from the REST API
       liveURL: process.env.LIVE_URL || 'http://localhost:3530',
       // Firebase WEB config for the optional Tenno account layer. These values
@@ -138,8 +143,8 @@ export default defineNuxtConfig({
   // This is a memory decision, not a size one: the Nitro/Rollup pass was the
   // step that OOM'd at the 4 GB heap the deploy script sets, and emitting maps
   // for the server bundle is the bulk of that peak. Nothing consumes server
-  // maps in production (errors are read from pm2 logs, and the frontend has no
-  // error-reporting service wired up), so this is pure cost. `nuxt dev` is
+  // maps in production (Sentry groups by message, route and component instead),
+  // so this is pure cost. `nuxt dev` is
   // unaffected — it always builds with maps.
 
   sourcemap: {
@@ -200,6 +205,9 @@ export default defineNuxtConfig({
       // one missing prefix reads as a broken site. Fold it onto the canonical
       // English URL instead of 404ing.
       '/en': { redirect: { to: '/', statusCode: 301 } },
+      // Spanish speakers look for the Circuit under its translated name.
+      '/circuito': { redirect: { to: '/es/circuit', statusCode: 301 } },
+      '/es/circuito': { redirect: { to: '/es/circuit', statusCode: 301 } },
       '/en/**': { redirect: { to: '/**', statusCode: 301 } },
       // Disabling Nitro's cache alone does not stop Cloudflare caching static
       // files. Never store worker/manifest responses at the browser or edge.
@@ -744,7 +752,4 @@ export default defineNuxtConfig({
       }
     }
   }
-
-  // (Sentry intentionally omitted — the Nuxt 2 config block was orphaned/inactive.
-  //  Add @sentry/nuxt here later if error tracking is wanted.)
 })

@@ -19,6 +19,11 @@ const WFM = (rps) => ({
     WFM_PROXY_URL: process.env.WFM_PROXY_URL || "",
 });
 
+// Error reporting (Sentry project "warframe"). A DSN only allows sending events,
+// it is public in the browser bundle anyway. Set here and nowhere else, so dev,
+// tests and CI report nothing.
+const SENTRY_DSN = "https://f375324c50d2fd86b7ed90309796a92a@o565953.ingest.us.sentry.io/4512679392051200";
+
 module.exports = {
     apps: [...egress.apps, {
             name: "warframe-sync-prices",
@@ -39,7 +44,7 @@ module.exports = {
             name: "warframe-server",
             autorestart: true,
             script: "dist/server.js",
-            env: WFM(0.1),
+            env: { ...WFM(0.1), SENTRY_DSN },
             log_date_format: "YYYY-MM-DD HH:mm Z",
         },
         {
@@ -59,6 +64,7 @@ module.exports = {
                 NUXT_PUBLIC_API_URL: "https://warframe.digitalshopuy.com",
                 API_URL: "https://warframe.digitalshopuy.com",
                 SITE_URL: "https://warframe-app.digitalshopuy.com",
+                NUXT_PUBLIC_SENTRY_DSN: SENTRY_DSN,
                 PORT: "3312",
                 HOST: "0.0.0.0",
             },
@@ -149,7 +155,7 @@ module.exports = {
             name: "warframe-live",
             autorestart: true,
             script: "dist/live.js",
-            env: { ...WFM(0.25), LIVE_POLL_CONCURRENCY: "2" },
+            env: { ...WFM(0.25), LIVE_POLL_CONCURRENCY: "2", SENTRY_DSN },
             log_date_format: "YYYY-MM-DD HH:mm Z",
         },
     ],

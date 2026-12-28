@@ -6,6 +6,7 @@ import { ValidationChain, validationResult } from "express-validator";
 import rateLimit from "express-rate-limit";
 import * as http from "http";
 import { bError } from "../utils";
+import { reportError } from "../services/ErrorReporting";
 import { INBOUND_RATE_LIMIT } from "../constants";
 import {
   AuthedRequest,
@@ -80,6 +81,12 @@ class Express {
     return this.recaptcha.middleware.verify;
   }
 
+  /** The `{ error }` answer of a failed handler, reported on the way out. */
+  private fail(route: string, e: any, fallback: string = "error") {
+    reportError(e, route);
+    return bError(e?.message || fallback);
+  }
+
   /**
    * Lets Cloudflare's shared (edge) cache serve these JSON responses and, most
    * importantly, keep serving the last good copy when the origin errors or times
@@ -131,12 +138,12 @@ class Express {
           const result: any = await cache.getOrSet(
             req.originalUrl,
             ttlSeconds * 1000,
-            async () => f(req, res).catch((e) => bError(e.message))
+            async () => f(req, res).catch((e) => this.fail(requestUrl, e))
           );
           this.setEdgeCacheHeaders(res, ttlSeconds);
           res.json(result);
         } catch (e: any) {
-          res.json(bError(e?.message || "cache error"));
+          res.json(this.fail(requestUrl, e, "cache error"));
         }
       }
     );
@@ -154,12 +161,12 @@ class Express {
           const result: any = await cache.getOrSet(
             req.originalUrl,
             ttlSeconds * 1000,
-            async () => f(req, res).catch((e) => bError(e.message))
+            async () => f(req, res).catch((e) => this.fail(requestUrl, e))
           );
           this.setEdgeCacheHeaders(res, ttlSeconds);
           res.json(result);
         } catch (e: any) {
-          res.json(bError(e?.message || "cache error"));
+          res.json(this.fail(requestUrl, e, "cache error"));
         }
       }
     );
@@ -183,7 +190,7 @@ class Express {
         try {
           res.json(await f(req, res));
         } catch (e: any) {
-          res.status(503).json(bError(e?.message || "unhealthy"));
+          res.status(503).json(this.fail(requestUrl, e, "unhealthy"));
         }
       }
     );
@@ -219,7 +226,7 @@ class Express {
       requireAdminToken,
       async (req: Request, res: Response) => {
         const result: any = await f(req, res).catch((e) => {
-          return bError(e.message);
+          return this.fail(requestUrl, e);
         });
         res.json(result);
       }
@@ -293,7 +300,7 @@ class Express {
       async (req: Request, res: Response) => {
         this.setPrivateHeaders(res);
         const result: any = await f(req as AuthedRequest, res).catch((e) =>
-          bError(e?.message || "error")
+          this.fail(requestUrl, e)
         );
         res.json(result);
       }
@@ -314,7 +321,7 @@ class Express {
         this.setPrivateHeaders(res);
         const result: any = await f(req as AuthedRequest, res).catch((e) => {
           console.error("[auth route]", requestUrl, e?.message);
-          return bError(e?.message || "error");
+          return this.fail(requestUrl, e);
         });
         res.json(result);
       }
@@ -356,7 +363,7 @@ class Express {
         if (!errors.isEmpty()) return { error: errors.array() };
         const result: any = await f(req).catch((e) => {
           console.error(e);
-          return bError(e.message);
+          return this.fail(requestUrl, e);
         });
         res.json(result);
       }
@@ -376,7 +383,7 @@ class Express {
           const errors = validationResult(req);
           if (!errors.isEmpty()) return { error: errors.array() };
           const result: any = await f(req).catch((e) => {
-            return bError(e.message);
+            return this.fail(requestUrl, e);
           });
           res.json(result);
         } else {

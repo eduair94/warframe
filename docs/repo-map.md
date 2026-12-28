@@ -99,6 +99,7 @@ Nuxt 4 file-based routing under `app/app/pages/`. `:x?` = optional param.
 | `/mission/:slug?` | [app/app/pages/mission/[[slug]].vue](app/app/pages/mission/[[slug]].vue) |
 | `/movers` | [app/app/pages/movers.vue](app/app/pages/movers.vue) |
 | `/portfolio` | [app/app/pages/portfolio.vue](app/app/pages/portfolio.vue) |
+| `/privacy` | [app/app/pages/privacy.vue](app/app/pages/privacy.vue) |
 | `/relic-farming` | [app/app/pages/relic-farming.vue](app/app/pages/relic-farming.vue) |
 | `/relic/:relic?` | [app/app/pages/relic/[[relic]].vue](app/app/pages/relic/[[relic]].vue) |
 | `/relics-value` | [app/app/pages/relics-value.vue](app/app/pages/relics-value.vue) |
@@ -121,7 +122,7 @@ Nuxt 4 file-based routing under `app/app/pages/`. `:x?` = optional param.
 
 Business logic + external clients. Each `*.ts` usually has a sibling `*.test.ts`.
 
-`AyatanPriceCalculator` · `BaseWarframeClient` · `CacheService` · `CacheWarmer` · `DropService` · `DucatMetadata` · `EndoCost` · `FoundryService` · `HeaderService` · `HttpService` · `ItemProcessor` · `ItemService` · `MarketAnalyticsService` · `MarketService` · `MissionService` · `ModFlipCalculator` · `OrderCalculator` · `PriceFreshness` · `PriceHistoryService` · `PriceRefreshScheduler` · `ProxyManagerAdapter` · `PushAlertService` · `PushSubscriptionService` · `RelicService` · `RivenService` · `SetService` · `SocksConnector` · `SocksFailover` · `StatisticsCalculator` · `SyncStatus` · `TranslationService` · `UndiciHttpService` · `UserDataService` · `WfmIdentity` · `WfmProxy` · `WfmRateLimiter` · `WfmSyncGuard` · `firebaseToken` · `index` · `missionSlug` · `pushEval` · `pushMessages` · `pushValidate` · `userMerge` · `userTypes` · `userValidate`
+`AyatanPriceCalculator` · `BaseWarframeClient` · `CacheService` · `CacheWarmer` · `DropService` · `DucatMetadata` · `EndoCost` · `ErrorReporting` · `FoundryService` · `HeaderService` · `HttpService` · `ItemProcessor` · `ItemService` · `MarketAnalyticsService` · `MarketService` · `MissionService` · `ModFlipCalculator` · `OrderCalculator` · `PriceFreshness` · `PriceHistoryService` · `PriceRefreshScheduler` · `ProxyManagerAdapter` · `PushAlertService` · `PushSubscriptionService` · `RelicService` · `RivenService` · `SetService` · `SocksConnector` · `SocksFailover` · `StatisticsCalculator` · `SyncStatus` · `TranslationService` · `UndiciHttpService` · `UserDataService` · `WfmIdentity` · `WfmProxy` · `WfmRateLimiter` · `WfmSyncGuard` · `firebaseToken` · `index` · `missionSlug` · `pushEval` · `pushMessages` · `pushValidate` · `userMerge` · `userTypes` · `userValidate`
 
 ## Sync jobs (root `sync_*.ts`)
 
@@ -131,7 +132,7 @@ One-shot data importers run via `npm run <name>` / cron. They populate Mongo.
 
 ## i18n modules (`app/i18n/messages/`) — token traps
 
-42 locale modules. **Large ones — read narrowly (offset/limit or grep a key), never whole:**
+43 locale modules. **Large ones — read narrowly (offset/limit or grep a key), never whole:**
 
 | Module | Size |
 | --- | --- |
@@ -165,4 +166,4 @@ One-shot data importers run via `npm run <name>` / cron. They populate Mongo.
 | `app/i18n/messages/movers.ts` | 33 KB |
 | `app/i18n/messages/toolDetail.ts` | 31 KB |
 
-_13 smaller modules omitted. See `app/i18n/CLAUDE.md`._
+_14 smaller modules omitted. See `app/i18n/CLAUDE.md`._

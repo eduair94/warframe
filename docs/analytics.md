@@ -1,4 +1,4 @@
-# Analytics (GA4)
+# Analytics (GA4, Clarity, Sentry, IndexNow)
 
 Property: **G-HD4PTPEGPP** (replaced `G-F97PNVRMRF` on 2026-07-19).
 Google Ads tag `AW-972399920` is unchanged and still fires its own page view on load.
@@ -71,6 +71,7 @@ all 30+ pages instead of one event name per page.
 | `push_subscribe` / `push_unsubscribe` / `push_denied` / `push_error` | `result` | Web Push opt-in funnel |
 | `pwa_prompt` / `pwa_accepted` / `pwa_dismissed` / `pwa_ios_hint` | `platform` | install funnel |
 | `tour_start` / `tour_complete` / `tour_skip` | `tour`, `trigger` | driver.js onboarding |
+| `donate_click` | `provider` (`kofi`/`mercadopago`) | leaves for a donation page. Until December 2026 it was a `tool_action` |
 | `share` | `method` | social/share links |
 | `locale_change` | `locale_from`, `locale_to` | which translations actually get used |
 | `content_engage` | `action`, `content_id`, `guide_slug`, `target_route`, `placement` | guides, FAQ, videos, creators, tool directory |
@@ -86,12 +87,16 @@ Custom parameters are **not** reportable until registered as custom dimensions
 
 `tool`, `item_name`, `source`, `filter_name`, `filter_value`, `sort_by`, `action`, `dialog`, `calc_kind`,
 `position`, `side`, `result`, `metric_name`, `metric_rating`, `link_target`, `content_id`, `locale_to`,
-`guide_slug`, `target_route`, `placement`.
+`guide_slug`, `target_route`, `placement`, `provider`, `description`.
 
 User-scoped dimensions: `app_locale`, `display_mode`, `viewport_class`.
 
 Suggested key events (conversions): `market_open`, `trade_message_copy`, `watchlist_add`, `alert_create`,
-`push_subscribe`, `pwa_accepted`, `tool_action` filtered to `donate_click`.
+`push_subscribe`, `pwa_accepted`, `donate_click`.
+
+None of this was registered on 2026-12-28 (only the default `purchase` key event exists). A parameter is
+reportable only from the day its dimension is created. Most `direct` sessions from China on desktop Chrome
+show no engagement (6,334 sessions, 2 engaged in 28 days): read reports with engaged sessions, not sessions.
 
 GA4 limits enforced in `useAnalytics.ts`: event name ≤40 chars, param name ≤40, param value ≤100 chars,
 ≤25 params per event; empty/NaN values are dropped, numbers rounded to 2 decimals
@@ -120,3 +125,28 @@ Add a helper to `useAnalytics.ts` (or use `track(name, params)` for a one-off), 
 component. Rules: never emit inside a computed/watcher that re-runs on the 2-minute catalogue poll, debounce
 text inputs (≥600 ms), keep parameters low-cardinality, and never send user-supplied text other than
 `search_term`.
+
+## Microsoft Clarity
+
+`app/app/plugins/clarity.client.ts` loads it on the first interaction; `utils/clarity-policy.ts` decides who is
+left out: bots, Global Privacy Control, the EEA, the UK and Switzerland (by time zone; unknown counts as inside),
+`/account` and sign-in links. Account markup carries `data-clarity-mask`. The key events above and `exception`
+are mirrored as Clarity events, name only. Off until `NUXT_PUBLIC_CLARITY_ID` is set for `warframe-app` in
+`ecosystem.config.js`.
+
+## Sentry (project `warframe`)
+
+Errors only, from three places, told apart by the `runtime` tag: `browser`
+(`app/app/plugins/error-reporting.client.ts`), `nitro` (`app/server/plugins/error-reporting.ts`), `api` and
+`live` (`services/ErrorReporting.ts`). The DSN is set in `ecosystem.config.js` only, so dev, tests and CI report
+nothing. The browser downloads the SDK only after an error, reports five different ones per page load at most,
+and skips bots, network failures and extensions. Servers send each error once an hour, twenty at most. There
+are no source maps (build memory), so use the `component`, `lifecycle`, `page` and `route` tags.
+
+`/privacy` tells visitors all of the above in 13 languages: change both together.
+
+## IndexNow
+
+After a deploy, `scripts/indexnow.mjs` sends Bing, Yandex and the rest the pages whose own content files
+changed, in every language the sitemap lists. Test with
+`node scripts/indexnow.mjs <base> <head> --dry-run`.

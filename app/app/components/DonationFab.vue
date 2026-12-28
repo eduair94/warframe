@@ -34,7 +34,7 @@
             target="_blank"
             rel="noopener"
             :aria-label="t('home.donate.paypalAria')"
-            @click="trackAction('donate_click', { provider: 'kofi' })"
+            @click="trackDonate('kofi')"
           >
             <picture class="don__ico">
               <source srcset="/img/paypal_icon.webp" type="image/webp" />
@@ -50,7 +50,7 @@
             target="_blank"
             rel="noopener"
             :aria-label="t('home.donate.mercadopagoAria')"
-            @click="trackAction('donate_click', { provider: 'mercadopago' })"
+            @click="trackDonate('mercadopago')"
           >
             <picture class="don__ico">
               <source srcset="/img/mercadopago_icon.webp" type="image/webp" />
@@ -88,7 +88,7 @@
 import { ref } from 'vue'
 
 const { t } = useI18n()
-const { trackAction } = useAnalytics()
+const { trackAction, trackDonate } = useAnalytics()
 const open = ref(false)
 
 // The button appears on every page, so the open is the funnel step that tells us where

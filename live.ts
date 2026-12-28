@@ -5,6 +5,7 @@ import WebSocket from 'ws';
 import { HttpsProxyAgent } from 'https-proxy-agent';
 import { SocksProxyAgent } from 'socks-proxy-agent';
 import { MongooseServer } from './database';
+import { startErrorReporting } from './services/ErrorReporting';
 import WarframeUndici from './warframe-undici';
 import { ItemService } from './services/ItemService';
 import { PriceHistoryService } from './services/PriceHistoryService';
@@ -25,6 +26,8 @@ import {
   WFM_SOCKET_USER_AGENT,
   wfmSocketReconnectDelayMs,
 } from './services/live/WfmNewOrders';
+
+startErrorReporting('live');
 
 async function main() {
   const cfg = readLiveConfig(process.env);

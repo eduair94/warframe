@@ -267,3 +267,21 @@ jobs:
           done
           echo "::warning::Deploy succeeded on the box but the public endpoint is not answering — check the Cloudflare Tunnel."
           exit 1
+
+  # Bing and Yandex send most of the organic visits: tell them which pages this
+  # deploy changed. Advisory — a failure here says nothing about the deploy.
+  indexnow:
+    name: Notify search engines (IndexNow) [advisory]
+    needs: deploy
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - name: Submit changed pages
+        run: node scripts/indexnow.mjs "${{ github.event.before }}" "${{ github.sha }}"

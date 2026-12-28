@@ -502,6 +502,68 @@
   }
 }
 
+/* Compact data tables — opt in with `.is-stack` + a `data-label` on each cell.
+   Unlike `.is-cards` (prose, one label/value pair per line) these rows are short
+   facts, so below 960px each row becomes a small tile: title on top, the figures
+   in as many columns as fit. `.is-wide` marks a cell that needs the full width.
+   Nothing scrolls sideways. A title cell shows its label only if it has one. */
+.an-table.is-stack td.is-wide {
+  text-align: left;
+  white-space: normal;
+}
+@media (max-width: 959px) {
+  .an-table.is-stack,
+  .an-table.is-stack tbody {
+    display: block;
+    min-width: 0;
+    width: 100%;
+  }
+  .an-table.is-stack thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  .an-table.is-stack tbody tr {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+    gap: 8px 14px;
+    margin: 0 0 10px;
+    padding: 10px 14px 12px;
+    border: 1px solid var(--orokin-line);
+  }
+  .an-table.is-stack tbody td {
+    display: block;
+    width: auto;
+    min-width: 0;
+    padding: 0;
+    border-top: 0;
+    text-align: left;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .an-table.is-stack tbody td.col-name,
+  .an-table.is-stack tbody td.is-wide {
+    grid-column: 1 / -1;
+  }
+  .an-table.is-stack td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    font-family: var(--font-hud);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-dim);
+  }
+  .an-table.is-stack td.col-name[data-label]::before {
+    display: inline;
+    margin-right: 8px;
+  }
+}
+
 .an-num {
   font-family: var(--font-hud);
   font-weight: 600;

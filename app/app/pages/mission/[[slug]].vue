@@ -103,7 +103,7 @@
           <input v-model="q" type="search" class="an-search an-field" :aria-label="t('mission.searchPlaceholder')" :placeholder="t('mission.searchPlaceholder')" />
         </div></div>
         <div class="an-tablewrap">
-          <table class="an-table">
+          <table class="an-table is-stack">
             <thead><tr>
               <th class="col-name">{{ t('mission.col.node') }}</th>
               <th>{{ t('mission.col.planet') }}</th>
@@ -114,12 +114,12 @@
             </tr></thead>
             <tbody>
               <tr v-for="row in filteredRows" :key="row.slug">
-                <td><nuxt-link :to="localePath('/mission/' + row.slug)" class="ms-link">{{ row.location }}</nuxt-link></td>
-                <td>{{ row.planet }}</td>
-                <td>{{ row.missionType || (row.gameMode !== 'Normal' ? row.gameMode : '—') }}</td>
-                <td v-if="hasFaction">{{ row.faction || '—' }}</td>
-                <td v-if="hasLevels">{{ row.minLevel != null ? row.minLevel + '–' + row.maxLevel : '—' }}</td>
-                <td class="an-num an-strong">{{ fmtPlat(row.bestValue) }}p</td>
+                <td class="col-name"><nuxt-link :to="localePath('/mission/' + row.slug)" class="ms-link">{{ row.location }}</nuxt-link></td>
+                <td :data-label="t('mission.col.planet')">{{ row.planet }}</td>
+                <td :data-label="t('mission.col.type')">{{ row.missionType || (row.gameMode !== 'Normal' ? row.gameMode : '—') }}</td>
+                <td v-if="hasFaction" :data-label="t('mission.col.faction')">{{ row.faction || '—' }}</td>
+                <td v-if="hasLevels" :data-label="t('mission.col.level')">{{ row.minLevel != null ? row.minLevel + '–' + row.maxLevel : '—' }}</td>
+                <td class="an-num an-strong" :data-label="t('mission.col.value')">{{ fmtPlat(row.bestValue) }}p</td>
               </tr>
             </tbody>
           </table>

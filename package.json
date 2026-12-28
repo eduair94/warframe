@@ -54,6 +54,7 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
+    "@sentry/node": "^11.29.0",
     "@types/tough-cookie": "^4.0.5",
     "axios": "^1.11.0",
     "axios-retry": "^4.5.0",
