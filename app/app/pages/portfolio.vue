@@ -44,13 +44,7 @@
           @update:model-value="onPick"
         >
           <template #item="{ props: itemProps, item }">
-            <v-list-item v-bind="itemProps" :title="item.raw.name">
-              <template #prepend>
-                <v-avatar size="28" rounded="sm">
-                  <v-img :src="itemThumb({ urlName: item.raw.url_name, itemName: item.raw.item_name, thumb: item.raw.thumb })" />
-                </v-avatar>
-              </template>
-            </v-list-item>
+            <ItemPickerOption :item="item" :item-props="itemProps" rounded="sm" />
           </template>
         </v-autocomplete>
       </div>
@@ -128,7 +122,6 @@ import type { LiveUpdate } from '~/utils/liveTypes'
 
 const { t } = useI18n()
 const { localItemName } = useLocalizedName()
-const { itemThumb } = useItemThumb()
 const { categoryOf, categoryOptionsFor } = useItemCategory()
 const { startTour, maybeAutoStart } = useAlertTour()
 const push = usePushAlerts()

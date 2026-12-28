@@ -81,13 +81,7 @@
               @update:model-value="onPick"
             >
               <template #item="{ props: itemProps, item }">
-                <v-list-item v-bind="itemProps" :title="item.raw.name">
-                  <template #prepend>
-                    <v-avatar size="28" rounded="0">
-                      <v-img :src="itemThumb({ urlName: item.raw.url_name, itemName: item.raw.item_name, thumb: item.raw.thumb })" />
-                    </v-avatar>
-                  </template>
-                </v-list-item>
+                <ItemPickerOption :item="item" :item-props="itemProps" />
               </template>
             </v-autocomplete>
 
