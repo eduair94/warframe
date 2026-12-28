@@ -109,6 +109,9 @@ export default defineNuxtConfig({
     // Runtime override: NUXT_API_INTERNAL. Default is correct on the prod box
     // (API is warframe-server on 127.0.0.1:3529) and in local dev.
     apiInternal: process.env.API_INTERNAL_URL || 'http://127.0.0.1:3529',
+    // SERVER-ONLY reader of this site's Trustpilot page (server/utils/site-reviews.ts).
+    // It answers without a key only from the production servers.
+    trustpilotReader: 'https://trustpilot.digitalshopuy.com/trustpilot/feedbacks/filtered?domain=warframe-app.digitalshopuy.com',
     public: {
       apiURL: PUBLIC_API_URL,
       // Live Socket.IO server (warframe-live process) — separate port/origin from the REST API
@@ -173,6 +176,8 @@ export default defineNuxtConfig({
       // is a single Nitro process); rebuilt on restart. Effective data freshness
       // is bounded by this plus the API's own 60s cache.
       '/**': { swr: 60 },
+      // Already answered from memory; a cached copy would only be older.
+      '/api/site-reviews': { cache: false },
       // High-cardinality dynamic routes stay dynamic so the in-memory SWR cache
       // can't grow unbounded (one entry per set/relic × locale). They're already
       // fast via the internal API base + the API's Redis cache. i18n prefixes the

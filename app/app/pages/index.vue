@@ -615,6 +615,8 @@
       </v-btn>
     </div>
 
+    <SiteReviews />
+
     <!-- Open Source Project Information -->
     <v-card class="market-source mt-4 mb-3" variant="outlined">
       <v-card-text class="text-center">

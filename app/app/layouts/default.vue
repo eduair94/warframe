@@ -128,6 +128,16 @@
         >
           <v-icon size="14">mdi-star</v-icon> {{ t('star_on_github') }}
         </a>
+        <a
+          v-if="onTrustpilot"
+          :href="TRUSTPILOT.page"
+          target="_blank"
+          rel="noopener noreferrer"
+          @click="trackAction('trustpilot_click', { source: 'footer', target: 'page' })"
+        >
+          Trustpilot
+        </a>
+        <span>{{ t('siteReviews.contact') }}: <span v-html="contactLink" /></span>
         <v-spacer />
         <span
           >{{ t('madeWith') }} <v-icon color="red">mdi-heart</v-icon>
@@ -155,6 +165,17 @@ const { t, locale } = useI18n()
 // Keep drawer navigation on the visitor's locale (prefix_except_default)
 const localePath = useLocalePath()
 const { trackAction, trackTour } = useAnalytics()
+
+// The link shows only once the site has a Trustpilot page. Its own key: the
+// homepage reads the same endpoint for the reviews, the footer needs a yes or no.
+const { data: onTrustpilot } = useFetch('/api/site-reviews', {
+  key: 'on-trustpilot',
+  transform: ({ reviews }) => reviews !== null,
+})
+// Cloudflare rewrites addresses in the HTML ("Email Address Obfuscation"), which
+// breaks hydration. Its opt-out is a comment, and Vue drops template comments.
+const contactLink =
+  '<!--email_off--><a href="mailto:warframe@digitalshopuy.com">warframe@digitalshopuy.com</a><!--/email_off-->'
 
 // Per-route SEO — one place that gives every page a unique, keyword-rich title
 // and meta description (og/twitter mirrors included). Pages only set i18n
@@ -970,11 +991,14 @@ body .v-footer a {
 body .v-footer a:hover {
   color: #e7cf95 !important;
 }
+.footer_content {
+  flex-wrap: wrap;
+  gap: 4px 14px;
+}
 .footer_star {
   display: inline-flex;
   align-items: center;
   gap: 3px;
-  margin-left: 14px;
 }
 .footer_star .v-icon {
   color: #c8a85c;

@@ -86,7 +86,7 @@ async function renderHome(q = '') {
   app.use(vuetify.createVuetify({ ssr: true, components: vuetify.components, directives: vuetify.directives }))
   app.component('NuxtLink', RouterLink)
   for (const name of ['MarketWatchButton', 'LastTransactionCell', 'ItemComparison', 'DropLocationsDialog',
-    'OrderBookDialog', 'PriceHistoryChart', 'TradeMessageButtons', 'GitHubButton']) {
+    'OrderBookDialog', 'PriceHistoryChart', 'TradeMessageButtons', 'GitHubButton', 'SiteReviews']) {
     app.component(name, { render: () => null })
   }
   const nodes = elements(parseHtml(await renderer.renderToString(app)))
