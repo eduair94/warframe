@@ -5,7 +5,7 @@ import WebSocket from 'ws';
 import { HttpsProxyAgent } from 'https-proxy-agent';
 import { SocksProxyAgent } from 'socks-proxy-agent';
 import { MongooseServer } from './database';
-import { startErrorReporting } from './services/ErrorReporting';
+import { reportFatal, startErrorReporting } from './services/ErrorReporting';
 import WarframeUndici from './warframe-undici';
 import { ItemService } from './services/ItemService';
 import { PriceHistoryService } from './services/PriceHistoryService';
@@ -254,7 +254,8 @@ async function writeThrough(itemService: ItemService, url: string, book: LiveBoo
   } as any);
 }
 
-main().catch((e) => {
+main().catch(async (e) => {
   console.error('[live] fatal', e);
+  await reportFatal(e);
   process.exit(1);
 });

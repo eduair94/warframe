@@ -56,8 +56,8 @@
           <table class="an-table cir-table is-stack">
             <thead>
               <tr>
-                <th>{{ t('circuit.col.group') }}</th>
-                <th>{{ t('circuit.col.weapons') }}</th>
+                <th class="col-name">{{ t('circuit.col.group') }}</th>
+                <th class="col-name">{{ t('circuit.col.weapons') }}</th>
                 <th>{{ t('circuit.col.when') }}</th>
               </tr>
             </thead>
@@ -82,8 +82,8 @@
           <table class="an-table cir-table is-stack">
             <thead>
               <tr>
-                <th>{{ t('circuit.col.week') }}</th>
-                <th>{{ t('circuit.col.warframes') }}</th>
+                <th class="col-name">{{ t('circuit.col.week') }}</th>
+                <th class="col-name">{{ t('circuit.col.warframes') }}</th>
                 <th>{{ t('circuit.col.when') }}</th>
               </tr>
             </thead>
@@ -333,7 +333,11 @@ onBeforeUnmount(() => {
   font-family: 'Rajdhani', sans-serif;
   font-weight: 700;
   color: #c8a85c;
-  width: 64px;
+}
+@media (min-width: 960px) {
+  .cir-table .cir-grp {
+    width: 64px;
+  }
 }
 .cir-inline {
   display: inline-block;

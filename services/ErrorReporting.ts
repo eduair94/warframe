@@ -1,3 +1,6 @@
+import * as fs from 'fs';
+import * as os from 'os';
+import * as path from 'path';
 import * as Sentry from '@sentry/node';
 
 /**
@@ -43,23 +46,44 @@ export function isExpectedError(error: unknown): boolean {
   return EXPECTED.test(String((error as Error)?.message ?? error));
 }
 
+/**
+ * One fatal report an hour per service. pm2 restarts a crashed process at once, so
+ * a crash loop would empty the shared Sentry quota; the in-memory gate dies with it.
+ */
+export function allowFatal(file: string, now: number = Date.now(), repeatMs: number = REPEAT_MS): boolean {
+  try {
+    if (now - fs.statSync(file).mtimeMs < repeatMs) return false;
+  } catch {
+    // No file yet: first fatal error on this machine.
+  }
+  try {
+    fs.writeFileSync(file, '');
+  } catch {
+    // Read-only temp folder: a repeated report is better than none.
+  }
+  return true;
+}
+
 let enabled = false;
 const allow = createReportGate();
 
 export function startErrorReporting(service: string, dsn: string | undefined = process.env.SENTRY_DSN): void {
   if (!dsn || enabled) return;
+  const fatalFile = path.join(os.tmpdir(), `warframe-${service}-last-fatal-report`);
   Sentry.init({
     dsn,
     environment: 'production',
     initialScope: { tags: { runtime: service } },
-    // Errors only, no instrumentation. An uncaught error or rejection is reported
-    // and then ends the process exactly as Node does by default (pm2 restarts it).
+    // Errors only, no instrumentation. An uncaught error is reported and then ends the
+    // process as Node does by default (pm2 restarts it). Unhandled rejections reach the
+    // same handler through Node itself; the SDK's own integration for them would keep
+    // the process alive on some errors, such as AbortError.
     defaultIntegrations: false,
+    enableRuntimeChannelInjection: false,
     integrations: [
       Sentry.linkedErrorsIntegration(),
       Sentry.dedupeIntegration(),
       Sentry.onUncaughtExceptionIntegration(),
-      Sentry.onUnhandledRejectionIntegration({ mode: 'strict' }),
     ],
     // SDK v11 collects request, user and query data unless told not to.
     dataCollection: {
@@ -73,10 +97,13 @@ export function startErrorReporting(service: string, dsn: string | undefined = p
       stackFrameVariables: false,
     },
     beforeSend(event) {
+      const fatal = event.exception?.values?.some((value) => value.mechanism?.handled === false);
+      if (fatal && !allowFatal(fatalFile)) return null;
       delete event.user;
       delete event.request;
       delete event.breadcrumbs;
       delete event.server_name;
+      delete event.extra; // the SDK copies a thrown plain object here, whatever it holds
       if (event.message) event.message = scrubMessage(event.message);
       for (const value of event.exception?.values ?? []) {
         if (value.value) value.value = scrubMessage(value.value);
@@ -85,6 +112,13 @@ export function startErrorReporting(service: string, dsn: string | undefined = p
     },
   });
   enabled = true;
+}
+
+/** Report an error that is about to end the process, and wait until it has left. */
+export async function reportFatal(error: unknown): Promise<void> {
+  if (!enabled) return;
+  Sentry.captureException(error, { mechanism: { handled: false, type: 'generic' } });
+  await Sentry.flush(2000);
 }
 
 /** Report a handled failure. `route` is the registered pattern, never the visitor's URL. */

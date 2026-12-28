@@ -1,5 +1,8 @@
 import { describe, expect, it } from '@jest/globals';
-import { createReportGate, isExpectedError, reportError, scrubMessage } from './ErrorReporting';
+import * as fs from 'fs';
+import * as os from 'os';
+import * as path from 'path';
+import { allowFatal, createReportGate, isExpectedError, reportError, reportFatal, scrubMessage } from './ErrorReporting';
 
 describe('ErrorReporting', () => {
   it('lets each distinct error through once an hour, up to the cap', () => {
@@ -26,7 +29,21 @@ describe('ErrorReporting', () => {
     expect(isExpectedError(new Error('connection pool destroyed'))).toBe(false);
   });
 
-  it('does nothing without a DSN', () => {
+  it('reports a crash loop once an hour, across restarts', () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'fatal-'));
+    const file = path.join(dir, 'last');
+    try {
+      expect(allowFatal(file)).toBe(true);
+      expect(allowFatal(file)).toBe(false);
+      expect(allowFatal(file, Date.now() + 3_600_001)).toBe(true);
+      expect(allowFatal(path.join(dir, 'missing', 'last'))).toBe(true);
+    } finally {
+      fs.rmSync(dir, { recursive: true });
+    }
+  });
+
+  it('does nothing without a DSN', async () => {
     expect(() => reportError(new Error('boom'), 'health')).not.toThrow();
+    await expect(reportFatal(new Error('boom'))).resolves.toBeUndefined();
   });
 });

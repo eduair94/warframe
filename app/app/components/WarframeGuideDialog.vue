@@ -153,7 +153,7 @@
               <v-icon size="18" class="wg-row__chev">mdi-chevron-right</v-icon>
             </button>
           </li>
-          <li v-if="!filtered.length" class="wg-empty">{{ t('guideDialog.noMatch', { query: query || '' }) }}</li>
+          <li v-if="!filtered.length" class="wg-empty" data-clarity-mask="true">{{ t('guideDialog.noMatch', { query: query || '' }) }}</li>
         </ul>
         <p class="wg-source-note">
           {{ t('guideDialog.sourceNote') }}

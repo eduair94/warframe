@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { createErrorGate, isAutomatedBrowser, isReportable, scrubEvent, scrubText } from '../app/utils/error-report.ts'
+import { createErrorGate, firstToday, isAutomatedBrowser, isReportable, scrubEvent, scrubText } from '../app/utils/error-report.ts'
 
 test('a render loop is reported once and a page load is capped', () => {
   const allow = createErrorGate({ max: 2, windowMs: Infinity, repeatMs: Infinity })
@@ -26,14 +26,40 @@ test('network failures, client errors and extensions are left out', () => {
   assert.equal(isReportable(new TypeError('Failed to fetch dynamically imported module: https://a/b.js')), true)
 })
 
+test('on the server a failed call to our own API is reported', () => {
+  const down = { message: '[GET] "http://127.0.0.1:3529/": <no response> fetch failed' }
+  assert.equal(isReportable(down), false)
+  assert.equal(isReportable(down, { server: true }), true)
+  assert.equal(isReportable({ message: 'Page not found', statusCode: 404 }, { server: true }), false)
+})
+
+test('each error leaves a browser once a day, ten a day at most', () => {
+  const data = new Map()
+  const storage = { getItem: (k) => data.get(k) ?? null, setItem: (k, v) => data.set(k, v) }
+  const day = 86_400_000
+  assert.equal(firstToday(storage, new Error('row 1'), day), true)
+  assert.equal(firstToday(storage, new Error('row 2'), day + 5000), false)
+  assert.equal(firstToday(storage, new Error('row 1'), 2 * day), true)
+  for (const c of 'abcdefghi') assert.equal(firstToday(storage, new Error(c), 2 * day), true)
+  assert.equal(firstToday(storage, new Error('eleventh'), 2 * day), false)
+  const blocked = { getItem: () => { throw new Error('denied') }, setItem: () => {} }
+  assert.equal(firstToday(blocked, new Error('x'), day), true)
+})
+
 test('events leave without visitor data', () => {
   const event = scrubEvent({
-    user: { ip: '1.2.3.4' }, breadcrumbs: [{}], request: { cookies: 'a=1' },
-    exception: { values: [{ value: 'bad https://site.test/account?oobCode=SECRET for me@mail.test' }] }
+    user: { ip: '1.2.3.4' }, breadcrumbs: [{}], extra: { __serialized__: { email: 'me@mail.test' } }, request: { cookies: 'a=1' },
+    exception: { values: [{
+      value: 'bad https://site.test/account?oobCode=SECRET for me@mail.test',
+      stacktrace: { frames: [{ filename: 'https://site.test/account?oobCode=SECRET' }] }
+    }] }
   }, 'https://site.test/account?oobCode=SECRET')
   assert.deepEqual(event, {
     request: { url: 'https://site.test/account' },
-    exception: { values: [{ value: 'bad https://site.test/account for [email]' }] }
+    exception: { values: [{
+      value: 'bad https://site.test/account for [email]',
+      stacktrace: { frames: [{ filename: 'https://site.test/account' }] }
+    }] }
   })
   assert.equal(scrubText('x'.repeat(900)).length, 500)
 })

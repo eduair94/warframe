@@ -82,8 +82,8 @@ delegated listener cannot know.
 
 ## GA4 setup still required in the UI
 
-Custom parameters are **not** reportable until registered as custom dimensions
-(Admin → Custom definitions → Create custom dimension, scope = Event):
+Custom parameters are **not** reportable until registered as custom dimensions (Admin → Custom definitions).
+These were registered on 2026-12-28, so reports have them from that day on. Add a new parameter there too:
 
 `tool`, `item_name`, `source`, `filter_name`, `filter_value`, `sort_by`, `action`, `dialog`, `calc_kind`,
 `position`, `side`, `result`, `metric_name`, `metric_rating`, `link_target`, `content_id`, `locale_to`,
@@ -91,11 +91,10 @@ Custom parameters are **not** reportable until registered as custom dimensions
 
 User-scoped dimensions: `app_locale`, `display_mode`, `viewport_class`.
 
-Suggested key events (conversions): `market_open`, `trade_message_copy`, `watchlist_add`, `alert_create`,
+Key events (conversions), marked the same day: `market_open`, `trade_message_copy`, `watchlist_add`, `alert_create`,
 `push_subscribe`, `pwa_accepted`, `donate_click`.
 
-None of this was registered on 2026-12-28 (only the default `purchase` key event exists). A parameter is
-reportable only from the day its dimension is created. Most `direct` sessions from China on desktop Chrome
+Most `direct` sessions from China on desktop Chrome
 show no engagement (6,334 sessions, 2 engaged in 28 days): read reports with engaged sessions, not sessions.
 
 GA4 limits enforced in `useAnalytics.ts`: event name ≤40 chars, param name ≤40, param value ≤100 chars,
@@ -130,8 +129,9 @@ text inputs (≥600 ms), keep parameters low-cardinality, and never send user-su
 
 `app/app/plugins/clarity.client.ts` loads it on the first interaction; `utils/clarity-policy.ts` decides who is
 left out: bots, Global Privacy Control, the EEA, the UK and Switzerland (by time zone; unknown counts as inside),
-`/account` and sign-in links. Account markup carries `data-clarity-mask`. The key events above and `exception`
-are mirrored as Clarity events, name only. Off until `NUXT_PUBLIC_CLARITY_ID` is set for `warframe-app` in
+and page loads from a sign-in link. It never starts on `/account`, but a recording that began elsewhere goes on
+there, so account markup carries `data-clarity-mask`. The key events above and `exception`
+are mirrored as Clarity events, name only. The project id (`Warframe`) is set for `warframe-app` in
 `ecosystem.config.js`.
 
 ## Sentry (project `warframe`)
@@ -139,7 +139,7 @@ are mirrored as Clarity events, name only. Off until `NUXT_PUBLIC_CLARITY_ID` is
 Errors only, from three places, told apart by the `runtime` tag: `browser`
 (`app/app/plugins/error-reporting.client.ts`), `nitro` (`app/server/plugins/error-reporting.ts`), `api` and
 `live` (`services/ErrorReporting.ts`). The DSN is set in `ecosystem.config.js` only, so dev, tests and CI report
-nothing. The browser downloads the SDK only after an error, reports five different ones per page load at most,
+nothing. The browser downloads the SDK only after an error, reports five different ones per page load at most (each once a day per browser),
 and skips bots, network failures and extensions. Servers send each error once an hour, twenty at most. There
 are no source maps (build memory), so use the `component`, `lifecycle`, `page` and `route` tags.
 

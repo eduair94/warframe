@@ -65,6 +65,8 @@ module.exports = {
                 API_URL: "https://warframe.digitalshopuy.com",
                 SITE_URL: "https://warframe-app.digitalshopuy.com",
                 NUXT_PUBLIC_SENTRY_DSN: SENTRY_DSN,
+                // Microsoft Clarity project "Warframe". Public: it is in the script URL.
+                NUXT_PUBLIC_CLARITY_ID: "1005kphfsfs",
                 PORT: "3312",
                 HOST: "0.0.0.0",
             },

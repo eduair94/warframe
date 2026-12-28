@@ -32,9 +32,11 @@ export function errorStatus(error: unknown): number | undefined {
   return Number.isInteger(status) && status >= 100 ? status : undefined
 }
 
-export function isReportable(error: unknown): boolean {
+/** On the server a failed fetch is our own API being down, not a visitor's connection. */
+export function isReportable(error: unknown, { server = false } = {}): boolean {
   const status = errorStatus(error)
   if (status && status < 500) return false
+  if (server) return true
   const message = errorMessage(error)
   if (NOISE.some((pattern) => pattern.test(message))) return false
   const stack = (error as { stack?: unknown } | null)?.stack
@@ -56,7 +58,8 @@ interface ReportEvent {
   user?: unknown
   server_name?: string
   breadcrumbs?: unknown
-  exception?: { values?: Array<{ value?: string }> }
+  extra?: unknown
+  exception?: { values?: Array<{ value?: string; stacktrace?: { frames?: Array<{ filename?: string; abs_path?: string }> } }> }
 }
 
 /** Last step before an event leaves: no visitor data, only the error itself. */
@@ -65,13 +68,23 @@ export function scrubEvent<T extends object>(event: T, url?: string): T {
   delete e.user
   delete e.breadcrumbs
   delete e.server_name
+  delete e.extra // the SDK copies a thrown plain object here, whatever it holds
   if (url) e.request = { url: scrubText(url) }
   else delete e.request
   if (e.message) e.message = scrubText(e.message)
   for (const value of e.exception?.values ?? []) {
     if (value.value) value.value = scrubText(value.value)
+    for (const frame of value.stacktrace?.frames ?? []) {
+      if (frame.filename) frame.filename = scrubText(frame.filename)
+      if (frame.abs_path) frame.abs_path = scrubText(frame.abs_path)
+    }
   }
   return event
+}
+
+/** Two errors that differ only in a number are the same error. */
+function errorKey(error: unknown): string {
+  return errorMessage(error).replace(/\d+/g, '#').slice(0, 200)
 }
 
 /**
@@ -84,7 +97,7 @@ export function createErrorGate(options: { max: number; windowMs: number; repeat
   let windowStart = 0
   let count = 0
   return (error: unknown, now = Date.now()): boolean => {
-    const key = errorMessage(error).replace(/\d+/g, '#').slice(0, 200)
+    const key = errorKey(error)
     const last = seen.get(key)
     if (last !== undefined && now - last < options.repeatMs) return false
     if (now - windowStart >= options.windowMs) {
@@ -98,6 +111,25 @@ export function createErrorGate(options: { max: number; windowMs: number; repeat
     return true
   }
 }
+
+/**
+ * Once a day per browser for each error, and at most `max` a day, so a bug that
+ * every page load hits does not send one event per page load.
+ */
+export function firstToday(storage: Pick<Storage, 'getItem' | 'setItem'>, error: unknown, now = Date.now(), max = 10): boolean {
+  const day = Math.floor(now / 86_400_000)
+  const key = errorKey(error)
+  try {
+    const saved = JSON.parse(storage.getItem(REPORTED_KEY) || 'null') as { day: number; keys: string[] } | null
+    const keys = saved?.day === day && Array.isArray(saved.keys) ? saved.keys : []
+    if (keys.includes(key) || keys.length >= max) return false
+    storage.setItem(REPORTED_KEY, JSON.stringify({ day, keys: [...keys, key] }))
+  } catch {
+    // Storage blocked or full: the per-load gate still applies.
+  }
+  return true
+}
+const REPORTED_KEY = 'wf-reported-errors'
 
 /** Nothing is collected beyond the error: SDK v11 collects much more by default. */
 export const NO_DATA_COLLECTION = {

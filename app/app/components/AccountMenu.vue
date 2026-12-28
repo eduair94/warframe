@@ -18,7 +18,7 @@
             :title="signedIn ? t('account.menuAria') : t('account.signInAria')"
             @click="onOpen"
           >
-            <v-avatar v-if="signedIn" size="28" class="acct__avatar">
+            <v-avatar v-if="signedIn" size="28" class="acct__avatar" data-clarity-mask="true">
               <v-img v-if="auth.profile?.photoURL" :src="auth.profile.photoURL" alt="" />
               <span v-else class="acct__initials">{{ auth.initials }}</span>
             </v-avatar>

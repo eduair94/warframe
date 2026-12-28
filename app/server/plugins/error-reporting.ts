@@ -15,6 +15,7 @@ export default defineNitroPlugin((nitroApp) => {
     // Errors only. Nitro already handles uncaught errors without exiting, so the
     // SDK's process handlers (and its instrumentation) stay out.
     defaultIntegrations: false,
+    enableRuntimeChannelInjection: false,
     integrations: [Sentry.linkedErrorsIntegration(), Sentry.dedupeIntegration()],
     dataCollection: NO_DATA_COLLECTION,
     beforeSend: (event) => scrubEvent(event)
@@ -24,7 +25,7 @@ export default defineNitroPlugin((nitroApp) => {
   nitroApp.hooks.hook('error', (error, { event }) => {
     const cause = (error as { cause?: unknown }).cause
     const original = cause instanceof Error ? cause : error
-    if (!isReportable(error) || !allow(original)) return
+    if (!isReportable(error, { server: true }) || !allow(original)) return
     const status = errorStatus(error)
     Sentry.captureException(original, {
       tags: {

@@ -1,9 +1,9 @@
 /**
  * Browser errors to Sentry. Inert unless NUXT_PUBLIC_SENTRY_DSN is set, which
  * only ecosystem.config.js (production) does. Five different errors per page
- * load at most; see utils/error-report.ts for what is left out and why.
+ * load at most, each once a day per browser; see utils/error-report.ts for what is left out and why.
  */
-import { createErrorGate, isAutomatedBrowser, isReportable } from '~/utils/error-report'
+import { createErrorGate, firstToday, isAutomatedBrowser, isReportable } from '~/utils/error-report'
 
 export default defineNuxtPlugin((nuxtApp) => {
   const dsn = String(useRuntimeConfig().public.sentryDsn || '')
@@ -16,7 +16,7 @@ export default defineNuxtPlugin((nuxtApp) => {
 
   const report = (source: string, error: unknown, extra: Record<string, string> = {}) => {
     try {
-      if (!error || !isReportable(error) || !allow(error)) return
+      if (!error || !isReportable(error) || !allow(error) || !firstToday(localStorage, error)) return
       const tags = {
         runtime: 'browser',
         source,

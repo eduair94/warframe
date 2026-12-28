@@ -374,6 +374,7 @@
             rel="noopener"
             :aria-label="t('setDetail.donatePaypal')"
             href="https://ko-fi.com/cambio_uruguay"
+            @click="trackDonate('kofi')"
           >
             <v-img max-width="40" height="40" src="/img/paypal_icon.webp">
               <template #sources><source srcset="/img/paypal_icon.webp" /></template>
@@ -384,6 +385,7 @@
             rel="noopener"
             :aria-label="t('setDetail.donateMercadoPago')"
             href="https://mpago.la/19j46vX"
+            @click="trackDonate('mercadopago')"
           >
             <v-img max-width="40" height="40" src="/img/mercadopago_icon.webp">
               <template #sources><source srcset="/img/mercadopago_icon.webp" /></template>
@@ -428,7 +430,7 @@ const { localItemName, localName } = useLocalizedName()
 const { itemThumb, THUMB_PLACEHOLDER } = useItemThumb()
 const { mobile } = useDisplay()
 const isMobile = computed(() => mobile.value)
-const { trackAction, trackDialog, trackFilter, trackMarketOpen, trackSelectItem, trackViewItem } =
+const { trackAction, trackDonate, trackDialog, trackFilter, trackMarketOpen, trackSelectItem, trackViewItem } =
   useAnalytics()
 
 const items = useItemsStore()

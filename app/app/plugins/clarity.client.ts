@@ -34,7 +34,8 @@ export default defineNuxtPlugin((nuxtApp) => {
     if (host.clarity) return
     const clarity: ClarityQueue = (...args) => { (clarity.q = clarity.q || []).push(args) }
     host.clarity = clarity
-    // Queued before the script exists, so Microsoft's advertising cookie sync never runs.
+    // Queued before the script exists. Clarity still sets its own and Microsoft's cookies
+    // (_clck, MUID through c.clarity.ms): /privacy says so.
     clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'granted' })
     clarity('set', 'locale', String((nuxtApp.$i18n as { locale?: { value?: string } } | undefined)?.locale?.value ?? 'en'))
     const script = document.createElement('script')

@@ -264,6 +264,7 @@
         rel="noopener"
         :aria-label="t('home.donate.paypalAria')"
         href="https://ko-fi.com/cambio_uruguay"
+        @click="trackDonate('kofi')"
       >
         <picture>
           <source srcset="/img/paypal_icon.webp" type="image/webp" />
@@ -276,6 +277,7 @@
         rel="noopener"
         :aria-label="t('home.donate.mercadopagoAria')"
         href="https://mpago.la/19j46vX"
+        @click="trackDonate('mercadopago')"
       >
         <picture>
           <source srcset="/img/mercadopago_icon.webp" type="image/webp" />
@@ -306,7 +308,7 @@ const { t, locale } = useI18n()
 const localePath = useLocalePath()
 const { localItemName } = useLocalizedName()
 const { itemThumb, THUMB_PLACEHOLDER } = useItemThumb()
-const { trackAction, trackDialog, trackFilter, trackMarketOpen, trackSelectItem, trackViewItem } = useAnalytics()
+const { trackAction, trackDonate, trackDialog, trackFilter, trackMarketOpen, trackSelectItem, trackViewItem } = useAnalytics()
 
 const items = useItemsStore()
 const allSets = computed(() => items.allRelics)
