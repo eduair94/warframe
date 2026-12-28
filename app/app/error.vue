@@ -128,9 +128,14 @@ try {
   i18nT = null
 }
 
-/** Translate with a safe English fallback (manual {name} interpolation). */
+/**
+ * Translate with a safe English fallback (manual {name} interpolation). vue-i18n
+ * answers a missing key with the key itself, which happens here whenever the
+ * fault is that the locale's messages never loaded.
+ */
 function t(key: string, params?: Record<string, unknown>): string {
-  if (i18nT) return i18nT(key, params)
+  const translated = i18nT?.(key, params)
+  if (translated && translated !== key) return translated
   let s = FALLBACK[key] ?? key
   if (params)
     for (const [k, v] of Object.entries(params))
