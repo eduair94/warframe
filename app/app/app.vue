@@ -146,10 +146,10 @@ if (catalogue.length) {
 // indexing). No-op on English; the store rehydrates on the client (Pinia), so
 // there's no duplicate client fetch. Page-specific scopes (riven weapons,
 // locations, …) are loaded lazily by the pages that render them.
-// Skipped on catalogue-free routes for the same reason the catalogue is: those
-// pages render no item names, so the dictionary would be fetched, serialised
-// into the payload and revived for nothing.
-if (needsCatalogue) await translations.ensureScope('items', locale.value)
+// Skipped on routes that render no item names (see routeNeedsItemNames): there
+// the dictionary would be fetched, serialised into the payload and revived for
+// nothing.
+if (routeNeedsItemNames(route.name)) await translations.ensureScope('items', locale.value)
 
 // ---- Near-realtime catalogue refresh ---------------------------------------
 // The incremental price sync re-prices a few items every few seconds (busy
@@ -176,8 +176,8 @@ const newestPriceAt = (list: readonly WarframeItem[]): number => {
 let refreshTimer: ReturnType<typeof setInterval> | undefined
 let lastRefreshAt = catalogue.length ? Date.now() : 0
 let refreshing = false
-const refreshCatalogue = (force = false) => {
-  if (!currentNeedsCatalogue.value || refreshing) return
+const refreshCatalogue = (force = false, onRequest = false) => {
+  if ((!currentNeedsCatalogue.value && !onRequest) || refreshing) return
   if (!force && Date.now() - lastRefreshAt < REFRESH_MIN_GAP_MS) return
   refreshing = true
   lastRefreshAt = Date.now()
@@ -188,6 +188,17 @@ const refreshCatalogue = (force = false) => {
     .catch(() => {})
     .finally(() => { refreshing = false })
 }
+// A dialog on a catalogue-free page asked for live prices. Pages that carry the
+// catalogue already keep it fresh, so the request costs them nothing.
+watch(
+  () => items.requested,
+  (requested) => {
+    if (!requested) return
+    items.requested = false
+    const empty = !items.allItems.length
+    if (empty || !currentNeedsCatalogue.value) refreshCatalogue(empty, true)
+  }
+)
 const onVisibilityChange = () => {
   if (!document.hidden) refreshCatalogue()
 }
@@ -198,11 +209,10 @@ const onVisibilityChange = () => {
 watch(
   () => route.name,
   (name, previous) => {
+    if (routeNeedsItemNames(name)) translations.ensureScope('items', locale.value)
     if (!routeNeedsCatalogue(name)) return
     if (!items.allItems.length) refreshCatalogue(true)
     else if (!routeNeedsCatalogue(previous)) refreshCatalogue()
-    // Localized item names come from the same skipped-on-content-pages fetch.
-    translations.ensureScope('items', locale.value)
   }
 )
 
@@ -210,7 +220,7 @@ watch(
 // to /de, /fr, … won't re-trigger the SSR dictionary load above. Fetch the new
 // locale's item dictionary on change; names update reactively once it lands.
 watch(locale, (l, prev) => {
-  if (routeNeedsCatalogue(route.name)) translations.ensureScope('items', l)
+  if (routeNeedsItemNames(route.name)) translations.ensureScope('items', l)
   // The single hook that sees BOTH switch paths (LanguageMenu and the
   // browser-language suggestion banner), so locale adoption is measured once.
   if (prev && prev !== l) trackLocaleChange(prev, l)

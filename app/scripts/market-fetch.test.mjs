@@ -6,7 +6,7 @@ import { ofetch } from 'ofetch'
 import ts from 'typescript'
 import { parse } from '@vue/compiler-sfc'
 import { computed, reactive, ref, watch } from 'vue'
-import { packCatalogue, unpackCatalogue, routeNeedsCatalogue } from '../app/utils/catalogue.ts'
+import { packCatalogue, unpackCatalogue, routeNeedsCatalogue, routeNeedsItemNames } from '../app/utils/catalogue.ts'
 import { fetchMarketData } from '../app/utils/market-fetch.ts'
 
 afterEach(() => { delete globalThis.window; delete globalThis.$fetch })
@@ -145,7 +145,7 @@ async function mountCatalogue(name, initial = []) {
     compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS },
   }).outputText
   const route = reactive({ name })
-  const store = { allItems: [], setItems(rows) { this.allItems = rows } }
+  const store = reactive({ allItems: [], requested: false, setItems(rows) { this.allItems = rows } })
   const pending = []
   const actions = []
   const scopes = []
@@ -157,7 +157,7 @@ async function mountCatalogue(name, initial = []) {
     addEventListener: (event, fn) => { events[event] = fn },
   }
   await runInNewContext(`(async () => { ${compiled} })()`, {
-    exports: {}, computed, watch, document, routeNeedsCatalogue, unpackCatalogue, packCatalogue,
+    exports: {}, computed, watch, document, routeNeedsCatalogue, routeNeedsItemNames, unpackCatalogue, packCatalogue,
     require: (id) => {
       assert.equal(id, '~/utils/market-fetch')
       return { fetchMarketData: () => new Promise(resolve => pending.push(resolve)) }
@@ -212,6 +212,41 @@ test('reading a guide or tool never polls the market, and returning to prices re
   f.events.visibilitychange()
   assert.equal(f.pending.length, 1)
   await f.answer([])
+})
+
+test('mission pages ship item names without the catalogue, and fetch prices only when a dialog asks', async () => {
+  for (const [name, catalogue, names] of [
+    ['mission-slug___pl', false, true], ['circuit___pl', false, false], ['relic-relic___pl', true, true], [undefined, true, true],
+  ]) {
+    assert.equal(routeNeedsCatalogue(name), catalogue, String(name))
+    assert.equal(routeNeedsItemNames(name), names, String(name))
+  }
+  const f = await mountCatalogue('mission-slug___es')
+  assert.deepEqual(f.scopes, [['items', 'es']])
+  assert.deepEqual(f.actions, [], 'an intentionally empty store is not an outage')
+  f.advance(120_000)
+  f.events.poll()
+  assert.equal(f.pending.length, 0, 'reading a mission downloads no catalogue')
+
+  const ask = async () => { f.store.requested = true; await new Promise(setImmediate) }
+  await ask()
+  assert.equal(f.pending.length, 1)
+  assert.equal(f.store.requested, false)
+  await f.answer([{ item_name: 'Example' }])
+  await ask()
+  assert.equal(f.pending.length, 0, 'reopening the dialog within the cooldown reuses the answer')
+  f.advance(120_000)
+  await ask()
+  assert.equal(f.pending.length, 1, 'a later dialog gets current prices')
+  await f.answer([{ item_name: 'Example' }])
+
+  await f.navigate('index___es')
+  await f.navigate('mission-slug___es')
+  assert.equal(f.scopes.length, 3, 'client navigation loads the names too')
+  await f.navigate('index___es')
+  f.advance(120_000)
+  await ask()
+  assert.equal(f.pending.length, 0, 'market pages already keep their catalogue fresh')
 })
 
 test('empty SSR catalogue recovers immediately and can retry on navigation during cooldown', async () => {

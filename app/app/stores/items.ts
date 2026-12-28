@@ -14,6 +14,8 @@ interface ItemsState {
   items: WarframeItem[]
   locations: any[]
   fortex: Record<string, any>
+  /** Raised by requestCatalogue(); app.vue owns the fetch and lowers it. */
+  requested: boolean
 }
 
 export const useItemsStore = defineStore('items', {
@@ -21,6 +23,7 @@ export const useItemsStore = defineStore('items', {
     items: [],
     locations: [], // dead: never filled anywhere in the app (parity only)
     fortex: {},     // dead: never filled anywhere in the app (parity only)
+    requested: false,
   }),
   getters: {
     // old snake_case getter names -> camelCase (see SHARED CODE CONVENTIONS)
@@ -60,6 +63,14 @@ export const useItemsStore = defineStore('items', {
     // computed downstream still updates on refresh.
     setItems(payload: WarframeItem[]) {
       this.items = markRaw(payload)
+    },
+    /**
+     * Ask for live prices on a route that ships without the catalogue (see
+     * routeNeedsCatalogue). Used by dialogs, which know they need it only once
+     * they open.
+     */
+    requestCatalogue() {
+      this.requested = true
     },
     // dead parity actions — no caller exists; keep so a future feature can fill them
     setLocations(payload: any[]) {

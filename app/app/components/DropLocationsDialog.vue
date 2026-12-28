@@ -344,6 +344,7 @@ function toggle(i: number) {
 async function load() {
   const name = props.itemName
   if (!name) return
+  itemsStore.requestCatalogue()
   loading.value = true
   error.value = false
   try {

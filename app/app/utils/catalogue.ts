@@ -204,6 +204,9 @@ const CATALOGUE_FREE_ROUTES = new Set([
   'faq',
   'creators',
   'circuit',
+  // Hub and detail: /missions and /mission/:slug already carry each reward's
+  // price and current thumbnail. The drops dialog asks for the catalogue itself.
+  'mission-slug',
   'tools',
   'tools-best',
   'tools-slug',
@@ -212,10 +215,21 @@ const CATALOGUE_FREE_ROUTES = new Set([
 /** True for `/guides`, `/guides/anything`, and their localized variants. */
 const CATALOGUE_FREE_PREFIXES = ['guides']
 
+/** Catalogue-free routes that still print item names, so need their dictionary. */
+const ITEM_NAME_ROUTES = new Set(['mission-slug'])
+
+/** @nuxtjs/i18n suffixes every route name with `___<locale>`. */
+const baseRouteName = (routeName: string): string => routeName.split('___')[0] ?? ''
+
+/** True when a route shows localized item names, with or without the catalogue. */
+export function routeNeedsItemNames(routeName: unknown): boolean {
+  if (routeNeedsCatalogue(routeName)) return true
+  return ITEM_NAME_ROUTES.has(baseRouteName(String(routeName)))
+}
+
 export function routeNeedsCatalogue(routeName: unknown): boolean {
   if (typeof routeName !== 'string') return true
-  // @nuxtjs/i18n suffixes every route name with `___<locale>`.
-  const base = routeName.split('___')[0] ?? ''
+  const base = baseRouteName(routeName)
   if (CATALOGUE_FREE_ROUTES.has(base)) return false
   return !CATALOGUE_FREE_PREFIXES.some((p) => base === p || base.startsWith(`${p}-`))
 }
