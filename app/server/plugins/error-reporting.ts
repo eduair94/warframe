@@ -2,8 +2,9 @@
  * Nitro (SSR and /api) errors to Sentry. Same rules as the browser plugin; the
  * DSN comes from ecosystem.config.js, so dev, tests and CI builds report nothing.
  *
- * It uses @sentry/core, not @sentry/node: Nitro bundles its dependencies, and the
- * instrumentation that comes with @sentry/node ran the build out of its 4 GB heap.
+ * It uses @sentry/core, not @sentry/node: the instrumentation, bundler plugins and
+ * native parser that come with the latter are not needed here, and the build runs
+ * close to its 4 GB heap (see `vite.json` in nuxt.config.ts).
  */
 import { createStackParser, createTransport, dedupeIntegration, linkedErrorsIntegration, Scope } from '@sentry/core'
 import { nodeStackLineParser, ServerRuntimeClient } from '@sentry/core/server'

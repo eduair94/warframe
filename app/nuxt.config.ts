@@ -388,6 +388,11 @@ export default defineNuxtConfig({
   css: ['~/assets/base.css', '~/assets/analytics.css', '~/assets/vuetify-orokin.css'],
 
   vite: {
+    // Each data and translation file stays one JSON.parse string instead of a syntax
+    // tree. A memory decision too: the build's live heap peaked at 4,034 MB of the
+    // 4,096 it gets, and at 3,651 MB with this (CI, 2026-12-28). Import them by default
+    // export only.
+    json: { stringify: true, namedExports: false },
     plugins: [
       {
         // Force `font-display: optional` on the Cinzel and Rajdhani @font-face
