@@ -1,6 +1,6 @@
 /**
  * The account features against a real MongoDB, in a database of its own that is dropped at the end:
- *   MONGODB_TEST_URI=mongodb://127.0.0.1:27017 npx jest services/account/account.integration.test.ts --testPathIgnorePatterns /app/
+ *   MONGODB_TEST_URI=mongodb://127.0.0.1:27017 npx jest services/account/account.integration.test.ts
  */
 import { afterAll, beforeAll, beforeEach, describe, expect, it, jest } from "@jest/globals";
 import { randomBytes } from "crypto";
