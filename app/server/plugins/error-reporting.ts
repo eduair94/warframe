@@ -45,7 +45,7 @@ export default defineNitroPlugin((nitroApp) => {
   nitroApp.hooks.hook('error', (error, { event }) => {
     const cause = (error as { cause?: unknown }).cause
     const original = cause instanceof Error ? cause : error
-    if (!isReportable(error, { server: true }) || !allow(original)) return
+    if (!isReportable(error, { server: true, path: event?.path }) || !allow(original)) return
     const status = errorStatus(error)
     const scope = new Scope()
     scope.setTags({

@@ -162,7 +162,7 @@ async function mountCatalogue(name, initial = []) {
       assert.equal(id, '~/utils/market-fetch')
       return { fetchMarketData: () => new Promise(resolve => pending.push(resolve)) }
     },
-    useApiBase: () => 'https://example.test', useSiteConfig: () => ({ url: 'https://example.test' }),
+    useApiBase: () => 'https://example.test', useSiteOrigin: () => 'https://example.test',
     useItemsStore: () => store, useRoute: () => route, useI18n: () => ({ locale: ref('es') }),
     useAnalytics: () => ({ trackAction: action => actions.push(action) }), useHead: () => {},
     useTranslationsStore: () => ({ ensureScope: (...args) => scopes.push(args) }),

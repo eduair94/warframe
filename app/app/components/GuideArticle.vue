@@ -198,7 +198,7 @@ const props = defineProps<{ guide: Guide }>()
 const { t, locale } = useI18n()
 const localePath = useLocalePath()
 const route = useRoute()
-const origin = useSiteConfig().url.replace(/\/+$/, '')
+const origin = useSiteOrigin()
 
 // i18n chrome (falls back to English via the app's fallbackLocale)
 const hubLabel = computed(() => t('guidesChrome.backToHub'))

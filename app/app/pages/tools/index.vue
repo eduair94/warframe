@@ -113,7 +113,7 @@ function onDetailNav(slug: string) {
 }
 
 // ItemList JSON-LD enumerating the tool directory (rich results + AI citation).
-const origin = useSiteConfig().url.replace(/\/+$/, '')
+const origin = useSiteOrigin()
 useHead({
   script: [
     {

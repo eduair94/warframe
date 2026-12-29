@@ -4,6 +4,7 @@
  * load at most, each once a day per browser; see utils/error-report.ts for what is left out and why.
  */
 import { createErrorGate, firstToday, isAutomatedBrowser, isReportable } from '~/utils/error-report'
+import { isScriptLoadError } from '~/utils/script-recovery'
 
 export default defineNuxtPlugin((nuxtApp) => {
   const dsn = String(useRuntimeConfig().public.sentryDsn || '')
@@ -12,7 +13,6 @@ export default defineNuxtPlugin((nuxtApp) => {
   const allow = createErrorGate({ max: 5, windowMs: Infinity, repeatMs: Infinity })
   const router = useRouter()
   let mounted = false
-  nuxtApp.hook('app:mounted', () => { mounted = true })
 
   const report = (source: string, error: unknown, extra: Record<string, string> = {}) => {
     try {
@@ -34,7 +34,18 @@ export default defineNuxtPlugin((nuxtApp) => {
     const component = instance?.$options?.__name || instance?.$options?.name
     report('vue', error, { ...(component ? { component } : {}), lifecycle: String(info).slice(0, 60) })
   })
-  nuxtApp.hook('app:error', (error) => report('app', error))
+  // plugins/script-recovery.client.ts keeps a page that lost a script unmounted and
+  // tries again; it says when it could not. If the page mounts, nobody kept it.
+  let lostScript: unknown
+  nuxtApp.hook('app:error', (error) => {
+    if (!mounted && isScriptLoadError(error)) lostScript ??= error
+    else report('app', error)
+  })
+  nuxtApp.hook('app:mounted', () => {
+    report('app', lostScript)
+    mounted = true
+  })
+  nuxtApp.hook('app:script-unrecoverable', (error) => report('script', error))
   window.addEventListener('error', (event) => report('window', event.error))
   window.addEventListener('unhandledrejection', (event) => report('promise', event.reason))
 })

@@ -34,7 +34,7 @@ const { trackAction, trackLocaleChange } = useAnalytics()
 // can identify and cite it. Use the same configured site origin as canonicals:
 // prerendering and cache-warming requests can otherwise publish localhost URLs.
 // `<` is escaped to keep the inline script safe.
-const origin = useSiteConfig().url.replace(/\/+$/, '')
+const origin = useSiteOrigin()
 const ORG_ID = origin + '/#org'
 const AUTHOR = {
   '@type': 'Person',

@@ -33,6 +33,15 @@ test('on the server a failed call to our own API is reported', () => {
   assert.equal(isReportable({ message: 'Page not found', statusCode: 404 }, { server: true }), false)
 })
 
+test('a live request its visitor left half sent is not an outage, a feed that is down is', () => {
+  const failed = (message) => ({ statusCode: 502, cause: new TypeError('fetch failed', { cause: new Error(message) }) })
+  const reported = (message, path) => isReportable(failed(message), { server: true, path })
+  assert.equal(reported('other side closed', '/live-io/?EIO=4&transport=polling'), false)
+  assert.equal(reported('connect ECONNREFUSED 127.0.0.1:3530', '/live-io/'), true)
+  assert.equal(reported('other side closed', '/api/site-reviews'), true)
+  assert.equal(reported('other side closed', undefined), true)
+})
+
 test('each error leaves a browser once a day, ten a day at most', () => {
   const data = new Map()
   const storage = { getItem: (k) => data.get(k) ?? null, setItem: (k, v) => data.set(k, v) }

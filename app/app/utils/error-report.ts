@@ -32,15 +32,28 @@ export function errorStatus(error: unknown): number | undefined {
   return Number.isInteger(status) && status >= 100 ? status : undefined
 }
 
-/** On the server a failed fetch is our own API being down, not a visitor's connection. */
-export function isReportable(error: unknown, { server = false } = {}): boolean {
+/** On the server (`path` = the request) a failed fetch is our own API being down, not a visitor's connection. */
+export function isReportable(error: unknown, { server = false, path = '' } = {}): boolean {
   const status = errorStatus(error)
   if (status && status < 500) return false
-  if (server) return true
+  if (server) return !isAbandonedLiveRequest(error, path)
   const message = errorMessage(error)
   if (NOISE.some((pattern) => pattern.test(message))) return false
   const stack = (error as { stack?: unknown } | null)?.stack
   return !(typeof stack === 'string' && EXTENSION_FRAME.test(stack))
+}
+
+/**
+ * The live feed drops a slow visitor's half-sent request when it closes that
+ * visitor's session, and the proxy in front of it reads that as a failed fetch.
+ * The browser reconnects by itself. A feed that is down says ECONNREFUSED instead.
+ */
+function isAbandonedLiveRequest(error: unknown, path: string): boolean {
+  if (!path.startsWith('/live-io/')) return false
+  for (let e = error as { message?: unknown; cause?: unknown } | undefined, depth = 0; e && depth < 5; e = e.cause as typeof e, depth++) {
+    if (e.message === 'other side closed') return true
+  }
+  return false
 }
 
 /** Query strings (sign-in links carry codes there), e-mails and long tokens never leave. */

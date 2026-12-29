@@ -21,7 +21,7 @@ interface MarketItemLdInput {
 }
 
 export function useMarketItemLd(input: MarketItemLdInput): void {
-  const origin = useSiteConfig().url.replace(/\/+$/, '')
+  const origin = useSiteOrigin()
   const route = useRoute()
 
   useHead(() => {
