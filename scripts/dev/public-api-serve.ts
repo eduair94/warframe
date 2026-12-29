@@ -21,6 +21,7 @@ mountPublicApi(app, {
   verifySession: async () => {
     throw new Error("No sign-in here");
   },
+  isSupporter: async () => false,
 });
 app.get(/.*/, async (req, res) => {
   const answer = await fetch(new URL(req.originalUrl, origin), { signal: AbortSignal.timeout(20_000) }).catch(() => null);

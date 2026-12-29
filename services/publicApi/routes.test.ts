@@ -45,6 +45,7 @@ beforeAll(async () => {
       if (token !== "good-session") throw new Error("bad");
       return { uid: "person" } as any;
     },
+    isSupporter: async (uid: string) => uid === "writer",
   });
   await new Promise<void>((resolve) => {
     server = app.listen(0, () => resolve());
@@ -136,6 +137,17 @@ describe("REST", () => {
     }
     expect(statuses.pop()).toBe(429);
     expect(new Set(statuses)).toEqual(new Set([200]));
+  });
+
+  it("gives the key of a supporter more calls than the key of another account", async () => {
+    const spend = async (token: string) => {
+      const answers = await Promise.all(
+        Array.from({ length: LIMITS.account.perMinute + 1 }, () => call("/v1/status", { headers: bearer(token) }))
+      );
+      return answers.filter((one) => one.status === 429).length;
+    };
+    expect(await spend(READ)).toBeGreaterThan(0);
+    expect(await spend(WRITE)).toBe(0);
   });
 });
 

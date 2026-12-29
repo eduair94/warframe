@@ -9,6 +9,9 @@ export interface MailWords {
   linked: string;
   stopped: string;
   expired: string;
+  weekTitle: string;
+  weekVault: string;
+  weekOpen: string;
 }
 
 const WORDS: Record<string, MailWords> = {
@@ -22,6 +25,9 @@ const WORDS: Record<string, MailWords> = {
     linked: "Done. Your price alerts will arrive in this chat. Send /stop to end them.",
     stopped: "Your price alerts will not arrive here any more.",
     expired: "This link is no longer valid. Open your account on the site and connect Telegram again.",
+    weekTitle: "Your week in Warframe",
+    weekVault: "Your vault",
+    weekOpen: "Open your vault",
   },
   es: {
     several: (n) => `${n} alertas de precio`,
@@ -33,6 +39,9 @@ const WORDS: Record<string, MailWords> = {
     linked: "Listo. Tus alertas de precio van a llegar a este chat. Mandá /stop para terminarlas.",
     stopped: "Tus alertas de precio ya no van a llegar acá.",
     expired: "Este enlace ya no sirve. Abrí tu cuenta en el sitio y conectá Telegram de nuevo.",
+    weekTitle: "Tu semana en Warframe",
+    weekVault: "Tu bóveda",
+    weekOpen: "Abrir tu bóveda",
   },
   pt: {
     several: (n) => `${n} alertas de preço`,
@@ -44,6 +53,9 @@ const WORDS: Record<string, MailWords> = {
     linked: "Pronto. Seus alertas de preço vão chegar neste chat. Envie /stop para encerrá-los.",
     stopped: "Seus alertas de preço não vão mais chegar aqui.",
     expired: "Este link não é mais válido. Abra sua conta no site e conecte o Telegram de novo.",
+    weekTitle: "Sua semana no Warframe",
+    weekVault: "Seu acervo",
+    weekOpen: "Abrir seu acervo",
   },
   de: {
     several: (n) => `${n} Preisalarme`,
@@ -55,6 +67,9 @@ const WORDS: Record<string, MailWords> = {
     linked: "Fertig. Deine Preisalarme kommen in diesem Chat an. Sende /stop, um sie zu beenden.",
     stopped: "Deine Preisalarme kommen hier nicht mehr an.",
     expired: "Dieser Link ist nicht mehr gültig. Öffne dein Konto auf der Website und verbinde Telegram erneut.",
+    weekTitle: "Deine Woche in Warframe",
+    weekVault: "Dein Tresor",
+    weekOpen: "Tresor öffnen",
   },
   fr: {
     several: (n) => `${n} alertes de prix`,
@@ -66,6 +81,9 @@ const WORDS: Record<string, MailWords> = {
     linked: "C’est fait. Vos alertes de prix arriveront dans cette discussion. Envoyez /stop pour les arrêter.",
     stopped: "Vos alertes de prix n’arriveront plus ici.",
     expired: "Ce lien n’est plus valable. Ouvrez votre compte sur le site et reconnectez Telegram.",
+    weekTitle: "Votre semaine dans Warframe",
+    weekVault: "Votre collection",
+    weekOpen: "Ouvrir votre collection",
   },
   ru: {
     several: (n) => `Оповещения о ценах: ${n}`,
@@ -77,6 +95,9 @@ const WORDS: Record<string, MailWords> = {
     linked: "Готово. Оповещения о ценах будут приходить в этот чат. Отправьте /stop, чтобы отключить их.",
     stopped: "Оповещения о ценах больше не будут приходить сюда.",
     expired: "Эта ссылка больше не действует. Откройте свой аккаунт на сайте и подключите Telegram заново.",
+    weekTitle: "Ваша неделя в Warframe",
+    weekVault: "Ваша коллекция",
+    weekOpen: "Открыть коллекцию",
   },
   ko: {
     several: (n) => `가격 알림 ${n}건`,
@@ -88,6 +109,9 @@ const WORDS: Record<string, MailWords> = {
     linked: "완료되었습니다. 가격 알림이 이 채팅으로 도착합니다. 중지하려면 /stop을 보내세요.",
     stopped: "가격 알림이 더 이상 여기로 오지 않습니다.",
     expired: "이 링크는 더 이상 유효하지 않습니다. 사이트에서 계정을 열고 Telegram을 다시 연결하세요.",
+    weekTitle: "이번 주 Warframe 요약",
+    weekVault: "내 보관함",
+    weekOpen: "보관함 열기",
   },
   ja: {
     several: (n) => `価格アラート ${n} 件`,
@@ -99,6 +123,9 @@ const WORDS: Record<string, MailWords> = {
     linked: "完了しました。価格アラートはこのチャットに届きます。停止するには /stop を送信してください。",
     stopped: "価格アラートはここには届かなくなりました。",
     expired: "このリンクは無効になりました。サイトでアカウントを開き、Telegram をもう一度接続してください。",
+    weekTitle: "Warframe の今週のまとめ",
+    weekVault: "あなたのコレクション",
+    weekOpen: "コレクションを開く",
   },
   "zh-hans": {
     several: (n) => `${n} 条价格提醒`,
@@ -110,6 +137,9 @@ const WORDS: Record<string, MailWords> = {
     linked: "完成。你的价格提醒会发送到此聊天。发送 /stop 即可停止。",
     stopped: "价格提醒不会再发送到这里。",
     expired: "此链接已失效。请在网站上打开你的账户并重新连接 Telegram。",
+    weekTitle: "你的 Warframe 一周",
+    weekVault: "你的库存",
+    weekOpen: "打开库存",
   },
   "zh-hant": {
     several: (n) => `${n} 則價格提醒`,
@@ -121,6 +151,9 @@ const WORDS: Record<string, MailWords> = {
     linked: "完成。你的價格提醒會傳送到此聊天。傳送 /stop 即可停止。",
     stopped: "價格提醒不會再傳送到這裡。",
     expired: "此連結已失效。請在網站上開啟你的帳戶並重新連接 Telegram。",
+    weekTitle: "你的 Warframe 一週",
+    weekVault: "你的收藏庫",
+    weekOpen: "開啟收藏庫",
   },
   pl: {
     several: (n) => `Alerty cenowe: ${n}`,
@@ -132,6 +165,9 @@ const WORDS: Record<string, MailWords> = {
     linked: "Gotowe. Twoje alerty cenowe będą przychodzić na ten czat. Wyślij /stop, aby je wyłączyć.",
     stopped: "Alerty cenowe nie będą już tu przychodzić.",
     expired: "Ten link stracił ważność. Otwórz swoje konto na stronie i ponownie połącz Telegram.",
+    weekTitle: "Twój tydzień w Warframe",
+    weekVault: "Twój skarbiec",
+    weekOpen: "Otwórz skarbiec",
   },
   it: {
     several: (n) => `${n} avvisi di prezzo`,
@@ -143,6 +179,9 @@ const WORDS: Record<string, MailWords> = {
     linked: "Fatto. I tuoi avvisi di prezzo arriveranno in questa chat. Invia /stop per interromperli.",
     stopped: "I tuoi avvisi di prezzo non arriveranno più qui.",
     expired: "Questo link non è più valido. Apri il tuo account sul sito e collega di nuovo Telegram.",
+    weekTitle: "La tua settimana in Warframe",
+    weekVault: "La tua collezione",
+    weekOpen: "Apri la collezione",
   },
   uk: {
     several: (n) => `Сповіщення про ціни: ${n}`,
@@ -154,6 +193,9 @@ const WORDS: Record<string, MailWords> = {
     linked: "Готово. Сповіщення про ціни надходитимуть у цей чат. Надішліть /stop, щоб вимкнути їх.",
     stopped: "Сповіщення про ціни більше не надходитимуть сюди.",
     expired: "Це посилання більше не дійсне. Відкрийте свій акаунт на сайті й під’єднайте Telegram знову.",
+    weekTitle: "Ваш тиждень у Warframe",
+    weekVault: "Ваше сховище",
+    weekOpen: "Відкрити сховище",
   },
 };
 

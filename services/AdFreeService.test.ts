@@ -1,7 +1,8 @@
-import { beforeEach, describe, expect, it, jest } from "@jest/globals";
+import { afterEach, beforeEach, describe, expect, it, jest } from "@jest/globals";
 import { AdFreeService } from "./AdFreeService";
 import type { AdFreeStorage } from "./AdFreeStore";
 import type { AdFreeOrder, ProviderPayment, StoredPayment } from "./adFreeRules";
+import { NowpaymentsClient, noticeSignature } from "./NowpaymentsClient";
 import { PaypalError, type PaypalGateway } from "./PaypalClient";
 
 class MemoryStore implements AdFreeStorage {
@@ -15,6 +16,13 @@ class MemoryStore implements AdFreeStorage {
   }
   async closeOrder(id: string, at: Date) {
     this.orders.get(id)!.closedAt = at;
+  }
+  async addPaymentRef(id: string, paymentId: string) {
+    const order = this.orders.get(id)!;
+    this.orders.set(id, { ...order, paymentRefs: [...new Set([...(order.paymentRefs ?? []), paymentId])] });
+  }
+  async payers() {
+    return [...new Set([...this.paid.values()].filter((p) => p.status === "approved").map((p) => p.uid))];
   }
   async findOrder(id: string) {
     return this.orders.get(id) ?? null;
@@ -88,17 +96,12 @@ describe("AdFreeService", () => {
     store = new MemoryStore();
     paypal = new FakePaypal();
     now = new Date("2027-01-10T00:00:00Z");
-    service = new AdFreeService(
-      store,
-      paypal,
-      { siteUrl: "https://tennoledger.com", adsSince: "2027-01-01" },
-      () => now
-    );
+    service = new AdFreeService(store, { paypal, crypto: null }, { siteUrl: "https://tennoledger.com", adsSince: "2027-01-01" }, () => now);
     jest.spyOn(console, "warn").mockImplementation(() => undefined);
   });
 
   const buy = async (uid = "ana") => {
-    await service.checkout(uid, { amount: 5 }, "en");
+    await service.checkout(uid, { amount: 5, provider: "paypal" }, "en");
     return [...store.orders.values()].at(-1)!;
   };
 
@@ -229,11 +232,11 @@ describe("AdFreeService", () => {
   it("does not sell again while an earlier order is already paid", async () => {
     const first = await buy();
     paypal.approved.add(first.providerRef!);
-    expect(await service.checkout("ana", { amount: 5 }, "en")).toEqual({ paid: "approved" });
+    expect(await service.checkout("ana", { amount: 5, provider: "paypal" }, "en")).toEqual({ paid: "approved" });
     expect(store.orders.size).toBe(1);
     expect((await service.summary("ana")).active).toBe(true);
     // Settled: another year is a purchase of its own.
-    expect(await service.checkout("ana", { amount: 5 }, "en")).toHaveProperty("url");
+    expect(await service.checkout("ana", { amount: 5, provider: "paypal" }, "en")).toHaveProperty("url");
   });
 
   it("does not sell again while a payment is in review", async () => {
@@ -242,32 +245,38 @@ describe("AdFreeService", () => {
     const capture = { id, custom_id: first._id, amount: { currency_code: "USD", value: "5.00" } };
     paypal.captures.set(id, { ...capture, status: "PENDING" });
     expect((await service.confirm("ana", first._id)).result).toBe("pending");
-    expect(await service.checkout("ana", { amount: 5 }, "en")).toEqual({ paid: "pending" });
+    expect(await service.checkout("ana", { amount: 5, provider: "paypal" }, "en")).toEqual({ paid: "pending" });
     // Still so when the order was closed, and days later.
     await store.closeOrder(first._id, now);
     now = new Date(now.getTime() + 5 * 86_400_000);
-    expect(await service.checkout("ana", { amount: 5 }, "en")).toEqual({ paid: "pending" });
+    expect(await service.checkout("ana", { amount: 5, provider: "paypal" }, "en")).toEqual({ paid: "pending" });
     paypal.captures.set(id, { ...capture, status: "DECLINED" });
-    expect(await service.checkout("ana", { amount: 5 }, "en")).toHaveProperty("url");
+    expect(await service.checkout("ana", { amount: 5, provider: "paypal" }, "en")).toHaveProperty("url");
   });
 
   it("waits for a capture that another request has started", async () => {
     const waits: number[] = [];
     let first: AdFreeOrder;
-    service = new AdFreeService(store, paypal, { siteUrl: "", adsSince: "2027-01-01" }, () => now, async (ms) => {
-      waits.push(ms);
-      // The other request's capture ends meanwhile.
-      const id = `CAP-${first.providerRef}`;
-      const amount = { currency_code: "USD", value: "5.00" };
-      paypal.captures.set(id, { id, status: "COMPLETED", custom_id: first._id, amount });
-    });
+    service = new AdFreeService(
+      store,
+      { paypal, crypto: null },
+      { siteUrl: "", adsSince: "2027-01-01" },
+      () => now,
+      async (ms) => {
+        waits.push(ms);
+        // The other request's capture ends meanwhile.
+        const id = `CAP-${first.providerRef}`;
+        const amount = { currency_code: "USD", value: "5.00" };
+        paypal.captures.set(id, { id, status: "COMPLETED", custom_id: first._id, amount });
+      }
+    );
     first = await buy();
     const settle = paypal.settleOrder.bind(paypal);
     paypal.settleOrder = async (ref, orderId, mayCapture) => {
       if (mayCapture) throw new PaypalError(422, "SOMETHING_NEW");
       return settle(ref, orderId, mayCapture);
     };
-    expect(await service.checkout("ana", { amount: 5 }, "en")).toEqual({ paid: "approved" });
+    expect(await service.checkout("ana", { amount: 5, provider: "paypal" }, "en")).toEqual({ paid: "approved" });
     expect(waits).toHaveLength(1);
     expect(store.orders.size).toBe(1);
   });
@@ -277,19 +286,19 @@ describe("AdFreeService", () => {
     paypal.settleOrder = async () => {
       throw new PaypalError(503, "");
     };
-    await expect(service.checkout("ana", { amount: 5 }, "en")).rejects.toThrow("503");
+    await expect(service.checkout("ana", { amount: 5, provider: "paypal" }, "en")).rejects.toThrow("503");
     // An order PayPal no longer knows does not block the next sale.
     paypal.settleOrder = async () => {
       throw new PaypalError(404, "RESOURCE_NOT_FOUND");
     };
-    expect(await service.checkout("ana", { amount: 5 }, "en")).toHaveProperty("url");
+    expect(await service.checkout("ana", { amount: 5, provider: "paypal" }, "en")).toHaveProperty("url");
   });
 
   it("only sells the listed amounts and stops a loop of orders", async () => {
-    await expect(service.checkout("ana", { amount: 1 }, "en")).rejects.toThrow("invalid amount");
-    await expect(service.checkout("ana", { amount: "5" }, "en")).rejects.toThrow("invalid amount");
-    for (let i = 0; i < 20; i++) await service.checkout("ana", { amount: 5 }, "en");
-    await expect(service.checkout("ana", { amount: 5 }, "en")).rejects.toThrow("too many orders");
+    await expect(service.checkout("ana", { amount: 1, provider: "paypal" }, "en")).rejects.toThrow("invalid amount");
+    await expect(service.checkout("ana", { amount: "5", provider: "paypal" }, "en")).rejects.toThrow("invalid amount");
+    for (let i = 0; i < 20; i++) await service.checkout("ana", { amount: 5, provider: "paypal" }, "en");
+    await expect(service.checkout("ana", { amount: 5, provider: "paypal" }, "en")).rejects.toThrow("too many orders");
   });
 
   it("brings the buyer back to the page in their language", async () => {
@@ -298,15 +307,137 @@ describe("AdFreeService", () => {
       backUrls.push(backUrl!);
       return { id: "PP", url: "https://www.paypal.com/x" };
     };
-    await service.checkout("ana", { amount: 5 }, "en");
-    await service.checkout("ana", { amount: 5 }, "es");
+    await service.checkout("ana", { amount: 5, provider: "paypal" }, "en");
+    await service.checkout("ana", { amount: 5, provider: "paypal" }, "es");
     expect(backUrls[0]).toMatch(/^https:\/\/tennoledger\.com\/ad-free\?order=tl_/);
     expect(backUrls[1]).toMatch(/^https:\/\/tennoledger\.com\/es\/ad-free\?order=tl_/);
   });
 
   it("offers nothing without PayPal's credentials", async () => {
-    const off = new AdFreeService(store, null, { siteUrl: "", adsSince: undefined });
-    await expect(off.checkout("ana", { amount: 5 }, "en")).rejects.toThrow("payments unavailable");
+    const off = new AdFreeService(store, { paypal: null, crypto: null }, { siteUrl: "", adsSince: undefined });
+    await expect(off.checkout("ana", { amount: 5, provider: "paypal" }, "en")).rejects.toThrow("payments unavailable");
     expect(await off.webhook({}, "{}")).toBe(503);
+  });
+});
+
+describe("AdFreeService with crypto", () => {
+  const SECRET = "ipn-secret";
+  let store: MemoryStore;
+  let service: AdFreeService;
+  let payments: Map<string, any>;
+  let now: Date;
+
+  beforeEach(() => {
+    store = new MemoryStore();
+    payments = new Map();
+    now = new Date("2027-01-10T00:00:00Z");
+    jest.spyOn(globalThis, "fetch").mockImplementation(async (url: any, init: any) => {
+      const { pathname } = new URL(String(url));
+      if (init.method === "POST")
+        return new Response(JSON.stringify({ id: 4522625843, invoice_url: "https://nowpayments.io/payment/?iid=4522625843" }));
+      const found = payments.get(pathname.split("/").at(-1)!);
+      return new Response(JSON.stringify(found ?? { statusCode: 404 }), { status: found ? 200 : 404 });
+    });
+    const config = { apiKey: "k", ipnSecret: SECRET, sandbox: false, noticeUrl: "https://api.test/payments/nowpayments/webhook" };
+    service = new AdFreeService(
+      store,
+      { paypal: null, crypto: new NowpaymentsClient(config) },
+      { siteUrl: "https://tennoledger.com", adsSince: "2027-01-01" },
+      () => now
+    );
+  });
+  afterEach(() => {
+    jest.restoreAllMocks();
+  });
+
+  const buy = async (uid = "ana") => {
+    await service.checkout(uid, { amount: 10, provider: "crypto" }, "en");
+    return [...store.orders.values()].at(-1)!;
+  };
+  const arrive = (id: string, order: AdFreeOrder, facts: object) =>
+    payments.set(id, {
+      payment_id: Number(id),
+      order_id: order._id,
+      price_amount: 10,
+      price_currency: "usd",
+      pay_currency: "usdttrc20",
+      pay_amount: 10.2,
+      actually_paid: 0,
+      updated_at: "2027-01-10T00:00:00Z",
+      ...facts,
+    });
+  const notice = (order: AdFreeOrder, id: string, secret = SECRET) => {
+    const raw = JSON.stringify({ payment_status: "finished", payment_id: Number(id), order_id: order._id, fee: { b: 1, a: 2 } });
+    return service.cryptoWebhook({ "x-nowpayments-sig": noticeSignature(secret, raw) }, raw);
+  };
+
+  it("gives the period when the coins arrived, once for all the notices", async () => {
+    const order = await buy();
+    arrive("501", order, { payment_status: "finished", actually_paid: 10.2 });
+    expect(await notice(order, "501")).toBe(200);
+    expect(await notice(order, "501")).toBe(200);
+    expect(store.paid.size).toBe(1);
+    expect(await service.summary("ana")).toMatchObject({ active: true, until: "2028-01-10T00:00:00.000Z" });
+    expect(await service.activeAccounts()).toEqual(["ana"]);
+  });
+
+  it("believes NOWPayments and not the notice", async () => {
+    const order = await buy();
+    arrive("501", order, { payment_status: "waiting" });
+    expect(await notice(order, "501")).toBe(200);
+    expect((await service.summary("ana")).active).toBe(false);
+    arrive("501", order, { payment_status: "finished", actually_paid: 10.2 });
+    expect(await notice(order, "501", "another secret")).toBe(401);
+    expect(await service.cryptoWebhook({}, "{}")).toBe(401);
+    expect(store.paid.size).toBe(0);
+  });
+
+  it("does not give a year for a part of the price, and does once the rest arrives", async () => {
+    const order = await buy();
+    arrive("501", order, { payment_status: "partially_paid", actually_paid: 4 });
+    await notice(order, "501");
+    expect((await service.confirm("ana", order._id)).result).toBe("partial");
+    expect(await service.isActive("ana")).toBe(false);
+    // The second transfer says "finished" about itself, with a price that is not the one of the order.
+    arrive("502", order, { payment_status: "finished", parent_payment_id: 501, price_amount: 1, pay_amount: 1, actually_paid: 1 });
+    await notice(order, "502");
+    expect((await service.confirm("ana", order._id)).result).toBe("partial");
+    arrive("503", order, { payment_status: "finished", parent_payment_id: 501, price_amount: 5, pay_amount: 5.2, actually_paid: 5.2 });
+    await notice(order, "503");
+    expect((await service.confirm("ana", order._id)).result).toBe("approved");
+    expect(await service.isActive("ana")).toBe(true);
+    expect(store.paid.size).toBe(1);
+  });
+
+  it("waits while the network confirms, without selling again", async () => {
+    const order = await buy();
+    arrive("501", order, { payment_status: "confirming", actually_paid: 10.2 });
+    expect((await service.confirm("ana", order._id, "501")).result).toBe("pending");
+    expect(await service.checkout("ana", { amount: 10, provider: "crypto" }, "en")).toEqual({ paid: "pending" });
+  });
+
+  it("takes nothing from the payment of another order, or from another price", async () => {
+    const mine = await buy("ana");
+    const other = await buy("bruno");
+    arrive("501", other, { payment_status: "finished", actually_paid: 10.2 });
+    expect((await service.confirm("ana", mine._id, "501")).result).toBe("unpaid");
+    arrive("502", mine, { payment_status: "finished", price_amount: 1, pay_amount: 1, actually_paid: 1 });
+    expect((await service.confirm("ana", mine._id, "502")).result).toBe("unpaid");
+    expect((await service.confirm("ana", mine._id, "../invoice")).result).toBe("unpaid");
+    expect(store.orders.get(mine._id)!.paymentRefs).toEqual(["501", "502"]);
+  });
+
+  it("takes the period back after a refund", async () => {
+    const order = await buy();
+    arrive("501", order, { payment_status: "finished", actually_paid: 10.2 });
+    await notice(order, "501");
+    arrive("501", order, { payment_status: "refunded", actually_paid: 10.2 });
+    await notice(order, "501");
+    expect(await service.isActive("ana")).toBe(false);
+  });
+
+  it("does not offer a method without its keys", async () => {
+    await expect(service.checkout("ana", { amount: 10, provider: "paypal" }, "en")).rejects.toThrow("payments unavailable");
+    await expect(service.checkout("ana", { amount: 10, provider: "toString" }, "en")).rejects.toThrow("payments unavailable");
   });
 });

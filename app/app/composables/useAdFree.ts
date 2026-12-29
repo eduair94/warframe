@@ -3,7 +3,7 @@
  * its last answer (utils/ads.ts, AdFreeHint) so a paying visitor's next page starts without ads.
  */
 import {
-  AD_FREE_HINT_KEY, adsAreLive, hintIsFree, hintIsFresh, parseHint,
+  AD_FREE_HINT_KEY, adsAreLive, hintIsFree, hintIsFresh, openPayMethods, parseHint,
   type AdFreeHint, type AdFreeSummary, type AdViewer
 } from '~/utils/ads'
 
@@ -24,6 +24,7 @@ function writeHint(hint: AdFreeHint | null) {
 
 export function useAdFree() {
   const { adsLiveSince, adFreeSales } = useRuntimeConfig().public
+  const payMethods = openPayMethods(adFreeSales)
   const auth = useAuthStore()
   const api = useUserApi()
   const viewer = useState<AdViewer>('ad-viewer', () => 'unknown')
@@ -71,8 +72,9 @@ export function useAdFree() {
     viewer,
     summary,
     adsLive: adsAreLive(adsLiveSince),
+    payMethods,
     /** Payments work on this server. */
-    salesOpen: Boolean(adFreeSales),
+    salesOpen: payMethods.length > 0,
     accept,
     refresh,
     followSession

@@ -25,6 +25,22 @@
       </div>
     </div>
 
+    <div v-if="state && viewer === 'free'" class="an-block ch-weekly">
+      <div class="an-block__lbl"><v-icon size="16" aria-hidden="true">mdi-chart-line</v-icon> {{ t('adFree.weeklyTitle') }}</div>
+      <p class="ac-block__body">{{ t('adFree.weeklyText') }}</p>
+      <v-switch
+        :model-value="state.weekly"
+        :label="t('adFree.weeklyTitle')"
+        :disabled="weeklyTask.busy"
+        :error-messages="weeklyTask.error"
+        color="#e7cf95"
+        density="compact"
+        hide-details="auto"
+        inset
+        @update:model-value="(on) => setWeekly(!!on)"
+      />
+    </div>
+
     <template v-if="events?.length">
       <h3 class="ch-sub">{{ t('access.history.title') }}</h3>
       <div class="an-tablewrap">
@@ -82,6 +98,8 @@ const localePath = useLocalePath()
 const { trackAction } = useAnalytics()
 const { call } = useUserApi()
 const { error, run } = useAccountTask()
+const { viewer } = useAdFree()
+const weeklyTask = reactive(useAccountTask())
 
 const state = ref<ChannelsState | null>(null)
 const events = ref<AlertEvent[] | null>(null)
@@ -132,6 +150,11 @@ const test = (name: ChannelName) => tasks[name].run(async () => {
   trackAction('alert_channel_test', { channel: name })
 })
 
+const setWeekly = (on: boolean) => weeklyTask.run(async () => {
+  state.value = await call<ChannelsState>('/me/weekly', { method: 'PUT', body: { on } })
+  trackAction('weekly_summary', { on })
+})
+
 // Telegram is connected in another app: look again when the person comes back.
 function onVisible() {
   if (document.visibilityState === 'visible' && !state.value?.channels.telegram) void load()
@@ -175,7 +198,10 @@ onBeforeUnmount(() => document.removeEventListener('visibilitychange', onVisible
 .ch-body {
   color: #868ca6;
   font-size: 0.86rem;
-  white-space: normal;
+  white-space: pre-line;
+}
+.ch-weekly {
+  margin-top: 14px;
 }
 .ch-delivery {
   display: block;

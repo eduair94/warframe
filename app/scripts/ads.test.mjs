@@ -4,7 +4,8 @@ import { test } from 'node:test'
 import vm from 'node:vm'
 import {
   AD_FREE_AMOUNTS, AD_FREE_HINT_KEY, AD_FREE_MONTHS, AD_FREE_PAINT_SCRIPT, ADSENSE_CLIENT,
-  adAfterSection, adsAllowedOn, adsAreLive, hintIsFree, hintIsFresh, parseHint
+  adAfterSection, adsAllowedOn, adsAreLive, hintIsFree, hintIsFresh, openPayMethods, parseHint,
+  PAY_METHODS
 } from '../app/utils/ads.ts'
 
 const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8')
@@ -63,9 +64,17 @@ test('the head script hides ads only for a signed-in account whose period still 
   assert.equal(run(null, '1'), false)
 })
 
+test('only the ways to pay that the server has keys for are offered', () => {
+  assert.deepEqual(openPayMethods('paypal,crypto'), ['paypal', 'crypto'])
+  assert.deepEqual(openPayMethods('crypto'), ['crypto'])
+  assert.deepEqual(openPayMethods(''), [])
+  assert.deepEqual(openPayMethods(undefined), [])
+})
+
 test('the page offers what the API sells, and ads.txt names the account the page uses', () => {
   const rules = read('../../services/adFreeRules.ts')
   assert.deepEqual(JSON.parse(rules.match(/AD_FREE_AMOUNTS = (\[[^\]]+\])/)[1]), [...AD_FREE_AMOUNTS])
   assert.equal(Number(rules.match(/AD_FREE_MONTHS = (\d+)/)[1]), AD_FREE_MONTHS)
+  assert.deepEqual(JSON.parse(rules.match(/PAY_PROVIDERS = (\[[^\]]+\])/)[1]), [...PAY_METHODS])
   assert.match(read('../public/ads.txt'), new RegExp(`^google\\.com, ${ADSENSE_CLIENT.replace('ca-', '')}, DIRECT, f08c47fec0942fa0`))
 })

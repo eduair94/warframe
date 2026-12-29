@@ -160,10 +160,12 @@ jobs:
           PAYPAL_CLIENT_ID: ${{ secrets.PAYPAL_CLIENT_ID }}
           PAYPAL_CLIENT_SECRET: ${{ secrets.PAYPAL_CLIENT_SECRET }}
           PAYPAL_WEBHOOK_ID: ${{ secrets.PAYPAL_WEBHOOK_ID }}
+          NOWPAYMENTS_API_KEY: ${{ secrets.NOWPAYMENTS_API_KEY }}
+          NOWPAYMENTS_IPN_SECRET: ${{ secrets.NOWPAYMENTS_IPN_SECRET }}
           CLOUDFLARE_EMAIL_SENDING_TOKEN: ${{ secrets.CLOUDFLARE_EMAIL_SENDING_TOKEN }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
         with:
-          envs: PAYPAL_CLIENT_ID,PAYPAL_CLIENT_SECRET,PAYPAL_WEBHOOK_ID,CLOUDFLARE_EMAIL_SENDING_TOKEN,TELEGRAM_BOT_TOKEN
+          envs: PAYPAL_CLIENT_ID,PAYPAL_CLIENT_SECRET,PAYPAL_WEBHOOK_ID,NOWPAYMENTS_API_KEY,NOWPAYMENTS_IPN_SECRET,CLOUDFLARE_EMAIL_SENDING_TOKEN,TELEGRAM_BOT_TOKEN
           host: ${{ secrets.SSH_HOST }}
           username: ${{ secrets.SSH_USER }}
           key: ${{ secrets.SSH_KEY }}
@@ -207,14 +209,21 @@ jobs:
             if node -e 'process.exit(require("./ecosystem.egress.config.js").apps.length ? 0 : 1)'; then
               pm2 start ecosystem.egress.config.js --update-env
             fi
-            # Paid ad removal (env.ts reads this file). Without the three secrets the
-            # file goes away and the site shows the offer as not available.
+            # Paid ad removal (env.ts and ecosystem.config.js read this file). PayPal needs its
+            # three secrets and crypto its two: what is not complete is not offered.
             rm -f .env.payments
             if [ -n "$PAYPAL_CLIENT_ID" ] && [ -n "$PAYPAL_CLIENT_SECRET" ] && [ -n "$PAYPAL_WEBHOOK_ID" ]; then
               (
                 umask 077
                 printf 'PAYPAL_CLIENT_ID=%s\nPAYPAL_CLIENT_SECRET=%s\nPAYPAL_WEBHOOK_ID=%s\n' \
                   "$PAYPAL_CLIENT_ID" "$PAYPAL_CLIENT_SECRET" "$PAYPAL_WEBHOOK_ID" > .env.payments
+              )
+            fi
+            if [ -n "$NOWPAYMENTS_API_KEY" ] && [ -n "$NOWPAYMENTS_IPN_SECRET" ]; then
+              (
+                umask 077
+                printf 'NOWPAYMENTS_API_KEY=%s\nNOWPAYMENTS_IPN_SECRET=%s\n' \
+                  "$NOWPAYMENTS_API_KEY" "$NOWPAYMENTS_IPN_SECRET" >> .env.payments
               )
             fi
             # Mail and Telegram alerts (env.ts reads this file). A value that is missing

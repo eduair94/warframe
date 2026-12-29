@@ -71,7 +71,7 @@ all 30+ pages instead of one event name per page.
 | `push_subscribe` / `push_unsubscribe` / `push_denied` / `push_error` | `result` | Web Push opt-in funnel |
 | `pwa_prompt` / `pwa_accepted` / `pwa_dismissed` / `pwa_ios_hint` | `platform` | install funnel |
 | `tour_start` / `tour_complete` / `tour_skip` | `tour`, `trigger` | driver.js onboarding |
-| `begin_checkout` / `purchase` | `value`, `currency`, `transaction_id` | paid ad removal on /ad-free (GA4 recommended events). The offer is opened with `tool_action` `ad_free_open` (`source`: header, note, ad, menu). `donate_click` ended in December 2026 |
+| `begin_checkout` / `purchase` | `value`, `currency`, `payment_type` (paypal, crypto; only on `begin_checkout`), `transaction_id` | supporter payment on /ad-free (GA4 recommended events). The offer is opened with `tool_action` `ad_free_open` (`source`: header, note, ad, menu). `donate_click` ended in December 2026 |
 | `share` | `method` | social/share links |
 | `locale_change` | `locale_from`, `locale_to` | which translations actually get used |
 | `content_engage` | `action`, `content_id`, `guide_slug`, `target_route`, `placement` | guides, FAQ, videos, creators, tool directory |

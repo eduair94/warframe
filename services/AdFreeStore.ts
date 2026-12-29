@@ -11,13 +11,17 @@ export interface AdFreeStorage {
   createOrder(order: AdFreeOrder): Promise<void>;
   setProviderRef(orderId: string, providerRef: string): Promise<void>;
   closeOrder(orderId: string, at: Date): Promise<void>;
+  /** Remembers a payment of a crypto invoice. */
+  addPaymentRef(orderId: string, paymentId: string): Promise<void>;
   findOrder(orderId: string): Promise<AdFreeOrder | null>;
   findOrderByRef(providerRef: string): Promise<AdFreeOrder | null>;
   ordersSince(uid: string, since: Date): Promise<AdFreeOrder[]>;
-  /** Writes PayPal's current word on a payment. The approval date is only ever set once. */
+  /** Writes the provider's current word on a payment. The approval date is only ever set once. */
   savePayment(payment: ProviderPayment, order: AdFreeOrder): Promise<void>;
   findPayment(id: string): Promise<StoredPayment | null>;
   payments(uid: string): Promise<StoredPayment[]>;
+  /** Every account with a payment that counts. */
+  payers(): Promise<string[]>;
 }
 
 const toPayment = ({ _id, ...rest }: any): StoredPayment => ({ id: _id, ...rest });
@@ -58,6 +62,10 @@ export class AdFreeStore implements AdFreeStorage {
     await this.orders().updateOne({ _id: orderId }, { $set: { closedAt: at } });
   }
 
+  async addPaymentRef(orderId: string, paymentId: string): Promise<void> {
+    await this.orders().updateOne({ _id: orderId }, { $addToSet: { paymentRefs: paymentId } });
+  }
+
   findOrder(orderId: string): Promise<AdFreeOrder | null> {
     return this.orders().findOne({ _id: orderId });
   }
@@ -67,7 +75,10 @@ export class AdFreeStore implements AdFreeStorage {
   }
 
   ordersSince(uid: string, since: Date): Promise<AdFreeOrder[]> {
-    return this.orders().find({ uid, createdAt: { $gte: since } }).sort({ createdAt: -1 }).toArray();
+    return this.orders()
+      .find({ uid, createdAt: { $gte: since } })
+      .sort({ createdAt: -1 })
+      .toArray();
   }
 
   async savePayment(payment: ProviderPayment, order: AdFreeOrder): Promise<void> {
@@ -78,10 +89,7 @@ export class AdFreeStore implements AdFreeStorage {
       { upsert: true }
     );
     if (status === "approved") {
-      await this.paymentDocs().updateOne(
-        { _id: id, approvedAt: null },
-        { $set: { approvedAt: approvedAt ?? new Date() } }
-      );
+      await this.paymentDocs().updateOne({ _id: id, approvedAt: null }, { $set: { approvedAt: approvedAt ?? new Date() } });
     }
   }
 
@@ -92,5 +100,9 @@ export class AdFreeStore implements AdFreeStorage {
 
   async payments(uid: string): Promise<StoredPayment[]> {
     return (await this.paymentDocs().find({ uid }).toArray()).map(toPayment);
+  }
+
+  payers(): Promise<string[]> {
+    return this.paymentDocs().distinct("uid", { status: "approved" });
   }
 }

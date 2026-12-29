@@ -1,5 +1,5 @@
-<!-- /ad-free — one payment, twelve months without ads. PayPal sends the buyer back here with
-     ?order=, and the API asks PayPal what happened. Rules: docs/ads.md. -->
+<!-- /ad-free — one payment, twelve months without ads and with the extras. PayPal and NOWPayments send
+     the buyer back here with ?order=, and the API asks them what happened. Rules: docs/ads.md. -->
 <template>
   <div class="an">
     <div class="an-console">
@@ -14,11 +14,23 @@
         <v-alert v-if="notice" class="af-alert" :type="notice.type" variant="tonal" role="status">{{ notice.text }}</v-alert>
         <v-progress-linear v-if="busy === 'confirm'" indeterminate color="#e7cf95" :aria-label="t('adFree.checking')" />
         <v-alert v-if="summary?.active" class="af-alert" type="success" variant="tonal">
-          {{ summary.until ? t('adFree.activeUntil', { date: day(summary.until) }) : t('adFree.activeWaiting', { months: summary.waitingMonths }) }}
+          <p class="af-active">{{ summary.until ? t('adFree.activeUntil', { date: day(summary.until) }) : t('adFree.activeWaiting', { months: summary.waitingMonths }) }}</p>
+          <NuxtLink :to="localePath('/account#alert-channels')" class="af-link">{{ t('adFree.weeklySetup') }}</NuxtLink>
         </v-alert>
       </client-only>
 
       <v-row class="af-row">
+        <v-col cols="12" md="6">
+          <section class="an-block af-box">
+            <h2 class="af-title">{{ t('adFree.perksTitle') }}</h2>
+            <ul class="af-perks">
+              <li v-for="perk in perks" :key="perk.key">
+                <v-icon size="20" color="#e7cf95" aria-hidden="true">{{ perk.icon }}</v-icon>
+                <span>{{ t(`adFree.perks.${perk.key}`, perk.values) }}</span>
+              </li>
+            </ul>
+          </section>
+        </v-col>
         <v-col cols="12" md="6">
           <section class="an-block af-box">
             <h2 class="af-title">{{ t('adFree.amountTitle') }}</h2>
@@ -28,14 +40,30 @@
             </v-btn-toggle>
             <p v-if="!salesOpen">{{ t('adFree.closed') }}</p>
             <template v-else>
-              <v-btn block size="large" color="#e7cf95" class="af-pay" :loading="busy === 'pay'" :disabled="busy !== ''" @click="pay">
-                {{ signedIn ? t('adFree.pay', { amount: money(amount) }) : t('adFree.signIn') }}
-              </v-btn>
+              <v-btn v-if="!signedIn" block size="large" color="#e7cf95" class="af-pay" @click="dialog = true">{{ t('adFree.signIn') }}</v-btn>
+              <template v-else>
+                <v-btn
+                  v-for="(method, i) in payMethods"
+                  :key="method"
+                  block
+                  size="large"
+                  color="#e7cf95"
+                  class="af-pay"
+                  :class="{ 'af-pay--second': i > 0 }"
+                  :variant="i > 0 ? 'outlined' : 'flat'"
+                  :loading="busy === method"
+                  :disabled="busy !== ''"
+                  @click="pay(method)"
+                >
+                  {{ t(`adFree.pay.${method}`, { amount: money(amount) }) }}
+                </v-btn>
+              </template>
               <p>{{ t('adFree.account') }}</p>
+              <p v-if="payMethods.includes('crypto')">{{ t('adFree.cryptoHelp') }}</p>
             </template>
           </section>
         </v-col>
-        <v-col cols="12" md="6">
+        <v-col cols="12" :md="summary?.payments.length ? 6 : 12">
           <section class="an-block af-box">
             <h2 class="af-title">{{ t('adFree.factsTitle') }}</h2>
             <ul class="af-facts">
@@ -43,13 +71,15 @@
               <li>{{ t('adFree.factTools') }}</li>
               <li>{{ t('adFree.factHelp', { mail: CONTACT }) }}</li>
             </ul>
-            <template v-if="summary?.payments.length">
-              <h2 class="af-title">{{ t('adFree.payments') }}</h2>
-              <div v-for="(p, i) in summary.payments" :key="i" class="an-block__row">
-                <span>{{ p.approvedAt ? day(p.approvedAt) : '—' }}</span>
-                <b>{{ money(p.amount) }} · {{ t(`adFree.status.${p.status}`) }}</b>
-              </div>
-            </template>
+          </section>
+        </v-col>
+        <v-col v-if="summary?.payments.length" cols="12" md="6">
+          <section class="an-block af-box">
+            <h2 class="af-title">{{ t('adFree.payments') }}</h2>
+            <div v-for="(p, i) in summary.payments" :key="i" class="an-block__row">
+              <span>{{ p.approvedAt ? day(p.approvedAt) : '—' }}</span>
+              <b>{{ money(p.amount) }} · {{ t(`adFree.status.${p.status}`) }}</b>
+            </div>
           </section>
         </v-col>
       </v-row>
@@ -59,20 +89,31 @@
 </template>
 
 <script setup lang="ts">
-import { AD_FREE_AMOUNTS, AD_FREE_MONTHS } from '~/utils/ads'
+import { AD_FREE_AMOUNTS, AD_FREE_MONTHS, type PayMethod } from '~/utils/ads'
+import { API_LIMITS, SUPPORTER } from '~/utils/apiLimits'
 
 const CONTACT = 'warframe@digitalshopuy.com'
 
 const { t, locale } = useI18n()
+const localePath = useLocalePath()
 const route = useRoute()
 const router = useRouter()
 const auth = useAuthStore()
 const api = useUserApi()
 const { track } = useAnalytics()
-const { summary, salesOpen, accept, refresh } = useAdFree()
+const { summary, salesOpen, payMethods, accept, refresh } = useAdFree()
+
+const count = (value: number) => value.toLocaleString(locale.value)
+const perks = computed(() => [
+  { key: 'ads', icon: 'mdi-advertisements-off', values: {} },
+  { key: 'weekly', icon: 'mdi-chart-line', values: {} },
+  { key: 'mails', icon: 'mdi-email-outline', values: { more: SUPPORTER.alertMails.supporter, free: SUPPORTER.alertMails.account } },
+  { key: 'api', icon: 'mdi-key-plus', values: { more: count(API_LIMITS.supporter.perDay), free: count(API_LIMITS.account.perDay), keys: SUPPORTER.keys.supporter } },
+  { key: 'mark', icon: 'mdi-star-four-points', values: {} }
+])
 
 const amount = ref<number>(AD_FREE_AMOUNTS[0])
-const busy = ref<'' | 'pay' | 'confirm'>('')
+const busy = ref<'' | PayMethod | 'confirm'>('')
 const dialog = ref(false)
 const notice = ref<{ type: 'success' | 'info' | 'warning' | 'error'; text: string } | null>(null)
 const signedIn = computed(() => auth.signedIn)
@@ -80,23 +121,19 @@ const signedIn = computed(() => auth.signedIn)
 const money = (value: number) => `USD ${value}`
 const day = (iso: string) => new Date(iso).toLocaleDateString(locale.value, { dateStyle: 'long' })
 
-async function pay() {
-  if (!signedIn.value) {
-    dialog.value = true
-    return
-  }
-  busy.value = 'pay'
+async function pay(method: PayMethod) {
+  busy.value = method
   notice.value = null
-  const answer = await api.adFreeCheckout(amount.value, locale.value)
+  const answer = await api.adFreeCheckout(amount.value, method, locale.value)
   if (answer?.url) {
-    track('begin_checkout', { value: amount.value, currency: 'USD' })
+    track('begin_checkout', { value: amount.value, currency: 'USD', payment_type: method })
     window.location.assign(answer.url)
-    return // the button keeps its spinner until PayPal's page replaces this one
+    return // the button keeps its spinner until the payment page replaces this one
   }
   busy.value = ''
   if (answer?.paid) {
     const [type, key] = RESULTS[answer.paid]
-    notice.value = { type, text: t(`adFree.${key}`) }
+    notice.value = { type, text: say(key) }
     void refresh()
     return
   }
@@ -106,17 +143,20 @@ async function pay() {
 const RESULTS = {
   approved: ['success', 'approved'],
   pending: ['info', 'pending'],
+  partial: ['warning', 'partial'],
   declined: ['error', 'declined'],
   unpaid: ['info', 'unpaid'],
   unknown: ['warning', 'unknown']
 } as const
+
+const say = (key: string) => t(`adFree.${key}`, { mail: CONTACT })
 
 async function confirm(orderId: string) {
   const uid = auth.profile?.uid
   if (!uid) return
   busy.value = 'confirm'
   notice.value = { type: 'info', text: t('adFree.checking') }
-  const answer = await api.adFreeConfirm(orderId)
+  const answer = await api.adFreeConfirm(orderId, typeof route.query.NP_id === 'string' ? route.query.NP_id : undefined)
   busy.value = ''
   if (!answer) {
     // The order stays in the address: reloading asks again.
@@ -124,7 +164,7 @@ async function confirm(orderId: string) {
     return
   }
   const [type, key] = RESULTS[answer.result as keyof typeof RESULTS] ?? RESULTS.unknown
-  notice.value = { type, text: t(`adFree.${key}`) }
+  notice.value = { type, text: say(key) }
   accept(uid, answer.summary)
   if (answer.result === 'approved') {
     track('purchase', { transaction_id: orderId, value: answer.amount ?? undefined, currency: 'USD' })
@@ -163,6 +203,11 @@ function onReturn(event: PageTransitionEvent) {
 .af-amounts { width: 100%; margin: 14px 0; }
 .af-amounts .v-btn { flex: 1; }
 .af-pay { margin-bottom: 12px; color: #14162a !important; font-weight: 700; }
+.af-pay--second { color: #e7cf95 !important; }
+.af-perks { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
+.af-perks li { display: grid; grid-template-columns: 24px 1fr; gap: 12px; }
+.af-active { margin: 0; }
+.af-link { color: #e7cf95; }
 @media (max-width: 600px) {
   .af-alert { margin-inline: 14px; }
   .af-row { padding-inline: 4px; }

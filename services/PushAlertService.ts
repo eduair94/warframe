@@ -60,7 +60,7 @@ export class PushAlertService {
       const map: PriceMap = {};
       for (const it of items) {
         if (!it?.url_name) continue;
-        map[it.url_name] = { sell: it.sell, pctFromAtl: it.pctFromAtl, atl: it.atl };
+        map[it.url_name] = { sell: it.sell, pctFromAtl: it.pctFromAtl, atl: it.atl, volume: it.volume, change7d: it.change7d };
       }
       return map;
     } catch (e: any) {
@@ -71,10 +71,7 @@ export class PushAlertService {
 
   private async send(sub: { endpoint: string; keys: { p256dh: string; auth: string } }, payload: object): Promise<void> {
     try {
-      await webpush.sendNotification(
-        { endpoint: sub.endpoint, keys: sub.keys },
-        JSON.stringify(payload)
-      );
+      await webpush.sendNotification({ endpoint: sub.endpoint, keys: sub.keys }, JSON.stringify(payload));
     } catch (e: any) {
       const code = e?.statusCode;
       // 404 Not Found / 410 Gone => the push subscription is dead; drop it.

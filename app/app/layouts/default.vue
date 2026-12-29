@@ -50,7 +50,7 @@
           />
           <v-btn
             v-if="salesOpen && viewer !== 'free'"
-            icon="mdi-advertisements-off"
+            icon="mdi-star-four-points"
             variant="text"
             :to="localePath('/ad-free')"
             :title="t('adFree.offer')"

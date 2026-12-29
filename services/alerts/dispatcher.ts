@@ -10,6 +10,7 @@ import { channelDocs, healthAfter, saveHealth, sendingTo, type ChannelsDoc, type
 import { alertEvents, claimDue, eventFrom, postpone, settle, storeEvent, type Claimed } from "./events";
 import { wordsFor } from "./messages";
 import { sendAlertMail, sendDiscord, sendTelegram, sendWebhook, type AlertView, type Sent } from "./senders";
+import { sendWeekly, type WeekPrices } from "./weekly";
 
 /** Accounts read from the database at a time. */
 const BATCH = 200;
@@ -19,6 +20,14 @@ const PARALLEL = 8;
 const ACCOUNT_MS = 30_000;
 /** After a failure, the other alerts for that target wait for its next try, but no longer than this. */
 const MAX_WAIT_MS = 30 * 60_000;
+/** How often to look for weekly summaries that are due. */
+const WEEKLY_CHECK_MS = 60 * 60_000;
+
+/** The accounts with a paid period (services/AdFreeService). */
+export interface Supporters {
+  isActive(uid: string): Promise<boolean>;
+  activeAccounts(): Promise<string[]>;
+}
 
 /**
  * Compares the watchlist of every account that has a channel with the prices of now, and sends what crossed. Accounts
@@ -29,7 +38,12 @@ export class AlertDispatcher {
   private delivering = false;
   private tests = new CallLimit(3, 20);
 
-  constructor(private readonly prices: () => Promise<PriceMap | null>) {}
+  private weeklyCheckedAt = 0;
+
+  constructor(
+    private readonly prices: () => Promise<(PriceMap & WeekPrices) | null>,
+    private readonly supporters: Supporters
+  ) {}
 
   start(everyMs: number): void {
     const run = () => void this.runOnce().catch((error) => reportError(error, "alerts"));
@@ -44,6 +58,10 @@ export class AlertDispatcher {
       this.detecting = true;
       try {
         await this.detect(now);
+        if (now.getTime() - this.weeklyCheckedAt >= WEEKLY_CHECK_MS) {
+          this.weeklyCheckedAt = now.getTime();
+          await sendWeekly(await this.supporters.activeAccounts(), this.prices, now);
+        }
       } finally {
         this.detecting = false;
       }
@@ -122,7 +140,8 @@ export class AlertDispatcher {
         doc && open.includes("email")
           ? await sendAlertMail(
               doc,
-              mails.map((job) => job.event)
+              mails.map((job) => job.event),
+              await this.supporters.isActive(doc.uid)
             )
           : { state: "skipped", error: "channel_off" };
       for (const job of mails) await settle(job, outcome, new Date());
@@ -171,7 +190,10 @@ export class AlertDispatcher {
       body: wordsFor(doc.locale).test,
       path: "/set/ash_prime_set",
     };
-    const outcome = channel === "email" ? await sendAlertMail(doc, [event]) : await send(doc, channel as "webhook", event, true);
+    const outcome =
+      channel === "email"
+        ? await sendAlertMail(doc, [event], await this.supporters.isActive(uid))
+        : await send(doc, channel as "webhook", event, true);
     if (channel !== "email" && outcome.state === "sent")
       await saveHealth(uid, channel as "webhook", healthAfter(doc[channel as "webhook"]!, true, false, new Date()));
     if (outcome.state === "skipped") throw new ApiError(429, "rate_limited", "The mails of today are used. Try again tomorrow.");

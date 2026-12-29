@@ -48,10 +48,11 @@ registration method (`getJsonCache` = cached, `*Auth` = Firebase-authed, `*Prote
 | `/me/merge` | POST · auth | First sign-in on a device: union the local snapshot with the stored copy (newest wins per entry, never destructive). See services/userMerge. |
 | `/me/profile` | POST · auth |  |
 | `/me/delete` | POST · auth | Data-deletion request: drops everything stored for the account. |
-| `/me/ad-free` | GET · auth |  |
+| `/me/ad-free` | GET · auth | The paid period: see above `apiKeys`. |
 | `/me/ad-free/checkout` | POST · auth |  |
 | `/me/ad-free/confirm` | POST · auth |  |
 | `/payments/paypal/webhook` | POST · provider webhook |  |
+| `/payments/nowpayments/webhook` | POST · provider webhook |  |
 | `/me/keys` | GET · auth | API keys of the account: name, permissions, last use. Never the key itself. |
 | `/me/keys` | POST · auth | Makes a key. The answer is the only time it is shown. |
 | `/me/keys/:id` | DELETE · auth |  |
@@ -59,6 +60,7 @@ registration method (`getJsonCache` = cached, `*Auth` = Firebase-authed, `*Prote
 | `/me/channels/:name` | PUT · auth |  |
 | `/me/channels/:name` | DELETE · auth |  |
 | `/me/channels/:name/test` | POST · auth |  |
+| `/me/weekly` | PUT · auth | The weekly summary of a supporter, on or off. |
 | `/me/channels/telegram/link` | POST · auth | One-tap link to connect the Telegram bot. |
 | `/me/alerts/events` | GET · auth | Alerts that fired in the last 30 days, and what happened with each delivery. |
 | `/me/chats` | GET · auth | AI conversations that the person chose to keep in the account. |
@@ -184,10 +186,10 @@ Nuxt 4 file-based routing under `app/app/pages/`. `:x?` = optional param.
 
 Business logic + external clients. Each `*.ts` usually has a sibling `*.test.ts`.
 
-`AdFreeService` · `AdFreeStore` · `AyatanPriceCalculator` · `BaseWarframeClient` · `CacheService` · `CacheWarmer` · `DropService` · `DucatMetadata` · `EndoCost` · `ErrorReporting` · `FoundryService` · `HeaderService` · `HttpService` · `ItemProcessor` · `ItemService` · `MarketAnalyticsService` · `MarketService` · `MissionService` · `ModFlipCalculator` · `OrderCalculator` · `PaypalClient` · `PriceFreshness` · `PriceHistoryService` · `PriceRefreshScheduler` · `ProxyManagerAdapter` · `PushAlertService` · `PushSubscriptionService` · `RelicService` · `RivenService` · `SetService` · `SocksConnector` · `SocksFailover` · `StatisticsCalculator` · `SyncStatus` · `TranslationService` · `UndiciHttpService` · `UserDataService` · `WfmIdentity` · `WfmProxy` · `WfmRateLimiter` · `WfmSyncGuard` · `adFreeRules` · `collection` · `dailyCounter` · `firebaseToken` · `index` · `mailer` · `missionSlug` · `publicOrigin` · `pushEval` · `pushMessages` · `pushValidate` · `siteFeedback` · `userMerge` · `userTypes` · `userValidate`
+`AdFreeService` · `AdFreeStore` · `AyatanPriceCalculator` · `BaseWarframeClient` · `CacheService` · `CacheWarmer` · `DropService` · `DucatMetadata` · `EndoCost` · `ErrorReporting` · `FoundryService` · `HeaderService` · `HttpService` · `ItemProcessor` · `ItemService` · `MarketAnalyticsService` · `MarketService` · `MissionService` · `ModFlipCalculator` · `NowpaymentsClient` · `OrderCalculator` · `PaypalClient` · `PriceFreshness` · `PriceHistoryService` · `PriceRefreshScheduler` · `ProxyManagerAdapter` · `PushAlertService` · `PushSubscriptionService` · `RelicService` · `RivenService` · `SetService` · `SocksConnector` · `SocksFailover` · `StatisticsCalculator` · `SyncStatus` · `TranslationService` · `UndiciHttpService` · `UserDataService` · `WfmIdentity` · `WfmProxy` · `WfmRateLimiter` · `WfmSyncGuard` · `adFreeRules` · `collection` · `dailyCounter` · `firebaseToken` · `index` · `mailer` · `missionSlug` · `publicOrigin` · `pushEval` · `pushMessages` · `pushValidate` · `siteFeedback` · `userMerge` · `userTypes` · `userValidate`
 
 - `services/account/`: `AccountStore` · `ApiKeys` · `Chats` · `indexes` · `routes`
-- `services/alerts/`: `channels` · `dispatcher` · `events` · `feed` · `messages` · `senders` · `telegram`
+- `services/alerts/`: `channels` · `dispatcher` · `events` · `feed` · `messages` · `senders` · `telegram` · `weekly`
 - `services/live/`: `FairValueService` · `HotPoller` · `LiveConfig` · `LiveGateway` · `LiveStore` · `LiveTypes` · `SubscriptionManager` · `VerdictEngine` · `WfmFeed` · `WfmNewOrders`
 - `services/net/`: `publicHost`
 - `services/publicApi/`: `endoFlips` · `limits` · `market` · `mcp` · `openapi` · `params` · `registry` · `relicValue` · `routes` · `shape` · `sitePages` · `siteReads` · `text`
@@ -213,13 +215,14 @@ One-shot data importers run via `npm run <name>` / cron. They populate Mongo.
 | `app/i18n/messages/relicsValue.ts` | 86 KB |
 | `app/i18n/messages/setDetail.ts` | 60 KB |
 | `app/i18n/messages/live.ts` | 60 KB |
-| `app/i18n/messages/privacy.ts` | 59 KB |
+| `app/i18n/messages/privacy.ts` | 60 KB |
 | `app/i18n/messages/access.ts` | 57 KB |
 | `app/i18n/messages/starChart3d.ts` | 54 KB |
 | `app/i18n/messages/vault.ts` | 51 KB |
 | `app/i18n/messages/flip.ts` | 51 KB |
 | `app/i18n/messages/componentsMisc.ts` | 49 KB |
 | `app/i18n/messages/goals.ts` | 49 KB |
+| `app/i18n/messages/adFree.ts` | 48 KB |
 | `app/i18n/messages/ledger.ts` | 48 KB |
 | `app/i18n/messages/relicLedger.ts` | 47 KB |
 | `app/i18n/messages/portfolio.ts` | 47 KB |
@@ -229,7 +232,7 @@ One-shot data importers run via `npm run <name>` / cron. They populate Mongo.
 | `app/i18n/messages/rivenValue.ts` | 44 KB |
 | `app/i18n/messages/vaultedWorth.ts` | 42 KB |
 | `app/i18n/messages/comparison.ts` | 41 KB |
-| `app/i18n/messages/developers.ts` | 38 KB |
+| `app/i18n/messages/developers.ts` | 39 KB |
 | `app/i18n/messages/circuit.ts` | 37 KB |
 | `app/i18n/messages/volatility.ts` | 37 KB |
 | `app/i18n/messages/starChart.ts` | 37 KB |
@@ -237,7 +240,6 @@ One-shot data importers run via `npm run <name>` / cron. They populate Mongo.
 | `app/i18n/messages/screener.ts` | 34 KB |
 | `app/i18n/messages/vaultSpikes.ts` | 33 KB |
 | `app/i18n/messages/movers.ts` | 33 KB |
-| `app/i18n/messages/adFree.ts` | 31 KB |
 | `app/i18n/messages/toolDetail.ts` | 30 KB |
 
 _12 smaller modules omitted. See `app/i18n/CLAUDE.md`._

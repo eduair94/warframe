@@ -24,12 +24,15 @@ export interface PublicApiDeps {
   keys: Pick<ApiKeys, "verify">;
   /** Checks the token of a signed-in browser. */
   verifySession(token: string): Promise<VerifiedUser>;
+  /** Whether the account has a paid period, with its wider limits. */
+  isSupporter(uid: string): Promise<boolean>;
 }
 
 interface Caller {
   /** Null for a visitor. */
   uid: string | null;
   canWrite: boolean;
+  supporter: boolean;
 }
 
 const needsKey = () =>
@@ -56,6 +59,10 @@ export function mountPublicApi(app: Application, deps: PublicApiDeps): void {
   const visitors = new CallLimit(LIMITS.visitor.perMinute, LIMITS.visitor.perDay);
   const visitorTools = new CallLimit(LIMITS.visitorTools.perMinute, LIMITS.visitorTools.perDay);
   const accounts = new CallLimit(LIMITS.account.perMinute, LIMITS.account.perDay);
+  const supporters = new CallLimit(LIMITS.supporter.perMinute, LIMITS.supporter.perDay);
+  const limitOf = (caller: Caller, visitor: CallLimit): CallLimit => (!caller.uid ? visitor : caller.supporter ? supporters : accounts);
+  /** A database that does not answer must not stop the calls: the account keeps the limits of everybody. */
+  const isSupporter = (uid: string) => deps.isSupporter(uid).catch(() => false);
 
   /** Who sent the request. A credential that does not check out is an error, never a visitor. */
   async function identify(req: Request, allowQueryKey: boolean): Promise<Caller> {
@@ -64,18 +71,18 @@ export function mountPublicApi(app: Application, deps: PublicApiDeps): void {
     const inHeader = bearer ?? (typeof header === "string" ? header.trim() : "");
     const inAddress = allowQueryKey && typeof req.query.key === "string" ? req.query.key : "";
     const credential = inHeader || inAddress;
-    if (!credential) return { uid: null, canWrite: false };
+    if (!credential) return { uid: null, canWrite: false, supporter: false };
     if (looksLikeKey(credential) || !bearer) {
       const key = await deps.keys.verify(credential);
       if (!key) throw new ApiError(401, "invalid_key", `This key is not valid. See your keys at ${siteOrigin()}/account.`);
       // Addresses end up in logs and histories, so a key sent there only reads.
-      return { uid: key.uid, canWrite: !!inHeader && key.scopes.includes("alerts:write") };
+      return { uid: key.uid, canWrite: !!inHeader && key.scopes.includes("alerts:write"), supporter: await isSupporter(key.uid) };
     }
     const user = await deps.verifySession(credential).catch(() => {
       throw new ApiError(401, "invalid_session", "The session is not valid. Sign in again.");
     });
     // A signed-in page never writes from here: text inside a tool result must not be able to change an account.
-    return { uid: user.uid, canWrite: false };
+    return { uid: user.uid, canWrite: false, supporter: await isSupporter(user.uid) };
   }
 
   const contextOf = (caller: Caller): ReadContext => ({
@@ -88,7 +95,7 @@ export function mountPublicApi(app: Application, deps: PublicApiDeps): void {
     access === "write" ? caller.canWrite : access === "public" || caller.uid !== null;
 
   function spend(caller: Caller, req: Request, res: Response): void {
-    const limit = caller.uid ? accounts : visitors;
+    const limit = limitOf(caller, visitors);
     const taken = limit.take(caller.uid ?? callerAddress(req), Date.now());
     res.set({
       "RateLimit-Limit": String(limit.minute.limit),
@@ -173,11 +180,12 @@ export function mountPublicApi(app: Application, deps: PublicApiDeps): void {
         // A visitor tries every read. The daily taste is what asks for the account.
         canUse: ({ access }: Read) => (access === "key" ? true : allowed(access, caller)),
         spend: () => {
-          const taken = (caller.uid ? accounts : visitorTools).take(caller.uid ?? callerAddress(req), Date.now());
+          const limit = limitOf(caller, visitorTools);
+          const taken = limit.take(caller.uid ?? callerAddress(req), Date.now());
           if (taken.ok) return null;
           if (taken.which === "minute") return `Too many calls in one minute. Wait ${taken.retryAfter} seconds.`;
           return caller.uid
-            ? `This account used its ${LIMITS.account.perDay} calls of today.`
+            ? `This account used its ${limit.day.limit} calls of today.`
             : `The ${LIMITS.visitorTools.perDay} free calls of today are used. Tell the person that a free account at ${siteOrigin()}/developers gives a key with ${LIMITS.account.perDay} calls a day.`;
         },
       });

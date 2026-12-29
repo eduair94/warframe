@@ -129,22 +129,22 @@ export function useUserApi() {
     return res && !res.error ? res : null
   }
 
-  /** Starts a payment: PayPal's address, or the state of an earlier payment. Not retried. */
-  async function adFreeCheckout(amount: number, locale: string): Promise<AdFreeCheckout | null> {
+  /** Starts a payment: where to pay, or the state of an earlier payment. Not retried. */
+  async function adFreeCheckout(amount: number, provider: PayMethod, locale: string): Promise<AdFreeCheckout | null> {
     const res = await authed<AdFreeCheckout>('/me/ad-free/checkout', {
       method: 'POST',
-      body: { amount, locale },
+      body: { amount, provider, locale },
       retry: 0,
       timeout: 45000,
     })
     return res?.url || res?.paid ? res : null
   }
 
-  /** Back from PayPal: the API asks PayPal and says what happened with that order. */
-  async function adFreeConfirm(orderId: string) {
+  /** Back from paying: the API asks the provider and says what happened with that order. */
+  async function adFreeConfirm(orderId: string, paymentId?: string) {
     const res = await authed<{ result?: string; amount: number | null; summary: AdFreeSummary }>('/me/ad-free/confirm', {
       method: 'POST',
-      body: { orderId },
+      body: { orderId, paymentId },
       timeout: 45000,
     })
     return res?.result ? { result: res.result, amount: res.amount, summary: res.summary } : null

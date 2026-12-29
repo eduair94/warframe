@@ -1,6 +1,6 @@
 # Ads and paid ad removal
 
-Income: Google AdSense units, and one PayPal payment that removes them for an account.
+Income: Google AdSense units, and one payment (PayPal or crypto) that removes them for an account and adds extras.
 
 ## Turn ads on
 
@@ -26,20 +26,36 @@ Income: Google AdSense units, and one PayPal payment that removes them for an ac
 
 `/ad-free` sells twelve months for USD 5, 10 or 20 (same time for every amount), once, without renewal.
 
-- Rules: `services/adFreeRules.ts`. PayPal: `services/PaypalClient.ts`. Flow: `services/AdFreeService.ts`.
+- Rules: `services/adFreeRules.ts`. PayPal: `services/PaypalClient.ts`. Crypto: `services/NowpaymentsClient.ts`. Flow: `services/AdFreeService.ts`.
   Orders and payments: `warframe-adfree-orders`, `warframe-adfree-payments`, apart from the account
   document, so `/me/delete` does not erase them.
 - The period is always recomputed from every approved payment. A refund or a dispute lost in PayPal
   takes back its own months through the webhook; there is nothing to edit by hand.
-- Only PayPal's API answer counts, never the return address or the webhook's body.
+- Only the provider's API answer counts, never the return address or the webhook's body.
+- Crypto: the transfers of one order add up, and 95 % of the price is enough (exchange rates move while a
+  transfer travels). Less leaves the order as `partial`. NOWPayments does not tell us of money sent back
+  outside its own refunds: take those months back by hand only if it matters.
 
-It needs three GitHub Actions secrets, from a PayPal REST app of its own:
+What the payment adds (nothing that was free is behind it; the Warframe content policy does not allow it):
+
+| Extra | Free account | Paid period | Where |
+| --- | --- | --- | --- |
+| Ads | yes | none | `useAdFree.ts` |
+| Weekly summary | no | on, with a switch in `/account` | `services/alerts/weekly.ts` |
+| Alert mails a day | 5 | 20 | `apiLimits.ts` `SUPPORTER`, `services/alerts/senders.ts` |
+| API and MCP | 60 a minute, 5,000 a day | 300 and 50,000 | `apiLimits.ts` `API_LIMITS` |
+| API keys | 5 | 20 | `apiLimits.ts` `SUPPORTER` |
+| Mark on the account menu | no | yes | `AccountMenu.vue` |
+
+A method works when its GitHub Actions secrets are complete:
 
 | Secret | Where |
 | --- | --- |
 | `PAYPAL_CLIENT_ID`, `PAYPAL_CLIENT_SECRET` | developer.paypal.com → Apps & Credentials → Live |
 | `PAYPAL_WEBHOOK_ID` | same app → Webhooks → `https://warframe.digitalshopuy.com/payments/paypal/webhook` |
+| `NOWPAYMENTS_API_KEY`, `NOWPAYMENTS_IPN_SECRET` | NOWPayments → Settings → API keys and Instant payment notifications. Its notices go to `/payments/nowpayments/webhook`; the address travels with each invoice |
 
-Webhook events: `CHECKOUT.ORDER.APPROVED`, `PAYMENT.CAPTURE.COMPLETED`, `.PENDING`, `.DENIED`,
-`.REFUNDED`, `.REVERSED`. The deploy writes the three to `.env.payments`; without them the header button
-and the notes stay hidden and `/ad-free` says that payments are not open.
+PayPal webhook events: `CHECKOUT.ORDER.APPROVED`, `PAYMENT.CAPTURE.COMPLETED`, `.PENDING`, `.DENIED`,
+`.REFUNDED`, `.REVERSED`. The deploy writes the complete sets to `.env.payments`, and `ecosystem.config.js`
+tells the site which methods to offer. Without any, the header button and the notes stay hidden and
+`/ad-free` says that payments are not open.

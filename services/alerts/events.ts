@@ -11,7 +11,7 @@ export interface AlertEvent {
   dedupeKey: string;
   uid: string;
   at: Date;
-  kind: Crossing["kind"];
+  kind: Crossing["kind"] | "weekly";
   slug: string;
   name: string;
   price: number | null;

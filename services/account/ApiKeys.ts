@@ -8,7 +8,6 @@ export const KEY_SCOPES = ["read", "alerts:write"] as const;
 export type KeyScope = (typeof KEY_SCOPES)[number];
 
 export const KEY_PREFIX = "tenno_";
-export const MAX_KEYS = 5;
 const KEY_RE = /^tenno_[A-Za-z0-9]{40}$/;
 /** A key in constant use would otherwise write to the database on every call. */
 const USED_EVERY_MS = 5 * 60_000;
@@ -54,13 +53,13 @@ export class ApiKeys {
     return (await keys().find({ uid }).sort({ createdAt: 1 }).toArray()).map(view);
   }
 
-  async create(uid: string, body: { name?: unknown; scopes?: unknown }): Promise<{ key: string; record: KeyRecord }> {
+  async create(uid: string, body: { name?: unknown; scopes?: unknown }, max: number): Promise<{ key: string; record: KeyRecord }> {
     const name = typeof body?.name === "string" ? body.name.replace(/\s+/g, " ").trim().slice(0, 60) : "";
     if (!name) throw badRequest("Give the key a name.");
     const asked = Array.isArray(body.scopes) ? body.scopes : [];
     if (asked.some((one) => !KEY_SCOPES.includes(one))) throw badRequest(`"scopes" takes: ${KEY_SCOPES.join(", ")}.`);
-    if ((await keys().countDocuments({ uid })) >= MAX_KEYS)
-      throw new ApiError(409, "limit", `An account has up to ${MAX_KEYS} keys. Delete one first.`);
+    if ((await keys().countDocuments({ uid })) >= max)
+      throw new ApiError(409, "limit", `This account has up to ${max} keys. Delete one first.`);
     const key = KEY_PREFIX + randomText(40);
     const doc: KeyDoc = {
       id: randomText(12),

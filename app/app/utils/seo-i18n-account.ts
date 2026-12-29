@@ -39,7 +39,7 @@ export const PAGE_SEO_I18N_ACCOUNT: Record<string, Record<string, PageSeo>> = {
     },
     "/ad-free": {
       "title": "Tenno Ledger Without Ads — One Payment, 12 Months",
-      "description": "Remove every ad from Tenno Ledger for 12 months with one PayPal payment. No renewal, and all the Warframe market tools stay free for everybody."
+      "description": "Remove every ad from Tenno Ledger for 12 months with one payment, plus a weekly vault summary and higher API limits. The tools stay free for everybody."
     },
     "/account": {
       "title": "Tenno Account — Sync Your Warframe Tools Across Devices",
@@ -81,7 +81,7 @@ export const PAGE_SEO_I18N_ACCOUNT: Record<string, Record<string, PageSeo>> = {
     },
     "/ad-free": {
       "title": "Tenno Ledger sin anuncios: un pago, 12 meses",
-      "description": "Sin anuncios en Tenno Ledger por 12 meses con un pago de PayPal. Sin renovación; las herramientas del mercado de Warframe siguen gratis para todos."
+      "description": "Un pago quita los anuncios de Tenno Ledger por 12 meses y suma un resumen semanal de tu bóveda y más límite de API. Todo sigue gratis para todos."
     }
   },
   "pt": {
@@ -119,7 +119,7 @@ export const PAGE_SEO_I18N_ACCOUNT: Record<string, Record<string, PageSeo>> = {
     },
     "/ad-free": {
       "title": "Tenno Ledger sem anúncios — um pagamento, 12 meses",
-      "description": "Tire todos os anúncios do Tenno Ledger por 12 meses com um pagamento no PayPal. Sem renovação; as ferramentas do mercado de Warframe seguem grátis."
+      "description": "Sem anúncios no Tenno Ledger por 12 meses com um só pagamento, mais resumo semanal do acervo e limites maiores de API. Ferramentas grátis para todos."
     }
   },
   "de": {
@@ -157,7 +157,7 @@ export const PAGE_SEO_I18N_ACCOUNT: Record<string, Record<string, PageSeo>> = {
     },
     "/ad-free": {
       "title": "Tenno Ledger ohne Werbung — 1 Zahlung, 12 Monate",
-      "description": "Entferne mit einer PayPal-Zahlung 12 Monate lang jede Werbung auf Tenno Ledger. Ohne Verlängerung, alle Warframe-Markt-Tools bleiben für alle kostenlos."
+      "description": "Entferne mit einer Zahlung 12 Monate lang alle Werbung auf Tenno Ledger, plus wöchentliche Tresor-Übersicht und höhere API-Limits. Tools bleiben gratis."
     }
   },
   "fr": {
@@ -195,7 +195,7 @@ export const PAGE_SEO_I18N_ACCOUNT: Record<string, Record<string, PageSeo>> = {
     },
     "/ad-free": {
       "title": "Tenno Ledger sans publicité — Un paiement, 12 mois",
-      "description": "Aucune publicité sur Tenno Ledger pendant 12 mois avec un paiement PayPal. Sans renouvellement, et les outils du marché Warframe restent gratuits."
+      "description": "Retirez toutes les pubs de Tenno Ledger pendant 12 mois en un paiement, avec résumé hebdo de collection et plus d’appels API. Outils gratuits pour tous."
     }
   },
   "ru": {
@@ -233,7 +233,7 @@ export const PAGE_SEO_I18N_ACCOUNT: Record<string, Record<string, PageSeo>> = {
     },
     "/ad-free": {
       "title": "Tenno Ledger без рекламы — один платёж, 12 месяцев",
-      "description": "Уберите всю рекламу в Tenno Ledger на 12 месяцев одним платежом через PayPal. Без продления, а все инструменты рынка Warframe бесплатны для всех."
+      "description": "Без рекламы в Tenno Ledger 12 месяцев за один платёж, плюс еженедельная сводка по коллекции и выше лимиты API. Инструменты бесплатны для всех."
     }
   },
   "ko": {
@@ -271,7 +271,7 @@ export const PAGE_SEO_I18N_ACCOUNT: Record<string, Record<string, PageSeo>> = {
     },
     "/ad-free": {
       "title": "광고 없는 Tenno Ledger — 한 번 결제로 12개월",
-      "description": "PayPal 한 번 결제로 12개월 동안 Tenno Ledger의 모든 광고를 제거하세요. 자동 갱신은 없으며, Warframe 시장 도구는 누구나 계속 무료입니다."
+      "description": "한 번 결제로 12개월 동안 Tenno Ledger의 모든 광고를 없애고, 주간 보관함 요약과 더 높은 API 한도를 받으세요. 도구는 누구에게나 계속 무료입니다."
     }
   },
   "ja": {
@@ -309,7 +309,7 @@ export const PAGE_SEO_I18N_ACCOUNT: Record<string, Record<string, PageSeo>> = {
     },
     "/ad-free": {
       "title": "広告なしのTenno Ledger — 1回の支払いで12か月",
-      "description": "PayPalで1回支払うと、Tenno Ledgerの広告が12か月間すべて非表示に。自動更新はなく、Warframeの相場ツールは誰でもすべて無料のままです。"
+      "description": "一度の支払いで Tenno Ledger の広告が12か月間すべて非表示に。コレクションの週間まとめと API 上限の引き上げも。ツールは誰でも無料のままです。"
     }
   },
   "zh-hans": {
@@ -347,7 +347,7 @@ export const PAGE_SEO_I18N_ACCOUNT: Record<string, Record<string, PageSeo>> = {
     },
     "/ad-free": {
       "title": "Tenno Ledger 无广告版 — 一次付款，12 个月",
-      "description": "通过 PayPal 一次付款，即可在 12 个月内移除 Tenno Ledger 的所有广告。不自动续费，所有 Warframe 市场工具仍对所有人免费。"
+      "description": "一次付款，12 个月内去除 Tenno Ledger 的所有广告，另享每周库存摘要和更高的 API 限额。所有工具仍对所有人免费。"
     }
   },
   "zh-hant": {
@@ -385,7 +385,7 @@ export const PAGE_SEO_I18N_ACCOUNT: Record<string, Record<string, PageSeo>> = {
     },
     "/ad-free": {
       "title": "Tenno Ledger 無廣告版 — 一次付款，12 個月",
-      "description": "透過 PayPal 付款一次，即可在 12 個月內移除 Tenno Ledger 的所有廣告。不自動續訂，所有 Warframe 市場工具仍對所有人免費。"
+      "description": "一次付款，12 個月移除 Tenno Ledger 所有廣告，另享每週收藏庫摘要及更高的 API 上限。所有工具對每個人依然免費。"
     }
   },
   "pl": {
@@ -423,7 +423,7 @@ export const PAGE_SEO_I18N_ACCOUNT: Record<string, Record<string, PageSeo>> = {
     },
     "/ad-free": {
       "title": "Tenno Ledger bez reklam — jedna płatność, 12 miesięcy",
-      "description": "Usuń wszystkie reklamy z Tenno Ledger na 12 miesięcy jedną płatnością PayPal. Bez odnawiania, a narzędzia rynku Warframe są nadal darmowe dla każdego."
+      "description": "Jedna płatność: 12 miesięcy bez reklam w Tenno Ledger, tygodniowe podsumowanie skarbca i wyższe limity API. Narzędzia są darmowe dla wszystkich."
     }
   },
   "it": {
@@ -461,7 +461,7 @@ export const PAGE_SEO_I18N_ACCOUNT: Record<string, Record<string, PageSeo>> = {
     },
     "/ad-free": {
       "title": "Tenno Ledger senza pubblicità: un pagamento, 12 mesi",
-      "description": "Togli tutta la pubblicità da Tenno Ledger per 12 mesi con un pagamento PayPal. Nessun rinnovo, e gli strumenti di mercato di Warframe restano gratis."
+      "description": "Niente pubblicità su Tenno Ledger per 12 mesi con un pagamento, riepilogo settimanale della collezione e limiti API più alti. Strumenti gratis per tutti."
     }
   },
   "uk": {
@@ -499,7 +499,7 @@ export const PAGE_SEO_I18N_ACCOUNT: Record<string, Record<string, PageSeo>> = {
     },
     "/ad-free": {
       "title": "Tenno Ledger без реклами — один платіж, 12 місяців",
-      "description": "Приберіть усю рекламу з Tenno Ledger на 12 місяців одним платежем PayPal. Без поновлення, а всі інструменти ринку Warframe безкоштовні для всіх."
+      "description": "Приберіть усю рекламу з Tenno Ledger на 12 місяців одним платежем, плюс тижневий підсумок сховища й вищі ліміти API. Інструменти безкоштовні для всіх."
     }
   }
 }

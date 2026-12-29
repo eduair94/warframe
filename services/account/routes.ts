@@ -1,12 +1,13 @@
 import type { Request, Response } from "express";
 import type Express from "../../Express/Express";
 import type { AuthedRequest } from "../../Express/Express.interface";
-import { CHANNELS, linkTelegram, readChannels, removeChannel, setChannel, stopEmail, unlinkTelegram } from "../alerts/channels";
+import { CHANNELS, linkTelegram, readChannels, removeChannel, setChannel, setWeekly, stopEmail, unlinkTelegram } from "../alerts/channels";
 import type { AlertDispatcher } from "../alerts/dispatcher";
 import { recentEvents } from "../alerts/events";
 import { readFeed } from "../alerts/feed";
 import { wordsFor } from "../alerts/messages";
 import { readLinkToken, telegram } from "../alerts/telegram";
+import { SUPPORTER } from "../../app/app/utils/apiLimits";
 import { collection } from "../collection";
 import { COLLECTIONS } from "../../constants";
 import { firebaseAuth } from "../firebaseToken";
@@ -26,6 +27,8 @@ export interface AccountRouteDeps {
   keys: ApiKeys;
   alerts: AlertDispatcher;
   feedback: SiteFeedback;
+  /** Whether the account has a paid period. */
+  isSupporter(uid: string): Promise<boolean>;
 }
 
 const body = (req: Request): Record<string, unknown> =>
@@ -51,14 +54,15 @@ async function maybeUser(req: Request): Promise<string | null> {
   );
 }
 
-export function mountAccountRoutes(server: Express, { users, keys, alerts, feedback }: AccountRouteDeps): void {
+export function mountAccountRoutes(server: Express, { users, keys, alerts, feedback, isSupporter }: AccountRouteDeps): void {
   // API keys of the account: name, permissions, last use. Never the key itself.
   server.accountRoute("get", "me/keys", async (req) => ({ keys: await keys.list(req.user.uid) }));
   // Makes a key. The answer is the only time it is shown.
   server.accountRoute("post", "me/keys", async (req) => {
     // A key reads the account document: make sure it is there.
     await users.getOrCreate(req.user);
-    return keys.create(req.user.uid, body(req));
+    const { account, supporter } = SUPPORTER.keys;
+    return keys.create(req.user.uid, body(req), (await isSupporter(req.user.uid)) ? supporter : account);
   });
   server.accountRoute("delete", "me/keys/:id", async (req) => {
     await keys.remove(req.user.uid, req.params.id);
@@ -79,6 +83,11 @@ export function mountAccountRoutes(server: Express, { users, keys, alerts, feedb
     if (!CHANNELS.some((one) => one === req.params.name)) throw badRequest("There is no such channel.");
     await alerts.test(req.user.uid, req.params.name);
     return { ok: true };
+  });
+  // The weekly summary of a supporter, on or off.
+  server.accountRoute("put", "me/weekly", async (req) => {
+    await setWeekly(req.user.uid, body(req).on === true);
+    return readChannels(req.user.uid);
   });
   // One-tap link to connect the Telegram bot.
   server.accountRoute("post", "me/channels/telegram/link", async (req) => {

@@ -33,6 +33,10 @@ export interface ChannelsDoc {
   discord?: Health & { url: string };
   telegram?: Health & { chatId: number; name: string };
   rss?: { secret: string };
+  /** False when a supporter turned the weekly summary off. */
+  weekly?: boolean;
+  /** When the next weekly summary is due. */
+  weeklyAt?: Date;
   /** What each alert was at the last pass, so one crossing tells once. */
   state: StoredAlert[];
   /**
@@ -77,10 +81,11 @@ export async function readChannels(uid: string) {
       telegram: doc?.telegram ? { target: doc.telegram.name, ...health(doc.telegram) } : null,
       rss: doc?.rss ? { url: feedAddress(doc.rss.secret) } : null,
     },
+    weekly: doc?.weekly !== false,
   };
 }
 
-type Change = Partial<Pick<ChannelsDoc, Channel>>;
+type Change = Partial<Pick<ChannelsDoc, Channel | "weekly">>;
 
 async function save(uid: string, change: Change, locale?: unknown): Promise<void> {
   await channelDocs().updateOne(
@@ -130,6 +135,8 @@ export async function setChannel(
       throw badRequest("There is no such channel.");
   }
 }
+
+export const setWeekly = (uid: string, on: boolean): Promise<void> => save(uid, { weekly: on });
 
 export const linkTelegram = (uid: string, chatId: number, name: string, locale: string): Promise<void> =>
   save(uid, { telegram: { chatId, name, ...HEALTHY } }, locale);

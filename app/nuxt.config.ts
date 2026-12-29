@@ -123,8 +123,8 @@ export default defineNuxtConfig({
       // NUXT_PUBLIC_CLARITY_ID (public identifiers, not secrets).
       sentryDsn: '',
       clarityId: '',
-      // First day with ads (NUXT_PUBLIC_ADS_LIVE_SINCE) and whether paying to remove them works on
-      // this server (NUXT_PUBLIC_AD_FREE_SALES). See docs/ads.md.
+      // First day with ads (NUXT_PUBLIC_ADS_LIVE_SINCE) and the ways to pay that this server has keys
+      // for, "paypal,crypto" (NUXT_PUBLIC_AD_FREE_SALES). See docs/ads.md.
       adsLiveSince: '',
       adFreeSales: '',
       // Live Socket.IO server (warframe-live process) — separate port/origin from the REST API
