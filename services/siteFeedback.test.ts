@@ -79,7 +79,7 @@ describe("feedback route", () => {
     expect(insertOne).toHaveBeenCalledWith(expect.objectContaining({ ticketId, uid: "uid1", userAgent: "Firefox", status: "open" }));
     expect(JSON.stringify(insertOne.mock.calls)).not.toContain("1.1.1.1");
     expect(sendMail).toHaveBeenCalledWith(
-      expect.objectContaining({ replyTo: "me@example.com", subject: expect.stringContaining(`[${ticketId}] Warframe`) })
+      expect.objectContaining({ replyTo: "me@example.com", subject: expect.stringContaining(`[${ticketId}] Tenno Ledger:`) })
     );
     expect((sendMail.mock.calls[0][0] as any).html).not.toContain("<b>");
   });

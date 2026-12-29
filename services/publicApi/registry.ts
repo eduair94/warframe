@@ -182,15 +182,13 @@ export function rivenStats(items: any[]) {
 }
 
 const days = (points: any[], count: number) =>
-  points
-    .slice(-count)
-    .map((point) => ({
-      date: point.date,
-      average: round(point.avg_price),
-      lowestAsk: price(point.sell),
-      highestBid: price(point.buy),
-      volume: point.volume ?? 0,
-    }));
+  points.slice(-count).map((point) => ({
+    date: point.date,
+    average: round(point.avg_price),
+    lowestAsk: price(point.sell),
+    highestBid: price(point.buy),
+    volume: point.volume ?? 0,
+  }));
 
 const ladder = (levels: any[] = []) => levels.slice(0, 15).map(({ price: at, quantity, orders }) => ({ price: at, quantity, orders }));
 
@@ -336,28 +334,24 @@ export const REGISTRY: Read[] = [
       const data = await ctx.reads.get(`/drops/item/${encodeURIComponent(row.item_name)}`);
       return {
         ...itemRef(row),
-        missions: (data.missions ?? [])
-          .slice(0, 40)
-          .map((one: any) => ({
-            name: `${one.location} (${one.planet})`,
-            page: missionPath(one.slug),
-            mission: one.gameMode,
-            rotation: one.rotation,
-            chancePct: one.chance,
-          })),
+        missions: (data.missions ?? []).slice(0, 40).map((one: any) => ({
+          name: `${one.location} (${one.planet})`,
+          page: missionPath(one.slug),
+          mission: one.gameMode,
+          rotation: one.rotation,
+          chancePct: one.chance,
+        })),
         relics: (data.relics ?? []).slice(0, 40).map((one: any) => ({
           name: `${one.relicName} Relic`,
           page: `/relic/${plain(one.relicName).replace(/ /g, "_")}_relic`,
           rarity: rarityOf(one),
           chancePct: one.chance,
           /** Empty for a relic that no mission drops today. */
-          farmedAt: (one.farmNodes ?? [])
-            .slice(0, 5)
-            .map((node: any) => ({
-              name: `${node.location} (${node.planet})`,
-              rotation: node.rotation ?? null,
-              chancePct: node.chance ?? null,
-            })),
+          farmedAt: (one.farmNodes ?? []).slice(0, 5).map((node: any) => ({
+            name: `${node.location} (${node.planet})`,
+            rotation: node.rotation ?? null,
+            chancePct: node.chance ?? null,
+          })),
         })),
       };
     },

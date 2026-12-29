@@ -29,6 +29,7 @@
 .mdi-alert-outline::before{content:"\F002A"}
 .mdi-alpha-p-circle-outline::before{content:"\F0C1A"}
 .mdi-anvil::before{content:"\F089B"}
+.mdi-api::before{content:"\F109B"}
 .mdi-approximately-equal::before{content:"\F0F9E"}
 .mdi-arrow-all::before{content:"\F0041"}
 .mdi-arrow-down::before{content:"\F0045"}
@@ -50,6 +51,7 @@
 .mdi-bookmark-multiple-outline::before{content:"\F0E16"}
 .mdi-briefcase-variant-outline::before{content:"\F1495"}
 .mdi-bug::before{content:"\F00E4"}
+.mdi-bug-outline::before{content:"\F0A30"}
 .mdi-calendar::before{content:"\F00ED"}
 .mdi-calendar-sync::before{content:"\F0E8E"}
 .mdi-cards-diamond-outline::before{content:"\F101D"}
@@ -89,10 +91,12 @@
 .mdi-cog-outline::before{content:"\F08BB"}
 .mdi-compass-outline::before{content:"\F018C"}
 .mdi-content-copy::before{content:"\F018F"}
+.mdi-creation::before{content:"\F0674"}
 .mdi-cube-outline::before{content:"\F01A7"}
 .mdi-cube-scan::before{content:"\F0B84"}
 .mdi-cursor-default-click-outline::before{content:"\F0CFE"}
 .mdi-delete-forever-outline::before{content:"\F0B89"}
+.mdi-delete-outline::before{content:"\F09E7"}
 .mdi-diamond-outline::before{content:"\F0B8B"}
 .mdi-diamond-stone::before{content:"\F01C8"}
 .mdi-dna::before{content:"\F0684"}
@@ -113,6 +117,8 @@
 .mdi-flash::before{content:"\F0241"}
 .mdi-flask-outline::before{content:"\F0096"}
 .mdi-format-list-numbered::before{content:"\F027B"}
+.mdi-fullscreen::before{content:"\F0293"}
+.mdi-fullscreen-exit::before{content:"\F0294"}
 .mdi-gesture-pinch::before{content:"\F0ABD"}
 .mdi-gesture-swipe::before{content:"\F0D76"}
 .mdi-gesture-swipe-horizontal::before{content:"\F0ABF"}
@@ -124,14 +130,19 @@
 .mdi-help-circle-outline::before{content:"\F0625"}
 .mdi-hexagon-multiple-outline::before{content:"\F10F2"}
 .mdi-hexagon-outline::before{content:"\F02D9"}
+.mdi-history::before{content:"\F02DA"}
 .mdi-home-variant::before{content:"\F02DE"}
 .mdi-horse-variant::before{content:"\F15C1"}
+.mdi-image-plus-outline::before{content:"\F1B46"}
 .mdi-information::before{content:"\F02FC"}
 .mdi-information-outline::before{content:"\F02FD"}
+.mdi-key-plus::before{content:"\F0309"}
+.mdi-lightbulb-on-outline::before{content:"\F06E9"}
 .mdi-link::before{content:"\F0337"}
 .mdi-linkedin::before{content:"\F033B"}
 .mdi-lock-outline::before{content:"\F0341"}
 .mdi-login-variant::before{content:"\F05FC"}
+.mdi-logout::before{content:"\F0343"}
 .mdi-logout-variant::before{content:"\F05FD"}
 .mdi-magnify::before{content:"\F0349"}
 .mdi-magnify-plus-outline::before{content:"\F06ED"}
@@ -154,6 +165,7 @@
 .mdi-page-first::before{content:"\F0600"}
 .mdi-page-last::before{content:"\F0601"}
 .mdi-paperclip::before{content:"\F03E2"}
+.mdi-pencil::before{content:"\F03EB"}
 .mdi-plus::before{content:"\F0415"}
 .mdi-plus-box-outline::before{content:"\F0704"}
 .mdi-pulse::before{content:"\F0430"}
@@ -167,7 +179,9 @@
 .mdi-robot-outline::before{content:"\F167A"}
 .mdi-rocket-launch-outline::before{content:"\F14DF"}
 .mdi-rotate-orbit::before{content:"\F0D98"}
+.mdi-rss::before{content:"\F046B"}
 .mdi-scale-balance::before{content:"\F05D1"}
+.mdi-send-outline::before{content:"\F1165"}
 .mdi-shield-lock-outline::before{content:"\F0CCC"}
 .mdi-shield-star-outline::before{content:"\F113C"}
 .mdi-shimmer::before{content:"\F1545"}
@@ -182,12 +196,14 @@
 .mdi-star-four-points-outline::before{content:"\F0AE3"}
 .mdi-star-half-full::before{content:"\F04D0"}
 .mdi-star-outline::before{content:"\F04D2"}
+.mdi-stop::before{content:"\F04DB"}
 .mdi-store::before{content:"\F04DC"}
 .mdi-storefront-outline::before{content:"\F10C1"}
 .mdi-swap-horizontal::before{content:"\F04E1"}
 .mdi-swap-vertical-bold::before{content:"\F0BCE"}
 .mdi-sword::before{content:"\F04E5"}
 .mdi-table-search::before{content:"\F090F"}
+.mdi-tag-outline::before{content:"\F04FC"}
 .mdi-target::before{content:"\F04FE"}
 .mdi-timer-sand::before{content:"\F051F"}
 .mdi-tools::before{content:"\F1064"}
@@ -207,6 +223,7 @@
 .mdi-view-grid-plus-outline::before{content:"\F11DA"}
 .mdi-water-outline::before{content:"\F0E0A"}
 .mdi-weather-night::before{content:"\F0594"}
+.mdi-webhook::before{content:"\F062F"}
 .mdi-youtube::before{content:"\F05C3"}
 
 .mdi-18px.mdi-set, .mdi-18px.mdi:before {
