@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises'
 import { test } from 'node:test'
 import { runInNewContext } from 'node:vm'
 import { MOVED_KEYS, OLD_APP_HOST, handoffPage, planMove } from '../server/utils/site-move.ts'
-import { MOVE_CATCH_SCRIPT, MOVE_FLAG, MOVE_STASH, importMovedData } from '../app/utils/moved-data.ts'
+import { MOVE_CATCH_SCRIPT, MOVE_FLAG, MOVE_STASH, MOVED_PUSH_DEVICE, importMovedData } from '../app/utils/moved-data.ts'
 import { STORAGE_KEYS } from '../app/utils/userStorage.ts'
 
 const SITE = 'https://tennoledger.com'
@@ -97,6 +97,12 @@ test('what the new site already holds wins, and the lists are only taken once', 
   local.setItem('warframe_goals_v1', '[]')
   assert.equal(move(old, { local }).moved, 0)
   assert.equal(local.getItem('warframe_goals_v1'), '[]')
+})
+
+test('the old push registration travels under its own name, so this browser gets a new one', () => {
+  const { local } = move({ wf_push_device: 'device-1' })
+  assert.equal(local.getItem(MOVED_PUSH_DEVICE), 'device-1')
+  assert.equal(local.getItem('wf_push_device'), null)
 })
 
 test('another site cannot write into the storage, and broken data changes nothing', () => {

@@ -34,7 +34,7 @@ export function useAdFree() {
     if (auth.profile?.uid !== uid) return
     summary.value = next
     viewer.value = next.active ? 'free' : 'ads'
-    writeHint({ uid, until: next.active ? next.until : null, checkedAt: Date.now() })
+    writeHint({ uid, active: next.active, until: next.until, checkedAt: Date.now() })
   }
 
   async function refresh() {

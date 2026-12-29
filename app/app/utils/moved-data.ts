@@ -20,6 +20,9 @@ export const MOVE_CATCH_SCRIPT = `(function(){var h=location.hash;if(h.indexOf('
   + `if(document.referrer.indexOf('https://warframe-app.digitalshopuy.com/')!==0)return;`
   + `try{sessionStorage.setItem('${MOVE_STASH}',decodeURIComponent(h.slice(9)))}catch(e){}})()`
 
+/** The old address's push registration: ended once this one takes over (usePushAlerts.ts). */
+export const MOVED_PUSH_DEVICE = 'wf_push_device_moved'
+
 const MAPS = ['warframe_portfolio_v1', 'warframe_vault_v1', 'warframe_settings_v1']
 const LISTS = ['warframe_goals_v1', 'warframe_trades_v1']
 const FOUNDRY = 'warframe_foundry_v1'
@@ -84,6 +87,8 @@ export function importMovedData(local: Storage, session: Storage): number {
     local.setItem(key, JSON.stringify(merged))
     moved++
   }
+  const device = data.wf_push_device
+  if (typeof device === 'string' && device.length <= 100) local.setItem(MOVED_PUSH_DEVICE, device)
   local.setItem(MOVE_FLAG, '1')
   return moved
 }

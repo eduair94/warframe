@@ -21,6 +21,15 @@ export function paypalConfigFromEnv(env: NodeJS.ProcessEnv = process.env): Paypa
   return { clientId, clientSecret, webhookId, sandbox: env.PAYPAL_ENV === "sandbox" };
 }
 
+/** Refusals of the buyer's card or account. Any other 422 says nothing about the money. */
+const DECLINED_ISSUES = new Set([
+  "INSTRUMENT_DECLINED",
+  "PAYER_ACCOUNT_LOCKED_OR_CLOSED",
+  "PAYER_ACCOUNT_RESTRICTED",
+  "PAYER_CANNOT_PAY",
+  "TRANSACTION_REFUSED",
+]);
+
 export class PaypalError extends Error {
   constructor(readonly status: number, readonly issue: string) {
     super(`PayPal answered ${status}${issue ? ` ${issue}` : ""}`);
@@ -29,10 +38,15 @@ export class PaypalError extends Error {
 
 export interface PaypalGateway {
   createOrder(order: AdFreeOrder, backUrl: string): Promise<{ id: string; url: string }>;
-  settleOrder(paypalOrderId: string, orderId: string): Promise<{ captures: any[]; declined: boolean }>;
+  settleOrder(paypalOrderId: string, orderId: string, mayCapture: boolean): Promise<{ captures: any[]; declined: boolean }>;
   getCapture(captureId: string): Promise<any>;
   verifyWebhook(headers: Record<string, unknown>, rawEvent: string): Promise<boolean>;
 }
+
+const capturesOf = (order: any): any[] => {
+  const captures = order?.purchase_units?.[0]?.payments?.captures;
+  return Array.isArray(captures) ? captures : [];
+};
 
 export class PaypalClient implements PaypalGateway {
   private token: { value: string; expiresAt: number } | null = null;
@@ -108,24 +122,29 @@ export class PaypalClient implements PaypalGateway {
     return { id: data.id, url };
   }
 
-  /** The captures of an order, capturing it first when the buyer approved it. */
-  async settleOrder(paypalOrderId: string, orderId: string): Promise<{ captures: any[]; declined: boolean }> {
+  /** The captures of an order, capturing it first when the buyer approved it and `mayCapture`. */
+  async settleOrder(
+    paypalOrderId: string,
+    orderId: string,
+    mayCapture: boolean
+  ): Promise<{ captures: any[]; declined: boolean }> {
     const path = `/v2/checkout/orders/${encodeURIComponent(paypalOrderId)}`;
     let order = await this.call(path);
-    let declined = false;
-    if (order.status === "APPROVED") {
+    if (order.status === "APPROVED" && mayCapture) {
       try {
         order = await this.call(`${path}/capture`, { requestId: `tl-capture-${orderId}`, body: "{}" });
       } catch (error) {
         if (!(error instanceof PaypalError) || error.status !== 422) throw error;
-        // The webhook and the return page race: read what the other one captured.
-        if (error.issue === "ORDER_ALREADY_CAPTURED") order = await this.call(path);
-        // Declined card or account: nothing was charged and the buyer can start again.
-        else declined = true;
+        // The webhook and the return page race: what the other one captured counts, not this refusal.
+        order = await this.call(path);
+        if (!capturesOf(order).length) {
+          if (DECLINED_ISSUES.has(error.issue)) return { captures: [], declined: true };
+          // Unknown reason: "could not check" is honest, "declined, pay again" may charge twice.
+          throw error;
+        }
       }
     }
-    const captures = order.purchase_units?.[0]?.payments?.captures;
-    return { captures: Array.isArray(captures) ? captures : [], declined };
+    return { captures: capturesOf(order), declined: false };
   }
 
   getCapture(captureId: string): Promise<any> {

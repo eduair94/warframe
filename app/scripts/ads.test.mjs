@@ -30,7 +30,7 @@ test('a guide has at most two units and none after its last section', () => {
 })
 
 test('a stored answer is only used for its own account, while fresh and well formed', () => {
-  const hint = { uid: 'ana', until: '2027-06-01T00:00:00Z', checkedAt: NOW - 3_600_000 }
+  const hint = { uid: 'ana', active: true, until: '2027-06-01T00:00:00Z', checkedAt: NOW - 3_600_000 }
   assert.deepEqual(parseHint(JSON.stringify(hint)), hint)
   for (const raw of [null, '', '{', '[]', '{"uid":1,"checkedAt":2}']) assert.equal(parseHint(raw), null)
   assert.equal(hintIsFresh(hint, 'ana', NOW), true)
@@ -38,7 +38,9 @@ test('a stored answer is only used for its own account, while fresh and well for
   assert.equal(hintIsFresh(hint, 'ana', NOW + 7 * 3_600_000), false)
   assert.equal(hintIsFree(hint, NOW), true)
   assert.equal(hintIsFree(hint, Date.parse('2027-06-02')), false)
-  assert.equal(hintIsFree({ ...hint, until: null }, NOW), false)
+  // Paid before the first ad: active, and the period has no end yet.
+  assert.equal(hintIsFree({ ...hint, until: null }, NOW), true)
+  assert.equal(hintIsFree({ ...hint, active: false, until: null }, NOW), false)
 })
 
 test('the head script hides ads only for a signed-in account whose period still runs', () => {
@@ -51,10 +53,12 @@ test('the head script hides ads only for a signed-in account whose period still 
     })
     return classes.length === 1
   }
-  const until = (days) => JSON.stringify({ uid: 'ana', until: new Date(Date.now() + days * 86_400_000).toISOString() })
+  const until = (days) => JSON.stringify({ uid: 'ana', active: true, until: new Date(Date.now() + days * 86_400_000).toISOString() })
   assert.equal(run(until(5), '1'), true)
   assert.equal(run(until(-5), '1'), false)
   assert.equal(run(until(5), null), false)
+  assert.equal(run('{"active":true,"until":null}', '1'), true)
+  assert.equal(run('{"active":false,"until":null}', '1'), false)
   assert.equal(run('{', '1'), false)
   assert.equal(run(null, '1'), false)
 })

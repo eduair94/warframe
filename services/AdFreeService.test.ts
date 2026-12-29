@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, jest } from "@jest/globals";
 import { AdFreeService } from "./AdFreeService";
 import type { AdFreeStorage } from "./AdFreeStore";
 import type { AdFreeOrder, ProviderPayment, StoredPayment } from "./adFreeRules";
-import type { PaypalGateway } from "./PaypalClient";
+import { PaypalError, type PaypalGateway } from "./PaypalClient";
 
 class MemoryStore implements AdFreeStorage {
   orders = new Map<string, AdFreeOrder>();
@@ -12,6 +12,9 @@ class MemoryStore implements AdFreeStorage {
   }
   async setProviderRef(id: string, ref: string) {
     this.orders.get(id)!.providerRef = ref;
+  }
+  async closeOrder(id: string, at: Date) {
+    this.orders.get(id)!.closedAt = at;
   }
   async findOrder(id: string) {
     return this.orders.get(id) ?? null;
@@ -45,13 +48,15 @@ class FakePaypal implements PaypalGateway {
   captures = new Map<string, any>();
   signed = true;
   settles = 0;
+  declines = new Set<string>();
   amountOverride: string | null = null;
   async createOrder(order: AdFreeOrder) {
     return { id: `PP-${order._id}`, url: `https://www.paypal.com/checkoutnow?token=PP-${order._id}` };
   }
-  async settleOrder(ref: string, orderId: string) {
+  async settleOrder(ref: string, orderId: string, mayCapture: boolean) {
     this.settles++;
-    if (this.approved.has(ref) && !this.captures.has(`CAP-${ref}`)) {
+    if (mayCapture && this.declines.has(ref)) return { captures: [], declined: true };
+    if (mayCapture && this.approved.has(ref) && !this.captures.has(`CAP-${ref}`)) {
       this.captures.set(`CAP-${ref}`, {
         id: `CAP-${ref}`,
         status: "COMPLETED",
@@ -193,6 +198,55 @@ describe("AdFreeService", () => {
       throw new Error("PayPal answered 503");
     };
     expect((await service.summary("ana")).active).toBe(false);
+  });
+
+  it("never charges a declined order later, behind the second payment", async () => {
+    const first = await buy();
+    paypal.approved.add(first.providerRef!);
+    paypal.declines.add(first.providerRef!);
+    expect((await service.confirm("ana", first._id)).result).toBe("declined");
+    // The card works from now on, and PayPal still has the first order as approved.
+    paypal.declines.clear();
+    const second = await buy();
+    paypal.approved.add(second.providerRef!);
+    expect((await service.confirm("ana", second._id)).result).toBe("approved");
+    now = new Date(now.getTime() + 10 * 60_000);
+    await service.summary("ana");
+    await service.webhook({}, event("CHECKOUT.ORDER.APPROVED", { id: first.providerRef }));
+    await service.confirm("ana", first._id);
+    expect(store.paid.size).toBe(1);
+    expect(paypal.captures.size).toBe(1);
+  });
+
+  it("closes an unpaid order when a new one replaces it", async () => {
+    const first = await buy();
+    await buy();
+    paypal.approved.add(first.providerRef!);
+    expect((await service.confirm("ana", first._id)).result).toBe("unpaid");
+    expect(paypal.captures.size).toBe(0);
+  });
+
+  it("does not sell again while an earlier order is already paid", async () => {
+    const first = await buy();
+    paypal.approved.add(first.providerRef!);
+    expect(await service.checkout("ana", { amount: 5 }, "en")).toEqual({ paid: true });
+    expect(store.orders.size).toBe(1);
+    expect((await service.summary("ana")).active).toBe(true);
+    // Settled: another year is a purchase of its own.
+    expect(await service.checkout("ana", { amount: 5 }, "en")).toHaveProperty("url");
+  });
+
+  it("starts no payment while PayPal cannot say what happened with the last one", async () => {
+    await buy();
+    paypal.settleOrder = async () => {
+      throw new PaypalError(503, "");
+    };
+    await expect(service.checkout("ana", { amount: 5 }, "en")).rejects.toThrow("503");
+    // An order PayPal no longer knows does not block the next sale.
+    paypal.settleOrder = async () => {
+      throw new PaypalError(404, "RESOURCE_NOT_FOUND");
+    };
+    expect(await service.checkout("ana", { amount: 5 }, "en")).toHaveProperty("url");
   });
 
   it("only sells the listed amounts and stops a loop of orders", async () => {

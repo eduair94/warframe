@@ -87,13 +87,18 @@ async function pay() {
   }
   busy.value = 'pay'
   notice.value = null
-  const url = await api.adFreeCheckout(amount.value, locale.value)
-  if (url) {
+  const answer = await api.adFreeCheckout(amount.value, locale.value)
+  if (answer?.url) {
     track('begin_checkout', { value: amount.value, currency: 'USD' })
-    window.location.assign(url)
+    window.location.assign(answer.url)
     return // the button keeps its spinner until PayPal's page replaces this one
   }
   busy.value = ''
+  if (answer?.paid) {
+    notice.value = { type: 'success', text: t('adFree.approved') }
+    void refresh()
+    return
+  }
   notice.value = { type: 'error', text: t('adFree.startFailed') }
 }
 
@@ -121,8 +126,7 @@ async function confirm(orderId: string) {
   notice.value = { type, text: t(`adFree.${key}`) }
   accept(uid, answer.summary)
   if (answer.result === 'approved') {
-    const paid = answer.summary.payments.at(-1)
-    track('purchase', { transaction_id: orderId, value: paid?.amount, currency: paid?.currency })
+    track('purchase', { transaction_id: orderId, value: answer.amount ?? undefined, currency: 'USD' })
   }
   void router.replace({ query: {} })
 }

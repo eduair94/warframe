@@ -100,7 +100,7 @@
 .market-popular button:hover { border-color: var(--energy); background-color: #163746; }
 .market-shortcuts {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   margin: 0 -16px;
   padding-inline: 16px;
   background: #101421;
@@ -303,8 +303,10 @@
   .market-popular button { padding-inline: 10px; min-height: 34px; }
   .market-shortcuts { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 0; }
   .market-shortcuts a { justify-content: flex-start; min-height: 54px; padding: 8px 12px; }
-  .market-shortcuts a:nth-child(3) { border-inline-start: 0; }
-  .market-shortcuts a:nth-child(n+3) { border-top: 1px solid var(--line); }
+  /* Five links in two columns: the first takes the whole row. */
+  .market-shortcuts a:first-child { grid-column: 1 / -1; }
+  .market-shortcuts a:nth-child(2n) { border-inline-start: 0; }
+  .market-shortcuts a:nth-child(n+2) { border-top: 1px solid var(--line); }
   .market-shortcuts .v-icon { font-size: 21px !important; }
   .market-board { margin-top: 0; }
   .market-toolbar { padding: 16px 0 12px; }

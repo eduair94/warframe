@@ -8,6 +8,7 @@
  * guarded.
  */
 import { ref } from 'vue'
+import { MOVED_PUSH_DEVICE } from '~/utils/moved-data'
 
 export interface AlertPayload {
   url_name: string
@@ -84,6 +85,22 @@ export function usePushAlerts() {
     })
   }
 
+  /**
+   * Ends the registration this browser left at the site's old address, which keeps sending the
+   * alerts it had there. Called when they stop being true: push turned on or off here, or an
+   * alert changed.
+   */
+  async function dropMovedDevice(): Promise<void> {
+    try {
+      const deviceId = window.localStorage.getItem(MOVED_PUSH_DEVICE)
+      if (!deviceId) return
+      await $fetch(`${base}/push/unsubscribe`, { method: 'POST', body: { deviceId } })
+      window.localStorage.removeItem(MOVED_PUSH_DEVICE)
+    } catch {
+      /* offline: tried again on the next change */
+    }
+  }
+
   /** Turn on background push: permission -> browser subscription -> server sync. */
   async function subscribe(alerts: AlertPayload[]): Promise<SubscribeResult> {
     if (!isSupported()) return 'unsupported'
@@ -105,6 +122,7 @@ export function usePushAlerts() {
       }
       await postSubscribe(sub, alerts)
       subscribed.value = true
+      void dropMovedDevice()
       return 'subscribed'
     } catch {
       return 'error'
@@ -113,6 +131,7 @@ export function usePushAlerts() {
 
   /** Push the current alert list to the server (no-op unless already subscribed). */
   async function syncAlerts(alerts: AlertPayload[]): Promise<void> {
+    void dropMovedDevice()
     if (!isSupported()) return
     try {
       const reg = await navigator.serviceWorker.ready
@@ -125,6 +144,7 @@ export function usePushAlerts() {
   }
 
   async function unsubscribe(): Promise<void> {
+    void dropMovedDevice()
     const deviceId = getDeviceId()
     if (isSupported()) {
       try {
@@ -158,5 +178,5 @@ export function usePushAlerts() {
     }
   }
 
-  return { supported, subscribed, serverEnabled, subscribe, unsubscribe, syncAlerts, refreshState }
+  return { supported, subscribed, serverEnabled, subscribe, unsubscribe, syncAlerts, dropMovedDevice, refreshState }
 }

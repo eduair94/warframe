@@ -64,6 +64,9 @@ export const MOVED_KEYS = [
   'warframe_settings_v1'
 ] as const
 
+/** The old address's push registration (app/composables/usePushAlerts.ts), to end it from the new one. */
+export const PUSH_DEVICE_KEY = 'wf_push_device'
+
 const inScript = (value: unknown) => JSON.stringify(value).replace(/</g, '\\u003c')
 
 export function handoffPage(to: string): string {
@@ -87,6 +90,8 @@ export function handoffPage(to: string): string {
       var value = localStorage.getItem(key)
       if (value) { data[key] = value; found = true }
     })
+    var device = localStorage.getItem(${inScript(PUSH_DEVICE_KEY)})
+    if (device) { data[${inScript(PUSH_DEVICE_KEY)}] = device; found = true }
     if (found) hash = '#wf-move=' + encodeURIComponent(JSON.stringify(data))
   } catch (e) {}
   location.replace(to + hash)

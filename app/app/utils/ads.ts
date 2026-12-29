@@ -46,6 +46,8 @@ export function adAfterSection(index: number, total: number): boolean {
 /** What the last answer about an account said, so its next page starts right without a request. */
 export interface AdFreeHint {
   uid: string
+  active: boolean
+  /** Null while a paid period waits for the first ads. */
   until: string | null
   checkedAt: number
 }
@@ -57,14 +59,14 @@ export function parseHint(raw: string | null): AdFreeHint | null {
   try {
     const hint = JSON.parse(raw || 'null')
     if (typeof hint?.uid !== 'string' || typeof hint.checkedAt !== 'number') return null
-    return { uid: hint.uid, checkedAt: hint.checkedAt, until: typeof hint.until === 'string' ? hint.until : null }
+    return { uid: hint.uid, active: hint.active === true, checkedAt: hint.checkedAt, until: typeof hint.until === 'string' ? hint.until : null }
   } catch {
     return null
   }
 }
 
 export function hintIsFree(hint: AdFreeHint | null, now = Date.now()): boolean {
-  return !!hint?.until && Date.parse(hint.until) > now
+  return !!hint?.active && (!hint.until || Date.parse(hint.until) > now)
 }
 
 export function hintIsFresh(hint: AdFreeHint | null, uid: string, now = Date.now()): boolean {
@@ -75,4 +77,4 @@ export function hintIsFresh(hint: AdFreeHint | null, uid: string, now = Date.now
  * Runs in <head> before the first paint: a paying visitor never sees the reserved boxes that the
  * cached HTML, the same for everybody, contains. The app takes the class over once it starts.
  */
-export const AD_FREE_PAINT_SCRIPT = `try{var h=JSON.parse(localStorage.getItem('${AD_FREE_HINT_KEY}'));if(h&&Date.parse(h.until)>Date.now()&&localStorage.getItem('wf_auth_hint')==='1')document.documentElement.classList.add('ad-free')}catch(e){}`
+export const AD_FREE_PAINT_SCRIPT = `try{var h=JSON.parse(localStorage.getItem('${AD_FREE_HINT_KEY}'));if(h&&h.active===true&&(!h.until||Date.parse(h.until)>Date.now())&&localStorage.getItem('wf_auth_hint')==='1')document.documentElement.classList.add('ad-free')}catch(e){}`

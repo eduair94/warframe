@@ -25,6 +25,8 @@ export interface AdFreeOrder {
   /** PayPal's order id, once it exists. */
   providerRef: string | null;
   createdAt: Date;
+  /** Declined, or replaced by a newer order: never captured from then on. */
+  closedAt?: Date | null;
 }
 
 /** One PayPal capture as we understand it. */

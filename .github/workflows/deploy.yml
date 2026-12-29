@@ -291,8 +291,9 @@ jobs:
           set -uo pipefail
           for i in 1 2 3 4 5; do
             code=$(curl -s -o /dev/null --max-time 25 -w '%{http_code}' https://warframe.digitalshopuy.com/health || true)
-            if [ "$code" = "200" ]; then echo "public /health -> 200"; exit 0; fi
-            echo "attempt ${i}: public /health -> ${code}"
+            site=$(curl -s -o /dev/null --max-time 25 -w '%{http_code}' https://tennoledger.com/robots.txt || true)
+            if [ "$code" = "200" ] && [ "$site" = "200" ]; then echo "public API and site -> 200"; exit 0; fi
+            echo "attempt ${i}: public /health -> ${code}, tennoledger.com -> ${site}"
             sleep 15
           done
           echo "::warning::Deploy succeeded on the box but the public endpoint is not answering — check the Cloudflare Tunnel."

@@ -10,6 +10,7 @@ import type { AdFreeOrder, ProviderPayment, StoredPayment } from "./adFreeRules"
 export interface AdFreeStorage {
   createOrder(order: AdFreeOrder): Promise<void>;
   setProviderRef(orderId: string, providerRef: string): Promise<void>;
+  closeOrder(orderId: string, at: Date): Promise<void>;
   findOrder(orderId: string): Promise<AdFreeOrder | null>;
   findOrderByRef(providerRef: string): Promise<AdFreeOrder | null>;
   ordersSince(uid: string, since: Date): Promise<AdFreeOrder[]>;
@@ -51,6 +52,10 @@ export class AdFreeStore implements AdFreeStorage {
 
   async setProviderRef(orderId: string, providerRef: string): Promise<void> {
     await this.orders().updateOne({ _id: orderId }, { $set: { providerRef } });
+  }
+
+  async closeOrder(orderId: string, at: Date): Promise<void> {
+    await this.orders().updateOne({ _id: orderId }, { $set: { closedAt: at } });
   }
 
   findOrder(orderId: string): Promise<AdFreeOrder | null> {

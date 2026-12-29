@@ -18,7 +18,7 @@ import {
   type PaymentStatus,
 } from "./adFreeRules";
 import type { AdFreeStorage } from "./AdFreeStore";
-import type { PaypalGateway } from "./PaypalClient";
+import { PaypalError, type PaypalGateway } from "./PaypalClient";
 
 const DAY_MS = 86_400_000;
 /** An approved order PayPal still lets us capture. */
@@ -50,13 +50,40 @@ export class AdFreeService {
     return parseDate(this.options.adsSince);
   }
 
-  async checkout(uid: string, body: any, locale: string): Promise<{ url: string }> {
+  /**
+   * Settles or closes the account's open orders before a new one, so that one purchase can never
+   * be charged through two orders. True when one of them turns out to be paid.
+   */
+  private async closeOpenOrders(orders: AdFreeOrder[], uid: string): Promise<boolean> {
+    const recorded = new Set((await this.store.payments(uid)).map((p) => p.orderId));
+    let paid = false;
+    for (const order of orders) {
+      if (order.closedAt || recorded.has(order._id)) continue;
+      try {
+        const result = await this.reconcile(order);
+        if (result === "approved" || result === "pending") {
+          paid = true;
+          continue;
+        }
+      } catch (error) {
+        // PayPal refuses or forgot this order: nothing to capture. An outage does stop the sale.
+        if (!(error instanceof PaypalError) || (error.status !== 404 && error.status !== 422)) throw error;
+      }
+      await this.store.closeOrder(order._id, this.now());
+    }
+    return paid;
+  }
+
+  /** `url` is where the buyer pays; `paid` says that an earlier order already was. */
+  async checkout(uid: string, body: any, locale: string): Promise<{ url: string } | { paid: true }> {
     if (!this.paypal) throw new Error("payments unavailable");
     const amount = parseAmount(body?.amount);
     if (amount === null) throw new Error("invalid amount");
     const now = this.now();
-    const today = await this.store.ordersSince(uid, new Date(now.getTime() - DAY_MS));
+    const recent = await this.store.ordersSince(uid, new Date(now.getTime() - OPEN_ORDER_MS));
+    const today = recent.filter((o) => o.createdAt.getTime() >= now.getTime() - DAY_MS);
     if (today.length >= MAX_ORDERS_PER_DAY) throw new Error("too many orders");
+    if (await this.closeOpenOrders(recent, uid)) return { paid: true };
 
     const order: AdFreeOrder = {
       _id: `tl_${randomBytes(12).toString("hex")}`,
@@ -88,19 +115,23 @@ export class AdFreeService {
 
   private async reconcile(order: AdFreeOrder): Promise<OrderResult> {
     if (!this.paypal || !order.providerRef) return "unpaid";
-    const { captures, declined } = await this.paypal.settleOrder(order.providerRef, order._id);
+    const { captures, declined } = await this.paypal.settleOrder(order.providerRef, order._id, !order.closedAt);
     const statuses: (PaymentStatus | null)[] = [];
     for (const capture of captures) statuses.push(await this.apply(capture, order._id));
     if (statuses.includes("approved")) return "approved";
     if (statuses.includes("pending")) return "pending";
-    return declined || statuses.includes("rejected") ? "declined" : "unpaid";
+    if (!declined && !statuses.includes("rejected")) return "unpaid";
+    // The page now offers to pay again: this order must not be charged behind that second payment.
+    if (!order.closedAt) await this.store.closeOrder(order._id, this.now());
+    return "declined";
   }
 
   /** The buyer came back from PayPal. Only their own order, and only PayPal's word counts. */
-  async confirm(uid: string, orderId: unknown): Promise<{ result: OrderResult; summary: AdFreeSummary }> {
+  async confirm(uid: string, orderId: unknown): Promise<{ result: OrderResult; amount: number | null; summary: AdFreeSummary }> {
     const order = typeof orderId === "string" && orderId ? await this.store.findOrder(orderId) : null;
-    const result = order && order.uid === uid ? await this.reconcile(order) : "unknown";
-    return { result, summary: await this.read(uid) };
+    const own = order?.uid === uid ? order : null;
+    const result = own ? await this.reconcile(own) : "unknown";
+    return { result, amount: own?.amount ?? null, summary: await this.read(uid) };
   }
 
   /** The account's period. Also picks up a payment whose buyer closed the tab too early. */
@@ -114,7 +145,7 @@ export class AdFreeService {
         if (orders.length) {
           const settled = (await this.store.payments(uid)).filter((p) => p.status !== "pending" && p.status !== "rejected");
           const done = new Set(settled.map((p) => p.orderId));
-          await Promise.allSettled(orders.filter((o) => !done.has(o._id)).slice(0, 3).map((o) => this.reconcile(o)));
+          await Promise.allSettled(orders.filter((o) => !o.closedAt && !done.has(o._id)).slice(0, 3).map((o) => this.reconcile(o)));
         }
       } catch (error: any) {
         console.warn("[ad-free] reconcile failed", error?.message);
