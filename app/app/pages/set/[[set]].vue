@@ -17,7 +17,8 @@
           <v-autocomplete
             v-model="pick"
             :items="allSetsLocalized"
-            item-title="item_name"
+            item-title="name"
+            :filter-keys="ITEM_FILTER_KEYS"
             item-value="url_name"
             :label="t('relic_search')"
             density="compact"
@@ -437,10 +438,12 @@ const items = useItemsStore()
 const allSets = computed(() => items.allSets)
 // Localized suggestion titles for the picker; the bound value stays url_name.
 const allSetsLocalized = computed(() =>
-  allSets.value.map((s: any) => ({ ...s, item_name: localItemName(s) })),
+  allSets.value.map((s: any) => ({ ...s, name: localItemName(s) })),
 )
 
 const setSlug = computed(() => route.params.set as string | undefined)
+const meantSet = meantSlug('set', setSlug.value, allSets.value)
+if (meantSet) await navigateTo(localePath('/set/' + meantSet), { redirectCode: 301, replace: true })
 const setName = computed(() => prettifySlug(setSlug.value))
 
 // Entity-specific SEO — the set name comes from the route param, so it can't

@@ -74,6 +74,7 @@
               v-model="picker"
               :items="pickerItems"
               item-title="name"
+              :filter-keys="ITEM_FILTER_KEYS"
               item-value="url_name"
               return-object
               density="compact"

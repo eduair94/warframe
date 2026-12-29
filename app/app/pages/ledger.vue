@@ -68,6 +68,7 @@
               v-model="picked"
               :items="tradeItems"
               item-title="name"
+              :filter-keys="ITEM_FILTER_KEYS"
               item-value="url_name"
               return-object
               auto-select-first

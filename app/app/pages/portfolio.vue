@@ -32,6 +32,7 @@
           data-tour="alerts-search"
           :items="searchItems"
           item-title="name"
+          :filter-keys="ITEM_FILTER_KEYS"
           item-value="url_name"
           return-object
           :label="t('portfolio.addLabel')"

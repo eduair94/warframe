@@ -37,13 +37,14 @@
               :items="weaponOptions"
               item-title="label"
               item-value="url_name"
+              :filter-keys="ITEM_FILTER_KEYS"
               density="compact"
               hide-details
               clearable
               prepend-inner-icon="mdi-sword"
               :label="t('rivenValue.filters.chooseWeapon')"
               class="an-search"
-              @update:model-value="onWeaponChange"
+              @update:model-value="onWeaponChange($event)"
             ></v-autocomplete>
             <div v-if="weaponData" class="rv-meta">
               <span class="rv-meta__lbl">{{ t('rivenValue.meta.disposition') }}</span>
@@ -235,6 +236,7 @@ const weapons = computed<any[]>(() => (data.value && data.value.weapons) || [])
 const loadError = computed(() => !!error.value)
 
 // ---- local state (old data()) ----
+const route = useRoute()
 const selected = ref<string>('')
 const weaponData = ref<any>(null)
 const loadingWeapon = ref(false)
@@ -273,6 +275,7 @@ const weaponOptions = computed<any[]>(() =>
     .map((w) => ({
       url_name: w.url_name,
       label: `${localName('riven-weapons', w.url_name, w.item_name)} — ${w.auctionCount} live`,
+      item_name: w.item_name,
     })),
 )
 // SSR-only crawlable snapshot for <SeoFallbackTable> (see that component for
@@ -376,14 +379,14 @@ watch(gradedAuctions, () => {
 })
 
 // ---- methods ----
-async function onWeaponChange(urlName: string) {
+async function onWeaponChange(urlName: string, source: 'riven_picker' | 'link' = 'riven_picker') {
   selectedPositives.value = []
   selectedNegative.value = ''
   weaponData.value = null
   if (!urlName) return
   // One event per real selection: this is also the point the auction fetch is
   // fired, so it can never run per keystroke of the autocomplete's filter.
-  trackSelectItem(urlName, { source: 'riven_picker' })
+  trackSelectItem(urlName, { source })
   loadingWeapon.value = true
   try {
     const res = await fetchMarketData<any>(`${base}/riven_value/${urlName}`)
@@ -492,6 +495,12 @@ function finishLoading(attempt = 0) {
 }
 
 onMounted(() => {
+  // A link to one weapon (/circuit): `?weapon=torid` opens it already chosen.
+  const linked = route.query.weapon
+  if (typeof linked === 'string' && weaponOptions.value.some((w) => w.url_name === linked)) {
+    selected.value = linked
+    onWeaponChange(linked, 'link')
+  }
   ensureScope('riven-weapons')
   ensureScope('riven-attributes')
   finishLoading()

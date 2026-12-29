@@ -16,6 +16,7 @@
             v-model="pick"
             :items="allSets"
             :item-title="(el) => localItemName(el)"
+            :filter-keys="ITEM_FILTER_KEYS"
             item-value="url_name"
             :label="t('relicsValue.filters.search')"
             density="compact"
@@ -314,6 +315,8 @@ const items = useItemsStore()
 const allSets = computed(() => items.allRelics)
 
 const relicSlug = computed(() => route.params.relic as string | undefined)
+const meantRelic = meantSlug('relic', relicSlug.value, allSets.value)
+if (meantRelic) await navigateTo(localePath('/relic/' + meantRelic), { redirectCode: 301, replace: true })
 const relicName = computed(() => prettifySlug(relicSlug.value))
 
 // SSR fetch of the single relic's EV row (rewards + authoritative chances +
