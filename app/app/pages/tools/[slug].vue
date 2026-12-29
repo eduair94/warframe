@@ -43,7 +43,7 @@
           {{ selfRel.type === 'enhancer' ? t('toolDetail.self.enhancerLabel') : t('toolDetail.self.altLabel') }}
         </div>
         <div class="td-selfref__body">
-          <strong>Warframe Market Analytics</strong> — {{ selfRel.reason }}
+          <strong>Tenno Ledger</strong> — {{ selfRel.reason }}
         </div>
         <NuxtLink class="td-selfref__cta" :to="localePath(selfRel.href)">{{ t('toolDetail.self.cta') }} →</NuxtLink>
       </aside>

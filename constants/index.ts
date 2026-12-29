@@ -194,6 +194,10 @@ export const COLLECTIONS = {
    */
   USERS: 'warframe-users',
 
+  /** Paid ad removal: what was asked (orders) and what PayPal says was paid. See AdFreeStore. */
+  AD_FREE_ORDERS: 'warframe-adfree-orders',
+  AD_FREE_PAYMENTS: 'warframe-adfree-payments',
+
   /**
    * Mastery / build catalogue for the Foundry tracker: one document
    * ({ key: 'catalogue' }) holding every masterable item, its components and the

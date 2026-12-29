@@ -417,28 +417,7 @@
 
       <DropLocationsDialog v-model="dropsDialog" :item-name="dropsItem" :thumb="dropsThumb" />
 
-      <!-- Donations -->
-      <div class="px-0 pt-3">
-        <div class="d-flex flex-wrap align-center top_container justify-space-between mb-md-4">
-          <div class="my-3 mb-0 md-md-3 bg-grey-darken-3 pa-3 px-lg-5 text-subtitle-1 d-flex align-center flex-wrap donation_container">
-            <div class="d-flex mt-2 align-center">
-              <div class="text-white mr-3">{{ t('endo.donate.help') }}</div>
-              <a target="_blank" :aria-label="t('endo.donate.paypalAria')" class="text-white d-flex mr-4 align-center justify-content-left donation_logo" href="https://ko-fi.com/cambio_uruguay" @click="trackDonate('kofi')">
-                <picture>
-                  <source srcset="/img/paypal_icon.webp" type="image/webp" />
-                  <img src="/img/paypal_icon.png" alt="PayPal" width="50" height="50" class="donation_icon" />
-                </picture>
-              </a>
-              <a :aria-label="t('endo.donate.mercadoAria')" class="text-white d-flex align-center justify-content-left donation_logo" target="_blank" href="https://mpago.la/19j46vX" @click="trackDonate('mercadopago')">
-                <picture>
-                  <source srcset="/img/mercadopago_icon.webp" type="image/webp" />
-                  <img src="/img/mercadopago_icon.png" alt="Mercado Pago" width="50" height="50" class="donation_icon" />
-                </picture>
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
+      <AdFreeNote />
     </client-only>
   </div>
 </template>
@@ -1059,7 +1038,7 @@ watch(buildQuery, writeQuery, { deep: true })
 
 // ---- analytics -------------------------------------------------------------
 // Reporting only: nothing below changes what the page computes or shows.
-const { track, trackDonate, trackSearch, trackFilter, trackCalc, trackAction, trackDialog, trackMarketOpen, trackTradeCopy } =
+const { track, trackSearch, trackFilter, trackCalc, trackAction, trackDialog, trackMarketOpen, trackTradeCopy } =
   useAnalytics()
 
 // `calc_run` must mean "the user re-priced the ledger", so it is armed by input
@@ -1667,11 +1646,5 @@ onMounted(() => {
   .an-filter-facet__label {
     padding: 0;
   }
-}
-.donation_icon {
-  display: block;
-  width: 50px;
-  height: 50px;
-  object-fit: contain;
 }
 </style>

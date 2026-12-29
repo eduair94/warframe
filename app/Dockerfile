@@ -12,7 +12,7 @@ COPY . .
 # API_URL is baked as the build-time default for runtimeConfig.public.apiURL;
 # it is also overridable at runtime via NUXT_PUBLIC_API_URL (see ecosystem).
 ARG API_URL=https://warframe.digitalshopuy.com
-ARG SITE_URL=https://warframe.digitalshopuy.com
+ARG SITE_URL=https://tennoledger.com
 ENV API_URL=$API_URL SITE_URL=$SITE_URL
 RUN npm run build
 

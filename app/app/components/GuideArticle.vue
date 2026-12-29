@@ -41,7 +41,8 @@
       </nav>
 
       <!-- ── Sections ─────────────────────────────────────────────────── -->
-      <section v-for="sec in guide.sections" :id="sec.id" :key="sec.id" class="ga-section">
+      <template v-for="(sec, si) in guide.sections" :key="sec.id">
+      <section :id="sec.id" class="ga-section">
         <h2 class="ga-section__title">{{ sec.title }}</h2>
         <template v-for="(b, bi) in sec.blocks" :key="bi">
           <p v-if="b.type === 'p'" class="ga-p" v-html="rich(b.text)" />
@@ -122,6 +123,8 @@
           </div>
         </template>
       </section>
+      <AdSlot v-if="adAfterSection(si, guide.sections.length)" placement="in-article" />
+      </template>
 
       <!-- ── Featured creator videos ──────────────────────────────────── -->
       <section v-if="guide.videos?.length" id="videos" class="ga-section">

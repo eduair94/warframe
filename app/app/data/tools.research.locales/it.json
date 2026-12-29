@@ -3578,7 +3578,7 @@
   "warframe-market-analytics": {
     "slug": "warframe-market-analytics",
     "oneLiner": "Un livello di analisi gratuito basato su Warframe.market — prezzi prime in tempo reale, set vs parti, valore di ducat e relic, valutazione dei riven, segnali di flip e tracciamento dei vaulted, in 13 lingue.",
-    "overview": "Warframe Market Analytics (questo sito) è una web app gratuita e open-source che trasforma i dati degli ordini in tempo reale di Warframe.market in decisioni. Invece di valutare a occhio le singole inserzioni, classifica e calcola: se un set prime è più economico assemblato o in parti, il rendimento in platinum previsto di ogni relic, le migliori parti in termini di ducats-per-platinum, il fair value dei riven, i differenziali di flip liquidi più ampi, i trend dei prezzi vaulted e un feed di ordini in tempo reale con verdetti sulla convenienza. I nomi degli oggetti e l'intera interfaccia sono localizzati in 13 lingue.",
+    "overview": "Tenno Ledger (questo sito) è una web app gratuita e open-source che trasforma i dati degli ordini in tempo reale di Warframe.market in decisioni. Invece di valutare a occhio le singole inserzioni, classifica e calcola: se un set prime è più economico assemblato o in parti, il rendimento in platinum previsto di ogni relic, le migliori parti in termini di ducats-per-platinum, il fair value dei riven, i differenziali di flip liquidi più ampi, i trend dei prezzi vaulted e un feed di ordini in tempo reale con verdetti sulla convenienza. I nomi degli oggetti e l'intera interfaccia sono localizzati in 13 lingue.",
     "keyFeatures": [
       "Prezzi in tempo reale di prime/parti con confronto set vs parti",
       "Valore delle relic (aprire vs vendere) + classifiche EV per il farming di relic",

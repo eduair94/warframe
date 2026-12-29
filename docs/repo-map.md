@@ -48,6 +48,10 @@ registration method (`getJsonCache` = cached, `*Auth` = Firebase-authed, `*Prote
 | `/me/merge` | POST · auth | First sign-in on a device: union the local snapshot with the stored copy (newest wins per entry, never destructive). See services/userMerge. |
 | `/me/profile` | POST · auth |  |
 | `/me/delete` | POST · auth | Data-deletion request: drops the entire account document. |
+| `/me/ad-free` | GET · auth |  |
+| `/me/ad-free/checkout` | POST · auth |  |
+| `/me/ad-free/confirm` | POST · auth |  |
+| `/payments/paypal/webhook` | POST · provider webhook |  |
 
 ## Frontend routes → page file
 
@@ -57,6 +61,7 @@ Nuxt 4 file-based routing under `app/app/pages/`. `:x?` = optional param.
 | --- | --- |
 | `/` | [app/app/pages/index.vue](app/app/pages/index.vue) |
 | `/account` | [app/app/pages/account.vue](app/app/pages/account.vue) |
+| `/ad-free` | [app/app/pages/ad-free.vue](app/app/pages/ad-free.vue) |
 | `/circuit` | [app/app/pages/circuit.vue](app/app/pages/circuit.vue) |
 | `/comparison` | [app/app/pages/comparison.vue](app/app/pages/comparison.vue) |
 | `/creators` | [app/app/pages/creators.vue](app/app/pages/creators.vue) |
@@ -122,7 +127,7 @@ Nuxt 4 file-based routing under `app/app/pages/`. `:x?` = optional param.
 
 Business logic + external clients. Each `*.ts` usually has a sibling `*.test.ts`.
 
-`AyatanPriceCalculator` · `BaseWarframeClient` · `CacheService` · `CacheWarmer` · `DropService` · `DucatMetadata` · `EndoCost` · `ErrorReporting` · `FoundryService` · `HeaderService` · `HttpService` · `ItemProcessor` · `ItemService` · `MarketAnalyticsService` · `MarketService` · `MissionService` · `ModFlipCalculator` · `OrderCalculator` · `PriceFreshness` · `PriceHistoryService` · `PriceRefreshScheduler` · `ProxyManagerAdapter` · `PushAlertService` · `PushSubscriptionService` · `RelicService` · `RivenService` · `SetService` · `SocksConnector` · `SocksFailover` · `StatisticsCalculator` · `SyncStatus` · `TranslationService` · `UndiciHttpService` · `UserDataService` · `WfmIdentity` · `WfmProxy` · `WfmRateLimiter` · `WfmSyncGuard` · `firebaseToken` · `index` · `missionSlug` · `pushEval` · `pushMessages` · `pushValidate` · `userMerge` · `userTypes` · `userValidate`
+`AdFreeService` · `AdFreeStore` · `AyatanPriceCalculator` · `BaseWarframeClient` · `CacheService` · `CacheWarmer` · `DropService` · `DucatMetadata` · `EndoCost` · `ErrorReporting` · `FoundryService` · `HeaderService` · `HttpService` · `ItemProcessor` · `ItemService` · `MarketAnalyticsService` · `MarketService` · `MissionService` · `ModFlipCalculator` · `OrderCalculator` · `PaypalClient` · `PriceFreshness` · `PriceHistoryService` · `PriceRefreshScheduler` · `ProxyManagerAdapter` · `PushAlertService` · `PushSubscriptionService` · `RelicService` · `RivenService` · `SetService` · `SocksConnector` · `SocksFailover` · `StatisticsCalculator` · `SyncStatus` · `TranslationService` · `UndiciHttpService` · `UserDataService` · `WfmIdentity` · `WfmProxy` · `WfmRateLimiter` · `WfmSyncGuard` · `adFreeRules` · `firebaseToken` · `index` · `missionSlug` · `pushEval` · `pushMessages` · `pushValidate` · `userMerge` · `userTypes` · `userValidate`
 
 ## Sync jobs (root `sync_*.ts`)
 
@@ -138,11 +143,11 @@ One-shot data importers run via `npm run <name>` / cron. They populate Mongo.
 | --- | --- |
 | `app/i18n/messages/communityTools.ts` | 141 KB |
 | `app/i18n/messages/account.ts` | 118 KB |
-| `app/i18n/messages/endo.ts` | 116 KB |
+| `app/i18n/messages/endo.ts` | 114 KB |
 | `app/i18n/messages/foundry.ts` | 91 KB |
 | `app/i18n/messages/guidesChrome.ts` | 90 KB |
 | `app/i18n/messages/relicsValue.ts` | 86 KB |
-| `app/i18n/messages/setDetail.ts` | 62 KB |
+| `app/i18n/messages/setDetail.ts` | 60 KB |
 | `app/i18n/messages/live.ts` | 60 KB |
 | `app/i18n/messages/starChart3d.ts` | 54 KB |
 | `app/i18n/messages/vault.ts` | 51 KB |
@@ -152,12 +157,13 @@ One-shot data importers run via `npm run <name>` / cron. They populate Mongo.
 | `app/i18n/messages/ledger.ts` | 48 KB |
 | `app/i18n/messages/relicLedger.ts` | 47 KB |
 | `app/i18n/messages/portfolio.ts` | 47 KB |
-| `app/i18n/messages/home.ts` | 47 KB |
 | `app/i18n/messages/relicFarming.ts` | 47 KB |
+| `app/i18n/messages/home.ts` | 45 KB |
 | `app/i18n/messages/rivenValue.ts` | 44 KB |
 | `app/i18n/messages/nav.ts` | 43 KB |
 | `app/i18n/messages/vaultedWorth.ts` | 42 KB |
 | `app/i18n/messages/comparison.ts` | 41 KB |
+| `app/i18n/messages/privacy.ts` | 38 KB |
 | `app/i18n/messages/circuit.ts` | 37 KB |
 | `app/i18n/messages/volatility.ts` | 37 KB |
 | `app/i18n/messages/starChart.ts` | 37 KB |
@@ -165,6 +171,7 @@ One-shot data importers run via `npm run <name>` / cron. They populate Mongo.
 | `app/i18n/messages/screener.ts` | 34 KB |
 | `app/i18n/messages/vaultSpikes.ts` | 33 KB |
 | `app/i18n/messages/movers.ts` | 33 KB |
-| `app/i18n/messages/toolDetail.ts` | 31 KB |
+| `app/i18n/messages/adFree.ts` | 31 KB |
+| `app/i18n/messages/toolDetail.ts` | 30 KB |
 
-_13 smaller modules omitted. See `app/i18n/CLAUDE.md`._
+_11 smaller modules omitted. See `app/i18n/CLAUDE.md`._

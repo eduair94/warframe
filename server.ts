@@ -10,7 +10,10 @@ import { PushAlertService } from "./services/PushAlertService";
 import { parseSubscribeBody } from "./services/pushValidate";
 import { firebaseAuth } from "./services/firebaseToken";
 import { UserDataService } from "./services/UserDataService";
-import { isSection } from "./services/userValidate";
+import { isSection, sanitizeLocale } from "./services/userValidate";
+import { AdFreeService } from "./services/AdFreeService";
+import { AdFreeStore } from "./services/AdFreeStore";
+import { PaypalClient, paypalConfigFromEnv } from "./services/PaypalClient";
 import type { AuthedRequest } from "./Express/Express.interface";
 import { startErrorReporting } from './services/ErrorReporting';
 import { createPriceFreshness } from './services/PriceFreshness';
@@ -261,6 +264,22 @@ async function main() {
         await users.remove(req.user.uid);
         return { ok: true };
     });
+
+    // --- Paid ad removal (PayPal) ---
+    // Off without the three PAYPAL_* values, like Web Push without VAPID keys.
+    const paypal = paypalConfigFromEnv();
+    const adFree = new AdFreeService(new AdFreeStore(), paypal && new PaypalClient(paypal), {
+        siteUrl: process.env.SITE_URL || 'https://tennoledger.com',
+        adsSince: process.env.ADS_LIVE_SINCE,
+    });
+    server.getJsonAuth('me/ad-free', async (req: AuthedRequest): Promise<any> => adFree.summary(req.user.uid));
+    server.postJsonAuth('me/ad-free/checkout', async (req: AuthedRequest): Promise<any> => {
+        return adFree.checkout(req.user.uid, req.body, sanitizeLocale(req.body?.locale));
+    });
+    server.postJsonAuth('me/ad-free/confirm', async (req: AuthedRequest): Promise<any> => {
+        return adFree.confirm(req.user.uid, req.body?.orderId);
+    });
+    server.postWebhook('payments/paypal/webhook', (headers, rawBody) => adFree.webhook(headers, rawBody));
 
     // Keep the heavy aggregate routes permanently warm so their stale copy never
     // ages out — otherwise a cold ~20s recompute reaches Cloudflare and times out

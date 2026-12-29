@@ -4,6 +4,8 @@ import {
   en, es, pt, de, fr, ru, ko, ja, zhHans, zhHant, pl, it, uk
 } from 'vuetify/locale'
 import toolSources from './app/data/tools.source.json'
+import { AD_FREE_PAINT_SCRIPT, ADSENSE_CLIENT } from './app/utils/ads'
+import { MOVE_CATCH_SCRIPT } from './app/utils/moved-data'
 
 // The service worker is compiled, so it must use the same API value as the
 // browser runtime config. Production deploy exports this from the PM2 app env.
@@ -52,12 +54,12 @@ const NON_DEFAULT_LOCALES = LOCALES.filter((l) => l.code !== 'en').map((l) => l.
 
 // SITE_URL is the PUBLIC FRONTEND origin — NOT the API. The API lives at
 // warframe.digitalshopuy.com (serves JSON); the app is served from
-// warframe-app.digitalshopuy.com. This value powers canonical/hreflang links
+// tennoledger.com. This value powers canonical/hreflang links
 // (via @nuxtjs/i18n), the sitemap <loc> entries and absolute OG image URLs, so
 // it MUST be the frontend host or search engines canonicalise every page to the
 // JSON API and drop the site from the index.
-const SITE_URL = process.env.SITE_URL || 'https://warframe-app.digitalshopuy.com'
-const SITE_TITLE = 'Warframe Market Analytics — Live Prime Prices & Platinum Tools'
+const SITE_URL = process.env.SITE_URL || 'https://tennoledger.com'
+const SITE_TITLE = 'Warframe Market Prices & Platinum Tools — Tenno Ledger'
 const SITE_DESC =
   'Track live Warframe Market prices, prime set values, ducat efficiency, riven worth and trading signals. Free real-time platinum analytics and tools for Tenno.'
 
@@ -109,6 +111,8 @@ export default defineNuxtConfig({
     // Runtime override: NUXT_API_INTERNAL. Default is correct on the prod box
     // (API is warframe-server on 127.0.0.1:3529) and in local dev.
     apiInternal: process.env.API_INTERNAL_URL || 'http://127.0.0.1:3529',
+    // Where the old addresses redirect to (server/utils/site-move.ts).
+    siteOrigin: SITE_URL,
     // SERVER-ONLY reader of this site's Trustpilot page (server/utils/site-reviews.ts).
     // It answers without a key only from the production servers.
     trustpilotReader: 'https://trustpilot.digitalshopuy.com/trustpilot/feedbacks/filtered?domain=warframe-app.digitalshopuy.com',
@@ -119,6 +123,10 @@ export default defineNuxtConfig({
       // NUXT_PUBLIC_CLARITY_ID (public identifiers, not secrets).
       sentryDsn: '',
       clarityId: '',
+      // First day with ads (NUXT_PUBLIC_ADS_LIVE_SINCE) and whether paying to remove them works on
+      // this server (NUXT_PUBLIC_AD_FREE_SALES). See docs/ads.md.
+      adsLiveSince: '',
+      adFreeSales: '',
       // Live Socket.IO server (warframe-live process) — separate port/origin from the REST API
       liveURL: process.env.LIVE_URL || 'http://localhost:3530',
       // Firebase WEB config for the optional Tenno account layer. These values
@@ -178,6 +186,10 @@ export default defineNuxtConfig({
         proxy: `${process.env.LIVE_INTERNAL_URL || 'http://127.0.0.1:3530'}/live-io/**`,
         cache: false
       },
+      // Google sign-in runs its helper page on the site's own domain, so the account chooser
+      // names tennoledger.com and browsers do not treat it as a third party.
+      '/__/auth/**': { proxy: 'https://wf-market-analytics.firebaseapp.com/__/auth/**', cache: false },
+      '/__/firebase/**': { proxy: 'https://wf-market-analytics.firebaseapp.com/__/firebase/**', cache: false },
       // Cache rendered SSR HTML for 60s (stale-while-revalidate): repeat hits skip
       // the Vue render + the API fetch entirely. In-process memory cache (the app
       // is a single Nitro process); rebuilt on restart. Effective data freshness
@@ -241,12 +253,16 @@ export default defineNuxtConfig({
           ? SITE_TITLE
           : /warframe/i.test(title)
             ? title
-            : `${title} — Warframe Market Analytics`,
+            : `${title} — Warframe | Tenno Ledger`,
       title: SITE_TITLE,
       // Default locale is English (i18n rewrites this per-locale via useLocaleHead).
       htmlAttrs: {
         lang: 'en'
       },
+      script: [
+        { innerHTML: MOVE_CATCH_SCRIPT, tagPriority: 'critical' },
+        { innerHTML: AD_FREE_PAINT_SCRIPT, tagPriority: 'critical' }
+      ],
       // Warm up the cross-origin connections used on every page (item thumbnails
       // come from warframe.market; webfonts from Google's font CDN).
       link: [
@@ -295,13 +311,15 @@ export default defineNuxtConfig({
           name: 'robots',
           content: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
         },
-        { name: 'referrer', content: 'no-referrer' },
+        // AdSense needs to see the page's origin, and other sites should see where a visit came from.
+        { name: 'referrer', content: 'strict-origin-when-cross-origin' },
         { name: 'theme-color', content: '#0b0c16' },
+        { name: 'google-adsense-account', content: ADSENSE_CLIENT },
         // Open Graph — site-level defaults. Per-page og:title/description come
         // from useSeoPage(); the og:image (+ dimensions) is injected per-route
         // by nuxt-og-image (the dynamic Void card), so no static og:image here.
         { property: 'og:type', content: 'website' },
-        { property: 'og:site_name', content: 'Warframe Market Analytics' },
+        { property: 'og:site_name', content: 'Tenno Ledger' },
         { property: 'og:title', content: SITE_TITLE },
         { property: 'og:description', content: SITE_DESC },
         // Twitter card defaults (per-page title/description/image overridden).
@@ -488,7 +506,7 @@ export default defineNuxtConfig({
   sitemap: {
     // Account management has no public search content. Keep every locale out
     // of discovery; its HTML remains crawlable so crawlers can read noindex.
-    exclude: ['/account', ...NON_DEFAULT_LOCALES.map((code) => `/${code}/account`)],
+    exclude: ['/account', '/ad-free'].flatMap((path) => [path, ...NON_DEFAULT_LOCALES.map((code) => `/${code}${path}`)]),
     // Optional catch-all pages do not expose their bare catalogue routes to
     // automatic page discovery, even though their individual items are listed.
     urls: ['/set', '/relic', '/mission', '/foundry', ...TOOL_ROUTES].map((loc) => ({ loc, _i18nTransform: true })),
@@ -578,8 +596,8 @@ export default defineNuxtConfig({
     registerType: 'autoUpdate',
     manifest: {
       id: '/',
-      name: 'Warframe Market Analytics',
-      short_name: 'WF Analytics',
+      name: 'Tenno Ledger',
+      short_name: 'Tenno Ledger',
       description:
         'Live Warframe Market analytics — prime prices, ducat & relic value, riven pricing, flip finder and trading signals.',
       lang: 'en',
@@ -608,8 +626,8 @@ export default defineNuxtConfig({
       ],
       // Enables the richer install dialog on Chromium desktop + Android.
       screenshots: [
-        { src: '/img/screenshot-wide.png', sizes: '1280x672', type: 'image/png', form_factor: 'wide', label: 'Warframe Market Analytics dashboard' },
-        { src: '/img/screenshot-narrow.png', sizes: '720x1232', type: 'image/png', form_factor: 'narrow', label: 'Warframe Market Analytics on mobile' }
+        { src: '/img/screenshot-wide.png', sizes: '1280x672', type: 'image/png', form_factor: 'wide', label: 'Tenno Ledger dashboard' },
+        { src: '/img/screenshot-narrow.png', sizes: '720x1232', type: 'image/png', form_factor: 'narrow', label: 'Tenno Ledger on mobile' }
       ]
     },
     workbox: {

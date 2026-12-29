@@ -43,7 +43,7 @@ exists are buffered (maximum 50) and flushed after initialization. Verify this w
 client analytics also depends on browser blocking and is not a complete server traffic count.
 
 `link_target` buckets the destination: `warframe_market`, `wiki`, `drop_tables`, `youtube`, `github`,
-`reddit`, `donation`, `social`, `external_tool`.
+`reddit`, `social`, `external_tool`.
 
 User properties (user-scoped, set once per session): `app_locale`, `display_mode`
 (`standalone` = installed PWA vs `browser`), `viewport_class` (`mobile`/`tablet`/`desktop`).
@@ -71,7 +71,7 @@ all 30+ pages instead of one event name per page.
 | `push_subscribe` / `push_unsubscribe` / `push_denied` / `push_error` | `result` | Web Push opt-in funnel |
 | `pwa_prompt` / `pwa_accepted` / `pwa_dismissed` / `pwa_ios_hint` | `platform` | install funnel |
 | `tour_start` / `tour_complete` / `tour_skip` | `tour`, `trigger` | driver.js onboarding |
-| `donate_click` | `provider` (`kofi`/`mercadopago`) | leaves for a donation page. Until December 2026 it was a `tool_action` |
+| `begin_checkout` / `purchase` | `value`, `currency`, `transaction_id` | paid ad removal on /ad-free (GA4 recommended events). The offer is opened with `tool_action` `ad_free_open` (`source`: header, note, ad, menu). `donate_click` ended in December 2026 |
 | `share` | `method` | social/share links |
 | `locale_change` | `locale_from`, `locale_to` | which translations actually get used |
 | `content_engage` | `action`, `content_id`, `guide_slug`, `target_route`, `placement` | guides, FAQ, videos, creators, tool directory |
@@ -92,7 +92,7 @@ These were registered on 2026-12-28, so reports have them from that day on. Add 
 User-scoped dimensions: `app_locale`, `display_mode`, `viewport_class`.
 
 Key events (conversions), marked the same day: `market_open`, `trade_message_copy`, `watchlist_add`, `alert_create`,
-`push_subscribe`, `pwa_accepted`, `donate_click`.
+`push_subscribe`, `pwa_accepted`, `begin_checkout`, `purchase`.
 
 Most `direct` sessions from China on desktop Chrome
 show no engagement (6,334 sessions, 2 engaged in 28 days): read reports with engaged sessions, not sessions.

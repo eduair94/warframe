@@ -3,12 +3,12 @@
 // reliquia/relíquia, ducats→ducados, tags→etiquetas (es) / tags (pt) to match
 // col_tags. Item/category proper nouns (Warframe, Mod, Prime, Riven) are kept.
 // Generic column/common strings (Name, Diff, Volume, Tags, Drops, Close, the
-// disclaimer, the open-source card, the donation CTA) reuse the existing keys in
+// disclaimer, the open-source card) reuse the existing keys in
 // translations.ts / nav.ts — only still-hardcoded English lives here.
 export default {
   en: {
     home: {
-      h1: "Warframe Market Analytics — live prime prices, ducat, relic & riven values",
+      h1: "Warframe Market prices — live prime prices, ducat, relic & riven values",
       landing: {
         eyebrow: "Warframe market",
         title: "What’s your loot worth?",
@@ -98,10 +98,6 @@ export default {
         openPrice: "Open Price",
         closedPrice: "Closed Price",
       },
-      donate: {
-        paypalAria: "Donate with PayPal",
-        mercadopagoAria: "Donate with Mercado Pago",
-      },
       feedback: {
         title: "We need your feedback!",
         body: "Help us improve by sharing your thoughts and reviews on our Reddit thread. That will help us a lot!",
@@ -186,10 +182,6 @@ export default {
         maxPrice: "Precio máx.",
         openPrice: "Precio de apertura",
         closedPrice: "Precio de cierre",
-      },
-      donate: {
-        paypalAria: "Donar con PayPal",
-        mercadopagoAria: "Donar con Mercado Pago",
       },
       feedback: {
         title: "¡Necesitamos tu opinión!",
@@ -290,10 +282,6 @@ export default {
         openPrice: "Preço de abertura",
         closedPrice: "Preço de fechamento",
       },
-      donate: {
-        paypalAria: "Doar com PayPal",
-        mercadopagoAria: "Doar com Mercado Pago",
-      },
       feedback: {
         title: "Precisamos da sua opinião!",
         body: "Ajude-nos a melhorar compartilhando suas opiniões e avaliações em nosso tópico do Reddit. Isso vai nos ajudar muito!",
@@ -392,10 +380,6 @@ export default {
         maxPrice: "Max. Preis",
         openPrice: "Eröffnungspreis",
         closedPrice: "Schlusspreis",
-      },
-      donate: {
-        paypalAria: "Mit PayPal spenden",
-        mercadopagoAria: "Mit Mercado Pago spenden",
       },
       feedback: {
         title: "Wir brauchen dein Feedback!",
@@ -496,10 +480,6 @@ export default {
         openPrice: "Prix d'ouverture",
         closedPrice: "Prix de clôture",
       },
-      donate: {
-        paypalAria: "Faire un don avec PayPal",
-        mercadopagoAria: "Faire un don avec Mercado Pago",
-      },
       feedback: {
         title: "Nous avons besoin de votre avis !",
         body: "Aidez-nous à nous améliorer en partageant vos avis et commentaires sur notre fil Reddit. Cela nous aidera beaucoup !",
@@ -598,10 +578,6 @@ export default {
         maxPrice: "Макс. цена",
         openPrice: "Цена открытия",
         closedPrice: "Цена закрытия",
-      },
-      donate: {
-        paypalAria: "Пожертвовать через PayPal",
-        mercadopagoAria: "Пожертвовать через Mercado Pago",
       },
       feedback: {
         title: "Нам нужен ваш отзыв!",
@@ -702,10 +678,6 @@ export default {
         openPrice: "시가",
         closedPrice: "종가",
       },
-      donate: {
-        paypalAria: "PayPal로 기부하기",
-        mercadopagoAria: "Mercado Pago로 기부하기",
-      },
       feedback: {
         title: "여러분의 의견이 필요합니다!",
         body: "Reddit 스레드에서 여러분의 생각과 후기를 공유해 개선을 도와주세요. 큰 도움이 됩니다!",
@@ -804,10 +776,6 @@ export default {
         maxPrice: "最高価格",
         openPrice: "始値",
         closedPrice: "終値",
-      },
-      donate: {
-        paypalAria: "PayPal で寄付",
-        mercadopagoAria: "Mercado Pago で寄付",
       },
       feedback: {
         title: "ご意見をお聞かせください!",
@@ -908,10 +876,6 @@ export default {
         openPrice: "开盘价",
         closedPrice: "收盘价",
       },
-      donate: {
-        paypalAria: "通过 PayPal 捐赠",
-        mercadopagoAria: "通过 Mercado Pago 捐赠",
-      },
       feedback: {
         title: "我们需要你的反馈！",
         body: "在我们的 Reddit 帖子中分享你的想法和评价，帮助我们改进。这对我们帮助很大！",
@@ -1011,10 +975,6 @@ export default {
         openPrice: "開盤價",
         closedPrice: "收盤價",
       },
-      donate: {
-        paypalAria: "透過 PayPal 捐款",
-        mercadopagoAria: "透過 Mercado Pago 捐款",
-      },
       feedback: {
         title: "我們需要你的回饋！",
         body: "在我們的 Reddit 討論串分享你的想法與評論，幫助我們改進。這對我們幫助很大！",
@@ -1109,10 +1069,6 @@ export default {
         maxPrice: "Cena maks.",
         openPrice: "Cena otwarcia",
         closedPrice: "Cena zamknięcia",
-      },
-      donate: {
-        paypalAria: "Wesprzyj przez PayPal",
-        mercadopagoAria: "Wesprzyj przez Mercado Pago",
       },
       feedback: {
         title: "Potrzebujemy Twojej opinii!",
@@ -1213,10 +1169,6 @@ export default {
         openPrice: "Prezzo di apertura",
         closedPrice: "Prezzo di chiusura",
       },
-      donate: {
-        paypalAria: "Dona con PayPal",
-        mercadopagoAria: "Dona con Mercado Pago",
-      },
       feedback: {
         title: "Abbiamo bisogno del tuo feedback!",
         body: "Aiutaci a migliorare condividendo i tuoi pensieri e le tue recensioni nel nostro thread su Reddit. Ci sarà di grande aiuto!",
@@ -1315,10 +1267,6 @@ export default {
         maxPrice: "Макс. ціна",
         openPrice: "Ціна відкриття",
         closedPrice: "Ціна закриття",
-      },
-      donate: {
-        paypalAria: "Підтримати через PayPal",
-        mercadopagoAria: "Підтримати через Mercado Pago",
       },
       feedback: {
         title: "Нам потрібен ваш відгук!",

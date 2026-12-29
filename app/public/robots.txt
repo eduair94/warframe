@@ -35,4 +35,4 @@ Allow: /
 User-agent: CCBot
 Allow: /
 
-Sitemap: https://warframe-app.digitalshopuy.com/sitemap_index.xml
+Sitemap: https://tennoledger.com/sitemap_index.xml

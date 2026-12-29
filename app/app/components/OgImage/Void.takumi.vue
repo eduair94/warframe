@@ -10,7 +10,7 @@ withDefaults(
     description?: string
   }>(),
   {
-    title: 'Warframe Market Analytics',
+    title: 'Tenno Ledger',
     description:
       'Live Warframe Market prices, prime set values, ducat efficiency, riven worth and trading signals.',
   },
@@ -62,7 +62,7 @@ withDefaults(
           text-transform: uppercase;
         "
       >
-        Warframe Market Analytics
+        Tenno Ledger
       </div>
     </div>
 
@@ -119,7 +119,7 @@ withDefaults(
         color: #6b7290;
       "
     >
-      warframe-app.digitalshopuy.com
+      tennoledger.com
     </div>
   </div>
 </template>

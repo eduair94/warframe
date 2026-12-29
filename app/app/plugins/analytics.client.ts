@@ -31,9 +31,6 @@ const DOMAIN_LABELS: Array<[RegExp, string]> = [
   [/(^|\.)(youtube|youtube-nocookie|youtu)\.(com|be)$/i, 'youtube'],
   [/(^|\.)github\.com$/i, 'github'],
   [/(^|\.)reddit\.com$/i, 'reddit'],
-  [/(^|\.)ko-fi\.com$/i, 'donation'],
-  [/(^|\.)mpago\.la$/i, 'donation'],
-  [/(^|\.)mercadopago\.[a-z.]+$/i, 'donation'],
   [/(^|\.)linkedin\.com$/i, 'social'],
   [/(^|\.)(twitter|x)\.com$/i, 'social'],
   [/(^|\.)discord\.(gg|com)$/i, 'social']

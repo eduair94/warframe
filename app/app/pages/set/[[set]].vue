@@ -367,32 +367,7 @@
           </div>
         </section>
 
-        <!-- Support -->
-        <div class="st-donate">
-          <span>{{ t('setDetail.helpDonating') }}</span>
-          <a
-            target="_blank"
-            rel="noopener"
-            :aria-label="t('setDetail.donatePaypal')"
-            href="https://ko-fi.com/cambio_uruguay"
-            @click="trackDonate('kofi')"
-          >
-            <v-img max-width="40" height="40" src="/img/paypal_icon.webp">
-              <template #sources><source srcset="/img/paypal_icon.webp" /></template>
-            </v-img>
-          </a>
-          <a
-            target="_blank"
-            rel="noopener"
-            :aria-label="t('setDetail.donateMercadoPago')"
-            href="https://mpago.la/19j46vX"
-            @click="trackDonate('mercadopago')"
-          >
-            <v-img max-width="40" height="40" src="/img/mercadopago_icon.webp">
-              <template #sources><source srcset="/img/mercadopago_icon.webp" /></template>
-            </v-img>
-          </a>
-        </div>
+        <AdFreeNote />
       </template>
     </div>
 
@@ -431,7 +406,7 @@ const { localItemName, localName } = useLocalizedName()
 const { itemThumb, THUMB_PLACEHOLDER } = useItemThumb()
 const { mobile } = useDisplay()
 const isMobile = computed(() => mobile.value)
-const { trackAction, trackDonate, trackDialog, trackFilter, trackMarketOpen, trackSelectItem, trackViewItem } =
+const { trackAction, trackDialog, trackFilter, trackMarketOpen, trackSelectItem, trackViewItem } =
   useAnalytics()
 
 const items = useItemsStore()
@@ -1144,19 +1119,6 @@ onMounted(() => {
   cursor: pointer;
 }
 
-/* Support row */
-.st-donate {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  flex-wrap: wrap;
-  padding: 18px 26px 24px;
-  border-top: 1px solid var(--line);
-  font-family: var(--font-hud);
-  color: var(--ink-dim);
-  font-size: 0.86rem;
-}
-
 @media (max-width: 860px) {
   .st-hero {
     grid-template-columns: 1fr;
@@ -1164,8 +1126,7 @@ onMounted(() => {
   }
   .st-topbar,
   .st-basis,
-  .st-bases,
-  .st-donate {
+  .st-bases {
     padding-left: 18px;
     padding-right: 18px;
   }

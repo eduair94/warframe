@@ -49,6 +49,7 @@ function apiEndpoints() {
     getJsonAuth: 'GET · auth',
     postJson: 'POST',
     postJsonAuth: 'POST · auth',
+    postWebhook: 'POST · provider webhook',
   };
   const rows = [];
   let comment = [];

@@ -97,7 +97,7 @@ function sanitize(params: AnalyticsParams = {}): Record<string, string | number 
 /** Outcomes also sent to Clarity (name only), to filter recordings by them. */
 const CLARITY_EVENTS = new Set([
   'market_open', 'trade_message_copy', 'watchlist_add', 'alert_create', 'push_subscribe',
-  'pwa_accepted', 'donate_click', 'exception'
+  'pwa_accepted', 'begin_checkout', 'purchase', 'exception'
 ])
 
 /**
@@ -141,7 +141,7 @@ export function toolFromPath(path: string): string {
 /**
  * Typed helpers for the interactions worth measuring. Grouped by what question
  * they answer in GA4:
- *  - acquisition/engagement: page_view (plugin), scroll_depth, share, donate
+ *  - acquisition/engagement: page_view (plugin), scroll_depth, share
  *  - tool usage: search, filter_apply, sort_change, calc_run, tool_action
  *  - item funnel: select_item -> view_item -> market_open / trade_message_copy
  *  - retention features: watchlist_*, alert_*, push_*, pwa_*, tour_*
@@ -222,10 +222,6 @@ export function useAnalytics() {
 
     trackTour: (action: 'start' | 'complete' | 'skip', extra: AnalyticsParams = {}) =>
       trackEvent(`tour_${action}`, { tool: tool(), ...extra }),
-
-    /** Its own event, not a `tool_action`: GA4 key events are chosen by event name. */
-    trackDonate: (provider: string) =>
-      trackEvent('donate_click', { tool: tool(), provider }),
 
     /** GA4 recommended `share`. `method` = twitter | github | copy_link | … */
     trackShare: (method: string, extra: AnalyticsParams = {}) =>

@@ -3578,7 +3578,7 @@
   "warframe-market-analytics": {
     "slug": "warframe-market-analytics",
     "oneLiner": "Warframe.market上の無料の分析レイヤー。リアルタイムのPrime価格、セット対パーツの比較、Ducat＆Relicの価値、Rivenの価格設定、フリップシグナル、Vaulted追跡を13言語で提供します。",
-    "overview": "Warframe Market Analytics（当サイト）は、リアルタイムのWarframe.marketの注文データを意思決定に役立つ情報に変換する、無料のオープンソースWebアプリです。個々の出品を目視で確認する代わりに、以下をランク付けして計算します：Primeセットは組み立てた方が安いかパーツごとの方が安いか、各Relicの期待Platinum獲得量、PlatinumあたりのDucat効率が最も高いパーツ、Rivenの適正価格、流動性の高い最大のフリップ（転売）スプレッド、Vaulted価格のトレンド、そして「お買い得」判定付きのリアルタイム注文フィード。アイテム名とインターフェース全体が13言語にローカライズされています。",
+    "overview": "Tenno Ledger（当サイト）は、リアルタイムのWarframe.marketの注文データを意思決定に役立つ情報に変換する、無料のオープンソースWebアプリです。個々の出品を目視で確認する代わりに、以下をランク付けして計算します：Primeセットは組み立てた方が安いかパーツごとの方が安いか、各Relicの期待Platinum獲得量、PlatinumあたりのDucat効率が最も高いパーツ、Rivenの適正価格、流動性の高い最大のフリップ（転売）スプレッド、Vaulted価格のトレンド、そして「お買い得」判定付きのリアルタイム注文フィード。アイテム名とインターフェース全体が13言語にローカライズされています。",
     "keyFeatures": [
       "リアルタイムのPrime/パーツ価格とセット対パーツの比較",
       "Relicの価値（開封 vs 売却）＋Relic周回の期待値（EV）ランキング",

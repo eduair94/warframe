@@ -20,7 +20,7 @@
 </template>
 
 <script setup lang="ts">
-const SECTIONS = ['browser', 'account', 'analytics', 'errors', 'choices'] as const
+const SECTIONS = ['browser', 'account', 'analytics', 'ads', 'payments', 'errors', 'choices'] as const
 const { t } = useI18n()
 
 onMounted(() => {

@@ -143,7 +143,7 @@ const { data: cycle, refresh: refreshCycle } = await useAsyncData('circuit-duvir
   $fetch<any>('https://api.warframestat.us/pc/duviriCycle', {
     headers: {
       'user-agent':
-        'Mozilla/5.0 (compatible; WarframeMarketAnalytics/1.0; +https://warframe-app.digitalshopuy.com)',
+        'Mozilla/5.0 (compatible; WarframeMarketAnalytics/1.0; +https://tennoledger.com)',
     },
     timeout: 4000,
   }).catch(() => null),

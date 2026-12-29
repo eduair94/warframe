@@ -45,7 +45,7 @@ export function calendarFile({ title, details, startMs, url }: CircuitReminder, 
   return [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//Warframe Market Analytics//Circuit//EN',
+    'PRODID:-//Tenno Ledger//Circuit//EN',
     'BEGIN:VEVENT',
     `UID:circuit-${startMs}-${encodeURIComponent(title)}@warframe-market-analytics`,
     `DTSTAMP:${stamp(nowMs)}`,

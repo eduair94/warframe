@@ -253,26 +253,6 @@
 .market-compare span { margin-inline-end: auto; }
 .market-compare .v-btn :deep(.v-btn__content) { white-space: normal; }
 .market-compare .v-btn { max-width: 100%; }
-.market-support {
-  display: flex;
-  gap: 10px;
-  align-items: center;
-  justify-content: center;
-  margin: 20px 0;
-  color: #c7cde0;
-}
-.market-support a {
-  display: inline-grid;
-  place-items: center;
-  flex: none;
-  width: var(--control-size);
-  height: var(--control-size);
-  border-radius: var(--control-radius);
-  border: 1px solid var(--control-line);
-  background-color: var(--control-surface);
-}
-.market-support a:hover { border-color: var(--orokin); }
-.market-support img { object-fit: contain; }
 .market-source { border-color: var(--orokin-line); color: var(--ink); }
 .market-source .d-flex { gap: 8px; }
 .market-source :deep(.v-btn) { max-width: 100%; }

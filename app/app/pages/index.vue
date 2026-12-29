@@ -571,27 +571,7 @@
         </v-card>
       </v-dialog>
 
-      <aside class="market-support">
-        <span>{{ t('relic_help_donate') }}</span>
-        <a
-          target="_blank"
-          rel="noopener noreferrer"
-          :aria-label="t('home.donate.paypalAria')"
-          href="https://ko-fi.com/cambio_uruguay"
-          @click="trackDonate('kofi')"
-        >
-          <img src="/img/paypal_icon.webp" alt="PayPal" width="32" height="32" loading="lazy" />
-        </a>
-        <a
-          target="_blank"
-          rel="noopener noreferrer"
-          :aria-label="t('home.donate.mercadopagoAria')"
-          href="https://mpago.la/19j46vX"
-          @click="trackDonate('mercadopago')"
-        >
-          <img src="/img/mercadopago_icon.webp" alt="Mercado Pago" width="32" height="32" loading="lazy" />
-        </a>
-      </aside>
+      <AdFreeNote />
     </div>
 
     <!-- Community signal: Reddit feedback banner (Orokin voidglass, reddit-accented) -->
@@ -666,7 +646,7 @@ const localePath = useLocalePath()
 const { localItemName } = useLocalizedName()
 const goTo = useGoTo()
 const { t: vuetifyText } = useLocale()
-const { trackAction, trackDonate, trackDialog, trackFilter, trackMarketOpen, trackSearch, trackSort } = useAnalytics()
+const { trackAction, trackDialog, trackFilter, trackMarketOpen, trackSearch, trackSort } = useAnalytics()
 
 const items = useItemsStore()
 const allItems = computed<any[]>(() => items.allItems)
