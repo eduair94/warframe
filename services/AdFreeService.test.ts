@@ -243,6 +243,10 @@ describe("AdFreeService", () => {
     paypal.captures.set(id, { ...capture, status: "PENDING" });
     expect((await service.confirm("ana", first._id)).result).toBe("pending");
     expect(await service.checkout("ana", { amount: 5 }, "en")).toEqual({ paid: "pending" });
+    // Still so when the order was closed, and days later.
+    await store.closeOrder(first._id, now);
+    now = new Date(now.getTime() + 5 * 86_400_000);
+    expect(await service.checkout("ana", { amount: 5 }, "en")).toEqual({ paid: "pending" });
     paypal.captures.set(id, { ...capture, status: "DECLINED" });
     expect(await service.checkout("ana", { amount: 5 }, "en")).toHaveProperty("url");
   });

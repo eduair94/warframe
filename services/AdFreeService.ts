@@ -59,13 +59,19 @@ export class AdFreeService {
    * its payment is still in review at PayPal.
    */
   private async closeOpenOrders(orders: AdFreeOrder[], uid: string): Promise<"approved" | "pending" | null> {
-    const recorded = new Map((await this.store.payments(uid)).map((p) => [p.orderId, p.status]));
+    const payments = await this.store.payments(uid);
     let found: "approved" | "pending" | null = null;
-    for (const order of orders) {
-      const status = recorded.get(order._id);
-      if (order.closedAt || (status && status !== "pending")) continue;
-      const result = await this.settleOrClose(order);
+    const note = (result: OrderResult) => {
       if (result === "approved" || (result === "pending" && !found)) found = result;
+    };
+    // A review can last longer than an order stays open, and outlives its closing.
+    for (const payment of payments.filter((p) => p.status === "pending")) {
+      const order = await this.store.findOrder(payment.orderId);
+      if (order) note(await this.settleOrClose(order));
+    }
+    const recorded = new Set(payments.map((p) => p.orderId));
+    for (const order of orders) {
+      if (!order.closedAt && !recorded.has(order._id)) note(await this.settleOrClose(order));
     }
     return found;
   }
