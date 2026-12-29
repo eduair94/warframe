@@ -91,6 +91,8 @@ let openedAt = 0
 
 watch(open, (isOpen) => {
   if (!isOpen) return
+  // The error page has no account menu, which is what restores a session elsewhere.
+  void auth.init()
   // What was typed before stays, unless it was already sent.
   if (ticketId.value) message.value = ticketId.value = ''
   error.value = ''

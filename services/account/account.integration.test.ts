@@ -183,6 +183,20 @@ withMongo("with MongoDB", () => {
       expect(sent).toEqual(["discord:Ash Prime Set"]);
     });
 
+    it("puts every alert of a pass in one mail, however many there are", async () => {
+      await removeChannel("tenno", "discord");
+      const store = new AccountStore("tenno");
+      for (let n = 0; n < 120; n++) {
+        await store.setAlert({ ...alert(50), url_name: `item_${n}_set`, item_name: `Item ${n}` });
+        prices[`item_${n}_set`] = { sell: 45 };
+      }
+      await dispatcher.runOnce(at(0));
+      await dispatcher.runOnce(at(1));
+      expect(sent).toHaveLength(1);
+      expect(sent[0].split("+")).toHaveLength(120);
+      expect(await alertEvents().countDocuments({ "deliveries.state": "sent" })).toBe(120);
+    }, 60_000);
+
     it("sends the alert of one account in the first pass, whatever the queue of others", async () => {
       const queued = (uid: string, n: number, minute: number): AlertEvent => ({
         id: `evt_${uid}_${n}`,

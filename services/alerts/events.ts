@@ -73,7 +73,9 @@ export interface Claimed {
   delivery: Delivery;
 }
 
-/** Events sent in one pass, in total and for one account. */
+/** The ones that send an event at a time. A mail carries every alert of the account. */
+const ONE_BY_ONE: SendingChannel[] = ["webhook", "discord", "telegram"];
+/** Events sent one by one in a pass, in total and for one account. */
 const PER_PASS = 200;
 const PER_ACCOUNT = 50;
 
@@ -89,47 +91,60 @@ export function takeTurns<T>(queues: T[][], limit: number): T[] {
   return taken;
 }
 
-/** The events with something to send, in the order they go. First the accounts that wait since the longest time. */
-async function dueEvents(now: Date): Promise<AlertEvent[]> {
+const dueOn = (channels: SendingChannel[], now: Date) => ({
+  deliveries: { $elemMatch: { channel: { $in: channels }, state: "pending" as const, nextAt: { $lte: now } } },
+});
+
+/** The ids of the events due on these channels, by account. First the accounts that wait since the longest time. */
+async function dueQueues(channels: SendingChannel[], now: Date): Promise<string[][]> {
   const queues = await alertEvents()
     .aggregate<{ ids: string[] }>([
-      { $match: { deliveries: { $elemMatch: { state: "pending", nextAt: { $lte: now } } } } },
+      { $match: dueOn(channels, now) },
       // What is not pending has no `nextAt`, and $min leaves it out.
       { $project: { _id: 0, id: 1, uid: 1, at: 1, nextAt: { $min: "$deliveries.nextAt" } } },
       { $sort: { at: 1 } },
       { $group: { _id: "$uid", ids: { $push: "$id" }, since: { $min: "$nextAt" } } },
       { $sort: { since: 1 } },
       { $limit: PER_PASS },
-      { $project: { ids: { $slice: ["$ids", PER_ACCOUNT] } } },
     ])
     .toArray();
-  const ids = takeTurns(
-    queues.map((queue) => queue.ids),
-    PER_PASS
-  );
-  const events = new Map(
-    (
-      await alertEvents()
-        .find({ id: { $in: ids } })
-        .toArray()
-    ).map((event) => [event.id, event])
-  );
+  return queues.map((queue) => queue.ids);
+}
+
+async function eventsOf(ids: string[]): Promise<AlertEvent[]> {
+  const found = await alertEvents()
+    .find({ id: { $in: ids } })
+    .toArray();
+  const events = new Map(found.map((event) => [event.id, event]));
   return ids.flatMap((id) => events.get(id) ?? []);
 }
 
 /** The deliveries that are due, marked so that nobody else sends them. */
 export async function claimDue(now: Date): Promise<Claimed[]> {
+  const claim = { $set: { "deliveries.$.nextAt": new Date(now.getTime() + LEASE_MS) }, $inc: { "deliveries.$.tries": 1 } };
   const claimed: Claimed[] = [];
-  for (const event of await dueEvents(now)) {
+  const add = (event: AlertEvent, delivery: Delivery) => claimed.push({ event, delivery: { ...delivery, tries: delivery.tries + 1 } });
+
+  const queues = (await dueQueues(ONE_BY_ONE, now)).map((ids) => ids.slice(0, PER_ACCOUNT));
+  for (const event of await eventsOf(takeTurns(queues, PER_PASS))) {
     for (const delivery of event.deliveries) {
-      if (delivery.state !== "pending" || !delivery.nextAt || delivery.nextAt > now) continue;
+      if (delivery.channel === "email" || delivery.state !== "pending" || !delivery.nextAt || delivery.nextAt > now) continue;
       const { modifiedCount } = await alertEvents().updateOne(
         { id: event.id, deliveries: { $elemMatch: { channel: delivery.channel, state: "pending", nextAt: delivery.nextAt } } },
-        { $set: { "deliveries.$.nextAt": new Date(now.getTime() + LEASE_MS) }, $inc: { "deliveries.$.tries": 1 } }
+        claim
       );
-      if (modifiedCount) claimed.push({ event, delivery: { ...delivery, tries: delivery.tries + 1 } });
+      if (modifiedCount) add(event, delivery);
     }
   }
+
+  // All of an account together, or they go out as many mails, and what is over the mails of a day is not sent.
+  const mails = await eventsOf((await dueQueues(["email"], now)).flat());
+  if (mails.length) await alertEvents().updateMany({ id: { $in: mails.map((event) => event.id) }, ...dueOn(["email"], now) }, claim);
+  for (const event of mails)
+    add(
+      event,
+      event.deliveries.find((one) => one.channel === "email")!
+    );
   return claimed;
 }
 
