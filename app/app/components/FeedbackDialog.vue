@@ -95,9 +95,13 @@ watch(open, (isOpen) => {
   if (ticketId.value) message.value = ticketId.value = ''
   error.value = ''
   path.value = cleanPath(location.pathname)
-  email.value ||= auth.profile?.email ?? ''
   // The time to fill it runs from the first word: a draft that is sent right after reopening is not a program's.
   if (!openedAt || !message.value) openedAt = Date.now()
+}, { immediate: true })
+
+// The address of the account, also when the session is restored after the form opened. What was typed stays.
+watch(() => auth.profile?.email ?? '', (address, previous = '') => {
+  if (email.value === previous) email.value = address
 }, { immediate: true })
 
 async function send() {

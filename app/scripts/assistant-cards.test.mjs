@@ -161,14 +161,14 @@ test('three answers without an account, and then the sign-in', () => {
   assert.equal(trial.left(), FREE_QUESTIONS)
   assert.deepEqual([trial.spend(), trial.spend()], [2, 1])
   // Another tab asked the last one.
-  stored = '3'
+  stored = `3 ${Date.now()}`
   assert.equal(trial.left(), 0)
   assert.equal(trial.spend(), 0, 'it never goes below zero')
   // Emptying the storage in the middle of a visit does not give them back. A new visit starts from what is stored.
   stored = null
   assert.equal(trial.left(), 0)
   assert.equal(createTrial({ read: () => null, write: () => {} }).left(), FREE_QUESTIONS)
-  for (const broken of ['x', '-4', '1.5', '']) assert.equal(createTrial({ read: () => broken, write: () => {} }).left(), FREE_QUESTIONS, broken)
+  for (const broken of ['x', '-4', '1.5', '']) assert.equal(createTrial({ read: () => broken && `${broken} ${Date.now()}`, write: () => {} }).left(), FREE_QUESTIONS, broken)
   const kept = (days, count = 3) => createTrial({ read: () => `${count} ${Date.now() - days * 86_400_000}`, write: () => {} }).left()
   assert.equal(kept(179), 0)
   assert.equal(kept(0, 900), 0)
