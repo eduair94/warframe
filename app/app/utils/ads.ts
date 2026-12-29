@@ -27,6 +27,12 @@ export interface AdFreeSummary {
   payments: { amount: number; currency: string; status: string; approvedAt: string | null }[]
 }
 
+/** Starting a payment: PayPal's address, or the state of an earlier payment that is enough. */
+export interface AdFreeCheckout {
+  url?: string
+  paid?: 'approved' | 'pending'
+}
+
 /** The site shows ads from the day in ecosystem.config.js on; no day, no ads. */
 export function adsAreLive(since: string | undefined, now = Date.now()): boolean {
   const start = Date.parse(since || '')

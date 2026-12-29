@@ -95,7 +95,8 @@ async function pay() {
   }
   busy.value = ''
   if (answer?.paid) {
-    notice.value = { type: 'success', text: t('adFree.approved') }
+    const [type, key] = RESULTS[answer.paid]
+    notice.value = { type, text: t(`adFree.${key}`) }
     void refresh()
     return
   }

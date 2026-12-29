@@ -229,11 +229,43 @@ describe("AdFreeService", () => {
   it("does not sell again while an earlier order is already paid", async () => {
     const first = await buy();
     paypal.approved.add(first.providerRef!);
-    expect(await service.checkout("ana", { amount: 5 }, "en")).toEqual({ paid: true });
+    expect(await service.checkout("ana", { amount: 5 }, "en")).toEqual({ paid: "approved" });
     expect(store.orders.size).toBe(1);
     expect((await service.summary("ana")).active).toBe(true);
     // Settled: another year is a purchase of its own.
     expect(await service.checkout("ana", { amount: 5 }, "en")).toHaveProperty("url");
+  });
+
+  it("does not sell again while a payment is in review", async () => {
+    const first = await buy();
+    const id = `CAP-${first.providerRef}`;
+    const capture = { id, custom_id: first._id, amount: { currency_code: "USD", value: "5.00" } };
+    paypal.captures.set(id, { ...capture, status: "PENDING" });
+    expect((await service.confirm("ana", first._id)).result).toBe("pending");
+    expect(await service.checkout("ana", { amount: 5 }, "en")).toEqual({ paid: "pending" });
+    paypal.captures.set(id, { ...capture, status: "DECLINED" });
+    expect(await service.checkout("ana", { amount: 5 }, "en")).toHaveProperty("url");
+  });
+
+  it("waits for a capture that another request has started", async () => {
+    const waits: number[] = [];
+    let first: AdFreeOrder;
+    service = new AdFreeService(store, paypal, { siteUrl: "", adsSince: "2027-01-01" }, () => now, async (ms) => {
+      waits.push(ms);
+      // The other request's capture ends meanwhile.
+      const id = `CAP-${first.providerRef}`;
+      const amount = { currency_code: "USD", value: "5.00" };
+      paypal.captures.set(id, { id, status: "COMPLETED", custom_id: first._id, amount });
+    });
+    first = await buy();
+    const settle = paypal.settleOrder.bind(paypal);
+    paypal.settleOrder = async (ref, orderId, mayCapture) => {
+      if (mayCapture) throw new PaypalError(422, "SOMETHING_NEW");
+      return settle(ref, orderId, mayCapture);
+    };
+    expect(await service.checkout("ana", { amount: 5 }, "en")).toEqual({ paid: "approved" });
+    expect(waits).toHaveLength(1);
+    expect(store.orders.size).toBe(1);
   });
 
   it("starts no payment while PayPal cannot say what happened with the last one", async () => {

@@ -25,6 +25,8 @@ const DAY_MS = 86_400_000;
 const OPEN_ORDER_MS = 3 * DAY_MS;
 const RECONCILE_GAP_MS = 2 * 60_000;
 const MAX_ORDERS_PER_DAY = 20;
+/** What a capture that another request started may still need to finish. */
+const CAPTURE_WAIT_MS = 4000;
 
 export interface AdFreeSummary {
   active: boolean;
@@ -43,7 +45,8 @@ export class AdFreeService {
     private readonly store: AdFreeStorage,
     private readonly paypal: PaypalGateway | null,
     private readonly options: { siteUrl: string; adsSince: string | undefined },
-    private readonly now: () => Date = () => new Date()
+    private readonly now: () => Date = () => new Date(),
+    private readonly wait = (ms: number) => new Promise<void>((done) => setTimeout(done, ms))
   ) {}
 
   private get adsSince(): Date | null {
@@ -52,30 +55,46 @@ export class AdFreeService {
 
   /**
    * Settles or closes the account's open orders before a new one, so that one purchase can never
-   * be charged through two orders. True when one of them turns out to be paid.
+   * be charged through two orders. Answers what it found when one of them is already paid, or
+   * its payment is still in review at PayPal.
    */
-  private async closeOpenOrders(orders: AdFreeOrder[], uid: string): Promise<boolean> {
-    const recorded = new Set((await this.store.payments(uid)).map((p) => p.orderId));
-    let paid = false;
+  private async closeOpenOrders(orders: AdFreeOrder[], uid: string): Promise<"approved" | "pending" | null> {
+    const recorded = new Map((await this.store.payments(uid)).map((p) => [p.orderId, p.status]));
+    let found: "approved" | "pending" | null = null;
     for (const order of orders) {
-      if (order.closedAt || recorded.has(order._id)) continue;
-      try {
-        const result = await this.reconcile(order);
-        if (result === "approved" || result === "pending") {
-          paid = true;
-          continue;
-        }
-      } catch (error) {
-        // PayPal refuses or forgot this order: nothing to capture. An outage does stop the sale.
-        if (!(error instanceof PaypalError) || (error.status !== 404 && error.status !== 422)) throw error;
-      }
-      await this.store.closeOrder(order._id, this.now());
+      const status = recorded.get(order._id);
+      if (order.closedAt || (status && status !== "pending")) continue;
+      const result = await this.settleOrClose(order);
+      if (result === "approved" || (result === "pending" && !found)) found = result;
     }
-    return paid;
+    return found;
   }
 
-  /** `url` is where the buyer pays; `paid` says that an earlier order already was. */
-  async checkout(uid: string, body: any, locale: string): Promise<{ url: string } | { paid: true }> {
+  private async settleOrClose(order: AdFreeOrder): Promise<OrderResult> {
+    let result: OrderResult = "unpaid";
+    let unclear = false;
+    try {
+      result = await this.reconcile(order);
+    } catch (error) {
+      // An outage stops the sale. An order PayPal forgot or refuses must not, for good.
+      if (!(error instanceof PaypalError) || (error.status !== 404 && error.status !== 422)) throw error;
+      unclear = error.status === 422;
+    }
+    if (result === "approved" || result === "pending") return result;
+    const closed = { ...order, closedAt: this.now() };
+    await this.store.closeOrder(order._id, closed.closedAt);
+    if (!unclear) return result;
+    // The refusal may mean that another request is capturing it right now: look once more.
+    await this.wait(CAPTURE_WAIT_MS);
+    return this.reconcile(closed);
+  }
+
+  /** `url` is where the buyer pays; `paid` is the state of an earlier payment that is enough. */
+  async checkout(
+    uid: string,
+    body: any,
+    locale: string
+  ): Promise<{ url: string } | { paid: "approved" | "pending" }> {
     if (!this.paypal) throw new Error("payments unavailable");
     const amount = parseAmount(body?.amount);
     if (amount === null) throw new Error("invalid amount");
@@ -83,7 +102,8 @@ export class AdFreeService {
     const recent = await this.store.ordersSince(uid, new Date(now.getTime() - OPEN_ORDER_MS));
     const today = recent.filter((o) => o.createdAt.getTime() >= now.getTime() - DAY_MS);
     if (today.length >= MAX_ORDERS_PER_DAY) throw new Error("too many orders");
-    if (await this.closeOpenOrders(recent, uid)) return { paid: true };
+    const paid = await this.closeOpenOrders(recent, uid);
+    if (paid) return { paid };
 
     const order: AdFreeOrder = {
       _id: `tl_${randomBytes(12).toString("hex")}`,

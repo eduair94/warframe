@@ -12,7 +12,7 @@
  * `syncState` instead.
  */
 import type { UserData, UserSection } from '../utils/userStorage'
-import type { AdFreeSummary } from '../utils/ads'
+import type { AdFreeCheckout, AdFreeSummary } from '../utils/ads'
 
 export interface AccountUser {
   uid: string
@@ -105,12 +105,13 @@ export function useUserApi() {
     return res && !res.error ? res : null
   }
 
-  /** Starts a payment: PayPal's address, or `paid` when an earlier order already was. Not retried. */
-  async function adFreeCheckout(amount: number, locale: string): Promise<{ url?: string; paid?: boolean } | null> {
-    const res = await authed<{ url?: string; paid?: boolean }>('/me/ad-free/checkout', {
+  /** Starts a payment: PayPal's address, or the state of an earlier payment. Not retried. */
+  async function adFreeCheckout(amount: number, locale: string): Promise<AdFreeCheckout | null> {
+    const res = await authed<AdFreeCheckout>('/me/ad-free/checkout', {
       method: 'POST',
       body: { amount, locale },
       retry: 0,
+      timeout: 45000,
     })
     return res?.url || res?.paid ? res : null
   }
