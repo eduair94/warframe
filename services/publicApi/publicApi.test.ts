@@ -470,7 +470,7 @@ describe("MCP", () => {
 });
 
 describe("Agent Skill and plugin", () => {
-  it.each(["skills/warframe-market/SKILL.md", "plugins/warframe-market/skills/warframe-market-connector/SKILL.md"])(
+  it.each(["skills/tenno-ledger/SKILL.md", "plugins/tenno-ledger/skills/tenno-ledger-connector/SKILL.md"])(
     "%s names only reads that exist",
     (path) => {
       const names = readFileSync(path, "utf8").match(/\b(?:get|list|set|delete|read|search|market)_[a-z_]+/g) ?? [];

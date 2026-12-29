@@ -31,7 +31,7 @@ export async function sendMail(mail: Mail): Promise<void> {
     connectionTimeout: 15_000,
     socketTimeout: 30_000,
   });
-  await transport.sendMail({ from: { name: "Warframe Market Analytics", address: supportAddress() }, ...mail });
+  await transport.sendMail({ from: { name: "Tenno Ledger", address: supportAddress() }, ...mail });
 }
 
 export const escapeHtml = (text: string): string => text.replace(/[&<>"']/g, (char) => `&#${char.charCodeAt(0)};`);

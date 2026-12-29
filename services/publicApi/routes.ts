@@ -94,7 +94,7 @@ export function mountPublicApi(app: Application, deps: PublicApiDeps): void {
 
   function fail(res: Response, route: string, error: unknown): void {
     if (error instanceof ApiError) {
-      if (error.status === 401) res.set("WWW-Authenticate", 'Bearer realm="warframe-market-analytics"');
+      if (error.status === 401) res.set("WWW-Authenticate", 'Bearer realm="tenno-ledger"');
       res.status(error.status).json({ error: { code: error.code, message: error.message } });
       return;
     }
@@ -115,7 +115,7 @@ export function mountPublicApi(app: Application, deps: PublicApiDeps): void {
 
   app.get("/v1", (_req, res) => {
     res.json({
-      name: "Warframe Market Analytics API",
+      name: "Tenno Ledger API",
       version: API_VERSION,
       docs: `${siteOrigin()}/developers`,
       openapi: `${apiOrigin()}/v1/openapi.json`,

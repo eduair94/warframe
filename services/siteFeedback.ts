@@ -44,7 +44,7 @@ export function feedbackMail(doc: FeedbackDoc): Omit<Mail, "html"> {
   ];
   return {
     to: supportAddress(),
-    subject: `[${doc.ticketId}] Warframe Market Analytics: ${doc.message.split("\n")[0].slice(0, 60)}`,
+    subject: `[${doc.ticketId}] Tenno Ledger: ${doc.message.split("\n")[0].slice(0, 60)}`,
     text: `${doc.message}\n\n${rows.map(([name, value]) => `${name}: ${value}`).join("\n")}\n\nStored in ${COLLECTIONS.FEEDBACK} with ticketId ${doc.ticketId}.`,
     ...(doc.email ? { replyTo: doc.email } : {}),
   };

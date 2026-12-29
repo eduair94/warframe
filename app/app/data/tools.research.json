@@ -3660,7 +3660,7 @@
   "warframe-market-analytics": {
     "slug": "warframe-market-analytics",
     "oneLiner": "A free analytics layer on top of Warframe.market — live prime prices, set-vs-parts, ducat & relic value, riven pricing, flip signals and vaulted tracking, in 13 languages.",
-    "overview": "Warframe Market Analytics (this site) is a free, open-source web app that turns live Warframe.market order data into decisions. Instead of eyeballing individual listings it ranks and calculates: whether a prime set is cheaper assembled or by parts, the expected platinum payout of every relic, the best ducats-per-platinum parts, riven fair value, the widest liquid flip spreads, vaulted-price trends, and a live order feed with worth-it verdicts. Item names and the whole interface are localized into 13 languages.",
+    "overview": "Tenno Ledger (this site) is a free, open-source web app that turns live Warframe.market order data into decisions. Instead of eyeballing individual listings it ranks and calculates: whether a prime set is cheaper assembled or by parts, the expected platinum payout of every relic, the best ducats-per-platinum parts, riven fair value, the widest liquid flip spreads, vaulted-price trends, and a live order feed with worth-it verdicts. Item names and the whole interface are localized into 13 languages.",
     "keyFeatures": [
       "Live prime/part prices with set-vs-parts comparison",
       "Relic value (crack vs sell) + relic-farming EV rankings",

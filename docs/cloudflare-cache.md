@@ -88,7 +88,7 @@ it working.
 
 ## What NOT to cache at the edge
 
-- `warframe-app.digitalshopuy.com` (the Nuxt frontend / SSR HTML) — leave on its
+- `tennoledger.com` (the Nuxt frontend / SSR HTML) — leave on its
   own default. This doc is only about the API host.
 - `/build_relics`, `/build_drops` — mutating sync triggers (excluded above).
 - `/me`, `/me/*` — the signed-in account API. Per-user, `private, no-store`.

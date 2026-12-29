@@ -13,7 +13,7 @@
 import { execFileSync } from 'node:child_process'
 import { pathToFileURL } from 'node:url'
 
-const SITE = 'https://warframe-app.digitalshopuy.com'
+const SITE = 'https://tennoledger.com'
 /** Public by design: the engines read it from /<key>.txt (app/public). */
 const KEY = '8e510df8938820491a92273af0323c1c'
 

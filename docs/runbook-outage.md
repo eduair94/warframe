@@ -451,7 +451,7 @@ The Worker is **not** deployed by CI. After editing `cloudflare/worker.js`:
 2. **Routes** — it must be attached to *both* hostnames, or the one that is
    missing has no protection at all:
    - `warframe.digitalshopuy.com/*`
-   - `warframe-app.digitalshopuy.com/*`
+   - `tennoledger.com/*`
 3. Verify with a GET (HEAD requests bypass the Worker):
    `curl -sD - -o /dev/null https://warframe.digitalshopuy.com/health | grep -i x-edge-cache`
    must return `BYPASS` because health is uncached. No header = not routed.

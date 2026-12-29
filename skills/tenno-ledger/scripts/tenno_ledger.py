@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""Warframe Market Analytics from the command line, for AI agents and scripts.
+"""Tenno Ledger from the command line, for AI agents and scripts.
 
 Standard library only (Python 3.8+). The commands are the operations of the API's own OpenAPI document, so this file does
 not fall behind when the API grows:
 
-  warframe_market.py list                          every command, with what it needs
-  warframe_market.py help get_item                 the arguments of one command
-  warframe_market.py get_item slug=ash_prime_set   run it
+  tenno_ledger.py list                          every command, with what it needs
+  tenno_ledger.py help get_item                 the arguments of one command
+  tenno_ledger.py get_item slug=ash_prime_set   run it
 
-A key (free: https://warframe-app.digitalshopuy.com/developers) is read from WARFRAME_MARKET_API_KEY. The commands marked
+A key (free: https://tennoledger.com/developers) is read from TENNO_LEDGER_API_KEY. The commands marked
 "no key" work without it. Output is JSON on stdout. Exit codes: 0 ok, 1 usage or network error, 2 the API refused the call.
 """
 import argparse
@@ -21,9 +21,8 @@ import urllib.parse
 import urllib.request
 
 VERSION = "1.0.0"
-API = os.environ.get("WARFRAME_MARKET_API_URL", "https://warframe.digitalshopuy.com").rstrip("/")
-KEY_ENV = "WARFRAME_MARKET_API_KEY"
-KEY_PAGE = "https://warframe-app.digitalshopuy.com/developers"
+API = os.environ.get("TENNO_LEDGER_API_URL", "https://warframe.digitalshopuy.com").rstrip("/")
+KEY_ENV = "TENNO_LEDGER_API_KEY"
 LONGEST_WAIT = 60
 
 
@@ -37,7 +36,7 @@ class Refused(Exception):
 
 def request(method, path, query=None, body=None, may_wait=True):
     url = API + path + ("?" + urllib.parse.urlencode(query) if query else "")
-    headers = {"Accept": "application/json", "User-Agent": "warframe-market-skill/" + VERSION}
+    headers = {"Accept": "application/json", "User-Agent": "tenno-ledger-skill/" + VERSION}
     key = (os.environ.get(KEY_ENV) or "").strip()
     if key:
         headers["Authorization"] = "Bearer " + key

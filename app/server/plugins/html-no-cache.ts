@@ -19,6 +19,8 @@ export default defineNitroPlugin((nitro) => {
   nitro.hooks.hook('beforeResponse', (event) => {
     // The live-feed proxy answers by itself and still passes through here.
     if (event.handled) return
+    // An answer made for one browser says so itself (middleware/site-move.ts).
+    if (String(getResponseHeader(event, 'cache-control') || '').includes('private')) return
     const ct = getResponseHeader(event, 'content-type')
     if (typeof ct === 'string' && ct.includes('text/html')) {
       setResponseHeader(event, 'cache-control', 'no-cache, must-revalidate')

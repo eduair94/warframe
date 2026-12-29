@@ -195,11 +195,6 @@ export default {
         sources:
           'Endo / plat = endo gained ÷ platinum paid. Sculptures use fully-starred endo (always star before dissolving). Mods assume you buy a maxed copy at its current lowest sell and dissolve it (~75% of the fusion endo back).',
       },
-      donate: {
-        help: 'Help us donating!',
-        paypalAria: 'Donate with PayPal',
-        mercadoAria: 'Donate with Mercado Pago',
-      },
     },
   },
   es: {
@@ -389,11 +384,6 @@ export default {
         avg: 'promedio de 48h',
         sources:
           'Endo / plat = endo obtenido ÷ platino pagado. Las esculturas usan el endo con todas las estrellas (siempre colócalas antes de disolver). Los mods asumen que compras una copia al máximo a su venta más baja actual y la disuelves (~75% del endo de fusión de vuelta).',
-      },
-      donate: {
-        help: '¡Ayúdanos donando!',
-        paypalAria: 'Donar con PayPal',
-        mercadoAria: 'Donar con Mercado Pago',
       },
     },
   },
@@ -585,11 +575,6 @@ export default {
         sources:
           'Endo / plat = endo obtido ÷ platina paga. As esculturas usam o endo com todas as estrelas (sempre coloque-as antes de dissolver). Os mods assumem que você compra uma cópia no máximo pela sua venda mais baixa atual e a dissolve (~75% do endo de fusão de volta).',
       },
-      donate: {
-        help: 'Ajude-nos doando!',
-        paypalAria: 'Doar com PayPal',
-        mercadoAria: 'Doar com Mercado Pago',
-      },
     },
   },
   de: {
@@ -779,11 +764,6 @@ export default {
         avg: '48h-Durchschnitt',
         sources:
           'Endo / Plat = gewonnenes Endo ÷ gezahltes Platin. Skulpturen nutzen voll besterntes Endo (immer vor dem Auflösen besternen). Bei Mods wird angenommen, dass du eine gemaxte Kopie zum aktuell niedrigsten Verkaufspreis kaufst und auflöst (~75% des Fusions-Endos zurück).',
-      },
-      donate: {
-        help: 'Hilf uns mit einer Spende!',
-        paypalAria: 'Mit PayPal spenden',
-        mercadoAria: 'Mit Mercado Pago spenden',
       },
     },
   },
@@ -975,11 +955,6 @@ export default {
         sources:
           "Endo / plat = endo gagné ÷ platine payée. Les sculptures utilisent l'endo entièrement étoilé (toujours étoiler avant de dissoudre). Pour les mods, on suppose que vous achetez une copie maximisée à sa vente la plus basse actuelle et que vous la dissolvez (~75% de l'endo de fusion récupéré).",
       },
-      donate: {
-        help: 'Aidez-nous en faisant un don !',
-        paypalAria: 'Faire un don avec PayPal',
-        mercadoAria: 'Faire un don avec Mercado Pago',
-      },
     },
   },
   ru: {
@@ -1169,11 +1144,6 @@ export default {
         avg: 'среднее за 48ч',
         sources:
           'Endo / плат = полученное endo ÷ уплаченная платина. Скульптуры используют endo с полными звёздами (всегда вставляйте звёзды перед растворением). Для модов предполагается, что вы покупаете прокачанную копию по её текущей самой низкой цене продажи и растворяете её (~75% endo синтеза обратно).',
-      },
-      donate: {
-        help: 'Помогите нам пожертвованием!',
-        paypalAria: 'Пожертвовать через PayPal',
-        mercadoAria: 'Пожертвовать через Mercado Pago',
       },
     },
   },
@@ -1365,11 +1335,6 @@ export default {
         sources:
           'Endo / 플랫 = 얻은 endo ÷ 지불한 플래티넘. 조각상은 별을 모두 장착한 endo를 사용합니다 (분해 전 항상 별을 장착하세요). 모드는 현재 최저 판매가로 최대 랭크 사본을 사서 분해한다고 가정합니다 (융합 endo의 약 75% 회수).',
       },
-      donate: {
-        help: '기부로 도와주세요!',
-        paypalAria: 'PayPal로 기부',
-        mercadoAria: 'Mercado Pago로 기부',
-      },
     },
   },
   ja: {
@@ -1559,11 +1524,6 @@ export default {
         avg: '48時間平均',
         sources:
           'Endo / プラチナ = 得た endo ÷ 支払ったプラチナ。彫像は星をすべて装着した endo を使います（分解前に必ず星を装着）。MOD は現在の最安売値で最大ランクのコピーを買って分解すると仮定します（融合 endo の約 75% が戻る）。',
-      },
-      donate: {
-        help: '寄付でご協力ください！',
-        paypalAria: 'PayPal で寄付',
-        mercadoAria: 'Mercado Pago で寄付',
       },
     },
   },
@@ -1755,11 +1715,6 @@ export default {
         sources:
           'Endo / 白金 = 获得的 endo ÷ 支付的白金。雕像使用镶满星的 endo（分解前务必镶星）。MOD 假设你以当前最低卖价买入一张满级副本并分解（返还约 75% 的融合 endo）。',
       },
-      donate: {
-        help: '捐赠支持我们！',
-        paypalAria: '用 PayPal 捐赠',
-        mercadoAria: '用 Mercado Pago 捐赠',
-      },
     },
   },
   "zh-hant": {
@@ -1949,11 +1904,6 @@ export default {
         avg: '48 小時均價',
         sources:
           'Endo / 白金 = 獲得的 endo ÷ 支付的白金。雕像使用鑲滿星的 endo（分解前務必鑲星）。MOD 假設你以目前最低賣價買入一張滿級副本並分解（返還約 75% 的融合 endo）。',
-      },
-      donate: {
-        help: '捐款支持我們！',
-        paypalAria: '用 PayPal 捐款',
-        mercadoAria: '用 Mercado Pago 捐款',
       },
     },
   },
@@ -2145,11 +2095,6 @@ export default {
         sources:
           'Endo / plat = zdobyte endo ÷ zapłacona platyna. Rzeźby używają endo ze wszystkimi gwiazdami (zawsze wstaw gwiazdy przed rozłożeniem). Mody zakładają, że kupujesz zmaksowaną kopię po jej aktualnej najniższej cenie sprzedaży i rozkładasz ją (~75% endo z fuzji z powrotem).',
       },
-      donate: {
-        help: 'Pomóż nam, wspierając datkiem!',
-        paypalAria: 'Wesprzyj przez PayPal',
-        mercadoAria: 'Wesprzyj przez Mercado Pago',
-      },
     },
   },
   it: {
@@ -2340,11 +2285,6 @@ export default {
         sources:
           "Endo / plat = endo guadagnato ÷ platino pagato. Le sculture usano l'endo con tutte le stelle (mettile sempre prima di dissolvere). I mod presumono che tu compri una copia al massimo alla sua vendita più bassa attuale e la dissolva (~75% dell'endo di fusione indietro).",
       },
-      donate: {
-        help: 'Aiutaci donando!',
-        paypalAria: 'Dona con PayPal',
-        mercadoAria: 'Dona con Mercado Pago',
-      },
     },
   },
   uk: {
@@ -2534,11 +2474,6 @@ export default {
         avg: 'середнє за 48г',
         sources:
           "Endo / плат = отримане endo ÷ сплачена платина. Скульптури використовують endo з усіма зірками (завжди вставляйте зірки перед розчиненням). Для модів припускається, що ви купуєте прокачану копію за її поточною найнижчою ціною продажу та розчиняєте її (~75% endo синтезу назад).",
-      },
-      donate: {
-        help: 'Допоможіть нам пожертвою!',
-        paypalAria: 'Пожертвувати через PayPal',
-        mercadoAria: 'Пожертвувати через Mercado Pago',
       },
     },
   },

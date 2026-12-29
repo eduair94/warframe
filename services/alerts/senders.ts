@@ -53,9 +53,9 @@ export function sendWebhook(
 ): Promise<Sent> {
   const body = webhookBody(event, type);
   const headers = {
-    "user-agent": "WarframeMarketAnalytics-Webhook/1",
-    "x-wfma-event": type,
-    "x-wfma-signature": signature(target.secret, body, Math.floor(Date.now() / 1000)),
+    "user-agent": "TennoLedger-Webhook/1",
+    "x-tenno-event": type,
+    "x-tenno-signature": signature(target.secret, body, Math.floor(Date.now() / 1000)),
   };
   return post(target.url, body, headers, [410]);
 }
@@ -63,7 +63,7 @@ export function sendWebhook(
 const GOLD = 0xc9a84c;
 export function sendDiscord(target: NonNullable<ChannelsDoc["discord"]>, event: AlertView): Promise<Sent> {
   const body = JSON.stringify({
-    username: "Warframe Market Analytics",
+    username: "Tenno Ledger",
     embeds: [
       {
         title: event.title.slice(0, 250),

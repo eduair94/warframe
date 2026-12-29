@@ -24,9 +24,16 @@ const WFM = (rps) => ({
 // tests and CI report nothing.
 const SENTRY_DSN = "https://f375324c50d2fd86b7ed90309796a92a@o565953.ingest.us.sentry.io/4512679392051200";
 
-// Secrets that the deploy passes on from GitHub (deploy.yml). Left out when empty,
-// so that a reload by hand does not hide the value of .env behind an empty one.
-const fromDeploy = (...names) => Object.fromEntries(names.filter((name) => process.env[name]).map((name) => [name, process.env[name]]));
+const SITE_URL = "https://tennoledger.com";
+
+// The day AdSense approved the site, as an ISO date ("2027-01-15"). Empty = no ads: the page
+// does not load Google's script, and what people already paid to remove ads has not started to
+// run. One value for the site and the API, so both always agree. See docs/ads.md.
+const ADS_LIVE_SINCE = "";
+
+// The deploy writes this file when the repository has PayPal's secrets: only then does the site
+// offer the paid ad removal.
+const AD_FREE_SALES = require("fs").existsSync(`${__dirname}/.env.payments`);
 
 module.exports = {
     apps: [...egress.apps, {
@@ -48,7 +55,7 @@ module.exports = {
             name: "warframe-server",
             autorestart: true,
             script: "dist/server.js",
-            env: { ...WFM(0.1), SENTRY_DSN, ...fromDeploy("CLOUDFLARE_EMAIL_SENDING_TOKEN", "TELEGRAM_BOT_TOKEN") },
+            env: { ...WFM(0.1), SENTRY_DSN, SITE_URL, ADS_LIVE_SINCE },
             log_date_format: "YYYY-MM-DD HH:mm Z",
         },
         {
@@ -67,7 +74,9 @@ module.exports = {
             env: {
                 NUXT_PUBLIC_API_URL: "https://warframe.digitalshopuy.com",
                 API_URL: "https://warframe.digitalshopuy.com",
-                SITE_URL: "https://warframe-app.digitalshopuy.com",
+                SITE_URL,
+                NUXT_PUBLIC_ADS_LIVE_SINCE: ADS_LIVE_SINCE,
+                NUXT_PUBLIC_AD_FREE_SALES: AD_FREE_SALES ? "on" : "",
                 NUXT_PUBLIC_SENTRY_DSN: SENTRY_DSN,
                 // Microsoft Clarity project "Warframe". Public: it is in the script URL.
                 NUXT_PUBLIC_CLARITY_ID: "1005kphfsfs",

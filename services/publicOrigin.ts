@@ -6,7 +6,7 @@
 const clean = (value: string | undefined, fallback: string): string => (value || fallback).trim().replace(/\/+$/, "");
 
 /** Where people read the site. */
-export const siteOrigin = (): string => clean(process.env.SITE_URL, "https://warframe-app.digitalshopuy.com");
+export const siteOrigin = (): string => clean(process.env.SITE_URL, "https://tennoledger.com");
 
 /** Where programs call the API and the MCP server. */
 export const apiOrigin = (): string => clean(process.env.PUBLIC_API_URL, "https://warframe.digitalshopuy.com");

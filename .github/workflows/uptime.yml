@@ -40,7 +40,7 @@ permissions:
 
 env:
   API_HOST: https://warframe.digitalshopuy.com
-  APP_HOST: https://warframe-app.digitalshopuy.com
+  APP_HOST: https://tennoledger.com
   ISSUE_LABEL: outage
 
 jobs:

@@ -7,9 +7,9 @@ import { badRequest, notFound, ApiError } from "../publicApi/params";
 export const KEY_SCOPES = ["read", "alerts:write"] as const;
 export type KeyScope = (typeof KEY_SCOPES)[number];
 
-export const KEY_PREFIX = "wfma_";
+export const KEY_PREFIX = "tenno_";
 export const MAX_KEYS = 5;
-const KEY_RE = /^wfma_[A-Za-z0-9]{40}$/;
+const KEY_RE = /^tenno_[A-Za-z0-9]{40}$/;
 /** A key in constant use would otherwise write to the database on every call. */
 const USED_EVERY_MS = 5 * 60_000;
 /** How long a checked key is trusted without asking the database. Deleting a key clears it at once. */

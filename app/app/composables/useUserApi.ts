@@ -12,6 +12,7 @@
  * `syncState` instead.
  */
 import type { UserData, UserSection } from '../utils/userStorage'
+import type { AdFreeCheckout, AdFreeSummary } from '../utils/ads'
 
 export interface AccountUser {
   uid: string
@@ -50,7 +51,7 @@ export function useUserApi() {
     const token = await auth.getIdToken()
     if (!token) throw new AccountError('unauthorized')
     try {
-      return await $fetch<T>(`${base}${path}`, {
+      return await $fetch<any>(`${base}${path}`, {
         ...options,
         headers: { ...(options.headers || {}), Authorization: `Bearer ${token}` },
         // Sync is chatty and non-critical; fail fast instead of hanging the UI.
@@ -119,5 +120,32 @@ export function useUserApi() {
     return !!res?.ok
   }
 
-  return { call, config, me, sync, merge, profile, destroy }
+  /** The account's paid period without ads. */
+  async function adFree(): Promise<AdFreeSummary | null> {
+    const res = await authed<AdFreeSummary & { error?: string }>('/me/ad-free')
+    return res && !res.error ? res : null
+  }
+
+  /** Starts a payment: PayPal's address, or the state of an earlier payment. Not retried. */
+  async function adFreeCheckout(amount: number, locale: string): Promise<AdFreeCheckout | null> {
+    const res = await authed<AdFreeCheckout>('/me/ad-free/checkout', {
+      method: 'POST',
+      body: { amount, locale },
+      retry: 0,
+      timeout: 45000,
+    })
+    return res?.url || res?.paid ? res : null
+  }
+
+  /** Back from PayPal: the API asks PayPal and says what happened with that order. */
+  async function adFreeConfirm(orderId: string) {
+    const res = await authed<{ result?: string; amount: number | null; summary: AdFreeSummary }>('/me/ad-free/confirm', {
+      method: 'POST',
+      body: { orderId },
+      timeout: 45000,
+    })
+    return res?.result ? { result: res.result, amount: res.amount, summary: res.summary } : null
+  }
+
+  return { call, config, me, sync, merge, profile, destroy, adFree, adFreeCheckout, adFreeConfirm }
 }

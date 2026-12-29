@@ -33,7 +33,9 @@ export interface FirebaseWebConfig {
 // origins in the Google Cloud console. See docs/firebase-setup.md.
 export const FIREBASE_DEFAULTS: FirebaseWebConfig = {
   apiKey: 'AIzaSyCLgve5xdWSavekx5QF-gmOrjdFvbdeJGQ',
-  authDomain: 'wf-market-analytics.firebaseapp.com',
+  // The site's own domain, which proxies Firebase's helper pages (nuxt.config.ts, `/__/auth/**`).
+  // Changing it needs the new `/__/auth/handler` address in the Google OAuth client first.
+  authDomain: 'tennoledger.com',
   projectId: 'wf-market-analytics',
   appId: '1:1015959223793:web:bd6d206494f411afe5d850',
   messagingSenderId: '1015959223793',

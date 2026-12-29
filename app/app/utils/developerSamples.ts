@@ -10,14 +10,14 @@ export function connectSamples(api: string): { key: ConnectApp, name: string, co
     {
       key: 'claudeCode',
       name: 'Claude Code',
-      code: `/plugin marketplace add eduair94/warframe\n/plugin install warframe-market@warframe-market-analytics\n\n# MCP only:\nclaude mcp add --transport http warframe-market ${mcp} \\\n  --header "Authorization: Bearer ${KEY}"`,
+      code: `/plugin marketplace add eduair94/warframe\n/plugin install tenno-ledger@tenno-ledger\n\n# MCP only:\nclaude mcp add --transport http tenno-ledger ${mcp} \\\n  --header "Authorization: Bearer ${KEY}"`,
     },
     { key: 'claude', name: 'Claude', code: `${mcp}?key=${KEY}` },
     { key: 'chatgpt', name: 'ChatGPT', code: `${mcp}?key=${KEY}` },
     {
       key: 'editors',
       name: 'Cursor, VS Code, Gemini CLI',
-      code: JSON.stringify({ mcpServers: { 'warframe-market': { type: 'http', url: mcp, headers: { Authorization: `Bearer ${KEY}` } } } }, null, 2),
+      code: JSON.stringify({ mcpServers: { 'tenno-ledger': { type: 'http', url: mcp, headers: { Authorization: `Bearer ${KEY}` } } } }, null, 2),
     },
   ]
 }
@@ -45,4 +45,4 @@ export function isFromUs(rawBody, header, secret) {
   const own = createHmac('sha256', secret).update(\`\${time}.\${rawBody}\`).digest('hex')
   return timingSafeEqual(Buffer.from(own), Buffer.from(sent))
 }
-// header: request.headers['x-wfma-signature']`
+// header: request.headers['x-tenno-signature']`

@@ -264,6 +264,7 @@ function alertsPayload() {
 // unless this browser has a live push subscription).
 function syncPush() {
   if (pushActive.value) push.syncAlerts(alertsPayload())
+  else void push.dropMovedDevice()
 }
 
 function openEdit(entry: any) {

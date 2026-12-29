@@ -13,18 +13,17 @@
           <v-icon>mdi-menu</v-icon>
           <span class="app-bar-label">{{ t('nav.menu') }}</span>
         </v-btn>
-        <v-tooltip text="Warframe Market Analytics" location="bottom" open-on-click>
+        <v-tooltip text="Tenno Ledger" location="bottom" open-on-click>
           <template #activator="{ props }">
             <button
               v-bind="props"
               type="button"
               class="app-brand"
-              aria-label="Warframe Market Analytics"
+              aria-label="Tenno Ledger"
               @click="scrollTop"
             >
               <img src="/favicon.svg" alt="" width="34" height="34" />
-              <span class="app-brand__short">WMA</span>
-              <span class="app-brand__name">Warframe <span>Market Analytics</span></span>
+              <span class="app-brand__name">Tenno <span>Ledger</span></span>
             </button>
           </template>
         </v-tooltip>
@@ -49,7 +48,15 @@
             :text="t('star_on_github')"
             :title="t('star_on_github')"
           />
-          <DonationFab />
+          <v-btn
+            v-if="salesOpen && viewer !== 'free'"
+            icon="mdi-advertisements-off"
+            variant="text"
+            :to="localePath('/ad-free')"
+            :title="t('adFree.offer')"
+            :aria-label="t('adFree.offer')"
+            @click="trackAction('ad_free_open', { source: 'header' })"
+          />
           <AccountMenu />
           <LanguageMenu />
         </div>
@@ -120,12 +127,14 @@
     <v-main class="main">
       <v-container :class="{ 'market-container': route.path === localePath('/') }">
         <slot />
+        <!-- A new page is a new unit; changing its filters is not. -->
+        <AdSlot :key="route.path" placement="content-end" />
       </v-container>
     </v-main>
     <v-footer>
       <div class="d-flex footer_content">
         <span
-          >Warframe Market Analytics &copy; {{ new Date().getFullYear() }}</span
+          >Tenno Ledger &copy; {{ new Date().getFullYear() }}</span
         >
         <a
           class="footer_star"
@@ -181,6 +190,7 @@ const { t, locale } = useI18n()
 // Keep drawer navigation on the visitor's locale (prefix_except_default)
 const localePath = useLocalePath()
 const { trackAction, trackTour } = useAnalytics()
+const { viewer, salesOpen } = useAdFree()
 
 // The link shows only once the site has a Trustpilot page. Its own key: the
 // homepage reads the same endpoint for the reviews, the footer needs a yes or no.
@@ -524,7 +534,6 @@ async function startTour() {
   margin-inline-start: 8px;
 }
 @media (min-width: 840px) {
-  .app-brand__short { display: none; }
   .app-brand__name { display: inline; }
 }
 @media (min-width: 960px) {
@@ -546,9 +555,6 @@ async function startTour() {
 @media (max-width: 399px) {
   .app-bar-row { --bar-gap: 3px; padding-inline: 8px; }
   .app-brand { letter-spacing: 0; }
-}
-@media (max-width: 389px) {
-  .app-brand img { display: none; }
 }
 @media (max-width: 359px) {
   .app-bar-row { --bar-size: 40px; --bar-gap: 2px; gap: 5px; padding-inline: 6px; }
@@ -1091,13 +1097,6 @@ body {
   gap: 12px;
 }
 
-.donation_logo {
-  transition: ease-in-out 0.3s;
-}
-.donation_logo:hover {
-  transform: scale(1.05);
-  filter: drop-shadow(0px 0px 3px black);
-}
 
 .gap-10 {
   gap: 10px;

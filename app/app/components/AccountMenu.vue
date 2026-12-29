@@ -111,12 +111,14 @@ const syncIcon = computed(() => {
   }
 })
 
+const { salesOpen } = useAdFree()
 const links = [
   { to: '/vault', icon: 'mdi-treasure-chest', label: 'account.links.vault' },
   { to: '/goals', icon: 'mdi-target', label: 'account.links.goals' },
   { to: '/ledger', icon: 'mdi-notebook-outline', label: 'account.links.ledger' },
   { to: '/portfolio', icon: 'mdi-bell-ring-outline', label: 'account.links.alerts' },
   { to: '/account', icon: 'mdi-account-cog-outline', label: 'account.links.account' },
+  ...(salesOpen ? [{ to: '/ad-free', icon: 'mdi-advertisements-off', label: 'adFree.offer' }] : []),
 ]
 
 onMounted(() => {

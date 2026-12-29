@@ -1,12 +1,12 @@
 ---
-name: warframe-market-connector
-description: Live Warframe trading data in platinum through the warframe-market connector. Prices and trends of any tradeable item, Prime sets whole or by parts, which relics to open or farm, ducats for Baro Ki'Teer, riven prices, endo flips, drops, crafting and guides, plus price alerts on the user's own account. Use whenever the user asks what a Warframe item, mod, arcane, relic, riven or set is worth, what to sell, farm or flip, or wants to be told when a price moves; also in Spanish or Portuguese ("cuánto vale", "qué reliquias abro", "avisame cuando baje"). Prices change daily, so never answer them from memory.
+name: tenno-ledger-connector
+description: Live Warframe trading data in platinum through the tenno-ledger connector. Prices and trends of any tradeable item, Prime sets whole or by parts, which relics to open or farm, ducats for Baro Ki'Teer, riven prices, endo flips, drops, crafting and guides, plus price alerts on the user's own account. Use whenever the user asks what a Warframe item, mod, arcane, relic, riven or set is worth, what to sell, farm or flip, or wants to be told when a price moves; also in Spanish or Portuguese ("cuánto vale", "qué reliquias abro", "avisame cuando baje"). Prices change daily, so never answer them from memory.
 license: MIT
 ---
 
 # Warframe market data
 
-The tools of the `warframe-market` server answer. Names first: `search` gives the `slug` that the others take.
+The tools of the `tenno-ledger` server answer. Names first: `search` gives the `slug` that the others take.
 
 | The user wants | Tools |
 |---|---|
@@ -26,4 +26,4 @@ The tools of the `warframe-market` server answer. Names first: `search` gives th
 - Link the `pageUrl` of the records you name.
 - Change alerts only when the user asks, and repeat back what was set.
 - Without a key there are a few calls a day. When they run out, say that a free one is at
-  https://warframe-app.digitalshopuy.com/developers and goes in the settings of this plugin, never in the chat.
+  https://tennoledger.com/developers and goes in the settings of this plugin, never in the chat.

@@ -22,6 +22,7 @@
 .mdi-account-circle-outline::before{content:"\F0B55"}
 .mdi-account-cog-outline::before{content:"\F1371"}
 .mdi-account-group-outline::before{content:"\F0B58"}
+.mdi-advertisements-off::before{content:"\F192B"}
 .mdi-alert::before{content:"\F0026"}
 .mdi-alert-circle::before{content:"\F0028"}
 .mdi-alert-circle-outline::before{content:"\F05D6"}
@@ -143,6 +144,7 @@
 .mdi-menu::before{content:"\F035C"}
 .mdi-menu-down::before{content:"\F035D"}
 .mdi-menu-up::before{content:"\F0360"}
+.mdi-message-text-outline::before{content:"\F036A"}
 .mdi-minus::before{content:"\F0374"}
 .mdi-minus-box::before{content:"\F0375"}
 .mdi-notebook-outline::before{content:"\F0EBF"}

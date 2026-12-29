@@ -51,5 +51,5 @@
   { "slug": "wondyframe", "name": "WondyFrame", "url": "https://discordbotlist.com/bots/wondyframe", "category": "bots", "platforms": ["discord"] },
   { "slug": "warbot", "name": "WarBot", "url": "https://github.com/PYROP3/WarBot", "category": "bots", "platforms": ["discord"], "openSource": true, "github": "PYROP3/WarBot" },
   { "slug": "odealo", "name": "Odealo", "url": "https://odealo.com/games/warframe/marketplace", "category": "trading", "platforms": ["web"], "caveat": "rmt" },
-  { "slug": "warframe-market-analytics", "name": "Warframe Market Analytics", "url": "https://warframe-app.digitalshopuy.com/", "category": "trading", "platforms": ["web"], "openSource": true, "github": "eduair94/warframe", "featured": true, "verified": true, "self": true, "screenshot": "/img/screenshot-wide.png" }
+  { "slug": "warframe-market-analytics", "name": "Tenno Ledger", "url": "https://tennoledger.com/", "category": "trading", "platforms": ["web"], "openSource": true, "github": "eduair94/warframe", "featured": true, "verified": true, "self": true, "screenshot": "/img/screenshot-wide.png" }
 ]

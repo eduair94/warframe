@@ -3,7 +3,7 @@ import type { ResultCard } from './cards'
 /** The only part of the assistant that knows this site. The rest of this folder does not name it. */
 export const ASSISTANT = {
   /** Starts every name kept in the browser. */
-  storage: 'wfma',
+  storage: 'tenno',
   /** On the API host (`useApiBase()`): the MCP server, with the tools and the instructions. */
   mcp: '/mcp',
   account: '/me/chats',
@@ -14,7 +14,7 @@ export const ASSISTANT = {
 export const PENDING_KEY = `${ASSISTANT.storage}:assistant:pending`
 
 /** Where the API says the site lives. A copy on another address (a preview, localhost) gets the same links. */
-export const PUBLIC_SITE = 'https://warframe-app.digitalshopuy.com'
+export const PUBLIC_SITE = 'https://tennoledger.com'
 
 /** The languages with a prefix in the address. English has none. */
 export const PREFIXED_LOCALES = ['es', 'pt', 'de', 'fr', 'ru', 'ko', 'ja', 'zh-hans', 'zh-hant', 'pl', 'it', 'uk']

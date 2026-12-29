@@ -69,7 +69,7 @@ export function openApi() {
   return {
     openapi: "3.1.0",
     info: {
-      title: "Warframe Market Analytics API",
+      title: "Tenno Ledger API",
       version: API_VERSION,
       description: `Prices, trends, relic and set values, riven statistics, drops and guides of ${siteOrigin()}. Reads marked public work without a key. A free account gives a key: ${siteOrigin()}/developers. Prices are platinum.`,
     },

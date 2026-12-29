@@ -25,6 +25,7 @@ served from, or sign-in fails with `auth/unauthorized-domain`:
 
 ```
 localhost
+tennoledger.com
 warframe-app.digitalshopuy.com
 ```
 
@@ -145,12 +146,18 @@ all user data lives in the project's own MongoDB.
   error tells the user to use Google or try tomorrow (`auth.errors['email-quota']`).
 - The browser key ("Browser key (auto created by Firebase)") is restricted to
   `identitytoolkit.googleapis.com` + `securetoken.googleapis.com` and to the referrers
-  `https://warframe-app.digitalshopuy.com/*`, `https://wf-market-analytics.firebaseapp.com/*`,
+  `https://tennoledger.com/*`, `https://warframe-app.digitalshopuy.com/*`, `https://wf-market-analytics.firebaseapp.com/*`,
   `https://wf-market-analytics.web.app/*`, `http://localhost:3312/*`, `http://127.0.0.1:3312/*`.
   A new origin must be added there AND to Authentication → Settings → Authorized domains.
 - Providers: Google, and Email/Password with email link (`passwordRequired: false`).
-  Authorized domains: `localhost`, the two Firebase hosting domains, and
-  `warframe-app.digitalshopuy.com`.
+  Authorized domains: `localhost`, the two Firebase hosting domains,
+  `tennoledger.com`, `www.tennoledger.com` and `warframe-app.digitalshopuy.com`.
+- `authDomain` is `tennoledger.com`: `nuxt.config.ts` proxies `/__/auth/**` and `/__/firebase/**` to
+  `wf-market-analytics.firebaseapp.com`, so the Google window names this site. It works because the
+  OAuth client (Google Cloud → Google Auth Platform → Clients → "Web client (auto created by Google
+  Service)") lists the origin `https://tennoledger.com` and the redirect
+  `https://tennoledger.com/__/auth/handler`. Without that redirect Google answers
+  `redirect_uri_mismatch` and nobody can sign in with Google.
 
 ## Turning it back off
 

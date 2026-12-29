@@ -118,7 +118,7 @@ test('account robots policy follows all locales without overriding public or mis
   }
 })
 
-test('sitemap excludes only the 13 account routes and robots.txt permits their noindex to be read', async () => {
+test('sitemap excludes only the account and payment pages of the 13 languages and robots.txt permits their noindex to be read', async () => {
   const { compile, declarations, locales } = await import('./helpers/locale-routing.mjs')
   const source = await readFile(new URL('../nuxt.config.ts', import.meta.url), 'utf8')
   const ast = ts.createSourceFile('config.ts', source, ts.ScriptTarget.Latest, true)
@@ -127,7 +127,7 @@ test('sitemap excludes only the 13 account routes and robots.txt permits their n
   const exclude = property(property(config, 'sitemap'), 'exclude')
   const context = { exports: {} }
   runInNewContext(compile(declarations(source, ['LOCALES', 'NON_DEFAULT_LOCALES']) + '\nexports.exclude = ' + exclude.getText(ast)), context)
-  assert.deepEqual(Array.from(context.exports.exclude).sort(), locales.map(locale => (locale === 'en' ? '' : '/' + locale) + '/account').sort())
+  assert.deepEqual(Array.from(context.exports.exclude).sort(), ['/account', '/ad-free'].flatMap(path => locales.map(locale => (locale === 'en' ? '' : '/' + locale) + path)).sort())
   const urls = property(property(config, 'sitemap'), 'urls')
   const routeContext = { exports: {}, TOOL_ROUTES: ['/tools/best', '/tools/example'] }
   runInNewContext(compile('exports.urls = ' + urls.getText(ast)), routeContext)

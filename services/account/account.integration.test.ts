@@ -35,7 +35,7 @@ jest.mock("../alerts/senders", () => ({
 }));
 
 const uri = process.env.MONGODB_TEST_URI;
-const database = `wfma_test_${randomBytes(4).toString("hex")}`;
+const database = `tenno_test_${randomBytes(4).toString("hex")}`;
 const withMongo = uri ? describe : describe.skip;
 const user = { uid: "tenno", email: "tenno@example.com", emailVerified: true, name: "Tenno", picture: null, provider: "password" } as any;
 const DISCORD = "https://discord.com/api/webhooks/123/abc-DEF";

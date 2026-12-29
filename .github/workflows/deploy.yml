@@ -157,11 +157,13 @@ jobs:
       - name: SSH deploy (pull -> build -> pm2 reload)
         uses: appleboy/ssh-action@v1
         env:
-          # Read by ecosystem.config.js. A missing one turns its feature off.
+          PAYPAL_CLIENT_ID: ${{ secrets.PAYPAL_CLIENT_ID }}
+          PAYPAL_CLIENT_SECRET: ${{ secrets.PAYPAL_CLIENT_SECRET }}
+          PAYPAL_WEBHOOK_ID: ${{ secrets.PAYPAL_WEBHOOK_ID }}
           CLOUDFLARE_EMAIL_SENDING_TOKEN: ${{ secrets.CLOUDFLARE_EMAIL_SENDING_TOKEN }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
         with:
-          envs: CLOUDFLARE_EMAIL_SENDING_TOKEN,TELEGRAM_BOT_TOKEN
+          envs: PAYPAL_CLIENT_ID,PAYPAL_CLIENT_SECRET,PAYPAL_WEBHOOK_ID,CLOUDFLARE_EMAIL_SENDING_TOKEN,TELEGRAM_BOT_TOKEN
           host: ${{ secrets.SSH_HOST }}
           username: ${{ secrets.SSH_USER }}
           key: ${{ secrets.SSH_KEY }}
@@ -204,6 +206,24 @@ jobs:
             if node -e 'process.exit(require("./ecosystem.egress.config.js").apps.length ? 0 : 1)'; then
               pm2 start ecosystem.egress.config.js --update-env
             fi
+            # Paid ad removal (env.ts reads this file). Without the three secrets the
+            # file goes away and the site shows the offer as not available.
+            rm -f .env.payments
+            if [ -n "$PAYPAL_CLIENT_ID" ] && [ -n "$PAYPAL_CLIENT_SECRET" ] && [ -n "$PAYPAL_WEBHOOK_ID" ]; then
+              (
+                umask 077
+                printf 'PAYPAL_CLIENT_ID=%s\nPAYPAL_CLIENT_SECRET=%s\nPAYPAL_WEBHOOK_ID=%s\n' \
+                  "$PAYPAL_CLIENT_ID" "$PAYPAL_CLIENT_SECRET" "$PAYPAL_WEBHOOK_ID" > .env.payments
+              )
+            fi
+            # Mail and Telegram alerts (env.ts reads this file). A value that is missing
+            # turns only its own channel off.
+            rm -f .env.channels
+            (
+              umask 077
+              printf 'CLOUDFLARE_EMAIL_SENDING_TOKEN=%s\nTELEGRAM_BOT_TOKEN=%s\n' \
+                "$CLOUDFLARE_EMAIL_SENDING_TOKEN" "$TELEGRAM_BOT_TOKEN" > .env.channels
+            )
             bash app/scripts/swap-build.sh
             pm2 reload ecosystem.config.js --update-env
             # `pm2 reload` only touches already-running apps, so a NEWLY added
@@ -281,8 +301,9 @@ jobs:
           set -uo pipefail
           for i in 1 2 3 4 5; do
             code=$(curl -s -o /dev/null --max-time 25 -w '%{http_code}' https://warframe.digitalshopuy.com/health || true)
-            if [ "$code" = "200" ]; then echo "public /health -> 200"; exit 0; fi
-            echo "attempt ${i}: public /health -> ${code}"
+            site=$(curl -s -o /dev/null --max-time 25 -w '%{http_code}' https://tennoledger.com/robots.txt || true)
+            if [ "$code" = "200" ] && [ "$site" = "200" ]; then echo "public API and site -> 200"; exit 0; fi
+            echo "attempt ${i}: public /health -> ${code}, tennoledger.com -> ${site}"
             sleep 15
           done
           echo "::warning::Deploy succeeded on the box but the public endpoint is not answering — check the Cloudflare Tunnel."

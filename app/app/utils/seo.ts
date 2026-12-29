@@ -40,7 +40,7 @@ export interface PageSeo {
 }
 
 export const SITE_SEO: PageSeo = {
-  title: 'Warframe Market Analytics — Live Prime Prices & Platinum Tools',
+  title: 'Warframe Market Prices & Platinum Tools — Tenno Ledger',
   description:
     'Track live Warframe Market prices, prime set values, ducat efficiency, riven worth and trading signals. Free real-time platinum analytics and tools for Tenno.'
 }
@@ -98,13 +98,18 @@ export const PAGE_SEO: Record<string, PageSeo> = {
     description:
       'Log your Warframe trades and see real profit: weighted average cost basis, realized platinum, best and worst flips and a running profit curve.'
   },
+  '/ad-free': {
+    title: 'Tenno Ledger Without Ads — One Payment, 12 Months',
+    description:
+      'Remove every ad from Tenno Ledger for 12 months with one PayPal payment. No renewal, and all the Warframe market tools stay free for everybody.'
+  },
   '/account': {
     title: 'Tenno Account — Sync Your Warframe Tools Across Devices',
     description:
       'Sign in with Google or a one-tap email link to sync your watchlist, vault, farming goals and trade ledger across every device. Export or delete your data anytime.'
   },
   '/privacy': {
-    title: 'Privacy — Warframe Market Analytics',
+    title: 'Privacy — Tenno Ledger',
     description:
       'What this site keeps, what it measures and how to avoid it. Google Analytics, Microsoft Clarity, Sentry, Firebase.'
   },
@@ -381,7 +386,7 @@ const LOCALE_PREFIX_RE =
  */
 export function resolveRobots(path: string): string | undefined {
   const base = path.split(/[?#]/, 1)[0].replace(LOCALE_PREFIX_RE, '').replace(/\/+$/, '')
-  return base === '/account' ? 'noindex, follow' : undefined
+  return base === '/account' || base === '/ad-free' ? 'noindex, follow' : undefined
 }
 
 /** Turn a route slug like "ash_prime_set" into a readable "Ash Prime Set". */

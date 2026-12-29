@@ -13,7 +13,7 @@ export function feedXml(secret: string, locale: string, events: AlertEvent[]): s
         `<item><title>${xml(one.title)}</title><description>${xml(one.body)}</description><link>${xml(siteOrigin() + one.path)}</link><guid isPermaLink="false">${xml(one.id)}</guid><pubDate>${one.at.toUTCString()}</pubDate></item>`
     )
     .join("");
-  return `<?xml version="1.0" encoding="UTF-8"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Warframe Market Analytics</title><link>${xml(siteOrigin())}</link><description>Price alerts</description><language>${xml(locale)}</language><ttl>5</ttl><atom:link href="${xml(feedAddress(secret))}" rel="self" type="application/rss+xml"/>${items}</channel></rss>`;
+  return `<?xml version="1.0" encoding="UTF-8"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Tenno Ledger</title><link>${xml(siteOrigin())}</link><description>Price alerts</description><language>${xml(locale)}</language><ttl>5</ttl><atom:link href="${xml(feedAddress(secret))}" rel="self" type="application/rss+xml"/>${items}</channel></rss>`;
 }
 
 /** The feed behind a secret address, or null. */

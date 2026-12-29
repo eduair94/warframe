@@ -1,23 +1,23 @@
 ---
-name: warframe-market
+name: tenno-ledger
 description: Live Warframe trading data in platinum. Prices and trends of any tradeable item, whether to buy a Prime set whole or by parts, which relics to open or farm, ducats for Baro Ki'Teer, riven prices, endo flips, where an item drops, crafting and written guides, plus price alerts on the user's own account. Use whenever the user asks what a Warframe item, mod, arcane, relic, riven or set is worth, what to sell, farm or flip, or wants to be told when a price moves; also in Spanish or Portuguese ("cuánto vale", "qué reliquias abro", "avisame cuando baje"). Prices change daily, so never answer them from memory.
 license: MIT
-compatibility: Needs Python 3.8+ (standard library only) and outbound HTTPS to warframe.digitalshopuy.com. Most commands need the WARFRAME_MARKET_API_KEY environment variable (free).
+compatibility: Needs Python 3.8+ (standard library only) and outbound HTTPS to warframe.digitalshopuy.com. Most commands need the TENNO_LEDGER_API_KEY environment variable (free).
 metadata:
-  author: Warframe Market Analytics
+  author: Tenno Ledger
   version: "1.0.0"
-  homepage: https://warframe-app.digitalshopuy.com/developers
+  homepage: https://tennoledger.com/developers
 ---
 
 # Warframe market data
 
 If tools named `get_item`, `list_relics` and the like are connected (the MCP server), use them: they are the same reads.
-Otherwise run `scripts/warframe_market.py` with `python3` (`py` on Windows):
+Otherwise run `scripts/tenno_ledger.py` with `python3` (`py` on Windows):
 
 ```bash
-python3 scripts/warframe_market.py list                    # every command
-python3 scripts/warframe_market.py help list_relics        # its arguments
-python3 scripts/warframe_market.py search q="ash prime"    # run one
+python3 scripts/tenno_ledger.py list                    # every command
+python3 scripts/tenno_ledger.py help list_relics        # its arguments
+python3 scripts/tenno_ledger.py search q="ash prime"    # run one
 ```
 
 It prints JSON. Exit code 2 means that the API refused the call, and `error` says why; 1 is a wrong argument or no network.
@@ -44,8 +44,8 @@ It prints JSON. Exit code 2 means that the API refused the call, and `error` say
 
 ## Key
 
-Free, from the account page linked at https://warframe-app.digitalshopuy.com/developers. It goes in the environment
-variable `WARFRAME_MARKET_API_KEY`. Do not ask for it in the chat, print it or write it to a file. If it is missing, answer
+Free, from the account page linked at https://tennoledger.com/developers. It goes in the environment
+variable `TENNO_LEDGER_API_KEY`. Do not ask for it in the chat, print it or write it to a file. If it is missing, answer
 what the commands without a key can answer, and say where to get one.
 
 ## Rules

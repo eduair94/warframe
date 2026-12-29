@@ -98,8 +98,8 @@ async function answer(message: unknown, caller: RpcCaller): Promise<object | nul
         protocolVersion: PROTOCOL_VERSIONS.includes(asked) ? asked : PROTOCOL_VERSIONS[0],
         capabilities: { tools: {} },
         serverInfo: {
-          name: "warframe-market-analytics",
-          title: "Warframe Market Analytics",
+          name: "tenno-ledger",
+          title: "Tenno Ledger",
           version: API_VERSION,
           websiteUrl: siteOrigin(),
         },

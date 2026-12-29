@@ -18,7 +18,7 @@ export const PAGE_SEO_I18N_ACCOUNT: Record<string, Record<string, PageSeo>> = {
       "description": "Free API, MCP server and Claude skill for Warframe trading data: item prices and trends, relic and set values, riven statistics, drops and signed webhooks."
     },
     "/privacy": {
-      "title": "Privacy — Warframe Market Analytics",
+      "title": "Privacy — Tenno Ledger",
       "description": "What this site keeps, what it measures and how to avoid it. Google Analytics, Microsoft Clarity, Sentry, Firebase."
     },
     "/foundry": {
@@ -37,6 +37,10 @@ export const PAGE_SEO_I18N_ACCOUNT: Record<string, Record<string, PageSeo>> = {
       "title": "Warframe Trade Ledger — Track Your Platinum Profit",
       "description": "Log your Warframe trades and see real profit: weighted average cost basis, realized platinum, best and worst flips and a running profit curve."
     },
+    "/ad-free": {
+      "title": "Tenno Ledger Without Ads — One Payment, 12 Months",
+      "description": "Remove every ad from Tenno Ledger for 12 months with one PayPal payment. No renewal, and all the Warframe market tools stay free for everybody."
+    },
     "/account": {
       "title": "Tenno Account — Sync Your Warframe Tools Across Devices",
       "description": "Sign in with Google or a one-tap email link to sync your watchlist, vault, farming goals and trade ledger across every device. Export or delete your data anytime."
@@ -52,7 +56,7 @@ export const PAGE_SEO_I18N_ACCOUNT: Record<string, Record<string, PageSeo>> = {
       "description": "API gratuita, servidor MCP y skill de Claude para datos de comercio en Warframe: precios y tendencias de objetos, valores de Relics y sets, estadísticas de Rivens, drops y webhooks firmados."
     },
     "/privacy": {
-      "title": "Privacidad — Warframe Market Analytics",
+      "title": "Privacidad — Tenno Ledger",
       "description": "Qué guarda este sitio, qué mide y cómo evitarlo. Google Analytics, Microsoft Clarity, Sentry, Firebase."
     },
     "/vault": {
@@ -74,6 +78,10 @@ export const PAGE_SEO_I18N_ACCOUNT: Record<string, Record<string, PageSeo>> = {
     "/foundry": {
       "title": "Warframe: checklist de Foundry y calculadora de Mastery Rank",
       "description": "Marca todo lo que ya construiste y dominaste en Warframe, mira los recursos que te faltan y calcula tu Mastery Rank. Importa tu copia de warframe-foundry.json."
+    },
+    "/ad-free": {
+      "title": "Tenno Ledger sin anuncios: un pago, 12 meses",
+      "description": "Sin anuncios en Tenno Ledger por 12 meses con un pago de PayPal. Sin renovación; las herramientas del mercado de Warframe siguen gratis para todos."
     }
   },
   "pt": {
@@ -86,7 +94,7 @@ export const PAGE_SEO_I18N_ACCOUNT: Record<string, Record<string, PageSeo>> = {
       "description": "API gratuita, servidor MCP e skill do Claude para dados de negociação de Warframe: preços e tendências de itens, valores de Relics e sets, estatísticas de rivens, drops e webhooks assinados."
     },
     "/privacy": {
-      "title": "Privacidade — Warframe Market Analytics",
+      "title": "Privacidade — Tenno Ledger",
       "description": "O que este site guarda, o que mede e como evitar isso. Google Analytics, Microsoft Clarity, Sentry, Firebase."
     },
     "/vault": {
@@ -108,6 +116,10 @@ export const PAGE_SEO_I18N_ACCOUNT: Record<string, Record<string, PageSeo>> = {
     "/foundry": {
       "title": "Mastery Rank no Warframe: checklist da Foundry e calculadora",
       "description": "Marque tudo o que já construiu e dominou no Warframe, veja os recursos que ainda faltam e descubra seu Mastery Rank. Importa seu backup warframe-foundry.json."
+    },
+    "/ad-free": {
+      "title": "Tenno Ledger sem anúncios — um pagamento, 12 meses",
+      "description": "Tire todos os anúncios do Tenno Ledger por 12 meses com um pagamento no PayPal. Sem renovação; as ferramentas do mercado de Warframe seguem grátis."
     }
   },
   "de": {
@@ -120,7 +132,7 @@ export const PAGE_SEO_I18N_ACCOUNT: Record<string, Record<string, PageSeo>> = {
       "description": "Kostenlose API, MCP-Server und Claude-Skill für Warframe-Trading-Daten: Itempreise und Trends, Relic- und Set-Werte, Riven-Statistiken, Drops und signierte Webhooks."
     },
     "/privacy": {
-      "title": "Datenschutz — Warframe Market Analytics",
+      "title": "Datenschutz — Tenno Ledger",
       "description": "Was diese Website speichert, was sie misst und wie du es vermeidest. Google Analytics, Microsoft Clarity, Sentry, Firebase."
     },
     "/vault": {
@@ -142,6 +154,10 @@ export const PAGE_SEO_I18N_ACCOUNT: Record<string, Record<string, PageSeo>> = {
     "/foundry": {
       "title": "Warframe Mastery Rank Tracker — Foundry-Checkliste & MR-Rechner",
       "description": "Hake ab, was du gebaut und gemeistert hast: Warframes, Waffen und Begleiter, fehlende Ressourcen auf einen Blick und dein Mastery Rank. Import von warframe-foundry.json."
+    },
+    "/ad-free": {
+      "title": "Tenno Ledger ohne Werbung — 1 Zahlung, 12 Monate",
+      "description": "Entferne mit einer PayPal-Zahlung 12 Monate lang jede Werbung auf Tenno Ledger. Ohne Verlängerung, alle Warframe-Markt-Tools bleiben für alle kostenlos."
     }
   },
   "fr": {
@@ -154,7 +170,7 @@ export const PAGE_SEO_I18N_ACCOUNT: Record<string, Record<string, PageSeo>> = {
       "description": "API gratuite, serveur MCP et skill Claude pour les données de trading Warframe : prix et tendances des objets, valeur des Relics et des sets, statistiques de Rivens, drops et webhooks signés."
     },
     "/privacy": {
-      "title": "Confidentialité — Warframe Market Analytics",
+      "title": "Confidentialité — Tenno Ledger",
       "description": "Ce que ce site conserve, ce qu’il mesure et comment l’éviter. Google Analytics, Microsoft Clarity, Sentry, Firebase."
     },
     "/vault": {
@@ -176,6 +192,10 @@ export const PAGE_SEO_I18N_ACCOUNT: Record<string, Record<string, PageSeo>> = {
     "/foundry": {
       "title": "Calculez votre Mastery Rank — checklist Foundry Warframe",
       "description": "Cochez chaque Warframe, arme et compagnon construit et maîtrisé, voyez les ressources restantes et obtenez votre Mastery Rank. Import warframe-foundry.json."
+    },
+    "/ad-free": {
+      "title": "Tenno Ledger sans publicité — Un paiement, 12 mois",
+      "description": "Aucune publicité sur Tenno Ledger pendant 12 mois avec un paiement PayPal. Sans renouvellement, et les outils du marché Warframe restent gratuits."
     }
   },
   "ru": {
@@ -188,7 +208,7 @@ export const PAGE_SEO_I18N_ACCOUNT: Record<string, Record<string, PageSeo>> = {
       "description": "Бесплатные API, MCP-сервер и навык Claude для торговых данных Warframe: цены и тренды предметов, стоимость Relic и сетов, статистика Riven, дроп и подписанные вебхуки."
     },
     "/privacy": {
-      "title": "Конфиденциальность — Warframe Market Analytics",
+      "title": "Конфиденциальность — Tenno Ledger",
       "description": "Что хранит этот сайт, что он измеряет и как этого избежать. Google Analytics, Microsoft Clarity, Sentry, Firebase."
     },
     "/vault": {
@@ -210,6 +230,10 @@ export const PAGE_SEO_I18N_ACCOUNT: Record<string, Record<string, PageSeo>> = {
     "/foundry": {
       "title": "Warframe: чек-лист Foundry и калькулятор Mastery Rank",
       "description": "Отмечайте собранные и прокачанные Warframe, оружие и спутников, смотрите нехватку ресурсов и узнайте свой Mastery Rank. Поддерживается импорт warframe-foundry.json."
+    },
+    "/ad-free": {
+      "title": "Tenno Ledger без рекламы — один платёж, 12 месяцев",
+      "description": "Уберите всю рекламу в Tenno Ledger на 12 месяцев одним платежом через PayPal. Без продления, а все инструменты рынка Warframe бесплатны для всех."
     }
   },
   "ko": {
@@ -222,7 +246,7 @@ export const PAGE_SEO_I18N_ACCOUNT: Record<string, Record<string, PageSeo>> = {
       "description": "Warframe 거래 데이터를 위한 무료 API, MCP 서버 및 Claude 스킬: 아이템 시세 및 추세, Relic 및 세트 가치, 리벤 통계, 드롭처 및 서명된 웹훅."
     },
     "/privacy": {
-      "title": "개인정보 보호 — Warframe Market Analytics",
+      "title": "개인정보 보호 — Tenno Ledger",
       "description": "이 사이트가 저장하고 측정하는 정보와 이를 피하는 방법입니다. Google Analytics, Microsoft Clarity, Sentry, Firebase."
     },
     "/vault": {
@@ -244,6 +268,10 @@ export const PAGE_SEO_I18N_ACCOUNT: Record<string, Record<string, PageSeo>> = {
     "/foundry": {
       "title": "Warframe 마스터리 랭크 계산기 — Foundry 제작 체크리스트",
       "description": "제작하고 마스터한 Warframe·무기·컴패니언을 체크하면 마스터리 랭크와 남은 제작 재료가 한눈에. warframe-foundry.json 백업도 그대로 불러옵니다."
+    },
+    "/ad-free": {
+      "title": "광고 없는 Tenno Ledger — 한 번 결제로 12개월",
+      "description": "PayPal 한 번 결제로 12개월 동안 Tenno Ledger의 모든 광고를 제거하세요. 자동 갱신은 없으며, Warframe 시장 도구는 누구나 계속 무료입니다."
     }
   },
   "ja": {
@@ -256,7 +284,7 @@ export const PAGE_SEO_I18N_ACCOUNT: Record<string, Record<string, PageSeo>> = {
       "description": "Warframeトレードデータ向けの無料API、MCPサーバー、Claudeスキル：アイテム相場と推移、Relicやセットの価値、Riven統計、ドロップ情報、署名付きWebhook。"
     },
     "/privacy": {
-      "title": "プライバシー — Warframe Market Analytics",
+      "title": "プライバシー — Tenno Ledger",
       "description": "このサイトが保存する情報、計測する内容、それを避ける方法について。 Google Analytics, Microsoft Clarity, Sentry, Firebase."
     },
     "/vault": {
@@ -278,6 +306,10 @@ export const PAGE_SEO_I18N_ACCOUNT: Record<string, Record<string, PageSeo>> = {
     "/foundry": {
       "title": "Warframe マスタリーランク計算機｜Foundry 建造チェックリスト",
       "description": "建造・マスタリー済みの装備にチェックを入れるだけで、現在のMastery Rankと不足している素材が一目でわかる。warframe-foundry.jsonのバックアップもそのままインポートできます。"
+    },
+    "/ad-free": {
+      "title": "広告なしのTenno Ledger — 1回の支払いで12か月",
+      "description": "PayPalで1回支払うと、Tenno Ledgerの広告が12か月間すべて非表示に。自動更新はなく、Warframeの相場ツールは誰でもすべて無料のままです。"
     }
   },
   "zh-hans": {
@@ -290,7 +322,7 @@ export const PAGE_SEO_I18N_ACCOUNT: Record<string, Record<string, PageSeo>> = {
       "description": "提供 Warframe 交易数据的免费 API、MCP 服务器与 Claude Skill：涵盖物品价格及走势、Relic 与整套价值、紫卡统计、掉落信息和签名 Webhook。"
     },
     "/privacy": {
-      "title": "隐私 — Warframe Market Analytics",
+      "title": "隐私 — Tenno Ledger",
       "description": "本站保存哪些信息、统计哪些内容，以及如何避免。 Google Analytics, Microsoft Clarity, Sentry, Firebase."
     },
     "/vault": {
@@ -312,6 +344,10 @@ export const PAGE_SEO_I18N_ACCOUNT: Record<string, Record<string, PageSeo>> = {
     "/foundry": {
       "title": "Warframe Mastery Rank 追踪器 — Foundry 建造清单与熟练度计算",
       "description": "勾选已建造并练满的战甲、武器与守护，立刻算出你的 Mastery Rank，并看清还差哪些材料。支持导入 warframe-foundry.json 备份，进度不丢失。"
+    },
+    "/ad-free": {
+      "title": "Tenno Ledger 无广告版 — 一次付款，12 个月",
+      "description": "通过 PayPal 一次付款，即可在 12 个月内移除 Tenno Ledger 的所有广告。不自动续费，所有 Warframe 市场工具仍对所有人免费。"
     }
   },
   "zh-hant": {
@@ -324,7 +360,7 @@ export const PAGE_SEO_I18N_ACCOUNT: Record<string, Record<string, PageSeo>> = {
       "description": "用於 Warframe 交易數據的免費 API、MCP 伺服器與 Claude Skill：物品價格與趨勢、Relic 與套裝價值、紫卡統計數據、掉落資訊與簽章 Webhook。"
     },
     "/privacy": {
-      "title": "隱私權 — Warframe Market Analytics",
+      "title": "隱私權 — Tenno Ledger",
       "description": "本站保存哪些資訊、統計哪些內容，以及如何避免。 Google Analytics, Microsoft Clarity, Sentry, Firebase."
     },
     "/vault": {
@@ -346,6 +382,10 @@ export const PAGE_SEO_I18N_ACCOUNT: Record<string, Record<string, PageSeo>> = {
     "/foundry": {
       "title": "Warframe 熟練度追蹤器 — Foundry 清單與 MR 計算",
       "description": "勾選你已打造並精通的每個戰甲、武器與同伴，立即算出 Mastery Rank，還能看到剩下要湊的素材。可直接匯入既有的 warframe-foundry.json 備份。"
+    },
+    "/ad-free": {
+      "title": "Tenno Ledger 無廣告版 — 一次付款，12 個月",
+      "description": "透過 PayPal 付款一次，即可在 12 個月內移除 Tenno Ledger 的所有廣告。不自動續訂，所有 Warframe 市場工具仍對所有人免費。"
     }
   },
   "pl": {
@@ -358,7 +398,7 @@ export const PAGE_SEO_I18N_ACCOUNT: Record<string, Record<string, PageSeo>> = {
       "description": "Darmowe API, serwer MCP i skill Claude dla danych handlowych Warframe: ceny i trendy przedmiotów, wartości Relic i zestawów, statystyki Riven, dropy i podpisane webhooki."
     },
     "/privacy": {
-      "title": "Prywatność — Warframe Market Analytics",
+      "title": "Prywatność — Tenno Ledger",
       "description": "Co ta strona przechowuje, co mierzy i jak tego uniknąć. Google Analytics, Microsoft Clarity, Sentry, Firebase."
     },
     "/vault": {
@@ -380,6 +420,10 @@ export const PAGE_SEO_I18N_ACCOUNT: Record<string, Record<string, PageSeo>> = {
     "/foundry": {
       "title": "Warframe Mastery Rank — lista Foundry i kalkulator MR",
       "description": "Policz swój Mastery Rank w minutę: zaznacz zbudowane Warframe'y, bronie i towarzyszy, sprawdź brakujące surowce i zaimportuj warframe-foundry.json."
+    },
+    "/ad-free": {
+      "title": "Tenno Ledger bez reklam — jedna płatność, 12 miesięcy",
+      "description": "Usuń wszystkie reklamy z Tenno Ledger na 12 miesięcy jedną płatnością PayPal. Bez odnawiania, a narzędzia rynku Warframe są nadal darmowe dla każdego."
     }
   },
   "it": {
@@ -392,7 +436,7 @@ export const PAGE_SEO_I18N_ACCOUNT: Record<string, Record<string, PageSeo>> = {
       "description": "API gratuita, server MCP e skill per Claude per i dati di trading di Warframe: prezzi e trend degli oggetti, valori di Relic e set, statistiche sui Riven, drop e webhook firmati."
     },
     "/privacy": {
-      "title": "Privacy — Warframe Market Analytics",
+      "title": "Privacy — Tenno Ledger",
       "description": "Che cosa conserva questo sito, che cosa misura e come evitarlo. Google Analytics, Microsoft Clarity, Sentry, Firebase."
     },
     "/vault": {
@@ -414,6 +458,10 @@ export const PAGE_SEO_I18N_ACCOUNT: Record<string, Record<string, PageSeo>> = {
     "/foundry": {
       "title": "Warframe: tracker maestria, checklist Foundry e Mastery Rank",
       "description": "Segna ogni Warframe, arma e compagno che hai costruito e livellato, vedi quali risorse ti mancano e ottieni il tuo Mastery Rank. Importa il backup warframe-foundry.json."
+    },
+    "/ad-free": {
+      "title": "Tenno Ledger senza pubblicità: un pagamento, 12 mesi",
+      "description": "Togli tutta la pubblicità da Tenno Ledger per 12 mesi con un pagamento PayPal. Nessun rinnovo, e gli strumenti di mercato di Warframe restano gratis."
     }
   },
   "uk": {
@@ -426,7 +474,7 @@ export const PAGE_SEO_I18N_ACCOUNT: Record<string, Record<string, PageSeo>> = {
       "description": "Безкоштовні API, MCP-сервер і навичка Claude для торгових даних Warframe: ціни й тренди предметів, вартість Relic і сетів, статистика Riven, дроп та підписані вебхуки."
     },
     "/privacy": {
-      "title": "Конфіденційність — Warframe Market Analytics",
+      "title": "Конфіденційність — Tenno Ledger",
       "description": "Що зберігає цей сайт, що він вимірює і як цього уникнути. Google Analytics, Microsoft Clarity, Sentry, Firebase."
     },
     "/vault": {
@@ -448,6 +496,10 @@ export const PAGE_SEO_I18N_ACCOUNT: Record<string, Record<string, PageSeo>> = {
     "/foundry": {
       "title": "Warframe: трекер Mastery Rank і чеклист Foundry",
       "description": "Відзначайте зібране й освоєне спорядження Warframe, дивіться, яких ресурсів бракує, і дізнайтеся свій Mastery Rank. Імпорт warframe-foundry.json."
+    },
+    "/ad-free": {
+      "title": "Tenno Ledger без реклами — один платіж, 12 місяців",
+      "description": "Приберіть усю рекламу з Tenno Ledger на 12 місяців одним платежем PayPal. Без поновлення, а всі інструменти ринку Warframe безкоштовні для всіх."
     }
   }
 }

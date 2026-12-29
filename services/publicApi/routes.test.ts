@@ -13,8 +13,8 @@ jest.mock("../account/AccountStore", () => ({
   },
 }));
 
-const READ = `wfma_${"r".repeat(40)}`;
-const WRITE = `wfma_${"w".repeat(40)}`;
+const READ = `tenno_${"r".repeat(40)}`;
+const WRITE = `tenno_${"w".repeat(40)}`;
 const items = [{ item_name: "Ash Prime Set", url_name: "ash_prime_set", tags: [], sell: 49, buy: 0, volume: 5 }];
 let server: Server;
 let base = "";
@@ -91,7 +91,7 @@ describe("REST", () => {
   });
 
   it("refuses a wrong credential even on a public read, and a key in the address", async () => {
-    expect((await call("/v1/items/ash_prime_set", { headers: bearer(`wfma_${"x".repeat(40)}`) })).status).toBe(401);
+    expect((await call("/v1/items/ash_prime_set", { headers: bearer(`tenno_${"x".repeat(40)}`) })).status).toBe(401);
     expect((await call("/v1/items/ash_prime_set", { headers: bearer("old-session") })).status).toBe(401);
     expect((await call(`/v1/relics?key=${READ}`)).status).toBe(401);
   });

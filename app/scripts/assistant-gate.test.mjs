@@ -33,7 +33,7 @@ window.dataLayer = { push: ([, name, params]) => track.push([name, params]) }
 const API = 'https://api.example'
 Object.assign(globalThis, {
   useApiBase: () => API,
-  useSiteOrigin: () => 'https://warframe-app.digitalshopuy.com',
+  useSiteOrigin: () => 'https://tennoledger.com',
   useNuxtApp: () => ({ $i18n: { t: key => key, locale: ref('es') } }),
   useRouter: () => ({ currentRoute: ref({ path: '/es/set/ash_prime_set', query: {} }) }),
   $fetch: async () => { throw new Error('the account is not used here') },
@@ -125,7 +125,7 @@ test('the fourth question keeps its text, asks to sign in, and goes out by itsel
   assert.equal(sent.length, asked, 'nothing goes out before the sign-in')
   assert.deepEqual(names(), ['assistant_signin_prompt'])
   // A sign-in that leaves the page finds the text on its return.
-  assert.equal(JSON.parse(window.sessionStorage.getItem('wfma:assistant:pending')).text, 'four')
+  assert.equal(JSON.parse(window.sessionStorage.getItem('tenno:assistant:pending')).text, 'four')
 
   auth.profile = { uid: 'u1' }
   await settled()
@@ -134,7 +134,7 @@ test('the fourth question keeps its text, asks to sign in, and goes out by itsel
   assert.equal(chat.draft.value, '')
   assert.equal(chat.needsAccount.value, false)
   assert.equal(chat.freeLeft.value, null, 'with an account there is no counter')
-  assert.equal(window.sessionStorage.getItem('wfma:assistant:pending'), null)
+  assert.equal(window.sessionStorage.getItem('tenno:assistant:pending'), null)
   await type('five')
   assert.equal(chat.turns.value.at(-1).answer.text, 'An answer')
 })

@@ -16,7 +16,7 @@ module.exports = {
         API_URL: 'https://warframe.digitalshopuy.com',
         // FRONTEND origin — powers canonical/hreflang/sitemap/OG. Must be the
         // app host, NOT the API host (warframe.digitalshopuy.com serves JSON).
-        SITE_URL: 'https://warframe-app.digitalshopuy.com',
+        SITE_URL: 'https://tennoledger.com',
         PORT: '3312',
         HOST: '0.0.0.0',
       },

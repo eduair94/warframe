@@ -52,7 +52,15 @@ class Express {
     console.log("ORIGIN", origin);
     this.app.use(cors());
 
-    this.app.use(bodyParser.json({ limit: "50mb" }));
+    this.app.use(
+      bodyParser.json({
+        limit: "50mb",
+        // PayPal signs the bytes it sends: keep them as they came (postWebhook).
+        verify: (req: any, _res, buffer) => {
+          if (req.url?.startsWith("/payments/")) req.rawBody = buffer.toString("utf8");
+        },
+      })
+    );
     this.app.set("trust proxy", true);
     this.app.use(bodyParser.urlencoded({ extended: false }));
     // Built-in throttling to prevent API abuse (README "API Optimization").
@@ -368,6 +376,24 @@ class Express {
       reportError(e, route);
       res.status(500).json({ error: { code: "internal", message: "Something failed on our side. Try again in a minute." } });
     }
+  }
+
+  /**
+   * A provider's server calling us. The handler checks the signature over the exact bytes and
+   * answers the HTTP status; a failure is a 500, so that the provider sends the event again.
+   */
+  public postWebhook(
+    requestUrl: string,
+    f: (headers: Request["headers"], rawBody: string) => Promise<number>
+  ): void {
+    this.app.post(`${this.baseUrl}${requestUrl}`, async (req: Request, res: Response) => {
+      res.set("Cache-Control", "no-store");
+      const status = await f(req.headers, (req as any).rawBody ?? "").catch((e) => {
+        reportError(e, requestUrl);
+        return 500;
+      });
+      res.status(status).json({ ok: status < 300 });
+    });
   }
 
   public get(requestUrl: string, f: any): void {

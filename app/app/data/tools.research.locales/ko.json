@@ -3578,7 +3578,7 @@
   "warframe-market-analytics": {
     "slug": "warframe-market-analytics",
     "oneLiner": "Warframe.market 기반의 무료 분석 레이어 — 실시간 prime 가격, 세트 대 부품 비교, ducat 및 relic 가치, riven 가격 책정, flip 신호 및 vaulted 추적을 13개 언어로 제공.",
-    "overview": "Warframe Market Analytics(본 사이트)는 실시간 Warframe.market 주문 데이터를 의사 결정으로 전환해 주는 무료 오픈 소스 웹 앱입니다. 개별 등록 항목을 눈으로 직접 확인하는 대신, 이 앱은 다음과 같은 사항을 순위화하고 계산합니다: prime 세트를 조립해서 사는 것이 싼지 부품별로 사는 것이 싼지, 모든 relic의 예상 platinum 보상, 최고의 ducats-per-platinum 부품, riven 공정 가치, 가장 넓은 유동적 flip 스프레드, vaulted 가격 트렌드, 그리고 가치 판단이 포함된 실시간 주문 피드. 아이템 이름과 전체 인터페이스는 13개 언어로 로컬라이징되어 있습니다.",
+    "overview": "Tenno Ledger(본 사이트)는 실시간 Warframe.market 주문 데이터를 의사 결정으로 전환해 주는 무료 오픈 소스 웹 앱입니다. 개별 등록 항목을 눈으로 직접 확인하는 대신, 이 앱은 다음과 같은 사항을 순위화하고 계산합니다: prime 세트를 조립해서 사는 것이 싼지 부품별로 사는 것이 싼지, 모든 relic의 예상 platinum 보상, 최고의 ducats-per-platinum 부품, riven 공정 가치, 가장 넓은 유동적 flip 스프레드, vaulted 가격 트렌드, 그리고 가치 판단이 포함된 실시간 주문 피드. 아이템 이름과 전체 인터페이스는 13개 언어로 로컬라이징되어 있습니다.",
     "keyFeatures": [
       "세트 대 부품 비교가 포함된 실시간 prime/부품 가격",
       "relic 가치(개봉 vs 판매) + relic 파밍 EV 순위",

@@ -20,7 +20,7 @@ Two apps in one repo, sharing data through MongoDB:
 | Thing | Local port | Prod domain (Cloudflare tunnel, not nginx) |
 | --- | --- | --- |
 | API | `3529` (`API_PORT`) | `warframe.digitalshopuy.com` |
-| Nuxt app | `3312` | `warframe-app.digitalshopuy.com` |
+| Nuxt app | `3312` | `tennoledger.com` (`www` and the old `warframe-app.digitalshopuy.com` move there) |
 | Live feed | `3530` | — |
 | MongoDB | `27017` | — |
 

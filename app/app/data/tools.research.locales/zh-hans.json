@@ -3578,7 +3578,7 @@
   "warframe-market-analytics": {
     "slug": "warframe-market-analytics",
     "oneLiner": "基于 Warframe.market 的免费分析层 —— 提供实时 prime 价格、成套与单件对比、ducat 和 relic 价值、riven 定价、差价套利信号以及入库追踪，支持 13 种语言。",
-    "overview": "Warframe Market Analytics（本站）是一款免费、开源的网页应用，可将实时的 Warframe.market 订单数据转化为决策。无需逐个观察单个列表，它就能进行排序和计算：prime 套装是整套买更便宜还是拆开买更便宜、每个 relic 的预期 platinum 收益、性价比最高的 ducat/platinum 物品、riven 的公允价值、最宽的高流动性差价套利空间、入库价格趋势，以及带有“是否划算”判定的实时订单流。物品名称和整个界面均已本地化为 13 种语言。",
+    "overview": "Tenno Ledger（本站）是一款免费、开源的网页应用，可将实时的 Warframe.market 订单数据转化为决策。无需逐个观察单个列表，它就能进行排序和计算：prime 套装是整套买更便宜还是拆开买更便宜、每个 relic 的预期 platinum 收益、性价比最高的 ducat/platinum 物品、riven 的公允价值、最宽的高流动性差价套利空间、入库价格趋势，以及带有“是否划算”判定的实时订单流。物品名称和整个界面均已本地化为 13 种语言。",
     "keyFeatures": [
       "实时 prime/单件价格及成套与单件对比",
       "relic 价值（开启 vs 出售）+ relic 刷取期望值（EV）排行",

@@ -10,7 +10,7 @@ import type { PageSeo } from './seo'
 export const PAGE_SEO_I18N: Record<string, Record<string, PageSeo>> = {
   es: {
     '/': {
-      title: 'Warframe Market Analytics — Precios Prime en vivo y herramientas de platino',
+      title: 'Precios de Warframe Market y herramientas de platino — Tenno Ledger',
       description:
         'Sigue precios de Warframe Market en vivo, valores de sets prime, eficiencia de ducados, valor de Riven y señales de trading. Analíticas y herramientas de platino en tiempo real, gratis para los Tenno.'
     },
@@ -117,7 +117,7 @@ export const PAGE_SEO_I18N: Record<string, Record<string, PageSeo>> = {
   },
   pt: {
     '/': {
-      title: 'Warframe Market Analytics — Preços Prime ao vivo e ferramentas de platina',
+      title: 'Preços do Warframe Market e ferramentas de platina — Tenno Ledger',
       description:
         'Acompanhe preços do Warframe Market ao vivo, valores de sets prime, eficiência de ducados, valor de Riven e sinais de trade. Análises e ferramentas de platina em tempo real, grátis para os Tenno.'
     },
@@ -224,7 +224,7 @@ export const PAGE_SEO_I18N: Record<string, Record<string, PageSeo>> = {
   },
   de: {
     '/': {
-      title: 'Warframe Market Analytics — Live-Prime-Preise und Platin-Tools',
+      title: 'Warframe Market Preise und Platin-Tools — Tenno Ledger',
       description:
         'Verfolge Live-Preise auf Warframe Market, Prime-Set-Werte, Dukaten-Effizienz, Riven-Wert und Trading-Signale. Kostenlose Echtzeit-Platin-Analysen und Tools für Tenno.'
     },
@@ -331,7 +331,7 @@ export const PAGE_SEO_I18N: Record<string, Record<string, PageSeo>> = {
   },
   fr: {
     '/': {
-      title: "Warframe Market Analytics — Prix Prime en direct et outils platine",
+      title: 'Prix Warframe Market et outils platine — Tenno Ledger',
       description:
         "Suivez les prix Warframe Market en direct, la valeur des sets prime, le rendement en ducats, la valeur des Riven et les signaux de trading. Analyses et outils platine en temps réel, gratuits pour les Tenno."
     },
@@ -438,7 +438,7 @@ export const PAGE_SEO_I18N: Record<string, Record<string, PageSeo>> = {
   },
   ru: {
     '/': {
-      title: 'Warframe Market Analytics — цены на Prime в реальном времени и инструменты для платины',
+      title: 'Цены Warframe Market и инструменты для платины — Tenno Ledger',
       description:
         'Отслеживайте цены Warframe Market в реальном времени, стоимость сетов prime, эффективность дукатов, цену Riven и торговые сигналы. Бесплатная аналитика платины и инструменты для Tenno.'
     },
@@ -545,7 +545,7 @@ export const PAGE_SEO_I18N: Record<string, Record<string, PageSeo>> = {
   },
   ko: {
     '/': {
-      title: 'Warframe Market Analytics — 실시간 Prime 시세 및 플래티넘 도구',
+      title: '워프레임 마켓 시세 및 플래티넘 도구 — Tenno Ledger',
       description:
         'Warframe Market 실시간 시세, prime 세트 가치, 두캇 효율, Riven 가치, 거래 신호를 추적하세요. Tenno를 위한 무료 실시간 플래티넘 분석 도구입니다.'
     },
@@ -652,7 +652,7 @@ export const PAGE_SEO_I18N: Record<string, Record<string, PageSeo>> = {
   },
   ja: {
     '/': {
-      title: 'Warframe Market Analytics — Prime価格をリアルタイム表示、プラチナ分析ツール',
+      title: 'Warframe Market の価格とプラチナ分析ツール — Tenno Ledger',
       description:
         'Warframe Marketのリアルタイム価格、primeセット価値、ダカット効率、Riven価値、取引シグナルを追跡。Tenno向けの無料リアルタイム・プラチナ分析ツール。'
     },
@@ -759,7 +759,7 @@ export const PAGE_SEO_I18N: Record<string, Record<string, PageSeo>> = {
   },
   'zh-hans': {
     '/': {
-      title: 'Warframe Market Analytics — Prime 实时价格与白金工具',
+      title: 'Warframe Market 实时价格与白金工具 — Tenno Ledger',
       description:
         '追踪 Warframe Market 实时价格、prime 套装价值、杜卡德效率、Riven 价值与交易信号。为 Tenno 打造的免费实时白金分析工具。'
     },
@@ -866,7 +866,7 @@ export const PAGE_SEO_I18N: Record<string, Record<string, PageSeo>> = {
   },
   'zh-hant': {
     '/': {
-      title: 'Warframe Market Analytics — Prime 即時價格與白金工具',
+      title: 'Warframe Market 即時價格與白金工具 — Tenno Ledger',
       description:
         '追蹤 Warframe Market 即時價格、prime 套裝價值、杜卡德效率、Riven 價值與交易訊號。為 Tenno 打造的免費即時白金分析工具。'
     },
@@ -973,7 +973,7 @@ export const PAGE_SEO_I18N: Record<string, Record<string, PageSeo>> = {
   },
   pl: {
     '/': {
-      title: 'Warframe Market Analytics — Ceny Prime na żywo i narzędzia do platyny',
+      title: 'Ceny Warframe Market i narzędzia do platyny — Tenno Ledger',
       description:
         'Śledź ceny Warframe Market na żywo, wartość zestawów prime, wydajność dukatów, wartość Riven i sygnały handlowe. Darmowa analiza platyny i narzędzia w czasie rzeczywistym dla Tenno.'
     },
@@ -1080,7 +1080,7 @@ export const PAGE_SEO_I18N: Record<string, Record<string, PageSeo>> = {
   },
   it: {
     '/': {
-      title: "Warframe Market Analytics — Prezzi Prime in tempo reale e strumenti platino",
+      title: 'Prezzi Warframe Market e strumenti platino — Tenno Ledger',
       description:
         "Monitora i prezzi di Warframe Market in tempo reale, il valore dei set prime, l'efficienza dei ducati, il valore dei Riven e i segnali di trading. Analisi platino e strumenti gratuiti in tempo reale per i Tenno."
     },
@@ -1187,7 +1187,7 @@ export const PAGE_SEO_I18N: Record<string, Record<string, PageSeo>> = {
   },
   uk: {
     '/': {
-      title: 'Warframe Market Analytics — ціни на Prime у реальному часі та інструменти для платини',
+      title: 'Ціни Warframe Market та інструменти для платини — Tenno Ledger',
       description:
         'Відстежуйте ціни Warframe Market у реальному часі, вартість сетів prime, ефективність дукатів, ціну Riven і торгові сигнали. Безкоштовна аналітика платини та інструменти для Tenno.'
     },

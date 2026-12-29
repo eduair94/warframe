@@ -1,10 +1,10 @@
 <div align="center">
 
-# ◈ Warframe Market Analytics
+# ◈ Tenno Ledger
 
 **Scan the whole [Warframe.market](https://warframe.market) at once — spot underpriced prime parts, value your relics and rivens, and catch flips in real time.**
 
-[![Live · warframe-app.digitalshopuy.com](https://img.shields.io/badge/▶_LIVE_APP-warframe--app.digitalshopuy.com-c8a85c?style=for-the-badge&labelColor=0d0e17)](https://warframe-app.digitalshopuy.com)
+[![Live · tennoledger.com](https://img.shields.io/badge/▶_LIVE_APP-tennoledger.com-c8a85c?style=for-the-badge&labelColor=0d0e17)](https://tennoledger.com)
 
 [![Nuxt 4](https://img.shields.io/badge/Nuxt-4-35d6d0?style=flat-square&logo=nuxtdotjs&logoColor=white&labelColor=0d0e17)](https://nuxt.com)
 [![Vuetify 3](https://img.shields.io/badge/Vuetify-3-35d6d0?style=flat-square&logo=vuetify&logoColor=white&labelColor=0d0e17)](https://vuetifyjs.com)
@@ -13,7 +13,7 @@
 [![License ISC](https://img.shields.io/badge/License-ISC-c8a85c?style=flat-square&labelColor=0d0e17)](LICENSE)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-c8a85c?style=flat-square&labelColor=0d0e17)](CONTRIBUTING.md)
 
-[![Warframe Market Analytics — scan the whole market at once](app/public/img/screenshot-wide.png)](https://warframe-app.digitalshopuy.com)
+[![Tenno Ledger — scan the whole market at once](app/public/img/screenshot-wide.png)](https://tennoledger.com)
 
 *Free · No signup · Installable PWA · Open source · Not affiliated with Digital Extremes or Warframe.market*
 
@@ -29,7 +29,7 @@ Warframe.market is great for looking up **one** item at a time. This project fli
 
 It's an **independent, open-source fan project.** Everything it shows is derived from public market data. Every tool works without an account; signing in (free) adds sync between devices, alert channels and an API key. The code is right here for you to read, run, or self-host. See [**Transparency & Trust**](#-transparency--trust) for exactly how it sources data and handles privacy.
 
-**Live app → [warframe-app.digitalshopuy.com](https://warframe-app.digitalshopuy.com)**
+**Live app → [tennoledger.com](https://tennoledger.com)**
 
 ---
 
@@ -37,54 +37,54 @@ It's an **independent, open-source fan project.** Everything it shows is derived
 
 | Tool | What it answers |
 |------|-----------------|
-| [**Market Screener**](https://warframe-app.digitalshopuy.com) | Every tradeable item in one sortable table — spread, discount vs. average, 48h volume, ducat value |
-| [**Live Signals**](https://warframe-app.digitalshopuy.com/live) | Real-time order feed with buy / sell / flip verdicts as they hit the market |
-| [**Set vs. Parts**](https://warframe-app.digitalshopuy.com/comparison) | Is a prime set cheaper assembled, or bought part-by-part? |
-| [**Relic Value**](https://warframe-app.digitalshopuy.com/relics-value) | Expected platinum payout per relic (Intact / Radiant) |
-| [**Ducat Efficiency**](https://warframe-app.digitalshopuy.com/ducats) | Best ducats-per-platinum parts for Baro Ki'Teer |
-| [**Flip Finder**](https://warframe-app.digitalshopuy.com/flip) | The widest, most liquid buy/sell spreads |
-| [**Riven Value**](https://warframe-app.digitalshopuy.com/riven-value) | Estimate a riven mod's platinum worth |
-| [**Endo Farming**](https://warframe-app.digitalshopuy.com/endo) | Cheapest Endo-per-platinum riven listings |
-| [**Vaulted**](https://warframe-app.digitalshopuy.com/vaulted) · [**Vault Spikes**](https://warframe-app.digitalshopuy.com/vault-spikes) | Track vaulted prime prices climbing in value |
-| [**Portfolio**](https://warframe-app.digitalshopuy.com/portfolio) | Track items you hold + optional in-browser price alerts |
+| [**Market Screener**](https://tennoledger.com) | Every tradeable item in one sortable table — spread, discount vs. average, 48h volume, ducat value |
+| [**Live Signals**](https://tennoledger.com/live) | Real-time order feed with buy / sell / flip verdicts as they hit the market |
+| [**Set vs. Parts**](https://tennoledger.com/comparison) | Is a prime set cheaper assembled, or bought part-by-part? |
+| [**Relic Value**](https://tennoledger.com/relics-value) | Expected platinum payout per relic (Intact / Radiant) |
+| [**Ducat Efficiency**](https://tennoledger.com/ducats) | Best ducats-per-platinum parts for Baro Ki'Teer |
+| [**Flip Finder**](https://tennoledger.com/flip) | The widest, most liquid buy/sell spreads |
+| [**Riven Value**](https://tennoledger.com/riven-value) | Estimate a riven mod's platinum worth |
+| [**Endo Farming**](https://tennoledger.com/endo) | Cheapest Endo-per-platinum riven listings |
+| [**Vaulted**](https://tennoledger.com/vaulted) · [**Vault Spikes**](https://tennoledger.com/vault-spikes) | Track vaulted prime prices climbing in value |
+| [**Portfolio**](https://tennoledger.com/portfolio) | Track items you hold + optional in-browser price alerts |
 
 ## ◈ A look inside
 
 <table>
   <tr>
     <td width="50%" valign="top">
-      <a href="https://warframe-app.digitalshopuy.com/live"><img src="app/public/img/screenshots/live.png" alt="Live Signals — real-time order feed with buy/sell/flip verdicts"></a>
+      <a href="https://tennoledger.com/live"><img src="app/public/img/screenshots/live.png" alt="Live Signals — real-time order feed with buy/sell/flip verdicts"></a>
       <p align="center"><strong>Live Signals</strong> — real-time buy / sell / flip verdicts</p>
     </td>
     <td width="50%" valign="top">
-      <a href="https://warframe-app.digitalshopuy.com/comparison"><img src="app/public/img/screenshots/comparison.png" alt="Set vs Parts — cheaper as a set or by parts?"></a>
+      <a href="https://tennoledger.com/comparison"><img src="app/public/img/screenshots/comparison.png" alt="Set vs Parts — cheaper as a set or by parts?"></a>
       <p align="center"><strong>Set vs. Parts</strong> — cheaper assembled, or part-by-part?</p>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <a href="https://warframe-app.digitalshopuy.com/relics-value"><img src="app/public/img/screenshots/relics-value.png" alt="Relic Value — crack it or cash it?"></a>
+      <a href="https://tennoledger.com/relics-value"><img src="app/public/img/screenshots/relics-value.png" alt="Relic Value — crack it or cash it?"></a>
       <p align="center"><strong>Relic Value</strong> — crack it, or sell it?</p>
     </td>
     <td width="50%" valign="top">
-      <a href="https://warframe-app.digitalshopuy.com/ducats"><img src="app/public/img/screenshots/ducats.png" alt="Ducat Efficiency — most ducats per platinum"></a>
+      <a href="https://tennoledger.com/ducats"><img src="app/public/img/screenshots/ducats.png" alt="Ducat Efficiency — most ducats per platinum"></a>
       <p align="center"><strong>Ducat Efficiency</strong> — most ducats per platinum for Baro</p>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <a href="https://warframe-app.digitalshopuy.com/flip"><img src="app/public/img/screenshots/flip.png" alt="Flip Finder — realistic margins that actually clear"></a>
+      <a href="https://tennoledger.com/flip"><img src="app/public/img/screenshots/flip.png" alt="Flip Finder — realistic margins that actually clear"></a>
       <p align="center"><strong>Flip Finder</strong> — realistic margins that actually clear</p>
     </td>
     <td width="50%" valign="top">
-      <a href="https://warframe-app.digitalshopuy.com/vaulted"><img src="app/public/img/screenshots/vaulted.png" alt="Vaulted — every vaulted item ranked by value"></a>
+      <a href="https://tennoledger.com/vaulted"><img src="app/public/img/screenshots/vaulted.png" alt="Vaulted — every vaulted item ranked by value"></a>
       <p align="center"><strong>Vaulted</strong> — vaulted primes ranked by what they're worth</p>
     </td>
   </tr>
 </table>
 
 <div align="center">
-  <img src="app/public/img/screenshot-narrow.png" alt="Warframe Market Analytics on mobile" width="300">
+  <img src="app/public/img/screenshot-narrow.png" alt="Tenno Ledger on mobile" width="300">
   <br>
   <em>Runs anywhere — it's an installable PWA, so it works like a native app on your phone.</em>
 </div>
@@ -123,7 +123,7 @@ Because this tool is built for the community, here's the full, honest picture of
 - Every number is an **estimate from public order books.** Markets move constantly — always confirm the live listing on Warframe.market before you trade.
 
 ### Your privacy
-The full text is on the site: [**Privacy**](https://warframe-app.digitalshopuy.com/privacy). In short:
+The full text is on the site: [**Privacy**](https://tennoledger.com/privacy). In short:
 - **No account needed.** Your portfolio, alerts and settings live in your own browser (`localStorage`).
 - **If you sign in**, those lists are copied to our database so that your devices share them. You can export or delete everything from the account page.
 - **Alert channels** (email, Discord, Telegram, webhook, RSS, browser push) send only what you turn on.
@@ -200,7 +200,7 @@ warframe/
 
 ## ◈ Quick start
 
-Prefer not to run anything? **Just use the [live app](https://warframe-app.digitalshopuy.com).** To run it yourself:
+Prefer not to run anything? **Just use the [live app](https://tennoledger.com).** To run it yourself:
 
 ```bash
 # 1. Clone
@@ -334,14 +334,14 @@ npm run sync_drops      # relic drop tables
 ### Public API, MCP server and Claude skill
 
 The supported way to read our analytics from outside. Everything is described on the
-[**developers page**](https://warframe-app.digitalshopuy.com/developers); a key is free with an account, and a few reads work without one.
+[**developers page**](https://tennoledger.com/developers); a key is free with an account, and a few reads work without one.
 
 | What | Where |
 |------|-------|
 | REST | `https://warframe.digitalshopuy.com/v1`, described by [`/v1/openapi.json`](https://warframe.digitalshopuy.com/v1/openapi.json) |
 | MCP server | `https://warframe.digitalshopuy.com/mcp` (Streamable HTTP) |
-| Claude Code plugin | `/plugin install warframe-market --marketplace eduair94/warframe` |
-| Agent Skill | [`skills/warframe-market`](skills/warframe-market): `npx skills add eduair94/warframe`, or the [zip](https://github.com/eduair94/warframe/releases/download/skill/warframe-market-skill.zip) |
+| Claude Code plugin | `/plugin install tenno-ledger --marketplace eduair94/warframe` |
+| Agent Skill | [`skills/tenno-ledger`](skills/tenno-ledger): `npx skills add eduair94/warframe`, or the [zip](https://github.com/eduair94/warframe/releases/download/skill/tenno-ledger-skill.zip) |
 
 ### Internal endpoints
 
@@ -460,12 +460,12 @@ The best free way to help: ⭐ **star the repo**, report bugs, and share it with
 - **Data:** public [Warframe.market API](https://warframe.market/api_docs) & community drop tables.
 - **Built with:** [Nuxt](https://nuxt.com) · [Vuetify](https://vuetifyjs.com) · [Express](https://expressjs.com) · [MongoDB](https://www.mongodb.com) · [Socket.IO](https://socket.io).
 
-> **Disclaimer:** Warframe Market Analytics is an independent, community-made fan project. It is **not affiliated with, endorsed by, or operated by Digital Extremes or Warframe.market.** *Warframe* and all related content are trademarks of Digital Extremes Ltd. All market figures are estimates from public data — always verify live listings before trading.
+> **Disclaimer:** Tenno Ledger is an independent, community-made fan project. It is **not affiliated with, endorsed by, or operated by Digital Extremes or Warframe.market.** *Warframe* and all related content are trademarks of Digital Extremes Ltd. All market figures are estimates from public data — always verify live listings before trading.
 
 <div align="center">
 
 **◈ Made by the community, for the Tenno. ◈**
 
-[Live app](https://warframe-app.digitalshopuy.com) · [Report a bug](https://github.com/eduair94/warframe/issues) · [Contribute](CONTRIBUTING.md)
+[Live app](https://tennoledger.com) · [Report a bug](https://github.com/eduair94/warframe/issues) · [Contribute](CONTRIBUTING.md)
 
 </div>

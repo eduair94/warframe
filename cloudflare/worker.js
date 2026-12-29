@@ -3,7 +3,7 @@
  *
  * Route it at BOTH hostnames:
  *   warframe.digitalshopuy.com/*        (API, JSON)
- *   warframe-app.digitalshopuy.com/*    (Nuxt SSR frontend, HTML + /_nuxt assets)
+ *   tennoledger.com/*                   (Nuxt SSR frontend, HTML + /_nuxt assets)
  *
  * See docs/runbook-outage.md for the deploy steps and the incident that drove
  * this file's current shape.
@@ -137,7 +137,7 @@ function offlineResponse(request) {
       JSON.stringify({
         error: "origin_unavailable",
         message:
-          "The Warframe Market Analytics origin is temporarily unreachable. Cached data has expired. Retrying shortly.",
+          "The Tenno Ledger origin is temporarily unreachable. Cached data has expired. Retrying shortly.",
       }),
       {
         status: 503,

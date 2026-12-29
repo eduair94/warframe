@@ -3578,7 +3578,7 @@
   "warframe-market-analytics": {
     "slug": "warframe-market-analytics",
     "oneLiner": "Eine kostenlose Analyse-Ebene auf Basis von Warframe.market — Live-Prime-Preise, Set-vs-Einzelteile, Ducat- & Relic-Wert, Riven-Preise, Flip-Signale und Vaulted-Tracking, in 13 Sprachen.",
-    "overview": "Warframe Market Analytics (diese Website) ist eine kostenlose Open-Source-Web-App, die Live-Bestelldaten von Warframe.market in Entscheidungen umwandelt. Anstatt einzelne Angebote manuell zu prüfen, bewertet und berechnet sie: ob ein Prime-Set zusammengebaut oder in Einzelteilen günstiger ist, die erwartete Platinum-Auszahlung jedes Relics, die besten Ducat-pro-Platinum-Teile, den fairen Wert von Rivens, die größten liquiden Flip-Spannen, Vaulted-Preistrends und einen Live-Bestell-Feed mit Urteilen, ob es sich lohnt. Gegenstandsnamen und die gesamte Benutzeroberfläche sind in 13 Sprachen lokalisiert.",
+    "overview": "Tenno Ledger (diese Website) ist eine kostenlose Open-Source-Web-App, die Live-Bestelldaten von Warframe.market in Entscheidungen umwandelt. Anstatt einzelne Angebote manuell zu prüfen, bewertet und berechnet sie: ob ein Prime-Set zusammengebaut oder in Einzelteilen günstiger ist, die erwartete Platinum-Auszahlung jedes Relics, die besten Ducat-pro-Platinum-Teile, den fairen Wert von Rivens, die größten liquiden Flip-Spannen, Vaulted-Preistrends und einen Live-Bestell-Feed mit Urteilen, ob es sich lohnt. Gegenstandsnamen und die gesamte Benutzeroberfläche sind in 13 Sprachen lokalisiert.",
     "keyFeatures": [
       "Live-Preise für Prime/Einzelteile mit Set-vs-Einzelteile-Vergleich",
       "Relic-Wert (öffnen vs. verkaufen) + EV-Rankings für das Relic-Farmen",

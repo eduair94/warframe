@@ -1,8 +1,8 @@
 name: Agent Skill
 
-# Tries skills/warframe-market against the live API after each deploy, then publishes it as a zip on the fixed `skill`
+# Tries skills/tenno-ledger against the live API after each deploy, then publishes it as a zip on the fixed `skill`
 # release, so that this link never changes:
-# https://github.com/eduair94/warframe/releases/download/skill/warframe-market-skill.zip
+# https://github.com/eduair94/warframe/releases/download/skill/tenno-ledger-skill.zip
 on:
   workflow_run:
     workflows: ["CI / Deploy"]
@@ -28,19 +28,19 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
       - name: Commands without a key against the live API
-        working-directory: skills/warframe-market
+        working-directory: skills/tenno-ledger
         run: |
-          skill() { python -I scripts/warframe_market.py "$@"; }
+          skill() { python -I scripts/tenno_ledger.py "$@"; }
           skill list
           skill help list_relics | grep -q refinement
           skill search q="ash prime" | grep -q '"slug": "ash_prime_set"'
           skill get_item slug=ash_prime_set | python -c "import json,sys; assert json.load(sys.stdin)['slug'] == 'ash_prime_set'"
       - name: A command that needs a key says so
-        working-directory: skills/warframe-market
+        working-directory: skills/tenno-ledger
         run: |
-          code=0; python -I scripts/warframe_market.py list_sets > out.json || code=$?
+          code=0; python -I scripts/tenno_ledger.py list_sets > out.json || code=$?
           test "$code" = 2
-          python -c "import json; assert 'WARFRAME_MARKET_API_KEY' in json.load(open('out.json'))['error']"
+          python -c "import json; assert 'TENNO_LEDGER_API_KEY' in json.load(open('out.json'))['error']"
 
   release:
     name: Publish zip
@@ -51,12 +51,12 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v4
-      - name: Build warframe-market-skill.zip
-        run: cd skills && zip -r -X ../warframe-market-skill.zip warframe-market
+      - name: Build tenno-ledger-skill.zip
+        run: cd skills && zip -r -X ../tenno-ledger-skill.zip tenno-ledger
       - name: Upload to the `skill` release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release view skill > /dev/null 2>&1 || gh release create skill --title "Agent Skill (always current)" --latest=false \
-            --notes "Agent Skill of Warframe Market Analytics. Upload warframe-market-skill.zip in Claude (Settings > Capabilities > Skills) or in any client that takes skill zips."
-          gh release upload skill warframe-market-skill.zip --clobber
+            --notes "Agent Skill of Tenno Ledger. Upload tenno-ledger-skill.zip in Claude (Settings > Capabilities > Skills) or in any client that takes skill zips."
+          gh release upload skill tenno-ledger-skill.zip --clobber
