@@ -35,7 +35,10 @@ export interface ChannelsDoc {
   rss?: { secret: string };
   /** What each alert was at the last pass, so one crossing tells once. */
   state: StoredAlert[];
-  /** Goes up with `state`. Part of the identity of an event: a pass that is repeated writes the same events. */
+  /**
+   * Goes up with `state`. Part of the identity of an event: a pass that is repeated writes the same events. It starts at
+   * the time the row is made, so a row that is deleted and made again does not repeat the numbers of its old events.
+   */
   rev: number;
 }
 
@@ -84,7 +87,7 @@ async function save(uid: string, change: Change, locale?: unknown): Promise<void
     { uid },
     {
       $set: { ...change, ...(typeof locale === "string" ? { locale: sanitizeLocale(locale) } : {}) },
-      $setOnInsert: { state: [], rev: 0, ...(typeof locale === "string" ? {} : { locale: "en" }) },
+      $setOnInsert: { state: [], rev: Date.now(), ...(typeof locale === "string" ? {} : { locale: "en" }) },
     },
     { upsert: true }
   );

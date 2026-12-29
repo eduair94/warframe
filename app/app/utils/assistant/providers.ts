@@ -92,7 +92,9 @@ export const budgetOf = (engine: ProviderId | 'puter'): Budget =>
 /** The reason, based on the status. Never the provider's words: they can repeat what someone wrote. */
 export function failureFrom(status: number, body: string): ChatFailure {
   const text = body.slice(0, 4_000).toLowerCase()
-  if (status === 402 || /insufficient_quota|insufficient credit|credit balance|billing/.test(text)) return new ChatFailure('credit', String(status))
+  // A free key over its limit for a minute reads "check your billing" too: that one only has to wait.
+  const waits = status === 413 || status === 429
+  if (status === 402 || /insufficient_quota|insufficient credit|credit balance/.test(text) || (!waits && text.includes('billing'))) return new ChatFailure('credit', String(status))
   if (status === 401 || status === 403 || (status === 400 && /api.?key/.test(text))) return new ChatFailure('key', String(status))
   // Groq answers 413 when the request alone already exceeds the per-minute quota.
   if (status === 413 || /context.?length|maximum context|too many tokens|prompt is too long/.test(text)) return new ChatFailure('long', String(status))

@@ -1,4 +1,4 @@
-import { createHmac } from "crypto";
+import { createHash, createHmac } from "crypto";
 import { takeDaily } from "../dailyCounter";
 import { escapeHtml, sendMail, supportAddress } from "../mailer";
 import { postToPublicUrl } from "../net/publicHost";
@@ -9,9 +9,12 @@ import type { AlertEvent, Outcome } from "./events";
 import { wordsFor } from "./messages";
 import { telegram } from "./telegram";
 
-/** Mails a day: for the whole site, and for one account. */
-export const MAILS_PER_DAY = 80;
+/** Mails a day: for the whole site (with the 15 of the feedback form, 80), and for one account. */
+export const MAILS_PER_DAY = 65;
 export const MAILS_PER_ACCOUNT = 5;
+
+/** The count outlives a deleted account for up to three days, so it does not carry its id. */
+const fingerprint = (uid: string): string => createHash("sha256").update(uid).digest("hex").slice(0, 24);
 
 export type Sent = Outcome & { gone?: boolean };
 export type AlertView = Pick<AlertEvent, "id" | "at" | "kind" | "slug" | "name" | "price" | "target" | "title" | "body" | "path">;
@@ -120,7 +123,7 @@ export function alertMail(doc: ChannelsDoc, events: AlertView[]) {
 
 /** One mail with every alert of the pass. */
 export async function sendAlertMail(doc: ChannelsDoc, events: AlertView[]): Promise<Sent> {
-  if (!(await takeDaily(`mail:${doc.uid}`, MAILS_PER_ACCOUNT)) || !(await takeDaily("mail:alerts", MAILS_PER_DAY)))
+  if (!(await takeDaily(`mail:${fingerprint(doc.uid)}`, MAILS_PER_ACCOUNT)) || !(await takeDaily("mail:alerts", MAILS_PER_DAY)))
     return { state: "skipped", error: "daily_limit" };
   try {
     await sendMail(alertMail(doc, events));

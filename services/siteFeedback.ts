@@ -18,6 +18,7 @@ interface FeedbackDoc extends FeedbackRecord {
   createdAt: Date;
 }
 
+/** With the ones of the alerts, 80 a day. */
 const MAILS_PER_DAY = 15;
 const PROBLEMS: Record<FeedbackError, string> = {
   kind: "Choose a suggestion or a bug.",
@@ -70,6 +71,11 @@ export class SiteFeedback {
     });
     void this.notify(doc).catch((error) => reportError(error, "feedback mail"));
     return { ok: true, ticketId: doc.ticketId };
+  }
+
+  /** For the deletion of an account. */
+  async removeAccount(uid: string): Promise<void> {
+    await collection<FeedbackDoc>(COLLECTIONS.FEEDBACK).deleteMany({ uid });
   }
 
   private async store(record: Omit<FeedbackDoc, "ticketId">): Promise<FeedbackDoc> {

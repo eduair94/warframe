@@ -40,10 +40,7 @@
 
     <p class="answer__meta">
       <CopyButton :value="answer.text" :label="t('assistant.copy')" />
-      <span>
-        <template v-if="families">{{ t('assistant.lookedIn', { places: families }) }}</template>
-        <template v-if="saved"> {{ t('assistant.readAt', { date: moment(answer.at) }) }}</template>
-      </span>
+      <span>{{ [families && t('assistant.lookedIn', { places: families }), saved && t('assistant.readAt', { date: moment(answer.at) })].filter(Boolean).join(' ') }}</span>
     </p>
 
     <ul v-if="canFollow && answer.followUps?.length" class="answer__next">

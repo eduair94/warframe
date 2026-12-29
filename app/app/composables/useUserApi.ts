@@ -26,6 +26,9 @@ export interface AccountUser {
   data: UserData
 }
 
+/** The sign-in check and the limit of the server answer with a text, without a code. */
+const CODE_OF_STATUS: Record<number, string> = { 401: 'unauthorized', 429: 'rate_limited', 503: 'unavailable' }
+
 /** Why the account API refused, as the code it answered (`services/publicApi/params.ts`), or `network`. */
 export class AccountError extends Error {
   constructor(readonly code: string) {
@@ -59,7 +62,7 @@ export function useUserApi() {
         retry: options.retry ?? 0,
       })
     } catch (e: any) {
-      throw new AccountError(e?.data?.error?.code || 'network')
+      throw new AccountError(e?.data?.error?.code || CODE_OF_STATUS[e?.status as number] || 'network')
     }
   }
 

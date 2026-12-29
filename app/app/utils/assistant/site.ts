@@ -28,7 +28,9 @@ export const withoutLocale = (path: string): string => path.replace(LOCALE_PREFI
 export function sitePath(link: string, sites: string[]): string {
   const site = sites.find(one => link === one || link.startsWith(`${one}/`))
   const path = site ? link.slice(site.length) || '/' : link
-  return /^\/(?![/\\])[^\s\\]*$/.test(path) ? withoutLocale(path) : ''
+  const clean = withoutLocale(path)
+  // Both: without its language, `/es//evil.com` is `//evil.com`.
+  return [path, clean].every(one => /^\/(?![/\\])[^\s\\]*$/.test(one)) ? clean : ''
 }
 
 /** Which part of the site each tool reads: the icon and the text of each step (`assistant.step.*`). First match wins. */

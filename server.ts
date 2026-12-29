@@ -272,16 +272,17 @@ async function main() {
     });
     const apiKeys = new ApiKeys();
     const alerts = new AlertDispatcher(() => pushAlerts.fetchPriceMap());
+    const feedback = new SiteFeedback();
     // Data-deletion request: drops everything stored for the account.
     server.postJsonAuth('me/delete', async (req: AuthedRequest): Promise<any> => {
         const { uid } = req.user;
-        await Promise.all([apiKeys.removeAll(uid), alerts.removeAccount(uid), removeAllChats(uid)]);
+        await Promise.all([apiKeys.removeAll(uid), alerts.removeAccount(uid), removeAllChats(uid), feedback.removeAccount(uid)]);
         await users.remove(uid);
         return { ok: true };
     });
 
     void ensureAccountIndexes();
-    mountAccountRoutes(server, { users, keys: apiKeys, alerts, feedback: new SiteFeedback() });
+    mountAccountRoutes(server, { users, keys: apiKeys, alerts, feedback });
     // `/v1` (REST), `/v1/openapi.json` and `/mcp`: what the site computes, for
     // programs and AI clients. Everything they offer is in services/publicApi/registry.ts.
     mountPublicApi(server.getApp(), {

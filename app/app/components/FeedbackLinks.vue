@@ -28,6 +28,8 @@ const { openFeedback } = useFeedback()
   align-items: center;
   gap: 5px;
   min-height: 32px;
+  border: 0;
+  background: none;
   color: var(--gold-ink);
   text-align: left;
 }

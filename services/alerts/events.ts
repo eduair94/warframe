@@ -73,15 +73,24 @@ export interface Claimed {
   delivery: Delivery;
 }
 
+/** Events sent in one pass, in total and for one account: the queue of one must not fill the pass of everybody. */
+const PER_PASS = 200;
+const PER_ACCOUNT = 50;
+
 /** The deliveries that are due, marked so that nobody else sends them. */
-export async function claimDue(now: Date, limit = 200): Promise<Claimed[]> {
+export async function claimDue(now: Date): Promise<Claimed[]> {
   const due = await alertEvents()
     .find({ deliveries: { $elemMatch: { state: "pending", nextAt: { $lte: now } } } })
     .sort({ at: 1 })
-    .limit(limit)
+    .limit(PER_PASS * 5)
     .toArray();
+  const taken = new Map<string, number>();
+  const turn = due.filter(({ uid }) => {
+    taken.set(uid, (taken.get(uid) ?? 0) + 1);
+    return taken.get(uid)! <= PER_ACCOUNT;
+  });
   const claimed: Claimed[] = [];
-  for (const event of due) {
+  for (const event of turn.slice(0, PER_PASS)) {
     for (const delivery of event.deliveries) {
       if (delivery.state !== "pending" || !delivery.nextAt || delivery.nextAt > now) continue;
       const { modifiedCount } = await alertEvents().updateOne(
@@ -109,11 +118,21 @@ export function afterTry(
   return { state: outcome.state, nextAt: null, error: outcome.error };
 }
 
-export async function settle({ event, delivery }: Claimed, outcome: Outcome, now: Date): Promise<void> {
+/** Writes what a try gave. Answers when the next one is, if there is one. */
+export async function settle({ event, delivery }: Claimed, outcome: Outcome, now: Date): Promise<Date | null> {
   const { state, nextAt, error } = afterTry(delivery, outcome, now);
   await alertEvents().updateOne(
     { id: event.id, "deliveries.channel": delivery.channel },
     { $set: { "deliveries.$.state": state, "deliveries.$.nextAt": nextAt, "deliveries.$.error": error } }
+  );
+  return nextAt;
+}
+
+/** Gives a claimed delivery back without having tried it. */
+export async function postpone({ event, delivery }: Claimed, nextAt: Date): Promise<void> {
+  await alertEvents().updateOne(
+    { id: event.id, "deliveries.channel": delivery.channel },
+    { $set: { "deliveries.$.nextAt": nextAt }, $inc: { "deliveries.$.tries": -1 } }
   );
 }
 

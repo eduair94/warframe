@@ -70,7 +70,8 @@ function collect(value: unknown, sites: string[], found: Map<string, ResultCard>
   for (const item of Object.values(value)) if (typeof item === 'object') collect(item, sites, found, depth + 1)
 }
 
-const DAY_VALUES = ['median', 'average', 'avg_price', 'lowestAsk']
+/** What the chart may call an average price. An asking price is something else. */
+const DAY_VALUES = ['median', 'average', 'avg_price']
 
 /** One price per day, when the answer brings it. */
 function seriesOf(value: unknown): { name: string, points: DayPoint[] } | undefined {

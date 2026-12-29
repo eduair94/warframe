@@ -96,7 +96,8 @@ watch(open, (isOpen) => {
   error.value = ''
   path.value = cleanPath(location.pathname)
   email.value ||= auth.profile?.email ?? ''
-  openedAt = Date.now()
+  // The time to fill it runs from the first word: a draft that is sent right after reopening is not a program's.
+  if (!openedAt || !message.value) openedAt = Date.now()
 }, { immediate: true })
 
 async function send() {

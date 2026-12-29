@@ -19,6 +19,8 @@ export default {
         claudeCode: "The plugin brings the skill and the connection. Leave the key empty to try it first.",
         claude: "On the web or desktop: Settings, Connectors, Add custom connector. Paste this address.",
         chatgpt: "Turn on developer mode in Settings, Apps. Create an app with this address and no authentication.",
+        codex: "Put your key in the TENNO_LEDGER_API_KEY variable, then run the first command.",
+        vscode: "Save this as .vscode/mcp.json in your project.",
         editors: "Add this to the MCP settings of the program.",
         keyInAddress: "A key inside an address can read, but never change your alerts. Without a key you have a few questions a day to try it.",
       },
@@ -70,6 +72,8 @@ export default {
         chatgpt: "Activa el modo desarrollador en Ajustes, Apps. Crea una app con esta dirección y sin autenticación.",
         editors: "Agrega esto a los ajustes de MCP del programa.",
         keyInAddress: "Una clave dentro de una dirección puede leer, pero nunca cambiar tus alertas. Sin clave tienes unas pocas preguntas por día para probar.",
+        codex: "Coloca tu clave en la variable TENNO_LEDGER_API_KEY y luego ejecuta el primer comando.",
+        vscode: "Guarda esto como .vscode/mcp.json en tu proyecto.",
       },
       rest: {
         title: "API REST",
@@ -119,6 +123,8 @@ export default {
         chatgpt: "Ative o modo de desenvolvedor em Configurações, Apps. Crie um app com este endereço e sem autenticação.",
         editors: "Adicione isto às configurações de MCP do programa.",
         keyInAddress: "Uma chave dentro de um endereço pode ler, mas nunca alterar seus alertas. Sem chave, você tem algumas perguntas por dia para testar.",
+        codex: "Insira sua chave na variável TENNO_LEDGER_API_KEY e execute o primeiro comando.",
+        vscode: "Salve como .vscode/mcp.json no seu projeto.",
       },
       rest: {
         title: "API REST",
@@ -168,6 +174,8 @@ export default {
         chatgpt: "Entwicklermodus in Einstellungen, Apps aktivieren. Erstelle eine App mit dieser Adresse und ohne Authentifizierung.",
         editors: "Füge dies zu den MCP-Einstellungen des Programms hinzu.",
         keyInAddress: "Ein Key in einer Adresse kann deine Alarme lesen, aber nie ändern. Ohne Key hast du ein paar Fragen pro Tag zum Testen.",
+        codex: "Trage deinen Key in die Variable TENNO_LEDGER_API_KEY ein und führe den ersten Befehl aus.",
+        vscode: "Speichere dies als .vscode/mcp.json in deinem Projekt.",
       },
       rest: {
         title: "REST-API",
@@ -217,6 +225,8 @@ export default {
         chatgpt: "Activez le mode développeur dans Paramètres, Applications. Créez une application avec cette adresse et sans authentification.",
         editors: "Ajoutez ceci aux paramètres MCP du programme.",
         keyInAddress: "Une clé dans une adresse peut lire, mais jamais modifier vos alertes. Sans clé, vous avez quelques questions par jour pour essayer.",
+        codex: "Placez votre clé dans la variable TENNO_LEDGER_API_KEY, puis exécutez la première commande.",
+        vscode: "Enregistrez ce fichier sous .vscode/mcp.json dans votre projet.",
       },
       rest: {
         title: "API REST",
@@ -266,6 +276,8 @@ export default {
         chatgpt: "Включите режим разработчика в меню Настройки, Приложения. Создайте приложение с этим адресом без аутентификации.",
         editors: "Добавьте это в настройки MCP программы.",
         keyInAddress: "Ключ в адресе позволяет читать, но не изменять оповещения. Без ключа доступно несколько пробных запросов в день.",
+        codex: "Вставьте ключ в переменную TENNO_LEDGER_API_KEY, затем выполните первую команду.",
+        vscode: "Сохраните это как .vscode/mcp.json в проекте.",
       },
       rest: {
         title: "REST API",
@@ -315,6 +327,8 @@ export default {
         chatgpt: "설정, 앱에서 개발자 모드를 켜세요. 인증 없이 이 주소로 앱을 만듭니다.",
         editors: "프로그램의 MCP 설정에 추가하세요.",
         keyInAddress: "주소에 포함된 키는 알림을 읽을 수만 있으며 변경할 수는 없습니다. 키가 없어도 매일 몇 차례 질문으로 사용해 볼 수 있습니다.",
+        codex: "TENNO_LEDGER_API_KEY 변수에 키를 입력하고 첫 번째 명령을 실행하세요.",
+        vscode: "프로젝트의 .vscode/mcp.json 파일로 저장하세요.",
       },
       rest: {
         title: "REST API",
@@ -364,6 +378,8 @@ export default {
         chatgpt: "「設定」>「アプリ」で開発者モードを有効化し、このアドレスを指定して認証なしでアプリを作成します。",
         editors: "プログラムのMCP設定にこれを追加します。",
         keyInAddress: "アドレスに含まれるキーはアラートの読み取りのみが可能で、変更はできません。キーがなくても1日に数回お試し利用が可能です。",
+        codex: "TENNO_LEDGER_API_KEY変数にキーを設定し、最初のコマンドを実行してください。",
+        vscode: "プロジェクト内に .vscode/mcp.json として保存してください。",
       },
       rest: {
         title: "REST API",
@@ -413,6 +429,8 @@ export default {
         chatgpt: "在“设置”的“应用”中开启开发者模式。使用此地址创建应用，无需身份验证。",
         editors: "将此配置添加到程序的 MCP 设置中。",
         keyInAddress: "地址中的密钥仅可读取，绝不能修改您的提醒。未配置密钥时，每天有少量提问额度可供试用。",
+        codex: "将密钥填入 TENNO_LEDGER_API_KEY 变量，然后运行第一条命令。",
+        vscode: "在项目中将其保存为 .vscode/mcp.json。",
       },
       rest: {
         title: "REST API",
@@ -462,6 +480,8 @@ export default {
         chatgpt: "在「設定」>「應用程式」中開啟開發者模式。以此位址建立不需身分驗證的應用程式。",
         editors: "將此加入程式的 MCP 設定中。",
         keyInAddress: "位址中的金鑰僅具讀取權限，絕無法修改你的提醒。未設定金鑰時，每天有數次提問額度可供體驗。",
+        codex: "將金鑰填入 TENNO_LEDGER_API_KEY 變數，接著執行第一個指令。",
+        vscode: "在專案中將此儲存為 .vscode/mcp.json。",
       },
       rest: {
         title: "REST API",
@@ -511,6 +531,8 @@ export default {
         chatgpt: "Włącz tryb dewelopera w Ustawienia, Aplikacje. Utwórz aplikację z tym adresem i bez uwierzytelniania.",
         editors: "Dodaj to do ustawień MCP programu.",
         keyInAddress: "Klucz w adresie pozwala na odczyt, ale nigdy nie zmieni Twoich alertów. Bez klucza masz kilka pytań dziennie na próbę.",
+        codex: "Wprowadź swój klucz do zmiennej TENNO_LEDGER_API_KEY, a następnie uruchom pierwsze polecenie.",
+        vscode: "Zapisz to jako .vscode/mcp.json w swoim projekcie.",
       },
       rest: {
         title: "REST API",
@@ -560,6 +582,8 @@ export default {
         chatgpt: "Attiva la modalità sviluppatore in Impostazioni, App. Crea un'app con questo indirizzo e senza autenticazione.",
         editors: "Aggiungi questo alle impostazioni MCP del programma.",
         keyInAddress: "Una chiave nell'indirizzo può leggere, ma non modificare mai i tuoi avvisi. Senza chiave hai a disposizione alcune domande al giorno per provare.",
+        codex: "Inserisci la tua chiave nella variabile TENNO_LEDGER_API_KEY, poi esegui il primo comando.",
+        vscode: "Salva come .vscode/mcp.json nel tuo progetto.",
       },
       rest: {
         title: "API REST",
@@ -609,6 +633,8 @@ export default {
         chatgpt: "Увімкніть режим розробника в Налаштування, Програми. Створіть застосунок із цією адресою без автентифікації.",
         editors: "Додайте це до налаштувань MCP вашої програми.",
         keyInAddress: "Ключ в адресі дає доступ лише на читання та не може змінити ваші сповіщення. Без ключа доступно кілька запитань на день для проби.",
+        codex: "Вставте свій ключ у змінну TENNO_LEDGER_API_KEY, потім виконайте першу команду.",
+        vscode: "Збережіть це як .vscode/mcp.json у своєму проєкті.",
       },
       rest: {
         title: "REST API",

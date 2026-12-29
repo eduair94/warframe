@@ -166,6 +166,45 @@ withMongo("with MongoDB", () => {
       expect((await readChannels("tenno")).channels.discord).toMatchObject({ active: true, failingSince: null });
     });
 
+    it("tells again after the last channel was removed and one was added", async () => {
+      prices.ash_prime_set.sell = 45;
+      await dispatcher.runOnce(at(0));
+      await removeChannel("tenno", "email");
+      await removeChannel("tenno", "discord");
+      expect(await channelDocs().countDocuments({})).toBe(0);
+      await setChannel(user, "discord", { url: DISCORD });
+      prices.ash_prime_set.sell = 60;
+      await dispatcher.runOnce(at(1));
+      sent.length = 0;
+      prices.ash_prime_set.sell = 45;
+      await dispatcher.runOnce(at(2));
+      expect(sent).toEqual(["discord:Ash Prime Set"]);
+    });
+
+    it("tries a target that fails once in a pass, and the rest of its alerts wait without losing a try", async () => {
+      await removeChannel("tenno", "email");
+      const store = new AccountStore("tenno");
+      for (const slug of ["braton_prime_set", "soma_prime_set"]) {
+        await store.setAlert({ ...alert(50), url_name: slug, item_name: slug });
+        prices[slug] = { sell: 45 };
+      }
+      prices.ash_prime_set.sell = 45;
+      answer = { state: "failed", error: "timeout" };
+      const start = new Date();
+      await dispatcher.runOnce(start);
+      expect(sent).toHaveLength(1);
+      const tries = (await recentEvents("tenno")).map(({ deliveries: [one] }) => [one.state, one.tries]);
+      expect(tries.sort()).toEqual([
+        ["pending", 0],
+        ["pending", 0],
+        ["pending", 1],
+      ]);
+      answer = { state: "sent" };
+      await dispatcher.runOnce(new Date(start.getTime() + 5 * 60_000));
+      expect(sent).toHaveLength(4);
+      expect((await recentEvents("tenno")).map(({ deliveries: [one] }) => one.state)).toEqual(["sent", "sent", "sent"]);
+    });
+
     it("writes one event when a pass is repeated after a crash", async () => {
       prices.ash_prime_set.sell = 45;
       const before = (await channelDocs().findOne({ uid: "tenno" })) as ChannelsDoc;
@@ -251,6 +290,22 @@ withMongo("with MongoDB", () => {
     const taken = await Promise.all(Array.from({ length: 12 }, () => takeDaily("mail", 5)));
     expect(taken.filter(Boolean)).toHaveLength(5);
     expect(await takeDaily("mail", 5, new Date(Date.now() + 24 * 60 * 60_000))).toBe(true);
+  });
+
+  it("refuses nobody while a day has room, also when several calls start it", async () => {
+    for (let day = 0; day < 40; day++) {
+      const now = new Date(Date.UTC(2027, 0, 1 + day));
+      expect(await Promise.all(Array.from({ length: 8 }, () => takeDaily("mail", 65, now)))).toEqual(Array(8).fill(true));
+    }
+  });
+
+  it("drops the feedback of an account that is deleted, and only that", async () => {
+    const feedback = new SiteFeedback();
+    const message = { kind: "bug", message: "The set page shows no price", path: "/", locale: "en", fillMs: 9000 };
+    await feedback.receive(message, "203.0.113.10", "tenno", "UA");
+    await feedback.receive(message, "203.0.113.10", null, "UA");
+    await feedback.removeAccount("tenno");
+    expect((await collection(COLLECTIONS.FEEDBACK).find({}).toArray()).map((row) => row.uid)).toEqual([null]);
   });
 
   it("stores feedback without the address of the visitor", async () => {

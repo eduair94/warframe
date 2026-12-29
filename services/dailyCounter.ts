@@ -7,16 +7,18 @@ import { collection, isDuplicateKey } from "./collection";
  */
 export async function takeDaily(name: string, limit: number, now = new Date()): Promise<boolean> {
   const _id = `${name}:${now.toISOString().slice(0, 10)}`;
+  const counters = collection<{ _id: string; used: number; expiresAt: Date }>(COLLECTIONS.COUNTERS);
+  const withRoom = { _id, used: { $lt: limit } };
   try {
-    await collection<{ _id: string; used: number; expiresAt: Date }>(COLLECTIONS.COUNTERS).updateOne(
-      { _id, used: { $lt: limit } },
+    await counters.updateOne(
+      withRoom,
       { $inc: { used: 1 }, $setOnInsert: { expiresAt: new Date(now.getTime() + 3 * 24 * 60 * 60_000) } },
       { upsert: true }
     );
     return true;
   } catch (error) {
-    // Full: the filter found no row with room, and the insert met the full one.
-    if (isDuplicateKey(error)) return false;
-    throw error;
+    if (!isDuplicateKey(error)) throw error;
+    // The insert met a row: a full one, or the one that another call made a moment ago. Without the insert it is clear.
+    return (await counters.updateOne(withRoom, { $inc: { used: 1 } })).matchedCount === 1;
   }
 }

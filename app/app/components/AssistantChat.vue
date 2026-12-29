@@ -558,6 +558,8 @@ function onDrop(event: DragEvent) {
 }
 
 .chat__box :deep(textarea) { resize: none; }
+/* Cut, not wrapped: a second line would be hidden under the edge of the box. */
+.chat__box :deep(textarea::placeholder) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 .chat__tools {
   display: flex;

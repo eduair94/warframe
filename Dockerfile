@@ -22,6 +22,8 @@ COPY package*.json ./
 RUN npm ci --omit=dev
 
 COPY --from=builder /app/dist ./dist
+# The written pages that the public API searches
+COPY --from=builder /app/data/site-pages.json ./data/site-pages.json
 
 # Create non-root user
 RUN addgroup -g 1001 -S nodejs

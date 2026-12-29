@@ -139,6 +139,17 @@ describe("REST", () => {
   });
 });
 
+describe("before any limit of an account", () => {
+  it("stops checking the keys of an address that only sends bad ones", async () => {
+    const from = (address: string, key: string) =>
+      fetch(`${base}/v1/status`, { headers: { "X-API-Key": key, "CF-Connecting-IP": address } }).then((answer) => answer.status);
+    const bad = await Promise.all(Array.from({ length: 120 }, () => from("203.0.113.77", "tenno_wrong")));
+    expect(new Set(bad)).toEqual(new Set([401]));
+    expect(await from("203.0.113.77", "tenno_wrong")).toBe(429);
+    expect(await from("203.0.113.78", READ)).toBe(200);
+  });
+});
+
 describe("MCP over HTTP", () => {
   it("lets a visitor try every read, and nothing of an account", async () => {
     const names = (

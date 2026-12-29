@@ -1,11 +1,12 @@
 /** The code that /developers shows. Pure, so a test runs the signature check against the one the API makes. */
 const KEY = 'YOUR_KEY'
 
-export type ConnectApp = 'claudeCode' | 'claude' | 'chatgpt' | 'editors'
+export type ConnectApp = 'claudeCode' | 'claude' | 'chatgpt' | 'codex' | 'vscode' | 'editors'
 
 /** How each AI app connects to the MCP server. The keys are texts of `developers.connect`. */
 export function connectSamples(api: string): { key: ConnectApp, name: string, code: string }[] {
   const mcp = `${api}/mcp`
+  const server = { 'tenno-ledger': { type: 'http', url: mcp, headers: { Authorization: `Bearer ${KEY}` } } }
   return [
     {
       key: 'claudeCode',
@@ -15,10 +16,13 @@ export function connectSamples(api: string): { key: ConnectApp, name: string, co
     { key: 'claude', name: 'Claude', code: `${mcp}?key=${KEY}` },
     { key: 'chatgpt', name: 'ChatGPT', code: `${mcp}?key=${KEY}` },
     {
-      key: 'editors',
-      name: 'Cursor, VS Code, Gemini CLI',
-      code: JSON.stringify({ mcpServers: { 'tenno-ledger': { type: 'http', url: mcp, headers: { Authorization: `Bearer ${KEY}` } } } }, null, 2),
+      key: 'codex',
+      name: 'Codex',
+      code: `codex mcp add tenno-ledger --url ${mcp} \\\n  --bearer-token-env-var TENNO_LEDGER_API_KEY\n\n# Skill, also for Gemini CLI, Cursor and Copilot:\nnpx skills add eduair94/warframe`,
     },
+    // The same server under two names: VS Code reads `servers`, the others `mcpServers`.
+    { key: 'vscode', name: 'VS Code', code: JSON.stringify({ servers: server }, null, 2) },
+    { key: 'editors', name: 'Cursor, Gemini CLI', code: JSON.stringify({ mcpServers: server }, null, 2) },
   ]
 }
 

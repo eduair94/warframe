@@ -3,6 +3,8 @@
 .ac-sec {
   padding: 26px 30px;
   border-bottom: 1px solid rgba(200, 168, 92, 0.16);
+  /* Links from other pages land here: the bar of the site is 64px. */
+  scroll-margin-top: 72px;
 }
 .ac-sec--last {
   border-bottom: none;

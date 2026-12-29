@@ -25,6 +25,10 @@ export async function ensureAccountIndexes(): Promise<void> {
       [{ uid: 1, imageId: 1 }, { unique: true }],
       [{ expiresAt: 1 }, goesAt],
     ]),
-    ensureIndexes(COLLECTIONS.FEEDBACK, [[{ ticketId: 1 }, { unique: true }], [{ status: 1, createdAt: -1 }]]),
+    ensureIndexes(COLLECTIONS.FEEDBACK, [
+      [{ ticketId: 1 }, { unique: true }],
+      [{ status: 1, createdAt: -1 }],
+      [{ uid: 1 }, { sparse: true }],
+    ]),
   ]);
 }

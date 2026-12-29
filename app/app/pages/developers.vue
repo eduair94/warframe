@@ -56,7 +56,7 @@
         </div>
 
         <div class="an-tablewrap dv-table">
-          <table class="an-table is-cards">
+          <table class="an-table">
             <thead>
               <tr>
                 <th class="col-name">{{ t('developers.rest.what') }}</th>
@@ -67,10 +67,10 @@
             </thead>
             <tbody>
               <tr v-for="read in reads" :key="read.name">
-                <td class="col-name" lang="en" :data-label="t('developers.rest.what')">{{ read.title }}</td>
-                <td data-label="REST"><code>{{ read.method }} {{ read.path }}</code></td>
-                <td data-label="MCP"><code>{{ read.name }}</code></td>
-                <td :data-label="t('developers.rest.key')">{{ t(read.open ? 'developers.rest.free' : 'developers.rest.needed') }}</td>
+                <td class="col-name" lang="en">{{ read.title }}</td>
+                <td><code>{{ read.method }} {{ read.path }}</code></td>
+                <td><code>{{ read.name }}</code></td>
+                <td>{{ t(read.open ? 'developers.rest.free' : 'developers.rest.needed') }}</td>
               </tr>
             </tbody>
           </table>
@@ -184,12 +184,44 @@ onMounted(() => {
 .dv-table {
   margin-top: 18px;
 }
+.dv-table table {
+  min-width: 0;
+}
+.dv-table :is(th, td) {
+  text-align: left;
+  white-space: normal;
+}
 .dv-table code {
   color: #7af0ea;
   font-size: 0.84rem;
   overflow-wrap: anywhere;
 }
+/* A phone reads four short facts better as a tile of three lines than as a table. */
 @media (max-width: 760px) {
+  .dv-table thead {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+  .dv-table tr {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 2px 12px;
+    padding: 10px 0;
+    border-top: 1px solid var(--line);
+  }
+  .dv-table td {
+    padding: 0;
+    border: 0;
+  }
+  .dv-table td:nth-child(2),
+  .dv-table td:nth-child(3) {
+    grid-column: 1 / -1;
+  }
+  .dv-table td:nth-child(4) {
+    grid-area: 1 / 2;
+    color: var(--ink-dim);
+    font-size: 0.78rem;
+  }
   .dv-halves {
     grid-template-columns: minmax(0, 1fr);
   }

@@ -11,7 +11,11 @@ const derived = (use: string): string => createHash("sha256").update(`${token()}
 
 const LINK_SECONDS = 15 * 60;
 const sign = (data: string): string => createHmac("sha256", derived("link")).update(data).digest("base64url").slice(0, 22);
-const same = (a: string, b: string): boolean => a.length === b.length && timingSafeEqual(Buffer.from(a), Buffer.from(b));
+/** Bytes, not characters: a letter outside ASCII has the same length as text and not as a buffer. */
+const same = (a: string, b: string): boolean => {
+  const [left, right] = [Buffer.from(a), Buffer.from(b)];
+  return left.length === right.length && timingSafeEqual(left, right);
+};
 
 /** Telegram takes up to 64 characters after `start=`, only letters, digits, `_` and `-`. */
 export function linkToken(uid: string, now = Date.now()): string {

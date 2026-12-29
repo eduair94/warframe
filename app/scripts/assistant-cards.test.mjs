@@ -169,7 +169,10 @@ test('three answers without an account, and then the sign-in', () => {
   assert.equal(trial.left(), 0)
   assert.equal(createTrial({ read: () => null, write: () => {} }).left(), FREE_QUESTIONS)
   for (const broken of ['x', '-4', '1.5', '']) assert.equal(createTrial({ read: () => broken, write: () => {} }).left(), FREE_QUESTIONS, broken)
-  assert.equal(createTrial({ read: () => '900', write: () => {} }).left(), 0)
+  const kept = (days, count = 3) => createTrial({ read: () => `${count} ${Date.now() - days * 86_400_000}`, write: () => {} }).left()
+  assert.equal(kept(179), 0)
+  assert.equal(kept(0, 900), 0)
+  assert.equal(kept(181), FREE_QUESTIONS, 'forgotten after 180 days, as /privacy says')
   // A browser that does not store still counts the visit.
   const forgetful = createTrial({ read: () => null, write: () => false })
   forgetful.spend()

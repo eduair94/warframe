@@ -106,7 +106,8 @@ const open = defineModel<boolean>({ default: false })
   min-width: 40px;
   min-height: 40px;
   margin: -8px -10px -8px 0;
-  background: transparent;
+  border: 0;
+  background: none;
   color: #8f95ab;
   flex: none;
 }

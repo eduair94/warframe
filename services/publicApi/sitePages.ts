@@ -15,8 +15,17 @@ export interface SitePage {
 /** A long guide comes in parts, cut between paragraphs. */
 export const PART_CHARS = 9_000;
 
+/** A page with its words, so a search does not read 400 KB of text again. */
+interface Indexed {
+  page: SitePage;
+  title: string;
+  body: string;
+}
+const spaced = (text: string) => ` ${words(text).join(" ")} `;
+
 export class SitePages {
   private pages: SitePage[] | null = null;
+  private index: Indexed[] | null = null;
 
   constructor(
     private readonly load: () => SitePage[] = () => JSON.parse(readFileSync(join(process.cwd(), "data", "site-pages.json"), "utf8"))
@@ -30,8 +39,9 @@ export class SitePages {
   search(q: string, limit: number) {
     const wanted = words(q);
     if (!wanted.length) throw badRequest('"q" needs at least one word.');
-    return this.all()
-      .map((page) => ({ page, score: this.score(page, wanted) }))
+    this.index ??= this.all().map((page) => ({ page, title: spaced(page.title), body: spaced(page.text) }));
+    return this.index
+      .map((one) => ({ page: one.page, score: this.score(one, wanted) }))
       .filter(({ score }) => score > 0)
       .sort((a, b) => b.score - a.score || a.page.path.localeCompare(b.page.path))
       .slice(0, limit)
@@ -45,9 +55,7 @@ export class SitePages {
   }
 
   /** Every word counts once in the title (heavily) and by how often it is in the text, with less for each repeat. */
-  private score(page: SitePage, wanted: string[]): number {
-    const title = ` ${words(page.title).join(" ")} `;
-    const body = ` ${words(page.text).join(" ")} `;
+  private score({ title, body }: Indexed, wanted: string[]): number {
     let score = 0;
     let found = 0;
     for (const word of wanted) {

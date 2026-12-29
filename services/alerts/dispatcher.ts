@@ -7,7 +7,7 @@ import { ApiError, badRequest, notFound } from "../publicApi/params";
 import { CallLimit } from "../publicApi/limits";
 import { findCrossings, mergeAlerts, type PriceMap } from "../pushEval";
 import { channelDocs, healthAfter, saveHealth, sendingTo, type ChannelsDoc, type SendingChannel } from "./channels";
-import { alertEvents, claimDue, eventFrom, settle, storeEvent, type Claimed } from "./events";
+import { alertEvents, claimDue, eventFrom, postpone, settle, storeEvent, type Claimed } from "./events";
 import { wordsFor } from "./messages";
 import { sendAlertMail, sendDiscord, sendTelegram, sendWebhook, type AlertView, type Sent } from "./senders";
 
@@ -15,13 +15,18 @@ import { sendAlertMail, sendDiscord, sendTelegram, sendWebhook, type AlertView, 
 const BATCH = 200;
 /** Accounts whose deliveries run at the same time: a slow webhook must not hold the others. */
 const PARALLEL = 8;
+/** What the targets of one account may take in a pass. What is left goes in the next one. */
+const ACCOUNT_MS = 30_000;
+/** After a failure, the other alerts for that target wait for its next try, but no longer than this. */
+const MAX_WAIT_MS = 30 * 60_000;
 
 /**
  * Compares the watchlist of every account that has a channel with the prices of now, and sends what crossed. Accounts
  * without a channel cost nothing. It runs in the API process, next to the browser push.
  */
 export class AlertDispatcher {
-  private running = false;
+  private detecting = false;
+  private delivering = false;
   private tests = new CallLimit(3, 20);
 
   constructor(private readonly prices: () => Promise<PriceMap | null>) {}
@@ -33,15 +38,22 @@ export class AlertDispatcher {
     setInterval(run, everyMs).unref();
   }
 
+  /** Neither half is joined by a second one of itself. Slow targets delay deliveries, never the look at the prices. */
   async runOnce(now = new Date()): Promise<void> {
-    // A pass that takes longer than the interval is not joined by a second one.
-    if (this.running) return;
-    this.running = true;
+    if (!this.detecting) {
+      this.detecting = true;
+      try {
+        await this.detect(now);
+      } finally {
+        this.detecting = false;
+      }
+    }
+    if (this.delivering) return;
+    this.delivering = true;
     try {
-      await this.detect(now);
       await this.deliver(now);
     } finally {
-      this.running = false;
+      this.delivering = false;
     }
   }
 
@@ -114,6 +126,9 @@ export class AlertDispatcher {
           : { state: "skipped", error: "channel_off" };
       for (const job of mails) await settle(job, outcome, new Date());
     }
+    const started = Date.now();
+    /** The targets that failed in this pass, and when to go on with them. */
+    const waiting = new Map<SendingChannel, Date>();
     for (const job of jobs) {
       const { channel } = job.delivery;
       if (channel === "email") continue;
@@ -121,10 +136,17 @@ export class AlertDispatcher {
         await settle(job, { state: "skipped", error: "channel_off" }, new Date());
         continue;
       }
+      const goOnAt = waiting.get(channel) ?? (Date.now() - started > ACCOUNT_MS ? new Date(Date.now() + 60_000) : null);
+      if (goOnAt) {
+        await postpone(job, goOnAt);
+        continue;
+      }
       const outcome = await send(doc, channel, job.event);
-      const health = healthAfter(doc[channel]!, outcome.state === "sent", !!outcome.gone, new Date());
+      const now = new Date();
+      const health = healthAfter(doc[channel]!, outcome.state === "sent", !!outcome.gone, now);
       Object.assign(doc[channel]!, health);
-      await settle(job, outcome, new Date());
+      const nextAt = await settle(job, outcome, now);
+      if (outcome.state !== "sent") waiting.set(channel, new Date(Math.min(nextAt?.getTime() ?? Infinity, now.getTime() + MAX_WAIT_MS)));
       await saveHealth(doc.uid, channel, health);
     }
   }

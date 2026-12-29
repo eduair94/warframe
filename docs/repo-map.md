@@ -206,7 +206,7 @@ One-shot data importers run via `npm run <name>` / cron. They populate Mongo.
 | --- | --- |
 | `app/i18n/messages/communityTools.ts` | 141 KB |
 | `app/i18n/messages/assistant.ts` | 137 KB |
-| `app/i18n/messages/account.ts` | 118 KB |
+| `app/i18n/messages/account.ts` | 120 KB |
 | `app/i18n/messages/endo.ts` | 114 KB |
 | `app/i18n/messages/foundry.ts` | 91 KB |
 | `app/i18n/messages/guidesChrome.ts` | 90 KB |
@@ -229,11 +229,11 @@ One-shot data importers run via `npm run <name>` / cron. They populate Mongo.
 | `app/i18n/messages/rivenValue.ts` | 44 KB |
 | `app/i18n/messages/vaultedWorth.ts` | 42 KB |
 | `app/i18n/messages/comparison.ts` | 41 KB |
+| `app/i18n/messages/developers.ts` | 38 KB |
 | `app/i18n/messages/circuit.ts` | 37 KB |
 | `app/i18n/messages/volatility.ts` | 37 KB |
 | `app/i18n/messages/starChart.ts` | 37 KB |
 | `app/i18n/messages/timing.ts` | 37 KB |
-| `app/i18n/messages/developers.ts` | 36 KB |
 | `app/i18n/messages/screener.ts` | 34 KB |
 | `app/i18n/messages/vaultSpikes.ts` | 33 KB |
 | `app/i18n/messages/movers.ts` | 33 KB |

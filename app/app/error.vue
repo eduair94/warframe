@@ -521,7 +521,9 @@ onMounted(() => finishLoading())
 
 .nf__report {
   min-height: 40px;
-  margin-top: 10px;
+  margin: 10px 0;
+  border: 0;
+  background: none;
   color: var(--gold-ink);
   font-family: var(--font-hud);
   text-decoration: underline;

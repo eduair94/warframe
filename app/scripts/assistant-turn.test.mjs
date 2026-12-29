@@ -150,6 +150,10 @@ test('each provider gets the shape it accepts, and never the key in the address'
   assert.equal(failureFrom(400, '{"error":{"message":"API key not valid"}}').code, 'key')
   assert.equal(failureFrom(429, 'rate limit').code, 'busy')
   assert.equal(failureFrom(429, '{"code":"insufficient_quota"}').code, 'credit')
+  // A free key over its limit for a minute: Groq and Gemini add a word about billing.
+  assert.equal(failureFrom(429, 'You exceeded your current quota, please check your plan and billing details').code, 'busy')
+  assert.equal(failureFrom(413, 'Request too large. Upgrade at https://console.groq.com/settings/billing').code, 'long')
+  assert.equal(failureFrom(400, 'Billing is not active for this project').code, 'credit')
   assert.equal(failureFrom(413, '').code, 'long')
   assert.equal(failureFrom(404, 'model').code, 'model')
   assert.equal(failureFrom(500, 'what somebody wrote').detail, '500')
