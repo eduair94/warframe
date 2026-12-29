@@ -165,6 +165,9 @@
           </div>
           <p v-if="authErrorText" class="ac-error">{{ authErrorText }}</p>
         </section>
+        <!-- `key`: another account starts with its own empty panels. -->
+        <AccountChannels v-if="signedIn" :key="`channels-${auth.profile?.uid}`" />
+        <AccountKeys v-if="signedIn" :key="`keys-${auth.profile?.uid}`" />
       </client-only>
 
       <!-- Data control — identical signed in or out. -->
@@ -261,32 +264,24 @@
     <client-only>
       <AuthDialog v-model="dialog" @signed-in="onDialogSignedIn" />
 
-      <!-- Destructive confirm — same voidglass shell as AuthDialog. -->
-      <v-dialog v-model="confirmOpen" :max-width="isMobile ? 340 : 460" content-class="ac-confirm-dialog">
-        <div class="ac-confirm">
-          <header class="ac-confirm__head">
-            <span class="ac-confirm__node" aria-hidden="true"></span>
-            <div class="ac-confirm__headtext">
-              <div class="ac-confirm__eyebrow">{{ t('account.confirm.eyebrow') }}</div>
-              <h2 class="ac-confirm__title">{{ t('account.confirm.title') }}</h2>
-            </div>
-            <button class="ac-confirm__close" :aria-label="t('account.confirm.close')" @click="confirmOpen = false">
-              <v-icon>mdi-close</v-icon>
-            </button>
-          </header>
-          <div class="ac-confirm__body">
-            <p class="ac-confirm__lede">{{ t('account.confirm.body') }}</p>
-            <p class="ac-confirm__warn">{{ t('account.confirm.warn') }}</p>
-          </div>
-          <footer class="ac-confirm__foot">
-            <button class="ac-btn ac-btn--ghost" @click="confirmOpen = false">{{ t('account.confirm.cancel') }}</button>
-            <button class="ac-btn ac-btn--danger" :disabled="deleting" @click="onDelete">
-              <v-progress-circular v-if="deleting" indeterminate size="16" width="2" />
-              <span v-else>{{ t('account.confirm.confirmBtn') }}</span>
-            </button>
-          </footer>
-        </div>
-      </v-dialog>
+      <!-- Destructive confirm -->
+      <VoidDialog
+        v-model="confirmOpen"
+        tone="danger"
+        :title="t('account.confirm.title')"
+        :eyebrow="t('account.confirm.eyebrow')"
+        :close-label="t('account.confirm.close')"
+      >
+        <p class="ac-confirm__lede">{{ t('account.confirm.body') }}</p>
+        <p class="ac-confirm__warn">{{ t('account.confirm.warn') }}</p>
+        <template #actions>
+          <button class="ac-btn ac-btn--ghost" @click="confirmOpen = false">{{ t('account.confirm.cancel') }}</button>
+          <button class="ac-btn ac-btn--danger" :disabled="deleting" @click="onDelete">
+            <v-progress-circular v-if="deleting" indeterminate size="16" width="2" />
+            <span v-else>{{ t('account.confirm.confirmBtn') }}</span>
+          </button>
+        </template>
+      </VoidDialog>
 
       <v-snackbar v-model="toastOpen" :timeout="4000" color="#12142a" class="ac-toast">
         {{ toastText }}
@@ -325,8 +320,6 @@ if (!(dayjs as any).__wfRelativeTime) {
 const { t } = useI18n()
 const localePath = useLocalePath()
 const { trackAction, trackDialog } = useAnalytics()
-const { mobile } = useDisplay()
-const isMobile = computed(() => mobile.value)
 
 const auth = useAuthStore()
 const ud = useUserData()
@@ -601,32 +594,8 @@ onMounted(async () => {
 })
 </script>
 
+<style scoped src="~/assets/account-panels.css"></style>
 <style scoped>
-/* ---- Sections ---------------------------------------------------------- */
-.ac-sec {
-  padding: 26px 30px;
-  border-bottom: 1px solid rgba(200, 168, 92, 0.16);
-}
-.ac-sec--last {
-  border-bottom: none;
-  padding-bottom: 32px;
-}
-.ac-sec__title {
-  font-family: 'Cinzel', serif;
-  font-size: 1.18rem;
-  font-weight: 700;
-  color: #e7cf95;
-  margin: 0 0 8px;
-}
-.ac-sec__lede {
-  font-family: 'Rajdhani', sans-serif;
-  color: #868ca6;
-  font-size: 0.92rem;
-  line-height: 1.55;
-  margin: 0 0 18px;
-  max-width: 74ch;
-}
-
 /* ---- Identity card (hero right) ---------------------------------------- */
 .ac-id {
   text-align: left;
@@ -677,106 +646,6 @@ onMounted(async () => {
   color: #d98a8a;
 }
 
-/* ---- Block grids ------------------------------------------------------- */
-.ac-blocks {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 14px;
-}
-.ac-blocks--two {
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  margin-bottom: 6px;
-}
-.ac-block__body {
-  font-family: 'Rajdhani', sans-serif;
-  color: #b6bcd0;
-  font-size: 0.88rem;
-  line-height: 1.5;
-  margin: 0 0 12px;
-}
-.ac-blockcta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 12px;
-}
-.an-block--danger {
-  border-color: rgba(217, 138, 138, 0.32);
-}
-.an-block__lbl--danger {
-  color: #d98a8a;
-}
-.ac-wrap {
-  word-break: break-all;
-  text-align: right;
-}
-
-/* ---- Buttons ----------------------------------------------------------- */
-.ac-cta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 20px;
-}
-.ac-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 9px;
-  min-height: 42px;
-  padding: 0 18px;
-  font-family: 'Rajdhani', sans-serif;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  font-size: 0.86rem;
-  cursor: pointer;
-  border: 1px solid transparent;
-  clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
-  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
-}
-.ac-btn:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-.ac-btn--gold {
-  background: #c8a85c;
-  color: #17130a;
-}
-.ac-btn--gold:hover:not(:disabled) {
-  background: #e7cf95;
-}
-.ac-btn--google {
-  background: #ffffff;
-  color: #1f1f2f;
-}
-.ac-btn--google:hover:not(:disabled) {
-  background: #e9edf5;
-}
-.ac-glogo {
-  width: 18px;
-  height: 18px;
-  flex: none;
-}
-.ac-btn--ghost {
-  background: transparent;
-  border-color: rgba(200, 168, 92, 0.4);
-  color: #c8a85c;
-}
-.ac-btn--ghost:hover:not(:disabled) {
-  background: rgba(200, 168, 92, 0.14);
-  color: #e7cf95;
-}
-.ac-btn--danger {
-  background: transparent;
-  border-color: rgba(217, 138, 138, 0.5);
-  color: #d98a8a;
-}
-.ac-btn--danger:hover:not(:disabled) {
-  background: rgba(217, 138, 138, 0.16);
-  color: #f0b6b6;
-}
-
 /* Hidden file input — the styled button owns the interaction. */
 .ac-file {
   position: absolute;
@@ -784,51 +653,6 @@ onMounted(async () => {
   height: 1px;
   opacity: 0;
   pointer-events: none;
-}
-
-/* ---- Notices ----------------------------------------------------------- */
-.ac-note {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-top: 20px;
-  padding: 14px 16px;
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.07);
-  clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
-  color: #9aa0b8;
-  font-family: 'Rajdhani', sans-serif;
-  font-size: 0.92rem;
-  line-height: 1.5;
-}
-.ac-notice {
-  font-family: 'Rajdhani', sans-serif;
-  font-size: 0.88rem;
-  letter-spacing: 0.02em;
-  margin: 16px 0 0;
-}
-.ac-notice.is-ok {
-  color: #35d6d0;
-}
-.ac-notice.is-bad,
-.ac-error {
-  color: #d98a8a;
-}
-.ac-error {
-  font-family: 'Rajdhani', sans-serif;
-  font-size: 0.88rem;
-  margin: 14px 0 0;
-}
-.ac-link {
-  font-family: 'Rajdhani', sans-serif;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  color: #4fb3bf !important;
-  text-decoration: none;
-  white-space: nowrap;
-}
-.ac-link:hover {
-  color: #e7cf95 !important;
 }
 
 /* ---- Preferences ------------------------------------------------------- */
@@ -896,59 +720,7 @@ onMounted(async () => {
   margin: 0;
 }
 
-/* ---- Delete confirm — same voidglass shell as AuthDialog --------------- */
-.ac-confirm {
-  background: linear-gradient(180deg, #14162a 0%, #0c0d18 100%);
-  border: 1px solid rgba(217, 138, 138, 0.34);
-  clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px);
-  color: #eef1f8;
-  display: flex;
-  flex-direction: column;
-}
-.ac-confirm__head {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 18px 20px 14px;
-  border-bottom: 1px solid rgba(217, 138, 138, 0.24);
-}
-.ac-confirm__node {
-  width: 11px;
-  height: 11px;
-  background: #d98a8a;
-  transform: rotate(45deg);
-  box-shadow: 0 0 12px rgba(217, 138, 138, 0.7);
-  flex: none;
-}
-.ac-confirm__headtext {
-  flex: 1;
-  min-width: 0;
-}
-.ac-confirm__eyebrow {
-  font-family: 'Rajdhani', sans-serif;
-  text-transform: uppercase;
-  letter-spacing: 0.2em;
-  font-size: 0.64rem;
-  color: #d98a8a;
-}
-.ac-confirm__title {
-  font-family: 'Cinzel', serif;
-  font-size: 1.2rem;
-  color: #e7cf95;
-  line-height: 1.15;
-  margin: 0;
-}
-.ac-confirm__close {
-  background: transparent;
-  color: #868ca6;
-  flex: none;
-}
-.ac-confirm__close:hover {
-  color: #e7cf95;
-}
-.ac-confirm__body {
-  padding: 18px 20px 4px;
-}
+/* ---- Delete confirm */
 .ac-confirm__lede {
   color: #c3c8dc;
   font-size: 0.9rem;
@@ -962,13 +734,7 @@ onMounted(async () => {
   line-height: 1.5;
   margin: 0;
 }
-.ac-confirm__foot {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: 10px;
-  padding: 18px 20px;
-}
+
 .ac-toast :deep(.v-snackbar__wrapper) {
   border: 1px solid rgba(200, 168, 92, 0.32);
   border-radius: 0;
@@ -977,14 +743,8 @@ onMounted(async () => {
 }
 
 @media (max-width: 600px) {
-  .ac-sec {
-    padding: 22px 18px;
-  }
   .ac-id {
     min-width: 0;
-  }
-  .ac-btn {
-    flex: 1 1 100%;
   }
 }
 </style>

@@ -14,6 +14,7 @@ async function render(messages, statusCode) {
     // vue-i18n's contract: a key with no message comes back as the key.
     useI18n: () => ({ t: (key, params = {}) => (lookup(messages, key) ?? key).replace('{code}', params.code) }),
     useLocalePath: () => path => path, clearError: () => {}, useHead: input => { head = input },
+    useFeedback: () => ({ used: vue.ref(false), openFeedback: () => {} }),
   })
   const html = await renderToString(vue.createSSRApp(page, { error: { statusCode } }))
   return { html, title: head.title.value }

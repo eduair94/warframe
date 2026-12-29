@@ -27,7 +27,7 @@ Warframe.market is great for looking up **one** item at a time. This project fli
 
 > *Which prime sets are cheaper bought as parts? Which relics are worth cracking right now? What's my riven actually worth? What's a good flip this minute?*
 
-It's an **independent, open-source fan project.** Everything it shows is derived from public market data. There is no account system, no ads, and no tracking — the code is right here for you to read, run, or self-host. See [**Transparency & Trust**](#-transparency--trust) for exactly how it sources data and handles privacy.
+It's an **independent, open-source fan project.** Everything it shows is derived from public market data. Every tool works without an account; signing in (free) adds sync between devices, alert channels and an API key. The code is right here for you to read, run, or self-host. See [**Transparency & Trust**](#-transparency--trust) for exactly how it sources data and handles privacy.
 
 **Live app → [tennoledger.com](https://tennoledger.com)**
 
@@ -123,10 +123,12 @@ Because this tool is built for the community, here's the full, honest picture of
 - Every number is an **estimate from public order books.** Markets move constantly — always confirm the live listing on Warframe.market before you trade.
 
 ### Your privacy
-- **No account. No login. No email required.** You never hand us any credentials.
-- **No ad networks, no third-party analytics selling your data.**
-- Your **portfolio, alerts, and settings live in your own browser** (`localStorage`) — they're never uploaded to a server, and they don't sync across devices for exactly that reason.
-- Price alerts fire as **local browser notifications** while a tab is open. There's no push server watching your account.
+The full text is on the site: [**Privacy**](https://tennoledger.com/privacy). In short:
+- **No account needed.** Your portfolio, alerts and settings live in your own browser (`localStorage`).
+- **If you sign in**, those lists are copied to our database so that your devices share them. You can export or delete everything from the account page.
+- **Alert channels** (email, Discord, Telegram, webhook, RSS, browser push) send only what you turn on.
+- **The AI chat** talks from your browser to the model you connect. We do not pay for it, and we never see your key.
+- The site measures its use with Google Analytics, Microsoft Clarity and Sentry; the privacy page says how to avoid it.
 
 ### How we use the Warframe.market API
 We follow [Warframe.market's rules for third-party tools](https://docs.warframe.market/docs/rules/overview/):
@@ -329,7 +331,21 @@ npm run sync_drops      # relic drop tables
 
 ## ◈ API reference
 
-The backend exposes a read-only JSON API (base path served from the API host). Responses are cached via Redis + edge.
+### Public API, MCP server and Claude skill
+
+The supported way to read our analytics from outside. Everything is described on the
+[**developers page**](https://tennoledger.com/developers); a key is free with an account, and a few reads work without one.
+
+| What | Where |
+|------|-------|
+| REST | `https://warframe.digitalshopuy.com/v1`, described by [`/v1/openapi.json`](https://warframe.digitalshopuy.com/v1/openapi.json) |
+| MCP server | `https://warframe.digitalshopuy.com/mcp` (Streamable HTTP) |
+| Claude Code plugin | `/plugin install tenno-ledger --marketplace eduair94/warframe` |
+| Agent Skill | [`skills/tenno-ledger`](skills/tenno-ledger): `npx skills add eduair94/warframe`, or the [zip](https://github.com/eduair94/warframe/releases/download/skill/tenno-ledger-skill.zip) |
+
+### Internal endpoints
+
+These serve the site's own pages and change with them. Responses are cached via Redis + edge.
 
 | Method | Endpoint | Description |
 |--------|----------|-------------|

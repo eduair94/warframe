@@ -14,7 +14,7 @@
  * otherwise a background "tell me when it drops below X" would fire only once
  * ever. `mergeAlerts` additionally re-arms when the user changes a threshold.
  */
-import { buildPushMessage } from './pushMessages'
+import { buildPushMessage, type PushKind } from './pushMessages'
 import { sanitizeLocale } from './userValidate'
 
 export const NEAR_ATL_PCT = 3
@@ -70,30 +70,36 @@ function pushDestination(alert: StoredAlert, prefix: string): string {
   return `${prefix || '/'}?${new URLSearchParams({ q: alert.item_name })}`
 }
 
+/** One alert that just became true. */
+export interface Crossing {
+  kind: PushKind
+  alert: StoredAlert
+  /** sell price now (below/above) */
+  price: number | null
+  /** the person's threshold (below/above) */
+  target: number | null
+  /** the all-time-low price, if known (atl) */
+  atl: number | null
+}
+
 /**
- * Evaluate one subscription's alerts against the latest prices. Returns the
- * notifications to send plus the updated alert state. Does not mutate `alerts`.
+ * Compares alerts with the latest prices: which ones became true, and their updated state. The browser push and the
+ * account channels (services/alerts) both use this. Does not mutate `alerts`.
  */
-export function evaluateSubscription(alerts: StoredAlert[], priceMap: PriceMap, locale = 'en'): EvalResult {
-  // Nuxt prefixes every language except English. Accept region codes like
-  // pt-BR while retaining the two distinct Chinese scripts (zh-hans/zh-hant).
-  const language = sanitizeLocale((locale || 'en').replace(/-[a-z]{2}$/i, ''))
-  const prefix = language === 'en' ? '' : `/${language}`
+export function findCrossings(alerts: StoredAlert[], priceMap: PriceMap): { crossings: Crossing[]; changed: boolean; alerts: StoredAlert[] } {
   const next = alerts.map((a) => ({ ...a }))
-  const pushes: PushPayload[] = []
+  const crossings: Crossing[] = []
   let changed = false
 
   for (const a of next) {
     const p = priceMap[a.url_name]
     if (!p) continue
-    const url = pushDestination(a, prefix)
     const sell = typeof p.sell === 'number' ? p.sell : null
 
     // --- below ---
     if (a.below != null && sell != null) {
       if (sell <= a.below && !a.notifiedBelow) {
-        const m = buildPushMessage('below', { item: a.item_name, price: sell, target: a.below }, language)
-        pushes.push({ ...m, url, tag: `${a.url_name}-below` })
+        crossings.push({ kind: 'below', alert: a, price: sell, target: a.below, atl: null })
         a.notifiedBelow = true
         changed = true
       } else if (sell > a.below && a.notifiedBelow) {
@@ -105,8 +111,7 @@ export function evaluateSubscription(alerts: StoredAlert[], priceMap: PriceMap, 
     // --- above ---
     if (a.above != null && sell != null) {
       if (sell >= a.above && !a.notifiedAbove) {
-        const m = buildPushMessage('above', { item: a.item_name, price: sell, target: a.above }, language)
-        pushes.push({ ...m, url, tag: `${a.url_name}-above` })
+        crossings.push({ kind: 'above', alert: a, price: sell, target: a.above, atl: null })
         a.notifiedAbove = true
         changed = true
       } else if (sell < a.above && a.notifiedAbove) {
@@ -118,8 +123,7 @@ export function evaluateSubscription(alerts: StoredAlert[], priceMap: PriceMap, 
     // --- all-time low ---
     if (a.atl && typeof p.pctFromAtl === 'number') {
       if (p.pctFromAtl <= NEAR_ATL_PCT && !a.notifiedAtl) {
-        const m = buildPushMessage('atl', { item: a.item_name, atl: typeof p.atl === 'number' ? Math.round(p.atl) : null }, language)
-        pushes.push({ ...m, url, tag: `${a.url_name}-atl` })
+        crossings.push({ kind: 'atl', alert: a, price: sell, target: null, atl: typeof p.atl === 'number' ? Math.round(p.atl) : null })
         a.notifiedAtl = true
         changed = true
       } else if (p.pctFromAtl > NEAR_ATL_PCT && a.notifiedAtl) {
@@ -129,7 +133,30 @@ export function evaluateSubscription(alerts: StoredAlert[], priceMap: PriceMap, 
     }
   }
 
-  return { pushes, changed, alerts: next }
+  return { crossings, changed, alerts: next }
+}
+
+/** The text of a crossing and the path of the page about its item, in the person's language. */
+export function describeCrossing({ kind, alert, price, target, atl }: Crossing, locale = 'en'): { title: string; body: string; url: string } {
+  // Nuxt prefixes every language except English. Accept region codes like
+  // pt-BR while retaining the two distinct Chinese scripts (zh-hans/zh-hant).
+  const language = sanitizeLocale((locale || 'en').replace(/-[a-z]{2}$/i, ''))
+  const prefix = language === 'en' ? '' : `/${language}`
+  const message = buildPushMessage(kind, { item: alert.item_name, price: price ?? undefined, target: target ?? undefined, atl }, language)
+  return { ...message, url: pushDestination(alert, prefix) }
+}
+
+/**
+ * Evaluate one subscription's alerts against the latest prices. Returns the
+ * notifications to send plus the updated alert state. Does not mutate `alerts`.
+ */
+export function evaluateSubscription(alerts: StoredAlert[], priceMap: PriceMap, locale = 'en'): EvalResult {
+  const { crossings, changed, alerts: next } = findCrossings(alerts, priceMap)
+  return {
+    pushes: crossings.map((crossing) => ({ ...describeCrossing(crossing, locale), tag: `${crossing.alert.url_name}-${crossing.kind}` })),
+    changed,
+    alerts: next,
+  }
 }
 
 /**

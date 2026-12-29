@@ -19,6 +19,13 @@ barrel export.
 - **Auth/push** — `firebaseToken`, `UserDataService`, `userMerge/userValidate/userTypes`,
   `PushAlertService`, `PushSubscriptionService`, `push{Eval,Messages,Validate}`.
 - **Proxy/transport** — `ProxyManagerAdapter`, `SocksConnector`, `HeaderService`.
+- **`publicApi/`** — what other programs read: `/v1`, `/v1/openapi.json` and the MCP server at `/mcp`. `registry.ts` is the
+  one list of reads; REST, MCP, the document, the AI chat and the Claude skill all come from it. Add a read there and
+  nowhere else. Try it over live data with `npx ts-node --transpile-only scripts/dev/public-api-serve.ts`.
+- **`account/`** — what hangs from a signed-in account: API keys, alerts changed by a program, saved chats, and the routes.
+- **`alerts/`** — alert channels (email, Discord, Telegram, webhook, RSS): detect, store the event, deliver with retries.
+- **`collection.ts`** — driver access with atomic updates for the three above; `mailer.ts`, `dailyCounter.ts`,
+  `net/publicHost.ts` (the only way to call an address that a user wrote), `siteFeedback.ts`.
 - **`live/`** — real-time feed engine (own process, `live.ts`).
 
 ## Conventions
@@ -27,5 +34,7 @@ barrel export.
   `npm run test:unit` is a **blocking** CI gate.
 - Imports are **relative** (`../constants`, `../database`). The `@services/*` aliases exist
   only in jest's `moduleNameMapper`, not in app code.
+- Code shared with the site is imported from `../app/app/utils/*`: only files without Vue, `~` or `import.meta`.
+- What needs a database is in `*.integration.test.ts`, which CI does not run. Its first lines say how to run it.
 - Pure calculators take data in / return data out — test those directly, no mocks.
 - Keep a service to one concern; if it grows two, split it (mirrors how it's already sliced).

@@ -105,7 +105,7 @@ export default {
         eyebrow: "Irreversible",
         title: "Delete everything?",
         close: "Close",
-        body: "This removes your watchlist, vault, goals, trades and preferences from this browser, and deletes the stored copy on the server. Signed-in sessions are ended.",
+        body: "This removes your watchlist, vault, goals, trades and preferences from this browser. On the server it deletes the stored copy, your API keys, alert channels and saved conversations. Signed-in sessions are ended.",
         warn: "There is no undo and no backup. Export a copy first if you might want it back.",
         cancel: "Keep my data",
         confirmBtn: "Delete everything",
@@ -126,7 +126,7 @@ export default {
       },
       privacy: {
         title: "What is stored",
-        body: "Only what you enter: the items you watch, the quantities you hold, the goals you set and the trades you record. Alongside them we keep your email address and a Firebase user id so the data can be handed back to you on your next device. Item prices are public warframe.market data and belong to nobody in particular. Deleting your data removes all of it, on this device and on the server.",
+        body: "What you enter: the items you watch, the quantities you hold, the goals you set and the trades you record. If you use them, also your alert channels, a fingerprint of each API key, the assistant conversations you choose to save and the suggestions and bugs you send while signed in. We keep your email address and a Firebase user id too, so your next device gets the data back. Deleting your data removes all of it, on this device and on the server.",
         notice: "No trade data is ever sold, shared or shown to other players.",
       },
       snack: {
@@ -262,10 +262,10 @@ export default {
         eyebrow: "Irreversible",
         title: "¿Borrar todo?",
         close: "Cerrar",
-        body: "Esto elimina tu lista de seguimiento, tu bóveda, tus metas, tus trades y tus preferencias de este navegador, y borra la copia guardada en el servidor. Las sesiones activas se cierran.",
         warn: "No hay deshacer ni respaldo. Exporta una copia primero si crees que la vas a querer de vuelta.",
         cancel: "Conservar mis datos",
         confirmBtn: "Borrar todo",
+        body: "Esto elimina tu lista de seguimiento, bóveda, objetivos, intercambios y preferencias de este navegador. En el servidor elimina la copia almacenada, tus claves de API, canales de alerta y conversaciones guardadas. Se cierran las sesiones iniciadas.",
       },
       prefs: {
         title: "Preferencias de valuación",
@@ -283,8 +283,8 @@ export default {
       },
       privacy: {
         title: "Qué se guarda",
-        body: "Solo lo que ingresas: los ítems que sigues, las cantidades que tienes, las metas que fijas y los trades que registras. Junto a eso guardamos tu dirección de correo y un id de usuario de Firebase para poder devolverte los datos en tu próximo dispositivo. Los precios de los ítems son datos públicos de warframe.market y no son de nadie en particular. Borrar tus datos elimina todo, en este dispositivo y en el servidor.",
         notice: "Ningún dato de trades se vende, se comparte ni se muestra a otros jugadores.",
+        body: "Lo que ingresas: los objetos que sigues, las cantidades que tienes, los objetivos que defines y los intercambios que registras. Si los usas, también tus canales de alerta, una huella digital de cada clave de API, las conversaciones del asistente que decidas guardar y las sugerencias y errores que envíes con la sesión iniciada. También conservamos tu correo electrónico y un ID de usuario de Firebase para que tu próximo dispositivo recupere los datos. Eliminar tus datos borra todo, tanto en este dispositivo como en el servidor.",
       },
       snack: {
         signedIn: "Sesión iniciada. Tus datos se están sincronizando.",
@@ -419,10 +419,10 @@ export default {
         eyebrow: "Irreversível",
         title: "Apagar tudo?",
         close: "Fechar",
-        body: "Isto remove sua watchlist, acervo, metas, trocas e preferências deste navegador e apaga a cópia guardada no servidor. As sessões conectadas são encerradas.",
         warn: "Não há como desfazer nem backup. Exporte uma cópia antes se achar que vai querer de volta.",
         cancel: "Manter meus dados",
         confirmBtn: "Apagar tudo",
+        body: "Isso remove sua lista de monitoramento, cofre, metas, negociações e preferências deste navegador. No servidor, exclui a cópia armazenada, suas chaves de API, canais de alerta e conversas salvas. As sessões ativas são encerradas.",
       },
       prefs: {
         title: "Preferências de avaliação",
@@ -440,8 +440,8 @@ export default {
       },
       privacy: {
         title: "O que é armazenado",
-        body: "Só o que você insere: os itens que acompanha, as quantidades que possui, as metas que define e as trocas que registra. Junto disso guardamos seu endereço de e-mail e um id de usuário do Firebase, para que os dados possam ser devolvidos a você no próximo dispositivo. Os preços dos itens são dados públicos do warframe.market e não pertencem a ninguém em particular. Apagar seus dados remove tudo, neste dispositivo e no servidor.",
         notice: "Nenhum dado de troca é vendido, compartilhado ou mostrado a outros jogadores.",
+        body: "O que você insere: os itens que monitora, as quantidades que possui, as metas que define e as negociações que registra. Se utilizá-los, também seus canais de alerta, uma impressão digital de cada chave de API, as conversas com o assistente que escolher salvar e as sugestões e bugs enviados enquanto conectado. Também mantemos seu endereço de e-mail e um ID de usuário do Firebase para que seu próximo dispositivo recupere os dados. A exclusão dos seus dados remove tudo, neste dispositivo e no servidor.",
       },
       snack: {
         signedIn: "Conectado. Seus dados estão sincronizando.",
@@ -576,10 +576,10 @@ export default {
         eyebrow: "Unwiderruflich",
         title: "Wirklich alles löschen?",
         close: "Schließen",
-        body: "Das entfernt Watchlist, Tresor, Ziele, Trades und Einstellungen aus diesem Browser und löscht die gespeicherte Kopie auf dem Server. Angemeldete Sitzungen werden beendet.",
         warn: "Kein Rückgängig, kein Backup. Exportiere vorher eine Kopie, falls du die Daten je zurückwillst.",
         cancel: "Daten behalten",
         confirmBtn: "Alles löschen",
+        body: "Dies entfernt deine Watchlist, deinen Tresor, deine Ziele, Trades und Einstellungen aus diesem Browser. Auf dem Server löscht es die gespeicherte Kopie, deine API-Schlüssel, Benachrichtigungskanäle und gespeicherten Unterhaltungen. Angemeldete Sitzungen werden beendet.",
       },
       prefs: {
         title: "Bewertungs-Einstellungen",
@@ -597,8 +597,8 @@ export default {
       },
       privacy: {
         title: "Was gespeichert wird",
-        body: "Nur, was du einträgst: die Items, die du beobachtest, die Mengen, die du hältst, die Ziele, die du setzt, und die Trades, die du erfasst. Dazu speichern wir deine E-Mail-Adresse und eine Firebase-Nutzer-ID, damit die Daten auf deinem nächsten Gerät wieder bei dir landen. Item-Preise sind öffentliche warframe.market-Daten und gehören niemandem im Besonderen. Wenn du deine Daten löschst, verschwindet alles davon — auf diesem Gerät und auf dem Server.",
         notice: "Handelsdaten werden nie verkauft, weitergegeben oder anderen Spielern gezeigt.",
+        body: "Was du eingibst: die Gegenstände, die du beobachtest, deine Bestandsmengen, festgelegte Ziele und erfasste Trades. Falls genutzt, auch deine Benachrichtigungskanäle, ein Fingerabdruck jedes API-Schlüssels, gespeicherte Assistenten-Unterhaltungen sowie Vorschläge und Fehlerberichte, die du im angemeldeten Zustand sendest. Wir speichern zudem deine E-Mail-Adresse und eine Firebase-Nutzer-ID, damit dein nächstes Gerät die Daten wieder abrufen kann. Das Löschen deiner Daten entfernt alles – auf diesem Gerät und auf dem Server.",
       },
       snack: {
         signedIn: "Angemeldet. Deine Daten werden synchronisiert.",
@@ -733,10 +733,10 @@ export default {
         eyebrow: "Irréversible",
         title: "Tout supprimer ?",
         close: "Fermer",
-        body: "Ceci retire votre watchlist, votre collection, vos objectifs, vos trades et vos préférences de ce navigateur, et supprime la copie stockée sur le serveur. Les sessions connectées sont fermées.",
         warn: "Aucun retour en arrière, aucune sauvegarde. Exportez d'abord une copie si vous pensez la vouloir plus tard.",
         cancel: "Garder mes données",
         confirmBtn: "Tout supprimer",
+        body: "Cela supprime votre liste de suivi, coffre, objectifs, échanges et préférences de ce navigateur. Sur le serveur, cela supprime la copie stockée, vos clés API, canaux d'alerte et conversations enregistrées. Les sessions connectées sont fermées.",
       },
       prefs: {
         title: "Préférences de valorisation",
@@ -754,8 +754,8 @@ export default {
       },
       privacy: {
         title: "Ce qui est stocké",
-        body: "Uniquement ce que vous saisissez : les objets que vous suivez, les quantités que vous détenez, les objectifs que vous fixez et les trades que vous enregistrez. À côté, nous conservons votre adresse e-mail et un identifiant utilisateur Firebase pour pouvoir vous rendre vos données sur votre prochain appareil. Les prix des objets sont des données publiques warframe.market et n'appartiennent à personne en particulier. Supprimer vos données efface l'ensemble, sur cet appareil comme sur le serveur.",
         notice: "Aucune donnée de trade n'est vendue, partagée ni montrée à d'autres joueurs.",
+        body: "Ce que vous saisissez : les objets que vous suivez, les quantités que vous possédez, les objectifs que vous fixez et les échanges que vous enregistrez. Si vous les utilisez, également vos canaux d'alerte, une empreinte de chaque clé API, les conversations avec l'assistant que vous choisissez de conserver, ainsi que les suggestions et bugs signalés en étant connecté. Nous conservons aussi votre adresse e-mail et un identifiant Firebase pour restaurer vos données sur un autre appareil. Supprimer vos données efface tout, sur cet appareil comme sur le serveur.",
       },
       snack: {
         signedIn: "Connecté. Vos données se synchronisent.",
@@ -890,10 +890,10 @@ export default {
         eyebrow: "Необратимо",
         title: "Удалить всё?",
         close: "Закрыть",
-        body: "Это удалит ваш список наблюдения, коллекцию, цели, сделки и настройки из этого браузера, а также сотрёт копию на сервере. Активные сессии будут завершены.",
         warn: "Отмены и резервной копии не будет. Сначала экспортируйте данные, если они могут понадобиться.",
         cancel: "Оставить данные",
         confirmBtn: "Удалить всё",
+        body: "Удаляет из этого браузера список отслеживания, хранилище, цели, сделки и настройки. На сервере удаляются сохраненная копия, ваши ключи API, каналы оповещений и сохраненные диалоги. Активные сеансы завершаются.",
       },
       prefs: {
         title: "Настройки оценки",
@@ -911,8 +911,8 @@ export default {
       },
       privacy: {
         title: "Что хранится",
-        body: "Только то, что вы вводите: предметы, за которыми следите, количества, которыми владеете, поставленные цели и записанные сделки. Рядом с ними мы храним ваш адрес почты и идентификатор пользователя Firebase, чтобы данные вернулись к вам на следующем устройстве. Цены предметов — публичные данные warframe.market и никому конкретно не принадлежат. Удаление данных стирает всё это и на устройстве, и на сервере.",
         notice: "Данные о сделках никогда не продаются, не передаются и не показываются другим игрокам.",
+        body: "Что вы вводите: отслеживаемые предметы, имеющееся количество, поставленные цели и записанные сделки. При их использовании — также каналы оповещений, отпечатки ключей API, сохраненные диалоги с ассистентом, а также предложения и отчеты об ошибках, отправленные после входа. Мы также храним адрес электронной почты и идентификатор пользователя Firebase, чтобы данные синхронизировались на следующем устройстве. Удаление данных полностью стирает всё это — на этом устройстве и на сервере.",
       },
       snack: {
         signedIn: "Вход выполнен. Данные синхронизируются.",
@@ -1047,10 +1047,10 @@ export default {
         eyebrow: "되돌릴 수 없음",
         title: "전부 삭제할까요?",
         close: "닫기",
-        body: "이 브라우저에서 관심 목록, 보관함, 목표, 거래, 환경설정을 지우고 서버에 저장된 사본도 삭제합니다. 로그인된 세션은 종료됩니다.",
         warn: "취소도 백업도 없습니다. 다시 필요할 수 있다면 먼저 사본을 내보내세요.",
         cancel: "데이터 유지",
         confirmBtn: "전부 삭제",
+        body: "이 브라우저에서 관심 목록, 보관함, 목표, 거래 내역 및 환경설정이 삭제됩니다. 서버에서는 저장된 사본, API 키, 알림 채널 및 저장된 대화가 삭제됩니다. 로그인된 세션이 종료됩니다.",
       },
       prefs: {
         title: "가치 평가 설정",
@@ -1068,8 +1068,8 @@ export default {
       },
       privacy: {
         title: "저장되는 정보",
-        body: "입력하신 것만 저장합니다. 지켜보는 아이템, 보유 수량, 설정한 목표, 기록한 거래입니다. 여기에 더해 다음 기기에서 데이터를 돌려드릴 수 있도록 이메일 주소와 Firebase 사용자 ID를 보관합니다. 아이템 가격은 공개된 warframe.market 데이터로 누구의 소유도 아닙니다. 데이터를 삭제하면 이 기기와 서버에서 전부 사라집니다.",
         notice: "거래 데이터는 절대 판매하거나 공유하거나 다른 플레이어에게 보여주지 않습니다.",
+        body: "입력 항목: 주시하는 아이템, 보유 수량, 설정한 목표 및 기록한 거래 내역. 해당 기능을 사용하는 경우 알림 채널, 각 API 키의 핑거프린트, 저장을 선택한 어시스턴트 대화, 로그인 중 제출한 제안 및 버그 제보도 포함됩니다. 다른 기기에서도 데이터를 복원할 수 있도록 이메일 주소와 Firebase 사용자 ID도 보관합니다. 데이터를 삭제하면 이 기기와 서버에서 이 모든 항목이 삭제됩니다.",
       },
       snack: {
         signedIn: "로그인했습니다. 데이터를 동기화하는 중입니다.",
@@ -1204,10 +1204,10 @@ export default {
         eyebrow: "取り消し不可",
         title: "すべて削除しますか",
         close: "閉じる",
-        body: "ウォッチリスト、コレクション、目標、取引、設定をこのブラウザから削除し、サーバー上の保存コピーも消去します。ログイン中のセッションは終了します。",
         warn: "取り消しもバックアップもありません。後で戻す可能性があるなら先にコピーをエクスポートしてください。",
         cancel: "データを保持",
         confirmBtn: "すべて削除",
+        body: "このブラウザからウォッチリスト、保管庫、目標、取引履歴、設定を削除します。サーバー上では保存データ、APIキー、通知チャンネル、保存された会話が削除されます。サインイン中のセッションは終了します。",
       },
       prefs: {
         title: "評価額の設定",
@@ -1225,8 +1225,8 @@ export default {
       },
       privacy: {
         title: "保存される内容",
-        body: "保存されるのは入力した内容だけです。ウォッチ中のアイテム、所持数、設定した目標、記録した取引。あわせてメールアドレスと Firebase のユーザー ID を保持し、次の端末でもデータを引き継げるようにしています。アイテム価格は公開されている warframe.market のデータで、誰かの所有物ではありません。データを削除すると、この端末上とサーバー上の両方からすべて消えます。",
         notice: "取引データを販売、共有したり、他のプレイヤーに表示することは一切ありません。",
+        body: "入力される情報：ウォッチ中のアイテム、所持数、設定した目標、記録した取引。利用している場合は、通知チャンネル、各APIキーのフィンガープリント、保存を選択したアシスタントとの会話、サインイン中に送信した提案や不具合報告も対象となります。別の端末でデータを復元できるよう、メールアドレスとFirebaseユーザーIDも保持されます。データを削除すると、この端末とサーバー上のすべてが削除されます。",
       },
       snack: {
         signedIn: "ログインしました。データを同期しています。",
@@ -1361,10 +1361,10 @@ export default {
         eyebrow: "不可撤销",
         title: "删除全部数据？",
         close: "关闭",
-        body: "此操作会从这个浏览器移除你的关注列表、库存、目标、交易和偏好设置，并删除服务器上的副本。已登录的会话将被终止。",
         warn: "没有撤销，也没有备份。若日后可能还要用，请先导出一份。",
         cancel: "保留我的数据",
         confirmBtn: "删除全部数据",
+        body: "这将从此浏览器中移除你的关注列表、仓库、目标、交易记录和偏好设置。服务器端将同步删除已存储的副本、API 密钥、预警频道和已保存的对话。所有登录会话也将终止。",
       },
       prefs: {
         title: "估值偏好",
@@ -1382,8 +1382,8 @@ export default {
       },
       privacy: {
         title: "存储了哪些内容",
-        body: "只有你自己输入的内容：关注的物品、持有的数量、设定的目标和记录的交易。此外我们保存你的邮箱地址和一个 Firebase 用户 ID，以便在你换设备时把数据交还给你。物品价格来自公开的 warframe.market 数据，不属于任何人。删除数据会把这一切从本设备和服务器上一并清除。",
         notice: "交易数据绝不会被出售、共享或展示给其他玩家。",
+        body: "你输入的内容包括：关注的物品、持有的数量、设定的目标和记录的交易。若使用相关功能，还包括预警频道、API 密钥指纹、选择保存的助手对话，以及登录时提交的建议与错误反馈。我们还会保留你的邮箱地址和 Firebase 用户 ID，以便在其他设备上恢复数据。删除数据将彻底清除本设备及服务器上的所有上述内容。",
       },
       snack: {
         signedIn: "已登录。数据正在同步。",
@@ -1518,10 +1518,10 @@ export default {
         eyebrow: "無法復原",
         title: "刪除全部資料？",
         close: "關閉",
-        body: "這會從這個瀏覽器移除你的關注清單、收藏庫、目標、交易與偏好設定，並刪除伺服器上的副本。已登入的工作階段將被終止。",
         warn: "沒有復原、也沒有備份。若之後可能想找回來，請先匯出一份。",
         cancel: "保留我的資料",
         confirmBtn: "刪除全部",
+        body: "這將從此瀏覽器中移除你的追蹤清單、倉庫、目標、交易紀錄與偏好設定。在伺服器端，這會刪除儲存的副本、你的 API 金鑰、提醒頻道與已儲存的對話。所有已登入的階段作業將一併結束。",
       },
       prefs: {
         title: "估值偏好",
@@ -1539,8 +1539,8 @@ export default {
       },
       privacy: {
         title: "我們儲存什麼",
-        body: "只有你輸入的內容：你關注的物品、持有的數量、設定的目標，以及記錄的交易。除此之外，我們保留你的電子郵件地址與一組 Firebase 使用者 ID，好讓資料能在你的下一台裝置上交還給你。物品價格是 warframe.market 的公開資料，不屬於任何特定對象。刪除資料會一併清除全部內容，本裝置與伺服器上都不留。",
         notice: "交易資料絕不販售、分享，也不會展示給其他玩家。",
+        body: "你輸入的內容：你追蹤的物品、持有的數量、設定的目標以及記錄的交易。若有使用，還包括你的提醒頻道、各 API 金鑰的數位指紋、你選擇儲存的助理對話，以及在登入狀態下送出的建議與問題回報。我們亦會保留你的電子郵件地址與 Firebase 使用者 ID，以便你的下一台裝置能順利還原資料。刪除資料將徹底清除此裝置與伺服器上的所有內容。",
       },
       snack: {
         signedIn: "已登入。你的資料正在同步。",
@@ -1675,10 +1675,10 @@ export default {
         eyebrow: "Nieodwracalne",
         title: "Usunąć wszystko?",
         close: "Zamknij",
-        body: "To usuwa listę obserwowanych, skarbiec, cele, transakcje i ustawienia z tej przeglądarki oraz kasuje kopię zapisaną na serwerze. Aktywne sesje zostają zakończone.",
         warn: "Nie ma cofnięcia ani kopii zapasowej. Najpierw pobierz eksport, jeśli możesz jeszcze chcieć te dane odzyskać.",
         cancel: "Zachowaj dane",
         confirmBtn: "Usuń wszystko",
+        body: "Spowoduje to usunięcie z tej przeglądarki listy obserwowanych, skarbca, celów, transakcji i preferencji. Na serwerze usunięta zostanie zapisana kopia, Twoje klucze API, kanały powiadomień oraz zapisane rozmowy. Aktywne sesje zostaną zakończone.",
       },
       prefs: {
         title: "Preferencje wyceny",
@@ -1696,8 +1696,8 @@ export default {
       },
       privacy: {
         title: "Co jest przechowywane",
-        body: "Tylko to, co sam wpiszesz: obserwowane przedmioty, posiadane ilości, ustawione cele i zapisane transakcje. Obok nich trzymamy twój adres e-mail i identyfikator użytkownika Firebase, żeby dane dało się oddać ci na kolejnym urządzeniu. Ceny przedmiotów to publiczne dane warframe.market i nie należą do nikogo w szczególności. Usunięcie danych kasuje wszystko, na tym urządzeniu i na serwerze.",
         notice: "Dane o transakcjach nigdy nie są sprzedawane, udostępniane ani pokazywane innym graczom.",
+        body: "Co wprowadzasz: obserwowane przedmioty, posiadane ilości, wyznaczone cele i rejestrowane transakcje. Jeśli z nich korzystasz, także Twoje kanały powiadomień, odcisk cyfrowy każdego klucza API, rozmowy z asystentem wybrane do zapisania oraz sugestie i zgłoszenia błędów wysyłane po zalogowaniu. Przechowujemy również Twój adres e-mail oraz identyfikator użytkownika Firebase, aby Twoje kolejne urządzenie mogło odzyskać te dane. Usunięcie danych usuwa wszystko – na tym urządzeniu i na serwerze.",
       },
       snack: {
         signedIn: "Zalogowano. Twoje dane się synchronizują.",
@@ -1832,10 +1832,10 @@ export default {
         eyebrow: "Irreversibile",
         title: "Eliminare tutto?",
         close: "Chiudi",
-        body: "Questo rimuove watchlist, collezione, obiettivi, scambi e preferenze da questo browser ed elimina la copia salvata sul server. Le sessioni attive vengono chiuse.",
         warn: "Non si torna indietro e non c'è backup. Esporta prima una copia se pensi di volerla riavere.",
         cancel: "Conserva i dati",
         confirmBtn: "Elimina tutto",
+        body: "Questo rimuove la tua watchlist, il vault, gli obiettivi, gli scambi e le preferenze da questo browser. Sul server elimina la copia memorizzata, le tue chiavi API, i canali di avviso e le conversazioni salvate. Le sessioni attive vengono terminate.",
       },
       prefs: {
         title: "Preferenze di valutazione",
@@ -1853,8 +1853,8 @@ export default {
       },
       privacy: {
         title: "Cosa viene salvato",
-        body: "Solo quello che inserisci tu: gli oggetti che segui, le quantità che possiedi, gli obiettivi che imposti e gli scambi che registri. Insieme a questi conserviamo il tuo indirizzo email e un id utente Firebase, così i dati possono tornare da te sul prossimo dispositivo. I prezzi degli oggetti sono dati pubblici di warframe.market e non appartengono a nessuno in particolare. Eliminando i tuoi dati rimuovi tutto, su questo dispositivo e sul server.",
         notice: "Nessun dato di scambio viene mai venduto, condiviso o mostrato ad altri giocatori.",
+        body: "Cosa inserisci: gli oggetti che monitori, le quantità che possiedi, gli obiettivi impostati e gli scambi registrati. Se li usi, anche i tuoi canali di avviso, un'impronta di ogni chiave API, le conversazioni con l'assistente che scegli di salvare, oltre ai suggerimenti e ai bug inviati mentre sei connesso. Conserviamo anche il tuo indirizzo email e un ID utente Firebase, affinché il tuo prossimo dispositivo possa recuperare i dati. Eliminare i dati rimuove tutto, su questo dispositivo e sul server.",
       },
       snack: {
         signedIn: "Accesso effettuato. I tuoi dati si stanno sincronizzando.",
@@ -1989,10 +1989,10 @@ export default {
         eyebrow: "Незворотно",
         title: "Видалити все?",
         close: "Закрити",
-        body: "Це прибере твій список стеження, сховище, цілі, угоди та налаштування з цього браузера і видалить збережену копію на сервері. Активні сеанси буде завершено.",
         warn: "Скасувати це неможливо, резервної копії немає. Спершу експортуй дані, якщо можеш захотіти їх повернути.",
         cancel: "Залишити дані",
         confirmBtn: "Видалити все",
+        body: "Це видаляє ваш список відстеження, сховище, цілі, угоди та налаштування з цього браузера. На сервері видаляється збережена копія, ваші ключі API, канали сповіщень і збережені діалоги. Усі сеанси з активним входом завершуються.",
       },
       prefs: {
         title: "Налаштування оцінки",
@@ -2010,8 +2010,8 @@ export default {
       },
       privacy: {
         title: "Що зберігається",
-        body: "Лише те, що ти вводиш: предмети, за якими стежиш, кількості, які маєш, цілі, які ставиш, і угоди, які записуєш. Поруч з ними ми зберігаємо твою адресу пошти та ідентифікатор користувача Firebase, щоб дані повернулися до тебе на наступному пристрої. Ціни предметів — це публічні дані warframe.market, і вони нікому конкретно не належать. Видалення даних прибирає все — і на цьому пристрої, і на сервері.",
         notice: "Дані про угоди ніколи не продаються, не передаються і не показуються іншим гравцям.",
+        body: "Що ви вводите: відстежувані предмети, наявну кількість, встановлені цілі та записані угоди. Якщо використовуєте — також канали сповіщень, відбиток кожного ключа API, збережені діалоги з асистентом, а також пропозиції та звіти про помилки, надіслані з акаунту. Ми також зберігаємо вашу електронну пошту та Firebase user id, щоб ви могли відновити дані на новому пристрої. Видалення даних повністю стирає все: як на цьому пристрої, так і на сервері.",
       },
       snack: {
         signedIn: "Вхід виконано. Дані синхронізуються.",

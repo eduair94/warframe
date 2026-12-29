@@ -203,7 +203,27 @@ export const COLLECTIONS = {
    * ({ key: 'catalogue' }) holding every masterable item, its components and the
    * aggregated resource requirements. See FoundryService.
    */
-  FOUNDRY: 'warframe-foundry'
+  FOUNDRY: 'warframe-foundry',
+
+  // Read and written through services/collection.ts, not Mongoose.
+  /** API keys of an account: only their SHA-256 */
+  API_KEYS: 'warframe-api-keys',
+
+  /** Where an account wants its alerts, and which ones it was already told about: one document per uid */
+  ALERT_CHANNELS: 'warframe-alert-channels',
+
+  /** One row per alert that fired: history, RSS feed and delivery queue. Removed after 30 days */
+  ALERT_EVENTS: 'warframe-alert-events',
+
+  /** Daily counters that must survive a restart, such as mails sent */
+  COUNTERS: 'warframe-counters',
+
+  /** AI conversations that a person chose to keep in the account, and their pictures */
+  CHATS: 'warframe-assistant-chats',
+  CHAT_IMAGES: 'warframe-assistant-images',
+
+  /** Suggestions and bug reports sent from the site */
+  FEEDBACK: 'warframe-site-feedback'
 } as const;
 
 /**

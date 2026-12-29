@@ -12,7 +12,8 @@
       :aria-label="t('error404.homeCta')"
       @click.prevent="go('/')"
     >
-      <img src="/img/logo.webp" alt="Tenno Ledger" />
+      <img src="/favicon.svg" alt="" width="34" height="34" />
+      <span>Tenno Ledger</span>
     </a>
 
     <main class="nf__console">
@@ -50,6 +51,10 @@
         </a>
       </div>
 
+      <button class="nf__report" type="button" @click="openFeedback('bug', 'error_page')">
+        {{ t('feedback.bug') }}
+      </button>
+
       <!-- Tenno HUD readout — the design system's stat strip, re-flavoured. -->
       <dl class="nf__readout">
         <div class="nf__stat">
@@ -82,6 +87,7 @@
         </div>
       </nav>
     </main>
+    <LazyFeedbackDialog v-if="feedbackUsed" />
   </div>
 </template>
 
@@ -112,6 +118,7 @@ const FALLBACK: Record<string, string> = {
   'error404.codeLabel': 'Code',
   'error404.sectorLabel': 'Sector',
   'error404.sectorValue': 'Uncharted',
+  'feedback.bug': 'Report a bug',
   'nav.items.setPrices': 'Set Prices',
   'nav.items.relicValue': 'Relic Value',
   'nav.items.flipFinder': 'Flip Finder',
@@ -150,6 +157,8 @@ try {
 } catch {
   localePath = (p) => p
 }
+
+const { used: feedbackUsed, openFeedback } = useFeedback()
 
 /** Clear the error boundary and navigate (keeps the visitor's locale prefix). */
 function go(path: string): void {
@@ -305,16 +314,17 @@ onMounted(() => finishLoading())
   left: 24px;
   z-index: 3;
   display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--gold-ink);
+  font: 600 1.125rem/1.2 var(--font-display);
+  letter-spacing: 0.025em;
+  text-decoration: none;
   opacity: 0.9;
   transition: opacity 0.2s ease;
 }
 .nf__brand:hover {
   opacity: 1;
-}
-.nf__brand img {
-  width: 190px;
-  max-width: 46vw;
-  height: auto;
 }
 .nf__brand:focus-visible {
   outline: 2px solid var(--energy);
@@ -511,6 +521,17 @@ onMounted(() => finishLoading())
   outline-offset: 3px;
 }
 
+.nf__report {
+  min-height: 40px;
+  margin: 10px 0;
+  border: 0;
+  background: none;
+  color: var(--gold-ink);
+  font-family: var(--font-hud);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
 /* ---- HUD readout strip ------------------------------------------------- */
 .nf__readout {
   display: grid;
@@ -662,9 +683,6 @@ onMounted(() => finishLoading())
   }
   .nf__console {
     padding: 32px 20px 28px;
-  }
-  .nf__brand img {
-    width: 140px;
   }
   .nf__stat-val {
     font-size: 0.9rem;

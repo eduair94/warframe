@@ -98,7 +98,7 @@ jobs:
         run: npm run build
         working-directory: app
         env:
-          NODE_OPTIONS: --max-old-space-size=4096
+          NODE_OPTIONS: --max-old-space-size=5120
           NUXT_BUILD_OUTPUT: .output-next
 
       # BLOCKING — the deploy moves the build before it starts it.
@@ -160,8 +160,10 @@ jobs:
           PAYPAL_CLIENT_ID: ${{ secrets.PAYPAL_CLIENT_ID }}
           PAYPAL_CLIENT_SECRET: ${{ secrets.PAYPAL_CLIENT_SECRET }}
           PAYPAL_WEBHOOK_ID: ${{ secrets.PAYPAL_WEBHOOK_ID }}
+          CLOUDFLARE_EMAIL_SENDING_TOKEN: ${{ secrets.CLOUDFLARE_EMAIL_SENDING_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
         with:
-          envs: PAYPAL_CLIENT_ID,PAYPAL_CLIENT_SECRET,PAYPAL_WEBHOOK_ID
+          envs: PAYPAL_CLIENT_ID,PAYPAL_CLIENT_SECRET,PAYPAL_WEBHOOK_ID,CLOUDFLARE_EMAIL_SENDING_TOKEN,TELEGRAM_BOT_TOKEN
           host: ${{ secrets.SSH_HOST }}
           username: ${{ secrets.SSH_USER }}
           key: ${{ secrets.SSH_KEY }}
@@ -179,7 +181,8 @@ jobs:
             # pushed the build past node's default heap (auto-sized to the box,
             # ~2 GB) → "JavaScript heap out of memory" mid-build. Give the build
             # headroom so `npm run build` (app) completes before pm2 reload.
-            export NODE_OPTIONS="--max-old-space-size=4096"
+            # Measured on 2026-12-29: it reaches 4.0 GB, and a run with 4096 died there.
+            export NODE_OPTIONS="--max-old-space-size=5120"
             node -v
             cd "${{ secrets.DEPLOY_PATH }}"
             git pull --ff-only
@@ -214,6 +217,14 @@ jobs:
                   "$PAYPAL_CLIENT_ID" "$PAYPAL_CLIENT_SECRET" "$PAYPAL_WEBHOOK_ID" > .env.payments
               )
             fi
+            # Mail and Telegram alerts (env.ts reads this file). A value that is missing
+            # turns only its own channel off.
+            rm -f .env.channels
+            (
+              umask 077
+              printf 'CLOUDFLARE_EMAIL_SENDING_TOKEN=%s\nTELEGRAM_BOT_TOKEN=%s\n' \
+                "$CLOUDFLARE_EMAIL_SENDING_TOKEN" "$TELEGRAM_BOT_TOKEN" > .env.channels
+            )
             bash app/scripts/swap-build.sh
             pm2 reload ecosystem.config.js --update-env
             # `pm2 reload` only touches already-running apps, so a NEWLY added

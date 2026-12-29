@@ -149,6 +149,8 @@ export default defineNuxtPlugin((nuxtApp) => {
     try {
       const anchor = (e.target as HTMLElement | null)?.closest?.('a[href]') as HTMLAnchorElement | null
       if (!anchor) return
+      // Links in an AI answer are the model's text: they never go to analytics.
+      if (anchor.closest('[data-testid="assistant"]')) return
       const href = anchor.getAttribute('href') || ''
       if (!/^https?:/i.test(href)) return
       const url = new URL(href, window.location.href)

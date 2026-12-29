@@ -113,6 +113,16 @@ export const PAGE_SEO: Record<string, PageSeo> = {
     description:
       'What this site keeps, what it measures and how to avoid it. Google Analytics, Microsoft Clarity, Sentry, Firebase.'
   },
+  '/assistant': {
+    title: 'AI Chat for Warframe Trading — Prices, Relics & Farming',
+    description:
+      'Ask in your own words what an item is worth, which relics pay best or where a part drops. Answers from live Warframe market data, with links to every number.'
+  },
+  '/developers': {
+    title: 'Warframe Market API & MCP Server — Prices, Relics, Rivens',
+    description:
+      'Free API, MCP server and Claude skill for Warframe trading data: item prices and trends, relic and set values, riven statistics, drops and signed webhooks.'
+  },
   '/portfolio': {
     title: 'Portfolio Tracker — Your Warframe Platinum Holdings',
     description:

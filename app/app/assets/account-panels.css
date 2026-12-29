@@ -1,0 +1,181 @@
+/* The sections, blocks, buttons and notices of /account and /developers. Used as `<style scoped src>`. */
+/* ---- Sections ---------------------------------------------------------- */
+.ac-sec {
+  padding: 26px 30px;
+  border-bottom: 1px solid rgba(200, 168, 92, 0.16);
+  /* Links from other pages land here: the bar of the site is 64px. */
+  scroll-margin-top: 72px;
+}
+.ac-sec--last {
+  border-bottom: none;
+  padding-bottom: 32px;
+}
+.ac-sec__title {
+  font-family: 'Cinzel', serif;
+  font-size: 1.18rem;
+  font-weight: 700;
+  color: #e7cf95;
+  margin: 0 0 8px;
+}
+.ac-sec__lede {
+  font-family: 'Rajdhani', sans-serif;
+  color: #868ca6;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  margin: 0 0 18px;
+  max-width: 74ch;
+}
+
+/* ---- Block grids ------------------------------------------------------- */
+.ac-blocks {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px;
+}
+.ac-blocks--two {
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  margin-bottom: 6px;
+}
+.ac-block__body {
+  font-family: 'Rajdhani', sans-serif;
+  color: #b6bcd0;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  margin: 0 0 12px;
+}
+.ac-blockcta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+.an-block--danger {
+  border-color: rgba(217, 138, 138, 0.32);
+}
+.an-block__lbl--danger {
+  color: #d98a8a;
+}
+.ac-wrap {
+  word-break: break-all;
+  text-align: right;
+}
+
+/* ---- Buttons ----------------------------------------------------------- */
+.ac-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+}
+.ac-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 42px;
+  padding: 0 18px;
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.86rem;
+  cursor: pointer;
+  border: 1px solid transparent;
+  clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.ac-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.ac-btn--gold {
+  background: #c8a85c;
+  color: #17130a;
+}
+.ac-btn--gold:hover:not(:disabled) {
+  background: #e7cf95;
+}
+.ac-btn--google {
+  background: #ffffff;
+  color: #1f1f2f;
+}
+.ac-btn--google:hover:not(:disabled) {
+  background: #e9edf5;
+}
+.ac-glogo {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+.ac-btn--ghost {
+  background: transparent;
+  border-color: rgba(200, 168, 92, 0.4);
+  color: #c8a85c;
+}
+.ac-btn--ghost:hover:not(:disabled) {
+  background: rgba(200, 168, 92, 0.14);
+  color: #e7cf95;
+}
+.ac-btn--danger {
+  background: transparent;
+  border-color: rgba(217, 138, 138, 0.5);
+  color: #d98a8a;
+}
+.ac-btn--danger:hover:not(:disabled) {
+  background: rgba(217, 138, 138, 0.16);
+  color: #f0b6b6;
+}
+
+/* ---- Notices ----------------------------------------------------------- */
+.ac-note {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 20px;
+  padding: 14px 16px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+  color: #9aa0b8;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+.ac-notice {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 0.88rem;
+  letter-spacing: 0.02em;
+  margin: 16px 0 0;
+}
+.ac-notice.is-ok {
+  color: #35d6d0;
+}
+.ac-notice.is-bad,
+.ac-error {
+  color: #d98a8a;
+}
+.ac-error {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 0.88rem;
+  margin: 14px 0 0;
+}
+.ac-link {
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #4fb3bf !important;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.ac-link:hover {
+  color: #e7cf95 !important;
+}
+
+@media (max-width: 600px) {
+  .ac-sec {
+    padding: 22px 18px;
+  }
+  .ac-btn {
+    flex: 1 1 100%;
+  }
+}

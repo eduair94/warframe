@@ -64,6 +64,11 @@ let mergedForUid: string | null = null
  * would overwrite the server with whatever this device happened to have.
  */
 let syncArmedForUid: string | null = null
+/**
+ * When the watchlist on this page was last the same as the stored one. A program
+ * with an API key may add alerts meanwhile; the server keeps those made after it.
+ */
+let watchlistSeenAt: string | undefined
 let watcherStarted = false
 const pendingSections = new Set<UserSection>()
 let debounceTimer: ReturnType<typeof setTimeout> | null = null
@@ -180,8 +185,13 @@ export function useUserData() {
     syncState.value = 'syncing'
     let ok = true
     for (const section of sections) {
-      const done = await api.sync(section, valueOf(section))
-      if (!done) ok = false
+      const sent = valueOf(section)
+      const answer = await api.sync(section, sent, watchlistSeenAt)
+      if (!answer) ok = false
+      else if (section === 'watchlist') {
+        watchlistSeenAt = answer.updatedAt
+        showApiAlerts(sent as Record<string, WatchlistEntry>, answer.kept)
+      }
     }
     if (ok) {
       syncState.value = 'idle'
@@ -190,6 +200,18 @@ export function useUserData() {
       syncState.value = 'error'
       // Keep them queued so the next mutation (or a manual "sync now") retries.
       for (const section of sections) pendingSections.add(section)
+    }
+  }
+
+  /** Alerts that a program changed: shown here too, unless the person edited them while we asked. */
+  function showApiAlerts(sent: Record<string, WatchlistEntry>, kept: Record<string, WatchlistEntry> = {}): void {
+    if (!Object.keys(kept).length) return
+    watchlist.value = replayWatchlistEdits(sent, watchlist.value, { ...sent, ...kept })
+    writingLocally = true
+    try {
+      writeSection('watchlist', watchlist.value)
+    } finally {
+      writingLocally = false
     }
   }
 
@@ -253,6 +275,7 @@ export function useUserData() {
     } else {
       adopt(account.data)
     }
+    watchlistSeenAt = account.data?.updatedAt
     writeOwnerUid(uid)
     syncArmedForUid = uid
     if (edited) queueSync('watchlist')
@@ -618,6 +641,7 @@ export function useUserData() {
         return false
       }
       adopt(account.data)
+      watchlistSeenAt = account.data?.updatedAt
       lastSyncedAt.value = now()
       syncState.value = 'idle'
     }

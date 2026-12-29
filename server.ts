@@ -17,6 +17,16 @@ import { PaypalClient, paypalConfigFromEnv } from "./services/PaypalClient";
 import type { AuthedRequest } from "./Express/Express.interface";
 import { startErrorReporting } from './services/ErrorReporting';
 import { createPriceFreshness } from './services/PriceFreshness';
+import { ApiKeys } from './services/account/ApiKeys';
+import { removeAllChats } from './services/account/Chats';
+import { ensureAccountIndexes } from './services/account/indexes';
+import { mountAccountRoutes } from './services/account/routes';
+import { AlertDispatcher } from './services/alerts/dispatcher';
+import { telegram } from './services/alerts/telegram';
+import { mountPublicApi } from './services/publicApi/routes';
+import { SitePages } from './services/publicApi/sitePages';
+import { LoopbackReads } from './services/publicApi/siteReads';
+import { SiteFeedback } from './services/siteFeedback';
 import { PRICES_SYNC_ID, SYNC_STATUS_COLLECTION, createSyncStatusReader } from './services/SyncStatus';
 
 startErrorReporting('api');
@@ -242,8 +252,9 @@ async function main() {
     server.postJsonAuth('me/sync', async (req: AuthedRequest): Promise<any> => {
         const section = req.body?.section;
         if (!isSection(section)) return { error: 'unknown section' };
-        const data = await users.saveSection(req.user, section, req.body?.value);
-        return { ok: true, section, updatedAt: data.updatedAt };
+        const base = typeof req.body?.base === 'string' ? req.body.base : undefined;
+        const { updatedAt, kept } = await users.saveSection(req.user, section, req.body?.value, base);
+        return { ok: true, section, updatedAt, ...(kept ? { kept } : {}) };
     });
     // First sign-in on a device: union the local snapshot with the stored copy
     // (newest wins per entry, never destructive). See services/userMerge.
@@ -259,10 +270,26 @@ async function main() {
         });
         return { ok: true, user: doc };
     });
-    // Data-deletion request: drops the entire account document.
+    const apiKeys = new ApiKeys();
+    const alerts = new AlertDispatcher(() => pushAlerts.fetchPriceMap());
+    const feedback = new SiteFeedback();
+    // Data-deletion request: drops everything stored for the account.
     server.postJsonAuth('me/delete', async (req: AuthedRequest): Promise<any> => {
-        await users.remove(req.user.uid);
+        const { uid } = req.user;
+        await Promise.all([apiKeys.removeAll(uid), alerts.removeAccount(uid), removeAllChats(uid), feedback.removeAccount(uid)]);
+        await users.remove(uid);
         return { ok: true };
+    });
+
+    void ensureAccountIndexes();
+    mountAccountRoutes(server, { users, keys: apiKeys, alerts, feedback });
+    // `/v1` (REST), `/v1/openapi.json` and `/mcp`: what the site computes, for
+    // programs and AI clients. Everything they offer is in services/publicApi/registry.ts.
+    mountPublicApi(server.getApp(), {
+        reads: new LoopbackReads(`http://127.0.0.1:${serverConfig.port}`),
+        pages: new SitePages(),
+        keys: apiKeys,
+        verifySession: (token) => firebaseAuth.verify(token),
     });
 
     // --- Paid ad removal (PayPal) ---
@@ -287,7 +314,11 @@ async function main() {
     startCacheWarmer(serverConfig.port);
 
     // Evaluate alerts periodically (after the cache warmer has primed analytics).
-    pushAlerts.startInterval(Number(process.env.PUSH_EVAL_INTERVAL_MS) || 90000);
+    const everyMs = Number(process.env.PUSH_EVAL_INTERVAL_MS) || 90000;
+    pushAlerts.startInterval(everyMs);
+    // The channels of the accounts: email, webhook, Discord, Telegram and RSS.
+    void telegram.start();
+    alerts.start(everyMs);
 }
 
 main();

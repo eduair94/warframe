@@ -18,6 +18,7 @@ import { emptyUserData, type UserData, type UserDoc } from "./userTypes";
 import { mergeUserData } from "./userMerge";
 import { sanitizeLocale, sanitizeSection, sanitizeUserData, str } from "./userValidate";
 import type { VerifiedUser } from "./firebaseToken";
+import { keepApiEdits, type StoredUser } from "./account/AccountStore";
 
 const Schema = mongoose.Schema;
 
@@ -33,8 +34,8 @@ export class UserDataService {
     this.db.ensureIndex?.({ uid: 1 }, { unique: true, sparse: true }).catch(() => {});
   }
 
-  private async findDoc(uid: string): Promise<UserDoc | null> {
-    const rows = ((await this.db.allEntries({ uid })) as UserDoc[]) || [];
+  private async findDoc(uid: string): Promise<StoredUser | null> {
+    const rows = ((await this.db.allEntries({ uid })) as StoredUser[]) || [];
     return rows[0] || null;
   }
 
@@ -82,11 +83,20 @@ export class UserDataService {
    * concurrently cannot overwrite each other. `section` has already been
    * validated against USER_SECTIONS by the route, so the dotted path is not
    * attacker-controlled.
+   *
+   * `base` is the `updatedAt` this browser last saw. Alerts that a program made
+   * later with an API key are kept, and returned in `kept` so the page shows them.
    */
-  async saveSection(user: VerifiedUser, section: string, value: any): Promise<UserData> {
-    const clean = sanitizeSection(section, value);
+  async saveSection(user: VerifiedUser, section: string, value: any, base?: string): Promise<UserData & { kept?: UserData["watchlist"] }> {
+    let clean = sanitizeSection(section, value);
     if (clean === undefined) throw new Error("unknown section");
     const prev = await this.findDoc(user.uid);
+    let kept: UserData["watchlist"] = {};
+    if (section === "watchlist") {
+      const joined = keepApiEdits(clean as UserData["watchlist"], prev?.data?.watchlist, prev?.apiEdits, base);
+      clean = joined.value;
+      kept = joined.kept;
+    }
     const now = new Date().toISOString();
     const data: UserData = prev?.data ? sanitizeUserData(prev.data, now) : emptyUserData(now);
     (data as any)[section] = clean;
@@ -113,7 +123,7 @@ export class UserDataService {
         ),
       }
     );
-    return data;
+    return Object.keys(kept).length ? { ...data, kept } : data;
   }
 
   /**

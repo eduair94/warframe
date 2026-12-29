@@ -8,7 +8,7 @@
 
 ## API endpoints
 
-Backend (`server.ts`), paths relative to the API root. Verbs/flags come from the
+Backend (`server.ts`, `services/account/routes.ts`), paths relative to the API root. Verbs/flags come from the
 registration method (`getJsonCache` = cached, `*Auth` = Firebase-authed, `*Protected` = admin).
 
 | Path | Verb | What |
@@ -47,11 +47,66 @@ registration method (`getJsonCache` = cached, `*Auth` = Firebase-authed, `*Prote
 | `/me/sync` | POST · auth | Replace ONE section (watchlist | vault | goals | trades | settings). |
 | `/me/merge` | POST · auth | First sign-in on a device: union the local snapshot with the stored copy (newest wins per entry, never destructive). See services/userMerge. |
 | `/me/profile` | POST · auth |  |
-| `/me/delete` | POST · auth | Data-deletion request: drops the entire account document. |
+| `/me/delete` | POST · auth | Data-deletion request: drops everything stored for the account. |
 | `/me/ad-free` | GET · auth |  |
 | `/me/ad-free/checkout` | POST · auth |  |
 | `/me/ad-free/confirm` | POST · auth |  |
 | `/payments/paypal/webhook` | POST · provider webhook |  |
+| `/me/keys` | GET · auth | API keys of the account: name, permissions, last use. Never the key itself. |
+| `/me/keys` | POST · auth | Makes a key. The answer is the only time it is shown. |
+| `/me/keys/:id` | DELETE · auth |  |
+| `/me/channels` | GET · auth | Where price alerts go: email, webhook, Discord, Telegram, RSS. |
+| `/me/channels/:name` | PUT · auth |  |
+| `/me/channels/:name` | DELETE · auth |  |
+| `/me/channels/:name/test` | POST · auth |  |
+| `/me/channels/telegram/link` | POST · auth | One-tap link to connect the Telegram bot. |
+| `/me/alerts/events` | GET · auth | Alerts that fired in the last 30 days, and what happened with each delivery. |
+| `/me/chats` | GET · auth | AI conversations that the person chose to keep in the account. |
+| `/me/chats` | DELETE · auth |  |
+| `/me/chats/:id` | GET · auth |  |
+| `/me/chats/:id` | PUT · auth |  |
+| `/me/chats/:id` | DELETE · auth |  |
+| `/me/chats/images/:id` | GET · auth |  |
+| `/me/chats/images/:id` | PUT · auth |  |
+| `/feedback` | POST | Suggestions and bug reports, open to visitors. |
+| `/alerts/feed/:secret.xml` | GET | The private RSS feed of an account. The secret is in the address. |
+| `/alerts/stop/:token` | GET | The unsubscribe link of a mail. Opening it only asks: mail scanners open every link. |
+| `/alerts/stop/:token` | POST |  |
+| `/telegram/webhook` | POST | Messages that people send to the Telegram bot: /start <token> connects, /stop disconnects. |
+
+## Public API and MCP tools
+
+From `services/publicApi/registry.ts`. Each read is a `/v1` address and a tool of `POST /mcp`.
+Access: `public` = no key, `key` = API key or session, `account` = data of the person, `write` = key with that permission.
+
+| Path | Verb | Tool | Access | What |
+| --- | --- | --- | --- | --- |
+| `/v1/search` | GET | `search` | public | Search items, missions and riven weapons |
+| `/v1/items/{slug}` | GET | `get_item` | public | Price of an item |
+| `/v1/items/{slug}/history` | GET | `get_item_history` | key | Price history of an item |
+| `/v1/items/{slug}/depth` | GET | `get_item_depth` | key | Supply and demand of an item |
+| `/v1/items/{slug}/drops` | GET | `get_item_drops` | key | Where an item drops |
+| `/v1/items` | GET | `list_items` | key | Filter and rank the whole market |
+| `/v1/highlights` | GET | `get_highlights` | public | Today's highlights |
+| `/v1/movers` | GET | `list_movers` | key | What went up or down |
+| `/v1/sets` | GET | `list_sets` | key | Sets: whole or by parts |
+| `/v1/sets/{slug}` | GET | `get_set` | key | A Prime set and its parts |
+| `/v1/relics` | GET | `list_relics` | key | Relics by expected value |
+| `/v1/relics/{slug}` | GET | `get_relic` | key | What a relic holds and what it is worth |
+| `/v1/ducats` | GET | `list_ducats` | key | Prime parts to trade for ducats |
+| `/v1/endo-flips` | GET | `list_endo_flips` | key | Mods to rank up and sell |
+| `/v1/rivens` | GET | `list_riven_weapons` | key | Weapons with rivens |
+| `/v1/rivens/{slug}` | GET | `get_riven_stats` | key | What rivens of a weapon cost |
+| `/v1/missions` | GET | `list_missions` | key | Missions by platinum per run |
+| `/v1/missions/{slug}` | GET | `get_mission` | key | Rewards of a mission |
+| `/v1/foundry/{slug}` | GET | `get_foundry_item` | key | How to craft a weapon or Warframe |
+| `/v1/pages` | GET | `search_site` | key | Search the guides |
+| `/v1/pages/read` | GET | `read_page` | key | Read a guide |
+| `/v1/status` | GET | `market_status` | public | How fresh the data is |
+| `/v1/me/alerts` | GET | `list_my_alerts` | account | My price alerts |
+| `/v1/me/vault` | GET | `get_my_vault` | account | What my vault is worth |
+| `/v1/me/alerts/{slug}` | PUT | `set_alert` | write | Create or change a price alert |
+| `/v1/me/alerts/{slug}` | DELETE | `delete_alert` | write | Delete a price alert |
 
 ## Frontend routes → page file
 
@@ -62,9 +117,11 @@ Nuxt 4 file-based routing under `app/app/pages/`. `:x?` = optional param.
 | `/` | [app/app/pages/index.vue](app/app/pages/index.vue) |
 | `/account` | [app/app/pages/account.vue](app/app/pages/account.vue) |
 | `/ad-free` | [app/app/pages/ad-free.vue](app/app/pages/ad-free.vue) |
+| `/assistant` | [app/app/pages/assistant.vue](app/app/pages/assistant.vue) |
 | `/circuit` | [app/app/pages/circuit.vue](app/app/pages/circuit.vue) |
 | `/comparison` | [app/app/pages/comparison.vue](app/app/pages/comparison.vue) |
 | `/creators` | [app/app/pages/creators.vue](app/app/pages/creators.vue) |
+| `/developers` | [app/app/pages/developers.vue](app/app/pages/developers.vue) |
 | `/ducats` | [app/app/pages/ducats.vue](app/app/pages/ducats.vue) |
 | `/endo` | [app/app/pages/endo.vue](app/app/pages/endo.vue) |
 | `/faq` | [app/app/pages/faq.vue](app/app/pages/faq.vue) |
@@ -127,7 +184,13 @@ Nuxt 4 file-based routing under `app/app/pages/`. `:x?` = optional param.
 
 Business logic + external clients. Each `*.ts` usually has a sibling `*.test.ts`.
 
-`AdFreeService` · `AdFreeStore` · `AyatanPriceCalculator` · `BaseWarframeClient` · `CacheService` · `CacheWarmer` · `DropService` · `DucatMetadata` · `EndoCost` · `ErrorReporting` · `FoundryService` · `HeaderService` · `HttpService` · `ItemProcessor` · `ItemService` · `MarketAnalyticsService` · `MarketService` · `MissionService` · `ModFlipCalculator` · `OrderCalculator` · `PaypalClient` · `PriceFreshness` · `PriceHistoryService` · `PriceRefreshScheduler` · `ProxyManagerAdapter` · `PushAlertService` · `PushSubscriptionService` · `RelicService` · `RivenService` · `SetService` · `SocksConnector` · `SocksFailover` · `StatisticsCalculator` · `SyncStatus` · `TranslationService` · `UndiciHttpService` · `UserDataService` · `WfmIdentity` · `WfmProxy` · `WfmRateLimiter` · `WfmSyncGuard` · `adFreeRules` · `firebaseToken` · `index` · `missionSlug` · `pushEval` · `pushMessages` · `pushValidate` · `userMerge` · `userTypes` · `userValidate`
+`AdFreeService` · `AdFreeStore` · `AyatanPriceCalculator` · `BaseWarframeClient` · `CacheService` · `CacheWarmer` · `DropService` · `DucatMetadata` · `EndoCost` · `ErrorReporting` · `FoundryService` · `HeaderService` · `HttpService` · `ItemProcessor` · `ItemService` · `MarketAnalyticsService` · `MarketService` · `MissionService` · `ModFlipCalculator` · `OrderCalculator` · `PaypalClient` · `PriceFreshness` · `PriceHistoryService` · `PriceRefreshScheduler` · `ProxyManagerAdapter` · `PushAlertService` · `PushSubscriptionService` · `RelicService` · `RivenService` · `SetService` · `SocksConnector` · `SocksFailover` · `StatisticsCalculator` · `SyncStatus` · `TranslationService` · `UndiciHttpService` · `UserDataService` · `WfmIdentity` · `WfmProxy` · `WfmRateLimiter` · `WfmSyncGuard` · `adFreeRules` · `collection` · `dailyCounter` · `firebaseToken` · `index` · `mailer` · `missionSlug` · `publicOrigin` · `pushEval` · `pushMessages` · `pushValidate` · `siteFeedback` · `userMerge` · `userTypes` · `userValidate`
+
+- `services/account/`: `AccountStore` · `ApiKeys` · `Chats` · `indexes` · `routes`
+- `services/alerts/`: `channels` · `dispatcher` · `events` · `feed` · `messages` · `senders` · `telegram`
+- `services/live/`: `FairValueService` · `HotPoller` · `LiveConfig` · `LiveGateway` · `LiveStore` · `LiveTypes` · `SubscriptionManager` · `VerdictEngine` · `WfmFeed` · `WfmNewOrders`
+- `services/net/`: `publicHost`
+- `services/publicApi/`: `endoFlips` · `limits` · `market` · `mcp` · `openapi` · `params` · `registry` · `relicValue` · `routes` · `shape` · `sitePages` · `siteReads` · `text`
 
 ## Sync jobs (root `sync_*.ts`)
 
@@ -137,18 +200,21 @@ One-shot data importers run via `npm run <name>` / cron. They populate Mongo.
 
 ## i18n modules (`app/i18n/messages/`) — token traps
 
-43 locale modules. **Large ones — read narrowly (offset/limit or grep a key), never whole:**
+47 locale modules. **Large ones — read narrowly (offset/limit or grep a key), never whole:**
 
 | Module | Size |
 | --- | --- |
 | `app/i18n/messages/communityTools.ts` | 141 KB |
-| `app/i18n/messages/account.ts` | 118 KB |
+| `app/i18n/messages/assistant.ts` | 137 KB |
+| `app/i18n/messages/account.ts` | 120 KB |
 | `app/i18n/messages/endo.ts` | 114 KB |
 | `app/i18n/messages/foundry.ts` | 91 KB |
 | `app/i18n/messages/guidesChrome.ts` | 90 KB |
 | `app/i18n/messages/relicsValue.ts` | 86 KB |
 | `app/i18n/messages/setDetail.ts` | 60 KB |
 | `app/i18n/messages/live.ts` | 60 KB |
+| `app/i18n/messages/privacy.ts` | 59 KB |
+| `app/i18n/messages/access.ts` | 57 KB |
 | `app/i18n/messages/starChart3d.ts` | 54 KB |
 | `app/i18n/messages/vault.ts` | 51 KB |
 | `app/i18n/messages/flip.ts` | 51 KB |
@@ -159,11 +225,11 @@ One-shot data importers run via `npm run <name>` / cron. They populate Mongo.
 | `app/i18n/messages/portfolio.ts` | 47 KB |
 | `app/i18n/messages/relicFarming.ts` | 47 KB |
 | `app/i18n/messages/home.ts` | 45 KB |
+| `app/i18n/messages/nav.ts` | 44 KB |
 | `app/i18n/messages/rivenValue.ts` | 44 KB |
-| `app/i18n/messages/nav.ts` | 43 KB |
 | `app/i18n/messages/vaultedWorth.ts` | 42 KB |
 | `app/i18n/messages/comparison.ts` | 41 KB |
-| `app/i18n/messages/privacy.ts` | 38 KB |
+| `app/i18n/messages/developers.ts` | 38 KB |
 | `app/i18n/messages/circuit.ts` | 37 KB |
 | `app/i18n/messages/volatility.ts` | 37 KB |
 | `app/i18n/messages/starChart.ts` | 37 KB |
@@ -174,4 +240,4 @@ One-shot data importers run via `npm run <name>` / cron. They populate Mongo.
 | `app/i18n/messages/adFree.ts` | 31 KB |
 | `app/i18n/messages/toolDetail.ts` | 30 KB |
 
-_11 smaller modules omitted. See `app/i18n/CLAUDE.md`._
+_12 smaller modules omitted. See `app/i18n/CLAUDE.md`._

@@ -1,6 +1,6 @@
 // AUTO-GENERATED (English hand-written, other locales via scripts/seo-i18n-gen.mjs)
 // Localized SEO title/description for the account pages: /vault, /goals,
-// /ledger and /account. Merged into LOCALIZED_SEO by seo.ts.
+// /ledger, /account, /assistant and /developers. Merged into LOCALIZED_SEO by seo.ts.
 //
 // The blocking `i18n:check` SEO-parity gate requires every PAGE_SEO key to have
 // a non-empty title AND description in all 12 non-English locales, so this file
@@ -9,6 +9,14 @@ import type { PageSeo } from './seo'
 
 export const PAGE_SEO_I18N_ACCOUNT: Record<string, Record<string, PageSeo>> = {
   "en": {
+    "/assistant": {
+      "title": "AI Chat for Warframe Trading — Prices, Relics & Farming",
+      "description": "Ask in your own words what an item is worth, which relics pay best or where a part drops. Answers from live Warframe market data, with links to every number."
+    },
+    "/developers": {
+      "title": "Warframe Market API & MCP Server — Prices, Relics, Rivens",
+      "description": "Free API, MCP server and Claude skill for Warframe trading data: item prices and trends, relic and set values, riven statistics, drops and signed webhooks."
+    },
     "/privacy": {
       "title": "Privacy — Tenno Ledger",
       "description": "What this site keeps, what it measures and how to avoid it. Google Analytics, Microsoft Clarity, Sentry, Firebase."
@@ -39,6 +47,14 @@ export const PAGE_SEO_I18N_ACCOUNT: Record<string, Record<string, PageSeo>> = {
     }
   },
   "es": {
+    "/assistant": {
+      "title": "Chat de IA para comercio en Warframe — Precios, Relics y farmeo",
+      "description": "Pregunta con tus propias palabras cuánto vale un objeto, qué Relics rinden mejor o dónde cae una parte. Respuestas con datos en vivo del mercado de Warframe, con enlaces para cada cifra."
+    },
+    "/developers": {
+      "title": "API y servidor MCP de Warframe Market — Precios, Relics, Rivens",
+      "description": "API gratuita, servidor MCP y skill de Claude para datos de comercio en Warframe: precios y tendencias de objetos, valores de Relics y sets, estadísticas de Rivens, drops y webhooks firmados."
+    },
     "/privacy": {
       "title": "Privacidad — Tenno Ledger",
       "description": "Qué guarda este sitio, qué mide y cómo evitarlo. Google Analytics, Microsoft Clarity, Sentry, Firebase."
@@ -69,6 +85,14 @@ export const PAGE_SEO_I18N_ACCOUNT: Record<string, Record<string, PageSeo>> = {
     }
   },
   "pt": {
+    "/assistant": {
+      "title": "Chat de IA para Negociações no Warframe — Preços, Relics e Farming",
+      "description": "Pergunte com suas palavras quanto vale um item, quais Relics rendem mais ou onde uma parte dropa. Respostas com dados em tempo real do mercado de Warframe, com links para cada valor."
+    },
+    "/developers": {
+      "title": "API e Servidor MCP de Warframe Market — Preços, Relics, Rivens",
+      "description": "API gratuita, servidor MCP e skill do Claude para dados de negociação de Warframe: preços e tendências de itens, valores de Relics e sets, estatísticas de rivens, drops e webhooks assinados."
+    },
     "/privacy": {
       "title": "Privacidade — Tenno Ledger",
       "description": "O que este site guarda, o que mede e como evitar isso. Google Analytics, Microsoft Clarity, Sentry, Firebase."
@@ -99,6 +123,14 @@ export const PAGE_SEO_I18N_ACCOUNT: Record<string, Record<string, PageSeo>> = {
     }
   },
   "de": {
+    "/assistant": {
+      "title": "KI-Chat für Warframe-Trading — Preise, Relics & Farming",
+      "description": "Frag in eigenen Worten, was ein Item wert ist, welche Relics sich am meisten lohnen oder wo ein Teil droppt. Antworten aus Live-Warframe-Marktdaten, mit Links zu jeder Zahl."
+    },
+    "/developers": {
+      "title": "Warframe Market API & MCP-Server — Preise, Relics, Rivens",
+      "description": "Kostenlose API, MCP-Server und Claude-Skill für Warframe-Trading-Daten: Itempreise und Trends, Relic- und Set-Werte, Riven-Statistiken, Drops und signierte Webhooks."
+    },
     "/privacy": {
       "title": "Datenschutz — Tenno Ledger",
       "description": "Was diese Website speichert, was sie misst und wie du es vermeidest. Google Analytics, Microsoft Clarity, Sentry, Firebase."
@@ -129,6 +161,14 @@ export const PAGE_SEO_I18N_ACCOUNT: Record<string, Record<string, PageSeo>> = {
     }
   },
   "fr": {
+    "/assistant": {
+      "title": "Chat IA pour le trading Warframe — Prix, Relics et farming",
+      "description": "Demandez avec vos propres mots la valeur d'un objet, quelles Relics rapportent le plus ou où trouver un composant. Réponses issues des données du marché Warframe en direct, avec des liens vers chaque chiffre."
+    },
+    "/developers": {
+      "title": "API et serveur MCP Warframe Market — Prix, Relics, Rivens",
+      "description": "API gratuite, serveur MCP et skill Claude pour les données de trading Warframe : prix et tendances des objets, valeur des Relics et des sets, statistiques de Rivens, drops et webhooks signés."
+    },
     "/privacy": {
       "title": "Confidentialité — Tenno Ledger",
       "description": "Ce que ce site conserve, ce qu’il mesure et comment l’éviter. Google Analytics, Microsoft Clarity, Sentry, Firebase."
@@ -159,6 +199,14 @@ export const PAGE_SEO_I18N_ACCOUNT: Record<string, Record<string, PageSeo>> = {
     }
   },
   "ru": {
+    "/assistant": {
+      "title": "ИИ-чат для торговли в Warframe — цены, Relic и фарм",
+      "description": "Спросите простыми словами, сколько стоит предмет, какие Relic выгоднее или где падает деталь. Ответы на основе актуальных данных рынка Warframe со ссылками на каждую цифру."
+    },
+    "/developers": {
+      "title": "API и MCP-сервер Warframe Market — цены, Relic, Riven",
+      "description": "Бесплатные API, MCP-сервер и навык Claude для торговых данных Warframe: цены и тренды предметов, стоимость Relic и сетов, статистика Riven, дроп и подписанные вебхуки."
+    },
     "/privacy": {
       "title": "Конфиденциальность — Tenno Ledger",
       "description": "Что хранит этот сайт, что он измеряет и как этого избежать. Google Analytics, Microsoft Clarity, Sentry, Firebase."
@@ -189,6 +237,14 @@ export const PAGE_SEO_I18N_ACCOUNT: Record<string, Record<string, PageSeo>> = {
     }
   },
   "ko": {
+    "/assistant": {
+      "title": "Warframe 거래를 위한 AI 챗 — 시세, Relic 및 파밍",
+      "description": "아이템 가치, 최고 수익 Relic, 부품 획득처를 자유롭게 질문해 보세요. 실시간 Warframe 마켓 데이터 기반 답변과 모든 수치의 출처 링크를 제공합니다."
+    },
+    "/developers": {
+      "title": "Warframe Market API 및 MCP 서버 — 시세, Relic, 리벤",
+      "description": "Warframe 거래 데이터를 위한 무료 API, MCP 서버 및 Claude 스킬: 아이템 시세 및 추세, Relic 및 세트 가치, 리벤 통계, 드롭처 및 서명된 웹훅."
+    },
     "/privacy": {
       "title": "개인정보 보호 — Tenno Ledger",
       "description": "이 사이트가 저장하고 측정하는 정보와 이를 피하는 방법입니다. Google Analytics, Microsoft Clarity, Sentry, Firebase."
@@ -219,6 +275,14 @@ export const PAGE_SEO_I18N_ACCOUNT: Record<string, Record<string, PageSeo>> = {
     }
   },
   "ja": {
+    "/assistant": {
+      "title": "Warframeトレード向けAIチャット — 価格、Relic、ドロップ",
+      "description": "アイテムの相場や最高効率のRelic、パーツの入手先などを自由に質問。リアルタイムのWarframe市場データに基づき、各数値へのリンク付きで回答します。"
+    },
+    "/developers": {
+      "title": "Warframe Market API & MCPサーバー — 相場、Relic、Riven",
+      "description": "Warframeトレードデータ向けの無料API、MCPサーバー、Claudeスキル：アイテム相場と推移、Relicやセットの価値、Riven統計、ドロップ情報、署名付きWebhook。"
+    },
     "/privacy": {
       "title": "プライバシー — Tenno Ledger",
       "description": "このサイトが保存する情報、計測する内容、それを避ける方法について。 Google Analytics, Microsoft Clarity, Sentry, Firebase."
@@ -249,6 +313,14 @@ export const PAGE_SEO_I18N_ACCOUNT: Record<string, Record<string, PageSeo>> = {
     }
   },
   "zh-hans": {
+    "/assistant": {
+      "title": "Warframe 交易 AI 对话 —— 价格、Relic 与刷取指南",
+      "description": "用自然语言随心提问：查询物品价值、哪些 Relic 收益最高或部件掉落出处。基于 Warframe 实时市场数据作答，每个数字均附来源链接。"
+    },
+    "/developers": {
+      "title": "Warframe Market API 与 MCP 服务器 —— 价格、Relic、紫卡",
+      "description": "提供 Warframe 交易数据的免费 API、MCP 服务器与 Claude Skill：涵盖物品价格及走势、Relic 与整套价值、紫卡统计、掉落信息和签名 Webhook。"
+    },
     "/privacy": {
       "title": "隐私 — Tenno Ledger",
       "description": "本站保存哪些信息、统计哪些内容，以及如何避免。 Google Analytics, Microsoft Clarity, Sentry, Firebase."
@@ -279,6 +351,14 @@ export const PAGE_SEO_I18N_ACCOUNT: Record<string, Record<string, PageSeo>> = {
     }
   },
   "zh-hant": {
+    "/assistant": {
+      "title": "Warframe 交易 AI 對話 — 價格、Relic 與刷寶",
+      "description": "用自己的話詢問物品價值、哪些 Relic 收益最高或部件在哪掉落。所有回答皆基於即時 Warframe 市場數據，並附帶每個數據的來源連結。"
+    },
+    "/developers": {
+      "title": "Warframe 市場 API 與 MCP 伺服器 — 價格、Relic、紫卡",
+      "description": "用於 Warframe 交易數據的免費 API、MCP 伺服器與 Claude Skill：物品價格與趨勢、Relic 與套裝價值、紫卡統計數據、掉落資訊與簽章 Webhook。"
+    },
     "/privacy": {
       "title": "隱私權 — Tenno Ledger",
       "description": "本站保存哪些資訊、統計哪些內容，以及如何避免。 Google Analytics, Microsoft Clarity, Sentry, Firebase."
@@ -309,6 +389,14 @@ export const PAGE_SEO_I18N_ACCOUNT: Record<string, Record<string, PageSeo>> = {
     }
   },
   "pl": {
+    "/assistant": {
+      "title": "Czat AI do handlu w Warframe — ceny, Relics i farming",
+      "description": "Zapytaj własnymi słowami, ile wart jest przedmiot, które Relics są najbardziej opłacalne lub gdzie dropi część. Odpowiedzi na podstawie danych rynkowych Warframe na żywo, z linkami do każdej liczby."
+    },
+    "/developers": {
+      "title": "API i serwer MCP rynku Warframe — ceny, Relics, Rivens",
+      "description": "Darmowe API, serwer MCP i skill Claude dla danych handlowych Warframe: ceny i trendy przedmiotów, wartości Relic i zestawów, statystyki Riven, dropy i podpisane webhooki."
+    },
     "/privacy": {
       "title": "Prywatność — Tenno Ledger",
       "description": "Co ta strona przechowuje, co mierzy i jak tego uniknąć. Google Analytics, Microsoft Clarity, Sentry, Firebase."
@@ -339,6 +427,14 @@ export const PAGE_SEO_I18N_ACCOUNT: Record<string, Record<string, PageSeo>> = {
     }
   },
   "it": {
+    "/assistant": {
+      "title": "Chat IA per il trading su Warframe — Prezzi, Relic e farming",
+      "description": "Chiedi con parole tue quanto vale un oggetto, quali Relic rendono di più o dove trovare una parte. Risposte basate sui dati di mercato in tempo reale di Warframe, con link a ogni numero."
+    },
+    "/developers": {
+      "title": "API e server MCP per Warframe Market — Prezzi, Relic, Riven",
+      "description": "API gratuita, server MCP e skill per Claude per i dati di trading di Warframe: prezzi e trend degli oggetti, valori di Relic e set, statistiche sui Riven, drop e webhook firmati."
+    },
     "/privacy": {
       "title": "Privacy — Tenno Ledger",
       "description": "Che cosa conserva questo sito, che cosa misura e come evitarlo. Google Analytics, Microsoft Clarity, Sentry, Firebase."
@@ -369,6 +465,14 @@ export const PAGE_SEO_I18N_ACCOUNT: Record<string, Record<string, PageSeo>> = {
     }
   },
   "uk": {
+    "/assistant": {
+      "title": "ШІ-чат для торгівлі у Warframe — ціни, Relic та фарм",
+      "description": "Запитуйте своїми словами, скільки коштує предмет, які Relic найвигідніші або де випадає деталь. Відповіді на основі актуальних даних ринку Warframe із посиланнями на кожну цифру."
+    },
+    "/developers": {
+      "title": "Warframe Market API та MCP-сервер — ціни, Relic, Riven",
+      "description": "Безкоштовні API, MCP-сервер і навичка Claude для торгових даних Warframe: ціни й тренди предметів, вартість Relic і сетів, статистика Riven, дроп та підписані вебхуки."
+    },
     "/privacy": {
       "title": "Конфіденційність — Tenno Ledger",
       "description": "Що зберігає цей сайт, що він вимірює і як цього уникнути. Google Analytics, Microsoft Clarity, Sentry, Firebase."

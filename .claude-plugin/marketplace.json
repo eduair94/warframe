@@ -1,0 +1,14 @@
+{
+  "name": "tenno-ledger",
+  "owner": { "name": "Tenno Ledger", "url": "https://tennoledger.com" },
+  "metadata": { "description": "Warframe trading data for Claude: prices, relics, sets, rivens, drops and price alerts." },
+  "plugins": [
+    {
+      "name": "tenno-ledger",
+      "source": "./plugins/tenno-ledger",
+      "description": "Live Warframe prices, relic and set values, riven statistics, drops, guides and price alerts.",
+      "category": "productivity",
+      "homepage": "https://tennoledger.com/developers"
+    }
+  ]
+}

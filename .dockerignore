@@ -1,6 +1,8 @@
 node_modules
 dist
-app
+app/node_modules
+app/.nuxt
+app/.output*
 .git
 .env
 .env.*
