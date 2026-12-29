@@ -32,7 +32,7 @@
             <span class="cir-now__group">{{ t('circuit.group', { g: nowState_group }) }}</span>
           </div>
           <div class="cir-chips">
-            <span v-for="w in incarnonsNow" :key="w" class="cir-chip cir-chip--sp">{{ w }}</span>
+            <button v-for="w in incarnonsNow" :key="w" type="button" class="cir-chip cir-chip--sp" @click="openItem('incarnon', w, 'now')">{{ w }}</button>
           </div>
           <p class="cir-now__note">{{ t('circuit.incarnonNote') }}</p>
         </div>
@@ -42,11 +42,13 @@
             {{ t('circuit.warframesThisWeek') }}
           </div>
           <div class="cir-chips">
-            <span v-for="f in warframesNow" :key="f" class="cir-chip">{{ f }}</span>
+            <button v-for="f in warframesNow" :key="f" type="button" class="cir-chip" @click="openItem('warframe', f, 'now')">{{ f }}</button>
           </div>
           <p class="cir-now__note">{{ t('circuit.warframeNote') }}</p>
         </div>
       </section>
+
+      <p class="cir-hint"><v-icon size="16">mdi-bell-ring-outline</v-icon> {{ t('circuit.item.hint') }}</p>
 
       <!-- Incarnon full rotation -->
       <section class="cir-sec">
@@ -65,9 +67,9 @@
               <tr v-for="(grp, i) in INCARNON_ROTATION" :key="i" :class="{ 'is-now': i === hardIdx }">
                 <td class="col-name cir-grp" :data-label="t('circuit.col.group')">{{ INCARNON_GROUP_LABELS[i] }}</td>
                 <td class="is-wide" :data-label="t('circuit.col.weapons')">
-                  <span v-for="w in grp" :key="w" class="cir-inline">{{ w }}</span>
+                  <button v-for="w in grp" :key="w" type="button" class="cir-inline" @click="openItem('incarnon', w, 'schedule')">{{ w }}</button>
                 </td>
-                <td class="cir-when" :data-label="t('circuit.col.when')">{{ whenLabel(i, hardIdx, INCARNON_ROTATION.length) }}</td>
+                <td class="cir-when" :data-label="t('circuit.col.when')">{{ whenLabel(i, hardIdx, INCARNON_ROTATION.length) }}<span v-if="i !== hardIdx" class="cir-when__day">{{ circuitDay(nextWeekStart(i, hardIdx, INCARNON_ROTATION.length, state.weekStartMs), locale) }}</span></td>
               </tr>
             </tbody>
           </table>
@@ -91,9 +93,9 @@
               <tr v-for="(wk, i) in NORMAL_ROTATION" :key="i" :class="{ 'is-now': i === normalIdx }">
                 <td class="col-name cir-grp" :data-label="t('circuit.col.week')">{{ i + 1 }}</td>
                 <td class="is-wide" :data-label="t('circuit.col.warframes')">
-                  <span v-for="f in wk" :key="f" class="cir-inline">{{ f }}</span>
+                  <button v-for="f in wk" :key="f" type="button" class="cir-inline" @click="openItem('warframe', f, 'schedule')">{{ f }}</button>
                 </td>
-                <td class="cir-when" :data-label="t('circuit.col.when')">{{ whenLabel(i, normalIdx, NORMAL_ROTATION.length) }}</td>
+                <td class="cir-when" :data-label="t('circuit.col.when')">{{ whenLabel(i, normalIdx, NORMAL_ROTATION.length) }}<span v-if="i !== normalIdx" class="cir-when__day">{{ circuitDay(nextWeekStart(i, normalIdx, NORMAL_ROTATION.length, state.weekStartMs), locale) }}</span></td>
               </tr>
             </tbody>
           </table>
@@ -109,6 +111,7 @@
         {{ t('circuit.disclaimer') }}
       </v-alert>
     </div>
+    <CircuitItemDialog v-if="picked" v-model="itemOpen" v-bind="picked" />
   </div>
 </template>
 
@@ -118,13 +121,16 @@ import {
   NORMAL_ROTATION,
   INCARNON_ROTATION,
   INCARNON_GROUP_LABELS,
+  circuitDay,
   circuitState,
+  currentGroup,
   matchRotationIndex,
+  nextWeekStart,
 } from '~/data/circuit'
 
 const { t, locale } = useI18n()
 const localePath = useLocalePath()
-const { trackContent } = useAnalytics()
+const { trackContent, trackDialog } = useAnalytics()
 
 // SSR-stable "now" (server value transfers to client → no hydration mismatch on
 // the highlighted week). The live countdown uses a separate client-only tick.
@@ -133,7 +139,7 @@ const state = computed(() => circuitState(nowState.value))
 
 // Live worldState cross-check (self-corrects the highlight if DE shifts a pool).
 // warframestat blocks bot fetches without a UA; server-side fetch with one works.
-const { data: cycle } = await useAsyncData('circuit-duviri-cycle', () =>
+const { data: cycle, refresh: refreshCycle } = await useAsyncData('circuit-duviri-cycle', () =>
   $fetch<any>('https://api.warframestat.us/pc/duviriCycle', {
     headers: {
       'user-agent':
@@ -151,8 +157,9 @@ const apiNormalIdx = computed(() => matchRotationIndex(NORMAL_ROTATION, apiChoic
 const apiHardIdx = computed(() => matchRotationIndex(INCARNON_ROTATION, apiChoices('EXC_HARD', 'hard')))
 
 // Prefer the live API index when it matched a known group; else the clock.
-const normalIdx = computed(() => (apiNormalIdx.value >= 0 ? apiNormalIdx.value : state.value.normalIdx))
-const hardIdx = computed(() => (apiHardIdx.value >= 0 ? apiHardIdx.value : state.value.hardIdx))
+const sinceReset = computed(() => nowState.value - state.value.weekStartMs)
+const normalIdx = computed(() => currentGroup(apiNormalIdx.value, state.value.normalIdx, NORMAL_ROTATION.length, sinceReset.value))
+const hardIdx = computed(() => currentGroup(apiHardIdx.value, state.value.hardIdx, INCARNON_ROTATION.length, sinceReset.value))
 
 const warframesNow = computed(() => NORMAL_ROTATION[normalIdx.value])
 const incarnonsNow = computed(() => INCARNON_ROTATION[hardIdx.value])
@@ -171,6 +178,23 @@ const resetDate = computed(() => {
     return d.toUTCString().slice(0, 16)
   }
 })
+
+// Tapping any name of the page tells when it is available and offers a reminder.
+type ItemKind = 'incarnon' | 'warframe'
+const picked = ref<{ kind: ItemKind; name: string; backMs: number; activeUntilMs?: number }>()
+const itemOpen = ref(false)
+function openItem(kind: ItemKind, name: string, source: 'now' | 'schedule') {
+  const [rotation, current] = kind === 'incarnon' ? [INCARNON_ROTATION, hardIdx.value] : [NORMAL_ROTATION, normalIdx.value]
+  const group = rotation.findIndex((names) => names.includes(name))
+  picked.value = {
+    kind,
+    name,
+    backMs: nextWeekStart(group, current, rotation.length, state.value.weekStartMs),
+    activeUntilMs: group === current ? state.value.nextResetMs : undefined,
+  }
+  itemOpen.value = true
+  trackDialog('circuit_item', { item_name: name, source })
+}
 
 // "in N weeks" / "this week" / "next week" label per rotation row.
 function whenLabel(i: number, current: number, len: number): string {
@@ -205,10 +229,17 @@ function finishLoading(attempt = 0) {
     else if (attempt < 20) finishLoading(attempt + 1)
   })
 }
+// The page may come from a cache, or stay open, across the Monday reset.
+function syncClock() {
+  tick.value = Date.now()
+  if (tick.value < state.value.nextResetMs) return
+  nowState.value = tick.value
+  refreshCycle()
+}
 onMounted(() => {
   mounted.value = true
-  tick.value = Date.now()
-  timer = setInterval(() => (tick.value = Date.now()), 30000)
+  syncClock()
+  timer = setInterval(syncClock, 30000)
   finishLoading()
 })
 onBeforeUnmount(() => {
@@ -294,11 +325,16 @@ onBeforeUnmount(() => {
   font-family: 'Rajdhani', sans-serif;
   font-weight: 600;
   font-size: 0.92rem;
+  min-height: 40px;
   padding: 6px 12px;
   color: #eef1f8;
   background: rgba(53, 214, 208, 0.1);
   border: 1px solid rgba(53, 214, 208, 0.3);
   clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
+}
+.cir-chip:hover,
+.cir-chip:focus-visible {
+  border-color: #e7cf95;
 }
 .cir-chip--sp {
   background: rgba(200, 168, 92, 0.12);
@@ -339,10 +375,33 @@ onBeforeUnmount(() => {
     width: 64px;
   }
 }
+.cir-hint {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 0 30px 16px;
+  color: #35d6d0;
+  font-size: 0.92rem;
+}
 .cir-inline {
   display: inline-block;
+  padding: 0;
+  background: none;
+  border: 0;
+  min-height: 32px;
   margin: 2px 6px 2px 0;
   color: #dfe3f0;
+  text-decoration: underline dotted rgba(200, 168, 92, 0.7);
+  text-underline-offset: 4px;
+}
+.cir-inline:hover {
+  color: #e7cf95;
+}
+.cir-chip:focus-visible,
+.cir-inline:focus-visible {
+  outline: 2px solid #35d6d0;
+  outline-offset: 2px;
 }
 .cir-inline:not(:last-child)::after {
   content: '·';
@@ -353,6 +412,10 @@ onBeforeUnmount(() => {
   font-family: 'Rajdhani', sans-serif;
   color: #9aa0b4;
   white-space: nowrap;
+}
+.cir-when__day {
+  display: block;
+  color: #dfe3f0;
 }
 .cir-table tr.is-now {
   background: rgba(53, 214, 208, 0.08) !important;
@@ -391,7 +454,8 @@ onBeforeUnmount(() => {
     padding-left: 16px;
     padding-right: 16px;
   }
-  .cir-sec {
+  .cir-sec,
+  .cir-hint {
     padding-left: 16px;
     padding-right: 16px;
   }

@@ -32,6 +32,18 @@ export default {
         "inWeeks": "in {n} weeks"
       },
       "countdown": "in {d}d {h}h {m}m",
+      "item": {
+        "hint": "Tap a name for its next date and a reminder.",
+        "activeUntil": "In the Circuit now, until {date}",
+        "backOn": "Next time: {date}",
+        "remindGoogle": "Remind me with Google Calendar",
+        "remindFile": "Calendar file (.ics)",
+        "riven": "{name} riven prices",
+        "primeSet": "{name} Prime set price",
+        "eventTitle": "{name} is back in the Circuit",
+        "eventDetails": "Available this week in the Duviri Circuit, from the Monday 00:00 UTC reset.",
+        "close": "Close"
+      },
       "duviriGuide": "Duviri & Circuit guide",
       "steelPathGuide": "Steel Path guide",
       "disclaimer": "Rotation is computed from the weekly Monday 00:00 UTC reset and cross-checked against the live Warframe worldState. If Digital Extremes adds new weapons or frames to a pool, the current week self-corrects from the live data."
@@ -72,6 +84,18 @@ export default {
         "inWeeks": "en {n} semanas"
       },
       "countdown": "en {d}d {h}h {m}m",
+      "item": {
+        "hint": "Toca un nombre para ver su próxima fecha y crear un recordatorio.",
+        "activeUntil": "Está en el Circuito ahora, hasta el {date}",
+        "backOn": "Próxima vez: {date}",
+        "remindGoogle": "Recordarme con Google Calendar",
+        "remindFile": "Archivo de calendario (.ics)",
+        "riven": "Precios de rivens de {name}",
+        "primeSet": "Precio del set {name} Prime",
+        "eventTitle": "{name} vuelve al Circuito",
+        "eventDetails": "Disponible esta semana en el Circuito de Duviri, desde el reinicio del lunes a las 00:00 UTC.",
+        "close": "Cerrar"
+      },
       "duviriGuide": "Guía de Duviri y The Circuit",
       "steelPathGuide": "Guía de Steel Path",
       "disclaimer": "La rotación se calcula a partir del reinicio semanal de los lunes a las 00:00 UTC y se contrasta con el worldState en vivo de Warframe. Si Digital Extremes añade nuevas armas o Warframes a un grupo, la semana actual se autocorrige con los datos en vivo."
@@ -112,6 +136,18 @@ export default {
         "inWeeks": "em {n} semanas"
       },
       "countdown": "em {d}d {h}h {m}m",
+      "item": {
+        "hint": "Toque em um nome para ver a próxima data e criar um lembrete.",
+        "activeUntil": "No Circuit agora, até {date}",
+        "backOn": "Próxima vez: {date}",
+        "remindGoogle": "Lembrar com o Google Agenda",
+        "remindFile": "Arquivo de calendário (.ics)",
+        "riven": "Preços de rivens de {name}",
+        "primeSet": "Preço do set {name} Prime",
+        "eventTitle": "{name} está de volta ao Circuit",
+        "eventDetails": "Disponível esta semana no Circuit de Duviri, a partir do reset de segunda-feira às 00:00 UTC.",
+        "close": "Fechar"
+      },
       "duviriGuide": "Guia de Duviri e Circuit",
       "steelPathGuide": "Guia do Steel Path",
       "disclaimer": "A rotação é calculada a partir do reset semanal de segunda-feira às 00:00 UTC e verificada com o worldState ao vivo do Warframe. Se a Digital Extremes adicionar novas armas ou frames a um grupo, a semana atual se corrige automaticamente com os dados ao vivo."
@@ -152,6 +188,18 @@ export default {
         "inWeeks": "in {n} Wochen"
       },
       "countdown": "in {d}T {h}Std {m}Min",
+      "item": {
+        "hint": "Tippe auf einen Namen für den nächsten Termin und eine Erinnerung.",
+        "activeUntil": "Jetzt im Circuit, bis {date}",
+        "backOn": "Nächstes Mal: {date}",
+        "remindGoogle": "Mit Google Kalender erinnern",
+        "remindFile": "Kalenderdatei (.ics)",
+        "riven": "Riven-Preise für {name}",
+        "primeSet": "Preis des {name}-Prime-Sets",
+        "eventTitle": "{name} ist wieder im Circuit",
+        "eventDetails": "Diese Woche im Duviri-Circuit verfügbar, ab dem Reset am Montag um 00:00 UTC.",
+        "close": "Schließen"
+      },
       "duviriGuide": "Duviri- & Circuit-Guide",
       "steelPathGuide": "Steel-Path-Guide",
       "disclaimer": "Die Rotation wird aus der wöchentlichen Zurücksetzung montags 00:00 UTC berechnet und mit dem Live-Warframe-worldState abgeglichen. Wenn Digital Extremes neue Waffen oder Frames zu einem Pool hinzufügt, korrigiert sich die aktuelle Woche selbst aus den Live-Daten."
@@ -192,6 +240,18 @@ export default {
         "inWeeks": "dans {n} semaines"
       },
       "countdown": "dans {d}j {h}h {m}m",
+      "item": {
+        "hint": "Touchez un nom pour voir sa prochaine date et créer un rappel.",
+        "activeUntil": "Dans le Circuit en ce moment, jusqu’au {date}",
+        "backOn": "Prochaine fois : {date}",
+        "remindGoogle": "Me le rappeler avec Google Agenda",
+        "remindFile": "Fichier de calendrier (.ics)",
+        "riven": "Prix des rivens pour {name}",
+        "primeSet": "Prix du set {name} Prime",
+        "eventTitle": "{name} est de retour dans le Circuit",
+        "eventDetails": "Disponible cette semaine dans le Circuit de Duviri, dès la réinitialisation du lundi à 00:00 UTC.",
+        "close": "Fermer"
+      },
       "duviriGuide": "Guide Duviri & Circuit",
       "steelPathGuide": "Guide Steel Path",
       "disclaimer": "La rotation est calculée à partir de la réinitialisation hebdomadaire du lundi 00:00 UTC et recoupée avec le worldState en direct de Warframe. Si Digital Extremes ajoute de nouvelles armes ou frames à un pool, la semaine en cours se corrige d'elle-même à partir des données en direct."
@@ -232,6 +292,18 @@ export default {
         "inWeeks": "через {n} нед."
       },
       "countdown": "через {d}д {h}ч {m}м",
+      "item": {
+        "hint": "Нажмите на название, чтобы узнать следующую дату и создать напоминание.",
+        "activeUntil": "Сейчас в Circuit, до {date}",
+        "backOn": "Следующий раз: {date}",
+        "remindGoogle": "Напомнить через Google Календарь",
+        "remindFile": "Файл календаря (.ics)",
+        "riven": "Цены Riven: {name}",
+        "primeSet": "Цена комплекта {name} Prime",
+        "eventTitle": "{name} снова в Circuit",
+        "eventDetails": "Доступно на этой неделе в Duviri Circuit, начиная со сброса в понедельник в 00:00 UTC.",
+        "close": "Закрыть"
+      },
       "duviriGuide": "Гайд по Duviri и Circuit",
       "steelPathGuide": "Гайд по Steel Path",
       "disclaimer": "Ротация вычисляется на основе еженедельного сброса в понедельник в 00:00 UTC и сверяется с живым worldState Warframe. Если Digital Extremes добавит новое оружие или фреймы в пул, текущая неделя самокорректируется по живым данным."
@@ -272,6 +344,18 @@ export default {
         "inWeeks": "{n}주 후"
       },
       "countdown": "{d}일 {h}시간 {m}분 후",
+      "item": {
+        "hint": "이름을 누르면 다음 날짜를 확인하고 알림을 만들 수 있습니다.",
+        "activeUntil": "지금 Circuit에서 획득 가능, {date}까지",
+        "backOn": "다음 일정: {date}",
+        "remindGoogle": "Google 캘린더로 알림 받기",
+        "remindFile": "캘린더 파일 (.ics)",
+        "riven": "{name} 리벤 가격",
+        "primeSet": "{name} Prime 세트 가격",
+        "eventTitle": "{name}, Circuit에 다시 등장",
+        "eventDetails": "이번 주 Duviri Circuit에서 획득할 수 있습니다. 월요일 00:00 UTC 초기화부터 시작됩니다.",
+        "close": "닫기"
+      },
       "duviriGuide": "Duviri & Circuit 가이드",
       "steelPathGuide": "Steel Path 가이드",
       "disclaimer": "로테이션은 매주 월요일 00:00 UTC 초기화를 기준으로 계산되며, 실시간 Warframe worldState와 교차 확인됩니다. Digital Extremes가 풀에 새로운 무기나 프레임을 추가하면, 현재 주차는 실시간 데이터를 통해 자동으로 보정됩니다."
@@ -312,6 +396,18 @@ export default {
         "inWeeks": "{n} 週間後"
       },
       "countdown": "{d}日 {h}時間 {m}分後",
+      "item": {
+        "hint": "名前をタップすると、次の日程の確認とリマインダーの作成ができます。",
+        "activeUntil": "現在 Circuit に登場中（{date}まで）",
+        "backOn": "次回：{date}",
+        "remindGoogle": "Googleカレンダーでリマインド",
+        "remindFile": "カレンダーファイル (.ics)",
+        "riven": "{name}のRiven価格",
+        "primeSet": "{name} Primeセットの価格",
+        "eventTitle": "{name} が Circuit に再登場",
+        "eventDetails": "今週の Duviri Circuit で入手可能。月曜 00:00 UTC のリセットから始まります。",
+        "close": "閉じる"
+      },
       "duviriGuide": "Duviri & Circuit ガイド",
       "steelPathGuide": "Steel Path ガイド",
       "disclaimer": "ローテーションは毎週月曜 00:00 UTC のリセットを基準に計算し、ライブの Warframe worldState と照合しています。Digital Extremes がプールに新しい武器やフレームを追加した場合、今週の表示はライブデータから自動で補正されます。"
@@ -352,6 +448,18 @@ export default {
         "inWeeks": "{n} 周后"
       },
       "countdown": "还有 {d}天 {h}时 {m}分",
+      "item": {
+        "hint": "点按名称即可查看下次日期并创建提醒。",
+        "activeUntil": "目前在回廊中，截至 {date}",
+        "backOn": "下次：{date}",
+        "remindGoogle": "用 Google 日历提醒我",
+        "remindFile": "日历文件 (.ics)",
+        "riven": "{name} Riven 价格",
+        "primeSet": "{name} Prime 一套价格",
+        "eventTitle": "{name} 重返回廊",
+        "eventDetails": "本周可在 Duviri 回廊中获得，从周一 00:00 UTC 重置开始。",
+        "close": "关闭"
+      },
       "duviriGuide": "Duviri 与回廊指南",
       "steelPathGuide": "Steel Path 指南",
       "disclaimer": "轮换根据每周一 00:00 UTC 的重置计算，并与实时的 Warframe worldState 交叉校验。如果 Digital Extremes 向奖池中新增武器或战甲，当前周会依据实时数据自动修正。"
@@ -392,6 +500,18 @@ export default {
         "inWeeks": "{n} 週後"
       },
       "countdown": "還有 {d}天 {h}時 {m}分",
+      "item": {
+        "hint": "點按名稱即可查看下次日期並建立提醒。",
+        "activeUntil": "目前在 The Circuit 中，至 {date}",
+        "backOn": "下次：{date}",
+        "remindGoogle": "用 Google 日曆提醒我",
+        "remindFile": "日曆檔案 (.ics)",
+        "riven": "{name} Riven 價格",
+        "primeSet": "{name} Prime 一套價格",
+        "eventTitle": "{name} 重返 The Circuit",
+        "eventDetails": "本週可在 Duviri 的 The Circuit 中取得，從週一 00:00 UTC 重置開始。",
+        "close": "關閉"
+      },
       "duviriGuide": "Duviri 與 The Circuit 指南",
       "steelPathGuide": "Steel Path 指南",
       "disclaimer": "輪替依據每週一 00:00 UTC 的重置計算，並與即時 Warframe worldState 交叉核對。若 Digital Extremes 在獎池中新增武器或 Warframe，本週資料會依即時數據自我修正。"
@@ -432,6 +552,18 @@ export default {
         "inWeeks": "za {n} tyg."
       },
       "countdown": "za {d}d {h}h {m}m",
+      "item": {
+        "hint": "Dotknij nazwy, aby zobaczyć następny termin i ustawić przypomnienie.",
+        "activeUntil": "Teraz w Circuit, do {date}",
+        "backOn": "Następnym razem: {date}",
+        "remindGoogle": "Przypomnij w Kalendarzu Google",
+        "remindFile": "Plik kalendarza (.ics)",
+        "riven": "Ceny Riven: {name}",
+        "primeSet": "Cena zestawu {name} Prime",
+        "eventTitle": "{name} wraca do Circuit",
+        "eventDetails": "Dostępne w tym tygodniu w Duviri Circuit, od resetu w poniedziałek o 00:00 UTC.",
+        "close": "Zamknij"
+      },
       "duviriGuide": "Poradnik Duviri i Circuit",
       "steelPathGuide": "Poradnik Steel Path",
       "disclaimer": "Rotacja jest obliczana od cotygodniowego resetu w poniedziałek o 00:00 UTC i weryfikowana z aktualnym worldState Warframe. Jeśli Digital Extremes doda nowe bronie lub Warframy do puli, bieżący tydzień sam się skoryguje na podstawie danych na żywo."
@@ -472,6 +604,18 @@ export default {
         "inWeeks": "tra {n} settimane"
       },
       "countdown": "tra {d}g {h}h {m}m",
+      "item": {
+        "hint": "Tocca un nome per vedere la prossima data e creare un promemoria.",
+        "activeUntil": "Nel Circuit adesso, fino a: {date}",
+        "backOn": "Prossima volta: {date}",
+        "remindGoogle": "Ricordamelo con Google Calendar",
+        "remindFile": "File di calendario (.ics)",
+        "riven": "Prezzi dei riven per {name}",
+        "primeSet": "Prezzo del set {name} Prime",
+        "eventTitle": "{name} torna nel Circuit",
+        "eventDetails": "Disponibile questa settimana nel Circuit di Duviri, dal reset di lunedì alle 00:00 UTC.",
+        "close": "Chiudi"
+      },
       "duviriGuide": "Guida a Duviri e Circuit",
       "steelPathGuide": "Guida a Steel Path",
       "disclaimer": "La rotazione è calcolata a partire dal reset settimanale del lunedì alle 00:00 UTC e verificata con il worldState live di Warframe. Se Digital Extremes aggiunge nuove armi o Warframe a un pool, la settimana corrente si autocorregge in base ai dati live."
@@ -512,6 +656,18 @@ export default {
         "inWeeks": "через {n} тиж."
       },
       "countdown": "через {d}д {h}г {m}хв",
+      "item": {
+        "hint": "Натисніть на назву, щоб побачити наступну дату та створити нагадування.",
+        "activeUntil": "Зараз у Circuit, до {date}",
+        "backOn": "Наступного разу: {date}",
+        "remindGoogle": "Нагадати через Google Календар",
+        "remindFile": "Файл календаря (.ics)",
+        "riven": "Ціни Riven: {name}",
+        "primeSet": "Ціна комплекту {name} Prime",
+        "eventTitle": "{name} знову в Circuit",
+        "eventDetails": "Доступно цього тижня у Duviri Circuit, від скидання в понеділок о 00:00 UTC.",
+        "close": "Закрити"
+      },
       "duviriGuide": "Гайд по Duviri та Circuit",
       "steelPathGuide": "Гайд по Steel Path",
       "disclaimer": "Ротація обчислюється від щотижневого скидання щопонеділка о 00:00 UTC і звіряється з живим worldState гри Warframe. Якщо Digital Extremes додасть до пулу нову зброю чи Warframe, поточний тиждень самокоригується за живими даними."

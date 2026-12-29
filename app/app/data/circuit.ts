@@ -97,3 +97,33 @@ export function matchRotationIndex(rotation: string[][], choices: string[] | und
   const target = key(choices)
   return rotation.findIndex((g) => key(g) === target)
 }
+
+/** Monday 00:00 UTC of the next week that offers group `i`; the group of this week comes back after a full loop. */
+export function nextWeekStart(i: number, current: number, length: number, weekStartMs: number): number {
+  return weekStartMs + (mod(i - current - 1, length) + 1) * WEEK_MS
+}
+
+const API_CATCHES_UP_MS = 6 * 3_600_000
+
+/**
+ * The group on offer: what the live API says (`-1` = it matched none), else the
+ * clock. In the first hours after a reset the API may still say last week's.
+ * Later it is right even one week behind: the game added a group.
+ */
+export function currentGroup(api: number, clock: number, length: number, sinceResetMs: number): number {
+  const late = sinceResetMs < API_CATCHES_UP_MS && api === mod(clock - 1, length)
+  return api < 0 || late ? clock : api
+}
+
+/** "Feb 1" in the visitor's language. */
+export function circuitDay(ms: number, locale: string): string {
+  return new Date(ms).toLocaleDateString(locale === 'en' ? 'en-US' : locale, { day: 'numeric', month: 'short', timeZone: 'UTC' })
+}
+
+/** The page of this site with the item's price: riven prices of a weapon, the Prime set of a Warframe. */
+export function circuitPriceLink(kind: 'incarnon' | 'warframe', name: string): string | null {
+  const slug = name.toLowerCase().replace(/&/g, 'and').replace(/ /g, '_')
+  if (kind === 'incarnon') return `/riven-value?weapon=${slug}`
+  // Excalibur Prime was a founders' reward: it cannot be traded.
+  return slug === 'excalibur' ? null : `/set/${slug}_prime_set`
+}
