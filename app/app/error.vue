@@ -12,7 +12,8 @@
       :aria-label="t('error404.homeCta')"
       @click.prevent="go('/')"
     >
-      <img src="/img/logo.webp" alt="Tenno Ledger" />
+      <img src="/favicon.svg" alt="" width="34" height="34" />
+      <span>Tenno Ledger</span>
     </a>
 
     <main class="nf__console">
@@ -313,16 +314,17 @@ onMounted(() => finishLoading())
   left: 24px;
   z-index: 3;
   display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--gold-ink);
+  font: 600 1.125rem/1.2 var(--font-display);
+  letter-spacing: 0.025em;
+  text-decoration: none;
   opacity: 0.9;
   transition: opacity 0.2s ease;
 }
 .nf__brand:hover {
   opacity: 1;
-}
-.nf__brand img {
-  width: 190px;
-  max-width: 46vw;
-  height: auto;
 }
 .nf__brand:focus-visible {
   outline: 2px solid var(--energy);
@@ -681,9 +683,6 @@ onMounted(() => finishLoading())
   }
   .nf__console {
     padding: 32px 20px 28px;
-  }
-  .nf__brand img {
-    width: 140px;
   }
   .nf__stat-val {
     font-size: 0.9rem;
