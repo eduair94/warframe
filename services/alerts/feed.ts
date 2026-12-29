@@ -3,7 +3,7 @@ import { channelDocs, feedAddress } from "./channels";
 import { recentEvents, type AlertEvent } from "./events";
 
 const xml = (text: string): string =>
-// eslint-disable-next-line no-control-regex
+  // eslint-disable-next-line no-control-regex
   text.replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, "").replace(/[&<>"']/g, (char) => `&#${char.charCodeAt(0)};`);
 
 export function feedXml(secret: string, locale: string, events: AlertEvent[]): string {

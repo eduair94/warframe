@@ -56,6 +56,8 @@ export default {
         endoGuide: "Endo Guide",
         creators: "Content Creators",
         communityTools: "Community Tools",
+        assistant: "Ask the AI",
+        developers: "API for Developers",
       },
       tourSteps: {
         next: "Next",
@@ -126,6 +128,8 @@ export default {
         endoGuide: "Guía de Endo",
         creators: "Creadores de Contenido",
         communityTools: "Herramientas de la Comunidad",
+        assistant: "Preguntar a la IA",
+        developers: "API para desarrolladores",
         vaultedWorth: "¿Vale la pena?",
         circuit: "Rotación del Circuito",
         vault: "Mi Bóveda",
@@ -210,6 +214,8 @@ export default {
         ledger: "Registro de Trocas",
         account: "Conta",
         foundry: "Mastery Foundry",
+        assistant: "Pergunte à IA",
+        developers: "API para Desenvolvedores",
       },
       tourSteps: {
         next: "Próximo",
@@ -287,6 +293,8 @@ export default {
         ledger: "Handelsbuch",
         account: "Konto",
         foundry: "Mastery Foundry",
+        assistant: "KI fragen",
+        developers: "API für Entwickler",
       },
       tourSteps: {
         next: "Weiter",
@@ -364,6 +372,8 @@ export default {
         ledger: "Journal d'échanges",
         account: "Compte",
         foundry: "Mastery Foundry",
+        assistant: "Demander à l'IA",
+        developers: "API pour développeurs",
       },
       tourSteps: {
         next: "Suivant",
@@ -441,6 +451,8 @@ export default {
         ledger: "Журнал сделок",
         account: "Аккаунт",
         foundry: "Mastery Foundry",
+        assistant: "Спросить ИИ",
+        developers: "API для разработчиков",
       },
       tourSteps: {
         next: "Далее",
@@ -518,6 +530,8 @@ export default {
         ledger: "거래 장부",
         account: "계정",
         foundry: "Mastery Foundry",
+        assistant: "AI에게 질문하기",
+        developers: "개발자용 API",
       },
       tourSteps: {
         next: "다음",
@@ -595,6 +609,8 @@ export default {
         ledger: "取引台帳",
         account: "アカウント",
         foundry: "Mastery Foundry",
+        assistant: "AIに質問",
+        developers: "開発者向けAPI",
       },
       tourSteps: {
         next: "次へ",
@@ -672,6 +688,8 @@ export default {
         ledger: "交易账本",
         account: "账户",
         foundry: "Mastery Foundry",
+        assistant: "询问 AI",
+        developers: "开发者 API",
       },
       tourSteps: {
         next: "下一步",
@@ -749,6 +767,8 @@ export default {
         ledger: "交易帳本",
         account: "帳號",
         foundry: "Mastery Foundry",
+        assistant: "詢問 AI",
+        developers: "開發者 API",
       },
       tourSteps: {
         next: "下一步",
@@ -826,6 +846,8 @@ export default {
         ledger: "Rejestr transakcji",
         account: "Konto",
         foundry: "Mastery Foundry",
+        assistant: "Zapytaj AI",
+        developers: "API dla programistów",
       },
       tourSteps: {
         next: "Dalej",
@@ -903,6 +925,8 @@ export default {
         ledger: "Registro scambi",
         account: "Account",
         foundry: "Mastery Foundry",
+        assistant: "Chiedi all'IA",
+        developers: "API per sviluppatori",
       },
       tourSteps: {
         next: "Avanti",
@@ -980,6 +1004,8 @@ export default {
         ledger: "Журнал угод",
         account: "Акаунт",
         foundry: "Mastery Foundry",
+        assistant: "Запитати ШІ",
+        developers: "API для розробників",
       },
       tourSteps: {
         next: "Далі",

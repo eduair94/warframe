@@ -50,6 +50,10 @@
         </a>
       </div>
 
+      <button class="nf__report" type="button" @click="openFeedback('bug', 'error_page')">
+        {{ t('feedback.bug') }}
+      </button>
+
       <!-- Tenno HUD readout — the design system's stat strip, re-flavoured. -->
       <dl class="nf__readout">
         <div class="nf__stat">
@@ -82,6 +86,7 @@
         </div>
       </nav>
     </main>
+    <LazyFeedbackDialog v-if="feedbackUsed" />
   </div>
 </template>
 
@@ -112,6 +117,7 @@ const FALLBACK: Record<string, string> = {
   'error404.codeLabel': 'Code',
   'error404.sectorLabel': 'Sector',
   'error404.sectorValue': 'Uncharted',
+  'feedback.bug': 'Report a bug',
   'nav.items.setPrices': 'Set Prices',
   'nav.items.relicValue': 'Relic Value',
   'nav.items.flipFinder': 'Flip Finder',
@@ -150,6 +156,8 @@ try {
 } catch {
   localePath = (p) => p
 }
+
+const { used: feedbackUsed, openFeedback } = useFeedback()
 
 /** Clear the error boundary and navigate (keeps the visitor's locale prefix). */
 function go(path: string): void {
@@ -509,6 +517,15 @@ onMounted(() => finishLoading())
 .nf__btn:focus-visible {
   outline: 2px solid var(--energy);
   outline-offset: 3px;
+}
+
+.nf__report {
+  min-height: 40px;
+  margin-top: 10px;
+  color: var(--gold-ink);
+  font-family: var(--font-hud);
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 /* ---- HUD readout strip ------------------------------------------------- */

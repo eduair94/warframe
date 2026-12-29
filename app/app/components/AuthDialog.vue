@@ -1,83 +1,69 @@
 <template>
-  <v-dialog
+  <VoidDialog
     :model-value="modelValue"
-    max-width="460"
-    content-class="auth-dialog"
+    :title="t('auth.title')"
+    :eyebrow="t('auth.eyebrow')"
+    :close-label="t('auth.close')"
     @update:model-value="$emit('update:modelValue', $event)"
   >
-    <div class="auth" data-clarity-mask="true">
-      <header class="auth__head">
-        <span class="auth__node" aria-hidden="true"></span>
-        <div class="auth__headtext">
-          <div class="auth__eyebrow">{{ t('auth.eyebrow') }}</div>
-          <h2 class="auth__title">{{ t('auth.title') }}</h2>
-        </div>
-        <button class="auth__close" :aria-label="t('auth.close')" @click="close">
-          <v-icon>mdi-close</v-icon>
-        </button>
-      </header>
+    <p class="auth__lede">{{ t('auth.lede') }}</p>
 
-      <div class="auth__body">
-        <p class="auth__lede">{{ t('auth.lede') }}</p>
-
-        <!-- Accounts not configured for this deployment: say so plainly rather
-             than showing controls that can only fail. -->
-        <div v-if="!auth.configured" class="auth__state">
-          <v-icon size="20" color="#8f95ab">mdi-cloud-off-outline</v-icon>
-          <span>{{ t('auth.notConfigured') }}</span>
-        </div>
-
-        <template v-else-if="sent">
-          <div class="auth__sent">
-            <v-icon size="34" color="#35d6d0">mdi-email-fast-outline</v-icon>
-            <div class="auth__sent-title">{{ t('auth.sentTitle') }}</div>
-            <p class="auth__sent-body">{{ t('auth.sentBody', { email: auth.pendingEmail || email }) }}</p>
-            <button class="auth__ghost" @click="sent = false">{{ t('auth.useAnother') }}</button>
-          </div>
-        </template>
-
-        <template v-else>
-          <button class="auth__google" :disabled="auth.busy" @click="onGoogle">
-            <svg class="auth__glogo" viewBox="0 0 48 48" aria-hidden="true">
-              <path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.6l6.7-6.7C35.6 2.6 30.2 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.8 6.1C12.3 13.2 17.6 9.5 24 9.5z" />
-              <path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.2-.4-4.7H24v9h12.7c-.5 3-2.2 5.5-4.7 7.2l7.5 5.8c4.4-4 7-10 7-17.3z" />
-              <path fill="#FBBC05" d="M10.4 28.7a14.7 14.7 0 0 1 0-9.4l-7.8-6.1a24 24 0 0 0 0 21.6l7.8-6.1z" />
-              <path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.8 2.3-8.4 2.3-6.4 0-11.7-3.7-13.6-8.9l-7.8 6.1C6.5 42.6 14.6 48 24 48z" />
-            </svg>
-            <span>{{ t('auth.google') }}</span>
-          </button>
-
-          <div class="auth__or"><span>{{ t('auth.or') }}</span></div>
-
-          <form class="auth__form" @submit.prevent="onMagic">
-            <v-text-field
-              v-model="email"
-              type="email"
-              autocomplete="email"
-              density="compact"
-              variant="outlined"
-              hide-details
-              :disabled="auth.busy"
-              :label="t('auth.emailLabel')"
-              prepend-inner-icon="mdi-email-outline"
-            ></v-text-field>
-            <button class="auth__primary" type="submit" :disabled="auth.busy || !email">
-              <v-progress-circular v-if="auth.busy" indeterminate size="16" width="2" />
-              <span v-else>{{ t('auth.sendLink') }}</span>
-            </button>
-            <p class="auth__hint">{{ t('auth.magicHint') }}</p>
-          </form>
-        </template>
-
-        <p v-if="errorText" class="auth__error">{{ errorText }}</p>
-      </div>
-
-      <footer class="auth__foot">
-        <v-icon size="15" color="#8f95ab">mdi-shield-lock-outline</v-icon>
-        <span>{{ t('auth.privacy') }}</span>
-      </footer>
+    <!-- Accounts not configured for this deployment: say so plainly rather
+         than showing controls that can only fail. -->
+    <div v-if="!auth.configured" class="auth__state">
+      <v-icon size="20" color="#8f95ab">mdi-cloud-off-outline</v-icon>
+      <span>{{ t('auth.notConfigured') }}</span>
     </div>
-  </v-dialog>
+
+    <template v-else-if="sent">
+      <div class="auth__sent">
+        <v-icon size="34" color="#35d6d0">mdi-email-fast-outline</v-icon>
+        <div class="auth__sent-title">{{ t('auth.sentTitle') }}</div>
+        <p class="auth__sent-body">{{ t('auth.sentBody', { email: auth.pendingEmail || email }) }}</p>
+        <button class="auth__ghost" @click="sent = false">{{ t('auth.useAnother') }}</button>
+      </div>
+    </template>
+
+    <template v-else>
+      <button class="auth__google" :disabled="auth.busy" @click="onGoogle">
+        <svg class="auth__glogo" viewBox="0 0 48 48" aria-hidden="true">
+          <path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.6l6.7-6.7C35.6 2.6 30.2 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.8 6.1C12.3 13.2 17.6 9.5 24 9.5z" />
+          <path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.2-.4-4.7H24v9h12.7c-.5 3-2.2 5.5-4.7 7.2l7.5 5.8c4.4-4 7-10 7-17.3z" />
+          <path fill="#FBBC05" d="M10.4 28.7a14.7 14.7 0 0 1 0-9.4l-7.8-6.1a24 24 0 0 0 0 21.6l7.8-6.1z" />
+          <path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.8 2.3-8.4 2.3-6.4 0-11.7-3.7-13.6-8.9l-7.8 6.1C6.5 42.6 14.6 48 24 48z" />
+        </svg>
+        <span>{{ t('auth.google') }}</span>
+      </button>
+
+      <div class="auth__or"><span>{{ t('auth.or') }}</span></div>
+
+      <form class="auth__form" @submit.prevent="onMagic">
+        <v-text-field
+          v-model="email"
+          type="email"
+          autocomplete="email"
+          density="compact"
+          variant="outlined"
+          hide-details
+          :disabled="auth.busy"
+          :label="t('auth.emailLabel')"
+          prepend-inner-icon="mdi-email-outline"
+        ></v-text-field>
+        <button class="auth__primary" type="submit" :disabled="auth.busy || !email">
+          <v-progress-circular v-if="auth.busy" indeterminate size="16" width="2" />
+          <span v-else>{{ t('auth.sendLink') }}</span>
+        </button>
+        <p class="auth__hint">{{ t('auth.magicHint') }}</p>
+      </form>
+    </template>
+
+    <p v-if="errorText" class="auth__error">{{ errorText }}</p>
+
+    <template #note>
+      <v-icon size="15" color="#8f95ab">mdi-shield-lock-outline</v-icon>
+      <span>{{ t('auth.privacy') }}</span>
+    </template>
+  </VoidDialog>
 </template>
 
 <script setup lang="ts">
@@ -149,61 +135,6 @@ async function onMagic() {
 </script>
 
 <style scoped>
-/* Orokin voidglass shell — same construction as DropLocationsDialog. */
-.auth {
-  background: linear-gradient(180deg, #14162a 0%, #0c0d18 100%);
-  border: 1px solid rgba(200, 168, 92, 0.32);
-  clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px);
-  color: #eef1f8;
-  display: flex;
-  flex-direction: column;
-  max-height: 92vh;
-}
-.auth__head {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 18px 20px 14px;
-  border-bottom: 1px solid rgba(200, 168, 92, 0.22);
-}
-.auth__node {
-  width: 11px;
-  height: 11px;
-  background: #c8a85c;
-  transform: rotate(45deg);
-  box-shadow: 0 0 12px rgba(200, 168, 92, 0.7);
-  flex: none;
-}
-.auth__headtext {
-  flex: 1;
-  min-width: 0;
-}
-.auth__eyebrow {
-  font-family: 'Rajdhani', sans-serif;
-  text-transform: uppercase;
-  letter-spacing: 0.2em;
-  font-size: 0.64rem;
-  color: #8f95ab;
-}
-.auth__title {
-  font-family: 'Cinzel', serif;
-  font-size: 1.24rem;
-  color: #e7cf95;
-  line-height: 1.15;
-  margin: 0;
-}
-.auth__close {
-  background: transparent;
-  color: #8f95ab;
-  flex: none;
-}
-.auth__close:hover {
-  color: #e7cf95;
-}
-.auth__body {
-  padding: 18px 20px 6px;
-  overflow-y: auto;
-}
 .auth__lede {
   color: #c3c8dc;
   font-size: 0.9rem;
@@ -328,17 +259,5 @@ async function onMagic() {
   font-family: 'Rajdhani', sans-serif;
   font-size: 0.86rem;
   margin: 14px 0 0;
-}
-.auth__foot {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 14px 20px;
-  margin-top: 10px;
-  border-top: 1px solid rgba(200, 168, 92, 0.22);
-  color: #8f95ab;
-  font-family: 'Rajdhani', sans-serif;
-  font-size: 0.76rem;
-  line-height: 1.4;
 }
 </style>

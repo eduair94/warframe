@@ -66,6 +66,13 @@ Endgame
 - [Warframe Tools Directory](https://warframe-app.digitalshopuy.com/tools): the verified directory of the best third-party Warframe tools
 - [Best Warframe Tools](https://warframe-app.digitalshopuy.com/tools/best): the must-have tools, ranked and verified
 
+## API, MCP server and AI chat
+- [AI chat](https://warframe-app.digitalshopuy.com/assistant): ask about prices, relics, sets and drops in your own words
+- [Developers](https://warframe-app.digitalshopuy.com/developers): REST API, MCP server, Agent Skill and signed webhooks. A free account gives a key
+- MCP server (Streamable HTTP): https://warframe.digitalshopuy.com/mcp — works without a key for a few questions a day
+- OpenAPI 3.1: https://warframe.digitalshopuy.com/v1/openapi.json
+- Public reads without a key: `GET https://warframe.digitalshopuy.com/v1/search?q=ash+prime`, `/v1/items/{slug}`, `/v1/highlights`, `/v1/status`
+
 ## Localization
 Every URL above has localized equivalents at the locale prefixes /es /pt /de /fr /ru /ko /ja /zh-hans /zh-hant /pl /it /uk (English is the unprefixed default), each with hreflang alternates. Titles, descriptions, guide/FAQ content and item names are translated per locale; Warframe proper nouns stay in English.
 

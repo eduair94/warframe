@@ -107,6 +107,14 @@
           <template #prepend><v-icon>mdi-github</v-icon></template>
           <v-list-item-title>{{ t('nav.sourceCode') }}</v-list-item-title>
         </v-list-item>
+        <v-list-item
+          v-for="one in FEEDBACK_KINDS"
+          :key="one"
+          @click="onFeedbackClick(one)"
+        >
+          <template #prepend><v-icon>{{ one === 'bug' ? 'mdi-bug-outline' : 'mdi-lightbulb-on-outline' }}</v-icon></template>
+          <v-list-item-title>{{ t(`feedback.${one}`) }}</v-list-item-title>
+        </v-list-item>
       </v-list>
     </v-navigation-drawer>
     <v-main class="main">
@@ -139,6 +147,8 @@
         </a>
         <span>{{ t('siteReviews.contact') }}: <span v-html="contactLink" /></span>
         <nuxt-link class="footer_star" :to="localePath('/privacy')">{{ t('privacyPage.link') }}</nuxt-link>
+        <nuxt-link class="footer_star" :to="localePath('/developers')">{{ t('nav.items.developers') }}</nuxt-link>
+        <FeedbackLinks source="footer" />
         <v-spacer />
         <span
           >{{ t('madeWith') }} <v-icon color="red">mdi-heart</v-icon>
@@ -157,11 +167,16 @@
     <!-- Browser-language suggestion (client-only, cache-safe): offers a one-tap
          switch when the visitor's browser language differs from the current one. -->
     <LocaleSuggestion />
+    <!-- Loaded with the first click: the footer links must not weigh on the page. -->
+    <LazyFeedbackDialog v-if="feedbackUsed" />
+    <ClientOnly><AssistantBubble /></ClientOnly>
   </v-app>
 </template>
 
 <script setup lang="ts">
 // LanguageMenu / GitHubButton auto-import from app/components — no manual import
+import { FEEDBACK_KINDS, kindFromHash, type FeedbackKind } from '~/utils/siteFeedback'
+
 const { t, locale } = useI18n()
 // Keep drawer navigation on the visitor's locale (prefix_except_default)
 const localePath = useLocalePath()
@@ -184,6 +199,19 @@ const contactLink =
 // and description. resolveSeo() + PAGE_SEO live in app/utils/seo.ts.
 const route = useRoute()
 const seo = computed(() => resolveSeo(route.path, locale.value))
+
+// One suggestion and bug form for the site. `/any-page#bug` opens it too.
+const { used: feedbackUsed, openFeedback } = useFeedback()
+function onFeedbackClick(kind: FeedbackKind) {
+  drawer.value = false
+  openFeedback(kind, 'menu')
+}
+function openFromHash(hash: string) {
+  const kind = kindFromHash(hash)
+  if (kind) openFeedback(kind, 'link')
+}
+onMounted(() => openFromHash(route.hash))
+watch(() => route.hash, openFromHash)
 
 // Canonical + hreflang alternates for EVERY route (i18n). Previously only a
 // handful of pages called useLocaleHead, so most pages shipped no canonical or
@@ -254,6 +282,7 @@ const navLinks: NavLink[] = [
   { to: '/relic-farming', key: 'relicFarming', icon: 'mdi-timer-sand', group: 'Tools' },
   { to: '/forma-relics', key: 'formaRelics', icon: 'mdi-vector-triangle', group: 'Tools' },
   { to: '/riven-value', key: 'rivenValue', icon: 'mdi-star-four-points-outline', group: 'Tools' },
+  { to: '/assistant', key: 'assistant', icon: 'mdi-creation', group: 'Tools' },
   { to: '/portfolio', key: 'portfolio', icon: 'mdi-briefcase-variant-outline', group: 'Tools' },
   { to: '/tools', key: 'communityTools', icon: 'mdi-tools', group: 'Tools' },
   { to: '/foundry', key: 'foundry', icon: 'mdi-anvil', group: 'Account' },
@@ -267,6 +296,7 @@ const navLinks: NavLink[] = [
   { to: '/guides/endo', key: 'endoGuide', icon: 'mdi-book-open-variant', group: 'Guides' },
   { to: '/circuit', key: 'circuit', icon: 'mdi-calendar-sync', group: 'Resources' },
   { to: '/creators', key: 'creators', icon: 'mdi-youtube', group: 'Resources' },
+  { to: '/developers', key: 'developers', icon: 'mdi-api', group: 'Resources' },
 ]
 
 // Groups the nav links for the drawer, in a fixed section order
