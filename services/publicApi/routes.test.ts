@@ -139,16 +139,17 @@ describe("REST", () => {
   });
 });
 
-describe("before any limit of an account", () => {
-  it("stops checking the keys of an address that only sends bad ones", async () => {
+describe("an address that many people share", () => {
+  it("answers bad keys with 401, and they never stop the others", async () => {
     const from = (address: string, key: string) =>
       fetch(`${base}/v1/status`, { headers: { "X-API-Key": key, "CF-Connecting-IP": address } }).then((answer) => answer.status);
     // The minute stands still, so the count cannot start again halfway.
     const clock = jest.spyOn(Date, "now").mockReturnValue(Date.now());
     for (let turn = 0; turn < 12; turn++)
       expect(await Promise.all(Array.from({ length: 10 }, () => from("203.0.113.77", "tenno_wrong")))).toEqual(Array(10).fill(401));
-    expect(await from("203.0.113.77", "tenno_wrong")).toBe(429);
-    expect(await from("203.0.113.78", READ)).toBe(200);
+    expect(await from("203.0.113.77", READ)).toBe(200);
+    const visitor = await fetch(`${base}/v1/status`, { headers: { "CF-Connecting-IP": "203.0.113.77" } });
+    expect(visitor.status).toBe(200);
     clock.mockRestore();
   }, 30_000);
 });

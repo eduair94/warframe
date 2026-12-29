@@ -37,7 +37,7 @@ export interface ChannelsDoc {
   state: StoredAlert[];
   /**
    * Goes up with `state`. Part of the identity of an event: a pass that is repeated writes the same events. It starts at
-   * the time the row is made, so a row that is deleted and made again does not repeat the numbers of its old events.
+   * the time the row is made, so an account that is deleted and made again does not repeat the numbers of its old events.
    */
   rev: number;
 }
@@ -134,15 +134,10 @@ export async function setChannel(
 export const linkTelegram = (uid: string, chatId: number, name: string, locale: string): Promise<void> =>
   save(uid, { telegram: { chatId, name, ...HEALTHY } }, locale);
 
+/** The row stays also without channels: `state` is what keeps a channel that comes back from telling the same again. */
 export async function removeChannel(uid: string, channel: string): Promise<void> {
   if (!CHANNELS.includes(channel as Channel)) throw badRequest("There is no such channel.");
   await channelDocs().updateOne({ uid }, { $unset: { [channel]: "" } } as any);
-  await dropEmpty({ uid });
-}
-
-/** An account without channels has no row, so the alert pass never looks at it. */
-async function dropEmpty(filter: Record<string, unknown>): Promise<void> {
-  await channelDocs().deleteOne({ ...filter, $and: CHANNELS.map((channel) => ({ [channel]: { $exists: false } })) } as any);
 }
 
 /** `/stop` in the chat with the bot. */

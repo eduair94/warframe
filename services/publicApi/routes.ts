@@ -41,16 +41,15 @@ const needsKey = () =>
 
 /**
  * Before anything is looked up, by address. Wide, because the programs of many people share the addresses of a hosted
- * AI client. The second one is for credentials that do not check out: each costs a read of the database.
+ * AI client. For the same reason nothing counts bad keys apart: the wrong key of one person would stop the others. A bad
+ * key costs one read by index at most, and it is too long to guess.
  */
 const FLOOD_PER_MINUTE = 1200;
-const BAD_CREDENTIALS_PER_MINUTE = 120;
 
 export function mountPublicApi(app: Application, deps: PublicApiDeps): void {
   const flood = new FixedWindow(FLOOD_PER_MINUTE, MINUTE);
-  const badCredentials = new FixedWindow(BAD_CREDENTIALS_PER_MINUTE, MINUTE);
-  const slowDown = (res: Response, window: FixedWindow): ApiError => {
-    const seconds = window.resetsInSeconds(Date.now());
+  const slowDown = (res: Response): ApiError => {
+    const seconds = flood.resetsInSeconds(Date.now());
     res.set("Retry-After", String(seconds));
     return new ApiError(429, "rate_limited", `Too many calls from your address. Try again in ${seconds} seconds.`);
   };
@@ -59,18 +58,7 @@ export function mountPublicApi(app: Application, deps: PublicApiDeps): void {
   const accounts = new CallLimit(LIMITS.account.perMinute, LIMITS.account.perDay);
 
   /** Who sent the request. A credential that does not check out is an error, never a visitor. */
-  async function identify(req: Request, res: Response, allowQueryKey: boolean): Promise<Caller> {
-    const address = callerAddress(req);
-    if (badCredentials.left(address, Date.now()) <= 0) throw slowDown(res, badCredentials);
-    try {
-      return await checkCredential(req, allowQueryKey);
-    } catch (error) {
-      if (error instanceof ApiError && error.status === 401) badCredentials.take(address, Date.now());
-      throw error;
-    }
-  }
-
-  async function checkCredential(req: Request, allowQueryKey: boolean): Promise<Caller> {
+  async function identify(req: Request, allowQueryKey: boolean): Promise<Caller> {
     const bearer = /^Bearer\s+(\S+)$/i.exec(req.headers.authorization ?? "")?.[1];
     const header = req.headers["x-api-key"];
     const inHeader = bearer ?? (typeof header === "string" ? header.trim() : "");
@@ -135,7 +123,7 @@ export function mountPublicApi(app: Application, deps: PublicApiDeps): void {
       "Access-Control-Expose-Headers": "Retry-After, RateLimit-Limit, X-Daily-Limit, X-Daily-Remaining, WWW-Authenticate",
       "X-Robots-Tag": "noindex",
     });
-    if (flood.take(callerAddress(req), Date.now()) < 0) return fail(res, req.path, slowDown(res, flood));
+    if (flood.take(callerAddress(req), Date.now()) < 0) return fail(res, req.path, slowDown(res));
     return next();
   });
 
@@ -158,7 +146,7 @@ export function mountPublicApi(app: Application, deps: PublicApiDeps): void {
     const route = `/v1${read.path.replace(/\{(\w+)\}/g, ":$1")}`;
     app[read.method.toLowerCase() as "get" | "put" | "delete"](route, async (req: Request, res: Response) => {
       try {
-        const caller = await identify(req, res, false);
+        const caller = await identify(req, false);
         if (!allowed(read.access, caller)) {
           if (!caller.uid) throw needsKey();
           throw new ApiError(403, "scope_required", "This needs a key with the alerts:write scope.");
@@ -179,7 +167,7 @@ export function mountPublicApi(app: Application, deps: PublicApiDeps): void {
   app.post("/mcp", async (req: Request, res: Response) => {
     try {
       if (Number(req.headers["content-length"] ?? 0) > MAX_MCP_BODY) throw new ApiError(413, "too_large", "The body is over 64 KB.");
-      const caller = await identify(req, res, true);
+      const caller = await identify(req, true);
       const answer = await handleRpc(req.body, {
         context: contextOf(caller),
         // A visitor tries every read. The daily taste is what asks for the account.

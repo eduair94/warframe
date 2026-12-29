@@ -5,7 +5,7 @@ import { keepApiEdits } from "../account/AccountStore";
 import { isPublicAddress, publicHttpsProblem, publicLookup } from "../net/publicHost";
 import { findCrossings, type StoredAlert } from "../pushEval";
 import { healthAfter, sendingTo, type ChannelsDoc } from "./channels";
-import { afterTry, eventFrom } from "./events";
+import { afterTry, eventFrom, takeTurns } from "./events";
 import { feedXml } from "./feed";
 import { alertMail, signature, webhookBody } from "./senders";
 import { linkToken, readLinkToken } from "./telegram";
@@ -55,6 +55,13 @@ describe("events", () => {
     expect(afterTry({ channel: "email", tries: 3 }, failed, NOW).state).toBe("failed");
     expect(afterTry({ channel: "webhook", tries: 1 }, { ...failed, final: true }, NOW).state).toBe("failed");
     expect(afterTry({ channel: "webhook", tries: 1 }, { state: "sent" }, NOW)).toEqual({ state: "sent", nextAt: null, error: null });
+  });
+});
+
+describe("turns of the queue", () => {
+  it("goes around the accounts, so a long queue does not hold a short one", () => {
+    expect(takeTurns([["a1", "a2", "a3", "a4"], ["b1"], ["c1", "c2"]], 6)).toEqual(["a1", "b1", "c1", "a2", "c2", "a3"]);
+    expect(takeTurns([], 5)).toEqual([]);
   });
 });
 

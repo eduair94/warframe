@@ -114,6 +114,7 @@ export class AlertDispatcher {
   }
 
   private async deliverTo(doc: ChannelsDoc | undefined, jobs: Claimed[]): Promise<void> {
+    const started = Date.now();
     const open = doc ? sendingTo(doc) : [];
     const mails = jobs.filter((job) => job.delivery.channel === "email");
     if (mails.length) {
@@ -126,7 +127,6 @@ export class AlertDispatcher {
           : { state: "skipped", error: "channel_off" };
       for (const job of mails) await settle(job, outcome, new Date());
     }
-    const started = Date.now();
     /** The targets that failed in this pass, and when to go on with them. */
     const waiting = new Map<SendingChannel, Date>();
     for (const job of jobs) {

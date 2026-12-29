@@ -73,24 +73,54 @@ export interface Claimed {
   delivery: Delivery;
 }
 
-/** Events sent in one pass, in total and for one account: the queue of one must not fill the pass of everybody. */
+/** Events sent in one pass, in total and for one account. */
 const PER_PASS = 200;
 const PER_ACCOUNT = 50;
 
+/** One of each account, then a second one of each, and so on: a long queue of one must not hold the alert of another. */
+export function takeTurns<T>(queues: T[][], limit: number): T[] {
+  const taken: T[] = [];
+  const longest = Math.max(0, ...queues.map((queue) => queue.length));
+  for (let round = 0; round < longest; round++)
+    for (const queue of queues) {
+      if (taken.length === limit) return taken;
+      if (round < queue.length) taken.push(queue[round]);
+    }
+  return taken;
+}
+
+/** The events with something to send, in the order they go. First the accounts that wait since the longest time. */
+async function dueEvents(now: Date): Promise<AlertEvent[]> {
+  const queues = await alertEvents()
+    .aggregate<{ ids: string[] }>([
+      { $match: { deliveries: { $elemMatch: { state: "pending", nextAt: { $lte: now } } } } },
+      // What is not pending has no `nextAt`, and $min leaves it out.
+      { $project: { _id: 0, id: 1, uid: 1, at: 1, nextAt: { $min: "$deliveries.nextAt" } } },
+      { $sort: { at: 1 } },
+      { $group: { _id: "$uid", ids: { $push: "$id" }, since: { $min: "$nextAt" } } },
+      { $sort: { since: 1 } },
+      { $limit: PER_PASS },
+      { $project: { ids: { $slice: ["$ids", PER_ACCOUNT] } } },
+    ])
+    .toArray();
+  const ids = takeTurns(
+    queues.map((queue) => queue.ids),
+    PER_PASS
+  );
+  const events = new Map(
+    (
+      await alertEvents()
+        .find({ id: { $in: ids } })
+        .toArray()
+    ).map((event) => [event.id, event])
+  );
+  return ids.flatMap((id) => events.get(id) ?? []);
+}
+
 /** The deliveries that are due, marked so that nobody else sends them. */
 export async function claimDue(now: Date): Promise<Claimed[]> {
-  const due = await alertEvents()
-    .find({ deliveries: { $elemMatch: { state: "pending", nextAt: { $lte: now } } } })
-    .sort({ at: 1 })
-    .limit(PER_PASS * 5)
-    .toArray();
-  const taken = new Map<string, number>();
-  const turn = due.filter(({ uid }) => {
-    taken.set(uid, (taken.get(uid) ?? 0) + 1);
-    return taken.get(uid)! <= PER_ACCOUNT;
-  });
   const claimed: Claimed[] = [];
-  for (const event of turn.slice(0, PER_PASS)) {
+  for (const event of await dueEvents(now)) {
     for (const delivery of event.deliveries) {
       if (delivery.state !== "pending" || !delivery.nextAt || delivery.nextAt > now) continue;
       const { modifiedCount } = await alertEvents().updateOne(

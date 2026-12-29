@@ -9,7 +9,7 @@ import { COLLECTIONS } from "../../constants";
 import { mongoose } from "../../database";
 import { readChannels, removeChannel, setChannel, stopEmail, type ChannelsDoc, channelDocs } from "../alerts/channels";
 import { AlertDispatcher } from "../alerts/dispatcher";
-import { alertEvents, recentEvents } from "../alerts/events";
+import { alertEvents, claimDue, recentEvents, type AlertEvent } from "../alerts/events";
 import type { Sent } from "../alerts/senders";
 import { collection } from "../collection";
 import { takeDaily } from "../dailyCounter";
@@ -166,20 +166,53 @@ withMongo("with MongoDB", () => {
       expect((await readChannels("tenno")).channels.discord).toMatchObject({ active: true, failingSince: null });
     });
 
-    it("tells again after the last channel was removed and one was added", async () => {
+    it("tells only the next crossing after the last channel was removed and one was added", async () => {
       prices.ash_prime_set.sell = 45;
       await dispatcher.runOnce(at(0));
       await removeChannel("tenno", "email");
       await removeChannel("tenno", "discord");
-      expect(await channelDocs().countDocuments({})).toBe(0);
-      await setChannel(user, "discord", { url: DISCORD });
-      prices.ash_prime_set.sell = 60;
-      await dispatcher.runOnce(at(1));
       sent.length = 0;
-      prices.ash_prime_set.sell = 45;
+      await dispatcher.runOnce(at(1));
+      await setChannel(user, "discord", { url: DISCORD });
       await dispatcher.runOnce(at(2));
+      expect(sent).toEqual([]);
+      prices.ash_prime_set.sell = 60;
+      await dispatcher.runOnce(at(3));
+      prices.ash_prime_set.sell = 45;
+      await dispatcher.runOnce(at(4));
       expect(sent).toEqual(["discord:Ash Prime Set"]);
     });
+
+    it("sends the alert of one account in the first pass, whatever the queue of others", async () => {
+      const queued = (uid: string, n: number, minute: number): AlertEvent => ({
+        id: `evt_${uid}_${n}`,
+        dedupeKey: `${uid}:${n}`,
+        uid,
+        at: at(minute),
+        kind: "below",
+        slug: "ash_prime_set",
+        name: `${uid} ${n}`,
+        price: 45,
+        target: 50,
+        title: "",
+        body: "",
+        path: "/",
+        deliveries: [
+          { channel: "email", state: "sent", tries: 1, nextAt: null, error: null },
+          { channel: "discord", state: "pending", tries: 0, nextAt: at(minute), error: null },
+        ],
+      });
+      const crowd = ["one", "two", "three", "four", "five"];
+      await alertEvents().insertMany(crowd.flatMap((uid) => Array.from({ length: 1500 }, (_, n) => queued(uid, n, 0))) as any);
+      await alertEvents().insertOne(queued("tenno", 0, 30) as any);
+      const claimed = await claimDue(at(40));
+      expect(claimed).toHaveLength(200);
+      expect(claimed.every((one) => one.delivery.channel === "discord")).toBe(true);
+      const count = (uid: string) => claimed.filter((one) => one.event.uid === uid).length;
+      expect(crowd.map(count).sort()).toEqual([39, 40, 40, 40, 40]);
+      expect(count("tenno")).toBe(1);
+      expect(await claimDue(at(40))).toHaveLength(200);
+    }, 60_000);
 
     it("tries a target that fails once in a pass, and the rest of its alerts wait without losing a try", async () => {
       await removeChannel("tenno", "email");
@@ -224,7 +257,7 @@ withMongo("with MongoDB", () => {
       const { channels } = await readChannels("tenno");
       expect([channels.email, !!channels.discord]).toEqual([null, true]);
       await removeChannel("tenno", "discord");
-      expect(await channelDocs().countDocuments({})).toBe(0);
+      expect(Object.values((await readChannels("tenno")).channels)).toEqual([null, null, null, null, null]);
     });
   });
 
