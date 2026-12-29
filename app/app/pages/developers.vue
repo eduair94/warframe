@@ -55,7 +55,7 @@
           </div>
         </div>
 
-        <div class="an-tablewrap dv-table">
+        <div v-if="reads.length" class="an-tablewrap dv-table">
           <table class="an-table">
             <thead>
               <tr>
@@ -122,7 +122,7 @@ const { trackAction } = useAnalytics()
 const api = useRuntimeConfig().public.apiURL as string
 
 // The table is the list that the API itself runs on, so it cannot fall behind.
-const { data: reads } = await useFetch(`${useApiBase()}/v1/openapi.json`, {
+const { data: reads, refresh } = await useFetch(`${useApiBase()}/v1/openapi.json`, {
   key: 'public-api-reads',
   transform: ({ paths }: OpenApi) => Object.entries(paths).flatMap(([path, verbs]) =>
     Object.entries(verbs).map(([verb, one]) => ({
@@ -146,6 +146,8 @@ const publicSample = `curl "${api}/v1/items/ash_prime_set"\ncurl "${api}/v1/sear
 const keySample = `curl "${api}/v1/relics?refinement=radiant&limit=5" \\\n  -H "Authorization: Bearer YOUR_KEY"`
 
 onMounted(() => {
+  // The server may have built and kept the page while the API was starting.
+  if (!reads.value.length) void refresh()
   nextTick(() => {
     const spinner = document.getElementById('spinner-wrapper')
     if (spinner) spinner.style.display = 'none'
