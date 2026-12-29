@@ -98,7 +98,7 @@ jobs:
         run: npm run build
         working-directory: app
         env:
-          NODE_OPTIONS: --max-old-space-size=4096
+          NODE_OPTIONS: --max-old-space-size=5120
           NUXT_BUILD_OUTPUT: .output-next
 
       # BLOCKING — the deploy moves the build before it starts it.
@@ -181,7 +181,8 @@ jobs:
             # pushed the build past node's default heap (auto-sized to the box,
             # ~2 GB) → "JavaScript heap out of memory" mid-build. Give the build
             # headroom so `npm run build` (app) completes before pm2 reload.
-            export NODE_OPTIONS="--max-old-space-size=4096"
+            # Measured on 2026-12-29: it reaches 4.0 GB, and a run with 4096 died there.
+            export NODE_OPTIONS="--max-old-space-size=5120"
             node -v
             cd "${{ secrets.DEPLOY_PATH }}"
             git pull --ff-only
