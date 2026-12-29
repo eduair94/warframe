@@ -156,7 +156,12 @@ jobs:
 
       - name: SSH deploy (pull -> build -> pm2 reload)
         uses: appleboy/ssh-action@v1
+        env:
+          # Read by ecosystem.config.js. A missing one turns its feature off.
+          CLOUDFLARE_EMAIL_SENDING_TOKEN: ${{ secrets.CLOUDFLARE_EMAIL_SENDING_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
         with:
+          envs: CLOUDFLARE_EMAIL_SENDING_TOKEN,TELEGRAM_BOT_TOKEN
           host: ${{ secrets.SSH_HOST }}
           username: ${{ secrets.SSH_USER }}
           key: ${{ secrets.SSH_KEY }}

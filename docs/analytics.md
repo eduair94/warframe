@@ -101,6 +101,14 @@ GA4 limits enforced in `useAnalytics.ts`: event name ≤40 chars, param name ≤
 ≤25 params per event; empty/NaN values are dropped, numbers rounded to 2 decimals
 (3 decimals for `metric_value` and `metric_delta`).
 
+## Account, API and feedback
+
+All of these are `tool_action` with an `action`:
+
+- `feedback_open` (`kind=suggestion|bug`, `source`) and `feedback_sent` (`kind`). Never the text or the address.
+- `developers_get_key`: the key button of `/developers`. `api_key_create` (`write`) and `api_key_delete`: keys of an account.
+- `alert_channel_on`, `alert_channel_off`, `alert_channel_test` (`channel`): email, Discord, Telegram, webhook, RSS.
+
 ## Market discovery and repeat visits
 
 - `tool_action` with `action=home_shortcut` identifies the chosen tool via `target_route`.

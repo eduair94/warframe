@@ -36,11 +36,11 @@ const posix = (p) => p.split(sep).join('/');
 const kb = (bytes) => `${Math.round(bytes / 1024)} KB`;
 
 /* -------------------------------------------------------- API endpoints */
-// Parse server.ts for `server.<method>('<path>', ...)`. The verb/flags come
-// from the method name; the description is the block of `//` comment lines
-// sitting directly above the registration.
-function apiEndpoints() {
-  const src = readFileSync(join(ROOT, 'server.ts'), 'utf8').split(/\r?\n/);
+// Parse a file for `server.<method>('<path>', ...)`. The verb/flags come
+// from the method name (`accountRoute` and `openRoute` take the verb first);
+// the description is the block of `//` comment lines directly above.
+function apiEndpoints(file) {
+  const src = readFileSync(join(ROOT, file), 'utf8').split(/\r?\n/);
   const METHODS = {
     getJson: 'GET',
     getJsonCache: 'GET · cached',
@@ -64,9 +64,31 @@ function apiEndpoints() {
       const path = m[2] === '/' ? '/' : `/${m[2]}`;
       rows.push({ path, verb: METHODS[m[1]], note: comment.join(' ').replace(/\s+/g, ' ').trim() });
     }
+    const named = t.match(/^server\.(account|open)Route\(\s*"(\w+)",\s*"([^"]+)"/);
+    if (named) {
+      const verb = `${named[2].toUpperCase()}${named[1] === 'account' ? ' · auth' : ''}`;
+      rows.push({ path: `/${named[3]}`, verb, note: comment.join(' ').replace(/\s+/g, ' ').trim() });
+    }
     comment = [];
   }
   return rows;
+}
+
+// The public API (`/v1`) and the MCP tools come from one list, so they are read from it.
+function publicReads() {
+  const src = readFileSync(join(ROOT, 'services', 'publicApi', 'registry.ts'), 'utf8').replace(/\r\n/g, '\n');
+  const field = (block, name) => block.match(new RegExp(`^    ${name}: "([^"]*)"`, 'm'))?.[1] ?? '';
+  return src
+    .split(/^    name: /m)
+    .slice(1)
+    .map((rest) => `    name: ${rest}`)
+    .map((block) => ({
+      tool: field(block, 'name'),
+      verb: field(block, 'method'),
+      path: `/v1${field(block, 'path')}`,
+      access: field(block, 'access'),
+      note: field(block, 'title'),
+    }));
 }
 
 /* -------------------------------------------------------- frontend routes */
@@ -114,9 +136,15 @@ function i18nModules() {
 
 /* ------------------------------------------------------------------ render */
 function render() {
-  const endpoints = apiEndpoints();
+  const endpoints = [...apiEndpoints('server.ts'), ...apiEndpoints('services/account/routes.ts')];
   const routes = frontendRoutes();
-  const services = listTs('services').filter((n) => !n.endsWith('.interface.ts'));
+  const isService = (n) => !n.endsWith('.interface.ts');
+  const services = listTs('services').filter(isService);
+  const serviceDirs = readdirSync(join(ROOT, 'services'), { withFileTypes: true })
+    .filter((d) => d.isDirectory())
+    .map((d) => ({ dir: d.name, files: listTs(`services/${d.name}`).filter(isService) }))
+    .filter((d) => d.files.length)
+    .sort((a, b) => (a.dir < b.dir ? -1 : 1));
   const syncs = readdirSync(ROOT).filter((n) => /^sync_.*\.ts$/.test(n)).sort();
   const i18n = i18nModules();
   const bigI18n = i18n.filter((m) => m.size > 30 * 1024);
@@ -133,7 +161,7 @@ function render() {
 
   L.push('## API endpoints');
   L.push('');
-  L.push('Backend (`server.ts`), paths relative to the API root. Verbs/flags come from the');
+  L.push('Backend (`server.ts`, `services/account/routes.ts`), paths relative to the API root. Verbs/flags come from the');
   L.push('registration method (`getJsonCache` = cached, `*Auth` = Firebase-authed, `*Protected` = admin).');
   L.push('');
   L.push('| Path | Verb | What |');
@@ -141,6 +169,16 @@ function render() {
   for (const e of endpoints) {
     L.push(`| \`${e.path}\` | ${e.verb} | ${e.note || ''} |`);
   }
+  L.push('');
+
+  L.push('## Public API and MCP tools');
+  L.push('');
+  L.push('From `services/publicApi/registry.ts`. Each read is a `/v1` address and a tool of `POST /mcp`.');
+  L.push('Access: `public` = no key, `key` = API key or session, `account` = data of the person, `write` = key with that permission.');
+  L.push('');
+  L.push('| Path | Verb | Tool | Access | What |');
+  L.push('| --- | --- | --- | --- | --- |');
+  for (const r of publicReads()) L.push(`| \`${r.path}\` | ${r.verb} | \`${r.tool}\` | ${r.access} | ${r.note} |`);
   L.push('');
 
   L.push('## Frontend routes → page file');
@@ -158,7 +196,10 @@ function render() {
   L.push('');
   L.push('Business logic + external clients. Each `*.ts` usually has a sibling `*.test.ts`.');
   L.push('');
-  L.push(services.map((s) => `\`${s.replace(/\.ts$/, '')}\``).join(' · '));
+  const names = (files) => files.map((s) => `\`${s.replace(/\.ts$/, '')}\``).join(' · ');
+  L.push(names(services));
+  L.push('');
+  for (const d of serviceDirs) L.push(`- \`services/${d.dir}/\`: ${names(d.files)}`);
   L.push('');
 
   L.push('## Sync jobs (root `sync_*.ts`)');

@@ -11,7 +11,7 @@ export interface FunctionExpress {
 }
 
 export interface FunctionExpressRes {
-  (req: Request, res: Response): Promise<rFunctionExpress>;
+  (req: Request, res: Response): Promise<any>;
 }
 
 /**

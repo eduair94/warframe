@@ -24,6 +24,10 @@ const WFM = (rps) => ({
 // tests and CI report nothing.
 const SENTRY_DSN = "https://f375324c50d2fd86b7ed90309796a92a@o565953.ingest.us.sentry.io/4512679392051200";
 
+// Secrets that the deploy passes on from GitHub (deploy.yml). Left out when empty,
+// so that a reload by hand does not hide the value of .env behind an empty one.
+const fromDeploy = (...names) => Object.fromEntries(names.filter((name) => process.env[name]).map((name) => [name, process.env[name]]));
+
 module.exports = {
     apps: [...egress.apps, {
             name: "warframe-sync-prices",
@@ -44,7 +48,7 @@ module.exports = {
             name: "warframe-server",
             autorestart: true,
             script: "dist/server.js",
-            env: { ...WFM(0.1), SENTRY_DSN },
+            env: { ...WFM(0.1), SENTRY_DSN, ...fromDeploy("CLOUDFLARE_EMAIL_SENDING_TOKEN", "TELEGRAM_BOT_TOKEN") },
             log_date_format: "YYYY-MM-DD HH:mm Z",
         },
         {

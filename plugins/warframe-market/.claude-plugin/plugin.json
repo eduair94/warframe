@@ -1,0 +1,28 @@
+{
+  "name": "warframe-market",
+  "displayName": "Warframe Market Analytics",
+  "version": "1.0.0",
+  "description": "Live Warframe trading data: item prices and trends, relic and set values, ducats, riven prices, drops, guides and price alerts. A few calls a day without a key, 5,000 with a free one.",
+  "author": { "name": "Warframe Market Analytics", "url": "https://warframe-app.digitalshopuy.com" },
+  "homepage": "https://warframe-app.digitalshopuy.com/developers",
+  "privacyPolicyUrl": "https://warframe-app.digitalshopuy.com/privacy",
+  "repository": "https://github.com/eduair94/warframe",
+  "license": "MIT",
+  "keywords": ["warframe", "warframe-market", "platinum", "trading", "prices", "relics", "riven", "mcp"],
+  "userConfig": {
+    "api_key": {
+      "type": "string",
+      "title": "API key",
+      "description": "Optional. A free key from https://warframe-app.digitalshopuy.com/developers. Without it you have a few calls a day.",
+      "sensitive": true,
+      "required": false
+    }
+  },
+  "mcpServers": {
+    "warframe-market": {
+      "type": "http",
+      "url": "https://warframe.digitalshopuy.com/mcp",
+      "headers": { "Authorization": "Bearer ${user_config.api_key}" }
+    }
+  }
+}

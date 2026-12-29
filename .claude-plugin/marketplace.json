@@ -1,0 +1,14 @@
+{
+  "name": "warframe-market-analytics",
+  "owner": { "name": "Warframe Market Analytics", "url": "https://warframe-app.digitalshopuy.com" },
+  "metadata": { "description": "Warframe trading data for Claude: prices, relics, sets, rivens, drops and price alerts." },
+  "plugins": [
+    {
+      "name": "warframe-market",
+      "source": "./plugins/warframe-market",
+      "description": "Live Warframe prices, relic and set values, riven statistics, drops, guides and price alerts.",
+      "category": "productivity",
+      "homepage": "https://warframe-app.digitalshopuy.com/developers"
+    }
+  ]
+}

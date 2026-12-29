@@ -12,10 +12,12 @@ import {
   AuthedRequest,
   FunctionExpress,
   FunctionExpressAuth,
+  FunctionExpressRes,
 } from "./Express.interface";
 import { cache } from "../services/CacheService";
 import { firebaseAuth } from "../services/firebaseToken";
 import { isDirectInternalRead } from "./internalReads";
+import { ApiError } from "../services/publicApi/params";
 
 // Default edge/L2 TTL for cached GET routes. The heavy aggregates cost ~20s of
 // CPU to recompute, so a longer fresh window means far fewer recomputes on a
@@ -64,7 +66,10 @@ class Express {
         standardHeaders: true,
         legacyHeaders: false,
         message: { error: "Too many requests, please try again later." },
-        skip: isDirectInternalRead,
+        // The public API and the MCP server count by account or by the address
+        // Cloudflare saw (services/publicApi/routes.ts): hosted AI clients share
+        // a few addresses, so this limit would make them pay for each other.
+        skip: (req) => isDirectInternalRead(req) || /^\/(?:v1|mcp)(?:\/|$)/.test(req.path),
       })
     );
     this.start();
@@ -326,6 +331,43 @@ class Express {
         res.json(result);
       }
     );
+  }
+
+  /**
+   * Authenticated, UNCACHED route of any verb, with real status codes: an
+   * ApiError answers `{ error: { code, message } }` under its own status, where
+   * the two wrappers above always answer 200.
+   */
+  public accountRoute(verb: "get" | "post" | "put" | "delete", requestUrl: string, f: FunctionExpressAuth): void {
+    this.app[verb](
+      `${this.baseUrl}${requestUrl}`,
+      this.requireAuth,
+      this.authLimiter,
+      (req: Request, res: Response) => this.answer(requestUrl, res, () => f(req as AuthedRequest, res))
+    );
+  }
+
+  /** The same for a visitor. Handlers bring their own limit. */
+  public openRoute(verb: "get" | "post", requestUrl: string, f: FunctionExpressRes): void {
+    this.app[verb](`${this.baseUrl}${requestUrl}`, (req: Request, res: Response) => {
+      this.setPrivateHeaders(res);
+      return this.answer(requestUrl, res, () => f(req, res));
+    });
+  }
+
+  /** A handler that already wrote its own answer returns undefined. */
+  private async answer(route: string, res: Response, run: () => Promise<any>): Promise<void> {
+    try {
+      const result = await run();
+      if (!res.headersSent) res.json(result);
+    } catch (e: any) {
+      if (e instanceof ApiError) {
+        res.status(e.status).json({ error: { code: e.code, message: e.message } });
+        return;
+      }
+      reportError(e, route);
+      res.status(500).json({ error: { code: "internal", message: "Something failed on our side. Try again in a minute." } });
+    }
   }
 
   public get(requestUrl: string, f: any): void {

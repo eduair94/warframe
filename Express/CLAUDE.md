@@ -14,6 +14,8 @@ registered by calling methods on the `server` instance; the method name picks ca
 | `getJsonAuth(path, fn)` | GET | **never cached** | Firebase | per-user reads (`/me`) |
 | `postJson(path, fn)` | POST | — | none | anonymous writes (push subscribe) |
 | `postJsonAuth(path, fn)` | POST | — | Firebase | per-user writes (`/me/sync`) |
+| `accountRoute(verb, path, fn)` | any | **never cached** | Firebase | the routes of `services/account` (`ApiError` gives the status) |
+| `openRoute(verb, path, fn)` | any | **never cached** | none | the same for callers without a session (feedback, feeds, bot) |
 | `postJsonRecaptcha(path, fn)` | POST | — | reCAPTCHA | spam-guarded writes |
 
 Handlers return a plain value → serialized to JSON. Return `null` to reject (e.g. failed slug
