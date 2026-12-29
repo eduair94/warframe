@@ -156,7 +156,7 @@ const guide: Guide = {
               ],
               [
                 "Tau",
-                "Complete the Prologue to Tau chapters",
+                "Complete Prologue to Tau and Rising Tide; install the Railjack Reliquary Drive",
                 "Opens Fornax and Perita in the Tau system"
               ]
             ],
@@ -178,12 +178,16 @@ const guide: Guide = {
           "text": "**Tau launched with Update 45 on December 9, 2026.** Complete the main quests through all three Prologue to Tau chapters: **Lua, Vessel and Eris Mortem**. Then start Tau from the Codex. See the [official Update 45 notes](https://www.warframe.com/en/patch-notes/pc/45-0-0) for the release requirements."
         },
         {
+          "type": "p",
+          "text": "**Check your Railjack too.** Digital Extremes confirms that Tau also requires **Rising Tide** and an installed **Reliquary Drive** in its [December 24 update](https://www.warframe.com/en/news/warframe-over-the-holidays). Use the [Railjack guide](/guides/railjack) alongside your Codex requirements."
+        },
+        {
           "type": "steps",
           "ordered": true,
           "steps": [
             {
               "h": "Check the missing prerequisite",
-              "p": "Open Codex → Quests and finish the required Prologue chapter before retrying Tau."
+              "p": "Finish the required Prologue chapters and Rising Tide, then confirm the Reliquary Drive is installed in your Railjack before retrying Tau."
             },
             {
               "h": "Prepare your loadouts",
@@ -422,7 +426,7 @@ const guide: Guide = {
     },
     {
       "q": "How do I unlock the Tau quest?",
-      "a": "Complete the Prologue to Tau chapters Lua, Vessel and Eris Mortem, then start Tau from the Codex. Completing Tau unlocks the new system."
+      "a": "Complete the Prologue to Tau chapters Lua, Vessel and Eris Mortem and Rising Tide. Install your Railjack's Reliquary Drive, then start Tau from the Codex."
     }
   ],
   "videos": [
@@ -443,6 +447,10 @@ const guide: Guide = {
     }
   ],
   "sources": [
+    {
+      "label": "Warframe — Warframe Over the Holidays: Tau requirements (December 24, 2026)",
+      "href": "https://www.warframe.com/en/news/warframe-over-the-holidays"
+    },
     {
       "label": "Warframe — Update 45: Tau (December 9, 2026)",
       "href": "https://www.warframe.com/en/patch-notes/pc/45-0-0"
@@ -519,7 +527,7 @@ const guide: Guide = {
       "note": "Quick answers to common questions"
     }
   ],
-  "updated": "2026-12-12"
+  "updated": "2026-12-29"
 }
 
 export default guide

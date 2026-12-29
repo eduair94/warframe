@@ -23,6 +23,13 @@ actions (`market_open`, guide-to-tool navigation, watchlists) and retention. Mis
 data is not zero traffic. Do not claim that a deployment caused growth from a short before/after window.
 Keep raw private analytics exports under ignored `tmp/`, outside version control.
 
+## 2026-12-29 — complete the Tau entry checklist
+
+- The official December 24 holiday article explicitly requires Rising Tide and installing the Railjack Reliquary Drive for Tau, in addition to the story prerequisites. Added these missing requirements to the existing quest guide's summary table, preparation step and direct FAQ, with a source paragraph linking to the Railjack guide. Source: https://www.warframe.com/en/news/warframe-over-the-holidays. Targeted review date December 29; other story and crafting facts are unchanged. This answers a concrete unlock problem without creating another page.
+- All ten baseline public checks passed. Official patch index still lists 45.0.5 + 5.1. The Forma windows remain as published yesterday: December 31 login deadlines and January 3 holiday alert deadline. No premature expiry or unsupported active Prime Resurgence claim.
+- GA4 and Search Console both report NOT_AUTHENTICATED today. No traffic comparison or growth claim. The translation provider failed authentication yesterday; no repeated request today. The same 40 known stale snapshots remain, including the already-stale twelve quest translations; the corrected article falls back to English with accurate language/date metadata.
+- Complete blocking gates and API/frontend/live deploy through CI, followed by exact production revision, 13 quest routes, 54 guide/hub pages, indexing and public health checks. Existing tunnel script/backup preserved; no manual production changes. Evidence: ignored tmp/dec29-*.
+
 ## 2026-12-28 — holiday Forma alert and explicit reward deadlines
 
 - Added the Origin System holiday built Forma alert to the existing Forma guide, with its December 26, 2026 to January 3, 2027, 11 a.m. ET window (16:00 UTC). Distinguished mission completion from automatic inbox gifts and marked the first-wave Umbra Forma deadline as passed on December 26. Source: https://www.warframe.com/en/news/warframe-over-the-holidays (December 24). Added a direct FAQ and linked the repeatable Forma relic finder instead of creating a thin event page.
