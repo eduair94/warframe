@@ -133,6 +133,7 @@
     <!-- Browser-language suggestion (client-only, cache-safe): offers a one-tap
          switch when the visitor's browser language differs from the current one. -->
     <LocaleSuggestion />
+    <OfflineNotice />
     <!-- Loaded with the first click: the footer links must not weigh on the page. -->
     <LazyFeedbackDialog v-if="feedbackUsed" />
     <ClientOnly><AssistantBubble /></ClientOnly>

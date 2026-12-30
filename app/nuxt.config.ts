@@ -92,6 +92,8 @@ export default defineNuxtConfig({
     // need (HTML + `_payload.json` route + payload cache) on a shared, full
     // Redis. `/set`, `/relic` and `/mission` already rendered this way.
     payloadExtraction: false,
+    // `plugins/chunk-reload.client.ts` does it, and waits for the connection when there is none.
+    emitRouteChunkError: 'manual',
     defaults: {
       nuxtLink: {
         // Prefetch on hover/focus instead of on visibility, so the 30-entry

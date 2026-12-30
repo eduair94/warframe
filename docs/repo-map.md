@@ -203,7 +203,7 @@ One-shot data importers run via `npm run <name>` / cron. They populate Mongo.
 
 ## i18n modules (`app/i18n/messages/`) — token traps
 
-49 locale modules. **Large ones — read narrowly (offset/limit or grep a key), never whole:**
+50 locale modules. **Large ones — read narrowly (offset/limit or grep a key), never whole:**
 
 | Module | Size |
 | --- | --- |
@@ -244,4 +244,4 @@ One-shot data importers run via `npm run <name>` / cron. They populate Mongo.
 | `app/i18n/messages/movers.ts` | 33 KB |
 | `app/i18n/messages/toolDetail.ts` | 30 KB |
 
-_13 smaller modules omitted. See `app/i18n/CLAUDE.md`._
+_14 smaller modules omitted. See `app/i18n/CLAUDE.md`._
