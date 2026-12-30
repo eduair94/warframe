@@ -79,7 +79,7 @@
       </div>
       <!-- Plain links with the classes of Vuetify's list. As VListItem, this closed menu was more than half of the
            components of every page, and a phone had to wake them all before it answered the first tap. -->
-      <div class="v-list v-list--nav v-list--density-compact nav-drawer__list">
+      <div class="v-list v-list--nav v-list--density-compact bg-transparent nav-drawer__list">
         <template
           v-for="section in drawerSections"
           :key="section.key || 'root'"
@@ -706,6 +706,7 @@ body .v-app-bar.v-app-bar--fixed {
   letter-spacing: 0.16em;
   font-size: 0.75rem !important;
   color: #c8a85c !important;
+  background: none !important;
   height: auto !important;
   padding: 14px 16px 6px !important;
 }
@@ -740,6 +741,7 @@ body .v-app-bar.v-app-bar--fixed {
   color: #e7cf95 !important;
 }
 .nav-drawer .v-list-item-title {
+  display: block;
   white-space: normal;
 }
 .nav-drawer .v-list-item__title {
