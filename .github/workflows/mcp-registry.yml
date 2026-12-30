@@ -1,0 +1,41 @@
+name: MCP Registry
+
+# Publishes server.json to the official MCP registry, which other directories copy. A published version can never be
+# edited: raise `version` in server.json to change the listing.
+on:
+  push:
+    branches: [main]
+    paths: ["server.json", ".github/workflows/mcp-registry.yml"]
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    # The registry takes GitHub's word for whose repository this is: there is no key.
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      PUBLISHER: https://github.com/modelcontextprotocol/registry/releases/download/v1.8.58/mcp-publisher_linux_amd64.tar.gz
+      # Of that file, from the checksums of its release.
+      SHA256: 182004146bec2ba86963b59192a5be8eda85ebb3d70fd005e55a5233bb2f7637
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish the version that is not there yet
+        run: |
+          name=$(jq -r .name server.json) version=$(jq -r .version server.json)
+          address="https://registry.modelcontextprotocol.io/v0.1/servers/$(jq -rn --arg n "$name" '$n|@uri')/versions/$version"
+          if [ "$(curl -s -o /dev/null -w '%{http_code}' "$address")" = 200 ]; then
+            echo "$name $version is already there"
+            exit 0
+          fi
+          curl -fsSL --proto '=https' --proto-redir '=https' -o "$RUNNER_TEMP/publisher.tar.gz" "$PUBLISHER"
+          echo "$SHA256  $RUNNER_TEMP/publisher.tar.gz" | sha256sum --check
+          tar -xzf "$RUNNER_TEMP/publisher.tar.gz" -C "$RUNNER_TEMP" mcp-publisher
+          "$RUNNER_TEMP/mcp-publisher" login github-oidc
+          "$RUNNER_TEMP/mcp-publisher" publish

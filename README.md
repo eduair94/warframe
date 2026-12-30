@@ -340,7 +340,7 @@ The supported way to read our analytics from outside. Everything is described on
 |------|-------|
 | REST | `https://warframe.digitalshopuy.com/v1`, described by [`/v1/openapi.json`](https://warframe.digitalshopuy.com/v1/openapi.json) |
 | MCP server | `https://warframe.digitalshopuy.com/mcp` (Streamable HTTP) |
-| Claude Code plugin | `/plugin install tenno-ledger --marketplace eduair94/warframe` |
+| Claude Code plugin | `/plugin marketplace add eduair94/warframe`, then `/plugin install tenno-ledger@tenno-ledger` |
 | Agent Skill | [`skills/tenno-ledger`](skills/tenno-ledger): `npx skills add eduair94/warframe`, or the [zip](https://github.com/eduair94/warframe/releases/download/skill/tenno-ledger-skill.zip) |
 
 ### Internal endpoints
