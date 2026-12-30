@@ -16,7 +16,7 @@
           <p class="an-lede">{{ t('vaultedWorth.hero.lede') }}</p>
         </div>
         <client-only>
-          <template #fallback><div class="an-hero__deal an-hero__deal--hold" aria-hidden="true"></div></template>
+          <template #fallback><div class="an-hero__hold" aria-hidden="true"></div></template>
           <div v-if="topBuy" class="an-hero__deal">
             <div class="an-hero__deal-label">{{ t('vaultedWorth.hero.pickLabel') }}</div>
             <div class="an-hero__deal-plat is-up">{{ fmtPlat(priceOf(topBuy)) }}p</div>
