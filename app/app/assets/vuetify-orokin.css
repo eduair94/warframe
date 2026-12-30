@@ -77,6 +77,8 @@ html { scroll-padding-block: 72px 96px; }
   outline-offset: -2px !important;
   box-shadow: inset 0 0 0 4px #080910 !important;
 }
+/* A link that is only text has no padding for the ring to sit on, and nothing cuts it: outside, clear of the letters. */
+:is(p, td, .v-footer li) a:focus-visible { outline-offset: 2px !important; box-shadow: none !important; }
 
 /* -------------------------------------------------------------------------
    1. Form fields — v-text-field / v-select / v-autocomplete / v-combobox
