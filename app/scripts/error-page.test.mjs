@@ -12,17 +12,18 @@ async function render(messages, statusCode) {
   const page = await loadSsrComponent(new URL('../app/error.vue', import.meta.url), {
     computed: vue.computed, onMounted: () => {}, nextTick: vue.nextTick,
     // vue-i18n's contract: a key with no message comes back as the key.
-    useI18n: () => ({ t: (key, params = {}) => (lookup(messages, key) ?? key).replace('{code}', params.code) }),
+    useI18n: () => ({ locale: vue.ref('es'), locales: vue.ref([{ code: 'es', language: 'es-ES' }]), t: (key, params = {}) => (lookup(messages, key) ?? key).replace('{code}', params.code) }),
     useLocalePath: () => path => path, clearError: () => {}, useHead: input => { head = input },
     useFeedback: () => ({ used: vue.ref(false), openFeedback: () => {} }),
   })
   const html = await renderToString(vue.createSSRApp(page, { error: { statusCode } }))
-  return { html, title: head.title.value }
+  return { html, title: head.title.value, lang: head.htmlAttrs.lang }
 }
 
 for (const statusCode of [404, 500]) {
   test(`${statusCode}: a page whose locale messages never loaded reads as text, not as keys`, async () => {
-    const { html, title } = await render({}, statusCode)
+    const { html, title, lang } = await render({}, statusCode)
+    assert.equal(lang, 'en', 'the words are English, so the page says so')
     assert.doesNotMatch(html + title, /error404\.|nav\.items\./)
     assert.match(title, statusCode === 404 ? /^404 · These coordinates lead nowhere$/ : /^500 · A rift has destabilized$/)
     assert.match(html, new RegExp(`Error ${statusCode}`))
@@ -30,7 +31,16 @@ for (const statusCode of [404, 500]) {
 }
 
 test('loaded messages keep the visitor language', async () => {
-  const { title, html } = await render(errorMessages.es, 404)
+  const { title, html, lang } = await render(errorMessages.es, 404)
+  assert.equal(lang, 'es-ES')
   assert.equal(title, `404 · ${errorMessages.es.error404.title404}`)
   assert.match(html, new RegExp(errorMessages.es.error404.homeCta))
+})
+
+test('an address that is no text is a 404 at once; every readable one passes', async () => {
+  globalThis.defineEventHandler = (handler) => handler
+  globalThis.createError = (fields) => Object.assign(new Error('refused'), fields)
+  const { default: check } = await import('../server/middleware/bad-address.ts')
+  for (const path of ['/set/%FF', '/%E0%A4%A']) assert.throws(() => check({ path }), { statusCode: 404 })
+  for (const path of ['/set/saryn_prime_set', '/es/gu%C3%ADa?q=%FF', '/']) assert.equal(check({ path }), undefined)
 })

@@ -130,9 +130,13 @@ const FALLBACK: Record<string, string> = {
 
 let i18nT: ((key: string, params?: Record<string, unknown>) => string) | null =
   null
+let language = 'en'
 try {
   const i = useI18n()
   i18nT = (key, params) => i.t(key, (params ?? {}) as any)
+  // The language of the words on the page: English when this locale's messages never loaded.
+  if (i.t('error404.homeCta') !== 'error404.homeCta')
+    language = i.locales.value.find((l) => l.code === i.locale.value)?.language ?? 'en'
 } catch {
   i18nT = null
 }
@@ -191,6 +195,7 @@ const waypoints = [
 ]
 
 useHead({
+  htmlAttrs: { lang: language },
   title: computed(() => `${code.value} · ${title.value}`),
   meta: [{ name: 'robots', content: 'noindex, follow' }],
 })

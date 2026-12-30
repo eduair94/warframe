@@ -159,27 +159,22 @@
 </template>
 
 <script setup lang="ts">
-import { fetchMarketData } from '~/utils/market-fetch'
 import { isTraded, tradedFirst } from '~/utils/traded'
 import { isVaultedPrime } from '~/utils/vaulted-prime'
+import { sparkSvg } from '~/utils/spark'
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useDisplay } from 'vuetify'
 
 const { t } = useI18n()
 const localePath = useLocalePath()
-const base = useApiBase()
 const { localItemName } = useLocalizedName()
 
-const { data, error } = await useAsyncData('vault-spikes-market-analytics', () =>
-  fetchMarketData<any>(`${base}/market_analytics`),
-)
+const { items, loadError } = await useMarketAnalytics('vault-spikes-market-analytics', [
+  'url_name', 'item_name', 'thumb', 'tags', 'vaulted', 'sell', 'avg_price', 'spark',
+  'volume', 'dataDays', 'change7d', 'change30d', 'pctFromAtl'
+], isVaultedPrime)
 
-const loadError = computed(() => !!error.value)
-const items = computed<any[]>(() => (data.value && data.value.items) || [])
-// meta preserved for parity (unused in template but part of the old asyncData return)
-const meta = computed<any>(() => (data.value && data.value.meta) || { count: 0, maxHistoryDays: 0 })
-
-const vaultedPrimes = computed<any[]>(() => items.value.filter(isVaultedPrime))
+const vaultedPrimes = items
 
 const { mobile } = useDisplay()
 const isMobile = computed(() => mobile.value)
@@ -240,26 +235,6 @@ function trendArrow(t: string): string {
 }
 function trendClass(t: string): string {
   return t === 'up' ? 'up' : t === 'down' ? 'down' : 'flat'
-}
-function sparkSvg(spark: number[], change: number): string {
-  const pts = (spark || []).filter((n) => typeof n === 'number')
-  if (pts.length < 2) return ''
-  const w = 88
-  const h = 24
-  const pad = 2
-  const min = Math.min(...pts)
-  const max = Math.max(...pts)
-  const range = max - min || 1
-  const step = (w - pad * 2) / (pts.length - 1)
-  const coords = pts
-    .map((v, i) => {
-      const x = pad + i * step
-      const y = pad + (h - pad * 2) * (1 - (v - min) / range)
-      return `${x.toFixed(1)},${y.toFixed(1)}`
-    })
-    .join(' ')
-  const color = change > 0 ? '#4caf7d' : change < 0 ? '#e57373' : '#9aa0b4'
-  return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" fill="none" xmlns="http://www.w3.org/2000/svg"><polyline points="${coords}" stroke="${color}" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg>`
 }
 function fmtPlat(n: number): string {
   return Math.round(Number(n) || 0).toLocaleString('en-US')

@@ -77,12 +77,12 @@ test('explicit stronger caller cache policies remain intact', async () => {
 
 async function loadAsyncDataHandler(relativePath, key) {
   const source = await readFile(new URL(relativePath, import.meta.url), 'utf8')
-  const script = parse(source).descriptor.scriptSetup.content
+  const script = relativePath.endsWith('.vue') ? parse(source).descriptor.scriptSetup.content : source
   const file = ts.createSourceFile(relativePath, script, ts.ScriptTarget.Latest, true)
   let handler
   const visit = (node) => {
     if (ts.isCallExpression(node) && node.expression.getText(file) === 'useAsyncData'
-      && ts.isStringLiteral(node.arguments[0]) && node.arguments[0].text === key) handler = node.arguments[1]
+      && (node.arguments[0].text === key)) handler = node.arguments[1]
     ts.forEachChild(node, visit)
   }
   visit(file)
@@ -95,7 +95,7 @@ async function loadAsyncDataHandler(relativePath, key) {
     base: 'https://warframe.digitalshopuy.com',
     catalogueUrl: 'https://warframe.digitalshopuy.com/?schema=rank-prices-v1',
     needsCatalogue: true, CATALOGUE_FETCH: { retry: 2, retryDelay: 400, timeout: 25000 },
-    packCatalogue: (rows) => rows,
+    packCatalogue: (rows) => rows, packAnalytics: (rows) => rows, fields: [], keep: undefined,
   }
   runInNewContext(compiled, context)
   return context.exports.load
@@ -106,11 +106,8 @@ test('actual catalogue bootstrap and every analytics page loader pass revalidati
   const requests = useFetchAdapter(() => [{ price: 24 }])
   const pages = [
     ['../app/app.vue', 'app-items'],
-    ['../app/pages/movers.vue', 'movers-analytics'],
-    ['../app/pages/timing.vue', 'timing-analytics'],
-    ['../app/pages/volatility.vue', 'market-analytics-volatility'],
-    ['../app/pages/vault-spikes.vue', 'vault-spikes-market-analytics'],
-    ['../app/pages/vaulted-worth.vue', 'vaulted-worth-analytics'],
+    // The loader of /movers, /timing, /volatility, /vault-spikes and /vaulted-worth: each names its own `key`.
+    ['../app/composables/useMarketAnalytics.ts', 'key'],
     ['../app/pages/portfolio.vue', 'portfolio-market-analytics'],
     ['../app/pages/vault.vue', 'vault-market-analytics'],
   ]

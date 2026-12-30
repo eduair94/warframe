@@ -164,6 +164,7 @@
 <script setup lang="ts">
 import { fetchMarketData } from '~/utils/market-fetch'
 import { isVaultedPrime } from '~/utils/vaulted-prime'
+import { sparkSvg } from '~/utils/spark'
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useDisplay } from 'vuetify'
 
@@ -173,16 +174,15 @@ const base = useApiBase()
 const { localItemName } = useLocalizedName()
 
 // Vaulted + live price + trend (the fusion source).
-const { data, error } = await useAsyncData('vaulted-worth-analytics', () =>
-  fetchMarketData<any>(`${base}/market_analytics`),
-)
+const { items, loadError } = await useMarketAnalytics('vaulted-worth-analytics', [
+  'url_name', 'item_name', 'thumb', 'tags', 'vaulted', 'sell', 'avg_price', 'spark',
+  'volume', 'change7d', 'change30d'
+], isVaultedPrime)
 // Relic EV — used only to derive which Primes are in Prime Resurgence (Varzia) now.
-const { data: relicData } = await useAsyncData('vaulted-worth-relics-ev', () =>
-  fetchMarketData<any>(`${base}/relics_ev`).catch(() => null),
+const { data: resurgenceNames } = await useAsyncData('vaulted-worth-resurgence', () =>
+  fetchMarketData<any>(`${base}/relics_ev`).then(resurgencePrimesOf, () => []),
 )
 
-const loadError = computed(() => !!error.value)
-const items = computed<any[]>(() => (data.value && data.value.items) || [])
 
 const { mobile } = useDisplay()
 const isMobile = computed(() => mobile.value)
@@ -205,11 +205,10 @@ const verdictFilters = ['buy', 'resurgence', 'watch', 'wait', 'all'] as const
 // that set (covers both the set and its individual parts).
 function primeOf(name: string): string | null {
   const m = String(name || '').match(/^(.+?\bPrime)\b/i)
-  return m ? m[1] : null
+  return m?.[1] ?? null
 }
-const resurgencePrimes = computed(() => {
+function resurgencePrimesOf(raw: any): string[] {
   const set = new Set<string>()
-  const raw = relicData.value
   const rows: any[] = Array.isArray(raw) ? raw : (raw && raw.relics) || []
   for (const relic of rows) {
     if (!relic || relic.resurgence !== true) continue
@@ -218,8 +217,9 @@ const resurgencePrimes = computed(() => {
       if (p) set.add(p.toLowerCase())
     }
   }
-  return set
-})
+  return [...set]
+}
+const resurgencePrimes = computed(() => new Set(resurgenceNames.value ?? []))
 function isResurgence(r: any): boolean {
   const p = primeOf(r.item_name)
   return !!p && resurgencePrimes.value.has(p.toLowerCase())
@@ -274,23 +274,6 @@ function changeClass(v: number): string {
   if (v > 0) return 'up'
   if (v < 0) return 'down'
   return 'flat'
-}
-function sparkSvg(spark: number[], change: number): string {
-  const pts = (spark || []).filter((n) => typeof n === 'number')
-  if (pts.length < 2) return ''
-  const w = 88, h = 24, pad = 2
-  const min = Math.min(...pts), max = Math.max(...pts)
-  const range = max - min || 1
-  const step = (w - pad * 2) / (pts.length - 1)
-  const coords = pts
-    .map((v, i) => {
-      const x = pad + i * step
-      const y = pad + (h - pad * 2) * (1 - (v - min) / range)
-      return `${x.toFixed(1)},${y.toFixed(1)}`
-    })
-    .join(' ')
-  const color = change > 0 ? '#4caf7d' : change < 0 ? '#e57373' : '#9aa0b4'
-  return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" fill="none" xmlns="http://www.w3.org/2000/svg"><polyline points="${coords}" stroke="${color}" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg>`
 }
 function fmtPlat(n: number): string {
   return Math.round(Number(n) || 0).toLocaleString('en-US')
