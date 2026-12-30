@@ -6,7 +6,7 @@ type Resolve = (to: RouteLocationRaw, from?: RouteLocationNormalizedLoaded) => R
 let names: Map<string, string | symbol> | undefined
 
 // A route with a parameter keeps the router's own way. The first route of an address is the one the router takes.
-const fixedRoutes = (router: Router) => new Map(router.getRoutes().reverse()
+const fixedRoutes = (router: Pick<Router, 'getRoutes'>) => new Map(router.getRoutes().reverse()
   .flatMap(({ path, name, aliasOf }) => (name && !aliasOf && /^\/[\w/-]*$/.test(path) ? [[path, name] as const] : [])))
 
 /**
