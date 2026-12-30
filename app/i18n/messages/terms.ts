@@ -47,7 +47,7 @@ export default {
       numbersTitle: "Los números son estimaciones",
       numbersText: "Calculamos precios, tendencias y consejos a partir de datos públicos. Pueden estar atrasados o equivocados. Tú decides cada intercambio, y no respondemos por platino u objetos perdidos.",
       accountTitle: "Tu cuenta",
-      accountText: "Casi todo funciona sin cuenta. Para tener una debes tener al menos 13 años, o la edad que pida tu país si es mayor. Cuida tu acceso y tus claves de API: lo que se haga con ellas cuenta como hecho por ti.",
+      accountText: "Casi todo funciona sin cuenta. Para abrir una debes tener al menos 13 años, o la edad que pida tu país si es mayor. Cuida tu acceso y tus claves de API: lo que se haga con ellas cuenta como hecho por ti.",
       fairTitle: "Uso justo",
       fairText: "No intentes romper el sitio, saltarte sus límites ni entrar en cuentas ajenas. No lo uses para spam ni para vender platino por dinero real.",
       apiTitle: "API, servidor MCP y skill",
