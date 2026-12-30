@@ -21,6 +21,7 @@
  * failure can ever break navigation or a click.
  */
 import { toolFromPath, trackEvent, setUserProperties, flushPendingEvents } from '~/composables/useAnalytics'
+import { isLocalCopy } from '~/utils/local-copy'
 
 /** Outbound hosts we care enough about to label instead of lumping as "other". */
 const DOMAIN_LABELS: Array<[RegExp, string]> = [
@@ -43,6 +44,9 @@ function labelFor(host: string): string {
 
 export default defineNuxtPlugin((nuxtApp) => {
   if (!import.meta.client) return
+  // Builds tried on a developer's machine sent 110 sessions to the live property on
+  // 2026-12-29 and 30, more than organic search did. Without the tag nothing leaves.
+  if (isLocalCopy(window.location.hostname)) return
 
   const router = useRouter()
   const { initialize } = useGtag()
