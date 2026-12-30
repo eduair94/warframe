@@ -16,6 +16,8 @@ export const AD_UNITS: Record<AdPlacement, string> = {
 /** Amounts offered in USD: the same list the API accepts (services/adFreeRules.ts). */
 export const AD_FREE_AMOUNTS = [5, 10, 20] as const
 export const AD_FREE_MONTHS = 12
+/** Days to change one's mind and get the whole payment back: /terms promises it. */
+export const REFUND_DAYS = 14
 
 /** How to pay, in the order the page offers it. The same names as in services/adFreeRules.ts. */
 export const PAY_METHODS = ['paypal', 'crypto'] as const
@@ -49,7 +51,7 @@ export function adsAreLive(since: string | undefined, now = Date.now()): boolean
 
 /** Pages about the person or the payment carry no ads. */
 export function adsAllowedOn(path: string): boolean {
-  return !/^(?:\/[a-z]{2}(?:-[a-z]+)?)?\/(?:account|ad-free|privacy)\/?$/i.test(path)
+  return !/^(?:\/[a-z]{2}(?:-[a-z]+)?)?\/(?:account|ad-free|privacy|terms)\/?$/i.test(path)
 }
 
 /** Two units at most in a guide, between sections, never after the last one. */

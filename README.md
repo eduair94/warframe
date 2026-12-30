@@ -123,7 +123,7 @@ Because this tool is built for the community, here's the full, honest picture of
 - Every number is an **estimate from public order books.** Markets move constantly — always confirm the live listing on Warframe.market before you trade.
 
 ### Your privacy
-The full text is on the site: [**Privacy**](https://tennoledger.com/privacy). In short:
+The full text is on the site: [**Privacy**](https://tennoledger.com/privacy). In short (the [**Terms**](https://tennoledger.com/terms) are there too):
 - **No account needed.** Your portfolio, alerts and settings live in your own browser (`localStorage`).
 - **If you sign in**, those lists are copied to our database so that your devices share them. You can export or delete everything from the account page.
 - **Alert channels** (email, Discord, Telegram, webhook, RSS, browser push) send only what you turn on.

@@ -62,6 +62,7 @@
               <p>{{ t('adFree.account') }}</p>
               <p v-if="payMethods.includes('crypto')">{{ t('adFree.cryptoHelp') }}</p>
             </template>
+            <p><TermsNote /></p>
           </section>
         </v-col>
         <v-col cols="12" :md="summary?.payments.length ? 6 : 12">
@@ -70,7 +71,8 @@
             <ul class="af-facts">
               <li>{{ t('adFree.factOnce') }}</li>
               <li>{{ t('adFree.factTools') }}</li>
-              <li>{{ t('adFree.factHelp', { mail: CONTACT }) }}</li>
+              <li>{{ t('adFree.factRefund', { days: REFUND_DAYS }) }}</li>
+              <li>{{ t('adFree.factHelp', { mail: CONTACT_MAIL }) }}</li>
             </ul>
           </section>
         </v-col>
@@ -90,10 +92,9 @@
 </template>
 
 <script setup lang="ts">
-import { AD_FREE_AMOUNTS, AD_FREE_MONTHS, type PayMethod } from '~/utils/ads'
+import { AD_FREE_AMOUNTS, AD_FREE_MONTHS, REFUND_DAYS, type PayMethod } from '~/utils/ads'
 import { API_LIMITS, SUPPORTER } from '~/utils/apiLimits'
-
-const CONTACT = 'warframe@digitalshopuy.com'
+import { CONTACT_MAIL } from '~/utils/contact'
 
 const { t, locale } = useI18n()
 const localePath = useLocalePath()
@@ -153,7 +154,7 @@ const RESULTS = {
   unknown: ['warning', 'unknown']
 } as const
 
-const say = (key: string) => t(`adFree.${key}`, { mail: CONTACT })
+const say = (key: string) => t(`adFree.${key}`, { mail: CONTACT_MAIL })
 
 async function confirm(orderId: string, paymentId?: string) {
   const uid = auth.profile?.uid

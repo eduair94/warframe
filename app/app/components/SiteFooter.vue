@@ -18,7 +18,7 @@
 
       <div class="foot__help">
         <FeedbackLinks source="footer" />
-        <span class="foot__mail" v-html="contactLink" />
+        <span class="foot__mail" v-html="CONTACT_LINK" />
         <NuxtLink
           v-if="salesOpen && viewer !== 'free'"
           :to="localePath('/ad-free')"
@@ -36,6 +36,7 @@
         <ul class="foot__row">
           <li>Tenno Ledger &copy; {{ new Date().getFullYear() }}</li>
           <li><NuxtLink :to="localePath('/privacy')" prefetch-on="interaction" class="foot__link">{{ t('privacyPage.link') }}</NuxtLink></li>
+          <li><NuxtLink :to="localePath('/terms')" prefetch-on="interaction" class="foot__link">{{ t('termsPage.link') }}</NuxtLink></li>
           <li><NuxtLink :to="localePath('/developers')" prefetch-on="interaction" class="foot__link">{{ t('nav.items.developers') }}</NuxtLink></li>
           <li>
             <a class="foot__link" href="https://github.com/eduair94/warframe" target="_blank" rel="noopener noreferrer" @click="trackAction('footer_star_click')">{{ t('star_on_github') }}</a>
@@ -43,11 +44,11 @@
           <li v-if="onTrustpilot">
             <a class="foot__link" :href="TRUSTPILOT.page" target="_blank" rel="noopener noreferrer" @click="trackAction('trustpilot_click', { source: 'footer', target: 'page' })">Trustpilot</a>
           </li>
-          <li>
-            {{ t('madeWith') }} <v-icon size="14" color="#d98a8a" aria-label="♥" role="img">mdi-heart</v-icon> {{ t('por') }}
+          <!-- A dedication, in the owner's own words: the same in every language. -->
+          <li lang="en">
+            Made with <v-icon size="14" color="#d98a8a" aria-label="love" role="img">mdi-heart</v-icon> by
             <a class="foot__link" href="https://www.linkedin.com/in/eduardo-airaudo/" target="_blank" rel="noopener noreferrer">Eduardo Airaudo</a>
-            {{ t('and') }}
-            <a class="foot__link" href="https://www.linkedin.com/in/reginascagliotti/" target="_blank" rel="noopener noreferrer">Regina Scagliotti</a>
+            thinking about you T 💜
           </li>
         </ul>
       </div>
@@ -56,6 +57,7 @@
 </template>
 
 <script setup lang="ts">
+import { CONTACT_LINK } from '~/utils/contact'
 import { footerGroups } from '~/utils/site-nav'
 
 const { t } = useI18n()
@@ -69,10 +71,6 @@ const { data: onTrustpilot } = useFetch('/api/site-reviews', {
   key: 'on-trustpilot',
   transform: ({ reviews }) => reviews !== null,
 })
-// Cloudflare rewrites addresses in the HTML ("Email Address Obfuscation"), which
-// breaks hydration. Its opt-out is a comment, and Vue drops template comments.
-const contactLink =
-  '<!--email_off--><a href="mailto:warframe@digitalshopuy.com">warframe@digitalshopuy.com</a><!--/email_off-->'
 </script>
 
 <style scoped>

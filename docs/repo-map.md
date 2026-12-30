@@ -172,6 +172,7 @@ Nuxt 4 file-based routing under `app/app/pages/`. `:x?` = optional param.
 | `/set/:set?` | [app/app/pages/set/[[set]].vue](app/app/pages/set/[[set]].vue) |
 | `/star-chart` | [app/app/pages/star-chart.vue](app/app/pages/star-chart.vue) |
 | `/star-chart-3d` | [app/app/pages/star-chart-3d.vue](app/app/pages/star-chart-3d.vue) |
+| `/terms` | [app/app/pages/terms.vue](app/app/pages/terms.vue) |
 | `/timing` | [app/app/pages/timing.vue](app/app/pages/timing.vue) |
 | `/tools` | [app/app/pages/tools/index.vue](app/app/pages/tools/index.vue) |
 | `/tools/:slug` | [app/app/pages/tools/[slug].vue](app/app/pages/tools/[slug].vue) |
@@ -202,7 +203,7 @@ One-shot data importers run via `npm run <name>` / cron. They populate Mongo.
 
 ## i18n modules (`app/i18n/messages/`) — token traps
 
-48 locale modules. **Large ones — read narrowly (offset/limit or grep a key), never whole:**
+49 locale modules. **Large ones — read narrowly (offset/limit or grep a key), never whole:**
 
 | Module | Size |
 | --- | --- |
@@ -218,8 +219,9 @@ One-shot data importers run via `npm run <name>` / cron. They populate Mongo.
 | `app/i18n/messages/privacy.ts` | 60 KB |
 | `app/i18n/messages/access.ts` | 57 KB |
 | `app/i18n/messages/starChart3d.ts` | 54 KB |
+| `app/i18n/messages/adFree.ts` | 52 KB |
+| `app/i18n/messages/terms.ts` | 52 KB |
 | `app/i18n/messages/vault.ts` | 51 KB |
-| `app/i18n/messages/adFree.ts` | 51 KB |
 | `app/i18n/messages/flip.ts` | 51 KB |
 | `app/i18n/messages/componentsMisc.ts` | 49 KB |
 | `app/i18n/messages/goals.ts` | 49 KB |

@@ -17,7 +17,7 @@ test('there are no ads without a start date, before it, or with a wrong one', ()
 })
 
 test('account, payment and privacy pages carry no ads in any language', () => {
-  for (const path of ['/account', '/es/account', '/zh-hans/ad-free', '/ad-free/', '/privacy']) {
+  for (const path of ['/account', '/es/account', '/zh-hans/ad-free', '/ad-free/', '/privacy', '/es/terms']) {
     assert.equal(adsAllowedOn(path), false, path)
   }
   for (const path of ['/', '/es', '/set/ash_prime_set', '/guides/endo', '/es/guides/account']) {
