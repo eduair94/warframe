@@ -54,7 +54,8 @@ class Express {
 
     this.app.use(
       bodyParser.json({
-        limit: "50mb",
+        // The largest honest body is a question with three pictures (2.5 MB). It is read before the rate limit counts.
+        limit: "10mb",
         // PayPal signs the bytes it sends: keep them as they came (postWebhook).
         verify: (req: any, _res, buffer) => {
           if (req.url?.startsWith("/payments/")) req.rawBody = buffer.toString("utf8");
