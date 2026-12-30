@@ -85,6 +85,7 @@ async function renderHome(q = '') {
   }
   runInNewContext(home, scope)
   const app = vue.createSSRApp(scope.exports.default)
+  app.config.globalProperties.spreadOf = spreadOf
   app.use(router)
   app.use(vuetify.createVuetify({ ssr: true, components: vuetify.components, directives: vuetify.directives }))
   app.component('NuxtLink', RouterLink)
