@@ -33,7 +33,7 @@ export default {
       eyebrow: 'Análisis de misiones',
       hubTitle: 'Guía de drops de misiones de Warframe',
       hubLede: 'Compara el platino estimado por partida y elige una misión para ver sus recompensas y probabilidades de drop por rotación.',
-      searchPlaceholder: 'Busca un nodo, planeta o tipo de misión…',
+      searchPlaceholder: 'Nodo, planeta o tipo de misión…',
       col: {
         node: 'Nodo',
         planet: 'Planeta',
@@ -63,7 +63,7 @@ export default {
       eyebrow: 'Aperçu des missions',
       hubTitle: 'Guide des drops de mission Warframe',
       hubLede: 'Comparez le plat estimé par run, puis choisissez une mission pour voir ses récompenses et chances de drop par rotation.',
-      searchPlaceholder: 'Rechercher un nœud, une planète ou un type de mission…',
+      searchPlaceholder: 'Nœud, planète, type de mission…',
       col: {
         node: 'Nœud',
         planet: 'Planète',
@@ -93,7 +93,7 @@ export default {
       eyebrow: 'Missions-Einblick',
       hubTitle: 'Warframe-Guide zu Missions-Drops',
       hubLede: 'Vergleiche das geschätzte Plat pro Run und wähle dann eine Mission, um Belohnungen und Drop-Chancen je Rotation zu sehen.',
-      searchPlaceholder: 'Knoten, Planet oder Missionstyp suchen…',
+      searchPlaceholder: 'Knoten, Planet, Missionstyp…',
       col: {
         node: 'Knoten',
         planet: 'Planet',
@@ -123,7 +123,7 @@ export default {
       eyebrow: 'Analisi missioni',
       hubTitle: 'Guida ai drop delle missioni di Warframe',
       hubLede: 'Confronta il platino stimato per run, poi scegli una missione per vedere ricompense e probabilità di drop per rotazione.',
-      searchPlaceholder: 'Cerca nodo, pianeta o tipo di missione…',
+      searchPlaceholder: 'Nodo, pianeta, tipo di missione…',
       col: {
         node: 'Nodo',
         planet: 'Pianeta',
@@ -153,7 +153,7 @@ export default {
       eyebrow: 'Análise de Missões',
       hubTitle: 'Guia de Drops de Missões do Warframe',
       hubLede: 'Compare a platina estimada por run e escolha uma missão para ver suas recompensas e chances de drop por rotação.',
-      searchPlaceholder: 'Busque um node, planeta ou tipo de missão…',
+      searchPlaceholder: 'Node, planeta, tipo de missão…',
       col: {
         node: 'Node',
         planet: 'Planeta',
@@ -183,7 +183,7 @@ export default {
       eyebrow: 'Analiza misji',
       hubTitle: 'Przewodnik po dropach z misji Warframe',
       hubLede: 'Porównaj szacowaną platynę na przebieg, a potem wybierz misję, by zobaczyć nagrody i szanse na drop w każdej rotacji.',
-      searchPlaceholder: 'Szukaj węzła, planety lub typu misji…',
+      searchPlaceholder: 'Węzeł, planeta, typ misji…',
       col: {
         node: 'Węzeł',
         planet: 'Planeta',
@@ -213,7 +213,7 @@ export default {
       eyebrow: 'Обзор миссий',
       hubTitle: 'Гайд по дропу в миссиях Warframe',
       hubLede: 'Сравните примерную платину за забег и выберите миссию, чтобы увидеть награды и шансы дропа по ротациям.',
-      searchPlaceholder: 'Поиск узла, планеты или типа миссии…',
+      searchPlaceholder: 'Узел, планета, тип миссии…',
       col: {
         node: 'Узел',
         planet: 'Планета',
@@ -243,7 +243,7 @@ export default {
       eyebrow: 'Огляд місій',
       hubTitle: 'Гід із дропу місій Warframe',
       hubLede: 'Порівняйте орієнтовну платину за забіг, а тоді виберіть місію, щоб побачити її нагороди та шанси дропу за ротаціями.',
-      searchPlaceholder: 'Пошук вузла, планети чи типу місії…',
+      searchPlaceholder: 'Вузол, планета, тип місії…',
       col: {
         node: 'Вузол',
         planet: 'Планета',
