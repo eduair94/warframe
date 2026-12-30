@@ -92,6 +92,7 @@
               v-model.number="qty"
               type="number"
               min="1"
+              :max="MAX_UNITS"
               step="1"
               density="compact"
               hide-details
@@ -104,7 +105,8 @@
               v-model.number="price"
               type="number"
               min="0"
-              step="1"
+              :max="MAX_PLATINUM"
+              step="any"
               density="compact"
               hide-details
               :label="t('ledger.form.price')"
@@ -115,6 +117,8 @@
             <v-text-field
               v-model="date"
               type="date"
+              min="2013-03-25"
+              :max="todayISO()"
               density="compact"
               hide-details
               :label="t('ledger.form.date')"
@@ -443,7 +447,7 @@ const page = ref(1)
 const perPage = 25
 
 function todayISO(): string {
-  return new Date().toISOString().slice(0, 10)
+  return new Date().toLocaleDateString('sv-SE') // the reader's day, as yyyy-mm-dd
 }
 
 /** Tradeable catalogue: anything warframe.market actually prices. */
@@ -486,9 +490,9 @@ function onPick(value: any) {
   if (value.sell > 0) price.value = value.sell
 }
 
-function submit() {
+function submit(event: Event) {
   const item = picked.value
-  if (!item?.url_name) return
+  if (!item?.url_name || !rowIsValid(event, '.an-filters__row')) return
   const units = Math.max(1, Math.round(Number(qty.value) || 1))
   const each = Math.max(0, Number(price.value) || 0)
   const trade = ud.addTrade(

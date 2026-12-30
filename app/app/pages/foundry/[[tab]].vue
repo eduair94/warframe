@@ -195,6 +195,7 @@
                   :model-value="counterDraft[c.key]"
                   type="number"
                   min="0"
+                  :max="MAX_COUNTER"
                   density="compact"
                   hide-details
                   :label="t('foundry.counters.' + c.key)"
@@ -1001,6 +1002,8 @@ function flushHave() {
 }
 
 // ---------------------------------------------------------- counters
+/** Far above what the game holds; one key held down must not make a rank with 90 digits. */
+const MAX_COUNTER = 99_999
 const counterDraft = ref<Record<string, string>>({})
 function syncCounterDraft() {
   const c = (progress.value.counters || {}) as Record<string, number>
@@ -1021,7 +1024,7 @@ function flushCounters() {
   }
   const patch: Record<string, number> = {}
   for (const item of COUNTERS) {
-    patch[item.key] = Math.max(0, Math.round(Number(counterDraft.value[item.key]) || 0))
+    patch[item.key] = Math.min(MAX_COUNTER, Math.max(0, Math.round(Number(counterDraft.value[item.key]) || 0)))
   }
   ud.setFoundryCounters(patch as any)
 }

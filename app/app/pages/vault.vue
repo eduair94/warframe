@@ -95,6 +95,7 @@
               v-model="addQty"
               type="number"
               min="1"
+              :max="MAX_UNITS"
               density="compact"
               hide-details
               :label="t('vault.add.qty')"
@@ -106,6 +107,8 @@
               v-model="addCost"
               type="number"
               min="0"
+              :max="MAX_PLATINUM"
+              step="any"
               density="compact"
               hide-details
               :label="t('vault.add.cost')"
@@ -614,9 +617,9 @@ const pickerItems = computed<any[]>(() =>
     })),
 )
 
-function addItem() {
+function addItem(event: Event) {
   const picked = picker.value
-  if (!picked || !picked.url_name) return
+  if (!picked || !picked.url_name || !rowIsValid(event, '.va-add')) return
   const qty = Math.max(1, Math.round(Number(addQty.value) || 1))
   const costNum = Number(addCost.value)
   const hasCost = addCost.value !== '' && addCost.value !== null && Number.isFinite(costNum)
@@ -675,9 +678,9 @@ function commitQty(row: VaultViewRow) {
   const next = { ...qtyDraft.value }
   delete next[row.url_name]
   qtyDraft.value = next
-  // A blank field is a no-op, not a delete — deleting is the trash button's job.
-  if (raw.trim() === '') return
-  const qty = Math.max(0, Math.round(Number(raw) || 0))
+  // A blank or impossible number is a no-op, not a delete — deleting is the trash button's job.
+  if (raw.trim() === '' || !(Number(raw) >= 0 && Number(raw) <= MAX_UNITS)) return
+  const qty = Math.round(Number(raw))
   if (qty === row.qty) return
   ud.setVaultQty({ url_name: row.url_name, item_name: row.item_name }, qty)
   trackAction('vault_qty', { url_name: row.url_name, qty })
@@ -689,7 +692,8 @@ function commitCost(row: VaultViewRow) {
   const next = { ...costDraft.value }
   delete next[row.url_name]
   costDraft.value = next
-  const cost = raw.trim() === '' ? null : Math.max(0, Number(raw) || 0)
+  if (raw.trim() !== '' && !(Number(raw) >= 0 && Number(raw) <= MAX_PLATINUM)) return
+  const cost = raw.trim() === '' ? null : Number(raw)
   if (cost === (row.cost ?? null)) return
   ud.setVaultQty({ url_name: row.url_name, item_name: row.item_name }, row.qty, { cost })
   trackAction('vault_cost', { url_name: row.url_name })
