@@ -401,7 +401,12 @@ for (const locale of Object.keys(messages)) {
       const dot = elements(rendered, 'span').find(node => hasClass(node, 'live-dot'))
       assert.equal(text(state), messages[locale].live.status[isUp ? 'live' : 'connecting'])
       assert.equal(hasClass(dot, 'is-on'), isUp)
-      assert.equal(elements(rendered, 'div').some(node => hasClass(node, 'live-pulse')), hasPulse)
+      // The strip keeps its place while it waits (nothing below may move) and shows a dash, never an old figure.
+      assert.equal(elements(rendered, 'div').filter(node => hasClass(node, 'live-pulse')).length, 1)
+      const figures = elements(rendered, 'span').filter(node => hasClass(node, 'live-pulse__stat')).map(text)
+      assert.equal(figures.some(label => /\d/.test(label)), hasPulse)
+      assert.equal(figures.every(label => label.includes('—')), !hasPulse)
+      assert.equal(elements(rendered, 'span').some(node => hasClass(node, 'ticker-item')), hasPulse)
       assert.equal(elements(rendered, 'h1').length, 1)
     }
     checkState(await render(), false, false)
