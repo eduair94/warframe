@@ -65,8 +65,9 @@
 .v-application .v-main {
   --v-layout-top: 64px !important;
 }
-/* The same bar covers what the browser scrolls to: an anchor, or the control a keyboard reaches going up. */
-html { scroll-padding-top: 72px; }
+/* The bar on top and the floating "Ask" button cover what the browser scrolls to: an anchor, or the control a
+   keyboard reaches. */
+html { scroll-padding-block: 72px 96px; }
 
 /* Where the keyboard is. The bevels are cut with clip-path, which also cuts an outline drawn outside the
    box, so the ring goes inside: cyan, with a dark one next to it for the gold buttons. */

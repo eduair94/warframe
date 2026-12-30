@@ -533,7 +533,7 @@ function onDrop(event: DragEvent) {
   cursor: text;
 }
 
-.chat__composer:has(textarea:focus) { outline: 2px solid var(--energy); outline-offset: 1px; }
+.chat__composer:has(textarea:focus) { outline: 2px solid var(--energy); outline-offset: -2px; }
 .chat__composer :deep(.attach) { padding: 8px 8px 0; }
 
 /* The border is the one of the whole box: the field only holds the text. */

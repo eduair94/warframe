@@ -482,7 +482,7 @@ export default {
       menu: "메뉴",
       openMenu: "내비게이션 메뉴 열기",
       tour: "둘러보기",
-      tourAria: "가이드 투어 시작",
+      tourAria: "가이드와 함께 둘러보기",
       heading: "내비게이션",
       eyebrow: "Warframe Market",
       sourceCode: "소스 코드",
