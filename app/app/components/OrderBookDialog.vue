@@ -33,15 +33,15 @@
         <section class="obk__market" aria-label="Current market">
           <div class="obk__mstat is-buy">
             <span class="obk__mlbl">{{ t('components.orderBook.current.topBid') }}</span>
-            <span class="obk__mval">{{ fmtPlat(mkt.buy) }}p</span>
+            <span class="obk__mval">{{ priceOrDash(mkt.buy, fmtPlat) }}</span>
           </div>
           <div class="obk__mstat is-sell">
             <span class="obk__mlbl">{{ t('components.orderBook.current.lowAsk') }}</span>
-            <span class="obk__mval">{{ fmtPlat(mkt.sell) }}p</span>
+            <span class="obk__mval">{{ priceOrDash(mkt.sell, fmtPlat) }}</span>
           </div>
           <div class="obk__mstat">
             <span class="obk__mlbl">{{ t('components.orderBook.current.avg48h') }}</span>
-            <span class="obk__mval">{{ fmtPlat(mkt.avg_price) }}p</span>
+            <span class="obk__mval">{{ priceOrDash(mkt.avg_price, fmtPlat) }}</span>
           </div>
           <div class="obk__mstat">
             <span class="obk__mlbl">{{ t('components.orderBook.current.vol48h') }}</span>

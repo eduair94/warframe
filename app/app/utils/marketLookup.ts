@@ -104,3 +104,11 @@ export function marketSignal(market: MarketData | null | undefined): MarketSigna
   const note = overpriced ? 'price above recent avg' : thin ? 'thin' : ''
   return { thin, overpriced, note }
 }
+
+/**
+ * A price, or a dash when there is none. The market writes a missing order as 0, and "lowest listing: 0p" says that
+ * somebody gives the item away.
+ */
+export function priceOrDash(price: number | null | undefined, format: (n: number) => string): string {
+  return Number(price) > 0 ? `${format(Number(price))}p` : '—'
+}

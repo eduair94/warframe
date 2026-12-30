@@ -121,15 +121,15 @@
           </div>
           <div class="rld__mstat">
             <span class="rld__mlbl">{{ t('relicsValue.dialog.market.topBid') }}</span>
-            <span class="rld__mval">{{ fmtPlat(mkt.buy) }}p</span>
+            <span class="rld__mval">{{ priceOrDash(mkt.buy, fmtPlat) }}</span>
           </div>
           <div class="rld__mstat">
             <span class="rld__mlbl">{{ t('relicsValue.dialog.market.lowAsk') }}</span>
-            <span class="rld__mval">{{ fmtPlat(mkt.sell) }}p</span>
+            <span class="rld__mval">{{ priceOrDash(mkt.sell, fmtPlat) }}</span>
           </div>
           <div class="rld__mstat">
             <span class="rld__mlbl">{{ t('relicsValue.dialog.market.avg48h') }}</span>
-            <span class="rld__mval">{{ fmtPlat(mkt.avgPrice) }}p</span>
+            <span class="rld__mval">{{ priceOrDash(mkt.avgPrice, fmtPlat) }}</span>
           </div>
           <div class="rld__mstat">
             <span class="rld__mlbl">{{ t('relicsValue.dialog.market.vol48h') }}</span>

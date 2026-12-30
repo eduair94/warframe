@@ -95,8 +95,8 @@
                     </span>
                   </a>
                 </td>
-                <td class="an-num an-strong">{{ fmtPlat(row.market.sell) }}p</td>
-                <td class="an-num">{{ fmtPlat(row.market.buy) }}p</td>
+                <td class="an-num an-strong">{{ priceOrDash(row.market.sell, fmtPlat) }}</td>
+                <td class="an-num">{{ priceOrDash(row.market.buy, fmtPlat) }}</td>
                 <td class="an-num" :class="{ up: row.market.diff > 0 }">{{ row.market.diff > 0 ? '+' : '' }}{{ fmtPlat(row.market.diff) }}p</td>
                 <td class="an-num">{{ fmtPct(spreadPct(row)) }}</td>
                 <td class="an-num" :class="discountClass(row.discount)">{{ fmtSignedPct(row.discount) }}</td>
@@ -120,8 +120,8 @@
             <div class="an-card__blocks">
               <div class="an-block">
                 <div class="an-block__lbl">{{ t('screener.card.prices') }}</div>
-                <div class="an-block__row"><span>{{ t('screener.table.sell') }}</span><b>{{ fmtPlat(row.market.sell) }}p</b></div>
-                <div class="an-block__row"><span>{{ t('screener.table.buy') }}</span><b>{{ fmtPlat(row.market.buy) }}p</b></div>
+                <div class="an-block__row"><span>{{ t('screener.table.sell') }}</span><b>{{ priceOrDash(row.market.sell, fmtPlat) }}</b></div>
+                <div class="an-block__row"><span>{{ t('screener.table.buy') }}</span><b>{{ priceOrDash(row.market.buy, fmtPlat) }}</b></div>
               </div>
               <div class="an-block">
                 <div class="an-block__lbl">{{ t('screener.card.signals') }}</div>

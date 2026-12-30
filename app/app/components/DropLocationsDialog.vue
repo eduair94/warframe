@@ -28,10 +28,10 @@
       <!-- Live market snapshot (from the catalog store; independent of the drops fetch) -->
       <section v-if="marketItem" class="dld__market">
         <div class="dld__market-grid">
-          <div class="dld__mstat"><span class="dld__mlbl">{{ t('dropDialog.market.buy') }}</span><span class="dld__mval">{{ fmtP(mkt.buy) }}p</span></div>
-          <div class="dld__mstat"><span class="dld__mlbl">{{ t('dropDialog.market.sell') }}</span><span class="dld__mval">{{ fmtP(mkt.sell) }}p</span></div>
-          <div class="dld__mstat"><span class="dld__mlbl">{{ t('dropDialog.market.avg48h') }}</span><span class="dld__mval">{{ fmtP(mkt.avg_price) }}p</span></div>
-          <div class="dld__mstat"><span class="dld__mlbl">{{ t('dropDialog.market.diff') }}</span><span class="dld__mval">{{ fmtP(mkt.diff) }}p</span></div>
+          <div class="dld__mstat"><span class="dld__mlbl">{{ t('dropDialog.market.buy') }}</span><span class="dld__mval">{{ priceOrDash(mkt.buy, fmtP) }}</span></div>
+          <div class="dld__mstat"><span class="dld__mlbl">{{ t('dropDialog.market.sell') }}</span><span class="dld__mval">{{ priceOrDash(mkt.sell, fmtP) }}</span></div>
+          <div class="dld__mstat"><span class="dld__mlbl">{{ t('dropDialog.market.avg48h') }}</span><span class="dld__mval">{{ priceOrDash(mkt.avg_price, fmtP) }}</span></div>
+          <div class="dld__mstat"><span class="dld__mlbl">{{ t('dropDialog.market.diff') }}</span><span class="dld__mval">{{ mkt.buy > 0 && mkt.sell > 0 ? fmtP(mkt.diff) + 'p' : '—' }}</span></div>
           <div class="dld__mstat"><span class="dld__mlbl">{{ t('dropDialog.market.vol48h') }}</span><span class="dld__mval" :class="{ 'is-thin': signal.thin }">{{ fmtInt(mkt.volume) }}</span></div>
           <div v-if="marketItem.priceUpdate" class="dld__mstat"><span class="dld__mlbl">{{ t('dropDialog.market.updated') }}</span><span class="dld__mval">{{ fromNow(marketItem.priceUpdate) }}</span></div>
         </div>

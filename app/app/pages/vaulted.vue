@@ -82,8 +82,8 @@
                     </span>
                   </a>
                 </td>
-                <td class="grp-b an-num an-strong">{{ fmtPlat(row.market.sell) }}p</td>
-                <td class="grp-a an-num">{{ fmtPlat(row.market.buy) }}p</td>
+                <td class="grp-b an-num an-strong">{{ priceOrDash(row.market.sell, fmtPlat) }}</td>
+                <td class="grp-a an-num">{{ priceOrDash(row.market.buy, fmtPlat) }}</td>
                 <td class="an-num">{{ fmtPlat(row.market.diff) }}p</td>
                 <td class="an-num">{{ fmtPlat(row.market.volume) }}</td>
                 <td>
@@ -109,8 +109,8 @@
             <div class="an-card__blocks">
               <div class="an-block an-block--full">
                 <div class="an-block__lbl">{{ t('vaultedPage.card.marketValue') }}</div>
-                <div class="an-block__row"><span>{{ t('vaultedPage.table.ask') }}</span><b>{{ fmtPlat(row.market.sell) }}p</b></div>
-                <div class="an-block__row"><span>{{ t('vaultedPage.table.bid') }}</span><b>{{ fmtPlat(row.market.buy) }}p</b></div>
+                <div class="an-block__row"><span>{{ t('vaultedPage.table.ask') }}</span><b>{{ priceOrDash(row.market.sell, fmtPlat) }}</b></div>
+                <div class="an-block__row"><span>{{ t('vaultedPage.table.bid') }}</span><b>{{ priceOrDash(row.market.buy, fmtPlat) }}</b></div>
               </div>
             </div>
           </a>

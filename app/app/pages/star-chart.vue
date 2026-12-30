@@ -926,6 +926,7 @@ function finishLoading(attempt = 0) {
   gap: 18px;
   align-items: start;
 }
+.sc-main:has(> .sc-panel > .sc-panel__idle) { align-items: stretch; }
 .sc-chart {
   border: 1px solid rgba(200, 168, 92, 0.2);
   background:

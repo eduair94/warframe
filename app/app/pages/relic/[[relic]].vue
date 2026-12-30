@@ -211,17 +211,17 @@
           <div class="rl-book">
             <div class="rl-cell rl-cell--hi">
               <div class="rl-cell__k">{{ t('relicLedger.book.clearsAt') }}</div>
-              <div class="rl-cell__v">{{ fmtEv(mkt.avgPrice || sellNow) }}<small>p</small></div>
+              <div class="rl-cell__v"><template v-if="mkt.avgPrice > 0">{{ fmtEv(mkt.avgPrice) }}<small>p</small></template><template v-else>—</template></div>
               <div class="rl-cell__sub">{{ t('relicLedger.book.clearsSub') }}</div>
             </div>
             <div class="rl-cell">
               <div class="rl-cell__k">{{ t('relicsValue.dialog.market.topBid') }}</div>
-              <div class="rl-cell__v">{{ fmtPlat(mkt.buy) }}<small>p</small></div>
+              <div class="rl-cell__v"><template v-if="mkt.buy > 0">{{ fmtPlat(mkt.buy) }}<small>p</small></template><template v-else>—</template></div>
               <div class="rl-cell__sub" :class="{ 'is-warn': bidInflated }">{{ bidInflated ? t('relicLedger.book.bidWarn', { mult: bidMult }) : t('relicLedger.book.bidSub') }}</div>
             </div>
             <div class="rl-cell">
               <div class="rl-cell__k">{{ t('relicsValue.dialog.market.lowAsk') }}</div>
-              <div class="rl-cell__v">{{ fmtPlat(mkt.sell) }}<small>p</small></div>
+              <div class="rl-cell__v"><template v-if="mkt.sell > 0">{{ fmtPlat(mkt.sell) }}<small>p</small></template><template v-else>—</template></div>
               <div class="rl-cell__sub">{{ t('relicLedger.book.askSub') }}</div>
             </div>
             <div class="rl-cell">
