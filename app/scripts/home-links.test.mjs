@@ -9,6 +9,7 @@ import * as renderer from 'vue/server-renderer'
 import { RouterLink } from 'vue-router'
 import * as vuetify from 'vuetify/dist/vuetify.js'
 import * as relativeTime from '../app/utils/relative-time.ts'
+import { spreadOf } from '../app/utils/marketLookup.ts'
 import { compile, locales, createLocalizedRouting } from './helpers/locale-routing.mjs'
 
 const page = parse(await readFile(new URL('../app/pages/index.vue', import.meta.url), 'utf8')).descriptor
@@ -60,7 +61,9 @@ const text = node => node.type === 2 ? node.content : (node.children ?? []).map(
 const catalogue = [
   ...Array.from({ length: 49 }, (_, i) => ({ item_name: 'Part ' + i, url_name: 'part_' + i, tags: [] })),
   ...fixtures,
-].map((item, index) => ({ ...item, thumb: 'part.png', market: { volume: index + 1, buy: 11.25, sell: 17.5 } }))
+].map((item, index) => ({ ...item, thumb: 'part.png', market: { volume: index + 1, buy: 11.25, sell: 17.5, diff: 6.25 } }))
+// Nobody buys the best seller: the API then writes the whole price as the difference.
+catalogue.at(-1).market = { volume: 99, buy: 0, sell: 17.5, diff: 17.5 }
 const marketHref = item => 'https://warframe.market/items/' + item.url_name
 
 async function renderHome(q = '') {
@@ -74,7 +77,7 @@ async function renderHome(q = '') {
   }
   const scope = {
     exports: {}, require: name => { assert.ok(imports[name], name); return imports[name] },
-    useApiBase: () => '', useAnalytics: () => ({}), useState: (_, init) => vue.ref(init()),
+    spreadOf, useApiBase: () => '', useAnalytics: () => ({}), useState: (_, init) => vue.ref(init()),
     useRoute: () => router.currentRoute.value, useLocalePath: () => localePath,
     useI18n: () => ({ t: key => key, locale: localeRef }),
     useLocalizedName: () => ({ localItemName: item => item.item_name.replace('Lith C7 Relic', 'Reliquia Lith C7') }),
@@ -113,7 +116,8 @@ test('the homepage serves one searchable table with 50 localized rows ordered by
   assert.ok(internal.includes('/es/relic/lith_c7_relic'))
   assert.ok(internal.includes('/es/set/nami_skyla_prime_set'))
   const cells = result.tags('td').map(cell => text(cell).trim())
-  assert.equal(cells.filter(value => value === '11.25').length, 50)
+  assert.equal(cells.filter(value => value === '11.25').length, 49)
+  assert.equal(cells.filter(value => value === '6.25').length, 49)
   assert.equal(cells.filter(value => value === '17.5').length, 50)
 })
 

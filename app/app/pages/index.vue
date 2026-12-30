@@ -460,6 +460,9 @@
           <template #item.market.avg_price="{ item }">
              {{ fixPrice(item.market.avg_price) }}
           </template>
+          <template #item.market.diff="{ item }">
+            {{ spreadOf(item.market) ?? '—' }}
+          </template>
           <template #item.market.last_completed="{ item }">
             <LastTransactionCell
               :last-completed="item.market.last_completed"
@@ -782,7 +785,7 @@ const headers = computed(() => {
         return priceA - priceB
       },
     },
-    { title: t('col_diff'), key: 'market.diff', width: 'auto' },
+    { title: t('col_diff'), key: 'market.diff', width: 'auto', value: (item: any) => spreadOf(item.market) },
     { title: t('home.landing.volume'), key: 'market.volume', width: 'auto' },
     { title: t('col_tags'), key: 'tags' },
     { title: t('home.headers.updated'), key: 'priceUpdate' },
@@ -955,7 +958,7 @@ async function loadRankPrices(item: any, force = false) {
 }
 
 function fixPrice(price: number) {
-  if (!price) return 0
+  if (!price) return '—'
   return Math.round(price * 100) / 100
 }
 

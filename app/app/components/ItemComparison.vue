@@ -21,6 +21,15 @@
               >
             </div>
           </template>
+          <template #item.market.buy="{ item }">
+            {{ fixPrice(item.market.buy) }}
+          </template>
+          <template #item.market.sell="{ item }">
+            {{ fixPrice(item.market.sell) }}
+          </template>
+          <template #item.market.diff="{ item }">
+            {{ spreadOf(item.market) ?? '—' }}
+          </template>
           <template #item.market.buyAvg="{ item }">
             {{ fixPrice(item.market.buyAvg) }}
           </template>
@@ -90,7 +99,7 @@ function onMarketLink(item: any, index?: number) {
 }
 
 function fixPrice(price: number) {
-  if (!price) return 0;
+  if (!price) return '—';
   return Math.round(price * 100) / 100;
 }
 </script>
