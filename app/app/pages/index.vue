@@ -3,7 +3,9 @@
     <div>
       <header class="market-hero">
         <picture class="market-hero__art">
+          <source media="(max-width: 720px)" srcset="/img/market-void-sm.avif" type="image/avif" />
           <source media="(max-width: 720px)" srcset="/img/market-void-sm.webp" />
+          <source srcset="/img/market-void.avif" type="image/avif" />
           <img src="/img/market-void.webp" width="1984" height="794" fetchpriority="high" alt="" />
         </picture>
         <div class="market-hero__copy">
