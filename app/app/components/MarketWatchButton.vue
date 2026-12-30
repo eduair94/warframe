@@ -23,7 +23,7 @@ defineOptions({ inheritAttrs: false })
 const props = defineProps<{
   urlName: string
   itemName: string
-  source: 'home' | 'set' | 'relic'
+  source: 'home' | 'set' | 'relic' | 'baro'
 }>()
 const { t } = useI18n()
 const localePath = useLocalePath()

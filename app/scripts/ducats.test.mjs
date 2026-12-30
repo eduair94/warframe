@@ -8,8 +8,11 @@ import * as serverRenderer from 'vue/server-renderer'
 import { computed, ref } from 'vue'
 import { createI18n, useI18n } from 'vue-i18n'
 import ts from 'typescript'
-import messages from '../i18n/messages/ducatsPage.ts'
+import ducats from '../i18n/messages/ducatsPage.ts'
+import baro from '../i18n/messages/baro.ts'
 import { loadSsrComponent } from './helpers/ssr-component.mjs'
+
+const messages = Object.fromEntries(Object.keys(ducats).map((code) => [code, { ...ducats[code], ...baro[code] }]))
 
 // Execute the actual page's eligibility binding, so SSR rows and interactive
 // filters cannot silently drift from the rule exercised by these fixtures.
@@ -89,6 +92,7 @@ test('SSR includes one localized heading and lede before the real fallback table
         const { t } = useI18n({ useScope: 'local', messages })
         return {
           t,
+          localePath: (path) => path,
           fallbackRows: [{ key: 'blade', href: 'https://warframe.market/items/nami_skyla_prime_blade', name: 'Nami Skyla Prime Blade', cells: ['25p', 65, '2.6', 62] }],
         }
       },
@@ -98,6 +102,7 @@ test('SSR includes one localized heading and lede before the real fallback table
     // that boundary here catches the original missing-heading regression.
     app.component('ClientOnly', { setup: (_, { slots }) => () => slots.fallback?.() ?? vue.h('span') })
     app.component('SeoFallbackTable', fallbackTable)
+    app.component('NuxtLink', { props: ['to'], setup: (props, { slots }) => () => vue.h('a', { href: props.to }, slots.default()) })
     for (const tag of ['CatalogueEmpty', 'VTextField', 'VSelect', 'VChipGroup', 'VChip', 'VBtn', 'VIcon', 'VPagination', 'VAlert']) {
       app.component(tag, { setup: () => () => { throw new Error(`${tag} must remain behind ClientOnly during SSR`) } })
     }
@@ -112,6 +117,7 @@ test('SSR includes one localized heading and lede before the real fallback table
     }), locale)
     const lede = html.match(/<p class="an-lede">(.*?)<\/p>/s)[1].replace(/&#39;/g, "'")
     assert.equal(lede, messages[locale].ducatsPage.hero.lede, locale)
+    assert.match(html, /href="\/baro"/)
     assert.ok(html.indexOf('<h1') < html.indexOf('<table'), 'heading precedes crawlable rows')
     assert.match(html, /<td>65<\/td>/)
     assert.match(html, /nami_skyla_prime_blade/)

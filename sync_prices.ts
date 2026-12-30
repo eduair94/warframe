@@ -11,7 +11,8 @@
  * Now:
  *  - one `/v2/orders/recent` call a minute says which items just got orders;
  *  - services/PriceRefreshScheduler.ts picks what to refresh: never-priced
- *    items, items with fresh orders (at most every 15 min), then each tier by
+ *    items, items with fresh orders and what Baro Ki'Teer sells while he is
+ *    here (both at most every 15 min), then each tier by
  *    age (liquid 2 h, active 6 h, empty 24 h). Nothing due = no requests;
  *  - the request rate is capped by WFM_MAX_RPS (services/WfmRateLimiter.ts),
  *    and every request carries the honest identity (services/WfmIdentity.ts);
@@ -28,6 +29,8 @@ import { wfmRateLimiter } from "./services/WfmRateLimiter";
 import { proxyLabel, readWfmProxyUrl } from "./services/WfmProxy";
 import { WFM_CLIENT_VERSION } from "./services/WfmIdentity";
 import { createStatisticsStore, STATISTICS_COLLECTION, StoredStatistics } from "./services/StatisticsStore";
+import { slugsOnSale } from "./services/baro/catalogue";
+import { mongoBaroStore } from "./services/baro/store";
 import { PRICES_SYNC_ID, SYNC_STATUS_COLLECTION, SyncStatusReport } from "./services/SyncStatus";
 
 const int = (value: string | undefined, fallback: number, min: number): number => {
@@ -42,6 +45,7 @@ const CONCURRENCY = int(process.env.CONCURRENCY, 4, 1);
 const FEED_INTERVAL_MS = int(process.env.PRICE_FEED_INTERVAL_S, 60, 60) * 1000;
 const RELOAD_INTERVAL_MS = int(process.env.PRICE_CATALOGUE_RELOAD_MIN, 30, 5) * 60_000;
 const STATUS_INTERVAL_MS = 60_000;
+const BARO_INTERVAL_MS = 5 * 60_000;
 const IDLE_POLL_MS = 5_000;
 /** Exit cleanly after this long; pm2 starts a fresh process. */
 const MAX_RUN_MS = int(process.env.PRICE_SYNC_MAX_RUN_MIN, 360, 10) * 60_000;
@@ -218,6 +222,18 @@ async function main() {
     }
   }
 
+  /** The API records each visit; here its wares only change what is refreshed first. */
+  async function baroLoop() {
+    while (running) {
+      try {
+        scheduler.setFocus(slugsOnSale(await mongoBaroStore.visits(), Date.now()));
+      } catch (error: any) {
+        noteError(`baro visits: ${error?.message || error}`);
+      }
+      await nap(BARO_INTERVAL_MS);
+    }
+  }
+
   async function reloadLoop() {
     while (running) {
       await nap(RELOAD_INTERVAL_MS);
@@ -253,6 +269,7 @@ async function main() {
 
   await Promise.all([
     feedLoop(),
+    baroLoop(),
     reloadLoop(),
     statusLoop(),
     ...Array.from({ length: CONCURRENCY }, () => worker()),

@@ -4,6 +4,10 @@ import type { PageSeo } from './seo'
 
 export const PAGE_SEO_I18N_PAGES: Record<string, Record<string, PageSeo>> = {
   "en": {
+    "/baro": {
+      "title": "Baro Ki'Teer Next Visit, Inventory & Prices — Warframe",
+      "description": "When Baro Ki'Teer comes next, where, and what he sells: live countdown, full inventory with ducats, platinum prices between players and what to buy first."
+    },
     "/vaulted-worth": {
       "title": "Vaulted Warframe Prime Prices & Buying Signals",
       "description": "Compare vaulted Warframe Prime prices and 30-day trends. Prime Resurgence signals are inferred; check Varzia’s current relic offers before buying."
@@ -22,6 +26,10 @@ export const PAGE_SEO_I18N_PAGES: Record<string, Record<string, PageSeo>> = {
     }
   },
   "es": {
+    "/baro": {
+      "title": "Baro Ki'Teer Warframe: próxima visita, inventario y precios",
+      "description": "Cuándo y dónde llega Baro Ki'Teer y qué vende: cuenta regresiva, inventario con ducados, precios en platino entre jugadores y qué comprar primero."
+    },
     "/forma-relics": {
       "title": "Qué reliquias de Warframe sueltan Forma — Lista y mapa",
       "description": "Todas las reliquias de Warframe que sueltan un blueprint de Forma, por defecto las que caen ahora: las de 1× y 2×, dónde farmear cada una y una vista de Forma en el mapa estelar."
@@ -44,6 +52,10 @@ export const PAGE_SEO_I18N_PAGES: Record<string, Record<string, PageSeo>> = {
     }
   },
   "pt": {
+    "/baro": {
+      "title": "Baro Ki'Teer: próxima visita, inventário e preços — Warframe",
+      "description": "Quando o Baro Ki'Teer volta, onde e o que vende: contagem regressiva, inventário com ducados, preços em platina entre jogadores e o que comprar primeiro."
+    },
     "/forma-relics": {
       "title": "Quais relíquias de Warframe dropam Forma — Lista e mapa",
       "description": "Todas as relíquias de Warframe que dropam um blueprint de Forma, por padrão as que caem agora: as de 1× e 2×, onde farmar cada uma e uma visão de Forma no mapa estelar."
@@ -66,6 +78,10 @@ export const PAGE_SEO_I18N_PAGES: Record<string, Record<string, PageSeo>> = {
     }
   },
   "de": {
+    "/baro": {
+      "title": "Baro Ki'Teer: Nächster Besuch, Inventar & Preise – Warframe",
+      "description": "Wann und wo Baro Ki'Teer als Nächstes kommt und was er verkauft: Countdown, Inventar mit Dukaten, Platinpreise unter Spielern und Kauftipps."
+    },
     "/forma-relics": {
       "title": "Welche Warframe-Relikte Forma droppen — Liste & Karte",
       "description": "Alle Warframe-Relikte, die einen Forma-Bauplan droppen, standardmäßig die aktuell droppenden: die 1×- und 2×-Relikte, wo jedes farmt, und eine Forma-Ansicht auf der Sternenkarte."
@@ -88,6 +104,10 @@ export const PAGE_SEO_I18N_PAGES: Record<string, Record<string, PageSeo>> = {
     }
   },
   "fr": {
+    "/baro": {
+      "title": "Baro Ki'Teer : prochaine visite, inventaire, prix Warframe",
+      "description": "Quand et où revient Baro Ki'Teer, et ce qu'il vend : compte à rebours, inventaire en Ducats, prix en platinum entre joueurs et quoi acheter en premier."
+    },
     "/forma-relics": {
       "title": "Quelles reliques Warframe donnent du Forma — Liste & carte",
       "description": "Toutes les reliques Warframe qui donnent un plan de Forma, par défaut celles qui tombent actuellement : les reliques 1× et 2×, où farmer chacune, et une vue Forma sur la carte stellaire."
@@ -110,6 +130,10 @@ export const PAGE_SEO_I18N_PAGES: Record<string, Record<string, PageSeo>> = {
     }
   },
   "ru": {
+    "/baro": {
+      "title": "Baro Ki'Teer: когда прилетит, ассортимент и цены Warframe",
+      "description": "Когда прилетит Baro Ki'Teer, на какое реле и что продаёт: таймер, весь ассортимент, дукаты, цены в платине у игроков и что купить первым."
+    },
     "/forma-relics": {
       "title": "Какие реликвии Warframe дают Форму — список и карта",
       "description": "Все реликвии Warframe, из которых падает чертёж Формы; по умолчанию — выпадающие сейчас: реликвии на 1× и 2×, где фармить каждую, и режим Формы на звёздной карте."
@@ -132,6 +156,10 @@ export const PAGE_SEO_I18N_PAGES: Record<string, Record<string, PageSeo>> = {
     }
   },
   "ko": {
+    "/baro": {
+      "title": "Baro Ki'Teer 다음 방문, 판매 목록, 가격 — Warframe",
+      "description": "Baro Ki'Teer 다음 방문 시간과 장소, 판매 목록 정리. 실시간 카운트다운, 두캇 가격, 유저 간 플래티넘 시세, 먼저 살 아이템까지 확인하세요."
+    },
     "/forma-relics": {
       "title": "포르마가 나오는 워프레임 렐릭 — 목록과 지도",
       "description": "포르마 청사진이 나오는 모든 워프레임 렐릭을 정리 — 기본은 현재 드롭 중인 것: 1×·2× 렐릭, 각 렐릭의 파밍 위치, 그리고 성도 지도의 포르마 보기까지."
@@ -154,6 +182,10 @@ export const PAGE_SEO_I18N_PAGES: Record<string, Record<string, PageSeo>> = {
     }
   },
   "ja": {
+    "/baro": {
+      "title": "Baro Ki'Teer 次回はいつ？在庫と価格 — Warframe",
+      "description": "Baro Ki'Teerの次回来訪日と場所、販売品をチェック。カウントダウン、デュカット付きの全在庫、プレイヤー間のプラチナ相場、おすすめ購入品を掲載。"
+    },
     "/forma-relics": {
       "title": "フォーマが出る Warframe レリック一覧とマップ",
       "description": "フォーマ設計図が出る Warframe レリックを全網羅。既定は現在ドロップ中: 1×・2× のレリック、各レリックの入手先、星系マップのフォーマ表示付き。"
@@ -176,6 +208,10 @@ export const PAGE_SEO_I18N_PAGES: Record<string, Record<string, PageSeo>> = {
     }
   },
   "zh-hans": {
+    "/baro": {
+      "title": "Baro Ki'Teer 下次来访时间、商品清单与价格 — Warframe",
+      "description": "Baro Ki'Teer（虚空商人）下次何时来、在哪个中继站、卖什么：实时倒计时、完整商品清单、杜卡德金币价格、玩家白金价和购买推荐。"
+    },
     "/forma-relics": {
       "title": "哪些 Warframe 遗物掉落福马 — 清单与星图",
       "description": "所有掉落福马蓝图的 Warframe 遗物，默认显示当前掉落中：1× 与 2× 遗物、每个遗物的农刷地点，以及星图上的福马视图。"
@@ -198,6 +234,10 @@ export const PAGE_SEO_I18N_PAGES: Record<string, Record<string, PageSeo>> = {
     }
   },
   "zh-hant": {
+    "/baro": {
+      "title": "Baro Ki'Teer 虛空商人下次來訪時間、商品清單與價格",
+      "description": "Baro Ki'Teer 下次何時來、在哪個中繼站、賣什麼：即時倒數、完整商品清單、杜卡德金幣、玩家白金價格，以及該先買什麼。"
+    },
     "/forma-relics": {
       "title": "哪些 Warframe 遺物掉落福馬 — 清單與星圖",
       "description": "所有掉落福馬藍圖的 Warframe 遺物，預設顯示目前掉落中：1× 與 2× 遺物、每個遺物的農刷地點，以及星圖上的福馬檢視。"
@@ -220,6 +260,10 @@ export const PAGE_SEO_I18N_PAGES: Record<string, Record<string, PageSeo>> = {
     }
   },
   "pl": {
+    "/baro": {
+      "title": "Baro Ki'Teer: kiedy przyjdzie, asortyment i ceny – Warframe",
+      "description": "Kiedy i gdzie pojawi się Baro Ki'Teer i co sprzedaje: licznik na żywo, pełny asortyment, dukaty, ceny w platynie od graczy i co kupić najpierw."
+    },
     "/forma-relics": {
       "title": "Które relikwie Warframe dają Formę — lista i mapa",
       "description": "Wszystkie relikwie Warframe, które dają plan Formy; domyślnie te aktualnie wypadające: relikwie 1× i 2×, gdzie farmić każdą, oraz widok Formy na mapie gwiezdnej."
@@ -242,6 +286,10 @@ export const PAGE_SEO_I18N_PAGES: Record<string, Record<string, PageSeo>> = {
     }
   },
   "it": {
+    "/baro": {
+      "title": "Baro Ki'Teer: prossima visita, inventario e prezzi Warframe",
+      "description": "Quando torna Baro Ki'Teer, dove e cosa vende: conto alla rovescia, inventario con ducati, prezzi in platinum tra giocatori e cosa comprare prima."
+    },
     "/forma-relics": {
       "title": "Quali reliquie Warframe danno Forma — Lista e mappa",
       "description": "Tutte le reliquie Warframe che danno un progetto Forma, di default quelle che droppano ora: le reliquie 1× e 2×, dove farmare ciascuna e una vista Forma sulla mappa stellare."
@@ -264,6 +312,10 @@ export const PAGE_SEO_I18N_PAGES: Record<string, Record<string, PageSeo>> = {
     }
   },
   "uk": {
+    "/baro": {
+      "title": "Baro Ki'Teer: коли прибуде, асортимент і ціни — Warframe",
+      "description": "Коли й де чекати Baro Ki'Teer і що він продає: відлік, повний асортимент із дукатами, ціни в платині між гравцями та що купити насамперед."
+    },
     "/forma-relics": {
       "title": "Які реліквії Warframe дають Форму — список і мапа",
       "description": "Усі реліквії Warframe, з яких випадає креслення Форми; за замовчуванням — ті, що падають зараз: реліквії на 1× і 2×, де фармити кожну, та режим Форми на зоряній мапі."

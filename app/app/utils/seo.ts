@@ -8,7 +8,7 @@
 import { PAGE_SEO_I18N } from './seo-i18n'
 // Generated overlay for the guide / faq / creators / tools pages (all 12 locales).
 import { PAGE_SEO_I18N_GUIDES } from './seo-i18n-guides'
-// Generated overlay for the /vaulted-worth + /circuit pages (all 12 locales).
+// Generated overlay for the /vaulted-worth, /circuit and /baro pages (all 12 locales).
 import { PAGE_SEO_I18N_PAGES } from './seo-i18n-pages'
 // Generated overlay for the account pages (/vault, /goals, /ledger, /account).
 import { PAGE_SEO_I18N_ACCOUNT } from './seo-i18n-account'
@@ -172,6 +172,11 @@ export const PAGE_SEO: Record<string, PageSeo> = {
     title: 'Warframe Mission Drops — Rewards and Platinum per Run',
     description:
       'Compare Warframe missions by estimated platinum per run. Search by node or planet, then check rewards and drop chances for each rotation.'
+  },
+  '/baro': {
+    title: "Baro Ki'Teer Next Visit, Inventory & Prices — Warframe",
+    description:
+      'When Baro Ki\'Teer comes next, where, and what he sells: live countdown, full inventory with ducats, platinum prices between players and what to buy first.'
   },
   '/circuit': {
     title: 'Warframe Circuit & Incarnon Rotation This Week — Duviri',
@@ -378,7 +383,8 @@ const PREFIX_SEO: Array<[string, string]> = [
   ['/relic-farming', '/relic-farming'],
   ['/relics-value', '/relics-value'],
   ['/relic', '/relic'],
-  ['/mission', '/mission']
+  ['/mission', '/mission'],
+  ['/baro', '/baro']
 ]
 
 // All non-default i18n locale codes (kept in sync with nuxt.config LOCALES).

@@ -6,7 +6,7 @@
 import { modImageName } from '~/data/modImages'
 
 const ASSET_BASE = 'https://warframe.market/static/assets/'
-const WFCD_IMAGE_BASE = 'https://cdn.warframestat.us/img/'
+export const WFCD_IMAGE_BASE = 'https://cdn.warframestat.us/img/'
 const UNKNOWN_MARKET_THUMB = 'items/unknown.thumb.png'
 
 // Generic veiled-riven card image — a stable warframe.market *build* asset (its

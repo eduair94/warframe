@@ -4,6 +4,8 @@ const localeTags: Record<string, string> = {
   ko: 'ko-KR', ja: 'ja-JP', 'zh-hans': 'zh-Hans', 'zh-hant': 'zh-Hant',
   pl: 'pl-PL', it: 'it-IT', uk: 'uk-UA',
 }
+/** The language of the site as Intl knows it, with the region its dates and numbers follow. */
+export const intlTag = (locale: string): string => (Object.hasOwn(localeTags, locale) ? localeTags[locale]! : localeTags.en!)
 
 /** A recorded update must be an actual instant, with an explicit timezone. */
 export function parseRecordedTimestamp(value: unknown, nowMs: number): number | null {
@@ -29,7 +31,7 @@ const units: readonly [Intl.RelativeTimeFormatUnit, number][] = [
 /** Locale is explicit: concurrent SSR requests never change a shared language. */
 export function formatRelativeTime(timestampMs: number, nowMs: number, locale: string): string {
   if (!Number.isFinite(timestampMs) || !Number.isFinite(nowMs) || timestampMs > nowMs) return ''
-  const tag = Object.hasOwn(localeTags, locale) ? localeTags[locale]! : localeTags.en!
+  const tag = intlTag(locale)
   let formatter = formatters.get(tag)
   if (!formatter) {
     formatter = new Intl.RelativeTimeFormat(tag, { numeric: 'auto' })

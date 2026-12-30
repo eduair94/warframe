@@ -1,10 +1,13 @@
-/** Calendar reminders for the day an item comes back to the Circuit. */
+/** Calendar events for something that comes back to the game: a Circuit week, a visit of Baro Ki'Teer. */
 
-export interface CircuitReminder {
+export interface CalendarReminder {
+  /** Tells the events of one page from those of another. */
+  topic: 'circuit' | 'baro'
   title: string
   details: string
-  /** Monday 00:00 UTC of the week the item is back. */
   startMs: number
+  /** One hour after the start when it is not given. */
+  endMs?: number
   url: string
 }
 
@@ -12,12 +15,12 @@ const HOUR_MS = 3_600_000
 /** 2027-02-01T00:00:00.000Z -> 20270201T000000Z, the form calendars read. */
 const stamp = (ms: number) => new Date(ms).toISOString().replace(/[-:]|\.\d{3}/g, '')
 
-export function googleCalendarUrl({ title, details, startMs, url }: CircuitReminder): string {
+export function googleCalendarUrl({ title, details, startMs, endMs = startMs + HOUR_MS, url }: CalendarReminder): string {
   const query = new URLSearchParams({
     action: 'TEMPLATE',
     text: title,
     details: `${details}\n${url}`,
-    dates: `${stamp(startMs)}/${stamp(startMs + HOUR_MS)}`
+    dates: `${stamp(startMs)}/${stamp(endMs)}`
   })
   return `https://calendar.google.com/calendar/render?${query}`
 }
@@ -41,16 +44,16 @@ function fold(line: string): string {
   return out
 }
 
-export function calendarFile({ title, details, startMs, url }: CircuitReminder, nowMs = Date.now()): string {
+export function calendarFile({ topic, title, details, startMs, endMs = startMs + HOUR_MS, url }: CalendarReminder, nowMs = Date.now()): string {
   return [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//Tenno Ledger//Circuit//EN',
+    'PRODID:-//Tenno Ledger//Reminders//EN',
     'BEGIN:VEVENT',
-    `UID:circuit-${startMs}-${encodeURIComponent(title)}@warframe-market-analytics`,
+    `UID:${topic}-${startMs}-${encodeURIComponent(title)}@warframe-market-analytics`,
     `DTSTAMP:${stamp(nowMs)}`,
     `DTSTART:${stamp(startMs)}`,
-    `DTEND:${stamp(startMs + HOUR_MS)}`,
+    `DTEND:${stamp(endMs)}`,
     `SUMMARY:${icsText(title)}`,
     `DESCRIPTION:${icsText(`${details}\n${url}`)}`,
     `URL:${url}`,
@@ -63,4 +66,13 @@ export function calendarFile({ title, details, startMs, url }: CircuitReminder, 
     'END:VCALENDAR',
     ''
   ].map(fold).join('\r\n')
+}
+
+export function downloadCalendarFile(reminder: CalendarReminder, name: string) {
+  const link = document.createElement('a')
+  link.href = URL.createObjectURL(new Blob([calendarFile(reminder)], { type: 'text/calendar;charset=utf-8' }))
+  link.download = `${reminder.topic}-${name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}.ics`
+  link.click()
+  // Safari still reads the address after the click returns.
+  setTimeout(() => URL.revokeObjectURL(link.href), 10_000)
 }

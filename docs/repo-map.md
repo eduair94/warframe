@@ -35,6 +35,8 @@ registration method (`getJsonCache` = cached, `*Auth` = Firebase-authed, `*Prote
 | `/price_history/:url_name` | GET |  |
 | `/market_analytics` | GET · cached | Cross-item analytics feed (Screener, Top Movers, Volatility, Buy/Sell timing, Vault Spikes). One document per item joined with its daily price history - cached like the other aggregate views. |
 | `/endo_flip` | GET · cached | Endo Exchange (mod flipping): every rank-able mod with a stored per-rank flip ladder, for the endo->plat tool. Cached like the other aggregates; the client (useEndoValue) computes best buy-rank / profit / plat-per-endo. |
+| `/baro` | GET · cached |  |
+| `/baro/:slug` | GET · cached | One item: its price, every visit that brought it, and how its price moved around them. |
 | `/riven_weapons` | GET · cached | Riven fair-value page: weapon picker list + one weapon's auction corpus. |
 | `/riven_value/:weapon` | GET |  |
 | `/push/public-key` | GET | Public VAPID key the browser needs to create a PushSubscription (+ whether the feature is on at all, so the UI can degrade to foreground-only). |
@@ -120,6 +122,8 @@ Nuxt 4 file-based routing under `app/app/pages/`. `:x?` = optional param.
 | `/account` | [app/app/pages/account.vue](app/app/pages/account.vue) |
 | `/ad-free` | [app/app/pages/ad-free.vue](app/app/pages/ad-free.vue) |
 | `/assistant` | [app/app/pages/assistant.vue](app/app/pages/assistant.vue) |
+| `/baro` | [app/app/pages/baro/index.vue](app/app/pages/baro/index.vue) |
+| `/baro/:item` | [app/app/pages/baro/[item].vue](app/app/pages/baro/[item].vue) |
 | `/circuit` | [app/app/pages/circuit.vue](app/app/pages/circuit.vue) |
 | `/comparison` | [app/app/pages/comparison.vue](app/app/pages/comparison.vue) |
 | `/creators` | [app/app/pages/creators.vue](app/app/pages/creators.vue) |
@@ -191,6 +195,7 @@ Business logic + external clients. Each `*.ts` usually has a sibling `*.test.ts`
 
 - `services/account/`: `AccountStore` · `ApiKeys` · `Chats` · `indexes` · `routes`
 - `services/alerts/`: `channels` · `dispatcher` · `events` · `feed` · `messages` · `senders` · `telegram` · `weekly`
+- `services/baro/`: `BaroService` · `analysis` · `catalogue` · `store` · `videos` · `worldState`
 - `services/live/`: `FairValueService` · `HotPoller` · `LiveConfig` · `LiveGateway` · `LiveStore` · `LiveTypes` · `SubscriptionManager` · `VerdictEngine` · `WfmFeed` · `WfmNewOrders`
 - `services/net/`: `publicHost`
 - `services/publicApi/`: `endoFlips` · `limits` · `market` · `mcp` · `openapi` · `params` · `registry` · `relicValue` · `routes` · `shape` · `sitePages` · `siteReads` · `text`
@@ -203,11 +208,12 @@ One-shot data importers run via `npm run <name>` / cron. They populate Mongo.
 
 ## i18n modules (`app/i18n/messages/`) — token traps
 
-51 locale modules. **Large ones — read narrowly (offset/limit or grep a key), never whole:**
+52 locale modules. **Large ones — read narrowly (offset/limit or grep a key), never whole:**
 
 | Module | Size |
 | --- | --- |
 | `app/i18n/messages/communityTools.ts` | 164 KB |
+| `app/i18n/messages/baro.ts` | 152 KB |
 | `app/i18n/messages/assistant.ts` | 137 KB |
 | `app/i18n/messages/account.ts` | 120 KB |
 | `app/i18n/messages/endo.ts` | 114 KB |

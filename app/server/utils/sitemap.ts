@@ -33,8 +33,18 @@ export function missionSitemapUrls(payload: unknown): SitemapUrl[] {
     .map((loc) => ({ loc, _i18nTransform: true }))
 }
 
+/** Skins and decorations that cannot be traded have a page, but not one for a search result. */
+export function baroSitemapUrls(payload: unknown): SitemapUrl[] {
+  const items = (payload as { items?: unknown } | null)?.items
+  if (!Array.isArray(items)) throw new Error('Invalid sitemap Baro items')
+  return [...new Set<string>(items
+    .filter((item) => item?.traded === true && validSlug(item.slug))
+    .map((item) => `/baro/${item.slug}`))]
+    .map((loc) => ({ loc, _i18nTransform: true }))
+}
+
 /**
- * Keep two small URL snapshots, not the full market payload. Each source refreshes
+ * Keep three small URL snapshots, not the full market payload. Each source refreshes
  * independently; a failed refresh can use its last successful snapshot for one
  * day. Concurrent locale sitemap requests share the same in-flight fetches.
  */
@@ -45,6 +55,7 @@ export function createSitemapLoader(
   const sources = [
     { path: '', map: catalogueSitemapUrls },
     { path: '/missions', map: missionSitemapUrls },
+    { path: '/baro', map: baroSitemapUrls },
   ].map((source) => ({
     ...source,
     base: '',

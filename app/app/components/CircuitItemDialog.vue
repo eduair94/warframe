@@ -32,7 +32,7 @@
 </template>
 
 <script setup lang="ts">
-import { calendarFile, googleCalendarUrl } from '~/utils/circuit-reminder'
+import { downloadCalendarFile, googleCalendarUrl } from '~/utils/calendar-reminder'
 import { circuitDay, circuitPriceLink } from '~/data/circuit'
 
 const props = defineProps<{
@@ -55,6 +55,7 @@ const origin = useSiteOrigin()
 const day = (ms: number) => circuitDay(ms, locale.value)
 const priceLink = computed(() => circuitPriceLink(props.kind, props.name))
 const reminder = computed(() => ({
+  topic: 'circuit' as const,
   title: t('circuit.item.eventTitle', { name: props.name }),
   details: t('circuit.item.eventDetails'),
   startMs: props.backMs,
@@ -67,12 +68,7 @@ function trackReminder(target: 'google' | 'file') {
 
 function download() {
   trackReminder('file')
-  const link = document.createElement('a')
-  link.href = URL.createObjectURL(new Blob([calendarFile(reminder.value)], { type: 'text/calendar;charset=utf-8' }))
-  link.download = `circuit-${props.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}.ics`
-  link.click()
-  // Safari still reads the address after the click returns.
-  setTimeout(() => URL.revokeObjectURL(link.href), 10_000)
+  downloadCalendarFile(reminder.value, props.name)
 }
 </script>
 
