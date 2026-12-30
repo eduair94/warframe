@@ -956,7 +956,7 @@ onMounted(() => {
 .le-empty__hint {
   margin: 0;
   font-size: 0.82rem;
-  opacity: 0.75;
+  opacity: 0.9;
 }
 
 /* A negative bottom line must not be dressed in gold. */

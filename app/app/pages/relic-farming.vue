@@ -550,9 +550,7 @@ const stats = computed<any>(() => {
   }
 })
 
-watch(filtered, () => {
-  page.value = 1
-})
+usePageReset(filtered, page, pageCount)
 
 // Searching re-filters on every keystroke, so report only what the user settled
 // on — and with the resulting row count, which is what makes "searched, found

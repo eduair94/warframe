@@ -306,9 +306,7 @@ const stats = computed<any>(() => {
   }
 })
 
-watch(filtered, () => {
-  page.value = 1
-})
+usePageReset(filtered, page, pageCount)
 
 // --- Analytics -------------------------------------------------------------
 // This board is read-only, so the only questions worth answering are how people

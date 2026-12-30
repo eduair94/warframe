@@ -244,9 +244,7 @@ const stats = computed<any>(() => {
   }
 })
 
-watch(filtered, () => {
-  page.value = 1
-})
+usePageReset(filtered, page, pageCount)
 
 // ── Analytics ───────────────────────────────────────────────────────────────
 // Same schema as the other ledger pages (ducats / screener / vaulted-worth) so

@@ -358,9 +358,7 @@ const stats = computed<any>(() => {
   }
 })
 
-watch([filtered], () => {
-  page.value = 1
-})
+usePageReset(filtered, page, pageCount)
 
 // --- Analytics -------------------------------------------------------------
 // The two free-text fields re-run the ledger on every keystroke, so they are

@@ -413,6 +413,8 @@ const filtered = computed<any[]>(() => {
     const va = val(a)
     const vb = val(b)
     if (typeof va === 'string' || typeof vb === 'string') return dir * String(va).localeCompare(String(vb))
+    // A row without that price shows a dash: last in both directions.
+    if (!va || !vb) return Number(!va) - Number(!vb)
     return dir * ((va as number) - (vb as number))
   })
 })
@@ -421,9 +423,7 @@ const paged = computed<any[]>(() => {
   const s = (page.value - 1) * perPage
   return filtered.value.slice(s, s + perPage)
 })
-watch(filtered, () => {
-  page.value = 1
-})
+usePageReset(filtered, page, pageCount)
 
 // SSR-only crawlable snapshot for <SeoFallbackTable>: top 150 of the same
 // default-filtered, default-sorted `filtered` list the live table renders,

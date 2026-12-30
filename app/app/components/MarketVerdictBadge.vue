@@ -85,7 +85,7 @@ function round(n: number): number {
 }
 .mvb--hold {
   background: rgba(102, 119, 119, 0.12);
-  color: #8895a0;
+  color: #a4aabf;
 }
 .mvb__deal {
   opacity: 0.85;

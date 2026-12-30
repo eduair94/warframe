@@ -579,9 +579,7 @@ const stats = computed<any>(() => {
 })
 
 // reset paging when the filtered set changes
-watch(filtered, () => {
-  page.value = 1
-})
+usePageReset(filtered, page, pageCount)
 
 // --- URL query-sync --------------------------------------------------------
 // Mirror the board's state into the query string so a filtered/sorted view is a

@@ -17,6 +17,9 @@ const emit = defineEmits<{ sort: [] }>()
 .sort-th { white-space: nowrap; }
 .sort-th__btn {
   padding: 4px 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
   font: inherit;
   letter-spacing: inherit;
   text-transform: inherit;

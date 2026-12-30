@@ -441,9 +441,7 @@ const topDealUrl = computed<string>(() => {
 })
 const stats = computed(() => comparisonStats(sets.value))
 
-watch(filtered, () => {
-  page.value = 1
-})
+usePageReset(filtered, page, pageCount)
 
 // --- Analytics -------------------------------------------------------------
 // Both free-text fields re-filter on every keystroke, so they are reported only

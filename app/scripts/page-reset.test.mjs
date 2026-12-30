@@ -1,0 +1,38 @@
+import assert from 'node:assert/strict'
+import { readdir, readFile } from 'node:fs/promises'
+import { registerHooks } from 'node:module'
+import test from 'node:test'
+import { computed, nextTick, ref, shallowReactive } from 'vue'
+
+registerHooks({
+  resolve: (specifier, context, next) => specifier === '~/stores/items'
+    ? { url: 'data:text/javascript,export const useItemsStore = () => globalThis.testItems', shortCircuit: true }
+    : next(specifier, context),
+})
+const { usePageReset } = await import('../app/composables/usePageReset.ts')
+
+test('a filter goes back to the first page; a refresh of the catalogue keeps the reader where they were', async () => {
+  const items = (n) => Array.from({ length: n }, (_, i) => i)
+  const store = globalThis.testItems = shallowReactive({ allItems: items(100) })
+  const min = ref(0), page = ref(1)
+  const filtered = computed(() => store.allItems.filter(i => i >= min.value))
+  usePageReset(filtered, page, computed(() => Math.max(1, Math.ceil(filtered.value.length / 10))))
+
+  page.value = 5
+  store.allItems = items(100)
+  await nextTick()
+  assert.equal(page.value, 5)
+  store.allItems = items(32)
+  await nextTick()
+  assert.equal(page.value, 4, 'the last page there is')
+  min.value = 1
+  await nextTick()
+  assert.equal(page.value, 1)
+})
+
+test('no table resets its page each time its rows are computed', async () => {
+  const dir = new URL('../app/pages/', import.meta.url)
+  for (const file of (await readdir(dir)).filter(name => name.endsWith('.vue'))) {
+    assert.doesNotMatch(await readFile(new URL(file, dir), 'utf8'), /watch\(\[?\w*[fF]iltered\b[^)]*\) => \{\s*page\.value = 1/, file)
+  }
+})
