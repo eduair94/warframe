@@ -11,10 +11,19 @@ const at = (address) => {
   return { path: path.split('?')[0], hash: hash && '#' + hash, matched: [{}] }
 }
 
+test('Nuxt still installs its scroll function in "app:created", from a plugin that goes first', async () => {
+  const nuxt = await readFile(new URL('../node_modules/nuxt/dist/pages/runtime/plugins/router.js', import.meta.url), 'utf8')
+  assert.match(nuxt, /enforce: "pre"/)
+  assert.match(nuxt, /hookOnce\("app:created"[\s\S]*router\.options\.scrollBehavior = routerOptions\.scrollBehavior/)
+})
+
 test('a new page is shown at its top, "Back" and "Forward" where it was left, and the rest is left to Nuxt', async () => {
   const hooks = createHooks()
-  const options = { scrollBehavior: () => 'nuxt' }
-  runInNewContext(code, { exports: {}, Promise, defineNuxtPlugin: run => run({ hooks }), useRouter: () => ({ options }) })
+  const options = {}
+  // As nuxt/dist/pages/runtime/plugins/router.js does, which runs before every other plugin.
+  hooks.hookOnce('app:created', async () => { await null; options.scrollBehavior = () => 'nuxt' })
+  runInNewContext(code, { exports: {}, Promise, defineNuxtPlugin: run => run({ hooks, hook: hooks.hook }), useRouter: () => ({ options }) })
+  await hooks.callHook('app:created')
   const move = async (from, to, saved = null, shown = 'page:finish') => {
     let place = 'waiting'
     const asked = Promise.resolve(options.scrollBehavior(at(to), from ? at(from) : { matched: [] }, saved)).then((value) => { place = value })

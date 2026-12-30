@@ -5,7 +5,7 @@ import { runInNewContext } from 'node:vm'
 import { ofetch } from 'ofetch'
 import ts from 'typescript'
 import { parse } from '@vue/compiler-sfc'
-import { computed, reactive, ref, watch } from 'vue'
+import { computed, reactive, shallowRef, ref, watch } from 'vue'
 import { catalogueAddress, packCatalogue, unpackCatalogue, routeNeedsCatalogue, routeNeedsItemNames } from '../app/utils/catalogue.ts'
 import { fetchMarketData } from '../app/utils/market-fetch.ts'
 
@@ -141,7 +141,9 @@ async function mountCatalogue(name, initial = []) {
   const compiled = ts.transpileModule(script, {
     compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS },
   }).outputText
-  const route = reactive({ name, params: {}, query: {} })
+  // As in Nuxt: every field reads one ref, replaced on each move.
+  const current = shallowRef({ name, params: {}, query: {} })
+  const route = Object.defineProperties({}, Object.fromEntries(['name', 'params', 'query'].map(key => [key, { get: () => current.value[key] }])))
   const store = reactive({ allItems: [], requested: false, setItems(rows) { this.allItems = rows } })
   const pending = []
   const actions = []
@@ -171,15 +173,15 @@ async function mountCatalogue(name, initial = []) {
   return {
     pending, store, actions, scopes, events, document,
     advance(ms) { now += ms },
-    async navigate(next, params = {}, query = {}) { Object.assign(route, { name: next, params, query }); await new Promise(setImmediate) },
+    async navigate(next, params = {}, query = {}) { current.value = { name: next, params, query }; await new Promise(setImmediate) },
     async answer(rows) { pending.shift()(rows); await new Promise(setImmediate) },
   }
 }
 
 test('reading a guide or tool never polls the market, and returning to prices refreshes once', async () => {
   const f = await mountCatalogue('guides-forma___es')
-  for (const route of ['guides___es', 'faq___es', 'creators___es', 'circuit___es', 'tools-slug___es']) {
-    await f.navigate(route)
+  for (const page of ['guides___es', 'faq___es', 'creators___es', 'circuit___es', 'tools-slug___es']) {
+    await f.navigate(page)
     f.advance(120_000)
     f.events.poll()
     f.events.visibilitychange()
