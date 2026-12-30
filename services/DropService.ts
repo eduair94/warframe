@@ -203,6 +203,11 @@ export class DropService {
     'Accept-Language': 'en-US,en;q=0.9',
   };
 
+  /** How long the flat index is kept in memory: it only changes when the drop tables are synced. */
+  private static readonly INDEX_TTL_MS = 5 * 60_000;
+
+  private index: { until: number; read: Promise<{ entries: IDropIndexEntry[]; source: 'db' | 'live' }> } | null = null;
+
   constructor(
     private readonly dropRepository: IDatabaseOperations<any>,
     private readonly itemRepository: IDatabaseOperations<any>
@@ -233,6 +238,7 @@ export class DropService {
       { entries: index, count: index.length, updatedAt: new Date().toISOString() }
     );
 
+    this.index = null;
     return { success: true, planets: planets.length, nodes: nodeCount, indexEntries: index.length };
   }
 
@@ -275,19 +281,7 @@ export class DropService {
    * drops from. Serves the flat index backup, with the same live fallback.
    */
   async getItemDrops(name: string): Promise<IItemDropsResult> {
-    let entries: IDropIndexEntry[];
-    let source: 'db' | 'live';
-
-    const doc = await this.dropRepository.findEntry({ key: 'index' });
-    if (doc && Array.isArray(doc.entries) && doc.entries.length) {
-      entries = doc.entries;
-      source = 'db';
-    } else {
-      const { planets, relics } = await this.fetchSource();
-      entries = DropService.buildIndex(planets, relics);
-      source = 'live';
-    }
-
+    const { entries, source } = await this.loadIndex();
     const result = DropService.lookupItem(name, entries);
     return { ...result, meta: { source, found: result.missions.length > 0 || result.relics.length > 0 } };
   }
@@ -300,17 +294,28 @@ export class DropService {
    * no drop data, so the caller can fall back rather than hide every relic.
    */
   async getDroppingRelicKeys(): Promise<Set<string>> {
-    let entries: IDropIndexEntry[];
+    return DropService.droppingRelicKeys((await this.loadIndex()).entries);
+  }
 
+  /**
+   * The flat index: one document with every drop, 1 to 4 s to read, and somebody waits for it each time they open
+   * the drops of an item. Read once and kept; readers that arrive together share the read, and a failed read is
+   * not kept.
+   */
+  private loadIndex(): Promise<{ entries: IDropIndexEntry[]; source: 'db' | 'live' }> {
+    if (this.index && Date.now() < this.index.until) return this.index.read;
+    const read = this.readIndex();
+    const kept = { until: Date.now() + DropService.INDEX_TTL_MS, read };
+    this.index = kept;
+    read.catch(() => { if (this.index === kept) this.index = null; });
+    return read;
+  }
+
+  private async readIndex(): Promise<{ entries: IDropIndexEntry[]; source: 'db' | 'live' }> {
     const doc = await this.dropRepository.findEntry({ key: 'index' });
-    if (doc && Array.isArray(doc.entries) && doc.entries.length) {
-      entries = doc.entries;
-    } else {
-      const { planets, relics } = await this.fetchSource();
-      entries = DropService.buildIndex(planets, relics);
-    }
-
-    return DropService.droppingRelicKeys(entries);
+    if (doc && Array.isArray(doc.entries) && doc.entries.length) return { entries: doc.entries, source: 'db' };
+    const { planets, relics } = await this.fetchSource();
+    return { entries: DropService.buildIndex(planets, relics), source: 'live' };
   }
 
   // =====================================

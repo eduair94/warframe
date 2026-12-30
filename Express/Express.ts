@@ -133,6 +133,14 @@ class Express {
   }
 
   /**
+   * The answer of a cached route, for code that needs a part of it: one row of a board, one node of the map. Same
+   * copy and same key as the route, so the work is done once for everybody and the part always matches the whole.
+   */
+  public readShared<T>(requestUrl: string, build: () => Promise<T>): Promise<T> {
+    return cache.getOrSet(`${this.baseUrl}${requestUrl}`, DEFAULT_CACHE_TTL_SECONDS * 1000, build);
+  }
+
+  /**
    * Cached GET route. The response is served through the two-tier CacheService
    * (in-process L1 + shared/durable Redis L2 with single-flight), so a restart
    * comes up warm and concurrent misses don't stampede Mongo — the exact failure

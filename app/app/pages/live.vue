@@ -712,7 +712,7 @@ function finishLoading(attempt = 0) {
   }
 }
 .live-state {
-  font-size: 0.85em;
+  font-size: 0.92em;
   opacity: 0.8;
   margin-left: 4px;
 }

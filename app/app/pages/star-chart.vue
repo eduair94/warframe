@@ -122,6 +122,7 @@
             @keydown.space.prevent="selectPlanet(p.planet)"
           >
             <circle :cx="p.x" :cy="p.y" :r="p.glowR" :fill="p.type === 'special' ? '#35d6d0' : '#e7cf95'" :opacity="p.glowO" class="sc-planet__glow" />
+            <circle :cx="p.x" :cy="p.y" r="17" fill="transparent" />
             <circle v-if="p.planet === selected" :cx="p.x" :cy="p.y" :r="p.r + 7" class="sc-planet__ring" />
             <circle :cx="p.x" :cy="p.y" :r="p.r" :fill="p.color" class="sc-planet__disc" :stroke="p.type === 'special' ? '#7ff0eb' : '#f4e2b4'" />
             <text :x="p.x" :y="p.y + p.r + 15" class="sc-planet__label" text-anchor="middle">{{ p.planet }}</text>
@@ -134,14 +135,12 @@
           <span class="sc-legend__lbl">{{ t('starChart.legend.rich') }}</span>
           <span class="sc-legend__hint">{{ t('starChart.legend.hint') }}</span>
         </div>
+        <StarChartWorlds class="sc-worlds--phone" :worlds="worlds" :selected="selected" :format="fmtPlat" @select="pickWorld" />
       </section>
 
       <!-- ===== Detail panel ===== -->
       <aside ref="panel" class="sc-panel" aria-live="polite">
-        <div v-if="!selectedData" class="sc-panel__idle">
-          <v-icon color="#c8a85c" size="30">mdi-cursor-default-click-outline</v-icon>
-          <p>{{ t('starChart.panel.idle') }}</p>
-        </div>
+        <StarChartWorlds v-if="!selectedData" class="sc-panel__idle" :worlds="worlds" :selected="selected" :format="fmtPlat" @select="pickWorld" />
         <div v-else class="sc-panel__body">
           <div class="sc-panel__head">
             <div>
@@ -567,6 +566,14 @@ async function load() {
   } finally {
     loading.value = false
   }
+}
+// The worlds as a list, best first; with the Forma filter on, only the ones that have Forma.
+const worlds = computed(() =>
+  scene.value.nodes.filter((n: any) => !formaMode.value || isFormaPlanet(n.planet)).sort((a: any, b: any) => b.value - a.value)
+)
+function pickWorld(name: string) {
+  trackPlanetSelect(name, 'list')
+  selectPlanet(name)
 }
 function selectPlanet(name: string) {
   selected.value = name
@@ -996,11 +1003,7 @@ function finishLoading(attempt = 0) {
   clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
   min-height: 300px;
 }
-.sc-panel__idle {
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
-  gap: 10px; text-align: center; padding: 60px 20px; height: 100%;
-  color: #8f95ab; font-family: 'Rajdhani', sans-serif;
-}
+.sc-worlds--phone { display: none; }
 .sc-panel__head {
   display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
   padding: 16px 18px 12px;
@@ -1131,6 +1134,13 @@ function finishLoading(attempt = 0) {
   .sc-chart { position: static; }
   .sc-stats { grid-template-columns: repeat(2, 1fr); }
   .sc-nodes { max-height: none; }
+  /* The list is under the map here, where it stays after a world is picked. */
+  .sc-worlds--phone { display: block; }
+  .sc-panel:has(> .sc-panel__idle) { display: none; }
+}
+/* Below this width the names on the map are under 6 px: the list has them. */
+@media (max-width: 600px) {
+  .sc-planet__label { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .sc-sun-halo, .sc-stars circle, .sc-planet__ring, .sc-loading__orbit { animation: none !important; }

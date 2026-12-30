@@ -104,7 +104,7 @@
           <div class="go-empty__lbl">{{ t('goals.empty.suggest') }}</div>
           <div class="go-empty__sug">
             <button v-for="s in suggestions" :key="s.url_name" class="go-sug" @click="addGoalFor(s, 'suggestion')">
-              <img class="go-sug__thumb" :src="s.thumbUrl" :alt="s.name" loading="lazy" />
+              <img class="go-sug__thumb" :src="s.thumbUrl" alt="" loading="lazy" />
               <span>{{ s.name }}</span>
             </button>
           </div>
@@ -114,7 +114,7 @@
         <div v-else class="go-list">
           <section v-for="plan in activePlans" :key="plan.goal.id" class="go-goal">
             <header class="go-goal__head">
-              <img class="an-thumb go-goal__thumb" :src="plan.thumb" :alt="plan.name" loading="lazy" />
+              <img class="an-thumb go-goal__thumb" :src="plan.thumb" alt="" loading="lazy" />
               <div class="go-goal__title">
                 <nuxt-link class="go-goal__name" :to="localePath('/set/' + plan.goal.url_name)">{{ plan.name }}</nuxt-link>
                 <div class="go-bar" :class="{ 'is-full': plan.pct >= 100 }">
@@ -188,7 +188,7 @@
                     <tr v-for="part in plan.parts" :key="part.url_name" :class="{ 'is-have': part.missing === 0 }">
                       <td class="col-name" :data-label="t('goals.table.part')">
                         <div class="go-part">
-                          <img class="an-thumb go-part__thumb" :src="part.thumb" :alt="part.name" loading="lazy" />
+                          <img class="an-thumb go-part__thumb" :src="part.thumb" alt="" loading="lazy" />
                           <span class="go-part__name">
                             {{ part.name }}
                             <v-icon v-if="part.missing === 0" class="go-tick" size="14" :title="t('goals.table.have')">mdi-check-circle</v-icon>

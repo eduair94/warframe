@@ -122,7 +122,6 @@
                 :key="row.category"
                 class="fo-barrow"
                 :to="localePath('/foundry/' + row.category)"
-                :aria-label="t('foundry.progress.open', { category: t('foundry.cat.' + row.category) })"
                 @click="onTab(row.category)"
               >
                 <span class="fo-barrow__lbl">{{ t('foundry.cat.' + row.category) }}</span>

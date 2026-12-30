@@ -594,7 +594,8 @@ function onDrop(event: DragEvent) {
 .chat__trial { color: var(--ink); }
 
 .chat__trial button {
-  padding: 0 4px;
+  margin: -4px 0;
+  padding: 4px;
   border: 0;
   background: transparent;
   color: var(--gold-ink);

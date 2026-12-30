@@ -405,6 +405,8 @@ html { scroll-padding-block: 72px 96px; }
   /* A group that wraps gets `height: auto`, which left 18 px buttons on the set page. */
   min-height: 32px;
 }
+/* Vuetify writes this size at 10 px, which is too small to read. */
+.v-btn.v-btn--size-x-small { font-size: 0.75rem; }
 .v-btn-toggle .v-btn--active,
 .v-btn-group .v-btn--active {
   background: var(--orokin-dim) !important;
