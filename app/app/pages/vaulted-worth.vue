@@ -64,7 +64,7 @@
             <v-text-field v-model="search" density="compact" hide-details clearable prepend-inner-icon="mdi-magnify" :label="t('vaultedWorth.filters.search')" placeholder="Ash Prime Set" persistent-placeholder class="an-search"></v-text-field>
             <div class="an-refine">
               <div class="an-refine__lbl">{{ t('vaultedWorth.filters.verdict') }}</div>
-              <v-chip-group v-model="verdictFilter" mandatory class="an-cats" @update:model-value="onVerdictChange" selected-class="an-chip--on">
+              <v-chip-group v-model="verdictFilter" mandatory column class="an-cats" @update:model-value="onVerdictChange" selected-class="an-chip--on">
                 <v-chip v-for="vk in verdictFilters" :key="vk" :value="vk" size="small">{{ t('vaultedWorth.verdictFilters.' + vk) }}</v-chip>
               </v-chip-group>
             </div>

@@ -221,6 +221,8 @@
   padding: 18px 18px;
   text-align: center;
 }
+/* Three readouts fill the row; no empty fourth column */
+.an-stats:has(> .an-stat:nth-child(3):last-child) { grid-template-columns: repeat(3, 1fr); }
 /* Diamond node divider between readouts */
 .an-stat + .an-stat::before {
   content: '';
@@ -876,6 +878,8 @@
   .an-stats {
     grid-template-columns: repeat(2, 1fr);
   }
+  .an-stats:has(> .an-stat:nth-child(3):last-child) { grid-template-columns: repeat(2, 1fr); }
+  .an-stat:nth-child(3):last-child { grid-column: 1 / -1; border-top: 1px solid var(--orokin-line); }
   .an-stat:nth-child(3)::after,
   .an-stat:nth-child(3)::before {
     display: none;

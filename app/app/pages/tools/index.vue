@@ -30,7 +30,7 @@
 
       <div class="ct-search">
         <label for="tool-search">{{ t('home.filters.search') }}</label>
-        <input id="tool-search" v-model="search" type="search" :placeholder="t('home.filters.search')" />
+        <input id="tool-search" v-model="search" type="search" placeholder="AlecaFrame" />
         <span role="status" aria-live="polite">{{ resultCount }} {{ t('communityTools.stats.tools') }}</span>
       </div>
       <nav class="ct-category-nav" :aria-label="t('communityTools.hero.title')">

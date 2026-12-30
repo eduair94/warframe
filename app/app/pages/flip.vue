@@ -194,6 +194,7 @@ import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useDisplay } from 'vuetify'
 import { useItemsStore } from '~/stores/items'
 import { scoreFlip } from '~/composables/useFlipScore'
+import { isTraded, tradedFirst } from '~/utils/traded'
 
 const { t } = useI18n()
 const localePath = useLocalePath()
@@ -270,7 +271,10 @@ const nowMs = useState('flip-now', () => Date.now())
 const scored = computed<any[]>(() =>
   (allItems.value as any[])
     .filter((i) => i && i.market && Number(i.market.buy) > 0 && Number(i.market.sell) > 0)
-    .map((i) => ({ ...i, s: scoreFlip(i.market, nowMs.value) }))
+    .map((i) => {
+      const s = scoreFlip(i.market, nowMs.value)
+      return { ...i, s, volume: s.vol }
+    })
 )
 
 const plausibleAll = computed<any[]>(() => scored.value.filter((r) => r.s.plausible))
@@ -294,7 +298,7 @@ const filtered = computed<any[]>(() => {
   })
   const dir = (a: number, b: number) => b - a
   const sorters: Record<string, (a: any, b: any) => number> = {
-    opportunity: (a, b) => dir(a.s.opportunity, b.s.opportunity),
+    opportunity: tradedFirst((a, b) => dir(a.s.opportunity, b.s.opportunity)),
     confidence: (a, b) => dir(a.s.confidence, b.s.confidence) || dir(a.s.realMargin, b.s.realMargin),
     realMargin: (a, b) => dir(a.s.realMargin, b.s.realMargin),
     return: (a, b) => dir(a.s.realMarginPct, b.s.realMarginPct),
@@ -329,23 +333,23 @@ const paged = computed<any[]>(() => {
   return filtered.value.slice(start, start + perPage)
 })
 
-// Hero = the single best realizable opportunity across the plausible universe.
+// Hero = the single best realizable opportunity among the items that really trade.
 const topDeal = computed<any>(() => {
   let best: any = null
-  for (const r of plausibleAll.value) if (!best || r.s.opportunity > best.s.opportunity) best = r
+  for (const r of plausibleAll.value.filter(isTraded)) if (!best || r.s.opportunity > best.s.opportunity) best = r
   return best
 })
 
 const topDealUrl = computed<string>(() => {
   let best: any = null
-  for (const r of filtered.value) if (!best || r.s.opportunity > best.s.opportunity) best = r
+  for (const r of filtered.value.filter(isTraded)) if (!best || r.s.opportunity > best.s.opportunity) best = r
   return best ? best.url_name : ''
 })
 
 const stats = computed<any>(() => {
   const list = plausibleAll.value
   const confs = list.map((r) => r.s.confidence)
-  const margins = list.map((r) => r.s.realMargin)
+  const margins = list.filter(isTraded).map((r) => r.s.realMargin)
   return {
     total: list.length,
     bestMargin: margins.length ? Math.max(...margins) : 0,

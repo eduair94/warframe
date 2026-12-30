@@ -18,6 +18,7 @@
     color="#12142a"
     min-height="68"
     class="locale-suggest"
+    role="region"
     :aria-label="ariaText"
   >
     <span class="locale-suggest__text">{{ promptText }}</span>
