@@ -524,7 +524,11 @@ function togglePause() {
 }
 
 function onUpdate(u: LiveUpdate) {
-  if (paused.value) return void waiting.set(u.url_name, u)
+  if (paused.value) {
+    if (live.value[u.url_name]) return void waiting.set(u.url_name, u)
+    // The first figures of a row that just came on screen still show: its details open with them.
+    now.value = Math.max(now.value, u.book.updatedAt)
+  }
   const key = `${u.book.bestBuy}|${u.book.bestSell}|${u.verdict.verdict}`
   const prev = prevKey.get(u.url_name)
   if (prev !== undefined && prev !== key) flashAt.value[u.url_name] = Date.now()
@@ -538,6 +542,7 @@ function syncSubscriptions(rows: any[]) {
     if (!want.has(url)) {
       off()
       unsubs.delete(url)
+      waiting.delete(url)
       delete live.value[url]
       delete flashAt.value[url]
       prevKey.delete(url)

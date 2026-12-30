@@ -700,6 +700,11 @@ onMounted(() => {
 .nf.is-still *::after {
   animation-play-state: paused !important;
 }
+/* Never still in the middle of a glitch. */
+.nf.is-still .nf__num::before,
+.nf.is-still .nf__num::after {
+  animation: none !important;
+}
 @media (prefers-reduced-motion: reduce) {
   .nf::before,
   .nf__sky,

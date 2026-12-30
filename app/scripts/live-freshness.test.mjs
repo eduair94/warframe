@@ -354,6 +354,10 @@ test('paused, the figures stay as they are; resumed, the newest of each item sho
   f.receive('pulse', { ...validPulse(199_500), ordersPerMin: 7 })
   assert.equal(b.live.value.a.verdict.verdict, 'buy')
   assert.equal(b.shownPulse.value.ordersPerMin, 0)
+  b.onUpdate(book('c', 200_500))
+  b.detailRow.value = { url_name: 'c' }
+  assert.ok(b.detail.value, 'the details of a row that came on screen while paused')
+  assert.ok(b.currentLiveUpdate('c'))
   b.togglePause()
   assert.equal(b.live.value.a.verdict.verdict, 'sell')
   assert.equal(b.shownPulse.value.ordersPerMin, 7)
