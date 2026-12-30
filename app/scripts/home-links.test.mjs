@@ -160,7 +160,8 @@ test('initial homepage searches filter SSR rows by localized or English names, i
 
 test('an empty list says why: prices on their way, prices that did not arrive, or filters that match nothing', async () => {
   const say = async state => {
-    const app = vue.createSSRApp(await emptyList(state), null, { default: () => 'nothing matches' })
+    const list = await emptyList(state)
+    const app = vue.createSSRApp({ render: () => vue.h(list, null, { default: () => 'nothing matches' }) })
     app.component('VBtn', { setup: (_, { slots }) => () => vue.h('button', slots.default()) })
     return renderer.renderToString(app)
   }
@@ -168,6 +169,6 @@ test('an empty list says why: prices on their way, prices that did not arrive, o
   assert.match(await say({}), /role="status"[^>]*>marketFreshness\.loading/)
   const failed = await say({ failed: true })
   assert.match(failed, /role="alert"[^>]*>marketFreshness\.loadError/)
-  assert.match(failed, /<button>assistant\.retry/)
+  assert.match(failed, /<button[^>]*>assistant\.retry/)
   assert.doesNotMatch(failed, /nothing matches/)
 })
