@@ -4,6 +4,7 @@
 #
 #   ping                 answers "pong"
 #   deploy <commit sha>  builds that commit, which must be on origin/main, and restarts the two long-running syncs
+#   deploy-anyway <sha>  the same while warframe.market refuses us: for a commit that fixes the reason
 #
 # The nightly one-shots take the new build at their next run. The tunnels are not touched. A build that fails, or a
 # price sync that saves nothing with it, puts the previous commit back. While warframe.market refuses us nothing is
@@ -20,8 +21,9 @@ fail() { echo "warframe-sync-deploy-gate: $1" >&2; exit "${2:-1}"; }
 
 request=${SSH_ORIGINAL_COMMAND:-}
 if [ "$request" = ping ]; then echo pong; exit 0; fi
-[[ $request =~ ^deploy\ ([0-9a-f]{40})$ ]] || fail "command not allowed" 126
-sha=${BASH_REMATCH[1]}
+[[ $request =~ ^deploy(-anyway)?\ ([0-9a-f]{40})$ ]] || fail "command not allowed" 126
+anyway=${BASH_REMATCH[1]}
+sha=${BASH_REMATCH[2]}
 
 exec 9>"$LOCK"
 flock -n 9 || fail "another deploy is running" 3
@@ -42,21 +44,24 @@ git merge-base --is-ancestor "$sha" origin/main || fail "$sha is not on main"
 # What runs now and what is installed, written when they became true: a deploy that was cut leaves HEAD ahead of both.
 RUNNING=.git/sync-running
 INSTALLED=.git/sync-installed
-before=$(cat "$RUNNING" 2>/dev/null || git rev-parse HEAD)
+[ -s "$RUNNING" ] || git rev-parse HEAD > "$RUNNING"
+before=$(cat "$RUNNING")
 
 if [ "$(git rev-parse HEAD)" = "$before" ] && git diff --quiet "$before" "$sha" -- '*.ts' '*.json' 'ecosystem*.js' ':!app' ':!live.ts' ':!*.test.ts'; then
   echo "sync host: nothing of the syncs changed since ${before:0:7}"
   exit 0
 fi
 
+# An app that is not registered (its last start failed) writes to pm2's default place.
 log=$(pm2 jlist 9>&- | node -e '
   let s = ""
   process.stdin.on("data", d => { s += d }).on("end", () => {
-    console.log(JSON.parse(s).find(app => app.name === process.argv[1]).pm2_env.pm_out_log_path)
-  })' "$PRICES")
-[ -f "$log" ] || fail "the log of $PRICES was not found"
-if tail -n 40 "$log" | grep 'last min' | tail -n 1 | grep -q 'paused until'; then
-  fail "warframe.market is refusing the syncs: not touched, run it again when prices are saved" 4
+    const app = JSON.parse(s).find(app => app.name === process.argv[1])
+    console.log(app ? app.pm2_env.pm_out_log_path : process.argv[2])
+  })' "$PRICES" "${PM2_HOME:-$HOME/.pm2}/logs/$PRICES-out.log")
+[ -f "$log" ] || : > "$log"
+if [ -z "$anyway" ] && tail -n 40 "$log" | grep 'last min' | tail -n 1 | grep -q 'paused until'; then
+  fail "warframe.market is refusing the syncs: not touched. Run it again when prices are saved" 4
 fi
 
 # The next three are called before `||`, where bash ignores -e: each step says what its failure does.
@@ -81,12 +86,13 @@ start() { # deleted first: pm2 would keep the settings of the other commit
 }
 saves() { # the new process reports a price saved, or that it is being refused, which is not the build's fault
   local waited=0 news
+  result="prices are being saved"
   while [ "$waited" -lt "$SAVES_WITHIN_S" ]; do
     # A log cut by its rotation starts again from zero.
     [ "$(stat -c %s "$log")" -ge "$size" ] || size=0
     news=$(tail -c "+$((size + 1))" "$log")
     if grep -qE 'last min: saved [1-9]' <<<"$news"; then return 0; fi
-    if grep -q 'paused until' <<<"$news"; then echo "warning: warframe.market is refusing the syncs"; return 0; fi
+    if grep -q 'paused until' <<<"$news"; then result="warframe.market is still refusing us"; return 0; fi
     sleep 5
     waited=$((waited + 5))
   done
@@ -105,4 +111,4 @@ build "$sha" || back "the build failed"
 start || back "the syncs do not start"
 saves || back "no price was saved in $SAVES_WITHIN_S s"
 echo "$sha" > "$RUNNING"
-echo "sync host: ${before:0:7} -> ${sha:0:7}, prices are being saved"
+echo "sync host: ${before:0:7} -> ${sha:0:7}, $result"

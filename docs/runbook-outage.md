@@ -183,7 +183,8 @@ ssh build 'cd /opt/warframe-sync && git pull --ff-only && export PATH=$(dirname 
 CI does that update by itself once `SYNC_DEPLOY_ENABLED` is `true` (job "Deploy the sync host"): its key can only run
 `scripts/sync-host/deploy-gate.sh`, installed there as `/usr/local/sbin/warframe-sync-deploy-gate`. It goes back to the
 previous commit when the build fails or no price is saved in 4 minutes, does nothing when no code of the syncs changed,
-and refuses (exit 4) while warframe.market is challenging us, because a restart forgets the pause.
+and refuses (exit 4) while warframe.market is challenging us, because a restart forgets the pause (a commit that fixes
+the reason of the block: run the workflow by hand with `sync_anyway`).
 
 **How fast prices can be** (measured 2026-12-30): the sync uses 1.9 % of one core; it waits for its request budget, so
 another language would change nothing. Each refresh spent two requests, orders and 48-hour statistics. The

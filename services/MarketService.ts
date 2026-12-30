@@ -660,6 +660,15 @@ export class MarketService {
         maxCyanStars: item.max_cyan_stars
       });
 
+      const topOrdersAt = (goingRate: number) => OrderCalculator.topOrders(ordersResponse.payload.orders, {
+        subtype,
+        goingRate,
+        // Same filled-sculpture resolution as the headline price above, so the
+        // dialog's best sellers/buyers describe the same star tier it shows.
+        maxAmberStars: item.max_amber_stars,
+        maxCyanStars: item.max_cyan_stars
+      });
+
       // Fetch statistics ONCE (v1 endpoint, no v2 equivalent). The maxed-rank
       // aggregate below is secondary display data (volume/avg_price/
       // last_completed); the buy/sell prices above (v2 orders) are the primary
@@ -690,8 +699,11 @@ export class MarketService {
         });
         rawStats48h = await this.get48hStatistics(item.url_name, (points, ageMs) => {
           const { volume, avg_price } = total(points);
-          const [believed, live] = [pricesAt(avg_price), pricesAt(0)];
-          const decides = believed.buy !== live.buy || believed.sell !== live.sell;
+          const shown = (rate: number) => {
+            const { buy, sell } = pricesAt(rate);
+            return JSON.stringify([buy, sell, topOrdersAt(rate)]);
+          };
+          const decides = shown(avg_price) !== shown(0);
           return ageMs < statisticsMaxAgeMs(volume, decides);
         });
         stats = total(rawStats48h);
@@ -778,14 +790,7 @@ export class MarketService {
       // Best few NAMED, contactable orders per side — powers the order-book
       // dialog's "best sellers / best buyers" list and its trade-whisper buttons.
       // Same subtype + credibility band as the headline price above.
-      const topOrders = OrderCalculator.topOrders(ordersResponse.payload.orders, {
-        subtype,
-        goingRate,
-        // Same filled-sculpture resolution as the headline price above, so the
-        // dialog's best sellers/buyers describe the same star tier it shows.
-        maxAmberStars: item.max_amber_stars,
-        maxCyanStars: item.max_cyan_stars
-      });
+      const topOrders = topOrdersAt(goingRate);
 
       return {
         ...prices,

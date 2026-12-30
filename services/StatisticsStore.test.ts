@@ -117,6 +117,19 @@ describe('a price refresh with stored statistics', () => {
       expect(price).toMatchObject({ buy: 38, sell: 42, volume: 500, avg_price: 40 });
     });
 
+    it('also when it would only hide the best buyers of the list', async () => {
+      const online = { data: jumped.data.map((o) => (o.type === 'buy' && o.platinum > 12 ? { ...o, user: { status: 'online' } } : o)) };
+      let now = 1_000 * HOUR;
+      const { asked, answers, refresh } = market(createStatisticsStore(database().collection, () => now));
+      answers.points = [{ ...POINT, volume: 5, avg_price: 10 }];
+      await refresh();
+      now += HOUR;
+      Object.assign(answers, { orders: online, points: [{ ...POINT, volume: 500, avg_price: 40 }] });
+      const { topOrders } = await refresh();
+      expect(asked.slice(2)).toEqual(['orders', 'statistics']);
+      expect(topOrders?.buy.map((o: { platinum: number }) => o.platinum)).toEqual([38, 37, 36, 12]);
+    });
+
     it('and when that request fails, the live orders decide', async () => {
       const { price } = await afterTheJump(60, new Error('statistics 500'));
       expect(price).toMatchObject({ buy: 38, sell: 42 });
