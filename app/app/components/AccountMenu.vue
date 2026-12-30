@@ -18,7 +18,7 @@
             :title="signedIn ? t('account.menuAria') : t('account.signInAria')"
             @click="onOpen"
           >
-            <v-avatar v-if="signedIn" size="28" class="acct__avatar" data-clarity-mask="true">
+            <v-avatar v-if="signedIn" size="28" class="acct__avatar" :class="{ 'is-supporter': supporter }" data-clarity-mask="true">
               <v-img v-if="auth.profile?.photoURL" :src="auth.profile.photoURL" alt="" />
               <span v-else class="acct__initials">{{ auth.initials }}</span>
             </v-avatar>
@@ -37,6 +37,7 @@
           <template v-if="signedIn">
             <div class="acct__head" data-clarity-mask="true">
               <div class="acct__name">{{ auth.profile?.displayName || t('account.tenno') }}</div>
+              <div v-if="supporter" class="acct__supporter"><v-icon size="13" aria-hidden="true">mdi-star-four-points</v-icon> {{ t('adFree.supporter') }}</div>
               <div class="acct__email">{{ auth.profile?.email }}</div>
               <div class="acct__sync" :class="`acct__sync--${syncState}`">
                 <v-icon size="13">{{ syncIcon }}</v-icon>
@@ -111,14 +112,15 @@ const syncIcon = computed(() => {
   }
 })
 
-const { salesOpen } = useAdFree()
+const { salesOpen, viewer } = useAdFree()
+const supporter = computed(() => signedIn.value && viewer.value === 'free')
 const links = [
   { to: '/vault', icon: 'mdi-treasure-chest', label: 'account.links.vault' },
   { to: '/goals', icon: 'mdi-target', label: 'account.links.goals' },
   { to: '/ledger', icon: 'mdi-notebook-outline', label: 'account.links.ledger' },
   { to: '/portfolio', icon: 'mdi-bell-ring-outline', label: 'account.links.alerts' },
   { to: '/account', icon: 'mdi-account-cog-outline', label: 'account.links.account' },
-  ...(salesOpen ? [{ to: '/ad-free', icon: 'mdi-advertisements-off', label: 'adFree.offer' }] : []),
+  ...(salesOpen ? [{ to: '/ad-free', icon: 'mdi-star-four-points', label: 'adFree.offer' }] : []),
 ]
 
 onMounted(() => {
@@ -151,6 +153,15 @@ async function onSignOut() {
 }
 .acct__avatar {
   border: 1px solid rgba(200, 168, 92, 0.55);
+}
+.acct__avatar.is-supporter {
+  border: 2px solid #e7cf95;
+  box-shadow: 0 0 8px rgba(231, 207, 149, 0.7);
+}
+.acct__supporter {
+  margin-top: 4px;
+  color: #e7cf95;
+  font-size: 0.85rem;
 }
 .acct__initials {
   font-family: 'Rajdhani', sans-serif;

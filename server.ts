@@ -13,6 +13,7 @@ import { UserDataService } from "./services/UserDataService";
 import { isSection, sanitizeLocale } from "./services/userValidate";
 import { AdFreeService } from "./services/AdFreeService";
 import { AdFreeStore } from "./services/AdFreeStore";
+import { NowpaymentsClient, nowpaymentsConfigFromEnv } from './services/NowpaymentsClient';
 import { PaypalClient, paypalConfigFromEnv } from "./services/PaypalClient";
 import type { AuthedRequest } from "./Express/Express.interface";
 import { startErrorReporting } from './services/ErrorReporting';
@@ -27,6 +28,7 @@ import { DiscordBot } from './services/discord/bot';
 import { mountPublicApi } from './services/publicApi/routes';
 import { SitePages } from './services/publicApi/sitePages';
 import { LoopbackReads } from './services/publicApi/siteReads';
+import { apiOrigin } from './services/publicOrigin';
 import { SiteFeedback } from './services/siteFeedback';
 import { PRICES_SYNC_ID, SYNC_STATUS_COLLECTION, createSyncStatusReader } from './services/SyncStatus';
 
@@ -271,8 +273,21 @@ async function main() {
         });
         return { ok: true, user: doc };
     });
+    // --- Paid ad removal (PayPal, NOWPayments) and its extras ---
+    // Each method is off without its values, like Web Push without VAPID keys.
+    const paypal = paypalConfigFromEnv();
+    const nowpayments = nowpaymentsConfigFromEnv(`${apiOrigin()}/payments/nowpayments/webhook`);
+    const gateways = {
+        paypal: paypal && new PaypalClient(paypal),
+        crypto: nowpayments && new NowpaymentsClient(nowpayments),
+    };
+    const adFree = new AdFreeService(new AdFreeStore(), gateways, {
+        siteUrl: process.env.SITE_URL || 'https://tennoledger.com',
+        adsSince: process.env.ADS_LIVE_SINCE,
+    });
+    const isSupporter = (uid: string) => adFree.isActive(uid);
     const apiKeys = new ApiKeys();
-    const alerts = new AlertDispatcher(() => pushAlerts.fetchPriceMap());
+    const alerts = new AlertDispatcher(() => pushAlerts.fetchPriceMap(), adFree);
     const feedback = new SiteFeedback();
     const reads = { reads: new LoopbackReads(`http://127.0.0.1:${serverConfig.port}`), pages: new SitePages() };
     const discord = new DiscordBot(reads);
@@ -285,30 +300,26 @@ async function main() {
     });
 
     void ensureAccountIndexes();
-    mountAccountRoutes(server, { users, keys: apiKeys, alerts, feedback, discord });
+    mountAccountRoutes(server, { users, keys: apiKeys, alerts, feedback, discord, isSupporter });
     // `/v1` (REST), `/v1/openapi.json` and `/mcp`: what the site computes, for
     // programs and AI clients. Everything they offer is in services/publicApi/registry.ts.
     mountPublicApi(server.getApp(), {
         ...reads,
         keys: apiKeys,
         verifySession: (token) => firebaseAuth.verify(token),
+        isSupporter,
     });
 
-    // --- Paid ad removal (PayPal) ---
-    // Off without the three PAYPAL_* values, like Web Push without VAPID keys.
-    const paypal = paypalConfigFromEnv();
-    const adFree = new AdFreeService(new AdFreeStore(), paypal && new PaypalClient(paypal), {
-        siteUrl: process.env.SITE_URL || 'https://tennoledger.com',
-        adsSince: process.env.ADS_LIVE_SINCE,
-    });
+    // The paid period: see above `apiKeys`.
     server.getJsonAuth('me/ad-free', async (req: AuthedRequest): Promise<any> => adFree.summary(req.user.uid));
     server.postJsonAuth('me/ad-free/checkout', async (req: AuthedRequest): Promise<any> => {
         return adFree.checkout(req.user.uid, req.body, sanitizeLocale(req.body?.locale));
     });
     server.postJsonAuth('me/ad-free/confirm', async (req: AuthedRequest): Promise<any> => {
-        return adFree.confirm(req.user.uid, req.body?.orderId);
+        return adFree.confirm(req.user.uid, req.body?.orderId, req.body?.paymentId);
     });
     server.postWebhook('payments/paypal/webhook', (headers, rawBody) => adFree.webhook(headers, rawBody));
+    server.postWebhook('payments/nowpayments/webhook', (headers, rawBody) => adFree.cryptoWebhook(headers, rawBody));
 
     // Keep the heavy aggregate routes permanently warm so their stale copy never
     // ages out — otherwise a cold ~20s recompute reaches Cloudflare and times out

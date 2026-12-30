@@ -101,7 +101,7 @@ export const PAGE_SEO: Record<string, PageSeo> = {
   '/ad-free': {
     title: 'Tenno Ledger Without Ads — One Payment, 12 Months',
     description:
-      'Remove every ad from Tenno Ledger for 12 months with one PayPal payment. No renewal, and all the Warframe market tools stay free for everybody.'
+      'Remove every ad from Tenno Ledger for 12 months with one payment, plus a weekly vault summary and higher API limits. The tools stay free for everybody.'
   },
   '/account': {
     title: 'Tenno Account — Sync Your Warframe Tools Across Devices',

@@ -1,0 +1,33 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.eduair94/tenno-ledger",
+  "title": "Tenno Ledger",
+  "description": "Warframe trading analytics: price trends, relic and set values, riven statistics and drops.",
+  "version": "1.0.0",
+  "websiteUrl": "https://tennoledger.com",
+  "repository": {
+    "url": "https://github.com/eduair94/warframe",
+    "source": "github"
+  },
+  "icons": [
+    {
+      "src": "https://tennoledger.com/maskable-icon-512x512.png",
+      "mimeType": "image/png",
+      "sizes": ["512x512"]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://warframe.digitalshopuy.com/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Optional. `Bearer <key>` with a free key from https://tennoledger.com/developers: more calls a day and the price alert tools. Without it the read tools work with a small daily limit.",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}

@@ -43,6 +43,9 @@ export interface PriceInfo {
   sell?: number | null
   pctFromAtl?: number | null
   atl?: number | null
+  /** For the weekly summary (services/alerts/weekly.ts). */
+  volume?: number | null
+  change7d?: number | null
 }
 export type PriceMap = Record<string, PriceInfo>
 

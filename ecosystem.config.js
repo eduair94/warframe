@@ -31,9 +31,19 @@ const SITE_URL = "https://tennoledger.com";
 // run. One value for the site and the API, so both always agree. See docs/ads.md.
 const ADS_LIVE_SINCE = "";
 
-// The deploy writes this file when the repository has PayPal's secrets: only then does the site
-// offer the paid ad removal.
-const AD_FREE_SALES = require("fs").existsSync(`${__dirname}/.env.payments`);
+// The deploy writes this file from the repository's secrets. The site offers the ways to pay whose
+// keys are in it ("paypal,crypto"); with none, it does not offer the paid period.
+const paymentKeys = (() => {
+    try {
+        return require("fs").readFileSync(`${__dirname}/.env.payments`, "utf8");
+    } catch {
+        return "";
+    }
+})();
+const AD_FREE_SALES = [["paypal", "PAYPAL_WEBHOOK_ID"], ["crypto", "NOWPAYMENTS_IPN_SECRET"]]
+    .filter(([, key]) => new RegExp(`^${key}=.`, "m").test(paymentKeys))
+    .map(([method]) => method)
+    .join(",");
 
 module.exports = {
     apps: [...egress.apps, {
@@ -76,7 +86,7 @@ module.exports = {
                 API_URL: "https://warframe.digitalshopuy.com",
                 SITE_URL,
                 NUXT_PUBLIC_ADS_LIVE_SINCE: ADS_LIVE_SINCE,
-                NUXT_PUBLIC_AD_FREE_SALES: AD_FREE_SALES ? "on" : "",
+                NUXT_PUBLIC_AD_FREE_SALES: AD_FREE_SALES,
                 NUXT_PUBLIC_SENTRY_DSN: SENTRY_DSN,
                 // Microsoft Clarity project "Warframe". Public: it is in the script URL.
                 NUXT_PUBLIC_CLARITY_ID: "1005kphfsfs",

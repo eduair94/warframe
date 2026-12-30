@@ -1,6 +1,6 @@
 /**
- * @fileoverview Rules of the paid ad removal: amounts, how PayPal's answers are read, and how long
- * the payments of one account last. Pure, so everything about money is tested without a network.
+ * @fileoverview Rules of the paid ad removal: amounts, how the answers of PayPal and NOWPayments are
+ * read, and how long the payments of one account last. Pure, so everything about money is tested without a network.
  * @module services/adFreeRules
  */
 
@@ -9,8 +9,13 @@ export const AD_FREE_AMOUNTS = [5, 10, 20] as const;
 export const AD_FREE_CURRENCY = "USD";
 export const AD_FREE_MONTHS = 12;
 
+export const PAY_PROVIDERS = ["paypal", "crypto"] as const;
+export type PayProvider = (typeof PAY_PROVIDERS)[number];
+
 export type PaymentStatus =
   | "approved"
+  /** Coins arrived, but fewer than the price. */
+  | "partial"
   | "pending"
   | "rejected"
   | "refunded"
@@ -22,16 +27,19 @@ export interface AdFreeOrder {
   amount: number;
   currency: string;
   months: number;
-  /** PayPal's order id, once it exists. */
+  provider: PayProvider;
+  /** PayPal's order id or NOWPayments' invoice id, once it exists. */
   providerRef: string | null;
+  /** NOWPayments: the payments made for the invoice, one for each coin or transfer the buyer tried. */
+  paymentRefs?: string[];
   createdAt: Date;
   /** Declined, or replaced by a newer order: never captured from then on. */
   closedAt?: Date | null;
 }
 
-/** One PayPal capture as we understand it. */
+/** A payment as we understand it. */
 export interface ProviderPayment {
-  /** The capture id. */
+  /** PayPal's capture id. For crypto, one id for all the transfers of an order. */
   id: string;
   orderId: string;
   amount: number;
@@ -57,9 +65,11 @@ const CAPTURE_STATUS: Record<string, PaymentStatus> = {
 };
 
 export function parseAmount(value: unknown): number | null {
-  return typeof value === "number" && (AD_FREE_AMOUNTS as readonly number[]).includes(value)
-    ? value
-    : null;
+  return typeof value === "number" && (AD_FREE_AMOUNTS as readonly number[]).includes(value) ? value : null;
+}
+
+export function parseProvider(value: unknown): PayProvider | null {
+  return (PAY_PROVIDERS as readonly unknown[]).includes(value) ? (value as PayProvider) : null;
 }
 
 export function parseDate(value: unknown): Date | null {
@@ -83,17 +93,66 @@ export function mapCapture(raw: any, fallbackOrderId?: string): ProviderPayment 
     currency,
     status,
     // A capture can stay pending for days: the period starts when it completed.
-    approvedAt: status === "approved" ? parseDate(raw.update_time) ?? parseDate(raw.create_time) : null,
+    approvedAt: status === "approved" ? (parseDate(raw.update_time) ?? parseDate(raw.create_time)) : null,
+  };
+}
+
+/** Exchanges take small fees out of what they send: this share of the price is enough. */
+const ENOUGH = 0.95;
+const COINS_ON_THE_WAY = ["confirming", "confirmed", "sending"];
+
+/** What one transfer is worth in the currency of the order, at the rate of its invoice. */
+function coinsWorth(raw: any, all: any[], order: AdFreeOrder): number {
+  if (raw.payment_status !== "finished" && raw.payment_status !== "partially_paid") return 0;
+  // A second transfer to the same address is a payment of its own that points to the first one,
+  // and only the first one carries the quote.
+  const parent = raw.parent_payment_id;
+  const quote = parent ? all.find((one) => String(one.payment_id) === String(parent)) : raw;
+  if (!quote || quote.pay_currency !== raw.pay_currency) return 0;
+  if (!(Math.abs(Number(quote.price_amount) - order.amount) < 0.005)) return 0;
+  const share = Number(raw.actually_paid) / Number(quote.pay_amount);
+  return Number.isFinite(share) && share > 0 ? share * order.amount : 0;
+}
+
+/**
+ * All that arrived for one order, as one payment: a buyer can send too little and then the rest.
+ * Null while nothing did.
+ */
+export function cryptoPayment(order: AdFreeOrder, raws: any[]): ProviderPayment | null {
+  const mine = raws.filter((raw) => raw?.order_id === order._id && String(raw.price_currency).toUpperCase() === order.currency);
+  const counted = mine.filter((raw) => coinsWorth(raw, mine, order) > 0);
+  const received = counted.reduce((sum, raw) => sum + coinsWorth(raw, mine, order), 0);
+  const any = (...states: string[]) => mine.some((raw) => states.includes(raw.payment_status));
+  // Coins that arrived under the minimum fail and stay at NOWPayments: that buyer must not pay again.
+  const stuck = mine.some((raw) => raw.payment_status === "failed" && Number(raw.actually_paid) > 0);
+  const status: PaymentStatus | null =
+    received >= order.amount * ENOUGH
+      ? "approved"
+      : any(...COINS_ON_THE_WAY)
+        ? "pending"
+        : any("refunded")
+          ? "refunded"
+          : received > 0 || stuck
+            ? "partial"
+            : any("failed")
+              ? "rejected"
+              : null;
+  if (!status) return null;
+  const dates = counted.map((raw) => parseDate(raw.updated_at)?.getTime() ?? 0);
+  const last = Math.max(0, ...dates);
+  return {
+    id: `np_${order._id}`,
+    orderId: order._id,
+    amount: order.amount,
+    currency: order.currency,
+    status,
+    approvedAt: status === "approved" && last ? new Date(last) : null,
   };
 }
 
 /** The payment is for this order and for exactly what the order asked. */
 export function matchesOrder(order: AdFreeOrder, payment: ProviderPayment): boolean {
-  return (
-    payment.orderId === order._id &&
-    payment.currency === order.currency &&
-    Math.abs(payment.amount - order.amount) < 0.005
-  );
+  return payment.orderId === order._id && payment.currency === order.currency && Math.abs(payment.amount - order.amount) < 0.005;
 }
 
 /** Calendar months in UTC; the 31st of a month without one becomes its last day. */
@@ -161,11 +220,7 @@ const VERIFY_HEADERS = {
  * Body of PayPal's verify-webhook-signature call, with the event spliced in exactly as received:
  * PayPal signs the bytes, and an event parsed and written again fails. Null without a full signature.
  */
-export function verifyBody(
-  headers: Record<string, unknown>,
-  webhookId: string,
-  rawEvent: string
-): string | null {
+export function verifyBody(headers: Record<string, unknown>, webhookId: string, rawEvent: string): string | null {
   const fields: Record<string, string> = {};
   for (const [field, header] of Object.entries(VERIFY_HEADERS)) {
     const value = headers[header];

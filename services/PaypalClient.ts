@@ -31,7 +31,10 @@ const DECLINED_ISSUES = new Set([
 ]);
 
 export class PaypalError extends Error {
-  constructor(readonly status: number, readonly issue: string) {
+  constructor(
+    readonly status: number,
+    readonly issue: string
+  ) {
     super(`PayPal answered ${status}${issue ? ` ${issue}` : ""}`);
   }
 }
@@ -99,7 +102,7 @@ export class PaypalClient implements PaypalGateway {
           {
             reference_id: order._id,
             custom_id: order._id,
-            description: `Tenno Ledger without ads, ${AD_FREE_MONTHS} months`,
+            description: `Tenno Ledger supporter, ${AD_FREE_MONTHS} months`,
             soft_descriptor: "TENNOLEDGER",
             amount: { currency_code: order.currency, value: order.amount.toFixed(2) },
           },
@@ -123,11 +126,7 @@ export class PaypalClient implements PaypalGateway {
   }
 
   /** The captures of an order, capturing it first when the buyer approved it and `mayCapture`. */
-  async settleOrder(
-    paypalOrderId: string,
-    orderId: string,
-    mayCapture: boolean
-  ): Promise<{ captures: any[]; declined: boolean }> {
+  async settleOrder(paypalOrderId: string, orderId: string, mayCapture: boolean): Promise<{ captures: any[]; declined: boolean }> {
     const path = `/v2/checkout/orders/${encodeURIComponent(paypalOrderId)}`;
     let order = await this.call(path);
     if (order.status === "APPROVED" && mayCapture) {

@@ -1,6 +1,6 @@
 # Tenno Ledger
 
-> Free, open-source real-time market analytics and trading tools for Warframe. Turns live Warframe.market order data into decisions: live platinum prices, prime set-vs-parts comparison, ducat efficiency, relic and riven valuation, vaulted-price tracking, flip finding and buy/sell timing.
+> Free, open-source real-time market analytics and trading tools for Warframe. Computes its own analytics for traders: live platinum prices, prime set-vs-parts comparison, ducat efficiency, relic and riven valuation, vaulted-price tracking, flip finding and buy/sell timing.
 
 Tenno Ledger (https://tennoledger.com) is a community-built web app for Warframe players ("Tenno") who trade for platinum. It is an independent fan project and is **not affiliated with Digital Extremes or Warframe.market**. All prices are in Warframe platinum and update continuously from Warframe.market public data.
 

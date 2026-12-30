@@ -17,6 +17,14 @@ export const AD_UNITS: Record<AdPlacement, string> = {
 export const AD_FREE_AMOUNTS = [5, 10, 20] as const
 export const AD_FREE_MONTHS = 12
 
+/** How to pay, in the order the page offers it. The same names as in services/adFreeRules.ts. */
+export const PAY_METHODS = ['paypal', 'crypto'] as const
+export type PayMethod = (typeof PAY_METHODS)[number]
+
+/** The methods this server has keys for, from the list in ecosystem.config.js. */
+export const openPayMethods = (list: unknown): PayMethod[] =>
+  PAY_METHODS.filter((method) => String(list || '').split(',').includes(method))
+
 /** `unknown` until the browser has read the session; then who the visitor is. */
 export type AdViewer = 'unknown' | 'ads' | 'free'
 
@@ -27,7 +35,7 @@ export interface AdFreeSummary {
   payments: { amount: number; currency: string; status: string; approvedAt: string | null }[]
 }
 
-/** Starting a payment: PayPal's address, or the state of an earlier payment that is enough. */
+/** Starting a payment: where to pay, or the state of an earlier payment that is enough. */
 export interface AdFreeCheckout {
   url?: string
   paid?: 'approved' | 'pending'

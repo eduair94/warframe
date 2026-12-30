@@ -1,4 +1,5 @@
 import { createHash, createHmac } from "crypto";
+import { SUPPORTER } from "../../app/app/utils/apiLimits";
 import { takeDaily } from "../dailyCounter";
 import { escapeHtml, sendMail, supportAddress } from "../mailer";
 import { postToPublicUrl } from "../net/publicHost";
@@ -9,9 +10,9 @@ import type { AlertEvent, Outcome } from "./events";
 import { wordsFor } from "./messages";
 import { telegram } from "./telegram";
 
-/** Mails a day: for the whole site (with the 15 of the feedback form, 80), and for one account. */
+/** Mails a day for the whole site (with the 15 of the feedback form, 80). Every account shares them alike. */
 export const MAILS_PER_DAY = 65;
-export const MAILS_PER_ACCOUNT = 5;
+export const DAILY_LIMIT = "daily_limit";
 
 /** The count outlives a deleted account for up to three days, so it does not carry its id. */
 const fingerprint = (uid: string): string => createHash("sha256").update(uid).digest("hex").slice(0, 24);
@@ -29,6 +30,14 @@ export function signature(secret: string, body: string, unixSeconds: number): st
 }
 
 export function webhookBody(event: AlertView, type: "price_alert" | "test"): string {
+  if (event.kind === "weekly")
+    return JSON.stringify({
+      id: event.id,
+      type: "weekly_summary",
+      createdAt: event.at.toISOString(),
+      pageUrl: siteOrigin() + event.path,
+      message: `${event.title}\n${event.body}`,
+    });
   return JSON.stringify({
     id: event.id,
     type,
@@ -57,7 +66,7 @@ export function sendWebhook(
   const body = webhookBody(event, type);
   const headers = {
     "user-agent": "TennoLedger-Webhook/1",
-    "x-tenno-event": type,
+    "x-tenno-event": event.kind === "weekly" ? "weekly_summary" : type,
     "x-tenno-signature": signature(target.secret, body, Math.floor(Date.now() / 1000)),
   };
   return post(target.url, body, headers, [410]);
@@ -104,7 +113,7 @@ export function alertMail(doc: ChannelsDoc, events: AlertView[]) {
     `${words.why}\n${words.manage}: ${account}\n${words.stop}: ${stopAddress(stop)}`,
   ].join("\n\n");
   const block = (one: AlertView) =>
-    `<tr><td style="padding:16px 0;border-bottom:1px solid #e4dcc6"><div style="font-size:17px;font-weight:600;color:#1d1a12">${escapeHtml(one.title)}</div><div style="padding:4px 0 10px;color:#4b4638">${escapeHtml(one.body)}</div><a href="${escapeHtml(site + one.path)}" style="color:#7a5c12;font-weight:600">${escapeHtml(words.open)}</a></td></tr>`;
+    `<tr><td style="padding:16px 0;border-bottom:1px solid #e4dcc6"><div style="font-size:17px;font-weight:600;color:#1d1a12">${escapeHtml(one.title)}</div><div style="padding:4px 0 10px;color:#4b4638">${escapeHtml(one.body).replace(/\n/g, "<br>")}</div><a href="${escapeHtml(site + one.path)}" style="color:#7a5c12;font-weight:600">${escapeHtml(one.kind === "weekly" ? words.weekOpen : words.open)}</a></td></tr>`;
   const html = `<!doctype html><html lang="${doc.locale}"><body style="margin:0;background:#f7f4ec"><table role="presentation" width="100%"><tr><td align="center" style="padding:24px 12px"><table role="presentation" width="100%" style="max-width:520px;background:#fff;border-top:3px solid #c9a84c;padding:8px 24px 20px;font:15px/1.5 Arial,sans-serif">${events.map(block).join("")}<tr><td style="padding-top:16px;font-size:13px;color:#6b6554">${escapeHtml(words.why)}<br><a href="${escapeHtml(account)}" style="color:#6b6554">${escapeHtml(words.manage)}</a> · <a href="${escapeHtml(stopAddress(stop))}" style="color:#6b6554">${escapeHtml(words.stop)}</a></td></tr></table></td></tr></table></body></html>`;
   return {
     to: doc.email!.address,
@@ -122,9 +131,10 @@ export function alertMail(doc: ChannelsDoc, events: AlertView[]) {
 }
 
 /** One mail with every alert of the pass. */
-export async function sendAlertMail(doc: ChannelsDoc, events: AlertView[]): Promise<Sent> {
-  if (!(await takeDaily(`mail:${fingerprint(doc.uid)}`, MAILS_PER_ACCOUNT)) || !(await takeDaily("mail:alerts", MAILS_PER_DAY)))
-    return { state: "skipped", error: "daily_limit" };
+export async function sendAlertMail(doc: ChannelsDoc, events: AlertView[], supporter: boolean): Promise<Sent> {
+  const own = supporter ? SUPPORTER.alertMails.supporter : SUPPORTER.alertMails.account;
+  if (!(await takeDaily(`mail:${fingerprint(doc.uid)}`, own)) || !(await takeDaily("mail:alerts", MAILS_PER_DAY)))
+    return { state: "skipped", error: DAILY_LIMIT };
   try {
     await sendMail(alertMail(doc, events));
     return { state: "sent" };

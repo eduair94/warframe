@@ -45,6 +45,7 @@ beforeAll(async () => {
       if (token !== "good-session") throw new Error("bad");
       return { uid: "person" } as any;
     },
+    isSupporter: async (uid: string) => uid === "writer",
   });
   await new Promise<void>((resolve) => {
     server = app.listen(0, () => resolve());
@@ -136,6 +137,15 @@ describe("REST", () => {
     }
     expect(statuses.pop()).toBe(429);
     expect(new Set(statuses)).toEqual(new Set([200]));
+  });
+
+  it("gives the key of a supporter more calls than the key of another account", async () => {
+    const limits = async (token: string) => {
+      const { headers } = await call("/v1/status", { headers: bearer(token) });
+      return [headers.get("ratelimit-limit"), headers.get("x-daily-limit")].map(Number);
+    };
+    expect(await limits(READ)).toEqual([LIMITS.account.perMinute, LIMITS.account.perDay]);
+    expect(await limits(WRITE)).toEqual([LIMITS.supporter.perMinute, LIMITS.supporter.perDay]);
   });
 });
 

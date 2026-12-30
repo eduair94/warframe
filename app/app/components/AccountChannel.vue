@@ -50,6 +50,8 @@ export interface ChannelState {
 export interface ChannelsState {
   available: Record<ChannelName, boolean>
   channels: Record<ChannelName, ChannelState | null>
+  /** The weekly summary of an account with a paid period. */
+  weekly: boolean
 }
 </script>
 

@@ -101,6 +101,10 @@
         <ul class="dv-list">
           <li>{{ t('developers.limits.visitor', { minute: n(LIMITS.visitor.perMinute), day: n(LIMITS.visitor.perDay), tools: n(LIMITS.visitorTools.perDay) }) }}</li>
           <li>{{ t('developers.limits.account', { minute: n(LIMITS.account.perMinute), day: n(LIMITS.account.perDay) }) }}</li>
+          <li v-if="salesOpen">
+            {{ t('developers.limits.supporter', { minute: n(LIMITS.supporter.perMinute), day: n(LIMITS.supporter.perDay) }) }}
+            <nuxt-link class="ac-link" :to="localePath('/ad-free')">{{ t('adFree.offer') }} →</nuxt-link>
+          </li>
           <li>{{ t('developers.limits.credit') }}</li>
           <li>{{ t('developers.limits.price') }}</li>
         </ul>
@@ -112,6 +116,8 @@
 
 <script setup lang="ts">
 import { API_LIMITS as LIMITS } from '~/utils/apiLimits'
+
+const { salesOpen } = useAdFree()
 import { WEBHOOK_BODY, WEBHOOK_CHECK, connectSamples } from '~/utils/developerSamples'
 
 interface OpenApi { paths: Record<string, Record<string, { operationId: string, summary: string, security: object[] }>> }
