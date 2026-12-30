@@ -15,6 +15,7 @@
         <!-- Identity card: the one panel that must never render on the server
              (Firebase resolves the session in the browser). -->
         <client-only>
+          <template #fallback><div class="an-hero__hold ac-id__hold" /></template>
           <div class="an-hero__deal ac-id">
             <template v-if="signedIn">
               <div class="an-hero__deal-label">{{ t('account.profile.title') }}</div>
@@ -601,6 +602,8 @@ onMounted(async () => {
   text-align: left;
   min-width: 260px;
 }
+/* The height of the card before the browser knows whether someone is signed in. */
+.ac-id__hold { min-height: 130px; }
 .ac-id__row {
   display: flex;
   align-items: center;

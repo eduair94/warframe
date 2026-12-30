@@ -30,6 +30,14 @@ a {
 a:hover {
   text-decoration: none;
 }
+/* Inside a sentence the colour alone does not tell a link apart. */
+p a:not([class]),
+p a[class=""],
+p .af-link,
+.fo-sync a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 
 /* Mobile data-table (stacked rows): the tags chip-group defaults to the left,
    drifting away from its right-aligned value column. Right-align it so it lines
