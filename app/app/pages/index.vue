@@ -789,8 +789,9 @@ const selectionOptions = computed(() =>
 
 const orderOf = (key: string) => sortBy.value.find((s) => s.key === key)?.order
 // Items without a price go last in both directions: the cheapest first must not open on a page of dashes.
-const byPrice = (key: string, price = (value: any) => value) => (a: any, b: any) =>
-  compareSpread(price(a) || null, price(b) || null, orderOf(key))
+// The comparison dialog shows these columns in an order of its own, and passes it.
+const byPrice = (key: string, price = (value: any) => value) => (a: any, b: any, order = orderOf(key)) =>
+  compareSpread(price(a) || null, price(b) || null, order)
 
 const headers = computed(() => {
   const toReturn: any[] = [
@@ -809,7 +810,7 @@ const headers = computed(() => {
       key: 'market.diff',
       width: 'auto',
       value: (item: any) => spreadOf(item.market),
-      sort: (a: number | null, b: number | null) => compareSpread(a, b, orderOf('market.diff')),
+      sort: (a: number | null, b: number | null, order = orderOf('market.diff')) => compareSpread(a, b, order),
     },
     { title: t('home.landing.volume'), key: 'market.volume', width: 'auto' },
     { title: t('col_tags'), key: 'tags' },

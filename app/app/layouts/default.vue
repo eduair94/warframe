@@ -79,7 +79,7 @@
       </div>
       <!-- Plain links with the classes of Vuetify's list. As VListItem, this closed menu was more than half of the
            components of every page, and a phone had to wake them all before it answered the first tap. -->
-      <div class="v-list v-list--nav v-list--density-compact bg-transparent nav-drawer__list">
+      <div class="v-list v-list--nav v-list--density-compact bg-transparent nav-drawer__list" @keydown="onMenuKey">
         <template
           v-for="section in drawerSections"
           :key="section.key || 'root'"
@@ -257,6 +257,15 @@ function toggleDrawer() {
   trackAction('nav_drawer_toggle', { open: drawer.value })
 }
 
+// Arrows, Home and End walk the menu, as in Vuetify's list.
+function onMenuKey(event: KeyboardEvent) {
+  const entries = [...(event.currentTarget as HTMLElement).querySelectorAll<HTMLElement>('a, button')]
+  const now = entries.indexOf(document.activeElement as HTMLElement)
+  const next = { ArrowDown: now + 1, ArrowUp: now - 1, Home: 0, End: -1 }[event.key]
+  if (next === undefined) return
+  event.preventDefault()
+  entries.at(next % entries.length)?.focus()
+}
 // The drawer entry is a router link (`:to`), so this only records WHICH entry
 // was used — navigation is left entirely to the link.
 function onNavItemClick(link: NavLink, group: string | null | undefined) {

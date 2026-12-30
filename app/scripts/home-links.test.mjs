@@ -190,6 +190,19 @@ test('items without a price come last, whichever way the market is sorted', () =
   assert.deepEqual(sorted().slice(0, 2), [30, 5])
 })
 
+test('the comparison dialog sorts prices in its own order, not in the one of the market', async () => {
+  const home = { exports: {}, compareSpread, sortBy: vue.ref([{ key: 'market.volume', order: 'desc' }]) }
+  runInNewContext(compile(declarations(homeSource, ['orderOf', 'byPrice'])) + '\nexports.byPrice = byPrice;', home)
+  const dialog = parse(await readFile(new URL('../app/components/ItemComparison.vue', import.meta.url), 'utf8')).descriptor.scriptSetup.content
+  const sortBy = vue.ref([{ key: 'market.buy', order: 'desc' }])
+  const scope = { exports: {}, sortBy }
+  runInNewContext(compile(declarations(dialog, ['inThisOrder'])) + '\nexports.header = inThisOrder;', scope)
+  const { sort } = scope.exports.header({ key: 'market.buy', sort: home.exports.byPrice('market.buy') })
+  assert.deepEqual([0, 5, null, 30, 5].sort((a, b) => sort(b, a)).slice(0, 3), [30, 5, 5])
+  sortBy.value = [{ key: 'market.buy', order: 'asc' }]
+  assert.deepEqual([0, 5, null, 30, 5].sort(sort).slice(0, 3), [5, 5, 30])
+})
+
 test('a new filter shows its first page, a tag added in place included', async () => {
   const line = homeSource.split('\n').find(text => text.startsWith('watch([search, selection'))
   const names = ['search', 'selection', 'min_volume', 'includedTags', 'excludedTags', 'tagLogic', 'watchedOnly']

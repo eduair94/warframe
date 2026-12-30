@@ -80,7 +80,7 @@
           {{ t('vaultedWorth.loadError') }}
         </v-alert>
         <div v-else-if="!filtered.length" class="an-empty">
-          {{ t(!decorated.length ? 'vaultedPage.empty' : verdictFilter === 'all' ? 'volatility.empty.noMatch' : 'vaultedWorth.empty') }}
+          {{ emptyMessage }}
         </div>
 
         <div v-else-if="!isMobile" class="an-tablewrap">
@@ -324,14 +324,20 @@ const decorated = computed<any[]>(() =>
 // to it shows an empty ledger — fall back to "all" instead.
 if (!decorated.value.some((r) => r._verdict === 'buy')) verdictFilter.value = 'all'
 
-const filtered = computed<any[]>(() => {
+const matching = computed<any[]>(() => {
   const q = (search.value || '').toString().trim().toLowerCase()
-  let list = decorated.value.filter((r) => {
+  return decorated.value.filter((r) => {
     if (q && !r.item_name.toLowerCase().includes(q) && !localItemName(r).toLowerCase().includes(q)) return false
-    if (category.value !== 'All' && categoryOf(r.tags) !== category.value) return false
-    if (verdictFilter.value !== 'all' && r._verdict !== verdictFilter.value) return false
-    return true
+    return category.value === 'All' || categoryOf(r.tags) === category.value
   })
+})
+// "See every verdict" only helps when another verdict has what was searched.
+const emptyMessage = computed(() =>
+  t(!decorated.value.length ? 'vaultedPage.empty' : matching.value.length ? 'vaultedWorth.empty' : 'volatility.empty.noMatch'),
+)
+
+const filtered = computed<any[]>(() => {
+  const list = matching.value.filter((r) => verdictFilter.value === 'all' || r._verdict === verdictFilter.value)
   return list.slice().sort((a, b) => {
     const vr = (VERDICT_RANK[b._verdict] || 0) - (VERDICT_RANK[a._verdict] || 0)
     if (vr) return vr

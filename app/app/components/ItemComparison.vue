@@ -69,9 +69,10 @@ const props = defineProps<{
   headers?: { title: string; key: string; [k: string]: any }[];
 }>();
 
-// The dialog has its own order: the Difference column of the main table asks the main table for it.
+// The dialog has its own order: without it, the price columns of the main table ask the main table.
 const sortBy = ref<{ key: string; order: 'asc' | 'desc' }[]>([]);
-const compareDiff = (a: number | null, b: number | null) => compareSpread(a, b, sortBy.value[0]?.order);
+const inThisOrder = (h: { key: string; [k: string]: any }) =>
+  h.sort ? { ...h, sort: (a: any, b: any) => h.sort(a, b, sortBy.value.find((s) => s.key === h.key)?.order) } : h;
 
 const compareHeaders = computed(() => {
   // The parent hands us the full main-table header set. Drop the columns this
@@ -87,9 +88,7 @@ const compareHeaders = computed(() => {
     'market.diff',
     'market.volume',
   ];
-  return (props.headers ?? [])
-    .filter((h) => allowed.includes(h.key))
-    .map((h) => (h.key === 'market.diff' ? { ...h, sort: compareDiff } : h));
+  return (props.headers ?? []).filter((h) => allowed.includes(h.key)).map(inThisOrder);
 });
 
 function close() {

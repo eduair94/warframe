@@ -103,7 +103,7 @@
           <v-text-field v-model="q" density="compact" hide-details clearable prepend-inner-icon="mdi-magnify" :aria-label="t('mission.searchPlaceholder')" :placeholder="t('mission.searchPlaceholder')" class="an-search"></v-text-field>
         </div></div>
         <div v-if="!rows.length" class="an-empty">
-          <p role="alert">{{ t('marketFreshness.loadError') }}</p>
+          <p v-if="listStatus !== 'pending'" role="alert">{{ t('marketFreshness.loadError') }}</p>
           <v-btn variant="outlined" :loading="listStatus === 'pending'" @click="reloadList()">{{ t('assistant.retry') }}</v-btn>
         </div>
         <p v-else-if="!filteredRows.length" class="an-empty" role="status">{{ t('mission.noMatch', { q: q.trim() }) }}</p>
@@ -175,13 +175,13 @@ const { trackAction } = useAnalytics()
 
 const slug = computed(() => route.params.slug as string | undefined)
 
-// The optional slug shares a page component. A deep link starts with no hub
-// rows, so fetch them when returning to the catalogue, not between details.
-const { data: listData, status: listStatus, refresh: reloadList } = await useAsyncData('missions', async () => {
+// The optional slug shares a page component. A deep link needs no hub rows; its empty
+// answer has its own key, or the catalogue would take it for its own and never load.
+const { data: listData, status: listStatus, refresh: reloadList } = await useAsyncData(() => (slug.value ? 'missions-unused' : 'missions'), async () => {
   if (slug.value) return { rows: [] }
   const r = await fetchMarketData<any>(`${base}/missions`)
   return r && Array.isArray(r.rows) ? r : { rows: [] }
-}, { watch: [() => !slug.value] })
+})
 const rows = computed<ListRow[]>(() => listData.value?.rows ?? [])
 const hasFaction = computed(() => rows.value.some(row => row.faction))
 const hasLevels = computed(() => rows.value.some(row => row.minLevel != null && row.maxLevel != null))

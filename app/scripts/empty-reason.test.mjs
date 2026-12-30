@@ -27,4 +27,9 @@ test('a search that matches nothing is not reported as missing history', () => {
   assert.equal(spikes.message.value, 'vaultSpikes.empty', 'it exists, it is only not climbing')
   spikes.search.value = 'zzz'
   assert.equal(spikes.message.value, 'volatility.empty.noMatch')
+  const worth = board('vaulted-worth', ['matching'], { decorated: ref([{ ...rising, _verdict: 'wait' }]), verdictFilter: ref('buy') })
+  worth.search.value = 'ash'
+  assert.equal(worth.message.value, 'vaultedWorth.empty', 'another verdict has it')
+  worth.search.value = 'zzz'
+  assert.equal(worth.message.value, 'volatility.empty.noMatch')
 })
