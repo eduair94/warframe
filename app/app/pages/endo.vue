@@ -676,11 +676,11 @@ function flipCategory(row: FlipRowEval): string {
   if (mr >= 5) return 'Rank 5'
   return 'Rank ≤3'
 }
+const FLIP_RANKS = ['Rank 10', 'Rank 8', 'Rank 5', 'Rank ≤3']
 const flipCatOptions = computed<string[]>(() => {
   const present = new Set<string>()
   for (const r of flipRows.value) present.add(flipCategory(r))
-  const order = ['Rank 10', 'Rank 8', 'Rank 5', 'Rank ≤3']
-  return ['All', ...order.filter((c) => present.has(c))]
+  return ['All', ...FLIP_RANKS.filter((c) => present.has(c))]
 })
 const MOD_TYPE_ORDER = ['Augment', 'Syndicate', 'Aura', 'Stance', 'Primed/Umbral/Archon'] as const
 const modTypeOptions = MOD_TYPE_ORDER
@@ -953,13 +953,15 @@ const fallbackRows = computed(() => {
 const route = useRoute()
 const router = useRouter()
 type PType = 'str' | 'num' | 'bool' | 'csv'
-const QUERY_PARAMS: Array<[string, any, any, PType]> = [
-  ['dir', direction, 'flip', 'str'],
+const ORDER = ['asc', 'desc']
+/** Address key, value, default, type and, for a choice, what it may be: anything else in a link is ignored. */
+const QUERY_PARAMS: Array<[string, any, any, PType, readonly string[]?]> = [
+  ['dir', direction, 'flip', 'str', ['flip', 'sources']],
   ['q', search, '', 'str'],
-  ['sort', flipSortBy, 'eff', 'str'],
-  ['sdir', flipSortDir, 'desc', 'str'],
-  ['cat', flipCat, 'All', 'str'],
-  ['sell', sellBasis, 'ask', 'str'],
+  ['sort', flipSortBy, 'eff', 'str', Object.keys(flipAccessors)],
+  ['sdir', flipSortDir, 'desc', 'str', ORDER],
+  ['cat', flipCat, 'All', 'str', ['All', ...FLIP_RANKS]],
+  ['sell', sellBasis, 'ask', 'str', ['ask', 'instant', 'avg']],
   ['bid', buyViaBid, true, 'bool'],
   ['maxbuy', maxBuyIn, null, 'num'],
   ['minp', minProfit, null, 'num'],
@@ -972,16 +974,16 @@ const QUERY_PARAMS: Array<[string, any, any, PType]> = [
   ['partial', partialOnly, false, 'bool'],
   ['thin', hideThin, true, 'bool'],
   ['sq', sourceSearch, '', 'str'],
-  ['kind', sourceKind, 'All', 'str'],
-  ['ssort', srcSortBy, 'rate', 'str'],
-  ['ssdir', srcSortDir, 'desc', 'str'],
+  ['kind', sourceKind, 'All', 'str', sourceKindOptions],
+  ['ssort', srcSortBy, 'rate', 'str', Object.keys(srcAccessors)],
+  ['ssdir', srcSortDir, 'desc', 'str', ORDER],
   ['minepp', minEpp, null, 'num'],
   ['maxcost', maxCost, null, 'num'],
 ]
 const sameCsv = (a: string[], b: string[]) => a.length === b.length && a.every((x, i) => x === b[i])
 function hydrateFromQuery() {
   const q = route.query
-  for (const [key, r, , type] of QUERY_PARAMS) {
+  for (const [key, r, , type, choices] of QUERY_PARAMS) {
     const raw = q[key as string]
     if (raw == null) continue
     const v = Array.isArray(raw) ? raw[0] : raw
@@ -999,10 +1001,8 @@ function hydrateFromQuery() {
         continue
       }
     }
-    if (type === 'str') r.value = String(v)
-    else if (type === 'bool') r.value = v === '1' || v === 'true'
-    else if (type === 'num') r.value = v === '' ? null : Number(v)
-    else if (type === 'csv') r.value = String(v).split(',').filter(Boolean)
+    const value = queryOption(v, type, choices)
+    if (value !== undefined) r.value = value
   }
 }
 function buildQuery(): Record<string, string> {

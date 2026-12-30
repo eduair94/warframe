@@ -30,6 +30,7 @@ async function loadModule(path, dependencies) {
 const marketFormat = await loadModule('../app/composables/marketFormat.ts', {
   '#imports': { useNuxtApp: () => { throw new Error('No Nuxt app in a unit test') } },
 })
+const queryParams = await loadModule('../app/utils/query-params.ts', {})
 const valuation = await loadModule('../app/composables/useEndoValue.ts', { './marketFormat': marketFormat })
 
 // Exercise the page's real refs, query schema, query reader/writer and computed
@@ -50,16 +51,17 @@ const queryStatement = file.statements.find((statement) => ts.isVariableStatemen
   && statement.declarationList.declarations.some((declaration) => declaration.name.getText(file) === 'QUERY_PARAMS'))
 const queryRows = queryStatement.declarationList.declarations[0].initializer.elements
 const queryRefs = queryRows.map((row) => row.elements[1].getText(file))
-const names = [...queryRefs, 'QUERY_PARAMS', 'sameCsv', 'hydrateFromQuery', 'buildQuery', 'flipRows']
+const queryChoices = ['FLIP_RANKS', 'flipAccessors', 'sourceKindOptions', 'srcAccessors', 'ORDER']
+const names = [...queryRefs, ...queryChoices, 'QUERY_PARAMS', 'sameCsv', 'hydrateFromQuery', 'buildQuery', 'flipRows']
 const pageCode = compile(names.map((name) => {
   assert.ok(declarations.has(name), `actual page binding exists: ${name}`)
   return declarations.get(name)
-}).join('\n') + '\nhydrateFromQuery();\nexports.page = { sellBasis, buyViaBid, flipRows, buildQuery };')
+}).join('\n') + '\nhydrateFromQuery();\nexports.page = { flipSortBy, sellBasis, buyViaBid, flipRows, buildQuery };')
 
 function setupPage(mods, query = {}) {
   const context = {
     exports: {}, ref, computed, route: { query }, flipData: ref({ mods }),
-    ...valuation,
+    ...valuation, ...queryParams,
   }
   runInNewContext(pageCode, context)
   return context.exports.page
@@ -150,4 +152,12 @@ test('a buy order without a matching sell offer is never a modeled buy-in', () =
     assert.equal(setupPage([row], query).flipRows.value.length, 0)
   }
   assert.equal(valuation.evalFlip(row, { buyViaBid: true }).best, null)
+})
+
+test('a link with an unknown order or price keeps the defaults of the page', () => {
+  const page = setupPage([ammoDrum()], { sort: '__proto__', sell: 'zzz', maxbuy: 'abc', minvol: '0' })
+  assert.equal(page.flipSortBy.value, 'eff')
+  assert.equal(page.sellBasis.value, 'ask')
+  assert.equal(page.flipRows.value.length, 1)
+  assert.deepEqual({ ...page.buildQuery() }, { minvol: '0' })
 })
