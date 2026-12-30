@@ -121,6 +121,7 @@ export default {
         minutes: 'Minutos por carrera de reliquia · {mins}',
         sortBy: 'Ordenar por',
         allTiers: 'Todas',
+        minutesAria: 'Minutos por partida de reliquia',
       },
       sort: {
         pph: 'Plat / hora (realizable)',
@@ -205,6 +206,7 @@ export default {
         minutes: 'Minutos por corrida de relíquia · {mins}',
         sortBy: 'Ordenar por',
         allTiers: 'Todas',
+        minutesAria: 'Minutos por run de relíquia',
       },
       sort: {
         pph: 'Plat / hora (realizável)',
@@ -289,6 +291,7 @@ export default {
         minutes: 'Minuten pro Relikt-Run · {mins}',
         sortBy: 'Sortieren nach',
         allTiers: 'Alle',
+        minutesAria: 'Minuten pro Relikt-Run',
       },
       sort: {
         pph: 'Platin / Stunde (realisierbar)',
@@ -373,6 +376,7 @@ export default {
         minutes: 'Minutes par run de relique · {mins}',
         sortBy: 'Trier par',
         allTiers: 'Tous',
+        minutesAria: 'Minutes par run de relique',
       },
       sort: {
         pph: 'Platine / heure (réalisable)',
@@ -457,6 +461,7 @@ export default {
         minutes: 'Минут на забег с реликвией · {mins}',
         sortBy: 'Сортировать по',
         allTiers: 'Все',
+        minutesAria: 'Минут на забег за реликвией',
       },
       sort: {
         pph: 'Плат / час (реализуемая)',
@@ -541,6 +546,7 @@ export default {
         minutes: '유물 런당 분 · {mins}',
         sortBy: '정렬 기준',
         allTiers: '전체',
+        minutesAria: '유물 1판당 소요 시간(분)',
       },
       sort: {
         pph: '플래티넘 / 시간 (실현 가능)',
@@ -625,6 +631,7 @@ export default {
         minutes: 'レリック周回あたりの分 · {mins}',
         sortBy: '並び替え',
         allTiers: 'すべて',
+        minutesAria: 'レリック1周あたりの分数',
       },
       sort: {
         pph: 'プラチナ / 時間（実現可能）',
@@ -709,6 +716,7 @@ export default {
         minutes: '每轮遗物的分钟数 · {mins}',
         sortBy: '排序方式',
         allTiers: '全部',
+        minutesAria: '每次遗物任务分钟数',
       },
       sort: {
         pph: '白金 / 小时（可变现）',
@@ -793,6 +801,7 @@ export default {
         minutes: '每輪遺物的分鐘數 · {mins}',
         sortBy: '排序方式',
         allTiers: '全部',
+        minutesAria: '每次遺物任務分鐘數',
       },
       sort: {
         pph: '白金 / 小時（可變現）',
@@ -877,6 +886,7 @@ export default {
         minutes: 'Minuty na run z reliktem · {mins}',
         sortBy: 'Sortuj według',
         allTiers: 'Wszystkie',
+        minutesAria: 'Minuty na jeden run z reliktem',
       },
       sort: {
         pph: 'Platyna / godzina (realna)',
@@ -961,6 +971,7 @@ export default {
         minutes: 'Minuti per run di reliquia · {mins}',
         sortBy: 'Ordina per',
         allTiers: 'Tutti',
+        minutesAria: 'Minuti per run di reliquie',
       },
       sort: {
         pph: 'Platino / ora (realizzabile)',
@@ -1045,6 +1056,7 @@ export default {
         minutes: 'Хвилин на забіг з реліквією · {mins}',
         sortBy: 'Сортувати за',
         allTiers: 'Усі',
+        minutesAria: 'Хвилин на забіг із реліквією',
       },
       sort: {
         pph: 'Плат / година (реалізовна)',

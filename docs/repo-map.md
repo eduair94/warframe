@@ -207,13 +207,13 @@ One-shot data importers run via `npm run <name>` / cron. They populate Mongo.
 
 | Module | Size |
 | --- | --- |
-| `app/i18n/messages/communityTools.ts` | 141 KB |
+| `app/i18n/messages/communityTools.ts` | 163 KB |
 | `app/i18n/messages/assistant.ts` | 137 KB |
 | `app/i18n/messages/account.ts` | 120 KB |
 | `app/i18n/messages/endo.ts` | 114 KB |
+| `app/i18n/messages/relicsValue.ts` | 97 KB |
 | `app/i18n/messages/foundry.ts` | 90 KB |
 | `app/i18n/messages/guidesChrome.ts` | 90 KB |
-| `app/i18n/messages/relicsValue.ts` | 86 KB |
 | `app/i18n/messages/live.ts` | 61 KB |
 | `app/i18n/messages/setDetail.ts` | 60 KB |
 | `app/i18n/messages/privacy.ts` | 60 KB |
@@ -227,21 +227,21 @@ One-shot data importers run via `npm run <name>` / cron. They populate Mongo.
 | `app/i18n/messages/goals.ts` | 49 KB |
 | `app/i18n/messages/ledger.ts` | 48 KB |
 | `app/i18n/messages/relicLedger.ts` | 47 KB |
-| `app/i18n/messages/portfolio.ts` | 47 KB |
 | `app/i18n/messages/relicFarming.ts` | 47 KB |
+| `app/i18n/messages/portfolio.ts` | 47 KB |
 | `app/i18n/messages/home.ts` | 45 KB |
-| `app/i18n/messages/nav.ts` | 44 KB |
+| `app/i18n/messages/nav.ts` | 45 KB |
 | `app/i18n/messages/rivenValue.ts` | 44 KB |
 | `app/i18n/messages/vaultedWorth.ts` | 42 KB |
 | `app/i18n/messages/comparison.ts` | 41 KB |
 | `app/i18n/messages/developers.ts` | 39 KB |
+| `app/i18n/messages/starChart.ts` | 38 KB |
 | `app/i18n/messages/circuit.ts` | 37 KB |
 | `app/i18n/messages/volatility.ts` | 37 KB |
-| `app/i18n/messages/starChart.ts` | 37 KB |
 | `app/i18n/messages/timing.ts` | 37 KB |
 | `app/i18n/messages/screener.ts` | 34 KB |
 | `app/i18n/messages/vaultSpikes.ts` | 33 KB |
 | `app/i18n/messages/movers.ts` | 33 KB |
-| `app/i18n/messages/toolDetail.ts` | 30 KB |
+| `app/i18n/messages/toolDetail.ts` | 31 KB |
 
 _14 smaller modules omitted. See `app/i18n/CLAUDE.md`._

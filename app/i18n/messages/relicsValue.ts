@@ -189,6 +189,8 @@ export default {
           demand: 'Demanda (liquidez)',
           volume: 'Volumen',
           name: 'Nombre (A–Z)',
+          out: 'Prom. obtenido / apertura',
+          topDrop: 'Precio del mejor drop',
         },
         completeData: 'Solo datos completos — drops verificados y precios de mercado',
         onlyWins: 'Solo donde abrir supera a vender',
@@ -216,6 +218,9 @@ export default {
         sellRelicTip: 'Precio realista que obtendrías al vender esta reliquia ahora: su promedio de 48 h, limitado por la mejor oferta de compra activa — una puja inflada que nadie completa no puede distorsionarlo.',
         bidFlag: 'puja {bid}p',
         bidFlagTip: 'La orden de compra más alta es {bid}p, pero las pujas de reliquias suelen ser no ejecutables — la reliquia se liquida cerca del precio mostrado.',
+        avgOut: 'Prom. obtenido',
+        avgOutTip: 'Plat promedio que da abrir una reliquia: Σ (probabilidad de drop × precio de mercado). El valor esperado bruto, sin descuento por liquidez.',
+        evToOpenTip: 'EV realizable: el mismo valor esperado, pero con cada drop descontado según su volumen de comercio en 48h; el plat que de verdad puedes cobrar.',
       },
       verdict: {
         crack: 'Abrir',
@@ -273,6 +278,7 @@ export default {
           noSellers: 'sin vendedores listados',
           baitSkipped: 'omitida {n} puja señuelo | omitidas {n} pujas señuelo',
         },
+        farm: { title: 'Dónde cae esta reliquia', hint: 'mejores nodos de fisura / misión para farmearla', loading: 'Buscando nodos de drop…', error: 'No se pudieron cargar los nodos de drop.', none: 'Ningún nodo de misión actual suelta esta reliquia; puede que esté en la bóveda o sea exclusiva de Resurgence.', more: 'Mostrar {n} nodos más', less: 'Mostrar menos' },
       },
       tags: {
         top: 'TOP',
@@ -288,6 +294,7 @@ export default {
         rawEv: 'EV bruto',
         sellRelic: 'Vender reliquia',
         topDrop: 'Mejor drop',
+        fullPage: 'Página completa de la reliquia',
       },
       disclaimer: {
         text: 'EV = valor esperado {realizable}: el precio de cada drop ponderado por su probabilidad en {refinement} {and} su volumen de intercambio de 48 h, así que una parte que nadie compra (0 de volumen) apenas cuenta — el veredicto «abrir» refleja el platino que realmente puedes cobrar. La demanda muestra qué parte del pago de una reliquia es líquida. Radiant cuesta 100 trazas del Vacío. El precio de venta es la tasa de mercado realista de la reliquia — su promedio de 48 h, limitado por la mejor orden de compra activa — para que una puja inflada que nadie completa no lo distorsione. Las reliquias vedadas aún se abren desde tu inventario (activa para ocultarlas).',
@@ -326,6 +333,8 @@ export default {
           demand: 'Demanda (liquidez)',
           volume: 'Volume',
           name: 'Nome (A–Z)',
+          out: 'Retorno médio / abertura',
+          topDrop: 'Preço do melhor drop',
         },
         completeData: 'Apenas dados completos — drops verificados e preços de mercado',
         onlyWins: 'Apenas onde abrir supera vender',
@@ -353,6 +362,9 @@ export default {
         sellRelicTip: 'Preço realista que você obteria vendendo esta relíquia agora: sua média de 48 h, limitada pela melhor ordem de compra ativa — um lance inflado que ninguém completa não pode distorcê-lo.',
         bidFlag: 'lance {bid}p',
         bidFlagTip: 'A ordem de compra mais alta é {bid}p, mas os lances de relíquias costumam ser não executáveis — a relíquia é liquidada perto do preço mostrado.',
+        avgOut: 'Retorno médio',
+        avgOutTip: 'Platina média que uma abertura rende: Σ (chance de drop × preço de mercado). O valor esperado bruto — sem desconto de liquidez.',
+        evToOpenTip: 'EV realizável: o mesmo valor esperado, mas com cada drop descontado pelo seu volume de trocas em 48h — a platina que você consegue de fato obter.',
       },
       verdict: {
         crack: 'Abrir',
@@ -410,6 +422,7 @@ export default {
           noSellers: 'sem vendedores listados',
           baitSkipped: 'ignorado {n} lance isca | ignorados {n} lances isca',
         },
+        farm: { title: 'Onde esta relíquia dropa', hint: 'melhores nodes de fissura / missão para farmar', loading: 'Buscando nodes de drop…', error: 'Não foi possível carregar os nodes de drop.', none: 'Nenhum node de missão atual dropa esta relíquia — ela pode estar no cofre ou ser exclusiva da Ressurgência.', more: 'Mostrar mais {n} nodes', less: 'Mostrar menos' },
       },
       tags: {
         top: 'TOP',
@@ -425,6 +438,7 @@ export default {
         rawEv: 'EV bruto',
         sellRelic: 'Vender relíquia',
         topDrop: 'Melhor drop',
+        fullPage: 'Página completa da relíquia',
       },
       disclaimer: {
         text: 'EV = valor esperado {realizable}: o preço de cada drop ponderado pela sua chance em {refinement} {and} pelo seu volume de negociação de 48 h, então uma peça que ninguém compra (0 de volume) mal conta — o veredito «abrir» reflete a platina que você realmente pode sacar. A demanda mostra quanto do pagamento de uma relíquia é líquido. Radiant custa 100 traços do Vazio. O preço de venda é a taxa de mercado realista da relíquia — sua média de 48 h, limitada pela melhor ordem de compra ativa — para que um lance inflado que ninguém completa não o distorça. As relíquias vedadas ainda abrem do seu inventário (ative para ocultá-las).',
@@ -463,6 +477,8 @@ export default {
           demand: 'Nachfrage (Liquidität)',
           volume: 'Volumen',
           name: 'Name (A–Z)',
+          out: 'Ø Ertrag / Knacken',
+          topDrop: 'Top-Drop-Preis',
         },
         completeData: 'Nur vollständige Daten — verifizierte Drops & Marktpreise',
         onlyWins: 'Nur wo Öffnen den Verkauf schlägt',
@@ -490,6 +506,9 @@ export default {
         sellRelicTip: 'Realistischer Preis, den du beim Verkauf dieses Relikts jetzt bekommst: sein 48-h-Durchschnitt, begrenzt durch das beste aktive Kaufgebot — ein aufgeblähtes Gebot, das niemand erfüllt, kann ihn nicht verzerren.',
         bidFlag: 'Gebot {bid}p',
         bidFlagTip: 'Die höchste Kauforder ist {bid}p, aber Reliktgebote sind oft nicht ausführbar — das Relikt wird tatsächlich nahe dem angezeigten Preis abgewickelt.',
+        avgOut: 'Ø Ertrag',
+        avgOutTip: 'Durchschnittliches Plat pro Knacken: Σ (Drop-Chance × Marktpreis). Der reine Erwartungswert – ohne Liquiditätsabschlag.',
+        evToOpenTip: 'Realisierbarer EV: derselbe Erwartungswert, aber jeder Drop nach seinem 48h-Handelsvolumen abgewertet – das Plat, das du wirklich rausholen kannst.',
       },
       verdict: {
         crack: 'Öffnen',
@@ -547,6 +566,7 @@ export default {
           noSellers: 'keine Verkäufer gelistet',
           baitSkipped: '{n} Ködergebot übersprungen | {n} Ködergebote übersprungen',
         },
+        farm: { title: 'Wo dieses Relikt dropt', hint: 'beste Riss-/Missionsknoten zum Farmen', loading: 'Suche Drop-Knoten…', error: 'Drop-Knoten konnten nicht geladen werden.', none: 'Aktuell dropt kein Missionsknoten dieses Relikt – vielleicht ist es vaulted oder nur über Resurgence erhältlich.', more: '{n} weitere Knoten zeigen', less: 'Weniger zeigen' },
       },
       tags: {
         top: 'TOP',
@@ -562,6 +582,7 @@ export default {
         rawEv: 'Roher EV',
         sellRelic: 'Relikt verkaufen',
         topDrop: 'Bester Drop',
+        fullPage: 'Ganze Relikt-Seite',
       },
       disclaimer: {
         text: 'EV = {realizable} Erwartungswert: der Preis jedes Drops gewichtet nach seiner {refinement}-Chance {and} seinem 48-h-Handelsvolumen, sodass ein Teil, den niemand kauft (0 Volumen), kaum zählt — das „Öffnen“-Urteil spiegelt Platin wider, das du tatsächlich auszahlen kannst. Die Nachfrage zeigt, wie viel der Auszahlung eines Relikts liquide ist. Radiant kostet 100 Void-Spuren. Der Verkaufspreis ist der realistische Marktpreis des Relikts — sein 48-h-Durchschnitt, begrenzt durch die beste aktive Kauforder — sodass ein aufgeblähtes Gebot, das niemand erfüllt, ihn nicht verzerren kann. Relikte im Vault öffnen sich weiterhin aus deinem Inventar (umschalten zum Ausblenden).',
@@ -600,6 +621,8 @@ export default {
           demand: 'Demande (liquidité)',
           volume: 'Volume',
           name: 'Nom (A–Z)',
+          out: 'Gain moy. / ouverture',
+          topDrop: 'Prix du meilleur drop',
         },
         completeData: 'Données complètes uniquement — drops vérifiés et prix du marché',
         onlyWins: 'Uniquement là où ouvrir vaut mieux que vendre',
@@ -627,6 +650,9 @@ export default {
         sellRelicTip: "Prix réaliste que vous obtiendriez en vendant cette relique maintenant : sa moyenne sur 48 h, plafonnée par la meilleure offre d'achat active — une enchère gonflée que personne n'honore ne peut pas la fausser.",
         bidFlag: 'offre {bid}p',
         bidFlagTip: "L'ordre d'achat le plus élevé est de {bid}p, mais les enchères de reliques sont souvent non exécutables — la relique se liquide en réalité près du prix affiché.",
+        avgOut: 'Gain moy.',
+        avgOutTip: 'Plat moyen rapporté par un crack : Σ (chance de drop × prix du marché). La valeur espérée brute, sans décote de liquidité.',
+        evToOpenTip: 'EV réalisable : la même valeur espérée, mais chaque drop est décoté selon son volume d\'échange sur 48h, soit le plat que vous pouvez réellement encaisser.',
       },
       verdict: {
         crack: 'Ouvrir',
@@ -684,6 +710,7 @@ export default {
           noSellers: 'aucun vendeur listé',
           baitSkipped: '{n} enchère piège ignorée | {n} enchères piège ignorées',
         },
+        farm: { title: 'Où drop cette relique', hint: 'meilleurs nœuds de fissure / mission pour la farmer', loading: 'Recherche des nœuds de drop…', error: 'Impossible de charger les nœuds de drop.', none: 'Aucun nœud de mission actuel ne drop cette relique — elle est peut-être vaulted ou exclusive à la Résurgence.', more: 'Afficher {n} nœuds de plus', less: 'Afficher moins' },
       },
       tags: {
         top: 'TOP',
@@ -699,6 +726,7 @@ export default {
         rawEv: 'EV brut',
         sellRelic: 'Vendre la relique',
         topDrop: 'Meilleur drop',
+        fullPage: 'Page complète de la relique',
       },
       disclaimer: {
         text: "EV = valeur attendue {realizable} : le prix de chaque drop pondéré par sa probabilité en {refinement} {and} son volume d'échange sur 48 h, de sorte qu'une pièce que personne n'achète (0 de volume) compte à peine — le verdict « ouvrir » reflète le platine que vous pouvez réellement encaisser. La demande montre quelle part du gain d'une relique est liquide. Radiant coûte 100 traces de Void. Le prix de vente est le prix du marché réaliste de la relique — sa moyenne sur 48 h, plafonnée par le meilleur ordre d'achat actif — pour qu'une enchère gonflée que personne n'honore ne puisse pas le fausser. Les reliques au coffre s'ouvrent toujours depuis votre inventaire (activez pour les masquer).",
@@ -737,6 +765,8 @@ export default {
           demand: 'Спрос (ликвидность)',
           volume: 'Объём',
           name: 'Имя (A–Z)',
+          out: 'Сред. выход / откр.',
+          topDrop: 'Цена топ-дропа',
         },
         completeData: 'Только полные данные — проверенный дроп и рыночные цены',
         onlyWins: 'Только где вскрытие выгоднее продажи',
@@ -764,6 +794,9 @@ export default {
         sellRelicTip: 'Реалистичная цена, которую вы получите, продав эту реликвию сейчас: её средняя за 48 ч, ограниченная лучшим активным предложением на покупку — раздутая ставка, которую никто не выполняет, не может её исказить.',
         bidFlag: 'ставка {bid}p',
         bidFlagTip: 'Самый высокий ордер на покупку — {bid}p, но ставки на реликвии часто невыполнимы — реликвия фактически продаётся около показанной цены.',
+        avgOut: 'Сред. выход',
+        avgOutTip: 'Сколько платины в среднем даёт одно открытие: Σ (шанс дропа × рыночная цена). Чистое матожидание — без скидки на ликвидность.',
+        evToOpenTip: 'Реализуемое EV: то же матожидание, но каждый дроп уценён с учётом объёма торгов за 48ч — платина, которую реально можно получить.',
       },
       verdict: {
         crack: 'Вскрыть',
@@ -821,6 +854,7 @@ export default {
           noSellers: 'нет выставленных продавцов',
           baitSkipped: 'пропущена {n} ставка-приманка | пропущено {n} ставок-приманок',
         },
+        farm: { title: 'Откуда выпадает эта реликвия', hint: 'лучшие узлы разломов / миссий для фарма', loading: 'Поиск узлов с дропом…', error: 'Не удалось загрузить узлы с дропом.', none: 'Сейчас эта реликвия не выпадает ни в одном узле — возможно, она в хранилище или доступна только в Прайм-возрождении.', more: 'Показать ещё узлы: {n}', less: 'Свернуть' },
       },
       tags: {
         top: 'TOP',
@@ -836,6 +870,7 @@ export default {
         rawEv: 'Сырой EV',
         sellRelic: 'Продать реликвию',
         topDrop: 'Лучший дроп',
+        fullPage: 'Страница реликвии',
       },
       disclaimer: {
         text: 'EV = {realizable} ожидаемая ценность: цена каждого дропа, взвешенная по его шансу в {refinement} {and} его объёму торгов за 48 ч, так что часть, которую никто не покупает (0 объёма), почти не считается — вердикт «вскрыть» отражает платину, которую вы действительно можете обналичить. Спрос показывает, какая часть выплаты реликвии ликвидна. Radiant стоит 100 следов Void. Цена продажи — это реалистичная рыночная цена реликвии — её средняя за 48 ч, ограниченная лучшим активным ордером на покупку — чтобы раздутая ставка, которую никто не выполняет, не могла её исказить. Реликвии в хранилище всё ещё открываются из вашего инвентаря (переключите, чтобы скрыть).',
@@ -874,6 +909,8 @@ export default {
           demand: '수요 (유동성)',
           volume: '거래량',
           name: '이름 (A–Z)',
+          out: '평균 산출 / 개봉',
+          topDrop: '최고 드롭가',
         },
         completeData: '완전한 데이터만 — 검증된 드롭 및 시장 가격',
         onlyWins: '개봉이 판매보다 나은 경우만',
@@ -901,6 +938,9 @@ export default {
         sellRelicTip: '지금 이 유물을 판매하면 얻는 현실적인 가격: 48시간 평균으로, 최고 실시간 매수 호가로 상한이 정해집니다 — 아무도 체결하지 않는 부풀린 호가는 이를 왜곡할 수 없습니다.',
         bidFlag: '매수 {bid}p',
         bidFlagTip: '최고 매수 주문은 {bid}p이지만 유물 매수 호가는 종종 체결 불가능합니다 — 유물은 실제로 표시된 가격 근처에서 거래됩니다.',
+        avgOut: '평균 산출',
+        avgOutTip: '개봉 1회당 평균 플래티넘: Σ (드롭 확률 × 시장가). 유동성 할인을 적용하지 않은 단순 기댓값입니다.',
+        evToOpenTip: '실현 가능 EV: 같은 기댓값이지만 각 드롭을 48시간 거래량에 따라 할인합니다. 실제로 현금화할 수 있는 플래티넘입니다.',
       },
       verdict: {
         crack: '개봉',
@@ -958,6 +998,7 @@ export default {
           noSellers: '등록된 판매자 없음',
           baitSkipped: '미끼 호가 {n}개 건너뜀 | 미끼 호가 {n}개 건너뜀',
         },
+        farm: { title: '이 유물의 드롭 위치', hint: '파밍하기 좋은 균열 / 미션 노드', loading: '드롭 노드 찾는 중…', error: '드롭 노드를 불러오지 못했습니다.', none: '현재 이 유물을 드롭하는 미션 노드가 없습니다 — 단종되었거나 리서전스 전용일 수 있습니다.', more: '노드 {n}개 더 보기', less: '접기' },
       },
       tags: {
         top: 'TOP',
@@ -973,6 +1014,7 @@ export default {
         rawEv: '기본 EV',
         sellRelic: '유물 판매',
         topDrop: '최고 드롭',
+        fullPage: '유물 전체 페이지',
       },
       disclaimer: {
         text: 'EV = {realizable} 기대 가치: 각 드롭의 가격을 {refinement} 확률 {and} 48시간 거래량으로 가중하므로, 아무도 사지 않는 부분(거래량 0)은 거의 반영되지 않습니다 — "개봉" 판정은 실제로 현금화할 수 있는 플래티넘을 반영합니다. 수요는 유물 수익 중 얼마가 유동적인지 보여줍니다. Radiant는 Void 흔적 100개가 듭니다. 판매 가격은 유물의 현실적인 시세입니다 — 48시간 평균으로, 최고 실시간 매수 주문으로 상한이 정해져 — 아무도 체결하지 않는 부풀린 호가가 이를 왜곡할 수 없습니다. 볼트 유물도 인벤토리에서 여전히 개봉할 수 있습니다 (숨기려면 전환).',
@@ -1011,6 +1053,8 @@ export default {
           demand: '需要（流動性）',
           volume: '取引量',
           name: '名前（A–Z）',
+          out: '平均産出 / 開封',
+          topDrop: '最高ドロップ価格',
         },
         completeData: '完全なデータのみ — 検証済みドロップと市場価格',
         onlyWins: '開封が売却を上回る場合のみ',
@@ -1038,6 +1082,9 @@ export default {
         sellRelicTip: '今このレリックを売却した場合に得られる現実的な価格：48時間平均で、最良のライブ買い注文で上限が定められます — 誰も約定しない水増しされた入札はこれを歪められません。',
         bidFlag: '入札 {bid}p',
         bidFlagTip: '最高の買い注文は{bid}pですが、レリックの入札はしばしば約定不能です — レリックは実際には表示された価格付近で取引されます。',
+        avgOut: '平均産出',
+        avgOutTip: '1回の開封で得られる平均プラチナ: Σ (ドロップ率 × 市場価格)。流動性による割引なしの単純な期待値です。',
+        evToOpenTip: '実現可能EV: 同じ期待値を、各ドロップの48時間取引量に応じて割り引いた値。実際に換金できるプラチナです。',
       },
       verdict: {
         crack: '開封',
@@ -1095,6 +1142,7 @@ export default {
           noSellers: '出品中の売り手なし',
           baitSkipped: 'おとり入札{n}件をスキップ | おとり入札{n}件をスキップ',
         },
+        farm: { title: 'このレリックのドロップ場所', hint: '周回におすすめの亀裂 / ミッションノード', loading: 'ドロップノードを検索中…', error: 'ドロップノードを読み込めませんでした。', none: '現在このレリックがドロップするミッションノードはありません — Vault済みか、Resurgence限定の可能性があります。', more: 'さらに {n} ノードを表示', less: '折りたたむ' },
       },
       tags: {
         top: 'TOP',
@@ -1110,6 +1158,7 @@ export default {
         rawEv: '素のEV',
         sellRelic: 'レリックを売却',
         topDrop: '最高ドロップ',
+        fullPage: 'レリック詳細ページ',
       },
       disclaimer: {
         text: 'EV = {realizable}期待価値：各ドロップの価格を{refinement}確率{and}48時間の取引量で重み付けするため、誰も買っていない部分（取引量0）はほとんど数えられません — 「開封」判定は実際に現金化できるプラチナを反映します。需要はレリックの見返りのうちどれだけが流動的かを示します。Radiantは Void の痕跡100個かかります。売却価格はレリックの現実的な相場です — 48時間平均で、最良のライブ買い注文で上限が定められ — 誰も約定しない水増しされた入札がこれを歪められません。ヴォルトのレリックもインベントリから引き続き開封できます（非表示にするには切り替え）。',
@@ -1148,6 +1197,8 @@ export default {
           demand: '需求（流动性）',
           volume: '交易量',
           name: '名称（A–Z）',
+          out: '平均产出 / 次',
+          topDrop: '最高掉落价',
         },
         completeData: '仅完整数据 — 已验证的掉落和市场价格',
         onlyWins: '仅开启优于出售的',
@@ -1175,6 +1226,9 @@ export default {
         sellRelicTip: '现在出售此遗物能获得的现实价格：其 48 小时均价，以最高实时买单为上限 — 无人成交的虚高出价无法扭曲它。',
         bidFlag: '买价 {bid}p',
         bidFlagTip: '最高买单为 {bid}p，但遗物买价通常无法成交 — 遗物实际成交价接近所示价格。',
+        avgOut: '平均产出',
+        avgOutTip: '开启一次的平均白金产出：Σ (掉落几率 × 市场价格)。原始期望值，不计流动性折扣。',
+        evToOpenTip: '可变现期望值：同一期望值，但每项掉落按其 48 小时成交量折算，即实际能兑现的白金。',
       },
       verdict: {
         crack: '开启',
@@ -1232,6 +1286,7 @@ export default {
           noSellers: '无卖家挂单',
           baitSkipped: '已跳过 {n} 个诱饵买价 | 已跳过 {n} 个诱饵买价',
         },
+        farm: { title: '此遗物掉落位置', hint: '刷取它的最佳裂缝 / 任务节点', loading: '正在查找掉落节点…', error: '无法加载掉落节点。', none: '当前没有任务节点掉落此遗物 — 它可能已入库或仅限 Prime 重生获取。', more: '再显示 {n} 个节点', less: '收起' },
       },
       tags: {
         top: 'TOP',
@@ -1247,6 +1302,7 @@ export default {
         rawEv: '原始 EV',
         sellRelic: '出售遗物',
         topDrop: '最佳掉落',
+        fullPage: '完整遗物页面',
       },
       disclaimer: {
         text: 'EV = {realizable}预期价值：每个掉落的价格按其 {refinement} 概率 {and} 其 48 小时交易量加权，因此无人购买的部分（0 交易量）几乎不计入 — “开启”结论反映你实际能变现的白金。需求显示遗物收益中有多少可变现。Radiant 需要 100 个 Void 痕迹。出售价格是遗物的现实行情价 — 其 48 小时均价，以最高实时买单为上限 — 因此无人成交的虚高出价无法扭曲它。已封存的遗物仍可从库存中开启（切换以隐藏）。',
@@ -1285,6 +1341,8 @@ export default {
           demand: '需求（流動性）',
           volume: '交易量',
           name: '名稱（A–Z）',
+          out: '平均產出 / 次',
+          topDrop: '最高掉落價格',
         },
         completeData: '僅完整資料 — 已驗證的掉落和市場價格',
         onlyWins: '僅開啟優於出售的',
@@ -1312,6 +1370,9 @@ export default {
         sellRelicTip: '現在出售此遺物能獲得的現實價格：其 48 小時均價，以最高即時買單為上限 — 無人成交的虛高出價無法扭曲它。',
         bidFlag: '買價 {bid}p',
         bidFlagTip: '最高買單為 {bid}p，但遺物買價通常無法成交 — 遺物實際成交價接近所示價格。',
+        avgOut: '平均產出',
+        avgOutTip: '開一次遺物平均可得的白金：Σ（掉落率 × 市價）。原始期望值，未計流動性折扣。',
+        evToOpenTip: '可實現 EV：同樣的期望值，但每個掉落物依 48 小時成交量折扣，即實際能變現的白金。',
       },
       verdict: {
         crack: '開啟',
@@ -1369,6 +1430,7 @@ export default {
           noSellers: '無賣家掛單',
           baitSkipped: '已跳過 {n} 個誘餌買價 | 已跳過 {n} 個誘餌買價',
         },
+        farm: { title: '此遺物掉落位置', hint: '刷取它的最佳裂縫 / 任務節點', loading: '正在尋找掉落節點…', error: '無法載入掉落節點。', none: '目前沒有任務節點掉落此遺物 — 可能已入庫或僅限 Prime 重生。', more: '再顯示 {n} 個節點', less: '顯示較少' },
       },
       tags: {
         top: 'TOP',
@@ -1384,6 +1446,7 @@ export default {
         rawEv: '原始 EV',
         sellRelic: '出售遺物',
         topDrop: '最佳掉落',
+        fullPage: '完整遺物頁面',
       },
       disclaimer: {
         text: 'EV = {realizable}預期價值：每個掉落的價格按其 {refinement} 機率 {and} 其 48 小時交易量加權，因此無人購買的部分（0 交易量）幾乎不計入 — 「開啟」結論反映你實際能變現的白金。需求顯示遺物收益中有多少可變現。Radiant 需要 100 個 Void 痕跡。出售價格是遺物的現實行情價 — 其 48 小時均價，以最高即時買單為上限 — 因此無人成交的虛高出價無法扭曲它。已封存的遺物仍可從庫存中開啟（切換以隱藏）。',
@@ -1422,6 +1485,8 @@ export default {
           demand: 'Popyt (płynność)',
           volume: 'Wolumen',
           name: 'Nazwa (A–Z)',
+          out: 'Śr. zysk / otwarcie',
+          topDrop: 'Cena top dropu',
         },
         completeData: 'Tylko pełne dane — zweryfikowane dropy i ceny rynkowe',
         onlyWins: 'Tylko gdy otwarcie bije sprzedaż',
@@ -1449,6 +1514,9 @@ export default {
         sellRelicTip: 'Realistyczna cena, jaką uzyskasz sprzedając tę relikwię teraz: jej średnia z 48 h, ograniczona najlepszą aktywną ofertą kupna — zawyżona oferta, której nikt nie realizuje, nie może jej zniekształcić.',
         bidFlag: 'oferta {bid}p',
         bidFlagTip: 'Najwyższe zlecenie kupna to {bid}p, ale oferty na relikwie często są niewykonalne — relikwia faktycznie realizuje się blisko pokazanej ceny.',
+        avgOut: 'Śr. zysk',
+        avgOutTip: 'Średnia plat z otwarcia: Σ (szansa na drop × cena rynkowa). Surowa wartość oczekiwana – bez korekty o płynność.',
+        evToOpenTip: 'Realne EV: ta sama wartość oczekiwana, ale każdy drop jest pomniejszony według wolumenu handlu z 48h – plat, które faktycznie da się uzyskać.',
       },
       verdict: {
         crack: 'Otwórz',
@@ -1506,6 +1574,7 @@ export default {
           noSellers: 'brak wystawionych sprzedających',
           baitSkipped: 'pominięto {n} ofertę-wabik | pominięto {n} ofert-wabików',
         },
+        farm: { title: 'Gdzie wypada ten relikt', hint: 'najlepsze szczeliny / węzły misji do farmienia', loading: 'Szukanie węzłów z dropem…', error: 'Nie udało się wczytać węzłów z dropem.', none: 'Ten relikt nie wypada obecnie w żadnej misji – może być w skarbcu lub dostępny tylko w Resurgence.', more: 'Pokaż więcej węzłów ({n})', less: 'Pokaż mniej' },
       },
       tags: {
         top: 'TOP',
@@ -1521,6 +1590,7 @@ export default {
         rawEv: 'Surowy EV',
         sellRelic: 'Sprzedaj relikwię',
         topDrop: 'Najlepszy drop',
+        fullPage: 'Pełna strona reliktu',
       },
       disclaimer: {
         text: 'EV = {realizable} wartość oczekiwana: cena każdego dropa ważona jego szansą w {refinement} {and} jego wolumenem obrotu z 48 h, więc część, której nikt nie kupuje (0 wolumenu), ledwo się liczy — werdykt „otwórz” odzwierciedla platynę, którą naprawdę możesz spieniężyć. Popyt pokazuje, jaka część wypłaty relikwii jest płynna. Radiant kosztuje 100 śladów Void. Cena sprzedaży to realistyczna cena rynkowa relikwii — jej średnia z 48 h, ograniczona najlepszym aktywnym zleceniem kupna — aby zawyżona oferta, której nikt nie realizuje, nie mogła jej zniekształcić. Relikwie w skarbcu wciąż otwierają się z twojego ekwipunku (przełącz, aby ukryć).',
@@ -1559,6 +1629,8 @@ export default {
           demand: 'Domanda (liquidità)',
           volume: 'Volume',
           name: 'Nome (A–Z)',
+          out: 'Resa media / apertura',
+          topDrop: 'Prezzo top drop',
         },
         completeData: 'Solo dati completi — drop verificati e prezzi di mercato',
         onlyWins: 'Solo dove aprire batte vendere',
@@ -1586,6 +1658,9 @@ export default {
         sellRelicTip: "Prezzo realistico che otterresti vendendo questa reliquia ora: la sua media a 48 h, limitata dalla migliore offerta d'acquisto attiva — un'offerta gonfiata che nessuno onora non può distorcerla.",
         bidFlag: 'offerta {bid}p',
         bidFlagTip: "L'ordine d'acquisto più alto è {bid}p, ma le offerte sulle reliquie spesso non sono eseguibili — la reliquia si liquida effettivamente vicino al prezzo mostrato.",
+        avgOut: 'Resa media',
+        avgOutTip: 'Plat medio reso da un\'apertura: Σ (probabilità di drop × prezzo di mercato). Il valore atteso grezzo, senza sconto di liquidità.',
+        evToOpenTip: 'EV realizzabile: lo stesso valore atteso, ma ogni drop è scontato in base al volume di scambi nelle 48h, cioè il plat che puoi davvero incassare.',
       },
       verdict: {
         crack: 'Apri',
@@ -1643,6 +1718,7 @@ export default {
           noSellers: 'nessun venditore in elenco',
           baitSkipped: 'saltata {n} offerta esca | saltate {n} offerte esca',
         },
+        farm: { title: 'Dove cade questa reliquia', hint: 'migliori nodi fessura / missione per farmarla', loading: 'Ricerca dei nodi di drop…', error: 'Impossibile caricare i nodi di drop.', none: 'Al momento nessun nodo missione droppa questa reliquia: potrebbe essere vaulted o solo da Resurgence.', more: 'Mostra altri {n} nodi', less: 'Mostra meno' },
       },
       tags: {
         top: 'TOP',
@@ -1658,6 +1734,7 @@ export default {
         rawEv: 'EV grezzo',
         sellRelic: 'Vendi reliquia',
         topDrop: 'Miglior drop',
+        fullPage: 'Pagina della reliquia',
       },
       disclaimer: {
         text: "EV = valore atteso {realizable}: il prezzo di ogni drop ponderato per la sua probabilità in {refinement} {and} il suo volume di scambi a 48 h, così una parte che nessuno compra (0 di volume) conta a malapena — il verdetto «apri» riflette il platino che puoi davvero incassare. La domanda mostra quanta parte del guadagno di una reliquia è liquida. Radiant costa 100 tracce di Void. Il prezzo di vendita è il prezzo di mercato realistico della reliquia — la sua media a 48 h, limitata dal miglior ordine d'acquisto attivo — così un'offerta gonfiata che nessuno onora non può distorcerlo. Le reliquie in cassaforte si aprono ancora dal tuo inventario (attiva per nasconderle).",
@@ -1696,6 +1773,8 @@ export default {
           demand: 'Попит (ліквідність)',
           volume: 'Обсяг',
           name: 'Назва (A–Z)',
+          out: 'Сер. вихід / відкриття',
+          topDrop: 'Ціна топ-дропу',
         },
         completeData: 'Лише повні дані — перевірений дроп і ринкові ціни',
         onlyWins: 'Лише де відкриття вигідніше за продаж',
@@ -1723,6 +1802,9 @@ export default {
         sellRelicTip: 'Реалістична ціна, яку ви отримаєте, продавши цю реліквію зараз: її середня за 48 год, обмежена найкращою активною пропозицією купівлі — роздута ставка, яку ніхто не виконує, не може її спотворити.',
         bidFlag: 'ставка {bid}p',
         bidFlagTip: 'Найвищий ордер на купівлю — {bid}p, але ставки на реліквії часто невиконувані — реліквія фактично продається біля показаної ціни.',
+        avgOut: 'Сер. вихід',
+        avgOutTip: 'Середня платина з одного відкриття: Σ (шанс дропу × ринкова ціна). Чисте очікуване значення без поправки на ліквідність.',
+        evToOpenTip: 'Реалістичне EV: те саме очікуване значення, але кожен дроп знижено з урахуванням обсягу торгів за 48г — платина, яку реально отримати.',
       },
       verdict: {
         crack: 'Відкрити',
@@ -1780,6 +1862,7 @@ export default {
           noSellers: 'немає виставлених продавців',
           baitSkipped: 'пропущено {n} ставку-приманку | пропущено {n} ставок-приманок',
         },
+        farm: { title: 'Де випадає ця реліквія', hint: 'найкращі вузли розломів / місій для фарму', loading: 'Пошук вузлів дропу…', error: 'Не вдалося завантажити вузли дропу.', none: 'Зараз ця реліквія не випадає в жодному вузлі — можливо, вона у сховищі або доступна лише через Resurgence.', more: 'Показати ще вузли: {n}', less: 'Показати менше' },
       },
       tags: {
         top: 'TOP',
@@ -1795,6 +1878,7 @@ export default {
         rawEv: 'Сирий EV',
         sellRelic: 'Продати реліквію',
         topDrop: 'Найкращий дроп',
+        fullPage: 'Повна сторінка реліквії',
       },
       disclaimer: {
         text: 'EV = {realizable} очікувана цінність: ціна кожного дропу, зважена за його шансом у {refinement} {and} його обсягом торгів за 48 год, тож частина, яку ніхто не купує (0 обсягу), майже не враховується — вердикт «відкрити» відображає платину, яку ви справді можете отримати готівкою. Попит показує, яка частина виплати реліквії ліквідна. Radiant коштує 100 слідів Void. Ціна продажу — це реалістична ринкова ціна реліквії — її середня за 48 год, обмежена найкращим активним ордером на купівлю — щоб роздута ставка, яку ніхто не виконує, не могла її спотворити. Реліквії у сховищі все ще відкриваються з вашого інвентарю (перемкніть, щоб приховати).',

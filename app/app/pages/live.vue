@@ -808,7 +808,7 @@ function finishLoading(attempt = 0) {
 .live-pulse__stat strong {
   /* Room for the figure while it is a dash: the line may not wrap when it arrives. */
   display: inline-block;
-  min-width: 5ch;
+  min-width: 6ch;
   font-variant-numeric: tabular-nums;
   color: #e7cf95;
 }
