@@ -221,9 +221,13 @@ export class MarketAnalyticsService {
       // Today's price counts: below every stored day, it is the new low, not "-40% above the low".
       const seen = validPrices.length && curPrice > 0 ? [...validPrices, curPrice] : validPrices;
       const atl = seen.length ? Math.min(...seen) : null;
-      const ath = seen.length ? Math.max(...seen) : null;
+      // The high is a sale, never an ask: anyone can list a 10p relic at 443p. Without a sale
+      // today there is no price to hold against it.
+      const onlyAsked = avg_price <= 0 && points.some((p) => Number(p.avg_price) > 0);
+      const highs = onlyAsked ? validPrices : seen;
+      const ath = highs.length ? Math.max(...highs) : null;
       const pctFromAtl = atl && atl > 0 && curPrice > 0 ? ((curPrice - atl) / atl) * 100 : null;
-      const pctFromAth = ath && ath > 0 && curPrice > 0 ? ((curPrice - ath) / ath) * 100 : null;
+      const pctFromAth = !onlyAsked && ath && ath > 0 && curPrice > 0 ? ((curPrice - ath) / ath) * 100 : null;
 
       let trend: 'up' | 'down' | 'flat' = 'flat';
       if (validPrices.length >= 2) {

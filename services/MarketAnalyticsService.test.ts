@@ -62,6 +62,14 @@ describe('analytics source metadata', () => {
       expect(analyse(9, series([3, 3], [0, 5], [0, 5], [0, 5], [0, 5], [0, 5])).change24h).toBeNull();
     });
 
+    it('never takes an ask for the all-time high, but counts a lower ask as a new low', () => {
+      const history = series([8, 8], [10, 10], [0, 443]);
+      expect(MarketAnalyticsService.buildAnalytics([{ ...base, market: { ...base.market, avg_price: 0, sell: 443 } }] as any, history as any).items[0])
+        .toMatchObject({ ath: 10, pctFromAth: null, atl: 8 });
+      expect(MarketAnalyticsService.buildAnalytics([{ ...base, market: { ...base.market, avg_price: 0, sell: 4 } }] as any, history as any).items[0])
+        .toMatchObject({ ath: 10, pctFromAth: null, atl: 4, pctFromAtl: 0 });
+    });
+
     it('falls back to asks for an item nobody bought', () => {
       expect(analyse(0, series([0, 10], [0, 20])).change24h).toBe(100);
     });

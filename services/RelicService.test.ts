@@ -243,7 +243,7 @@ describe('RelicService.primeVaultStatus', () => {
     expect(status.get('Ash Prime Set')).toBe(false);
     // In both relics: one of them dropping is enough.
     expect(status.get('Nekros Prime Blueprint')).toBe(false);
-    expect(status.get('Kavasa Prime Set')).toBe(true);
+    expect(status.get('Kavasa Prime Kubrow Collar Set')).toBe(true);
     expect(service.primeVaultStatus(relics, new Set(['axi z9'])).get('Ash Prime Set')).toBe(true);
   });
 

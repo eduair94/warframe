@@ -103,7 +103,7 @@
                 </td>
                 <td class="an-num an-strong">{{ fmtPlat(priceOf(row)) }}p</td>
                 <td class="an-num an-strong" :class="vsLowClass(row)">+{{ row.pctFromAtl.toFixed(0) }}%</td>
-                <td class="an-num" :class="vsHighClass(row)">{{ row.pctFromAth.toFixed(0) }}%</td>
+                <td class="an-num" :class="vsHighClass(row)">{{ row.pctFromAth == null ? '—' : `${row.pctFromAth.toFixed(0)}%` }}</td>
                 <td>
                   <span class="pill" :class="signal(row).cls">
                     {{ t('timing.signal.' + signal(row).key + '.label') }}
@@ -136,7 +136,7 @@
               <div class="an-block">
                 <div class="an-block__lbl">{{ t('timing.card.priceBands') }}</div>
                 <div class="an-block__row"><span>{{ t('timing.card.vsLow') }}</span><b :class="vsLowClass(row)">+{{ row.pctFromAtl.toFixed(0) }}%</b></div>
-                <div class="an-block__row"><span>{{ t('timing.card.vsHigh') }}</span><b :class="vsHighClass(row)">{{ row.pctFromAth.toFixed(0) }}%</b></div>
+                <div class="an-block__row"><span>{{ t('timing.card.vsHigh') }}</span><b :class="vsHighClass(row)">{{ row.pctFromAth == null ? '—' : `${row.pctFromAth.toFixed(0)}%` }}</b></div>
               </div>
               <div class="an-block">
                 <div class="an-block__lbl">{{ t('timing.card.historyDays', { days: row.dataDays }) }}</div>
@@ -216,14 +216,14 @@ function categoryOf(tags: string[] = []): string {
   return 'Other'
 }
 function signalable(row: any): boolean {
-  return !!row && row.dataDays >= 7 && row.atl != null && row.ath != null && row.pctFromAtl != null && row.pctFromAth != null
+  return !!row && row.dataDays >= 7 && row.atl != null && row.ath != null && row.pctFromAtl != null
 }
 // Returns a stable internal `key` (buy/sell/hold) used for filtering + counting;
 // the displayed label/note are localized in the template via t('timing.signal.<key>.*').
 function signal(row: any): { key: string; cls: string } {
   if (!signalable(row)) return { key: 'hold', cls: 'pill--even' }
   if (row.pctFromAtl <= 5) return { key: 'buy', cls: 'pill--good' }
-  if (row.pctFromAth >= -5) return { key: 'sell', cls: 'pill--alt' }
+  if (row.pctFromAth != null && row.pctFromAth >= -5) return { key: 'sell', cls: 'pill--alt' }
   return { key: 'hold', cls: 'pill--even' }
 }
 function vsLowClass(row: any): string {
@@ -279,7 +279,7 @@ const filtered = computed<any[]>(() => {
     if (mode.value === 'sell' && key !== 'sell') return false
     return true
   })
-  if (mode.value === 'sell') list = list.slice().sort(tradedFirst((a, b) => b.pctFromAth - a.pctFromAth))
+  if (mode.value === 'sell') list = list.slice().sort(tradedFirst((a, b) => (b.pctFromAth ?? -Infinity) - (a.pctFromAth ?? -Infinity)))
   else list = list.slice().sort(tradedFirst((a, b) => a.pctFromAtl - b.pctFromAtl))
   return list
 })

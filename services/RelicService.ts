@@ -386,7 +386,9 @@ export class RelicService {
       for (const { itemName } of relic.rewards) {
         const prime = /^.+? Prime\b/.exec(itemName)?.[0];
         if (!prime) continue;
-        for (const name of [itemName, `${prime} Set`]) vaulted.set(name, (vaulted.get(name) ?? true) && !dropping);
+        // The one set the market does not call "<name> Prime Set".
+        const set = prime === 'Kavasa Prime' ? 'Kavasa Prime Kubrow Collar Set' : `${prime} Set`;
+        for (const name of [itemName, set]) vaulted.set(name, (vaulted.get(name) ?? true) && !dropping);
       }
     }
     return vaulted;
