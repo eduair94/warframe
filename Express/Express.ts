@@ -63,6 +63,13 @@ class Express {
     );
     this.app.set("trust proxy", true);
     this.app.use(bodyParser.urlencoded({ extended: false }));
+    // Express answers an error nobody handled with its stack, server paths included, unless this says production.
+    this.app.set("env", "production");
+    // A body that cannot be read (broken JSON, too large) is the caller's mistake, answered in the API's own format.
+    this.app.use((error: any, _req: Request, res: Response, next: NextFunction) => {
+      if (!error?.type || !(error.status >= 400 && error.status < 500)) return next(error);
+      res.status(error.status).json({ error: { code: "invalid_body", message: "The request body could not be read." } });
+    });
     // Built-in throttling to prevent API abuse (README "API Optimization").
     // Direct local reads serve every SSR visitor and the cache warmer; they
     // must not consume a shared public-IP quota. Proxied traffic still counts,

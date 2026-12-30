@@ -87,7 +87,7 @@ describe("production Express rate limit middleware", () => {
   let port: number;
   let previousAdminToken: string | undefined;
 
-  const send = (path = "/read", headers: OutgoingHttpHeaders = {}, method = "GET") =>
+  const send = (path = "/read", headers: OutgoingHttpHeaders = {}, method = "GET", body = "") =>
     new Promise<{ status: number; headers: IncomingHttpHeaders; body: string }>((resolve, reject) => {
       const req = http.request({ host: "127.0.0.1", port, path, method, headers, agent: false }, (res) => {
         let body = "";
@@ -96,7 +96,7 @@ describe("production Express rate limit middleware", () => {
         res.on("end", () => resolve({ status: res.statusCode, headers: res.headers, body }));
       });
       req.on("error", reject);
-      req.end();
+      req.end(body);
     });
 
   beforeEach(async () => {
@@ -113,6 +113,7 @@ describe("production Express rate limit middleware", () => {
     const server = new Express(0, "/");
     const response = async () => ({ success: "ok", error: null });
     server.getJsonCache("read", response);
+    server.getJsonCache("thing/:id", response);
     server.postJson("write", response);
     server.getJsonProtected("build_test", response);
     server.getJsonAuth("me", response);
@@ -153,6 +154,15 @@ describe("production Express rate limit middleware", () => {
       expect((await send("/read", headers)).status).toBe(200);
     }
     expect((await send("/read", headers)).status).toBe(429);
+  });
+
+  it("answers a body it cannot read in JSON, and a broken address without the server's stack", async () => {
+    const broken = await send("/write", { "content-type": "application/json" }, "POST", "{bad");
+    expect(broken.status).toBe(400);
+    expect(JSON.parse(broken.body).error.code).toBe("invalid_body");
+    const address = await send("/thing/%FF");
+    expect(address.status).toBe(400);
+    expect(address.body).not.toMatch(/node_modules|\bat /);
   });
 
   it("keeps direct loopback writes in the general quota", async () => {
