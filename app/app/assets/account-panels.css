@@ -19,7 +19,7 @@
 }
 .ac-sec__lede {
   font-family: 'Rajdhani', sans-serif;
-  color: #868ca6;
+  color: var(--ink-dim);
   font-size: 0.92rem;
   line-height: 1.55;
   margin: 0 0 18px;

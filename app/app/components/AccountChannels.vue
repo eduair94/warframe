@@ -196,7 +196,7 @@ onBeforeUnmount(() => document.removeEventListener('visibilitychange', onVisible
   color: #e7cf95;
 }
 .ch-body {
-  color: #868ca6;
+  color: var(--ink-dim);
   font-size: 0.86rem;
   white-space: pre-line;
 }

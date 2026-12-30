@@ -97,6 +97,7 @@
 .mdi-cursor-default-click-outline::before{content:"\F0CFE"}
 .mdi-delete-forever-outline::before{content:"\F0B89"}
 .mdi-delete-outline::before{content:"\F09E7"}
+.mdi-devices::before{content:"\F0FB0"}
 .mdi-diamond-outline::before{content:"\F0B8B"}
 .mdi-diamond-stone::before{content:"\F01C8"}
 .mdi-dna::before{content:"\F0684"}
@@ -152,6 +153,7 @@
 .mdi-map-marker-radius::before{content:"\F0352"}
 .mdi-map-marker-radius-outline::before{content:"\F12FC"}
 .mdi-map-search-outline::before{content:"\F0985"}
+.mdi-medal-outline::before{content:"\F1326"}
 .mdi-menu::before{content:"\F035C"}
 .mdi-menu-down::before{content:"\F035D"}
 .mdi-menu-up::before{content:"\F0360"}
@@ -182,6 +184,7 @@
 .mdi-rss::before{content:"\F046B"}
 .mdi-scale-balance::before{content:"\F05D1"}
 .mdi-send-outline::before{content:"\F1165"}
+.mdi-shield-half-full::before{content:"\F0780"}
 .mdi-shield-lock-outline::before{content:"\F0CCC"}
 .mdi-shield-star-outline::before{content:"\F113C"}
 .mdi-shimmer::before{content:"\F1545"}

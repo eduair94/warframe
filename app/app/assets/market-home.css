@@ -507,6 +507,7 @@
     grid-template-columns: 46px minmax(0, 1fr) 44px;
     gap: 10px;
     padding-block: 12px;
+    cursor: pointer;
   }
   .market-item__body { display: contents; }
   .market-item img { width: 46px; height: 46px; }

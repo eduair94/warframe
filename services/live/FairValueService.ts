@@ -1,4 +1,4 @@
-import { IPricePoint } from '../PriceHistoryService';
+import { IPricePoint, PriceHistoryService } from '../PriceHistoryService';
 import { FairValueInputs } from './LiveTypes';
 
 export function median(nums: number[]): number {
@@ -57,7 +57,7 @@ export class FairValueService {
       const maxAmberStars = Number.isFinite(Number(rawAmber)) ? Number(rawAmber) : undefined;
       const maxCyanStars = Number.isFinite(Number(rawCyan)) ? Number(rawCyan) : undefined;
       let points: IPricePoint[] = [];
-      try { points = (await this.deps.getHistory(url)) || []; } catch { points = []; }
+      try { points = PriceHistoryService.pricedDays((await this.deps.getHistory(url)) || []); } catch { points = []; }
       const prices = points.map((p) => priceOf(p));
       this.cache.set(url, {
         url_name: url,

@@ -21,6 +21,8 @@
             :filter-keys="ITEM_FILTER_KEYS"
             item-value="url_name"
             :label="t('relic_search')"
+            placeholder="Ash Prime Set"
+            persistent-placeholder
             density="compact"
             hide-details
             variant="outlined"
@@ -178,7 +180,7 @@
                 <th>{{ t('setDetail.cols.volume') }}</th>
                 <th>{{ t('setDetail.cols.ducats') }}</th>
                 <th>{{ t('setDetail.cols.trend') }}</th>
-                <th></th>
+                <td></td>
               </tr>
             </thead>
             <tbody>
@@ -197,7 +199,7 @@
                       <img
                         class="an-thumb"
                         :src="thumbOf(row.node)"
-                        :alt="nameOf(row.node)"
+                        alt=""
                         loading="lazy"
                         @error="onImgError"
                       />
@@ -265,7 +267,7 @@
               <img
                 class="an-thumb"
                 :src="thumbOf(row.node)"
-                :alt="nameOf(row.node)"
+                alt=""
                 loading="lazy"
                 @error="onImgError"
               />
@@ -816,7 +818,7 @@ onMounted(() => {
   font-family: var(--font-hud);
   text-transform: uppercase;
   letter-spacing: 0.22em;
-  font-size: 0.66rem;
+  font-size: 0.75rem;
   color: var(--ink-dim);
   display: flex;
   align-items: center;
@@ -862,7 +864,7 @@ onMounted(() => {
   font-family: var(--font-hud);
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   color: var(--energy);
   background: transparent;
   border: 1px solid rgba(53, 214, 208, 0.32);
@@ -885,7 +887,7 @@ onMounted(() => {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  font-size: 0.74rem;
+  font-size: 0.75rem;
   color: var(--rose);
   white-space: nowrap;
 }
@@ -959,7 +961,7 @@ onMounted(() => {
   font-family: var(--font-hud);
   text-transform: uppercase;
   letter-spacing: 0.14em;
-  font-size: 0.62rem;
+  font-size: 0.75rem;
   color: var(--rose);
   border: 1px solid rgba(217, 138, 138, 0.4);
   padding: 2px 8px;
@@ -987,7 +989,7 @@ onMounted(() => {
   font-family: var(--font-hud);
   text-transform: uppercase;
   letter-spacing: 0.2em;
-  font-size: 0.62rem;
+  font-size: 0.75rem;
   color: var(--ink-dim);
 }
 .st-verdict__head {
@@ -1085,7 +1087,7 @@ onMounted(() => {
   font-family: var(--font-hud);
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   color: var(--ink-dim);
   background: transparent;
   border: 1px solid rgba(255, 255, 255, 0.12);

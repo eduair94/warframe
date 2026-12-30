@@ -43,6 +43,8 @@
               clearable
               prepend-inner-icon="mdi-sword"
               :label="t('rivenValue.filters.chooseWeapon')"
+              placeholder="Rubico"
+              persistent-placeholder
               class="an-search"
               @update:model-value="onWeaponChange($event)"
             ></v-autocomplete>
@@ -237,7 +239,7 @@ const loadError = computed(() => !!error.value)
 
 // ---- local state (old data()) ----
 const route = useRoute()
-const selected = ref<string>('')
+const selected = ref<string | null>(null)
 const weaponData = ref<any>(null)
 const loadingWeapon = ref(false)
 const selectedPositives = ref<string[]>([])
@@ -444,7 +446,7 @@ function trackSelectionGrade() {
   const est = estimate.value
   if (!est.count) return
   trackCalc('riven_grade', {
-    weapon: selected.value,
+    weapon: selected.value ?? undefined,
     grade: estimateGrade(est.median),
     positives_count: selectedPositives.value.length,
     has_negative: !!selectedNegative.value,
@@ -516,7 +518,7 @@ onMounted(() => {
   color: #eef0f6;
 }
 .rv-meta__lbl {
-  font-size: 0.66rem;
+  font-size: 0.75rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: #9aa0b4;
@@ -542,7 +544,7 @@ onMounted(() => {
   margin-bottom: 14px;
 }
 .rv-group__lbl {
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
   margin-bottom: 8px;
@@ -644,7 +646,7 @@ onMounted(() => {
   gap: 6px;
 }
 .rv-attr {
-  font-size: 0.74rem;
+  font-size: 0.75rem;
   font-weight: 600;
   padding: 2px 8px;
   border-radius: 6px;

@@ -40,6 +40,7 @@ function scopeFor(name, localePath) {
     priceOf: row => row.price, num: (value, fallback = 0) => value ?? fallback, VERDICT_RANK: { buy: 3 },
     localItemName: row => row.item_name, t: key => key,
   }
+  scope.vaultedPrimes = vue.computed(() => scope.items.value)
   const script = pages.get(name).scriptSetup.content
   const bindings = [
     ...(script.includes('const localePath =') ? ['localePath'] : []),

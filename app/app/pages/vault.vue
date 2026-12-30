@@ -83,6 +83,8 @@
               clearable
               :label="t('vault.add.item')"
               :no-data-text="t('vault.add.noMatches')"
+              placeholder="Ash Prime Set"
+              persistent-placeholder
               class="an-search va-picker"
             >
               <template #item="{ props: itemProps, item }">
@@ -96,6 +98,8 @@
               density="compact"
               hide-details
               :label="t('vault.add.qty')"
+              placeholder="1"
+              persistent-placeholder
               class="an-field va-num"
             ></v-text-field>
             <v-text-field
@@ -105,6 +109,8 @@
               density="compact"
               hide-details
               :label="t('vault.add.cost')"
+              placeholder="85"
+              persistent-placeholder
               class="an-field va-num va-num--wide"
             ></v-text-field>
             <v-btn
@@ -126,6 +132,8 @@
               clearable
               prepend-inner-icon="mdi-magnify"
               :label="t('vault.filters.search')"
+              placeholder="Ash Prime Set"
+              persistent-placeholder
               class="an-search"
             ></v-text-field>
             <v-select
@@ -156,8 +164,8 @@
             </v-btn>
           </div>
 
-          <v-chip-group v-if="categoryOptions.length > 2" v-model="category" mandatory column class="an-cats" @update:model-value="onCategory">
-            <v-chip v-for="c in categoryOptions" :key="c" :value="c" size="small" active-class="an-chip--on">
+          <v-chip-group v-if="categoryOptions.length > 2" v-model="category" mandatory column selected-class="an-chip--on" class="an-cats" @update:model-value="onCategory">
+            <v-chip v-for="c in categoryOptions" :key="c" :value="c" size="small">
               {{ c }}
             </v-chip>
           </v-chip-group>
@@ -216,7 +224,7 @@
               <tr v-for="row in paged" :key="row.url_name" :class="{ 'is-top': row.url_name === topHoldingUrl }">
                 <td class="col-name">
                   <nuxt-link class="an-name" :to="localePath(marketDestination(row))">
-                    <img class="an-thumb" :src="row.thumb" :alt="row.name" loading="lazy" />
+                    <img class="an-thumb" :src="row.thumb" alt="" loading="lazy" />
                     <span>
                       {{ row.name }}
                       <span v-if="row.vaulted" class="an-badge an-badge--vault">{{ t('vault.row.vaulted') }}</span>
@@ -287,7 +295,7 @@
             :class="{ 'is-top': row.url_name === topHoldingUrl }"
           >
             <div class="an-card__head">
-              <img class="an-thumb" :src="row.thumb" :alt="row.name" loading="lazy" />
+              <img class="an-thumb" :src="row.thumb" alt="" loading="lazy" />
               <div class="an-card__title">
                 <div class="an-card__name">
                   {{ row.name }}
@@ -331,6 +339,8 @@
                 density="compact"
                 hide-details
                 :label="t('vault.table.qty')"
+                placeholder="1"
+                persistent-placeholder
                 class="va-num"
                 @update:model-value="onQtyInput(row, $event)"
                 @blur="commitQty(row)"
@@ -342,6 +352,8 @@
                 density="compact"
                 hide-details
                 :label="t('vault.table.cost')"
+                placeholder="85"
+                persistent-placeholder
                 class="va-num va-num--wide"
                 @update:model-value="onCostInput(row, $event)"
                 @blur="commitCost(row)"
@@ -929,7 +941,7 @@ onMounted(() => {
 /* Mobile card verdict row + editors. */
 .va-verdicttag {
   font-family: var(--font-hud);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;

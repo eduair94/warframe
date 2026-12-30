@@ -93,6 +93,8 @@
           inputmode="numeric"
           :min="0"
           :label="t('portfolio.sheet.ownedQty')"
+          placeholder="1"
+          persistent-placeholder
           density="comfortable"
           variant="outlined"
           hide-details

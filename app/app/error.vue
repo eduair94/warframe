@@ -6,15 +6,17 @@
     <div class="nf__scan" aria-hidden="true" />
 
     <!-- Branding + escape hatch (no app-bar renders on the error boundary). -->
-    <a
-      class="nf__brand"
-      href="/"
-      :aria-label="t('error404.homeCta')"
-      @click.prevent="go('/')"
-    >
-      <img src="/favicon.svg" alt="" width="34" height="34" />
-      <span>Tenno Ledger</span>
-    </a>
+    <header>
+      <a
+        class="nf__brand"
+        href="/"
+        :title="t('error404.homeCta')"
+        @click.prevent="go('/')"
+      >
+        <img src="/favicon.svg" alt="" width="34" height="34" />
+        <span>Tenno Ledger</span>
+      </a>
+    </header>
 
     <main class="nf__console">
       <p class="nf__eyebrow">
@@ -220,7 +222,7 @@ onMounted(() => finishLoading())
   --energy-hi: #7af0ea;
   --rose: #d98a8a;
   --ink: #eef1f8;
-  --ink-dim: #868ca6;
+  --ink-dim: #9ba1b9;
   --line: rgba(200, 168, 92, 0.32);
   --font-display: 'Cinzel', 'Trajan Pro', Georgia, serif;
   --font-hud: 'Rajdhani', 'Oxanium', 'Segoe UI', sans-serif;
@@ -371,7 +373,7 @@ onMounted(() => finishLoading())
   font-family: var(--font-hud);
   text-transform: uppercase;
   letter-spacing: 0.32em;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 600;
   color: var(--orokin);
 }
@@ -568,7 +570,7 @@ onMounted(() => finishLoading())
 }
 .nf__stat-lbl {
   font-family: var(--font-hud);
-  font-size: 0.64rem;
+  font-size: 0.75rem;
   text-transform: uppercase;
   letter-spacing: 0.16em;
   color: var(--ink-dim);
@@ -589,7 +591,7 @@ onMounted(() => finishLoading())
 .nf__waypoints-lbl {
   margin: 0 0 12px;
   font-family: var(--font-hud);
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   text-transform: uppercase;
   letter-spacing: 0.18em;
   color: var(--orokin);
@@ -689,7 +691,7 @@ onMounted(() => finishLoading())
   }
   .nf__eyebrow {
     letter-spacing: 0.22em;
-    font-size: 0.66rem;
+    font-size: 0.75rem;
   }
 }
 

@@ -38,8 +38,8 @@
 
         <section class="an-filters">
           <div class="an-filters__row">
-            <v-text-field v-model="search" density="compact" hide-details clearable prepend-inner-icon="mdi-magnify" :label="t('ducatsPage.filters.search')" class="an-search"></v-text-field>
-            <v-text-field v-model.number="maxPrice" density="compact" hide-details type="number" min="0" :label="t('ducatsPage.filters.maxPrice')" class="an-field"></v-text-field>
+            <v-text-field v-model="search" density="compact" hide-details clearable prepend-inner-icon="mdi-magnify" :label="t('ducatsPage.filters.search')" placeholder="Ash Prime Systems" persistent-placeholder class="an-search"></v-text-field>
+            <v-text-field v-model.number="maxPrice" density="compact" hide-details type="number" min="0" :label="t('ducatsPage.filters.maxPrice')" placeholder="15" persistent-placeholder class="an-field"></v-text-field>
             <v-select v-model="sortKey" :items="sortOptions" density="compact" hide-details :label="t('ducatsPage.filters.sortBy')" class="an-field" style="flex: 0 1 220px" @update:model-value="onSortChange"></v-select>
           </div>
           <v-chip-group v-model="category" mandatory column selected-class="an-chip--on" class="an-cats" @update:model-value="onCategoryChange">
@@ -61,14 +61,14 @@
                 <th class="grp-b">{{ t('ducatsPage.table.ducats') }}</th>
                 <th>{{ t('ducatsPage.table.ducatsPerPlat') }}</th>
                 <th>{{ t('ducatsPage.table.vol') }}</th>
-                <th></th>
+                <td></td>
               </tr>
             </thead>
             <tbody>
               <tr v-for="(row, i) in paged" :key="row.url_name" :class="{ 'is-top': row.url_name === topDealUrl }">
                 <td class="col-name">
                   <a class="an-name" :href="mkt(row.url_name)" target="_blank" rel="noopener" @click="onMarketOpen(row, 'row', i)">
-                    <img class="an-thumb" :src="assetUrl(row.thumb)" :alt="localItemName(row)" loading="lazy" @error="onImgError" />
+                    <img class="an-thumb" :src="assetUrl(row.thumb)" alt="" loading="lazy" @error="onImgError" />
                     <span>
                       {{ localItemName(row) }}
                       <span v-if="row.url_name === topDealUrl" class="an-badge">{{ t('ducatsPage.row.best') }}</span>
@@ -91,7 +91,7 @@
         <div v-else class="an-cards">
           <a v-for="(row, i) in paged" :key="row.url_name" class="an-card" :class="{ 'is-top': row.url_name === topDealUrl }" :href="mkt(row.url_name)" target="_blank" rel="noopener" @click="onMarketOpen(row, 'mobile_card', i)">
             <div class="an-card__head">
-              <img class="an-thumb" :src="assetUrl(row.thumb)" :alt="localItemName(row)" loading="lazy" @error="onImgError" />
+              <img class="an-thumb" :src="assetUrl(row.thumb)" alt="" loading="lazy" @error="onImgError" />
               <div class="an-card__title">
                 <div class="an-card__name">{{ localItemName(row) }}<span v-if="row.url_name === topDealUrl" class="an-badge">{{ t('ducatsPage.row.best') }}</span></div>
                 <small class="an-sub">{{ t('ducatsPage.row.vol', { vol: fmtPlat(row.market.volume) }) }}</small>

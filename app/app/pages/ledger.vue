@@ -78,6 +78,8 @@
               prepend-inner-icon="mdi-magnify"
               :label="t('ledger.form.item')"
               :no-data-text="t('ledger.form.noMatches')"
+              placeholder="Ash Prime Set"
+              persistent-placeholder
               class="an-search le-item"
               @update:model-value="onPick"
             >
@@ -94,6 +96,8 @@
               density="compact"
               hide-details
               :label="t('ledger.form.qty')"
+              placeholder="1"
+              persistent-placeholder
               class="an-field le-num"
             ></v-text-field>
             <v-text-field
@@ -104,6 +108,8 @@
               density="compact"
               hide-details
               :label="t('ledger.form.price')"
+              placeholder="85"
+              persistent-placeholder
               class="an-field le-num"
             ></v-text-field>
             <v-text-field
@@ -120,6 +126,8 @@
               hide-details
               clearable
               :label="t('ledger.form.note')"
+              placeholder="Baro Ki'Teer"
+              persistent-placeholder
               class="an-field le-note"
             ></v-text-field>
 
@@ -213,7 +221,7 @@
                   <tr v-for="row in positions" :key="row.url_name">
                     <td class="col-name">
                       <nuxt-link class="an-name" :to="localePath('/set/' + row.url_name)">
-                        <img class="an-thumb" :src="thumbFor(row)" :alt="nameFor(row)" loading="lazy" />
+                        <img class="an-thumb" :src="thumbFor(row)" alt="" loading="lazy" />
                         <span>
                           {{ nameFor(row) }}
                           <small class="an-sub">{{ row.url_name }}</small>
@@ -240,7 +248,7 @@
             <div v-else class="an-cards">
               <div v-for="row in positions" :key="row.url_name" class="an-card">
                 <nuxt-link class="an-card__head" :to="localePath('/set/' + row.url_name)">
-                  <img class="an-thumb" :src="thumbFor(row)" :alt="nameFor(row)" loading="lazy" />
+                  <img class="an-thumb" :src="thumbFor(row)" alt="" loading="lazy" />
                   <div class="an-card__title">
                     <div class="an-card__name">{{ nameFor(row) }}</div>
                     <small class="an-sub">{{ t('ledger.positions.held') }} {{ row.qty }}</small>
@@ -305,7 +313,7 @@
                         <th class="grp-a an-num">{{ t('ledger.log.total') }}</th>
                         <th class="grp-b an-num">{{ t('ledger.log.realized') }}</th>
                         <th>{{ t('ledger.log.note') }}</th>
-                        <th class="col-act"></th>
+                        <td class="col-act"></td>
                       </tr>
                     </thead>
                     <tbody>
@@ -350,7 +358,7 @@
                 <div v-else class="an-cards">
                   <div v-for="row in logPaged" :key="row.id" class="an-card">
                     <div class="an-card__head">
-                      <img class="an-thumb" :src="thumbFor(row)" :alt="nameFor(row)" loading="lazy" />
+                      <img class="an-thumb" :src="thumbFor(row)" alt="" loading="lazy" />
                       <div class="an-card__title">
                         <div class="an-card__name">{{ nameFor(row) }}</div>
                         <small class="an-sub">{{ shortDate(row.at) }} · {{ row.qty }} × {{ fmtPlat(row.price) }}p</small>
@@ -653,7 +661,7 @@ onMounted(() => {
 /* ---- Record-trade form -------------------------------------------------- */
 .le-legend {
   font-family: var(--font-hud);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   letter-spacing: 0.22em;
   text-transform: uppercase;
   color: var(--orokin);
@@ -724,7 +732,7 @@ onMounted(() => {
 }
 .le-hint {
   font-family: var(--font-hud);
-  font-size: 0.74rem;
+  font-size: 0.75rem;
   letter-spacing: 0.02em;
   color: var(--ink-dim);
 }
@@ -745,7 +753,7 @@ onMounted(() => {
   border: 1px solid rgba(200, 168, 92, 0.45);
   padding: 3px 12px;
   font-family: var(--font-hud);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -793,7 +801,7 @@ onMounted(() => {
 }
 .le-count {
   font-family: var(--font-hud);
-  font-size: 0.74rem;
+  font-size: 0.75rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--ink-dim);
@@ -808,7 +816,7 @@ onMounted(() => {
   border: 1px solid var(--line);
   padding: 4px 11px;
   font-family: var(--font-hud);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -859,7 +867,7 @@ onMounted(() => {
   gap: 10px;
   margin-top: 6px;
   font-family: var(--font-hud);
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   letter-spacing: 0.08em;
   color: var(--ink-dim);
   font-variant-numeric: tabular-nums;
@@ -894,7 +902,7 @@ onMounted(() => {
 .le-side-tag {
   display: inline-block;
   font-family: var(--font-hud);
-  font-size: 0.66rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;

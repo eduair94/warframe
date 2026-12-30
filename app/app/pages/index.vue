@@ -177,6 +177,8 @@
                     type="number"
                     min="0"
                     :label="t('home.filters.minVolume')"
+                    placeholder="10"
+                    persistent-placeholder
                     hide-details
                     variant="outlined"
                     density="compact"
@@ -224,6 +226,8 @@
                     item-title="text"
                     item-value="value"
                     :label="t('home.advanced.includeTags')"
+                    placeholder="Prime"
+                    persistent-placeholder
                     :menu-props="marketMenu"
                     multiple
                     chips
@@ -243,6 +247,8 @@
                     item-title="text"
                     item-value="value"
                     :label="t('home.advanced.excludeTags')"
+                    placeholder="Relic"
+                    persistent-placeholder
                     :menu-props="marketMenu"
                     multiple
                     chips
@@ -363,7 +369,7 @@
             </tr>
           </template>
           <template #item.item_name="{ item, index }">
-            <div class="market-item">
+            <div class="market-item" @click="onCardTap($event, item)">
               <img
                 width="50"
                 height="50"
@@ -1192,6 +1198,11 @@ function tableSource() {
   return window.matchMedia('(max-width: 1199.98px)').matches ? 'mobile_card' : 'table'
 }
 
+/** On the phone layout the whole head of a card opens it, not only its arrow. */
+function onCardTap(event: MouseEvent, item: any) {
+  if (tableSource() === 'mobile_card' && !(event.target as Element).closest('a, button')) toggleDetails(item)
+}
+
 function onMarketLink(item: any, index?: number) {
   trackMarketOpen(item.item_name, {
     position: typeof index === 'number' ? index + 1 : undefined,
@@ -1382,7 +1393,7 @@ onBeforeUnmount(() => {
 }
 .rd-banner__node-icon { transform: rotate(-45deg); color: #ff4500; }
 .rd-banner__text { flex: 1; min-width: 0; }
-.rd-banner__eyebrow { font-family: 'Rajdhani', sans-serif; text-transform: uppercase; letter-spacing: 0.18em; font-size: 0.66rem; color: #ff4500; margin-bottom: 3px; }
+.rd-banner__eyebrow { font-family: 'Rajdhani', sans-serif; text-transform: uppercase; letter-spacing: 0.18em; font-size: 0.75rem; color: #ff4500; margin-bottom: 3px; }
 .rd-banner__title { font-family: 'Cinzel', serif; color: #e7cf95; font-size: 1.05rem; line-height: 1.25; font-weight: 400; margin: 0; }
 .rd-banner__sub { color: #b6bcd0; font-size: 0.86rem; margin-top: 4px; line-height: 1.5; }
 .rd-banner__cta.v-btn {
@@ -1435,7 +1446,7 @@ onBeforeUnmount(() => {
   background: #14162a !important;
   color: #8f95ab !important;
   font-family: 'Rajdhani', sans-serif;
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }

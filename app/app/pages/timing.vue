@@ -53,7 +53,7 @@
 
         <section class="an-filters">
           <div class="an-filters__row">
-            <v-text-field v-model="search" density="compact" hide-details clearable prepend-inner-icon="mdi-magnify" :label="t('timing.filters.search')" class="an-search"></v-text-field>
+            <v-text-field v-model="search" density="compact" hide-details clearable prepend-inner-icon="mdi-magnify" :label="t('timing.filters.search')" placeholder="Ash Prime Set" persistent-placeholder class="an-search"></v-text-field>
             <div class="an-refine">
               <div class="an-refine__lbl">{{ t('timing.filters.signal') }}</div>
               <v-btn-toggle v-model="mode" mandatory density="compact">
@@ -93,7 +93,7 @@
               <tr v-for="(row, i) in paged" :key="row.url_name" :class="{ 'is-top': row.url_name === topDealUrl }">
                 <td class="col-name">
                   <a class="an-name" :href="mkt(row.url_name)" target="_blank" rel="noopener" @click="onMarketOpen(row, 'row', rank(i))">
-                    <img class="an-thumb" :src="assetUrl(row.thumb)" :alt="localItemName(row)" loading="lazy" @error="onImgError" />
+                    <img class="an-thumb" :src="assetUrl(row.thumb)" alt="" loading="lazy" @error="onImgError" />
                     <span>
                       {{ localItemName(row) }}
                       <span v-if="row.vaulted" class="an-badge">{{ t('timing.row.vaulted') }}</span>
@@ -120,7 +120,7 @@
         <div v-else class="an-cards">
           <a v-for="(row, i) in paged" :key="row.url_name" class="an-card" :class="{ 'is-top': row.url_name === topDealUrl }" :href="mkt(row.url_name)" target="_blank" rel="noopener" @click="onMarketOpen(row, 'mobile_card', rank(i))">
             <div class="an-card__head">
-              <img class="an-thumb" :src="assetUrl(row.thumb)" :alt="localItemName(row)" loading="lazy" @error="onImgError" />
+              <img class="an-thumb" :src="assetUrl(row.thumb)" alt="" loading="lazy" @error="onImgError" />
               <div class="an-card__title">
                 <div class="an-card__name">{{ localItemName(row) }}<span v-if="row.vaulted" class="an-badge">{{ t('timing.row.vaulted') }}</span></div>
                 <small class="an-sub">{{ fmtPlat(priceOf(row)) }}p · {{ t('timing.row.history', { days: row.dataDays }) }}</small>
@@ -163,6 +163,7 @@
 
 <script setup lang="ts">
 import { fetchMarketData } from '~/utils/market-fetch'
+import { isTraded, tradedFirst } from '~/utils/traded'
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useDisplay } from 'vuetify'
 
@@ -278,8 +279,8 @@ const filtered = computed<any[]>(() => {
     if (mode.value === 'sell' && key !== 'sell') return false
     return true
   })
-  if (mode.value === 'sell') list = list.slice().sort((a, b) => b.pctFromAth - a.pctFromAth)
-  else list = list.slice().sort((a, b) => a.pctFromAtl - b.pctFromAtl)
+  if (mode.value === 'sell') list = list.slice().sort(tradedFirst((a, b) => b.pctFromAth - a.pctFromAth))
+  else list = list.slice().sort(tradedFirst((a, b) => a.pctFromAtl - b.pctFromAtl))
   return list
 })
 // SSR-only crawlable snapshot for <SeoFallbackTable> (see that component for
@@ -302,7 +303,7 @@ const topDeal = computed<any>(() => {
   let best: any = null
   for (const r of signalItems.value) {
     if (signal(r).key !== 'buy') continue
-    if (!(Number(r.volume) > 0)) continue
+    if (!isTraded(r)) continue
     if (!best || r.pctFromAtl < best.pctFromAtl) best = r
   }
   return best
@@ -381,30 +382,6 @@ onMounted(() => {
 </script>
 
 <style scoped>
-.an-refine {
-  flex: 0 0 auto;
-}
-.an-refine__lbl {
-  font-size: 0.72rem;
-  color: #9aa0b4;
-  margin-bottom: 4px;
-}
-.an-refine :deep(.v-btn-toggle) {
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 8px;
-  overflow: hidden;
-}
-.an-refine :deep(.v-btn-toggle .v-btn) {
-  text-transform: none;
-  letter-spacing: 0;
-  font-weight: 600;
-  color: #b6bcd0 !important;
-  background: transparent !important;
-}
-.an-refine :deep(.v-btn-toggle .v-btn.v-btn--active) {
-  background: rgba(212, 175, 90, 0.9) !important;
-  color: #17131f !important;
-}
 .an-spark {
   display: inline-flex;
   align-items: center;

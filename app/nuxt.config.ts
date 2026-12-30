@@ -738,6 +738,11 @@ export default defineNuxtConfig({
   //    are supplied here.
   vuetify: {
     vuetifyOptions: {
+      defaults: {
+        // Vuetify draws every tooltip hidden in advance: 40 empty ones on the live
+        // board, each announced to a screen reader as a tooltip without a text.
+        VTooltip: { eager: false }
+      },
       icons: {
         defaultSet: 'mdi' // glyphs via @mdi/font, auto-injected by the module (see css comment above)
       },

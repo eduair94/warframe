@@ -63,6 +63,8 @@
               clearable
               prepend-inner-icon="mdi-magnify"
               :label="t('relicsValue.filters.search')"
+              placeholder="Lith C7"
+              persistent-placeholder
               class="an-search"
             ></v-text-field>
             <div class="an-refine">
@@ -86,13 +88,12 @@
             ></v-select>
           </div>
 
-          <v-chip-group v-model="tier" mandatory column class="an-cats" @update:model-value="onTierChange">
+          <v-chip-group v-model="tier" mandatory column class="an-cats" @update:model-value="onTierChange" selected-class="an-chip--on">
             <v-chip
               v-for="tierName in tierOptions"
               :key="tierName"
               :value="tierName"
               size="small"
-              active-class="an-chip--on"
             >
               {{ tierName === 'All' ? t('relicsValue.filters.allTiers') : tierName }}
             </v-chip>
@@ -174,7 +175,7 @@
                 <th class="an-sortable" :class="{ 'is-sorted': sortKey === 'volume' }" :aria-sort="ariaSort('volume')" @click="setSort('volume')">
                   {{ t('relicsValue.table.vol') }}<span class="an-caret">{{ sortArrow('volume') }}</span>
                 </th>
-                <th></th>
+                <td></td>
               </tr>
             </thead>
             <tbody>
@@ -190,7 +191,7 @@
                     :title="t('relicsValue.table.details', { name: localName('items', row.url_name, row.relicName) })"
                     @click="openDetails(row)"
                   >
-                    <img class="an-thumb" :src="assetUrl(row.thumb)" :alt="localName('items', row.url_name, row.relicName)" loading="lazy" @error="onImgError" />
+                    <img class="an-thumb" :src="assetUrl(row.thumb)" alt="" loading="lazy" @error="onImgError" />
                     <span>
                       {{ localName('items', row.url_name, row.relicName) }}
                       <span v-if="row.url_name === topDealUrl" class="an-badge">{{ t('relicsValue.tags.top') }}</span>
@@ -257,18 +258,14 @@
             :key="row.url_name"
             class="an-card"
             :class="{ 'is-top': row.url_name === topDealUrl }"
-            role="button"
-            tabindex="0"
-            :aria-label="t('relicsValue.table.details', { name: localName('items', row.url_name, row.relicName) })"
             @click="openDetails(row)"
-            @keydown.enter="openDetails(row)"
-            @keydown.space.prevent="openDetails(row)"
           >
             <div class="an-card__head">
-              <img class="an-thumb" :src="assetUrl(row.thumb)" :alt="localName('items', row.url_name, row.relicName)" loading="lazy" @error="onImgError" />
+              <img class="an-thumb" :src="assetUrl(row.thumb)" alt="" loading="lazy" @error="onImgError" />
               <div class="an-card__title">
                 <div class="an-card__name">
-                  {{ localName('items', row.url_name, row.relicName) }}
+                  <!-- The whole card opens the details; this is the same for the keyboard. -->
+                  <button type="button" class="an-card__open" @click.stop="openDetails(row)">{{ localName('items', row.url_name, row.relicName) }}</button>
                   <span v-if="row.url_name === topDealUrl" class="an-badge">{{ t('relicsValue.tags.top') }}</span>
                   <span v-if="row.vaulted" class="an-badge an-badge--vault">{{ t('relicsValue.tags.vaultedBadge') }}</span>
                   <span v-else-if="row.resurgence" class="an-badge an-badge--resurgence" :title="t('relicsValue.tags.resurgenceTitle')">{{ t('relicsValue.tags.resurgence') }}</span>
@@ -703,30 +700,6 @@ onMounted(() => {
 </script>
 
 <style scoped>
-.an-refine {
-  flex: 0 0 auto;
-}
-.an-refine__lbl {
-  font-size: 0.72rem;
-  color: #9aa0b4;
-  margin-bottom: 4px;
-}
-.an-refine :deep(.v-btn-toggle) {
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 8px;
-  overflow: hidden;
-}
-.an-refine :deep(.v-btn-toggle .v-btn) {
-  text-transform: none;
-  letter-spacing: 0;
-  font-weight: 600;
-  color: #b6bcd0 !important;
-  background: transparent !important;
-}
-.an-refine :deep(.v-btn-toggle .v-btn.v-btn--active) {
-  background: rgba(212, 175, 90, 0.9) !important;
-  color: #17131f !important;
-}
 .an-topdrop {
   display: inline-block;
   max-width: 160px;
@@ -797,7 +770,7 @@ onMounted(() => {
    price — the value nobody actually fills. */
 .an-bidflag {
   display: block;
-  font-size: 0.62rem;
+  font-size: 0.75rem;
   color: #9aa0b4;
   letter-spacing: 0.02em;
   margin-top: 2px;
@@ -816,7 +789,7 @@ onMounted(() => {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.02em;
   white-space: nowrap;
@@ -824,7 +797,7 @@ onMounted(() => {
 /* "vaulted" tag on an individual scarce drop. */
 .an-vtag {
   display: inline-block;
-  font-size: 0.6rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -916,9 +889,20 @@ onMounted(() => {
   outline: 2px solid #35d6d0;
   outline-offset: 2px;
 }
+.an-card__open {
+  min-height: 28px;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+}
+.an-card__open:focus-visible {
+  outline: 2px solid var(--energy);
+  outline-offset: 3px;
+}
 .an-card__full {
   display: inline-block;
-  margin-top: 10px;
+  margin-top: 6px;
+  padding-block: 6px;
   font-family: 'Rajdhani', sans-serif;
   text-transform: uppercase;
   letter-spacing: 0.07em;

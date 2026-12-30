@@ -92,7 +92,7 @@
 
           <section class="an-filters">
             <div class="an-filters__row">
-              <v-text-field v-model="search" density="compact" hide-details clearable prepend-inner-icon="mdi-magnify" :label="t('endo.filters.searchMod')" class="an-search"></v-text-field>
+              <v-text-field v-model="search" density="compact" hide-details clearable prepend-inner-icon="mdi-magnify" :label="t('endo.filters.searchMod')" placeholder="Serration" persistent-placeholder class="an-search"></v-text-field>
               <div class="an-sortctl">
                 <v-select v-model="flipSortBy" :items="flipSortOptions" item-title="text" item-value="value" density="compact" hide-details :label="t('endo.filters.sortBy')" class="an-field" style="flex:1 1 190px" @update:model-value="onFlipSortSelect"></v-select>
                 <v-btn :icon="flipSortDir === 'desc' ? 'mdi-sort-descending' : 'mdi-sort-ascending'" size="small" variant="tonal" color="#d4af5a" :title="flipSortDir === 'desc' ? t('endo.filters.descending') : t('endo.filters.ascending')" @click="toggleFlipSortDir"></v-btn>
@@ -122,16 +122,16 @@
 
                 <div class="an-adv__section">{{ t('endo.filters.filters') }}</div>
                 <div class="an-adv__grid">
-                  <v-text-field v-model.number="maxBuyIn" type="number" min="0" density="compact" hide-details clearable :label="t('endo.filters.maxBuyIn')" class="an-adv__f"></v-text-field>
-                  <v-text-field v-model.number="minProfit" type="number" min="0" density="compact" hide-details clearable :label="t('endo.filters.minProfit')" class="an-adv__f"></v-text-field>
-                  <v-text-field v-model.number="minEff" type="number" min="0" density="compact" hide-details clearable :label="t('endo.filters.minEff')" class="an-adv__f"></v-text-field>
-                  <v-text-field v-model.number="maxEndoFinish" type="number" min="0" density="compact" hide-details clearable :label="t('endo.filters.endoBudget')" class="an-adv__f"></v-text-field>
-                  <v-text-field v-model.number="minVolume" type="number" min="0" density="compact" hide-details clearable :label="t('endo.filters.minVolume')" class="an-adv__f"></v-text-field>
+                  <v-text-field v-model.number="maxBuyIn" type="number" min="0" density="compact" hide-details clearable :label="t('endo.filters.maxBuyIn')" placeholder="50" persistent-placeholder class="an-adv__f"></v-text-field>
+                  <v-text-field v-model.number="minProfit" type="number" min="0" density="compact" hide-details clearable :label="t('endo.filters.minProfit')" placeholder="10" persistent-placeholder class="an-adv__f"></v-text-field>
+                  <v-text-field v-model.number="minEff" type="number" min="0" density="compact" hide-details clearable :label="t('endo.filters.minEff')" placeholder="5" persistent-placeholder class="an-adv__f"></v-text-field>
+                  <v-text-field v-model.number="maxEndoFinish" type="number" min="0" density="compact" hide-details clearable :label="t('endo.filters.endoBudget')" placeholder="30000" persistent-placeholder class="an-adv__f"></v-text-field>
+                  <v-text-field v-model.number="minVolume" type="number" min="0" density="compact" hide-details clearable :label="t('endo.filters.minVolume')" placeholder="10" persistent-placeholder class="an-adv__f"></v-text-field>
                 </div>
                 <div class="an-adv__chips">
                   <span class="an-adv__lbl">{{ t('endo.filters.rarity') }}</span>
-                  <v-chip-group v-model="rarityFilter" multiple column class="an-cats" @update:model-value="onRarityChange">
-                    <v-chip v-for="r in rarityOptions" :key="r" :value="r" size="small" filter active-class="an-chip--on">{{ rarityLabel(r) }}</v-chip>
+                  <v-chip-group v-model="rarityFilter" multiple column class="an-cats" @update:model-value="onRarityChange" selected-class="an-chip--on">
+                    <v-chip v-for="r in rarityOptions" :key="r" :value="r" size="small" filter>{{ rarityLabel(r) }}</v-chip>
                   </v-chip-group>
                 </div>
                 <div class="an-toggles">
@@ -145,20 +145,20 @@
             <div class="an-filter-facets">
               <div class="an-filter-facet">
                 <span class="an-filter-facet__label">{{ t('endo.filters.maxRank') }}</span>
-                <v-chip-group v-model="flipCat" mandatory column class="an-cats" :aria-label="t('endo.filters.maxRank')" @update:model-value="onFlipCatChange">
-                  <v-chip v-for="c in flipCatOptions" :key="c" :value="c" size="small" active-class="an-chip--on">{{ flipCatLabel(c) }}</v-chip>
+                <v-chip-group v-model="flipCat" mandatory column class="an-cats" role="group" :aria-label="t('endo.filters.maxRank')" @update:model-value="onFlipCatChange" selected-class="an-chip--on">
+                  <v-chip v-for="c in flipCatOptions" :key="c" :value="c" size="small">{{ flipCatLabel(c) }}</v-chip>
                 </v-chip-group>
               </div>
               <div class="an-filter-facet">
                 <span class="an-filter-facet__label">{{ t('endo.filters.modType') }}</span>
-                <v-chip-group v-model="modTypeFilter" multiple column class="an-cats" :aria-label="t('endo.filters.modType')" @update:model-value="onModTypeChange">
-                  <v-chip v-for="type in modTypeOptions" :key="type" :value="type" size="small" filter active-class="an-chip--on">{{ modTypeLabel(type) }}</v-chip>
+                <v-chip-group v-model="modTypeFilter" multiple column class="an-cats" role="group" :aria-label="t('endo.filters.modType')" @update:model-value="onModTypeChange" selected-class="an-chip--on">
+                  <v-chip v-for="type in modTypeOptions" :key="type" :value="type" size="small" filter>{{ modTypeLabel(type) }}</v-chip>
                 </v-chip-group>
               </div>
               <div class="an-filter-facet">
                 <span class="an-filter-facet__label">{{ t('endo.filters.syndicate') }}</span>
-                <v-chip-group v-model="syndicateFilter" multiple column class="an-cats" :aria-label="t('endo.filters.syndicate')" @update:model-value="onSyndicateChange">
-                  <v-chip v-for="syndicate in syndicateOptions" :key="syndicate" :value="syndicate" size="small" filter active-class="an-chip--on">{{ syndicate }}</v-chip>
+                <v-chip-group v-model="syndicateFilter" multiple column class="an-cats" role="group" :aria-label="t('endo.filters.syndicate')" @update:model-value="onSyndicateChange" selected-class="an-chip--on">
+                  <v-chip v-for="syndicate in syndicateOptions" :key="syndicate" :value="syndicate" size="small" filter>{{ syndicate }}</v-chip>
                 </v-chip-group>
               </div>
             </div>
@@ -183,14 +183,14 @@
                   <th class="sortable" :class="thCls('endo', 'flip')" @click="sortFlip('endo')">{{ t('endo.table.endo') }} <span class="sort-ind">{{ arrow('endo', flipSortBy, flipSortDir) }}</span></th>
                   <th class="sortable" :class="thCls('eff', 'flip')" @click="sortFlip('eff')">{{ t('endo.table.platPer1k') }} <span class="sort-ind">{{ arrow('eff', flipSortBy, flipSortDir) }}</span></th>
                   <th class="sortable" :class="thCls('volume', 'flip')" @click="sortFlip('volume')">{{ t('endo.table.demand') }} <span class="sort-ind">{{ arrow('volume', flipSortBy, flipSortDir) }}</span></th>
-                  <th class="col-act"></th>
+                  <td class="col-act"></td>
                 </tr>
               </thead>
               <tbody>
                 <tr v-for="row in flipPaged" :key="row.url_name" :class="{ 'is-top': row.url_name === topFlipUrl }">
                   <td class="col-name">
                     <a class="an-name" :href="mkt(row.url_name)" target="_blank" rel="noopener" @click="trackMarket(row.item_name, 'table')">
-                      <img class="an-thumb" :src="itemThumb({ urlName: row.url_name, itemName: row.item_name, thumb: row.thumb })" :alt="localItemName(row)" loading="lazy" @error="onImgError" />
+                      <img class="an-thumb" :src="itemThumb({ urlName: row.url_name, itemName: row.item_name, thumb: row.thumb })" alt="" loading="lazy" @error="onImgError" />
                       <span>
                         {{ localItemName(row) }}
                         <span v-if="row.url_name === topFlipUrl" class="an-badge">{{ t('endo.row.top') }}</span>
@@ -245,7 +245,7 @@
           <div v-else class="an-cards">
             <div v-for="row in flipPaged" :key="row.url_name" class="an-card" :class="{ 'is-top': row.url_name === topFlipUrl }">
               <a class="an-card__head" :href="mkt(row.url_name)" target="_blank" rel="noopener" @click="trackMarket(row.item_name, 'card')">
-                <img class="an-thumb" :src="itemThumb({ urlName: row.url_name, itemName: row.item_name, thumb: row.thumb })" :alt="localItemName(row)" loading="lazy" @error="onImgError" />
+                <img class="an-thumb" :src="itemThumb({ urlName: row.url_name, itemName: row.item_name, thumb: row.thumb })" alt="" loading="lazy" @error="onImgError" />
                 <div class="an-card__title">
                   <div class="an-card__name">{{ localItemName(row) }}<span v-if="row.url_name === topFlipUrl" class="an-badge">{{ t('endo.row.top') }}</span></div>
                   <small class="an-sub">{{ t('endo.row.modSub', { rarity: rarityLabel(row.eval.rarity), max: row.eval.maxRank, endo: fmtEndo(row.eval.endoToMax) }) }}</small>
@@ -313,16 +313,16 @@
 
           <section class="an-filters">
             <div class="an-filters__row">
-              <v-text-field v-model="sourceSearch" density="compact" hide-details clearable prepend-inner-icon="mdi-magnify" :label="t('endo.sources.searchSource')" class="an-search"></v-text-field>
+              <v-text-field v-model="sourceSearch" density="compact" hide-details clearable prepend-inner-icon="mdi-magnify" :label="t('endo.sources.searchSource')" placeholder="Vallis" persistent-placeholder class="an-search"></v-text-field>
               <div class="an-sortctl">
                 <v-select v-model="srcSortBy" :items="sourceSortOptions" item-title="text" item-value="value" density="compact" hide-details :label="t('endo.filters.sortBy')" class="an-field" style="flex:1 1 190px" @update:model-value="onSrcSortSelect"></v-select>
                 <v-btn :icon="srcSortDir === 'desc' ? 'mdi-sort-descending' : 'mdi-sort-ascending'" size="small" variant="tonal" color="#d4af5a" @click="toggleSrcSortDir"></v-btn>
               </div>
-              <v-text-field v-model.number="minEpp" type="number" min="0" density="compact" hide-details clearable :label="t('endo.sources.minEpp')" class="an-field" style="flex:0 1 150px"></v-text-field>
-              <v-text-field v-model.number="maxCost" type="number" min="0" density="compact" hide-details clearable :label="t('endo.sources.maxCost')" class="an-field" style="flex:0 1 140px"></v-text-field>
+              <v-text-field v-model.number="minEpp" type="number" min="0" density="compact" hide-details clearable :label="t('endo.sources.minEpp')" placeholder="100" persistent-placeholder class="an-field" style="flex:0 1 150px"></v-text-field>
+              <v-text-field v-model.number="maxCost" type="number" min="0" density="compact" hide-details clearable :label="t('endo.sources.maxCost')" placeholder="20" persistent-placeholder class="an-field" style="flex:0 1 140px"></v-text-field>
             </div>
-            <v-chip-group v-model="sourceKind" mandatory column class="an-cats" @update:model-value="onSourceKindChange">
-              <v-chip v-for="c in sourceKindOptions" :key="c" :value="c" size="small" active-class="an-chip--on">{{ srcKindLabel(c) }}</v-chip>
+            <v-chip-group v-model="sourceKind" mandatory column class="an-cats" @update:model-value="onSourceKindChange" selected-class="an-chip--on">
+              <v-chip v-for="c in sourceKindOptions" :key="c" :value="c" size="small">{{ srcKindLabel(c) }}</v-chip>
             </v-chip-group>
             <div class="an-count">{{ t('endo.sources.count', { n: sourceFiltered.length }, sourceFiltered.length) }}</div>
           </section>
@@ -339,7 +339,7 @@
                   <th class="grp-b sortable" :class="thCls('cost', 'src')" @click="sortSrc('cost')">{{ t('endo.table.cost') }} <span class="sort-ind">{{ arrow('cost', srcSortBy, srcSortDir) }}</span></th>
                   <th class="sortable" :class="thCls('rate', 'src')" @click="sortSrc('rate')">{{ t('endo.table.endoPerPlat') }} <span class="sort-ind">{{ arrow('rate', srcSortBy, srcSortDir) }}</span></th>
                   <th class="sortable" :class="thCls('volume', 'src')" @click="sortSrc('volume')">{{ t('endo.table.vol') }} <span class="sort-ind">{{ arrow('volume', srcSortBy, srcSortDir) }}</span></th>
-                  <th class="col-act"></th>
+                  <td class="col-act"></td>
                 </tr>
               </thead>
               <tbody>
@@ -1239,7 +1239,7 @@ onMounted(() => {
   align-items: center;
   justify-content: space-between;
   gap: 10px 16px;
-  margin: 4px 0 14px;
+  margin: 4px 30px 18px;
 }
 .an-dir__right {
   display: flex;
@@ -1376,7 +1376,7 @@ onMounted(() => {
   display: inline-flex;
   align-items: center;
   gap: 3px;
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   color: #4fb3bf;
   letter-spacing: 0.02em;
   white-space: nowrap;
@@ -1395,7 +1395,7 @@ onMounted(() => {
   color: #e0a35a !important;
 }
 .an-set__help {
-  font-size: 0.66rem;
+  font-size: 0.75rem;
   line-height: 1.35;
   color: #8f95ab;
   max-width: 300px;
@@ -1450,10 +1450,10 @@ onMounted(() => {
   column-gap: 18px;
 }
 .an-filter-facet__label {
-  padding-top: 7px;
+  padding-top: 9px;
   color: #b4b9ca;
   font-family: var(--font-hud);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.04em;
 }
@@ -1481,7 +1481,7 @@ onMounted(() => {
   background: rgba(255, 255, 255, 0.02);
 }
 .an-adv__section {
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -1504,7 +1504,7 @@ onMounted(() => {
   gap: 5px;
 }
 .an-set__lbl {
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.02em;
   color: #9aa0b4;
@@ -1559,7 +1559,7 @@ onMounted(() => {
   margin: 0;
 }
 .an-adv__lbl {
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   color: #9aa0b4;
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -1568,7 +1568,7 @@ onMounted(() => {
 .an-kind {
   display: inline-block;
   flex: none;
-  font-size: 0.6rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -1593,7 +1593,7 @@ onMounted(() => {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.02em;
   white-space: nowrap;

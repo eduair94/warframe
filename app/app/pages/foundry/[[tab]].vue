@@ -199,6 +199,8 @@
                   density="compact"
                   hide-details
                   :label="t('foundry.counters.' + c.key)"
+                  placeholder="0"
+                  persistent-placeholder
                   class="fo-num"
                   @update:model-value="onCounterInput(c.key, $event)"
                   @blur="flushCounters"
@@ -244,6 +246,8 @@
                 clearable
                 prepend-inner-icon="mdi-magnify"
                 :label="t('foundry.res.search')"
+                placeholder="Orokin Cell"
+                persistent-placeholder
                 class="an-search"
               ></v-text-field>
               <v-select
@@ -296,7 +300,7 @@
                 <tr v-for="row in resourceRows" :key="row.uniqueKey">
                   <td class="col-name">
                     <span class="an-name">
-                      <img class="an-thumb" :src="row.img" :alt="row.name" loading="lazy" @error="onImgError" />
+                      <img class="an-thumb" :src="row.img" alt="" loading="lazy" @error="onImgError" />
                       <span>{{ row.name }}</span>
                     </span>
                   </td>
@@ -309,6 +313,8 @@
                       density="compact"
                       hide-details
                       :aria-label="t('foundry.res.col.have')"
+                      placeholder="0"
+                      persistent-placeholder
                       class="fo-num fo-num--tight"
                       @update:model-value="onHaveInput(row.uniqueKey, $event)"
                       @blur="flushHave"
@@ -329,7 +335,7 @@
           <div v-else class="an-cards">
             <div v-for="row in resourceRows" :key="row.uniqueKey" class="an-card">
               <div class="an-card__head">
-                <img class="an-thumb" :src="row.img" :alt="row.name" loading="lazy" @error="onImgError" />
+                <img class="an-thumb" :src="row.img" alt="" loading="lazy" @error="onImgError" />
                 <div class="an-card__title">
                   <div class="an-card__name">{{ row.name }}</div>
                   <small class="an-sub">{{ t('foundry.res.col.needed') }} {{ fmtInt(row.needed) }}</small>
@@ -353,6 +359,8 @@
                     density="compact"
                     hide-details
                     :aria-label="t('foundry.res.col.have')"
+                    placeholder="0"
+                    persistent-placeholder
                     class="fo-num"
                     @update:model-value="onHaveInput(row.uniqueKey, $event)"
                     @blur="flushHave"
@@ -374,6 +382,8 @@
                 clearable
                 prepend-inner-icon="mdi-magnify"
                 :label="t('foundry.filters.search')"
+                placeholder="Ash Prime"
+                persistent-placeholder
                 class="an-search"
               ></v-text-field>
               <v-select
@@ -437,6 +447,8 @@
                 density="compact"
                 hide-details
                 :label="t('foundry.bulk.label')"
+                placeholder="8"
+                persistent-placeholder
                 class="fo-num fo-bulk__num"
               ></v-text-field>
               <button type="button" class="fo-btn fo-btn--gold" :aria-label="t('foundry.bulk.apply')" @click="applyBulk">
@@ -1197,7 +1209,7 @@ onMounted(() => {
 }
 .fo-sync a {
   color: var(--energy);
-  text-decoration: none;
+  text-underline-offset: 3px;
   white-space: nowrap;
 }
 .fo-sync a:hover {
@@ -1246,7 +1258,7 @@ onMounted(() => {
   font-weight: 700;
 }
 .fo-tab__n {
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   opacity: 0.7;
   font-variant-numeric: tabular-nums;
 }
@@ -1291,7 +1303,7 @@ onMounted(() => {
 }
 .fo-help a {
   color: var(--energy);
-  text-decoration: none;
+  text-underline-offset: 3px;
   white-space: nowrap;
 }
 .fo-help a:hover {
@@ -1377,7 +1389,7 @@ onMounted(() => {
   font-family: var(--font-hud);
   text-transform: uppercase;
   letter-spacing: 0.12em;
-  font-size: 0.66rem;
+  font-size: 0.75rem;
   color: var(--ink-dim);
   margin-top: 7px;
 }
@@ -1398,7 +1410,7 @@ onMounted(() => {
 }
 .fo-counter__pts {
   font-family: var(--font-hud);
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--ink-dim);
@@ -1534,7 +1546,7 @@ onMounted(() => {
   border-color: rgba(53, 214, 208, 0.34);
 }
 .fo-card.is-hidden {
-  opacity: 0.48;
+  opacity: 0.75;
 }
 .fo-card__head {
   display: flex;
@@ -1592,7 +1604,7 @@ onMounted(() => {
 }
 .fo-link {
   font-family: var(--font-hud);
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--energy);
@@ -1662,7 +1674,7 @@ onMounted(() => {
 }
 .fo-comps--none {
   font-family: var(--font-hud);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   color: var(--ink-dim);
   font-style: italic;
 }
@@ -1673,7 +1685,7 @@ onMounted(() => {
   max-width: 100%;
   padding: 4px 9px;
   font-family: var(--font-hud);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   letter-spacing: 0.04em;
   color: #dbe0ef;
   background-color: rgba(255, 255, 255, 0.03);
@@ -1770,7 +1782,7 @@ onMounted(() => {
   font-family: var(--font-hud);
   text-transform: uppercase;
   letter-spacing: 0.2em;
-  font-size: 0.62rem;
+  font-size: 0.75rem;
   color: var(--ink-dim);
 }
 .fo-dlg__title {
@@ -1834,7 +1846,7 @@ onMounted(() => {
   }
   .fo-tab {
     padding: 6px 10px;
-    font-size: 0.7rem;
+    font-size: 0.75rem;
     letter-spacing: 0.06em;
   }
   .fo-grid {

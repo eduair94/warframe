@@ -47,6 +47,8 @@
           hide-details
           :disabled="auth.busy"
           :label="t('auth.emailLabel')"
+          placeholder="tenno@example.com"
+          persistent-placeholder
           prepend-inner-icon="mdi-email-outline"
         ></v-text-field>
         <button class="auth__primary" type="submit" :disabled="auth.busy || !email">
@@ -202,11 +204,11 @@ async function onMagic() {
   align-items: center;
   gap: 12px;
   margin: 20px 0 16px;
-  color: #6f7593;
+  color: var(--ink-dim);
   font-family: 'Rajdhani', sans-serif;
   text-transform: uppercase;
   letter-spacing: 0.2em;
-  font-size: 0.66rem;
+  font-size: 0.75rem;
 }
 .auth__or::before,
 .auth__or::after {

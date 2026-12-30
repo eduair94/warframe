@@ -61,16 +61,16 @@
 
         <section class="an-filters">
           <div class="an-filters__row">
-            <v-text-field v-model="search" density="compact" hide-details clearable prepend-inner-icon="mdi-magnify" :label="t('vaultedWorth.filters.search')" class="an-search"></v-text-field>
+            <v-text-field v-model="search" density="compact" hide-details clearable prepend-inner-icon="mdi-magnify" :label="t('vaultedWorth.filters.search')" placeholder="Ash Prime Set" persistent-placeholder class="an-search"></v-text-field>
             <div class="an-refine">
               <div class="an-refine__lbl">{{ t('vaultedWorth.filters.verdict') }}</div>
-              <v-chip-group v-model="verdictFilter" mandatory class="an-cats" @update:model-value="onVerdictChange">
-                <v-chip v-for="vk in verdictFilters" :key="vk" :value="vk" size="small" active-class="an-chip--on">{{ t('vaultedWorth.verdictFilters.' + vk) }}</v-chip>
+              <v-chip-group v-model="verdictFilter" mandatory class="an-cats" @update:model-value="onVerdictChange" selected-class="an-chip--on">
+                <v-chip v-for="vk in verdictFilters" :key="vk" :value="vk" size="small">{{ t('vaultedWorth.verdictFilters.' + vk) }}</v-chip>
               </v-chip-group>
             </div>
           </div>
-          <v-chip-group v-model="category" mandatory column class="an-cats" @update:model-value="onCategoryChange">
-            <v-chip v-for="c in categoryOptions" :key="c" :value="c" size="small" active-class="an-chip--on">{{ t('vaultedWorth.categories.' + c) }}</v-chip>
+          <v-chip-group v-model="category" mandatory column class="an-cats" @update:model-value="onCategoryChange" selected-class="an-chip--on">
+            <v-chip v-for="c in categoryOptions" :key="c" :value="c" size="small">{{ t('vaultedWorth.categories.' + c) }}</v-chip>
           </v-chip-group>
           <div class="an-count">{{ t('vaultedWorth.filters.count', { n: filtered.length }, filtered.length) }}</div>
         </section>
@@ -100,7 +100,7 @@
               <tr v-for="(row, i) in paged" :key="row.url_name" :class="{ 'is-top': row.url_name === topBuyUrl }">
                 <td class="col-name">
                   <a class="an-name" :href="mkt(row.url_name)" target="_blank" rel="noopener" @click="onMarketOpen(row, 'row', i)">
-                    <img class="an-thumb" :src="assetUrl(row.thumb)" :alt="localItemName(row)" loading="lazy" @error="onImgError" />
+                    <img class="an-thumb" :src="assetUrl(row.thumb)" alt="" loading="lazy" @error="onImgError" />
                     <span>
                       {{ localItemName(row) }}
                       <small class="an-sub vw-reason">{{ t('vaultedWorth.reason.' + row._verdict) }}</small>
@@ -122,7 +122,7 @@
         <div v-else class="an-cards">
           <a v-for="(row, i) in paged" :key="row.url_name" class="an-card" :class="{ 'is-top': row.url_name === topBuyUrl }" :href="mkt(row.url_name)" target="_blank" rel="noopener" @click="onMarketOpen(row, 'mobile_card', i)">
             <div class="an-card__head">
-              <img class="an-thumb" :src="assetUrl(row.thumb)" :alt="localItemName(row)" loading="lazy" @error="onImgError" />
+              <img class="an-thumb" :src="assetUrl(row.thumb)" alt="" loading="lazy" @error="onImgError" />
               <div class="an-card__title">
                 <div class="an-card__name">{{ localItemName(row) }}</div>
                 <small class="an-sub">{{ t('vaultedWorth.card.sub', { price: fmtPlat(priceOf(row)), vol: fmtPlat(row.volume) }) }}</small>
@@ -466,13 +466,11 @@ onMounted(() => finishLoading())
 </script>
 
 <style scoped>
-.an-refine { flex: 0 0 auto; }
-.an-refine__lbl { font-size: 0.72rem; color: #9aa0b4; margin-bottom: 4px; }
 .an-hero__deal-plat.is-up { color: #4caf7d; }
 .an-stat__num.is-bad { color: #e57373; }
 .an-spark { display: inline-flex; align-items: center; vertical-align: middle; }
 .an-spark--wide :deep(svg) { width: 100%; height: 34px; }
-.vw-reason { display: block; color: #9aa0b4; font-size: 0.74rem; line-height: 1.35; margin-top: 2px; }
+.vw-reason { display: block; color: #9aa0b4; font-size: 0.75rem; line-height: 1.35; margin-top: 2px; }
 .vw-reason--card { margin: 2px 0 8px; font-size: 0.82rem; }
 
 /* Verdict pills reuse the shared .pill base from analytics.css (min-width,

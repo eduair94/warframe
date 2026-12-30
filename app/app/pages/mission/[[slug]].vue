@@ -59,7 +59,7 @@
             <div v-if="rot.rotation" class="ms-rot__lbl">{{ t('mission.rotation', { r: rot.rotation }) }}</div>
             <ul class="ms-list">
               <li v-for="(rw, wi) in rot.rewards" :key="'rw' + wi" class="ms-row">
-                <img class="an-thumb" :src="itemThumb({ itemName: rw.itemName, thumb: rw.thumb, urlName: rw.url_name })" :alt="rw.itemName" @error="onImgError" />
+                <img class="an-thumb" :src="itemThumb({ itemName: rw.itemName, thumb: rw.thumb, urlName: rw.url_name })" alt="" @error="onImgError" />
                 <button class="ms-row__name" type="button" @click="openDrops(rw)">{{ localName('items', rw.url_name, rw.itemName) }}</button>
                 <span class="ms-row__chance"><i class="ms-dot" :style="{ background: rarityColor(rw.rarity) }"></i>{{ fmtChance(rw.chance) }}%</span>
                 <span class="ms-row__plat">{{ rw.tradeable ? fmtPlat(rw.price) + 'p' : '—' }}</span>

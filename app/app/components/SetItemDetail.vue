@@ -143,8 +143,8 @@ const trendLabel = computed(() => {
   font-family: var(--font-hud, 'Rajdhani', sans-serif);
   text-transform: uppercase;
   letter-spacing: 0.16em;
-  font-size: 0.62rem;
-  color: var(--ink-dim, #868ca6);
+  font-size: 0.75rem;
+  color: var(--ink-dim, #9ba1b9);
   margin-bottom: 7px;
 }
 .sid__cols {
@@ -168,14 +168,14 @@ const trendLabel = computed(() => {
   border: 1px solid rgba(255, 255, 255, 0.06);
 }
 .sid__basis.is-off {
-  opacity: 0.45;
+  opacity: 0.75;
 }
 .sid__basis-lbl {
   font-family: var(--font-hud, 'Rajdhani', sans-serif);
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  font-size: 0.6rem;
-  color: var(--ink-dim, #868ca6);
+  font-size: 0.75rem;
+  color: var(--ink-dim, #9ba1b9);
 }
 .sid__basis-val {
   font-variant-numeric: tabular-nums;
@@ -184,8 +184,8 @@ const trendLabel = computed(() => {
   color: var(--ink, #eef1f8);
 }
 .sid__basis-sub {
-  font-size: 0.64rem;
-  color: var(--ink-dim, #868ca6);
+  font-size: 0.75rem;
+  color: var(--ink-dim, #9ba1b9);
 }
 
 /* Key/value blocks */
@@ -199,7 +199,7 @@ const trendLabel = computed(() => {
   justify-content: space-between;
   gap: 12px;
   font-size: 0.82rem;
-  color: var(--ink-dim, #868ca6);
+  color: var(--ink-dim, #9ba1b9);
 }
 .sid__row b {
   color: var(--ink, #eef1f8);
@@ -208,7 +208,7 @@ const trendLabel = computed(() => {
 .sid__none {
   margin: 0;
   font-size: 0.8rem;
-  color: var(--ink-dim, #868ca6);
+  color: var(--ink-dim, #9ba1b9);
   font-style: italic;
 }
 
@@ -222,8 +222,8 @@ const trendLabel = computed(() => {
   font-family: var(--font-hud, 'Rajdhani', sans-serif);
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  font-size: 0.6rem;
-  color: var(--ink-dim, #868ca6);
+  font-size: 0.75rem;
+  color: var(--ink-dim, #9ba1b9);
   margin-bottom: 3px;
 }
 .sid__lvl {
@@ -235,7 +235,7 @@ const trendLabel = computed(() => {
   color: var(--ink, #eef1f8);
 }
 .sid__lvl span {
-  color: var(--ink-dim, #868ca6);
+  color: var(--ink-dim, #9ba1b9);
 }
 
 /* History */
@@ -252,8 +252,8 @@ const trendLabel = computed(() => {
   font-size: 0.86rem;
 }
 .sid__histmeta small {
-  font-size: 0.64rem;
-  color: var(--ink-dim, #868ca6);
+  font-size: 0.75rem;
+  color: var(--ink-dim, #9ba1b9);
 }
 .up {
   color: var(--energy, #35d6d0);
@@ -262,6 +262,6 @@ const trendLabel = computed(() => {
   color: var(--rose, #d98a8a);
 }
 .flat {
-  color: var(--ink-dim, #868ca6);
+  color: var(--ink-dim, #9ba1b9);
 }
 </style>

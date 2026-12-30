@@ -55,6 +55,6 @@ export default defineComponent({
 .last-transaction-cell {
   cursor: pointer;
   text-decoration: underline;
-  color: #1976d2;
+  color: #e7cf95;
 }
 </style>

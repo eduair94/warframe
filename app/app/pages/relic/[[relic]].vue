@@ -19,6 +19,8 @@
             :filter-keys="ITEM_FILTER_KEYS"
             item-value="url_name"
             :label="t('relicsValue.filters.search')"
+            placeholder="Lith C7"
+            persistent-placeholder
             density="compact"
             hide-details
             variant="outlined"
@@ -637,7 +639,7 @@ onMounted(() => {
   font-family: var(--font-hud);
   text-transform: uppercase;
   letter-spacing: 0.22em;
-  font-size: 0.66rem;
+  font-size: 0.75rem;
   color: var(--ink-dim);
   display: flex;
   align-items: center;
@@ -672,7 +674,7 @@ onMounted(() => {
   font-family: var(--font-hud);
   text-transform: uppercase;
   letter-spacing: 0.14em;
-  font-size: 0.64rem;
+  font-size: 0.75rem;
   color: var(--ink-dim);
 }
 
@@ -716,7 +718,7 @@ onMounted(() => {
   font-family: var(--font-hud);
   text-transform: uppercase;
   letter-spacing: 0.32em;
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   color: var(--orokin);
   font-weight: 600;
   display: flex;
@@ -754,7 +756,7 @@ onMounted(() => {
 }
 .rl-badge {
   font-family: var(--font-hud);
-  font-size: 0.62rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -819,7 +821,7 @@ onMounted(() => {
   font-family: var(--font-hud);
   text-transform: uppercase;
   letter-spacing: 0.16em;
-  font-size: 0.62rem;
+  font-size: 0.75rem;
   color: var(--ink-dim);
 }
 .rl-verdict__call {
@@ -866,7 +868,7 @@ onMounted(() => {
   font-family: var(--font-hud);
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  font-size: 0.66rem;
+  font-size: 0.75rem;
   color: var(--ink-dim);
   display: flex;
   align-items: center;
@@ -890,7 +892,7 @@ onMounted(() => {
 }
 .rl-pan__tag {
   font-family: var(--font-hud);
-  font-size: 0.56rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -923,8 +925,8 @@ onMounted(() => {
   margin-left: 2px;
 }
 .rl-pan__note {
-  font-size: 0.72rem;
-  color: var(--ink-faint, #626884);
+  font-size: 0.75rem;
+  color: var(--ink-dim);
   margin-top: 6px;
   line-height: 1.4;
 }
@@ -993,8 +995,8 @@ onMounted(() => {
   transform: rotate(45deg);
 }
 .rl-sec__hint {
-  font-size: 0.74rem;
-  color: var(--ink-faint, #626884);
+  font-size: 0.75rem;
+  color: var(--ink-dim);
 }
 
 /* Odds & payout */
@@ -1003,7 +1005,7 @@ onMounted(() => {
   gap: 8px 18px;
   flex-wrap: wrap;
   align-items: center;
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   color: var(--ink-dim);
   padding: 14px 0 12px;
   border-bottom: 1px solid var(--line);
@@ -1021,7 +1023,7 @@ onMounted(() => {
   transform: rotate(45deg);
 }
 .rl-lg--muted {
-  color: var(--ink-faint, #626884);
+  color: var(--ink-dim);
   letter-spacing: 0.04em;
 }
 .rl-drops {
@@ -1108,7 +1110,7 @@ onMounted(() => {
   align-items: center;
   gap: 8px;
   margin-top: 3px;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   color: var(--ink-dim);
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -1126,7 +1128,7 @@ onMounted(() => {
   color: #c08457;
 }
 .rl-vtag {
-  font-size: 0.56rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -1155,12 +1157,12 @@ onMounted(() => {
   color: #e7cf95;
 }
 .rl-big span {
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   color: var(--ink-dim);
 }
 .rl-alt {
-  font-size: 0.62rem;
-  color: var(--ink-faint, #626884);
+  font-size: 0.75rem;
+  color: var(--ink-dim);
   text-transform: uppercase;
   letter-spacing: 0.05em;
   font-variant-numeric: tabular-nums;
@@ -1192,8 +1194,8 @@ onMounted(() => {
   display: flex;
   justify-content: space-between;
   margin-top: 5px;
-  font-size: 0.66rem;
-  color: var(--ink-faint, #626884);
+  font-size: 0.75rem;
+  color: var(--ink-dim);
   text-transform: uppercase;
   letter-spacing: 0.05em;
 }
@@ -1212,8 +1214,8 @@ onMounted(() => {
   font-variant-numeric: tabular-nums;
 }
 .rl-v {
-  font-size: 0.64rem;
-  color: var(--ink-faint, #626884);
+  font-size: 0.75rem;
+  color: var(--ink-dim);
   text-transform: uppercase;
   letter-spacing: 0.05em;
 }
@@ -1254,7 +1256,7 @@ onMounted(() => {
   font-family: var(--font-hud);
   text-transform: uppercase;
   letter-spacing: 0.12em;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   color: var(--ink-dim);
 }
 .rl-totals {
@@ -1266,10 +1268,10 @@ onMounted(() => {
   text-align: right;
 }
 .rl-t__lbl {
-  font-size: 0.62rem;
+  font-size: 0.75rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: var(--ink-faint, #626884);
+  color: var(--ink-dim);
 }
 .rl-t__num {
   font-family: var(--font-display);
@@ -1298,7 +1300,7 @@ onMounted(() => {
   font-family: var(--font-hud);
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  font-size: 0.62rem;
+  font-size: 0.75rem;
   color: var(--ink-dim);
 }
 .rl-cell__v {
@@ -1313,12 +1315,12 @@ onMounted(() => {
   color: var(--gold-ink);
 }
 .rl-cell__v small {
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   color: var(--ink-dim);
 }
 .rl-cell__sub {
-  font-size: 0.62rem;
-  color: var(--ink-faint, #626884);
+  font-size: 0.75rem;
+  color: var(--ink-dim);
   margin-top: 2px;
 }
 .rl-cell__sub.is-warn {
@@ -1365,7 +1367,7 @@ onMounted(() => {
 }
 .rl-ref__arw {
   margin-left: 2px;
-  color: var(--ink-faint, #626884);
+  color: var(--ink-dim);
   font-size: 0.8rem;
 }
 

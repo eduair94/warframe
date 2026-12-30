@@ -449,7 +449,7 @@ watch(
   font-family: 'Rajdhani', sans-serif;
   text-transform: uppercase;
   letter-spacing: 0.2em;
-  font-size: 0.64rem;
+  font-size: 0.75rem;
   color: #8f95ab;
 }
 .dld__title {
@@ -487,7 +487,7 @@ watch(
 .dld__mstat { display: flex; flex-direction: column; min-width: 0; }
 .dld__mlbl {
   font-family: 'Rajdhani', sans-serif; text-transform: uppercase;
-  letter-spacing: 0.1em; font-size: 0.6rem; color: #8f95ab;
+  letter-spacing: 0.1em; font-size: 0.75rem; color: #8f95ab;
 }
 .dld__mval { font-variant-numeric: tabular-nums; color: #eef1f8; font-size: 0.98rem; font-weight: 600; }
 .dld__mval.is-thin { color: #e0a3a3; }
@@ -496,19 +496,19 @@ watch(
 }
 .dld__flag {
   font-family: 'Rajdhani', sans-serif; text-transform: uppercase; letter-spacing: 0.06em;
-  font-size: 0.68rem; color: #c8a85c;
+  font-size: 0.75rem; color: #c8a85c;
 }
 .dld__flag.is-warn { color: #e0a3a3; }
-.dld__last { font-size: 0.74rem; color: #8f95ab; }
+.dld__last { font-size: 0.75rem; color: #8f95ab; }
 .dld__tags { display: inline-flex; flex-wrap: wrap; gap: 5px; }
 .dld__tag {
-  font-family: 'Rajdhani', sans-serif; font-size: 0.66rem; color: #b6bcd0;
+  font-family: 'Rajdhani', sans-serif; font-size: 0.75rem; color: #b6bcd0;
   border: 1px solid rgba(255,255,255,0.12); padding: 1px 6px; border-radius: 2px; text-transform: uppercase; letter-spacing: 0.04em;
 }
 .dld__wm {
   margin-left: auto;
   font-family: 'Rajdhani', sans-serif; text-transform: uppercase; letter-spacing: 0.08em;
-  font-size: 0.74rem; color: #35d6d0; text-decoration: none; white-space: nowrap;
+  font-size: 0.75rem; color: #35d6d0; text-decoration: none; white-space: nowrap;
 }
 .dld__wm:hover { color: #7ff0eb; text-decoration: underline; }
 .dld__market--none {
@@ -554,7 +554,7 @@ watch(
 }
 .dld__sec-count {
   font-family: 'Rajdhani', sans-serif;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   color: #8f95ab;
   border: 1px solid rgba(255,255,255,0.12);
   padding: 0 7px;
@@ -579,7 +579,7 @@ watch(
 .dld__rot {
   font-family: 'Rajdhani', sans-serif;
   font-weight: 700;
-  font-size: 0.74rem;
+  font-size: 0.75rem;
   width: 20px; height: 20px;
   display: grid; place-items: center;
   border-radius: 2px;
@@ -636,7 +636,7 @@ watch(
   text-align: center;
 }
 .dld__refcell.is-radiant { border-color: rgba(200, 168, 92, 0.4); background: rgba(200, 168, 92, 0.08); }
-.dld__reflbl { font-size: 0.62rem; letter-spacing: 0.04em; text-transform: uppercase; color: #8a93ab; }
+.dld__reflbl { font-size: 0.75rem; letter-spacing: 0.04em; text-transform: uppercase; color: #8a93ab; }
 .dld__refval { font-size: 0.9rem; font-weight: 700; color: #e8edf6; }
 .dld__farm { margin-top: 9px; }
 .dld__farm-lbl {
@@ -644,7 +644,7 @@ watch(
   font-family: 'Rajdhani', sans-serif;
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  font-size: 0.66rem;
+  font-size: 0.75rem;
   color: #8f95ab;
   margin-bottom: 5px;
 }
@@ -660,7 +660,7 @@ watch(
   font-size: 0.86rem;
   line-height: 1.25;
 }
-.dld__chip small { color: #7f95a2; font-size: 0.68rem; }
+.dld__chip small { color: #7f95a2; font-size: 0.75rem; }
 .dld__chip--more { justify-content: center; color: #8f95ab; background: transparent; border-color: rgba(255,255,255,0.12); }
 
 .dld__foot {

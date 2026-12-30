@@ -91,7 +91,7 @@ function round(n: number): number {
   opacity: 0.85;
 }
 .mvb__conf {
-  font-size: 9px;
+  font-size: 0.75rem;
 }
 .mvb__tip {
   font-size: 12px;

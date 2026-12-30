@@ -22,7 +22,7 @@ export default defineNuxtPlugin((nuxtApp) => {
   let safety: ReturnType<typeof setTimeout> | null = null
   let hideTimer: ReturnType<typeof setTimeout> | null = null
 
-  nuxtApp.hook('page:start', () => {
+  const start = () => {
     if (hideTimer) {
       clearTimeout(hideTimer)
       hideTimer = null
@@ -32,7 +32,7 @@ export default defineNuxtPlugin((nuxtApp) => {
     // Never let the overlay get stuck if a page never hides it.
     if (safety) clearTimeout(safety)
     safety = setTimeout(hide, 15000)
-  })
+  }
 
   const finish = () => {
     if (safety) {
@@ -48,5 +48,16 @@ export default defineNuxtPlugin((nuxtApp) => {
     hideTimer = setTimeout(hide, Math.max(0, MIN_VISIBLE - elapsed))
   }
 
+  // `page:start` comes only once the code of the next page has arrived. On a slow
+  // phone that is seconds after the tap, with nothing on screen: people tapped again
+  // and left. Filters and in-page anchors change the address too, but not the path.
+  const router = useRouter()
+  router.beforeEach((to, from) => { if (to.path !== from.path && !nuxtApp.isHydrating) start() })
+  router.afterEach((_to, _from, failure) => { if (failure) finish() })
+  router.onError(finish)
+
+  nuxtApp.hook('page:start', start)
   nuxtApp.hook('page:finish', finish)
+  // The only signal of a page that stays mounted when its address changes (foundry tabs).
+  nuxtApp.hook('page:loading:end', finish)
 })

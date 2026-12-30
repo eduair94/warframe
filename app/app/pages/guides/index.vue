@@ -220,7 +220,7 @@ onMounted(() => finishLoading())
 .gh-card__top { display: flex; justify-content: space-between; align-items: center; }
 .gh-card__icon { color: var(--orokin) !important; font-size: 28px !important; }
 .gh-card__badge {
-  font-family: var(--font-hud); font-size: 0.6rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+  font-family: var(--font-hud); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
   color: #06201f; background: var(--energy); padding: 2px 8px;
   clip-path: polygon(5px 0, 100% 0, 100% calc(100% - 5px), calc(100% - 5px) 100%, 0 100%, 0 5px);
 }

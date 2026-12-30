@@ -25,20 +25,20 @@
           />
         </template>
 
-        <div v-if="pulse" class="live-pulse">
+        <div class="live-pulse">
           <div class="live-pulse__stats">
-            <template v-if="pulseOnline">
-              <span class="live-pulse__stat"><strong>{{ fmtVol(pulseOnline.connections) }}</strong> {{ t('live.pulse.tradersOnline') }}</span>
+            <template v-if="pulseOnline || !pulse">
+              <span class="live-pulse__stat"><strong>{{ pulseOnline ? fmtVol(pulseOnline.connections) : '—' }}</strong> {{ t('live.pulse.tradersOnline') }}</span>
               <span class="live-pulse__sep">·</span>
-              <span class="live-pulse__stat"><strong>{{ fmtVol(pulseOnline.authorizedUsers) }}</strong> {{ t('live.pulse.signedIn') }}</span>
+              <span class="live-pulse__stat"><strong>{{ pulseOnline ? fmtVol(pulseOnline.authorizedUsers) : '—' }}</strong> {{ t('live.pulse.signedIn') }}</span>
               <span class="live-pulse__sep">·</span>
             </template>
-            <span class="live-pulse__stat"><strong>{{ pulse.ordersPerMin }}</strong> {{ t('live.pulse.ordersPerMin') }}</span>
+            <span class="live-pulse__stat"><strong>{{ pulse ? pulse.ordersPerMin : '—' }}</strong> {{ t('live.pulse.ordersPerMin') }}</span>
             <span class="live-pulse__label">{{ t('live.pulse.latest') }}</span>
           </div>
           <div class="live-pulse__ticker">
             <span
-              v-for="o in pulse.recent.slice(0, 14)"
+              v-for="o in pulse?.recent.slice(0, 14) ?? []"
               :key="o.itemId + '-' + o.at"
               class="ticker-item"
               :class="o.type"
@@ -78,6 +78,8 @@
               clearable
               prepend-inner-icon="mdi-magnify"
               :label="t('live.filters.search')"
+              placeholder="Ash Prime Set"
+              persistent-placeholder
               class="an-search"
             />
             <v-text-field
@@ -87,6 +89,8 @@
               density="compact"
               hide-details
               :label="t('live.filters.minVol')"
+              placeholder="10"
+              persistent-placeholder
               class="vol-field"
             />
             <v-btn-toggle
@@ -144,7 +148,7 @@
                     <img
                       class="an-thumb"
                       :src="thumbOf(row)"
-                      :alt="localItemName(row)"
+                      alt=""
                       loading="lazy"
                     />
                     <span>{{ localItemName(row) }}</span>
@@ -174,7 +178,7 @@
             @click="openDetail(row)"
           >
             <div class="an-card__head">
-              <img class="an-thumb" :src="thumbOf(row)" :alt="localItemName(row)" loading="lazy" />
+              <img class="an-thumb" :src="thumbOf(row)" alt="" loading="lazy" />
               <div class="an-card__title">
                 <a
                   class="an-card__name"
@@ -225,7 +229,7 @@
       <v-dialog v-model="showDetail" max-width="760">
         <div v-if="detail && detailRow" class="order-book">
           <div class="ob-head">
-            <img class="an-thumb" :src="thumbOf(detailRow)" :alt="localItemName(detailRow)" />
+            <img class="an-thumb" :src="thumbOf(detailRow)" alt="" />
             <div class="ob-head__title">
               <div class="ob-head__name">{{ localItemName(detailRow) }}</div>
               <a
@@ -714,12 +718,12 @@ function finishLoading(attempt = 0) {
 }
 .an-block__lbl {
   display: block;
-  opacity: 0.6;
-  font-size: 11px;
+  opacity: 0.8;
+  font-size: 12px;
 }
 .an-ago {
   font-size: 0.8em;
-  opacity: 0.55;
+  opacity: 0.8;
   font-variant-numeric: tabular-nums;
 }
 .thin-flag {
@@ -767,8 +771,8 @@ function finishLoading(attempt = 0) {
 }
 .live-pulse__label {
   margin-left: auto;
-  font-size: 11px;
-  opacity: 0.5;
+  font-size: 12px;
+  opacity: 0.8;
   text-transform: uppercase;
   letter-spacing: 0.04em;
 }
@@ -776,6 +780,8 @@ function finishLoading(attempt = 0) {
   display: flex;
   gap: 14px;
   margin-top: 6px;
+  /* Holds the line while the first listings arrive: nothing below may move. */
+  min-height: 1.6em;
   overflow-x: hidden;
   white-space: nowrap;
   font-size: 12.5px;
@@ -791,7 +797,7 @@ function finishLoading(attempt = 0) {
   margin-left: 4px;
 }
 .ticker-tag {
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
   padding: 0 4px;
   border-radius: 3px;
@@ -842,7 +848,7 @@ function finishLoading(attempt = 0) {
   color: #e7cf95;
 }
 .ob-head__link {
-  font-size: 11px;
+  font-size: 12px;
   color: #4fb3bf;
   text-decoration: none;
 }
@@ -860,7 +866,7 @@ function finishLoading(attempt = 0) {
   display: inline-block;
   min-width: 58px;
   font-weight: 700;
-  font-size: 11px;
+  font-size: 12px;
   text-transform: uppercase;
   margin-right: 8px;
 }
@@ -871,8 +877,8 @@ function finishLoading(attempt = 0) {
   color: #d4af5a;
 }
 .ob-advice__meta {
-  font-size: 11.5px;
-  opacity: 0.6;
+  font-size: 12px;
+  opacity: 0.8;
   margin-top: 6px;
 }
 .ob-cols {
@@ -893,7 +899,7 @@ function finishLoading(attempt = 0) {
   margin-bottom: 4px;
 }
 .ob-col__title span {
-  opacity: 0.45;
+  opacity: 0.8;
   font-weight: 400;
   text-transform: none;
   letter-spacing: 0;
@@ -937,25 +943,25 @@ function finishLoading(attempt = 0) {
   white-space: nowrap;
 }
 .ob-rank {
-  font-size: 10px;
-  opacity: 0.6;
+  font-size: 12px;
+  opacity: 0.8;
 }
 .ob-qty {
-  font-size: 11px;
-  opacity: 0.55;
+  font-size: 12px;
+  opacity: 0.8;
 }
 .ob-plat {
   color: #e7cf95;
 }
 .ob-empty {
   padding: 8px 6px;
-  opacity: 0.5;
+  opacity: 0.8;
   font-size: 12px;
 }
 .ob-foot {
   margin-top: 10px;
-  font-size: 11px;
-  opacity: 0.5;
+  font-size: 12px;
+  opacity: 0.8;
 }
 @media (max-width: 600px) {
   .ob-cols {
@@ -988,7 +994,7 @@ function finishLoading(attempt = 0) {
   flex: 0 0 auto;
 }
 .mode-hint {
-  opacity: 0.6;
+  opacity: 0.8;
 }
 .ob-copy {
   margin-left: 6px;

@@ -633,9 +633,9 @@ onMounted(async () => {
   font-family: 'Rajdhani', sans-serif;
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   font-weight: 600;
-  color: #868ca6;
+  color: var(--ink-dim);
 }
 .ac-id__sync--idle,
 .ac-state--idle {
@@ -667,7 +667,7 @@ onMounted(async () => {
 }
 .ac-set__lbl {
   font-family: 'Rajdhani', sans-serif;
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.12em;
@@ -678,7 +678,7 @@ onMounted(async () => {
   font-family: 'Rajdhani', sans-serif;
   font-size: 0.78rem;
   line-height: 1.45;
-  color: #868ca6;
+  color: var(--ink-dim);
   margin-top: 6px;
 }
 .ac-minitoggle :deep(.v-btn-toggle) {
@@ -706,7 +706,7 @@ onMounted(async () => {
 /* ---- Privacy ----------------------------------------------------------- */
 .ac-privacy {
   font-family: 'Rajdhani', sans-serif;
-  color: #868ca6;
+  color: var(--ink-dim);
   font-size: 0.9rem;
   line-height: 1.6;
   margin: 0 0 10px;

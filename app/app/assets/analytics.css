@@ -29,7 +29,7 @@
   --energy-hi: #7af0ea;
   --rose: #d98a8a;
   --ink: #eef1f8;
-  --ink-dim: #868ca6;
+  --ink-dim: #9ba1b9;
   --line: rgba(255, 255, 255, 0.06);
 
   --font-display: 'Cinzel', 'Trajan Pro', 'Georgia', serif;
@@ -43,7 +43,6 @@
 .an-hero__deal,
 .an-card,
 .an-block,
-.an-cats .v-chip,
 .pill {
   --bevel: 12px;
 }
@@ -86,19 +85,22 @@
   flex-wrap: wrap;
 }
 .an-hero__text {
-  max-width: 640px;
+  max-width: 720px;
 }
 .an-eyebrow {
   font-family: var(--font-hud);
   text-transform: uppercase;
   letter-spacing: 0.34em;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   color: var(--orokin);
   font-weight: 600;
   margin-bottom: 14px;
   display: flex;
   align-items: center;
   gap: 10px;
+}
+@media (width < 600px) {
+  .an-eyebrow { letter-spacing: 0.16em; }
 }
 .an-eyebrow::before {
   content: '';
@@ -131,6 +133,28 @@
   max-width: 60ch;
 }
 
+@media (width >= 960px) {
+  /* The featured verdict stays beside the title, however long the title is. */
+  .an-hero { flex-wrap: nowrap; }
+  .an-hero__deal {
+    flex: 0 0 auto;
+    max-width: 42%;
+  }
+}
+/* A board is a table: it takes the room a wide screen has. */
+@media (width >= 1280px) {
+  .v-container:has(> .an > .an-console > .an-hero) { max-width: 1320px; }
+}
+
+/* A sentence that belongs to the whole board, between the hero and the numbers. */
+.an-note {
+  margin: 0;
+  padding: 0 30px 22px;
+  color: #b4b9ca;
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
 /* Hero "relic" card — the featured verdict, framed like an Orokin reliquary */
 .an-hero__deal {
   position: relative;
@@ -148,7 +172,7 @@
   font-family: var(--font-hud);
   text-transform: uppercase;
   letter-spacing: 0.16em;
-  font-size: 0.64rem;
+  font-size: 0.75rem;
   color: var(--ink-dim);
 }
 .an-hero__deal-plat {
@@ -240,7 +264,7 @@
 .an-stat__lbl {
   font-family: var(--font-hud);
   color: var(--ink-dim);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   text-transform: uppercase;
   letter-spacing: 0.14em;
   margin-top: 8px;
@@ -263,20 +287,52 @@
 .an-field {
   flex: 0 1 180px;
 }
-.an-cats {
-  margin: 20px 0 0;
+/* A named control of the filter bar: its label sits right on top of it. */
+.an-refine {
+  flex: 0 0 auto;
+  max-width: 100%;
 }
+.an-refine__lbl {
+  margin-bottom: 6px;
+  color: #9aa0b4;
+  font-size: 0.8rem;
+}
+.an-refine .v-btn-toggle {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.an-refine .v-btn-toggle .v-btn {
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 600;
+  color: #b6bcd0 !important;
+  background: transparent !important;
+}
+.an-refine .v-btn-toggle .v-btn.v-btn--active {
+  background: rgba(212, 175, 90, 0.9) !important;
+  color: #17131f !important;
+}
+
+.an-cats {
+  margin: 16px 0 0;
+  padding: 0;
+}
+/* Vuetify lays the chips out in this inner box, not in the group itself. */
+.an-cats .v-slide-group__content { gap: 8px; }
+.an-refine .an-cats { margin-top: 0; }
 .an-cats .v-chip {
+  height: 36px !important;
+  margin: 0 !important;
+  padding: 0 14px !important;
   background: rgba(255, 255, 255, 0.04) !important;
   color: #cdd2e4 !important;
-  border: 1px solid var(--line) !important;
-  border-radius: 0 !important;
-  clip-path: polygon(7px 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%, 0 7px);
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-radius: 6px !important;
   font-family: var(--font-hud) !important;
   font-weight: 600;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  font-size: 0.78rem !important;
+  letter-spacing: 0.02em;
+  font-size: 0.95rem !important;
   transition: background 0.15s ease, color 0.15s ease;
 }
 .an-cats .v-chip:hover {
@@ -289,6 +345,18 @@
   border-color: var(--orokin) !important;
   font-weight: 700;
 }
+@media (width < 768px) {
+  .an-cats .v-chip { height: 40px !important; }
+}
+/* Buttons and notices of the tool directory, shared by its list and its detail pages. */
+.ct-warn { font-size: 0.78rem; line-height: 1.4; padding: 7px 10px; clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px); }
+.ct-warn--rmt { background: rgba(217, 138, 138, 0.14); border: 1px solid rgba(217, 138, 138, 0.5); color: #f0d2d2; }
+.ct-warn--partial { background: rgba(200, 168, 92, 0.1); border: 1px solid var(--orokin-line); color: #ece4d0; }
+.ct-visit { flex: 1; text-align: center; font-family: var(--font-hud); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; font-size: 0.82rem; color: #17130a; background: var(--orokin); text-decoration: none; padding: 9px 14px; clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px); }
+.ct-visit:hover { background: var(--gold-ink); }
+.ct-sub { font-family: var(--font-hud); font-size: 0.82rem; color: var(--gold-ink); text-decoration: none; padding: 9px 12px; border: 1px solid var(--orokin-line); }
+.ct-sub:hover { background: rgba(200, 168, 92, 0.12); }
+
 /* Base inline pill for any background-highlighted label (tier / verified /
    safety / platform badges). Framework-level so no chip ever renders cramped:
    guarantees breathing-room padding around the text wherever .an-chip is used.
@@ -300,7 +368,7 @@
   padding: 3px 10px;
   line-height: 1.35;
   font-family: var(--font-hud);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   border-radius: 3px;
   white-space: nowrap;
 }
@@ -358,13 +426,13 @@
   font-size: 0.9rem;
   min-width: 720px;
 }
-.an-table thead th {
+.an-table thead :is(th, td) {
   font-family: var(--font-hud);
   color: var(--ink-dim);
   font-weight: 600;
   text-align: right;
   padding: 10px 12px;
-  font-size: 0.74rem;
+  font-size: 0.75rem;
   text-transform: uppercase;
   letter-spacing: 0.1em;
   white-space: nowrap;
@@ -384,8 +452,8 @@
 .an-table .grp-b {
   color: var(--orokin);
 }
-.an-table__subhead th {
-  font-size: 0.66rem;
+.an-table__subhead :is(th, td) {
+  font-size: 0.75rem;
   padding-top: 2px;
   padding-bottom: 7px;
   border-bottom: none;
@@ -480,7 +548,7 @@
   .an-table.is-cards td::before {
     content: attr(data-label);
     font-family: var(--font-hud);
-    font-size: 0.62rem;
+    font-size: 0.75rem;
     font-weight: 700;
     letter-spacing: 0.1em;
     text-transform: uppercase;
@@ -552,7 +620,7 @@
     content: attr(data-label);
     display: block;
     font-family: var(--font-hud);
-    font-size: 0.68rem;
+    font-size: 0.75rem;
     font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -608,7 +676,7 @@
   font-family: var(--font-hud);
   color: var(--ink-dim);
   font-weight: 500;
-  font-size: 0.74rem;
+  font-size: 0.75rem;
   letter-spacing: 0.03em;
   margin-top: 2px;
 }
@@ -622,7 +690,7 @@
   font-family: var(--font-hud);
   background: var(--orokin);
   color: #17130a;
-  font-size: 0.6rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.1em;
   padding: 2px 7px;
@@ -661,9 +729,8 @@
 }
 .pill b {
   font-weight: 500;
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   letter-spacing: 0.02em;
-  opacity: 0.9;
   font-variant-numeric: tabular-nums;
 }
 .pill--good {
@@ -678,7 +745,7 @@
 }
 .pill--even {
   background: rgba(255, 255, 255, 0.05);
-  /* --ink-dim (#868ca6) on the near-black pill fell below the 4.5:1 WCAG AA
+  /* --ink-dim (#9ba1b9) on the near-black pill fell below the 4.5:1 WCAG AA
      ratio for this small pill text. #aeb4c8 clears it (~7:1) while staying a
      muted "neutral verdict" grey. */
   color: #aeb4c8;
@@ -754,7 +821,7 @@
 }
 .an-block__lbl {
   font-family: var(--font-hud);
-  font-size: 0.66rem;
+  font-size: 0.75rem;
   text-transform: uppercase;
   letter-spacing: 0.12em;
   color: var(--orokin);
@@ -816,6 +883,7 @@
   .an-hero {
     padding: 26px 18px 20px;
   }
+  .an-note { padding: 0 18px 20px; }
   .an-hero__deal {
     text-align: left;
     width: 100%;

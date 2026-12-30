@@ -189,7 +189,7 @@ async function onSignOut() {
 }
 .acct__dot--off {
   background: #6f7593;
-  color: #6f7593;
+  color: var(--ink-dim);
 }
 .acct__list {
   background: #12142a !important;
@@ -220,7 +220,7 @@ async function onSignOut() {
   font-family: 'Rajdhani', sans-serif;
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  font-size: 0.66rem;
+  font-size: 0.75rem;
   color: #8f95ab;
 }
 .acct__sync--idle {

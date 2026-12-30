@@ -321,9 +321,36 @@ export abstract class BaseWarframeClient {
    * Gets all items from database, processed for frontend display
    */
   async getItemsDatabaseServer(): Promise<any[]> {
-    return this.itemService.getAllItemsForDisplay(
-      (item: any) => this.processItem(item)
+    return this.withVaultStatus(
+      await this.itemService.getAllItemsForDisplay((item: any) => this.processItem(item))
     );
+  }
+
+  /** The vault status of Prime gear, kept for ten minutes: relics and drop tables change once a day. */
+  private primeVault: { until: number; status: Promise<Map<string, boolean>> } | null = null;
+
+  private primeVaultStatus(): Promise<Map<string, boolean>> {
+    if (!this.primeVault || this.primeVault.until < Date.now()) {
+      const status = Promise.all([this.relicService.getAllRelics(), this.dropService.getDroppingRelicKeys()])
+        .then(([relics, droppingKeys]) => this.relicService.primeVaultStatus(relics, droppingKeys))
+        .catch((error) => {
+          // The lists still have to render: the status stays unknown and the next request asks again.
+          console.error('Prime vault status:', error);
+          this.primeVault = null;
+          return new Map<string, boolean>();
+        });
+      this.primeVault = { until: Date.now() + 10 * 60_000, status };
+    }
+    return this.primeVault.status;
+  }
+
+  private async withVaultStatus<T>(items: T[]): Promise<T[]> {
+    const status = await this.primeVaultStatus();
+    for (const item of items as { item_name?: string; vaulted?: boolean }[]) {
+      const vaulted = status.get(item?.item_name ?? '');
+      if (vaulted !== undefined) item.vaulted = vaulted;
+    }
+    return items;
   }
 
   /**
@@ -418,7 +445,7 @@ export abstract class BaseWarframeClient {
     items: import('./MarketAnalyticsService').IItemAnalytics[];
   }> {
     const [items, historyDocs] = await Promise.all([
-      this.itemService.getAllItems(),
+      this.itemService.getAllItems().then((all) => this.withVaultStatus(all)),
       this.dbPriceHistory.allEntries({}) as Promise<any[]>,
     ]);
     const { items: analytics, maxHistoryDays } = MarketAnalyticsService.buildAnalytics(
@@ -516,7 +543,9 @@ export abstract class BaseWarframeClient {
    * `sync_repair_sets` one-shot the deploy runs. See isIncompleteSetRoster.
    */
   async getSetFull(urlName: string): Promise<any> {
-    return this.setService.getSetFullData(urlName);
+    const full = await this.setService.getSetFullData(urlName);
+    await this.withVaultStatus([full.set, ...full.parts]);
+    return full;
   }
 
   /**

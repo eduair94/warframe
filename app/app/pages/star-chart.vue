@@ -238,6 +238,8 @@
         clearable
         prepend-inner-icon="mdi-magnify"
         :label="t('starChart.find.searchLabel')"
+        placeholder="Lith C7"
+        persistent-placeholder
         class="sc-find__input"
         @update:model-value="onFind"
       ></v-autocomplete>
@@ -730,7 +732,7 @@ function finishLoading(attempt = 0) {
   font-family: 'Rajdhani', sans-serif;
   text-transform: uppercase;
   letter-spacing: 0.22em;
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   color: #8f95ab;
   margin-bottom: 6px;
 }
@@ -772,7 +774,7 @@ function finishLoading(attempt = 0) {
   font-family: 'Rajdhani', sans-serif;
   text-transform: uppercase;
   letter-spacing: 0.16em;
-  font-size: 0.64rem;
+  font-size: 0.75rem;
   color: #8f95ab;
 }
 .sc-hero__deal-name {
@@ -883,7 +885,7 @@ function finishLoading(attempt = 0) {
   font-family: 'Rajdhani', sans-serif;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   color: #8f95ab;
   margin-top: 2px;
 }
@@ -954,7 +956,7 @@ function finishLoading(attempt = 0) {
 @keyframes sc-ring { 0%, 100% { opacity: 0.5; } 50% { opacity: 1; } }
 .sc-planet__label {
   font-family: 'Rajdhani', sans-serif;
-  font-size: 11px;
+  font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.04em;
   fill: #c3c8dc;
@@ -976,7 +978,7 @@ function finishLoading(attempt = 0) {
   flex-wrap: wrap;
   padding: 8px 10px 6px;
   font-family: 'Rajdhani', sans-serif;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   color: #8f95ab;
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -986,7 +988,7 @@ function finishLoading(attempt = 0) {
   background: linear-gradient(90deg, #5a6178, #9a8f6a, #c8a85c, #e7cf95);
   border-radius: 2px;
 }
-.sc-legend__hint { margin-left: auto; text-transform: none; letter-spacing: 0.02em; color: #767c92; }
+.sc-legend__hint { margin-left: auto; text-transform: none; letter-spacing: 0.02em; color: var(--ink-dim); }
 
 /* ---- detail panel ---- */
 .sc-panel {
@@ -1008,7 +1010,7 @@ function finishLoading(attempt = 0) {
 .sc-panel__title { font-family: 'Cinzel', serif; font-size: 1.6rem; color: #e7cf95; margin: 0; }
 .sc-panel__wiki {
   display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 4px;
-  font-family: 'Rajdhani', sans-serif; font-size: 0.72rem;
+  font-family: 'Rajdhani', sans-serif; font-size: 0.75rem;
   text-transform: uppercase; letter-spacing: 0.08em;
 }
 .sc-panel__wiki a { color: #8f95ab; text-decoration: none; }
@@ -1017,7 +1019,7 @@ function finishLoading(attempt = 0) {
 .sc-panel__wiki .sc-panel__wiki-map:hover { color: #aef6f2; }
 .sc-panel__best { text-align: right; white-space: nowrap; }
 .sc-panel__best span { font-family: 'Rajdhani', sans-serif; font-weight: 700; font-size: 1.5rem; color: #e7cf95; }
-.sc-panel__best small { display: block; font-size: 0.64rem; color: #8f95ab; text-transform: uppercase; letter-spacing: 0.1em; }
+.sc-panel__best small { display: block; font-size: 0.75rem; color: #8f95ab; text-transform: uppercase; letter-spacing: 0.1em; }
 
 .sc-nodes { list-style: none; margin: 0; padding: 6px; max-height: 620px; overflow-y: auto; }
 .sc-node { border-bottom: 1px solid rgba(255, 255, 255, 0.05); }
@@ -1033,10 +1035,10 @@ function finishLoading(attempt = 0) {
 .sc-node__name { display: block; font-weight: 600; color: #eef1f8; font-size: 0.98rem; }
 .sc-node__mode {
   font-family: 'Rajdhani', sans-serif; text-transform: uppercase;
-  letter-spacing: 0.06em; font-size: 0.72rem; color: #8f95ab;
+  letter-spacing: 0.06em; font-size: 0.75rem; color: #8f95ab;
 }
 .sc-node__val { font-family: 'Rajdhani', sans-serif; font-weight: 700; font-size: 1.08rem; white-space: nowrap; }
-.sc-node__val small { font-size: 0.66rem; color: #8f95ab; margin-left: 1px; }
+.sc-node__val small { font-size: 0.75rem; color: #8f95ab; margin-left: 1px; }
 .sc-node__val.is-gold { color: #e7cf95; }
 .sc-node__val.is-mid { color: #c8a85c; }
 .sc-node__val.is-low { color: #8f95ab; }
@@ -1053,14 +1055,14 @@ function finishLoading(attempt = 0) {
 .sc-rot { margin-bottom: 8px; }
 .sc-rot__head { display: flex; align-items: center; gap: 8px; margin: 6px 0 4px; }
 .sc-rot__badge {
-  font-family: 'Rajdhani', sans-serif; font-weight: 700; font-size: 0.72rem;
+  font-family: 'Rajdhani', sans-serif; font-weight: 700; font-size: 0.75rem;
   width: 18px; height: 18px; display: grid; place-items: center; color: #0c0d18;
 }
 .sc-rot__badge[data-rot='A'] { background: #6fae9b; }
 .sc-rot__badge[data-rot='B'] { background: #c8a85c; }
 .sc-rot__badge[data-rot='C'] { background: #cf7b57; }
 .sc-rot__badge[data-rot='D'] { background: #9a7bcf; }
-.sc-rot__val { font-family: 'Rajdhani', sans-serif; font-size: 0.74rem; color: #8f95ab; text-transform: uppercase; letter-spacing: 0.06em; }
+.sc-rot__val { font-family: 'Rajdhani', sans-serif; font-size: 0.75rem; color: #8f95ab; text-transform: uppercase; letter-spacing: 0.06em; }
 
 .sc-reward {
   display: grid;
@@ -1069,7 +1071,7 @@ function finishLoading(attempt = 0) {
   gap: 9px;
   padding: 5px 4px;
 }
-.sc-reward.is-dud { opacity: 0.5; }
+.sc-reward.is-dud { opacity: 0.75; }
 .sc-reward.is-focus {
   background: rgba(53, 214, 208, 0.1);
   box-shadow: inset 2px 0 0 #35d6d0;
@@ -1090,7 +1092,7 @@ function finishLoading(attempt = 0) {
 .sc-reward__plat { display: flex; flex-direction: column; align-items: flex-end; line-height: 1.15; white-space: nowrap; }
 .sc-reward__price { font-family: 'Rajdhani', sans-serif; font-weight: 600; color: #e7cf95; font-size: 0.9rem; }
 .sc-reward__vol {
-  font-family: 'Rajdhani', sans-serif; font-size: 0.62rem; color: #8f95ab;
+  font-family: 'Rajdhani', sans-serif; font-size: 0.75rem; color: #8f95ab;
   text-transform: uppercase; letter-spacing: 0.04em; white-space: nowrap;
 }
 .sc-reward__vol.is-thin { color: #e0a3a3; }

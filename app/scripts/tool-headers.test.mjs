@@ -42,10 +42,10 @@ function elements(node, tag) {
 }
 const text = node => node.type === 2 ? node.content : (node.children ?? []).map(text).join('')
 const fallbackTable = await loadSsrComponent(new URL('../app/components/SeoFallbackTable.vue', import.meta.url))
-const layout = await readFile(new URL('../app/layouts/default.vue', import.meta.url), 'utf8')
-const relicPricesRoute = layout.match(/to:\s*'([^']+)',\s*key:\s*'relicPrices'/)?.[1]
+const menu = await readFile(new URL('../app/utils/site-nav.ts', import.meta.url), 'utf8')
+const relicPricesRoute = menu.match(/to:\s*'([^']+)',\s*key:\s*'relicPrices'/)?.[1]
 assert.ok(relicPricesRoute, 'Resolve the actual relic catalogue route from navigation')
-const setPricesRoute = layout.match(/to:\s*'([^']+)',\s*key:\s*'setPrices'/)?.[1]
+const setPricesRoute = menu.match(/to:\s*'([^']+)',\s*key:\s*'setPrices'/)?.[1]
 assert.ok(setPricesRoute, 'Resolve the actual set catalogue route from navigation')
 
 for (const [page, namespace, slots] of pages) {

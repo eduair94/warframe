@@ -54,7 +54,7 @@
 
         <section class="an-filters">
           <div class="an-filters__row">
-            <v-text-field v-model="search" density="compact" hide-details clearable prepend-inner-icon="mdi-magnify" :label="t('vaultSpikes.filters.search')" class="an-search"></v-text-field>
+            <v-text-field v-model="search" density="compact" hide-details clearable prepend-inner-icon="mdi-magnify" :label="t('vaultSpikes.filters.search')" placeholder="Ash Prime Set" persistent-placeholder class="an-search"></v-text-field>
             <div class="an-refine">
               <div class="an-refine__lbl">{{ t('vaultSpikes.filters.window') }}</div>
               <v-btn-toggle v-model="timeframe" mandatory density="compact">
@@ -67,8 +67,8 @@
               <v-switch v-model="onlyClimbing" density="compact" inset hide-details color="#d4af5a" :label="t('vaultSpikes.filters.onlyClimbing')" class="an-switch"></v-switch>
             </div>
           </div>
-          <v-chip-group v-model="category" mandatory column class="an-cats">
-            <v-chip v-for="c in categoryOptions" :key="c" :value="c" size="small" active-class="an-chip--on">{{ t('vaultSpikes.categories.' + c) }}</v-chip>
+          <v-chip-group v-model="category" mandatory column class="an-cats" selected-class="an-chip--on">
+            <v-chip v-for="c in categoryOptions" :key="c" :value="c" size="small">{{ t('vaultSpikes.categories.' + c) }}</v-chip>
           </v-chip-group>
           <div class="an-count">{{ t('vaultSpikes.filters.count', { n: filtered.length }, filtered.length) }}</div>
         </section>
@@ -97,7 +97,7 @@
               <tr v-for="(row, i) in paged" :key="row.url_name" :class="{ 'is-top': row.url_name === topDealUrl }">
                 <td class="col-name">
                   <a class="an-name" :href="mkt(row.url_name)" target="_blank" rel="noopener" @click="onMarketOpen(row, 'row', rank(i))">
-                    <img class="an-thumb" :src="assetUrl(row.thumb)" :alt="localItemName(row)" loading="lazy" @error="onImgError" />
+                    <img class="an-thumb" :src="assetUrl(row.thumb)" alt="" loading="lazy" @error="onImgError" />
                     <span>
                       {{ localItemName(row) }}
                       <span class="an-badge">{{ t('vaultSpikes.row.vaulted') }}</span>
@@ -119,7 +119,7 @@
         <div v-else class="an-cards">
           <a v-for="(row, i) in paged" :key="row.url_name" class="an-card" :class="{ 'is-top': row.url_name === topDealUrl }" :href="mkt(row.url_name)" target="_blank" rel="noopener" @click="onMarketOpen(row, 'mobile_card', rank(i))">
             <div class="an-card__head">
-              <img class="an-thumb" :src="assetUrl(row.thumb)" :alt="localItemName(row)" loading="lazy" @error="onImgError" />
+              <img class="an-thumb" :src="assetUrl(row.thumb)" alt="" loading="lazy" @error="onImgError" />
               <div class="an-card__title">
                 <div class="an-card__name">{{ localItemName(row) }}<span class="an-badge">{{ t('vaultSpikes.row.vaulted') }}</span></div>
                 <small class="an-sub">{{ t('vaultSpikes.card.sub', { price: fmtPlat(priceOf(row)), vol: fmtPlat(row.volume) }) }}</small>
@@ -160,6 +160,8 @@
 
 <script setup lang="ts">
 import { fetchMarketData } from '~/utils/market-fetch'
+import { isTraded, tradedFirst } from '~/utils/traded'
+import { isVaultedPrime } from '~/utils/vaulted-prime'
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useDisplay } from 'vuetify'
 
@@ -176,6 +178,8 @@ const loadError = computed(() => !!error.value)
 const items = computed<any[]>(() => (data.value && data.value.items) || [])
 // meta preserved for parity (unused in template but part of the old asyncData return)
 const meta = computed<any>(() => (data.value && data.value.meta) || { count: 0, maxHistoryDays: 0 })
+
+const vaultedPrimes = computed<any[]>(() => items.value.filter(isVaultedPrime))
 
 const { mobile } = useDisplay()
 const isMobile = computed(() => mobile.value)
@@ -268,7 +272,7 @@ function fmtSignedPct(n: number): string {
 
 const categoryOptions = computed<string[]>(() => {
   const present = new Set<string>()
-  for (const r of items.value) present.add(categoryOf(r.tags))
+  for (const r of vaultedPrimes.value) present.add(categoryOf(r.tags))
   const order = ['Warframe', 'Primary', 'Secondary', 'Melee', 'Mod', 'Sentinel', 'Companion', 'Arcane', 'Other']
   return ['All', ...order.filter((c) => present.has(c))]
 })
@@ -276,15 +280,14 @@ const categoryOptions = computed<string[]>(() => {
 const filtered = computed<any[]>(() => {
   const q = (search.value || '').toString().trim().toLowerCase()
   const key = changeKey.value
-  let list = items.value.filter((r) => {
-    if (!r.vaulted) return false
+  let list = vaultedPrimes.value.filter((r) => {
     if (q && !r.item_name.toLowerCase().includes(q) && !localItemName(r).toLowerCase().includes(q)) return false
     if (category.value !== 'All' && categoryOf(r.tags) !== category.value) return false
     return true
   })
   if (onlyClimbing.value) list = list.filter((r) => Number(r[key]) > 0)
   const nz = (v: any) => (v === null || v === undefined ? -Infinity : Number(v))
-  return list.slice().sort((a, b) => nz(b[key]) - nz(a[key]))
+  return list.slice().sort(tradedFirst((a, b) => nz(b[key]) - nz(a[key])))
 })
 
 // SSR-only crawlable snapshot for <SeoFallbackTable> (see that component for
@@ -295,8 +298,7 @@ const filtered = computed<any[]>(() => {
 // point, so this ranks by price instead of gating on a possibly-all-null
 // change field. `items` comes from useAsyncData, populated during SSR.
 const fallbackRows = computed(() =>
-  items.value
-    .filter((r) => r.vaulted)
+  vaultedPrimes.value
     .slice()
     .sort((a, b) => priceOf(b) - priceOf(a))
     .slice(0, 40)
@@ -313,13 +315,13 @@ const paged = computed<any[]>(() => {
   const start = (page.value - 1) * perPage
   return filtered.value.slice(start, start + perPage)
 })
-const topDeal = computed<any>(() => (filtered.value.length ? filtered.value[0] : null))
+const topDeal = computed<any>(() => filtered.value.find(isTraded) ?? null)
 const topDealUrl = computed(() => (topDeal.value ? topDeal.value.url_name : ''))
 const emptyMessage = computed(() => t('vaultSpikes.empty'))
 const stats = computed<any>(() => {
   const key = changeKey.value
-  const vault = items.value.filter((r) => r.vaulted)
-  const changes = vault.map((r) => r[key]).filter((v) => v !== null && v !== undefined).map(Number)
+  const vault = vaultedPrimes.value
+  const changes = vault.filter(isTraded).map((r) => r[key]).filter((v) => v !== null && v !== undefined).map(Number)
   const positives = changes.filter((v) => v > 0)
   return {
     vaultedTracked: vault.length,
@@ -390,30 +392,6 @@ onMounted(() => {
 </script>
 
 <style scoped>
-.an-refine {
-  flex: 0 0 auto;
-}
-.an-refine__lbl {
-  font-size: 0.72rem;
-  color: #9aa0b4;
-  margin-bottom: 4px;
-}
-.an-refine :deep(.v-btn-toggle) {
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 8px;
-  overflow: hidden;
-}
-.an-refine :deep(.v-btn-toggle .v-btn) {
-  text-transform: none;
-  letter-spacing: 0;
-  font-weight: 600;
-  color: #b6bcd0 !important;
-  background: transparent !important;
-}
-.an-refine :deep(.v-btn-toggle .v-btn.v-btn--active) {
-  background: rgba(212, 175, 90, 0.9) !important;
-  color: #17131f !important;
-}
 .an-switch {
   margin-top: 0;
   padding-top: 2px;

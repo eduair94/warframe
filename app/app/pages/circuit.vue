@@ -259,7 +259,7 @@ onBeforeUnmount(() => {
 .cir-reset__lbl {
   text-transform: uppercase;
   letter-spacing: 0.12em;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   color: #9aa0b4;
 }
 .cir-reset__date {
@@ -300,7 +300,7 @@ onBeforeUnmount(() => {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  font-size: 0.64rem;
+  font-size: 0.75rem;
   padding: 2px 8px;
   background: rgba(255, 255, 255, 0.08);
   color: #b6bcd0;
@@ -405,7 +405,7 @@ onBeforeUnmount(() => {
 }
 .cir-inline:not(:last-child)::after {
   content: '·';
-  color: #565b74;
+  color: var(--ink-dim);
   margin-left: 6px;
 }
 .cir-when {

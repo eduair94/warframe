@@ -41,7 +41,7 @@
   --energy-hi: #7af0ea;
   --rose: #d98a8a;
   --ink: #eef1f8;
-  --ink-dim: #868ca6;
+  --ink-dim: #9ba1b9;
   --line: rgba(255, 255, 255, 0.06);
   --font-display: 'Cinzel', 'Trajan Pro', 'Georgia', serif;
   --font-hud: 'Rajdhani', 'Oxanium', 'Segoe UI', sans-serif;
@@ -499,3 +499,12 @@
 .v-snackbar__content {
   color: var(--ink) !important;
 }
+
+/* A filled button that waits for something keeps its words readable: Vuetify
+   paints grey over the gold, and "Add" was a blank gold box. */
+.v-btn--variant-flat.v-btn--disabled {
+  background: #23263a !important;
+  color: #a4aabf !important;
+  opacity: 1;
+}
+.v-btn--variant-flat.v-btn--disabled .v-btn__overlay { opacity: 0; }

@@ -85,6 +85,8 @@
               :label="t('goals.picker.label')"
               :no-data-text="t('goals.picker.noMatches')"
               :menu-props="{ maxHeight: 360 }"
+              placeholder="Ash Prime Set"
+              persistent-placeholder
               class="an-search go-picker"
               @update:model-value="onPick"
             >
@@ -243,7 +245,7 @@
                 <ul v-else class="go-farm__list">
                   <li v-for="relic in plan.relics" :key="relic.url_name" class="go-relic">
                     <nuxt-link class="an-name go-relic__name" :to="localePath('/relic/' + relic.url_name)">
-                      <img class="an-thumb" :src="relic.thumb" :alt="relic.name" loading="lazy" />
+                      <img class="an-thumb" :src="relic.thumb" alt="" loading="lazy" />
                       <span>
                         {{ relic.name }}
                         <span v-if="relic.vaulted" class="an-badge an-badge--vault">{{ t('goals.farm.vaulted') }}</span>
@@ -865,7 +867,7 @@ onMounted(() => {
 }
 .go-skel__lbl {
   font-family: var(--font-hud);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   text-transform: uppercase;
   letter-spacing: 0.14em;
   color: var(--ink-dim);
@@ -917,7 +919,7 @@ onMounted(() => {
 }
 .go-retry {
   font-family: var(--font-hud);
-  font-size: 0.74rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -954,7 +956,7 @@ onMounted(() => {
 }
 .go-block__note {
   font-family: var(--font-hud);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   letter-spacing: 0.04em;
   color: var(--ink-dim);
   margin-top: 5px;
@@ -981,7 +983,7 @@ onMounted(() => {
   width: 36%;
 }
 .go-parts tbody tr.is-have {
-  opacity: 0.55;
+  opacity: 0.75;
 }
 .go-parts tbody tr.is-have:hover {
   opacity: 1;
@@ -1053,7 +1055,7 @@ onMounted(() => {
 }
 .go-farm__title {
   font-family: var(--font-hud);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.16em;
@@ -1147,7 +1149,7 @@ onMounted(() => {
 }
 .go-donelist__lbl {
   font-family: var(--font-hud);
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.16em;
@@ -1177,7 +1179,7 @@ onMounted(() => {
 }
 .go-undo {
   font-family: var(--font-hud);
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -1207,7 +1209,7 @@ onMounted(() => {
 }
 .go-empty__lbl {
   font-family: var(--font-hud);
-  font-size: 0.66rem;
+  font-size: 0.75rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.16em;

@@ -168,7 +168,7 @@ function play() {
 }
 .yt__chan {
   font-family: var(--font-hud, 'Rajdhani', sans-serif);
-  font-size: 0.74rem;
+  font-size: 0.75rem;
   letter-spacing: 0.04em;
   color: var(--orokin, #c8a85c);
   text-transform: uppercase;

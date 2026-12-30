@@ -200,7 +200,7 @@ onMounted(() => finishLoading())
 }
 .cr-chip:hover { color: var(--gold-ink); border-color: var(--orokin-line); }
 .cr-chip.is-on { color: #17130a; background: var(--orokin); border-color: var(--orokin); font-weight: 700; }
-.cr-chip__n { opacity: 0.6; font-size: 0.86em; }
+.cr-chip__n { opacity: 0.85; font-size: 0.86em; }
 .cr-chip.is-on .cr-chip__n { opacity: 0.8; }
 
 .fq-group { margin-bottom: 22px; }

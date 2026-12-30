@@ -41,8 +41,8 @@
 
         <section class="an-filters">
           <div class="an-filters__row">
-            <v-text-field v-model="search" density="compact" hide-details clearable prepend-inner-icon="mdi-magnify" :label="t('vaultedPage.filters.search')" class="an-search"></v-text-field>
-            <v-text-field v-model.number="minPrice" density="compact" hide-details type="number" min="0" :label="t('vaultedPage.filters.minPrice')" class="an-field"></v-text-field>
+            <v-text-field v-model="search" density="compact" hide-details clearable prepend-inner-icon="mdi-magnify" :label="t('vaultedPage.filters.search')" placeholder="Ash Prime Set" persistent-placeholder class="an-search"></v-text-field>
+            <v-text-field v-model.number="minPrice" density="compact" hide-details type="number" min="0" :label="t('vaultedPage.filters.minPrice')" placeholder="20" persistent-placeholder class="an-field"></v-text-field>
             <v-select v-model="sortKey" :items="sortOptions" density="compact" hide-details :label="t('vaultedPage.filters.sortBy')" class="an-field" style="flex: 0 1 220px" @update:model-value="onSortChange"></v-select>
           </div>
           <v-chip-group v-model="category" mandatory column selected-class="an-chip--on" class="an-cats" @update:model-value="onCategoryChange">
@@ -67,14 +67,14 @@
                 <th class="grp-a">{{ t('vaultedPage.table.bid') }}</th>
                 <th>{{ t('vaultedPage.table.spread') }}</th>
                 <th>{{ t('vaultedPage.table.vol') }}</th>
-                <th></th>
+                <td></td>
               </tr>
             </thead>
             <tbody>
               <tr v-for="(row, i) in paged" :key="row.url_name" :class="{ 'is-top': row.url_name === topDealUrl }">
                 <td class="col-name">
                   <a class="an-name" :href="mkt(row.url_name)" target="_blank" rel="noopener" @click="onMarketOpen(row, 'row', i)">
-                    <img class="an-thumb" :src="assetUrl(row.thumb)" :alt="localItemName(row)" loading="lazy" @error="onImgError" />
+                    <img class="an-thumb" :src="assetUrl(row.thumb)" alt="" loading="lazy" @error="onImgError" />
                     <span>
                       {{ localItemName(row) }}
                       <span v-if="row.set" class="an-badge">{{ t('vaultedPage.row.set') }}</span>
@@ -99,7 +99,7 @@
         <div v-else class="an-cards">
           <a v-for="(row, i) in paged" :key="row.url_name" class="an-card" :class="{ 'is-top': row.url_name === topDealUrl }" :href="mkt(row.url_name)" target="_blank" rel="noopener" @click="onMarketOpen(row, 'mobile_card', i)">
             <div class="an-card__head">
-              <img class="an-thumb" :src="assetUrl(row.thumb)" :alt="localItemName(row)" loading="lazy" @error="onImgError" />
+              <img class="an-thumb" :src="assetUrl(row.thumb)" alt="" loading="lazy" @error="onImgError" />
               <div class="an-card__title">
                 <div class="an-card__name">{{ localItemName(row) }}<span v-if="row.set" class="an-badge">{{ t('vaultedPage.row.set') }}</span></div>
                 <small class="an-sub">{{ t('vaultedPage.row.catVol', { cat: t('vaultedPage.categories.' + categoryOf(row.tags)), vol: fmtPlat(row.market.volume) }) }}</small>

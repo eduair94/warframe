@@ -257,18 +257,18 @@ onMounted(() => finishLoading())
 .fh-card__top, .gh-card__top { display: flex; justify-content: space-between; align-items: center; }
 .fh-card__icon, .gh-card__icon { color: var(--orokin) !important; font-size: 28px !important; }
 .fh-card__kind {
-  font-family: var(--font-hud); font-size: 0.6rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+  font-family: var(--font-hud); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
   color: var(--orokin); border: 1px solid var(--orokin-line); padding: 2px 8px;
   clip-path: polygon(5px 0, 100% 0, 100% calc(100% - 5px), calc(100% - 5px) 100%, 0 100%, 0 5px);
 }
 .fh-card__title, .gh-card__title { font-family: var(--font-display); color: var(--ink); font-size: 1.08rem; margin: 0; line-height: 1.25; }
 .fh-card__hint, .gh-card__blurb { color: #cdd2e4; font-size: 0.88rem; line-height: 1.5; margin: 0; flex: 1; }
 .fh-card__foot, .gh-card__foot { display: flex; justify-content: space-between; align-items: center; margin-top: 4px; gap: 10px; }
-.fh-card__guide { font-family: var(--font-hud); font-size: 0.72rem; letter-spacing: 0.03em; text-transform: uppercase; color: var(--ink-dim); }
+.fh-card__guide { font-family: var(--font-hud); font-size: 0.75rem; letter-spacing: 0.03em; text-transform: uppercase; color: var(--ink-dim); }
 .gh-card__read { font-family: var(--font-hud); font-size: 0.76rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-dim); }
 .gh-card__arrow { color: var(--orokin); font-family: var(--font-hud); font-size: 1.1rem; }
 .gh-card__badge {
-  font-family: var(--font-hud); font-size: 0.6rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+  font-family: var(--font-hud); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
   color: #06201f; background: var(--energy); padding: 2px 8px;
   clip-path: polygon(5px 0, 100% 0, 100% calc(100% - 5px), calc(100% - 5px) 100%, 0 100%, 0 5px);
 }

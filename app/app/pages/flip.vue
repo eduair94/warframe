@@ -58,8 +58,8 @@
 
         <section class="an-filters">
           <div class="an-filters__row">
-            <v-text-field v-model="search" density="compact" hide-details clearable prepend-inner-icon="mdi-magnify" :label="t('flip.filters.searchItem')" class="an-search"></v-text-field>
-            <v-text-field v-model.number="minVolume" density="compact" hide-details type="number" min="0" :label="t('flip.filters.minVolume')" class="an-field"></v-text-field>
+            <v-text-field v-model="search" density="compact" hide-details clearable prepend-inner-icon="mdi-magnify" :label="t('flip.filters.searchItem')" placeholder="Ash Prime Set" persistent-placeholder class="an-search"></v-text-field>
+            <v-text-field v-model.number="minVolume" density="compact" hide-details type="number" min="0" :label="t('flip.filters.minVolume')" placeholder="10" persistent-placeholder class="an-field"></v-text-field>
             <v-select v-model="sortKey" :items="sortOptions" density="compact" hide-details :label="t('flip.filters.sortBy')" class="an-field" style="flex: 0 1 240px" @update:model-value="onSortChange"></v-select>
           </div>
           <v-chip-group v-model="category" mandatory column selected-class="an-chip--on" class="an-cats" @update:model-value="onCategoryChange">
@@ -87,14 +87,14 @@
                 <th>{{ t('flip.table.return') }}</th>
                 <th>{{ t('flip.table.spread') }}</th>
                 <th>{{ t('flip.table.confidence') }}</th>
-                <th></th>
+                <td></td>
               </tr>
             </thead>
             <tbody>
               <tr v-for="(row, idx) in paged" :key="row.url_name" :class="{ 'is-top': row.url_name === topDealUrl }">
                 <td class="col-name">
                   <a class="an-name" :href="mkt(row.url_name)" target="_blank" rel="noopener" @click="onMarketOpen(row, 'row', idx)">
-                    <img class="an-thumb" :src="assetUrl(row.thumb)" :alt="localItemName(row)" loading="lazy" @error="onImgError" />
+                    <img class="an-thumb" :src="assetUrl(row.thumb)" alt="" loading="lazy" @error="onImgError" />
                     <span>
                       {{ localItemName(row) }}
                       <span v-if="row.url_name === topDealUrl" class="an-badge">{{ t('flip.badge.top') }}</span>
@@ -130,7 +130,7 @@
         <div v-else class="an-cards">
           <div v-for="(row, idx) in paged" :key="row.url_name" class="an-card" :class="{ 'is-top': row.url_name === topDealUrl }">
             <div class="an-card__head">
-              <img class="an-thumb" :src="assetUrl(row.thumb)" :alt="localItemName(row)" loading="lazy" @error="onImgError" />
+              <img class="an-thumb" :src="assetUrl(row.thumb)" alt="" loading="lazy" @error="onImgError" />
               <div class="an-card__title">
                 <div class="an-card__name">{{ localItemName(row) }}<span v-if="row.url_name === topDealUrl" class="an-badge">{{ t('flip.badge.top') }}</span></div>
                 <small class="an-sub">{{ t('flip.table.avgVol', { avg: fmtPlat(row.s.avg), vol: fmtPlat(row.s.vol) }) }}</small>
