@@ -171,6 +171,11 @@
   min-width: 200px;
   text-align: right;
 }
+/* Keeps the place of a deal that only the browser can work out, so the page under it does not jump. */
+.an-hero__deal--hold {
+  min-height: 146px;
+  visibility: hidden;
+}
 .an-hero__deal-label {
   font-family: var(--font-hud);
   text-transform: uppercase;

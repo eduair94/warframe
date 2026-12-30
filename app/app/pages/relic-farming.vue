@@ -715,9 +715,6 @@ onMounted(() => {
 .an-topdrop {
   display: inline-block;
   max-width: 160px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
   vertical-align: bottom;
   font-weight: 600;
 }

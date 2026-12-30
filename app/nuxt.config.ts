@@ -371,7 +371,7 @@ export default defineNuxtConfig({
     },
     families: [
       { name: 'Open Sans', weights: [400, 600, 700], global: true },
-      // These two DECORATIVE families (Cinzel headings, Rajdhani HUD/nav text)
+      // All three families (Open Sans body, Cinzel headings, Rajdhani HUD/nav text)
       // are forced to `font-display: optional` by the vite plugin in the `vite`
       // block below — @nuxt/fonts ignores a per-family `display` for
       // provider-resolved (Google) fonts, so it is rewritten in the built CSS.
@@ -382,7 +382,8 @@ export default defineNuxtConfig({
       // window, so it can never shift the layout after paint. The faces are
       // self-hosted, same-origin and small, so on a decent connection they make
       // that window and the branded look is preserved; on a slow one the reader
-      // gets a clean fallback with zero CLS. Open Sans (body) stays `swap`.
+      // gets a clean fallback with zero CLS. Open Sans too: arriving late it gave the
+      // lede one more line (CLS 0.18 on /endo on a slow phone, 2026-12-30).
       { name: 'Cinzel', weights: [500, 600, 700], global: true },
       { name: 'Rajdhani', weights: [500, 600, 700], global: true },
       { name: 'Noto Sans', src: '/fonts/noto-cyrillic-700.ttf', weight: 700, style: 'normal', global: true },
@@ -415,13 +416,11 @@ export default defineNuxtConfig({
     json: { stringify: true, namedExports: false },
     plugins: [
       {
-        // Force `font-display: optional` on the Cinzel and Rajdhani @font-face
+        // Force `font-display: optional` on the Google families' @font-face
         // blocks. @nuxt/fonts emits `swap` for provider (Google) fonts and gives
         // no per-family knob, so the display descriptor is rewritten here, in the
-        // built CSS, once. Only those two families are touched — the icon font
-        // (Material Design Icons) and body font (Open Sans) keep `swap`, so
-        // icons never vanish and body text always renders in Open Sans. See the
-        // `fonts` block above for why (font-swap CLS on headings).
+        // built CSS, once. The icon font (Material Design Icons) keeps `swap`, so
+        // icons never vanish. See the `fonts` block above for why.
         name: 'orokin-font-display-optional',
         enforce: 'post',
         generateBundle(_options: unknown, bundle: Record<string, any>) {
@@ -429,7 +428,7 @@ export default defineNuxtConfig({
             if (file.type !== 'asset' || !file.fileName.endsWith('.css')) continue
             if (typeof file.source !== 'string') continue
             file.source = file.source.replace(/@font-face\s*\{[^}]*\}/g, (block: string) =>
-              /font-family:\s*["']?(?:Cinzel|Rajdhani)["']?/i.test(block)
+              /font-family:\s*["']?(?:Cinzel|Rajdhani|Open Sans)["']?/i.test(block)
                 ? block.replace(/font-display:\s*swap/gi, 'font-display:optional')
                 : block
             )

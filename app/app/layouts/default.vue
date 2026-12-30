@@ -704,6 +704,9 @@ body .v-app-bar.v-app-bar--fixed {
 .nav-drawer .v-list-item--active .v-list-item__title {
   color: #e7cf95 !important;
 }
+.nav-drawer .v-list-item-title {
+  white-space: normal;
+}
 .nav-drawer .v-list-item__title {
   font-family: 'Rajdhani', sans-serif;
   font-weight: 600;

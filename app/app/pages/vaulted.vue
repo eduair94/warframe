@@ -10,6 +10,7 @@
           <p class="an-lede">{{ t('vaultedPage.hero.lede') }}</p>
         </div>
         <client-only>
+          <template #fallback><div class="an-hero__deal an-hero__deal--hold" aria-hidden="true"></div></template>
           <div v-if="topDeal" class="an-hero__deal">
             <div class="an-hero__deal-label">{{ t('vaultedPage.hero.dealLabel') }}</div>
             <div class="an-hero__deal-plat">{{ fmtPlat(topDeal.market.sell) }}<span>p</span></div>

@@ -29,6 +29,7 @@
           {{ richest.bestNode.location }} · {{ richest.bestNode.gameMode }}
         </div>
       </div>
+      <div v-else-if="loading" class="sc-hero__deal is-hold" aria-hidden="true"></div>
     </header>
 
     <div class="sc-stats">
@@ -779,6 +780,11 @@ function finishLoading(attempt = 0) {
   clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
   padding: 14px 18px;
   min-width: 210px;
+}
+/* Its place while the map loads. */
+.sc-hero__deal.is-hold {
+  min-height: 146px;
+  visibility: hidden;
 }
 .sc-hero__deal-label {
   font-family: 'Rajdhani', sans-serif;
