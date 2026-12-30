@@ -20,6 +20,13 @@ export function popularPrimeSets(items: readonly WarframeItem[]): WarframeItem[]
   return mostTraded(items.filter((item) => item.item_name.endsWith(' Prime Set') && volumeOf(item) > 0), POPULAR_SETS)
 }
 
+/** The rows somebody marked or opened, as they are in a newer list. One that is no longer in it stays as it was. */
+export function sameRows(kept: readonly WarframeItem[], list: readonly WarframeItem[]): WarframeItem[] {
+  const slugs = new Set(kept.map((item) => item.url_name))
+  const now = new Map(list.filter((item) => slugs.has(item.url_name)).map((item) => [item.url_name, item]))
+  return kept.map((item) => now.get(item.url_name) ?? item)
+}
+
 /**
  * All that the home shows before anybody touches it, in the order of the catalogue. The other 3 950 items were 93 %
  * of the document (350 of 376 KB): on a slow line they kept the styles and the picture of the page waiting.

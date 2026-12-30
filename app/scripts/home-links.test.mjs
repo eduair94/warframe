@@ -13,7 +13,7 @@ import { en as vuetifyEnglish } from 'vuetify/locale'
 import { createI18n, useI18n } from 'vue-i18n'
 import * as relativeTime from '../app/utils/relative-time.ts'
 import { compareSpread, spreadOf } from '../app/utils/marketLookup.ts'
-import { FIRST_ROWS, mostTraded, openingItems, popularPrimeSets } from '../app/utils/first-rows.ts'
+import { FIRST_ROWS, mostTraded, openingItems, popularPrimeSets, sameRows } from '../app/utils/first-rows.ts'
 import { loadSsrComponent } from './helpers/ssr-component.mjs'
 import { compile, declarations, locales, createLocalizedRouting } from './helpers/locale-routing.mjs'
 
@@ -158,6 +158,22 @@ test('the first render explains the market, offers a real popular set and keeps 
   assert.equal(labels.get('market.volume'), 'home.landing.volume')
   const filters = tags('button').find(node => attribute(node, 'aria-controls') === 'market-advanced')
   assert.equal(attribute(filters, 'aria-expanded'), 'false')
+})
+
+test('rows somebody marked or opened are still the rows of the table after a refresh of the prices', async () => {
+  // The watcher of the page itself, with a table that holds one marked and one open row.
+  const watcher = page.scriptSetup.content.match(/watch\(allItems, [\s\S]*?\n\}\)/)[0]
+  const old = ['ash', 'gone'].map(url_name => ({ url_name, sell: 1 }))
+  const fresh = ['loki', 'ash'].map(url_name => ({ url_name, sell: 2 }))
+  const allItems = vue.shallowRef(old)
+  const selectedItems = vue.shallowRef([...old])
+  const expandedRows = vue.shallowRef([old[0]])
+  runInNewContext(compile(watcher), { exports: {}, watch: vue.watch, allItems, selectedItems, expandedRows, sameRows })
+  allItems.value = fresh
+  await vue.nextTick()
+  assert.equal(selectedItems.value[0], fresh[1])
+  assert.equal(selectedItems.value[1], old[1], 'an item that left the market stays in the comparison')
+  assert.equal(expandedRows.value[0], fresh[1])
 })
 
 test('with only its first rows the home shows the same page, and counts the whole market', async () => {

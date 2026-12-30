@@ -728,6 +728,10 @@ const excludedTags = ref<string[]>([])
 const tagLogic = ref('AND')
 const selectedItems = shallowRef<any[]>([])
 const expandedRows = shallowRef<any[]>([])
+// The table knows its rows by object, and each refresh of the prices brings new ones.
+watch(allItems, (list) => {
+  for (const rows of [selectedItems, expandedRows]) if (rows.value.length) rows.value = sameRows(rows.value, list)
+})
 const rankPrices = ref<Record<string, NonNullable<OrderBook['rankPrices']>>>({})
 const ayatanPrices = ref<Record<string, NonNullable<OrderBook['ayatanPrices']>>>({})
 const rankLoading = ref<Record<string, boolean>>({})
