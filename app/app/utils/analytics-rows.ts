@@ -3,7 +3,8 @@
  *
  * The answer holds 4 000 rows of 23 named fields with prices like 57.14285714285714. Serialized as it comes,
  * it made /timing and its neighbours a 4 MB document (0.9 MB on the wire) that a phone parses before it can
- * answer a tap. Here each page keeps the fields it reads, as positional rows, tags by number, two decimals.
+ * answer a tap. Here each page keeps the fields it reads, as positional rows, tags by number, four decimals
+ * (two would round twice: 26.495 -> 26.5 -> 27, one platinum more than the next page says).
  */
 export interface AnalyticsItem {
   url_name: string
@@ -36,7 +37,7 @@ export interface PackedAnalytics {
   rows: unknown[][]
 }
 
-const compact = (value: unknown) => typeof value === 'number' ? Math.round(value * 100) / 100 : value ?? null
+const compact = (value: unknown) => typeof value === 'number' ? Math.round(value * 1e4) / 1e4 : value ?? null
 
 export function packAnalytics(
   answer: { meta?: Partial<AnalyticsMeta>; items?: AnalyticsItem[] } | null,

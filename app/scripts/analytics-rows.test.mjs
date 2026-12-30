@@ -11,9 +11,9 @@ const item = (over = {}) => ({
   trend: 'down', atl: 25.725, ath: 133.5, pctFromAtl: 4.178814382896013, pctFromAth: -20, spark: [29, 28, 27], ...over
 })
 
-test('a packed row comes back with its values, two decimals, and nothing the page did not ask for', () => {
+test('a packed row comes back with its values, four decimals, and nothing the page did not ask for', () => {
   const packed = JSON.parse(JSON.stringify(packAnalytics({ meta: { count: 1, maxHistoryDays: 141 }, items: [item()] }, ALL)))
-  assert.deepEqual(unpackAnalytics(packed), [item({ avg_price: 85.33, change7d: -9.92, volatility: 4.66, atl: 25.73, pctFromAtl: 4.18 })])
+  assert.deepEqual(unpackAnalytics(packed), [item({ avg_price: 85.3333, change7d: -9.916, volatility: 4.6636, pctFromAtl: 4.1788 })])
   assert.deepEqual(packed.meta, { count: 1, maxHistoryDays: 141 })
   assert.deepEqual(unpackAnalytics(packAnalytics({ items: [item()] }, ['url_name', 'sell'])), [{ url_name: 'ash_prime_set', sell: 90 }])
 })
