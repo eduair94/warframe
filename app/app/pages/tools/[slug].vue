@@ -27,8 +27,8 @@
             <li v-if="tool.platforms.length"><v-icon size="18" color="#9ba1b9" aria-hidden="true">mdi-devices</v-icon>{{ tool.platforms.map((p) => t('communityTools.platform.' + p)).join(', ') }}</li>
           </ul>
           <div class="td-hero__actions">
-            <a class="ct-visit" :href="tool.url" target="_blank" rel="noopener nofollow" @click="onVisit">{{ t('communityTools.visit') }}</a>
-            <a v-for="store in stores" :key="store.url" class="ct-sub" :href="store.url" target="_blank" rel="noopener nofollow" @click="onVisit">{{ store.name }}</a>
+            <a class="ct-visit" :href="tool.url" target="_blank" rel="noopener nofollow" @click="onVisit">{{ stores.find(store => store.url === tool?.url)?.name || t('communityTools.visit') }}</a>
+            <a v-for="store in stores.filter(store => store.url !== tool?.url)" :key="store.url" class="ct-sub" :href="store.url" target="_blank" rel="noopener nofollow" @click="onVisit">{{ store.name }}</a>
             <a v-if="tool.github" class="ct-sub" :href="'https://github.com/' + tool.github" target="_blank" rel="noopener nofollow">{{ t('communityTools.viewGithub') }}</a>
             <NuxtLink class="ct-sub" :to="localePath('/tools/best')">{{ t('toolDetail.index.bestGuideCta') }}</NuxtLink>
           </div>

@@ -421,20 +421,23 @@
                   >
                 </div>
               </div>
-              <v-btn
-                class="detail-toggle market-icon"
-                variant="outlined"
-                :icon="hasDetails(item) ? 'mdi-chevron-up' : 'mdi-chevron-down'"
+              <button
+                type="button"
+                class="v-btn v-btn--icon v-btn--density-default v-btn--size-default v-btn--variant-outlined detail-toggle market-icon"
                 :aria-label="t(hasDetails(item) ? 'home.landing.hide' : 'home.landing.details') + ' · ' + localItemName(item)"
                 :aria-expanded="hasDetails(item)"
                 @click="toggleDetails(item)"
-              />
+              >
+                <span class="v-btn__overlay" />
+                <span class="v-btn__content"><i class="mdi v-icon v-icon--size-default notranslate" :class="hasDetails(item) ? 'mdi-chevron-up' : 'mdi-chevron-down'" aria-hidden="true" /></span>
+              </button>
             </div>
           </template>
 
           <!-- Live buy/sell open the order-book dialog (5 best buyers/sellers +
-               whisper). Clicking the number shows the depth behind it. The icon is a
-               plain element: VIcon is three components, and 50 rows hydrate at once. -->
+               whisper). Clicking the number shows the depth behind it. What
+               repeats in every row (these icons, the tags, Drops, the arrow) is a plain
+               element with Vuetify's classes: 50 rows of components hold a phone for seconds. -->
           <template #item.market.buy="{ item }">
             <button type="button" class="price-open" :aria-label="t('components.orderBook.openBuyAria', { price: fixPrice(item.market.buy) })" @click.stop="openOrderBook(item)">
               {{ fixPrice(item.market.buy) }}
@@ -478,29 +481,28 @@
           </template>
           <template #item.tags="{ item }">
             <div class="d-flex flex-wrap tag-cell">
-              <v-chip
+              <button
                 v-for="(tag, index) in item.tags"
                 :key="index"
-                size="small"
-                role="button"
+                type="button"
+                class="v-chip v-chip--link v-chip--density-default v-chip--size-small v-chip--variant-tonal"
+                :class="{ 'text-primary': includedTags.includes(tag) }"
                 :aria-pressed="includedTags.includes(tag)"
                 @click.stop="addTagToFilter(tag)"
-                style="cursor: pointer"
-                :color="includedTags.includes(tag) ? 'primary' : undefined"
               >
-                {{ formatTag(tag) }}
-              </v-chip>
+                <span class="v-chip__overlay" /><span class="v-chip__underlay" />
+                <span class="v-chip__content">{{ formatTag(tag) }}</span>
+              </button>
             </div>
           </template>
           <template #item.drops="{ item }">
-            <v-btn
-              size="small"
-              variant="outlined"
-              class="market-drops"
+            <button
+              type="button"
+              class="v-btn v-btn--density-default v-btn--size-small v-btn--variant-outlined market-drops"
               @click="openDrops(item)"
             >
-              {{ t('col_drops') }}
-            </v-btn>
+              <span class="v-btn__overlay" /><span class="v-btn__content">{{ t('col_drops') }}</span>
+            </button>
           </template>
         </v-data-table>
       </section>
@@ -785,29 +787,29 @@ const selectionOptions = computed(() =>
   selectionKeys.map((k) => ({ title: t('home.filters.categories.' + k), value: k })),
 )
 
+const orderOf = (key: string) => sortBy.value.find((s) => s.key === key)?.order
+// Items without a price go last in both directions: the cheapest first must not open on a page of dashes.
+const byPrice = (key: string, price = (value: any) => value) => (a: any, b: any) =>
+  compareSpread(price(a) || null, price(b) || null, orderOf(key))
+
 const headers = computed(() => {
   const toReturn: any[] = [
     { title: t('col_name'), key: 'item_name', width: 'auto' },
-    { title: t('home.headers.buyLive'), key: 'market.buy', width: 'auto' },
-    { title: t('home.headers.sellLive'), key: 'market.sell', width: 'auto' },
-    { title: t('home.headers.avgSold'), key: 'market.avg_price', width: 'auto' },
+    { title: t('home.headers.buyLive'), key: 'market.buy', width: 'auto', sort: byPrice('market.buy') },
+    { title: t('home.headers.sellLive'), key: 'market.sell', width: 'auto', sort: byPrice('market.sell') },
+    { title: t('home.headers.avgSold'), key: 'market.avg_price', width: 'auto', sort: byPrice('market.avg_price') },
     {
       title: t('home.headers.latestTrades'),
       key: 'market.last_completed',
       width: 'auto',
-      sort: (a: any, b: any) => {
-        const priceA = a ? a.avg_price : -1
-        const priceB = b ? b.avg_price : -1
-        return priceA - priceB
-      },
+      sort: byPrice('market.last_completed', (trade) => trade?.avg_price),
     },
     {
       title: t('col_diff'),
       key: 'market.diff',
       width: 'auto',
       value: (item: any) => spreadOf(item.market),
-      sort: (a: number | null, b: number | null) =>
-        compareSpread(a, b, sortBy.value.find((s) => s.key === 'market.diff')?.order),
+      sort: (a: number | null, b: number | null) => compareSpread(a, b, orderOf('market.diff')),
     },
     { title: t('home.landing.volume'), key: 'market.volume', width: 'auto' },
     { title: t('col_tags'), key: 'tags' },
@@ -815,8 +817,8 @@ const headers = computed(() => {
     { title: t('col_drops'), key: 'drops', sortable: false },
   ]
   if (avgPrice.value) {
-    toReturn[1] = { title: t('home.headers.buyAvg'), key: 'market.buyAvg', width: 'auto' }
-    toReturn[2] = { title: t('home.headers.sellAvg'), key: 'market.sellAvg', width: 'auto' }
+    toReturn[1] = { title: t('home.headers.buyAvg'), key: 'market.buyAvg', width: 'auto', sort: byPrice('market.buyAvg') }
+    toReturn[2] = { title: t('home.headers.sellAvg'), key: 'market.sellAvg', width: 'auto', sort: byPrice('market.sellAvg') }
   }
   return toReturn
 })
@@ -850,6 +852,8 @@ watch(watchlist, () => {
   if (!watchedCount.value) watchedOnly.value = false
   filter()
 })
+// A new filter starts at its first page. The refresh of the catalogue also calls filter(): that one keeps the page.
+watch([search, selection, min_volume, includedTags, excludedTags, tagLogic, watchedOnly], () => { marketPage.value = 1 }, { deep: true })
 watch(includedTags, () => filter())
 watch(excludedTags, () => filter())
 watch(tagLogic, () => filter())

@@ -8,7 +8,7 @@
     <!-- ===== DETAIL ===== -->
     <template v-if="slug">
       <div v-if="detailError || !detail" class="an-console ms-state">
-        <p>{{ t('mission.notFound', { slug: prettify(slug) }) }}</p>
+        <p>{{ detailError ? t('marketFreshness.loadError') : t('mission.notFound', { slug: prettify(slug) }) }}</p>
         <nuxt-link :to="localePath('/mission')">{{ t('mission.browseAll') }} →</nuxt-link>
       </div>
 
@@ -102,7 +102,12 @@
         <div class="an-filters"><div class="an-filters__row">
           <v-text-field v-model="q" density="compact" hide-details clearable prepend-inner-icon="mdi-magnify" :aria-label="t('mission.searchPlaceholder')" :placeholder="t('mission.searchPlaceholder')" class="an-search"></v-text-field>
         </div></div>
-        <div class="an-tablewrap">
+        <div v-if="!rows.length" class="an-empty">
+          <p role="alert">{{ t('marketFreshness.loadError') }}</p>
+          <v-btn variant="outlined" :loading="listStatus === 'pending'" @click="reloadList()">{{ t('assistant.retry') }}</v-btn>
+        </div>
+        <p v-else-if="!filteredRows.length" class="an-empty" role="status">{{ t('mission.noMatch', { q: q.trim() }) }}</p>
+        <div v-else class="an-tablewrap">
           <table class="an-table is-stack">
             <thead><tr>
               <th class="col-name">{{ t('mission.col.node') }}</th>
@@ -172,7 +177,7 @@ const slug = computed(() => route.params.slug as string | undefined)
 
 // The optional slug shares a page component. A deep link starts with no hub
 // rows, so fetch them when returning to the catalogue, not between details.
-const { data: listData } = await useAsyncData('missions', async () => {
+const { data: listData, status: listStatus, refresh: reloadList } = await useAsyncData('missions', async () => {
   if (slug.value) return { rows: [] }
   const r = await fetchMarketData<any>(`${base}/missions`)
   return r && Array.isArray(r.rows) ? r : { rows: [] }

@@ -288,7 +288,8 @@ const paged = computed<any[]>(() => {
 const topDeal = computed<any>(() => filtered.value.find(isTraded) ?? null)
 const topDealUrl = computed(() => (topDeal.value ? topDeal.value.url_name : ''))
 const emptyMessage = computed(() => {
-  if (mode.value === 'volume') return t('movers.empty.volume')
+  // With prices to compare, an empty board is the filters' doing, not a lack of history.
+  if (mode.value === 'volume' || items.value.some((r) => r[changeKey.value] != null)) return t('movers.empty.volume')
   return t('movers.empty.history', { tf: timeframeLabel.value })
 })
 const stats = computed<any>(() => {

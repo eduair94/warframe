@@ -77,50 +77,51 @@
           <div class="nav-drawer__title">{{ t('nav.heading') }}</div>
         </div>
       </div>
-      <v-list nav density="compact" class="nav-drawer__list">
+      <!-- Plain links with the classes of Vuetify's list. As VListItem, this closed menu was more than half of the
+           components of every page, and a phone had to wake them all before it answered the first tap. -->
+      <div class="v-list v-list--nav v-list--density-compact nav-drawer__list">
         <template
           v-for="section in drawerSections"
           :key="section.key || 'root'"
         >
-          <v-list-subheader
-            v-if="section.key"
-            class="nav-drawer__sub"
-          >
-            {{ t('nav.sections.' + section.key) }}
-          </v-list-subheader>
-          <v-list-item
-            v-for="link in section.items"
-            :key="link.to"
-            :to="localePath(link.to)"
-            :exact="link.exact"
-            :data-tour="link.to"
-            color="#e7cf95"
-            @click="onNavItemClick(link, section.key)"
-          >
-            <template #prepend>
-              <v-icon>{{ link.icon }}</v-icon>
-            </template>
-            <v-list-item-title>{{ t('nav.items.' + link.key) }}</v-list-item-title>
-          </v-list-item>
+          <div v-if="section.key" class="v-list-subheader nav-drawer__sub">
+            <div class="v-list-subheader__text">{{ t('nav.sections.' + section.key) }}</div>
+          </div>
+          <ul>
+            <li v-for="link in section.items" :key="link.to">
+              <nuxt-link
+                :to="localePath(link.to)"
+                :class="MENU_ENTRY"
+                :active-class="link.exact ? undefined : 'v-list-item--active'"
+                exact-active-class="v-list-item--active"
+                :data-tour="link.to"
+                @click="onNavItemClick(link, section.key)"
+              >
+                <span class="v-list-item__overlay" />
+                <span class="v-list-item__prepend"><i class="mdi v-icon notranslate v-icon--size-default" :class="link.icon" aria-hidden="true" /><span class="v-list-item__spacer" /></span>
+                <span class="v-list-item__content"><span class="v-list-item-title">{{ t('nav.items.' + link.key) }}</span></span>
+              </nuxt-link>
+            </li>
+          </ul>
         </template>
         <v-divider class="nav-drawer__divider" />
-        <v-list-item
-          href="https://github.com/eduair94/warframe"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <template #prepend><v-icon>mdi-github</v-icon></template>
-          <v-list-item-title>{{ t('nav.sourceCode') }}</v-list-item-title>
-        </v-list-item>
-        <v-list-item
-          v-for="one in FEEDBACK_KINDS"
-          :key="one"
-          @click="onFeedbackClick(one)"
-        >
-          <template #prepend><v-icon>{{ one === 'bug' ? 'mdi-bug-outline' : 'mdi-lightbulb-on-outline' }}</v-icon></template>
-          <v-list-item-title>{{ t(`feedback.${one}`) }}</v-list-item-title>
-        </v-list-item>
-      </v-list>
+        <ul>
+          <li>
+            <a href="https://github.com/eduair94/warframe" target="_blank" rel="noopener noreferrer" :class="MENU_ENTRY">
+              <span class="v-list-item__overlay" />
+              <span class="v-list-item__prepend"><i class="mdi mdi-github v-icon notranslate v-icon--size-default" aria-hidden="true" /><span class="v-list-item__spacer" /></span>
+              <span class="v-list-item__content"><span class="v-list-item-title">{{ t('nav.sourceCode') }}</span></span>
+            </a>
+          </li>
+          <li v-for="one in FEEDBACK_KINDS" :key="one">
+            <button type="button" :class="MENU_ENTRY" @click="onFeedbackClick(one)">
+              <span class="v-list-item__overlay" />
+              <span class="v-list-item__prepend"><i class="mdi v-icon notranslate v-icon--size-default" :class="one === 'bug' ? 'mdi-bug-outline' : 'mdi-lightbulb-on-outline'" aria-hidden="true" /><span class="v-list-item__spacer" /></span>
+              <span class="v-list-item__content"><span class="v-list-item-title">{{ t(`feedback.${one}`) }}</span></span>
+            </button>
+          </li>
+        </ul>
+      </div>
     </v-navigation-drawer>
     <v-main id="content" class="main" tabindex="-1">
       <v-container :class="{ 'market-container': route.path === localePath('/') }">
@@ -200,6 +201,7 @@ defineOgImage('Void', {
 // BreadcrumbList JSON-LD for every non-home route (localized names + URLs).
 useBreadcrumbsLd()
 
+const MENU_ENTRY = 'v-list-item v-list-item--link v-list-item--nav v-list-item--density-compact v-list-item--one-line v-list-item--rounded v-list-item--variant-text'
 const drawer = ref(false)
 // While the guided tour runs the drawer must stay open and NOT auto-close on
 // outside clicks (clicking driver.js's "Next" counts as one) — a temporary
@@ -712,6 +714,16 @@ body .v-app-bar.v-app-bar--fixed {
   border-radius: 0 !important;
   margin: 1px 6px !important;
   min-height: 44px;
+}
+.nav-drawer ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.nav-drawer button.v-list-item {
+  width: calc(100% - 12px);
+  background: none;
+  text-align: start;
 }
 .nav-drawer .v-list-item .v-icon {
   color: #8f95ab !important;

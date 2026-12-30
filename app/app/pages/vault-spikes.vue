@@ -252,15 +252,17 @@ const categoryOptions = computed<string[]>(() => {
   return ['All', ...order.filter((c) => present.has(c))]
 })
 
-const filtered = computed<any[]>(() => {
+const matching = computed<any[]>(() => {
   const q = (search.value || '').toString().trim().toLowerCase()
-  const key = changeKey.value
-  let list = vaultedPrimes.value.filter((r) => {
+  return vaultedPrimes.value.filter((r) => {
     if (q && !r.item_name.toLowerCase().includes(q) && !localItemName(r).toLowerCase().includes(q)) return false
     if (category.value !== 'All' && categoryOf(r.tags) !== category.value) return false
     return true
   })
-  if (onlyClimbing.value) list = list.filter((r) => Number(r[key]) > 0)
+})
+const filtered = computed<any[]>(() => {
+  const key = changeKey.value
+  const list = onlyClimbing.value ? matching.value.filter((r) => Number(r[key]) > 0) : matching.value
   const nz = (v: any) => (v === null || v === undefined ? -Infinity : Number(v))
   return list.slice().sort(tradedFirst((a, b) => nz(b[key]) - nz(a[key])))
 })
@@ -292,7 +294,9 @@ const paged = computed<any[]>(() => {
 })
 const topDeal = computed<any>(() => filtered.value.find(isTraded) ?? null)
 const topDealUrl = computed(() => (topDeal.value ? topDeal.value.url_name : ''))
-const emptyMessage = computed(() => t('vaultSpikes.empty'))
+const emptyMessage = computed(() =>
+  t(vaultedPrimes.value.length && !matching.value.length ? 'volatility.empty.noMatch' : 'vaultSpikes.empty'),
+)
 const stats = computed<any>(() => {
   const key = changeKey.value
   const vault = vaultedPrimes.value

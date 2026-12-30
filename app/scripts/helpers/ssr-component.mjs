@@ -25,7 +25,7 @@ export async function loadSsrComponent(url, globals = {}, modules = {}) {
       assert.ok(['vue', 'vue/server-renderer'].includes(name), `Unsupported SFC import: ${name}`)
       return name === 'vue' ? vue : renderer
     } }
-    runInNewContext(ts.transpileModule(source, {
+    runInNewContext(ts.transpileModule(source.replaceAll('import.meta.server', 'true').replaceAll('import.meta.client', 'false'), {
       compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS },
     }).outputText, context)
     return context.exports

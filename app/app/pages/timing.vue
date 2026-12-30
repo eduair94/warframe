@@ -287,7 +287,7 @@ const topDeal = computed<any>(() => {
   return best
 })
 const topDealUrl = computed(() => (topDeal.value ? topDeal.value.url_name : ''))
-const emptyMessage = computed(() => t('timing.empty'))
+const emptyMessage = computed(() => t(signalItems.value.length ? 'volatility.empty.noMatch' : 'timing.empty'))
 const stats = computed<any>(() => {
   const sig = signalItems.value
   let buy = 0

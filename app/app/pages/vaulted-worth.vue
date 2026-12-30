@@ -80,7 +80,7 @@
           {{ t('vaultedWorth.loadError') }}
         </v-alert>
         <div v-else-if="!filtered.length" class="an-empty">
-          {{ t(decorated.length ? 'vaultedWorth.empty' : 'vaultedPage.empty') }}
+          {{ t(!decorated.length ? 'vaultedPage.empty' : verdictFilter === 'all' ? 'volatility.empty.noMatch' : 'vaultedWorth.empty') }}
         </div>
 
         <div v-else-if="!isMobile" class="an-tablewrap">

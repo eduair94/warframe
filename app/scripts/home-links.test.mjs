@@ -12,7 +12,7 @@ import * as relativeTime from '../app/utils/relative-time.ts'
 import { compareSpread, spreadOf } from '../app/utils/marketLookup.ts'
 import { mostTraded } from '../app/utils/first-rows.ts'
 import { loadSsrComponent } from './helpers/ssr-component.mjs'
-import { compile, locales, createLocalizedRouting } from './helpers/locale-routing.mjs'
+import { compile, declarations, locales, createLocalizedRouting } from './helpers/locale-routing.mjs'
 
 const page = parse(await readFile(new URL('../app/pages/index.vue', import.meta.url), 'utf8')).descriptor
 const elements = node => [node, ...(node.children ?? []).flatMap(elements)]
@@ -174,4 +174,29 @@ test('an empty list says why: prices on their way, prices that did not arrive, o
   assert.match(failed, /role="alert"[^>]*>marketFreshness\.loadError/)
   assert.match(failed, /<button[^>]*>assistant\.retry/)
   assert.doesNotMatch(failed, /nothing matches/)
+})
+
+const homeSource = page.scriptSetup.content
+
+test('items without a price come last, whichever way the market is sorted', () => {
+  const sortBy = vue.ref([{ key: 'market.buy', order: 'asc' }])
+  const scope = { exports: {}, compareSpread, sortBy }
+  runInNewContext(compile(declarations(homeSource, ['orderOf', 'byPrice'])) + '\nexports.byPrice = byPrice;', scope)
+  const compare = scope.exports.byPrice('market.buy')
+  // Vuetify swaps the two values when the order is descending.
+  const sorted = () => [0, 30, null, 5].sort((a, b) => (sortBy.value[0].order === 'desc' ? compare(b, a) : compare(a, b)))
+  assert.deepEqual(sorted().slice(0, 2), [5, 30])
+  sortBy.value[0].order = 'desc'
+  assert.deepEqual(sorted().slice(0, 2), [30, 5])
+})
+
+test('a new filter shows its first page, a tag added in place included', async () => {
+  const line = homeSource.split('\n').find(text => text.startsWith('watch([search, selection'))
+  const names = ['search', 'selection', 'min_volume', 'includedTags', 'excludedTags', 'tagLogic', 'watchedOnly']
+  const refs = Object.fromEntries(names.map(name => [name, vue.ref(name.endsWith('Tags') ? [] : '')]))
+  const marketPage = vue.ref(4)
+  runInNewContext(line, { ...refs, marketPage, watch: vue.watch })
+  refs.includedTags.value.push('prime')
+  await vue.nextTick()
+  assert.equal(marketPage.value, 1)
 })

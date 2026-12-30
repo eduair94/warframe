@@ -5,6 +5,7 @@ const en = {
     hubTitle: 'Warframe Mission Drop Guide',
     hubLede: 'Compare estimated platinum per run, then pick a mission to see its rewards and drop chances by rotation.',
     searchPlaceholder: 'Search a node, planet or mission type…',
+    noMatch: 'No mission matches “{q}”.',
     col: {
       node: 'Node', planet: 'Planet', type: 'Mission', faction: 'Faction',
       level: 'Enemy level', value: 'Plat / run',
@@ -34,6 +35,7 @@ export default {
       hubTitle: 'Guía de drops de misiones de Warframe',
       hubLede: 'Compara el platino estimado por partida y elige una misión para ver sus recompensas y probabilidades de drop por rotación.',
       searchPlaceholder: 'Nodo, planeta o tipo de misión…',
+      noMatch: 'Ninguna misión coincide con “{q}”.',
       col: {
         node: 'Nodo',
         planet: 'Planeta',
@@ -64,6 +66,7 @@ export default {
       hubTitle: 'Guide des drops de mission Warframe',
       hubLede: 'Comparez le plat estimé par run, puis choisissez une mission pour voir ses récompenses et chances de drop par rotation.',
       searchPlaceholder: 'Nœud, planète, type de mission…',
+      noMatch: 'Aucune mission ne correspond à « {q} ».',
       col: {
         node: 'Nœud',
         planet: 'Planète',
@@ -94,6 +97,7 @@ export default {
       hubTitle: 'Warframe-Guide zu Missions-Drops',
       hubLede: 'Vergleiche das geschätzte Plat pro Run und wähle dann eine Mission, um Belohnungen und Drop-Chancen je Rotation zu sehen.',
       searchPlaceholder: 'Knoten, Planet, Missionstyp…',
+      noMatch: 'Keine Mission passt zu „{q}“.',
       col: {
         node: 'Knoten',
         planet: 'Planet',
@@ -124,6 +128,7 @@ export default {
       hubTitle: 'Guida ai drop delle missioni di Warframe',
       hubLede: 'Confronta il platino stimato per run, poi scegli una missione per vedere ricompense e probabilità di drop per rotazione.',
       searchPlaceholder: 'Nodo, pianeta, tipo di missione…',
+      noMatch: 'Nessuna missione corrisponde a “{q}”.',
       col: {
         node: 'Nodo',
         planet: 'Pianeta',
@@ -154,6 +159,7 @@ export default {
       hubTitle: 'Guia de Drops de Missões do Warframe',
       hubLede: 'Compare a platina estimada por run e escolha uma missão para ver suas recompensas e chances de drop por rotação.',
       searchPlaceholder: 'Node, planeta, tipo de missão…',
+      noMatch: 'Nenhuma missão corresponde a “{q}”.',
       col: {
         node: 'Node',
         planet: 'Planeta',
@@ -184,6 +190,7 @@ export default {
       hubTitle: 'Przewodnik po dropach z misji Warframe',
       hubLede: 'Porównaj szacowaną platynę na przebieg, a potem wybierz misję, by zobaczyć nagrody i szanse na drop w każdej rotacji.',
       searchPlaceholder: 'Węzeł, planeta, typ misji…',
+      noMatch: 'Żadna misja nie pasuje do „{q}”.',
       col: {
         node: 'Węzeł',
         planet: 'Planeta',
@@ -214,6 +221,7 @@ export default {
       hubTitle: 'Гайд по дропу в миссиях Warframe',
       hubLede: 'Сравните примерную платину за забег и выберите миссию, чтобы увидеть награды и шансы дропа по ротациям.',
       searchPlaceholder: 'Узел, планета, тип миссии…',
+      noMatch: 'Нет миссий по запросу «{q}».',
       col: {
         node: 'Узел',
         planet: 'Планета',
@@ -244,6 +252,7 @@ export default {
       hubTitle: 'Гід із дропу місій Warframe',
       hubLede: 'Порівняйте орієнтовну платину за забіг, а тоді виберіть місію, щоб побачити її нагороди та шанси дропу за ротаціями.',
       searchPlaceholder: 'Вузол, планета, тип місії…',
+      noMatch: 'Немає місій за запитом «{q}».',
       col: {
         node: 'Вузол',
         planet: 'Планета',
@@ -274,6 +283,7 @@ export default {
       hubTitle: 'Warframe ミッションドロップガイド',
       hubLede: '1周あたりの推定プラチナを比較し、ミッションを選ぶとローテーション別の報酬とドロップ率を確認できます。',
       searchPlaceholder: 'ノード、惑星、ミッションタイプを検索…',
+      noMatch: '「{q}」に一致するミッションはありません。',
       col: {
         node: 'ノード',
         planet: '惑星',
@@ -304,6 +314,7 @@ export default {
       hubTitle: '워프레임 미션 드롭 가이드',
       hubLede: '판당 예상 플래티넘을 비교한 뒤, 미션을 골라 로테이션별 보상과 드롭 확률을 확인하세요.',
       searchPlaceholder: '노드, 행성, 미션 유형 검색…',
+      noMatch: '“{q}”와 일치하는 미션이 없습니다.',
       col: {
         node: '노드',
         planet: '행성',
@@ -334,6 +345,7 @@ export default {
       hubTitle: 'Warframe 任务掉落指南',
       hubLede: '比较每轮预估白金收益，然后选择任务，按轮次查看奖励和掉落几率。',
       searchPlaceholder: '搜索节点、星球或任务类型…',
+      noMatch: '没有与“{q}”匹配的任务。',
       col: {
         node: '节点',
         planet: '星球',
@@ -364,6 +376,7 @@ export default {
       hubTitle: 'Warframe 任務掉落指南',
       hubLede: '比較每場預估白金，再選擇任務查看各輪次的獎勵與掉落率。',
       searchPlaceholder: '搜尋節點、星球或任務類型…',
+      noMatch: '沒有與「{q}」相符的任務。',
       col: {
         node: '節點',
         planet: '星球',
