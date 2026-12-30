@@ -409,6 +409,21 @@ describe("AdFreeService with crypto", () => {
     expect(store.paid.size).toBe(1);
   });
 
+  it("does not ask to pay again when coins arrived and the payment failed", async () => {
+    const order = await buy();
+    arrive("501", order, { payment_status: "failed", actually_paid: 3 });
+    expect((await service.confirm("ana", order._id, "501")).result).toBe("partial");
+    expect(await service.isActive("ana")).toBe(false);
+    arrive("501", order, { payment_status: "failed", actually_paid: 0 });
+    expect((await service.confirm("ana", order._id, "501")).result).toBe("declined");
+  });
+
+  it("asks for a floating rate: a fixed one has a minimum above USD 5", async () => {
+    await buy();
+    const [, init] = jest.mocked(globalThis.fetch).mock.calls[0];
+    expect(JSON.parse(String(init!.body))).toMatchObject({ price_amount: 10, is_fixed_rate: false });
+  });
+
   it("waits while the network confirms, without selling again", async () => {
     const order = await buy();
     arrive("501", order, { payment_status: "confirming", actually_paid: 10.2 });

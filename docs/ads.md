@@ -33,11 +33,13 @@ Income: Google AdSense units, and one payment (PayPal or crypto) that removes th
   takes back its own months through the webhook; there is nothing to edit by hand.
 - Only the provider's API answer counts, never the return address or the webhook's body.
 - NOWPayments has a minimum per coin. On 2026-12-29: Bitcoin, Ethereum and Litecoin under USD 3; the others between
-  USD 9.7 and 14.6. The page says so (`adFree.cryptoHelp`); measure again with `GET /v1/min-amount` if buyers complain.
+  USD 9.7 and 14.6. The page rounds that to USD 20 (`adFree.cryptoHelp`); measure again with `GET /v1/min-amount` if buyers complain.
 - The NOWPayments keys belong to an account that another product also uses: rotating them there means updating the two
   secrets of this repository too.
 - Crypto: the transfers of one order add up, and 95 % of the price is enough (exchange rates move while a
-  transfer travels). Less leaves the order as `partial`. NOWPayments does not tell us of money sent back
+  transfer travels). Less leaves the order as `partial`. So does a failed payment that did receive coins: the page asks the
+  buyer to write before sending more. The quote of a payment stays open up to 7 days and we count the coins against
+  it, so a late transfer can be worth less than the price: accepted, it is a few dollars at most. NOWPayments does not tell us of money sent back
   outside its own refunds: take those months back by hand only if it matters.
 
 What the payment adds (nothing that was free is behind it; the Warframe content policy does not allow it):

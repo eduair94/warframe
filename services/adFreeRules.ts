@@ -123,6 +123,8 @@ export function cryptoPayment(order: AdFreeOrder, raws: any[]): ProviderPayment 
   const counted = mine.filter((raw) => coinsWorth(raw, mine, order) > 0);
   const received = counted.reduce((sum, raw) => sum + coinsWorth(raw, mine, order), 0);
   const any = (...states: string[]) => mine.some((raw) => states.includes(raw.payment_status));
+  // Coins that arrived under the minimum fail and stay at NOWPayments: that buyer must not pay again.
+  const stuck = mine.some((raw) => raw.payment_status === "failed" && Number(raw.actually_paid) > 0);
   const status: PaymentStatus | null =
     received >= order.amount * ENOUGH
       ? "approved"
@@ -130,7 +132,7 @@ export function cryptoPayment(order: AdFreeOrder, raws: any[]): ProviderPayment 
         ? "pending"
         : any("refunded")
           ? "refunded"
-          : received > 0
+          : received > 0 || stuck
             ? "partial"
             : any("failed")
               ? "rejected"
