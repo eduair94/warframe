@@ -12,6 +12,7 @@
 
       <client-only>
         <v-alert v-if="notice" class="af-alert" :type="notice.type" variant="tonal" role="status">{{ notice.text }}</v-alert>
+        <v-alert v-else-if="incomplete" class="af-alert" type="warning" variant="tonal">{{ say('partial') }}</v-alert>
         <v-progress-linear v-if="busy === 'confirm'" indeterminate color="#e7cf95" :aria-label="t('adFree.checking')" />
         <v-alert v-if="summary?.active" class="af-alert" type="success" variant="tonal">
           <p class="af-active">{{ summary.until ? t('adFree.activeUntil', { date: day(summary.until) }) : t('adFree.activeWaiting', { months: summary.waitingMonths }) }}</p>
@@ -117,6 +118,9 @@ const busy = ref<'' | PayMethod | 'confirm'>('')
 const dialog = ref(false)
 const notice = ref<{ type: 'success' | 'info' | 'warning' | 'error'; text: string } | null>(null)
 const signedIn = computed(() => auth.signedIn)
+
+/** Somebody whose coins fell short comes back later, without the order in the address. */
+const incomplete = computed(() => !summary.value?.active && summary.value?.payments.some((p) => p.status === 'partial'))
 
 const money = (value: number) => `USD ${value}`
 const day = (iso: string) => new Date(iso).toLocaleDateString(locale.value, { dateStyle: 'long' })
