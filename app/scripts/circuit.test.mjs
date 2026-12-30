@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import messages from '../i18n/messages/circuit.ts'
 import { circuitDay, circuitPriceLink, circuitState, currentGroup, INCARNON_ROTATION, nextWeekStart } from '../app/data/circuit.ts'
-import { calendarFile, googleCalendarUrl } from '../app/utils/circuit-reminder.ts'
+import { calendarFile, googleCalendarUrl } from '../app/utils/calendar-reminder.ts'
 
 const WEEK = 7 * 86_400_000
 
@@ -35,6 +35,7 @@ test('prices link to pages that exist', () => {
 })
 
 const reminder = {
+  topic: 'circuit',
   title: 'Торид; снова, в Цепи', details: 'Доступно на этой неделе в Цепи Дувири, начиная со сброса в понедельник.',
   startMs: Date.UTC(2027, 1, 1), url: 'https://site.test/ru/circuit',
 }
@@ -54,6 +55,12 @@ test('Google Calendar gets the same event', () => {
   assert.equal(url.searchParams.get('dates'), '20270201T000000Z/20270201T010000Z')
   assert.equal(url.searchParams.get('text'), reminder.title)
   assert.match(url.searchParams.get('details'), /\nhttps:\/\/site\.test\/ru\/circuit$/)
+})
+
+test('an event with its own end keeps it', () => {
+  const visit = { ...reminder, topic: 'baro', startMs: Date.UTC(2027, 0, 8, 14), endMs: Date.UTC(2027, 0, 10, 14) }
+  assert.match(calendarFile(visit), /UID:baro-[\s\S]*DTSTART:20270108T140000Z\r\nDTEND:20270110T140000Z/)
+  assert.equal(new URL(googleCalendarUrl(visit)).searchParams.get('dates'), '20270108T140000Z/20270110T140000Z')
 })
 
 test('every language has the reminder texts with their placeholders', () => {

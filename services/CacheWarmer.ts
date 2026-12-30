@@ -36,6 +36,8 @@ const DEFAULT_WARM_PATHS = [
   "/market_analytics",
   "/endo_flip",
   "/riven_weapons",
+  // Also what makes the API notice that Baro came (services/baro/BaroService.ts).
+  "/baro",
 ];
 
 function getWarmPaths(): string[] {

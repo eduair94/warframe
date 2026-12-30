@@ -18,6 +18,9 @@
  *  - hot     warframe.market's `/v2/orders/recent` feed showed an order newer
  *            than our last fetch that can move the stored price (see
  *            movesStoredPrice): refresh, at most once per `hotMinIntervalMs`
+ *  - focus   somebody is deciding on it right now (what Baro Ki'Teer sells while he is here): at most
+ *            `hotMinIntervalMs` old. The feed does not cover them: he sells mods at rank 0, and an order at
+ *            that rank does not move the stored price
  *  - liquid  traded a lot (48h volume >= `liquidVolume`): at most `liquidMaxAgeMs` old
  *  - active  has a price or some volume: at most `activeMaxAgeMs` old
  *  - idle    empty market: at most `idleMaxAgeMs` old
@@ -27,7 +30,7 @@
  * the idle tail.
  */
 
-export type RefreshTier = 'new' | 'hot' | 'liquid' | 'active' | 'idle';
+export type RefreshTier = 'new' | 'hot' | 'focus' | 'liquid' | 'active' | 'idle';
 export type RefreshOutcome = 'saved' | 'skipped' | 'removed' | 'failed';
 
 /** The fields the scheduler reads from a stored catalogue item. */
@@ -144,6 +147,7 @@ function toMs(value: RefreshItem['priceUpdate']): number {
 export class PriceRefreshScheduler<T extends RefreshItem = RefreshItem> {
   private readonly entries = new Map<string, Entry<T>>();
   private readonly byId = new Map<string, string>();
+  private focus: ReadonlySet<string> = new Set();
 
   constructor(
     private readonly policy: PriceRefreshPolicy = DEFAULT_PRICE_REFRESH_POLICY,
@@ -177,6 +181,11 @@ export class PriceRefreshScheduler<T extends RefreshItem = RefreshItem> {
     for (const [urlName, entry] of this.entries) {
       if (entry.item.id) this.byId.set(entry.item.id, urlName);
     }
+  }
+
+  /** Replaces the items to keep as fresh as the hot ones, whatever the feed says of them. */
+  setFocus(urlNames: Iterable<string>): void {
+    this.focus = new Set(urlNames);
   }
 
   /**
@@ -262,6 +271,7 @@ export class PriceRefreshScheduler<T extends RefreshItem = RefreshItem> {
   private tier(entry: Entry<T>): RefreshTier {
     if (entry.refreshedAt === 0) return 'new';
     if (entry.activityAt > entry.refreshedAt) return 'hot';
+    if (this.focus.has(entry.item.url_name)) return 'focus';
     const market = entry.item.market ?? {};
     const volume = Number(market.volume) || 0;
     if (volume >= this.policy.liquidVolume) return 'liquid';
@@ -272,7 +282,8 @@ export class PriceRefreshScheduler<T extends RefreshItem = RefreshItem> {
   private intervalOf(tier: RefreshTier): number {
     switch (tier) {
       case 'new': return 0;
-      case 'hot': return this.policy.hotMinIntervalMs;
+      case 'hot':
+      case 'focus': return this.policy.hotMinIntervalMs;
       case 'liquid': return this.policy.liquidMaxAgeMs;
       case 'active': return this.policy.activeMaxAgeMs;
       default: return this.policy.idleMaxAgeMs;

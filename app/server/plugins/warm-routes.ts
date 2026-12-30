@@ -14,6 +14,7 @@ export default defineNitroPlugin(() => {
   const base = `http://127.0.0.1:${port}`
   const routes = [
     '/',
+    '/baro',
     '/movers',
     '/volatility',
     '/timing',

@@ -679,6 +679,7 @@ const marketMenu = { contentClass: 'market-popover' }
 const shortcuts = [
   // First on purpose: it is the page people look for on Google every week.
   { to: '/circuit', label: 'nav.items.circuit', icon: 'mdi-calendar-sync' },
+  { to: '/baro', label: 'nav.items.baro', icon: 'mdi-storefront-outline' },
   { to: '/comparison', label: 'nav.items.setVsParts', icon: 'mdi-scale-balance' },
   { to: '/relics-value', label: 'nav.items.relicValue', icon: 'mdi-diamond-stone' },
   { to: '/guides', label: 'nav.items.knowledgeCenter', icon: 'mdi-book-open-page-variant' },

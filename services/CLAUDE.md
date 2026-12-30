@@ -26,6 +26,9 @@ barrel export.
 - **`alerts/`** — alert channels (email, Discord, Telegram, webhook, RSS): detect, store the event, deliver with retries.
 - **`collection.ts`** — driver access with atomic updates for the three above; `mailer.ts`, `dailyCounter.ts`,
   `net/publicHost.ts` (the only way to call an address that a user wrote), `siteFeedback.ts`.
+- **`baro/`** — Baro Ki'Teer: `history.json` (visits up to Dec 2026, made by `scripts/build-baro-history.mjs`), the visits recorded
+  since, prices, advice and videos. It hangs from reads of `/baro`. Try it over live data, also as if he were here, with
+  `npx ts-node --transpile-only scripts/dev/baro-serve.ts 3598 here`.
 - **`live/`** — real-time feed engine (own process, `live.ts`).
 
 ## Conventions

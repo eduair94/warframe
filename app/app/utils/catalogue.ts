@@ -213,6 +213,9 @@ const CATALOGUE_FREE_ROUTES = new Set([
   'faq',
   'creators',
   'circuit',
+  // Its own answer brings the price and the picture of everything Baro sells.
+  'baro',
+  'baro-item',
   // Hub and detail: /missions and /mission/:slug already carry each reward's
   // price and current thumbnail. The drops dialog asks for the catalogue itself.
   'mission-slug',
@@ -238,7 +241,7 @@ const CATALOGUE_FREE_PREFIXES = ['guides']
 const ITEM_PAGES: Record<string, string> = { 'set-set': 'set', 'relic-relic': 'relic' }
 
 /** Routes that print item names, with or without the catalogue, so need their dictionary. */
-const ITEM_NAME_ROUTES = new Set(['mission-slug', ...Object.keys(ITEM_PAGES)])
+const ITEM_NAME_ROUTES = new Set(['mission-slug', 'baro', 'baro-item', ...Object.keys(ITEM_PAGES)])
 
 /**
  * Where the catalogue is read from. Bump the key when the row shape changes: Cloudflare may keep the previous answer

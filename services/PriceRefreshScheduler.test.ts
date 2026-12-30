@@ -152,6 +152,19 @@ describe('PriceRefreshScheduler', () => {
     expect(s.noteActivity('id_a', Number.NaN)).toBe(false);
   });
 
+  it('keeps what Baro sells at most 15 minutes old while it is in focus', () => {
+    const c = clock();
+    const s = new PriceRefreshScheduler(DEFAULT_PRICE_REFRESH_POLICY, c.now);
+    s.load([item('on_sale', 16 * MIN, active), item('other', 16 * MIN, active), item('fresh', 14 * MIN, active)]);
+    s.setFocus(['on_sale', 'fresh', 'unknown']);
+    expect(s.tierOf('on_sale')).toBe('focus');
+    expect(drain(s)).toEqual(['on_sale']);
+    s.complete('on_sale', 'saved', c.now());
+    s.setFocus([]);
+    c.advance(16 * MIN);
+    expect(drain(s)).toEqual([]);
+  });
+
   it('never hands the same item to two workers', () => {
     const s = new PriceRefreshScheduler(DEFAULT_PRICE_REFRESH_POLICY, clock().now);
     s.load([item('only', null)]);

@@ -27,6 +27,7 @@ export const navLinks: NavLink[] = [
   { to: '/star-chart-3d', key: 'dropMap3d', icon: 'mdi-rotate-orbit', group: 'Analytics' },
   { to: '/mission', key: 'missions', icon: 'mdi-map-search-outline', group: 'Analytics' },
   { to: '/ducats', key: 'ducats', icon: 'mdi-cash-multiple', group: 'Analytics' },
+  { to: '/baro', key: 'baro', icon: 'mdi-storefront-outline', group: 'Tools' },
   { to: '/endo', key: 'endoPlat', icon: 'mdi-swap-horizontal', group: 'Tools' },
   { to: '/relic-farming', key: 'relicFarming', icon: 'mdi-timer-sand', group: 'Tools' },
   { to: '/forma-relics', key: 'formaRelics', icon: 'mdi-vector-triangle', group: 'Tools' },
@@ -48,11 +49,11 @@ export const navLinks: NavLink[] = [
   { to: '/developers', key: 'developers', icon: 'mdi-api', group: 'Resources' },
 ]
 
-/** Where to go next, at the end of every page: the pages people open most, four per group. */
+/** Where to go next, at the end of every page: the pages people open most, four or five per group. */
 const FOOTER_PAGES: Record<string, string[]> = {
   prices: ['/set', '/relic', '/relics-value', '/vaulted-worth'],
   analytics: ['/live', '/flip', '/movers', '/comparison'],
-  tools: ['/foundry', '/circuit', '/riven-value', '/tools'],
+  tools: ['/baro', '/foundry', '/circuit', '/riven-value', '/tools'],
   guides: ['/guides', '/guides/new-player', '/guides/endo', '/faq'],
 }
 export const footerGroups = Object.entries(FOOTER_PAGES).map(([key, pages]) => ({

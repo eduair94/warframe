@@ -1,0 +1,67 @@
+/* The boxes of /baro and /baro/<item>: one grid of equal halves on top of the shared ledger look (analytics.css). */
+.bk-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  padding: 20px 30px 26px;
+}
+.bk-panel {
+  min-width: 0;
+  padding: 18px 20px 20px;
+  background: linear-gradient(160deg, rgba(200, 168, 92, 0.06), rgba(0, 0, 0, 0.2));
+  border: 1px solid rgba(200, 168, 92, 0.24);
+}
+.bk-panel--wide { grid-column: 1 / -1; }
+.bk-panel h2 {
+  margin: 0 0 4px;
+  color: var(--gold-ink);
+  font: 700 1.25rem/1.25 var(--font-display);
+}
+.bk-sub {
+  margin: 0 0 12px;
+  max-width: 90ch;
+  color: #b4b9ca;
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+.bk-more { margin-top: 14px; }
+.bk-link { color: var(--gold-ink); text-underline-offset: 4px; }
+.bk-link:hover { color: var(--energy); }
+
+/* The list of dates or items: short facts in as many columns as fit. */
+.bk-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 0 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.bk-facts li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 40px;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.92rem;
+}
+.bk-facts li > :last-child {
+  flex: none;
+  color: var(--ink-dim);
+  font-family: var(--font-hud);
+}
+.bk-grid [hidden] { display: none !important; }
+@media (width >= 640px) {
+  .bk-grid .bk-phone { display: none; }
+}
+
+@media (width < 960px) {
+  .bk-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (width < 640px) {
+  .bk-grid { gap: 12px; padding: 14px 12px 18px; }
+  .bk-panel { padding: 16px 14px; }
+  .bk-grid .bk-late { display: none !important; }
+  .bk-facts .bk-link { padding: 8px 0; }
+}

@@ -28,6 +28,7 @@ import { mountPublicApi } from './services/publicApi/routes';
 import { SitePages } from './services/publicApi/sitePages';
 import { LoopbackReads } from './services/publicApi/siteReads';
 import { apiOrigin } from './services/publicOrigin';
+import { BaroService, webSources } from './services/baro/BaroService';
 import { SiteFeedback } from './services/siteFeedback';
 import { PRICES_SYNC_ID, SYNC_STATUS_COLLECTION, createSyncStatusReader } from './services/SyncStatus';
 
@@ -174,6 +175,21 @@ async function main() {
     server.getJsonCache('endo_flip', async (req: Request): Promise<any> => {
         return m.getEndoFlip();
     });
+    // Baro Ki'Teer: when he comes, what he sells and whether it is worth its ducats. A minute of cache: the page has
+    // to show his wares as soon as he arrives.
+    const BARO_CACHE_SECONDS = 60;
+    // '' is the key of the home route, whose address is only the slash that readShared puts first.
+    const baro = new BaroService(webSources(() => server.readShared('', () => m.getItemsDatabaseServer())));
+    server.getJsonCache('baro', async (_req: Request): Promise<any> => {
+        return baro.board();
+    }, BARO_CACHE_SECONDS);
+    // One item: its price, every visit that brought it, and how its price moved around them.
+    server.getJsonCache('baro/:slug', async (req: Request): Promise<any> => {
+        const slug = String(req.params.slug || '');
+        // Whitelist the slug: the cache key is req.originalUrl, so reject junk.
+        if (!/^[a-z0-9_-]+$/.test(slug)) return null;
+        return baro.item(slug);
+    }, BARO_CACHE_SECONDS);
     // Riven fair-value page: weapon picker list + one weapon's auction corpus.
     server.getJsonCache('riven_weapons', async (req: Request): Promise<any> => {
         const weapons = await m.getRivenWeaponsList();

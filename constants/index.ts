@@ -181,6 +181,12 @@ export const COLLECTIONS = {
   /** WFCD drop-data backup: two documents (map + index), see DropService */
   DROPS: 'warframe-drops',
 
+  /** Baro Ki'Teer: one document per visit, what he sold and where (see services/baro) */
+  BARO_VISITS: 'warframe-baro-visits',
+
+  /** YouTube videos about those visits, one document per video */
+  BARO_VIDEOS: 'warframe-baro-videos',
+
   /** Localized game-noun name dictionaries: one document per (scope, lang), see TranslationService */
   TRANSLATIONS: 'warframe-translations',
 

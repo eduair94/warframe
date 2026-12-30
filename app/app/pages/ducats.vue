@@ -9,6 +9,7 @@
             <template #platinum><span class="accent-a">{{ t('ducatsPage.hero.titlePlatinum') }}</span></template>
           </i18n-t>
           <p class="an-lede">{{ t('ducatsPage.hero.lede') }}</p>
+          <NuxtLink class="ducats-baro" :to="localePath('/baro')">{{ t('baro.title') }} →</NuxtLink>
         </div>
         <client-only>
           <template #fallback><div class="an-hero__hold" aria-hidden="true"></div></template>
@@ -135,6 +136,7 @@ import { useDisplay } from 'vuetify'
 import { useItemsStore } from '~/stores/items'
 
 const { t } = useI18n()
+const localePath = useLocalePath()
 const { localItemName } = useLocalizedName()
 const itemsStore = useItemsStore()
 const allItems = computed(() => itemsStore.allItems)
@@ -344,3 +346,7 @@ onMounted(() => {
   finishLoading()
 })
 </script>
+
+<style scoped>
+.ducats-baro { display: inline-block; margin-top: 14px; color: #e7cf95; font-weight: 600; text-underline-offset: 4px; }
+</style>

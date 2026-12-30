@@ -225,11 +225,13 @@ export default defineNuxtConfig({
       '/set/**': { cache: false },
       '/relic/**': { cache: false },
       '/mission/**': { cache: false },
+      '/baro/*': { cache: false },
       ...Object.fromEntries(
         NON_DEFAULT_LOCALES.flatMap((c) => [
           [`/${c}/set/**`, { cache: false }],
           [`/${c}/relic/**`, { cache: false }],
-          [`/${c}/mission/**`, { cache: false }]
+          [`/${c}/mission/**`, { cache: false }],
+          [`/${c}/baro/*`, { cache: false }]
         ])
       ),
       // `strategy: 'prefix_except_default'` means English lives at the bare `/`,

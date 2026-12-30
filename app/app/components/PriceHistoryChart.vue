@@ -27,6 +27,7 @@
           :y2="height - padding"
           class="baseline"
         />
+        <line v-for="x in markLines" :key="x" :x1="x" :y1="padding" :x2="x" :y2="height - padding" class="mark" />
         <polyline :points="linePoints" class="price-line" />
         <circle :cx="lastX" :cy="lastY" r="4" class="endpoint" />
       </svg>
@@ -86,10 +87,19 @@ export default defineComponent({
       type: Object as PropType<Trend | null>,
       default: null,
     },
+    /** Days (YYYY-MM-DD) to mark with a vertical line; those outside the series are left out. */
+    marks: {
+      type: Array as PropType<string[]>,
+      default: () => [],
+    },
+    /** Units of the drawing across: more for a wide box, so that the line fills it. */
+    width: {
+      type: Number,
+      default: 320,
+    },
   },
   data() {
     return {
-      width: 320,
       height: 90,
       padding: 8,
     };
@@ -119,6 +129,13 @@ export default defineComponent({
           return `${x.toFixed(1)},${y.toFixed(1)}`;
         })
         .join(' ');
+    },
+    markLines(): number[] {
+      const last = this.points.length - 1;
+      const step = (this.width - this.padding * 2) / last;
+      return this.marks
+        .filter((day) => day >= this.points[0]!.date.slice(0, 10) && day <= this.points[last]!.date.slice(0, 10))
+        .map((day) => this.padding + this.points.findIndex((point) => point.date.slice(0, 10) >= day) * step);
     },
     lastX(): number {
       return this.width - this.padding;
@@ -203,6 +220,11 @@ export default defineComponent({
 .baseline {
   stroke: rgba(128, 128, 128, 0.25);
   stroke-width: 1;
+}
+.mark {
+  stroke: #35d6d0;
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
 }
 .price-line {
   fill: none;

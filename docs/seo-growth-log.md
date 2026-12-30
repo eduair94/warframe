@@ -23,6 +23,13 @@ actions (`market_open`, guide-to-tool navigation, watchlists) and retention. Mis
 data is not zero traffic. Do not claim that a deployment caused growth from a short before/after window.
 Keep raw private analytics exports under ignored `tmp/`, outside version control.
 
+## 2026-12-30 — Baro Ki'Teer page
+
+- New `/baro`: countdown and relay of the visit, everything he sells (or sold last time) with ducats, credits, what players pay and advice, items away longer than usual, how prices move after a visit, videos of the visit and FAQ. One page per traded item (`/baro/primed_flow`) with every date he brought it and its price chart. Thirteen languages; items that cannot be traded have a page with `noindex` and stay out of the sitemap.
+- Facts of each visit come from the game's world state and are stored from now on; the visits up to December 25 are a baked file built once from the WARFRAME Wiki, credited on the page. Videos come from the RSS feeds of the channels in `services/baro/videos.ts`; the long-lived guides are in `app/app/data/baro.ts` and need a look after a big change to Baro.
+- Measured on our price history: a week after a visit the items he sold trade about 22% lower and a month after about 17% lower (175 cases since July 2026). The eight items longest overdue came in the next visit 24% of the time against 11% for any item (44 visits).
+- Next check: January 8, 2027 14:00 UTC, his first arrival with this page. Wares should show within two minutes; look for items without a name and add their names if the community list lacks them.
+
 ## 2026-12-30 — verify the Tenno Ledger domain migration
 
 - Production now uses https://tennoledger.com. Preserved upstream changes through 406b48a, including the domain migration and existing browser-data handoff. Confirmed that the apparently active deploy was actually a pull-request check on feat/footer; main's full deployment had completed. No duplicate deploy or changes to that branch.
