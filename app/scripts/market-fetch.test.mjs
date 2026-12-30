@@ -8,6 +8,7 @@ import { parse } from '@vue/compiler-sfc'
 import { computed, reactive, shallowRef, ref, watch } from 'vue'
 import { catalogueAddress, opensWithFirstRows, packCatalogue, unpackCatalogue, routeNeedsCatalogue, routeNeedsItemNames } from '../app/utils/catalogue.ts'
 import { mostTraded, openingItems, popularPrimeSets } from '../app/utils/first-rows.ts'
+import { freshnessAt } from '../app/utils/market-freshness.ts'
 import { fetchMarketData } from '../app/utils/market-fetch.ts'
 
 afterEach(() => { delete globalThis.window; delete globalThis.$fetch })
@@ -397,4 +398,11 @@ test('empty SSR catalogue recovers immediately and can retry on navigation durin
   assert.equal(f.pending.length, 1)
   await f.answer([{ item_name: 'Example' }])
   assert.equal(f.store.allItems.length, 1)
+})
+
+test('a summary of the market goes stale with the clock, as the market itself does', () => {
+  const summary = { status: 'fresh', latestUpdate: '2026-01-01T00:00:00.000Z', counts: { fresh: 9, stale: 0, unknown: 0 } }
+  const at = minutes => freshnessAt(summary, Date.parse(summary.latestUpdate) + minutes * 60_000).status
+  assert.deepEqual([at(5), at(60), at(61)], ['fresh', 'fresh', 'stale'])
+  assert.equal(freshnessAt({ ...summary, status: 'unknown', latestUpdate: null }, Date.now()).status, 'unknown')
 })

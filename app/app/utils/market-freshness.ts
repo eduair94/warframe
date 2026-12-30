@@ -88,6 +88,12 @@ export function catalogueFreshness(
   }
 }
 
+/** A summary made earlier, read now: with no newer price since, the clock alone can make it stale. */
+export function freshnessAt(summary: CatalogueFreshness, nowMs: number): CatalogueFreshness {
+  const stalled = !!summary.latestUpdate && nowMs - Date.parse(summary.latestUpdate) > MARKET_SYNC_STALL_MS
+  return stalled ? { ...summary, status: 'stale' } : summary
+}
+
 /** Stable UTC display on the server and browser, regardless of their timezone. */
 export function marketTimestampUtc(iso: string): string {
   return `${iso.slice(0, 19).replace('T', ' ')} UTC`

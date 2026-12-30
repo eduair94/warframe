@@ -8,6 +8,9 @@ import * as vue from 'vue'
 import * as renderer from 'vue/server-renderer'
 import { RouterLink } from 'vue-router'
 import * as vuetify from 'vuetify/dist/vuetify.js'
+import { createVueI18nAdapter } from 'vuetify/locale/adapters/vue-i18n'
+import { en as vuetifyEnglish } from 'vuetify/locale'
+import { createI18n, useI18n } from 'vue-i18n'
 import * as relativeTime from '../app/utils/relative-time.ts'
 import { compareSpread, spreadOf } from '../app/utils/marketLookup.ts'
 import { FIRST_ROWS, mostTraded, openingItems, popularPrimeSets } from '../app/utils/first-rows.ts'
@@ -94,9 +97,15 @@ async function renderHome(q = '', store = { allItems: catalogue }) {
   }
   runInNewContext(home, scope)
   const app = vue.createSSRApp(scope.exports.default)
-  Object.assign(app.config.globalProperties, { spreadOf, FIRST_ROWS })
+  app.config.globalProperties.spreadOf = spreadOf
   app.use(router)
-  app.use(vuetify.createVuetify({ ssr: true, components: vuetify.components, directives: vuetify.directives }))
+  // The texts of Vuetify go through vue-i18n, as on the site: its own reader fills in placeholders that this one does not.
+  const i18n = createI18n({ legacy: false, locale: 'en', messages: { en: { $vuetify: vuetifyEnglish } } })
+  app.use(i18n)
+  app.use(vuetify.createVuetify({
+    ssr: true, components: vuetify.components, directives: vuetify.directives,
+    locale: { adapter: createVueI18nAdapter({ i18n, useI18n }) },
+  }))
   app.component('NuxtLink', RouterLink)
   app.component('CatalogueEmpty', await emptyList(store))
   for (const name of ['MarketWatchButton', 'LastTransactionCell', 'ItemComparison', 'DropLocationsDialog',

@@ -78,7 +78,7 @@
           :row-props="rowProps"
           :headers="headers"
           :items="tableItems"
-          :items-per-page="FIRST_ROWS"
+          v-model:items-per-page="perPage"
           :items-per-page-options="[10, 20, 30, 40, 50]"
           :page-text="pageText"
           class="money_table"
@@ -706,9 +706,15 @@ const tableItems = computed(() => {
   return opening.value && !asOpened.value ? [] : mostTraded(all_items.value, FIRST_ROWS)
 })
 // Until then the count of the footer comes from here: the table only knows the rows it was given.
-const pageText = computed(() => (wholeTable.value || !tableItems.value.length
-  ? undefined
-  : vuetifyText('$vuetify.dataFooter.pageText', '{0}', '{1}', opening.value?.total ?? all_items.value.length)))
+const perPage = ref(FIRST_ROWS)
+const pageText = computed(() => {
+  const rows = tableItems.value.length
+  if (wholeTable.value || !rows) return undefined
+  return vuetifyText('$vuetify.dataFooter.pageText', (marketPage.value - 1) * perPage.value + 1,
+    Math.min(marketPage.value * perPage.value, rows), opening.value?.total ?? all_items.value.length)
+})
+// How many a search found, once there is a market to search.
+const found = () => (opening.value ? undefined : all_items.value.length)
 const min_volume = ref(0)
 // Deep-linkable search (?q=…): powers the WebSite SearchAction / sitelinks
 // searchbox declared in app.vue and lets any /?q=ash+prime link land pre-filtered.
@@ -1038,7 +1044,7 @@ function clearTags() {
 function toggleWatched() {
   watchedOnly.value = !watchedOnly.value
   filter()
-  trackFilter('watchlist', watchedOnly.value, { results_count: all_items.value.length })
+  trackFilter('watchlist', watchedOnly.value, { results_count: found() })
 }
 
 function reset() {
@@ -1167,10 +1173,10 @@ function onFilterSubmit() {
     min_volume: Number(min_volume.value) || 0,
     tag_count: includedTags.value.length + excludedTags.value.length,
     has_search: !!search.value,
-    results_count: all_items.value.length,
+    results_count: found(),
   })
   if (search.value?.trim()) {
-    trackSearch(String(search.value), all_items.value.length, { method: 'submit' })
+    trackSearch(String(search.value), found(), { method: 'submit' })
   }
   nextTick(() => {
     const board = document.getElementById('market-prices')

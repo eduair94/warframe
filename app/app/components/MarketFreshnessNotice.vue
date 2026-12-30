@@ -19,14 +19,16 @@
 </template>
 
 <script setup lang="ts">
-import { catalogueFreshness, marketTimestampUtc } from '~/utils/market-freshness'
+import { catalogueFreshness, freshnessAt, marketTimestampUtc } from '~/utils/market-freshness'
 
 const items = useItemsStore()
 const { t } = useI18n()
 // Moved by useMarketClock, in app.vue.
 const clock = useState<number>('market-freshness-clock', () => Date.now())
 // The first rows cannot speak for the whole catalogue: the server read it and says it for them.
-const freshness = computed(() => items.opening?.freshness ?? catalogueFreshness(items.allItems, clock.value))
+const freshness = computed(() => (items.opening
+  ? freshnessAt(items.opening.freshness, clock.value)
+  : catalogueFreshness(items.allItems, clock.value)))
 </script>
 
 <style scoped>
