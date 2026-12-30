@@ -1655,6 +1655,10 @@ onBeforeUnmount(() => {
   .sc3-head .an-eyebrow {
     display: none;
   }
+  .sc3-head::before {
+    inset: -12px -14px -4px;
+    background: linear-gradient(rgba(5, 6, 13, 0.8) 70%, transparent);
+  }
   .sc3-head__links {
     gap: 8px;
   }

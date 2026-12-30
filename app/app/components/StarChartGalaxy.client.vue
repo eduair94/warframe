@@ -981,7 +981,7 @@ function labelRank(w: WorldObj, hits: Set<string> | null) {
   return w.type === 'moon' ? 3 : 2
 }
 
-/** Keeps every name at one size on the screen, above its world, and hides those that would cover another. */
+/** Keeps every name at one size on the screen, above its world, and hides those that find no free place. */
 function placeLabels() {
   if (!camera || !wrap.value) return
   const px = (wrap.value.clientHeight || 1) / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)))
@@ -1001,16 +1001,23 @@ function placeLabels() {
     // Seen from above, a ring reaches higher on the screen than its planet.
     const ring = RINGS[art ?? '']?.outer ?? 0
     const above = w.radius * (shape === 'object' ? 1.25 : Math.max(1.08, ring * Math.abs(camDir.y)))
-    const base = at.y - (above * px) / depth
+    const gap = (above * px) / depth
     const half = w.labelHalf * scale
-    const box = { x0: at.x - half, x1: at.x + half, y0: base - w.labelTall * scale, y1: base }
-    if (box.y0 < coveredTop && w.name !== props.selected) continue
-    if (taken.some((b) => box.x0 < b.x1 + 4 && box.x1 > b.x0 - 4 && box.y0 < b.y1 && box.y1 > b.y0)) continue
+    const tall = w.labelTall * scale
+    // Over its world, or under it when another name is there.
+    const box = [at.y - gap, at.y + gap + tall]
+      .map((y1) => ({ x0: at.x - half, x1: at.x + half, y0: y1 - tall, y1 }))
+      .find(
+        (o) =>
+          (o.y0 >= coveredTop || w.name === props.selected) &&
+          !taken.some((b) => o.x0 < b.x1 + 4 && o.x1 > b.x0 - 4 && o.y0 < b.y1 && o.y1 > b.y0),
+      )
+    if (!box) continue
     taken.push(box)
     w.labelBox = box
     w.label.visible = true
-    w.label.position.copy(camUp).multiplyScalar(above)
     const unit = (scale * depth) / px
+    w.label.position.copy(camUp).multiplyScalar(((at.y - box.y1) * depth) / px)
     w.label.scale.set(LABEL_W * unit, LABEL_H * unit, 1)
     ;(w.label.material as THREE.SpriteMaterial).opacity = hits && !hits.has(w.name) && w.name !== props.selected ? 0.3 : 1
   }
