@@ -112,3 +112,15 @@ export function marketSignal(market: MarketData | null | undefined): MarketSigna
 export function priceOrDash(price: number | null | undefined, format: (n: number) => string): string {
   return Number(price) > 0 ? `${format(Number(price))}p` : '—'
 }
+
+/** Cheapest seller minus best buyer; null when one side is missing, because there is nothing to compare. */
+export function spreadOf(market: MarketData | null | undefined): number | null {
+  if (!(Number(market?.sell) > 0 && Number(market?.buy) > 0)) return null
+  return Number(market?.diff) || 0
+}
+
+/** The spread as text, or a dash. A spread of zero is a real one. */
+export function spreadText(market: MarketData | null | undefined, format: (n: number) => string): string {
+  const spread = spreadOf(market)
+  return spread === null ? '—' : `${format(spread)}p`
+}

@@ -5,6 +5,7 @@ import { runInNewContext } from 'node:vm'
 import { computed, ref } from 'vue'
 import { parse } from '@vue/compiler-sfc'
 import { isVaultedPrime } from '../app/utils/vaulted-prime.ts'
+import { priceOrDash, spreadText } from '../app/utils/marketLookup.ts'
 import { compile, declarations } from './helpers/locale-routing.mjs'
 
 test('Prime eligibility requires explicit vault status, excluding relics and Primed mods', () => {
@@ -21,7 +22,7 @@ for (const page of ['vaulted', 'vaulted-worth']) test(`${page}: actual page pipe
   const prime = row('Frost Prime Set', true, ['warframe'])
   const rows = ref([row('Lith H6 Relic', true, ['relic'], 999), row('Primed Flow', true, ['arcane'], 999), row('Bo Prime Set', false, ['melee']), prime])
   const names = page === 'vaulted' ? ['isFullSet', 'vaultedItems', 'categoryOf', 'categoryOptions', 'filtered', 'fallbackRows', 'topDeal', 'stats'] : ['num', 'priceOf', 'categoryOf', 'decorated', 'categoryOptions', 'filtered', 'fallbackRows', 'topBuy', 'stats', 'VERDICT_RANK']
-  const context = { exports: {}, computed, isVaultedPrime, allItems: rows, items: rows, search: ref(''), minPrice: ref(0), category: ref('All'), sortKey: ref('price'), setsOnly: ref(false), verdictFilter: ref('all'), localItemName: r => r.item_name, localePath: p => p, mkt: p => p, fmtPlat: String, fmtSignedPct: String, t: k => k, verdictOf: () => 'buy' }
+  const context = { exports: {}, computed, isVaultedPrime, priceOrDash, spreadText, allItems: rows, items: rows, search: ref(''), minPrice: ref(0), category: ref('All'), sortKey: ref('price'), setsOnly: ref(false), verdictFilter: ref('all'), localItemName: r => r.item_name, localePath: p => p, mkt: p => p, fmtPlat: String, fmtSignedPct: String, t: k => k, verdictOf: () => 'buy' }
   runInNewContext(compile(declarations(source, names) + `\nexports.result = { categoryOptions, filtered, fallbackRows, stats, hero: ${page === 'vaulted' ? 'topDeal' : 'topBuy'} };`), context)
   const result = context.exports.result
   assert.equal(result.hero.value.item_name, prime.item_name)

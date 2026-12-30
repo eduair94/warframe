@@ -97,8 +97,8 @@
                 </td>
                 <td class="an-num an-strong">{{ priceOrDash(row.market.sell, fmtPlat) }}</td>
                 <td class="an-num">{{ priceOrDash(row.market.buy, fmtPlat) }}</td>
-                <td class="an-num" :class="{ up: row.market.diff > 0 }">{{ row.market.diff > 0 ? '+' : '' }}{{ fmtPlat(row.market.diff) }}p</td>
-                <td class="an-num">{{ fmtPct(spreadPct(row)) }}</td>
+                <td class="an-num" :class="{ up: Number(spreadOf(row.market)) > 0 }">{{ Number(spreadOf(row.market)) > 0 ? '+' : '' }}{{ spreadText(row.market, fmtPlat) }}</td>
+                <td class="an-num">{{ spreadOf(row.market) === null ? '—' : fmtPct(spreadPct(row)) }}</td>
                 <td class="an-num" :class="discountClass(row.discount)">{{ fmtSignedPct(row.discount) }}</td>
                 <td class="an-num">{{ fmtPlat(row.market.volume) }}</td>
                 <td class="an-num">{{ row.ducats ? fmtPlat(row.ducats) : '—' }}</td>
@@ -125,7 +125,7 @@
               </div>
               <div class="an-block">
                 <div class="an-block__lbl">{{ t('screener.card.signals') }}</div>
-                <div class="an-block__row"><span>{{ t('screener.table.spread') }}</span><b :class="{ up: row.market.diff > 0 }">{{ fmtPlat(row.market.diff) }}p</b></div>
+                <div class="an-block__row"><span>{{ t('screener.table.spread') }}</span><b :class="{ up: Number(spreadOf(row.market)) > 0 }">{{ spreadText(row.market, fmtPlat) }}</b></div>
                 <div class="an-block__row"><span>{{ t('screener.table.discount') }}</span><b :class="discountClass(row.discount)">{{ fmtSignedPct(row.discount) }}</b></div>
               </div>
             </div>
@@ -213,9 +213,11 @@ function discountOf(row: any): number {
   if (avg <= 0 || sell <= 0) return 0
   return ((avg - sell) / avg) * 100
 }
+/** Sorts after every real spread. */
+const NO_SPREAD = -1e9
 function spreadPct(row: any): number {
-  const sell = Number(row.market.sell) || 0
-  return sell > 0 ? ((row.market.diff || 0) / sell) * 100 : 0
+  const spread = spreadOf(row.market)
+  return spread === null ? NO_SPREAD : (spread / row.market.sell) * 100
 }
 function ducatEff(row: any): number {
   const sell = Number(row.market.sell) || 0
@@ -266,7 +268,7 @@ const filtered = computed<any[]>(() => {
   const dir = (a: number, b: number) => b - a
   const sorters: Record<string, (a: any, b: any) => number> = {
     discount: (a, b) => dir(a.discount, b.discount),
-    spread: (a, b) => dir(a.market.diff, b.market.diff),
+    spread: (a, b) => dir(spreadOf(a.market) ?? NO_SPREAD, spreadOf(b.market) ?? NO_SPREAD),
     spreadPct: (a, b) => dir(spreadPct(a), spreadPct(b)),
     volume: (a, b) => dir(a.market.volume || 0, b.market.volume || 0),
     ducatEff: (a, b) => dir(ducatEff(a), ducatEff(b)),
@@ -307,7 +309,7 @@ const topDealUrl = computed<string>(() => {
 
 const stats = computed<any>(() => {
   const list = priced.value
-  const spreads = list.map((r) => r.market.diff || 0)
+  const spreads = list.map((r) => spreadOf(r.market)).filter((s) => s !== null)
   return {
     total: list.length,
     underpriced: list.filter((r) => r.discount > 0).length,

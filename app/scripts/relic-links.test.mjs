@@ -121,9 +121,10 @@ for (const locale of locales) {
     ].map(path => prefixed(locale, path)))
     const detail = 'relic/[[relic]].vue'
     const detailLinks = linkRenderers.get(detail)
-    assert.equal(detailLinks.count, 1)
+    assert.equal(detailLinks.count, 2)
     const detailOutput = await render(detailLinks.render, pageScope(detail, localePath), router)
-    assert.equal(attr(detailOutput.anchors[0], 'href'), prefixed(locale, '/relics-value'))
+    // One under the picks when no relic is chosen, one when the relic does not exist.
+    assert.deepEqual(detailOutput.anchors.map(a => attr(a, 'href')), Array(2).fill(prefixed(locale, '/relics-value')))
     const events = []
     const context = { exports: {}, router, localePath, relicSlug: vue.ref(row.url_name),
       allSets: vue.ref([{ url_name: 'axi_a1_relic', item_name: 'Axi A1 Relic' }]),

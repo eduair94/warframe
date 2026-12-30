@@ -135,9 +135,14 @@ class Express {
   /**
    * The answer of a cached route, for code that needs a part of it: one row of a board, one node of the map. Same
    * copy and same key as the route, so the work is done once for everybody and the part always matches the whole.
+   *
+   * A route turns a failed build into `{ error }`. A reader that joins that build must fail too: taken as a board
+   * without rows, it would say "there is no such mission" about a real one.
    */
-  public readShared<T>(requestUrl: string, build: () => Promise<T>): Promise<T> {
-    return cache.getOrSet(`${this.baseUrl}${requestUrl}`, DEFAULT_CACHE_TTL_SECONDS * 1000, build);
+  public async readShared<T>(requestUrl: string, build: () => Promise<T>): Promise<T> {
+    const value: any = await cache.getOrSet(`${this.baseUrl}${requestUrl}`, DEFAULT_CACHE_TTL_SECONDS * 1000, build);
+    if (value?.error) throw new Error(String(value.error));
+    return value;
   }
 
   /**

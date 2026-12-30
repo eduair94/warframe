@@ -84,7 +84,7 @@
                 </td>
                 <td class="grp-b an-num an-strong">{{ priceOrDash(row.market.sell, fmtPlat) }}</td>
                 <td class="grp-a an-num">{{ priceOrDash(row.market.buy, fmtPlat) }}</td>
-                <td class="an-num">{{ fmtPlat(row.market.diff) }}p</td>
+                <td class="an-num">{{ spreadText(row.market, fmtPlat) }}</td>
                 <td class="an-num">{{ fmtPlat(row.market.volume) }}</td>
                 <td>
                   <v-btn icon size="small" color="#4fb3bf" :href="mkt(row.url_name)" target="_blank" :aria-label="t('vaultedPage.row.open', { name: localItemName(row) })" @click="onMarketOpen(row, 'row', i)">
@@ -206,9 +206,9 @@ const fallbackRows = computed(() =>
     href: isFullSet(row) ? localePath('/set/' + row.url_name) : mkt(row.url_name),
     name: row.item_name,
     cells: [
-      `${fmtPlat(row.market.sell)}p`,
-      `${fmtPlat(row.market.buy)}p`,
-      `${fmtPlat(row.market.diff)}p`,
+      priceOrDash(row.market.sell, fmtPlat),
+      priceOrDash(row.market.buy, fmtPlat),
+      spreadText(row.market, fmtPlat),
       fmtPlat(row.market.volume),
     ],
   })),

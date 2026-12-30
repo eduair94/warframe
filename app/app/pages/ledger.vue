@@ -698,12 +698,6 @@ onMounted(() => {
   letter-spacing: 0.04em;
   font-family: var(--font-hud);
   font-weight: 700;
-  color: #b6bcd0 !important;
-  background: transparent !important;
-}
-.le-side :deep(.v-btn.v-btn--active) {
-  background: rgba(212, 175, 90, 0.9) !important;
-  color: #17130a !important;
 }
 .le-submit {
   flex: 0 0 auto;

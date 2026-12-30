@@ -62,7 +62,7 @@
                 <img class="an-thumb" :src="itemThumb({ itemName: rw.itemName, thumb: rw.thumb, urlName: rw.url_name })" alt="" @error="onImgError" />
                 <button class="ms-row__name" type="button" @click="openDrops(rw)">{{ localName('items', rw.url_name, rw.itemName) }}</button>
                 <span class="ms-row__chance"><i class="ms-dot" :style="{ background: rarityColor(rw.rarity) }"></i>{{ fmtChance(rw.chance) }}%</span>
-                <span class="ms-row__plat">{{ rw.tradeable ? fmtPlat(rw.price) + 'p' : '—' }}</span>
+                <span class="ms-row__plat">{{ rw.tradeable ? priceOrDash(rw.price, fmtPlat) : '—' }}</span>
               </li>
             </ul>
             <p v-if="!rot.rewards.length" class="an-empty">{{ t('mission.noRewards') }}</p>
@@ -100,7 +100,7 @@
           </div>
         </header>
         <div class="an-filters"><div class="an-filters__row">
-          <input v-model="q" type="search" class="an-search an-field" :aria-label="t('mission.searchPlaceholder')" :placeholder="t('mission.searchPlaceholder')" />
+          <v-text-field v-model="q" density="compact" hide-details clearable prepend-inner-icon="mdi-magnify" :aria-label="t('mission.searchPlaceholder')" :placeholder="t('mission.searchPlaceholder')" class="an-search"></v-text-field>
         </div></div>
         <div class="an-tablewrap">
           <table class="an-table is-stack">
@@ -165,7 +165,7 @@ const hasFaction = computed(() => rows.value.some(row => row.faction))
 const hasLevels = computed(() => rows.value.some(row => row.minLevel != null && row.maxLevel != null))
 const q = ref('')
 const filteredRows = computed(() => {
-  const s = q.value.trim().toLowerCase()
+  const s = (q.value || '').trim().toLowerCase()
   if (!s) return rows.value
   return rows.value.filter((r) =>
     [r.location, r.planet, r.missionType, r.gameMode, r.faction].join(' ').toLowerCase().includes(s),
@@ -264,7 +264,7 @@ onMounted(() => {
 .ms-rot__lbl { color: var(--energy); font-family: var(--font-hud); font-size: 0.85rem; margin: 12px 0 6px; }
 .ms-list { list-style: none; margin: 0; padding: 0; }
 .ms-row { display: grid; grid-template-columns: 34px 1fr auto auto; align-items: center; gap: 12px; padding: 6px 0; border-bottom: 1px solid var(--line); }
-.ms-row__name { background: none; border: none; color: var(--ink); text-align: left; cursor: pointer; font: inherit; padding: 0; }
+.ms-row__name { background: none; border: none; color: var(--ink); text-align: left; cursor: pointer; font: inherit; padding: 0; min-height: 44px; }
 .ms-row__name:hover { color: var(--energy-hi, #7af0ea); }
 .ms-row__chance { color: var(--ink-dim); font-family: var(--font-hud); }
 .ms-row__plat { color: var(--gold-ink); font-family: var(--font-hud); min-width: 56px; text-align: right; }
@@ -273,7 +273,9 @@ onMounted(() => {
 .ms-note__tips { color: var(--ink-dim); }
 .ms-note__rel { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 12px; }
 .ms-note__rel-lbl { color: var(--ink-dim); font-family: var(--font-hud); font-size: 0.85rem; }
-.ms-foot { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--orokin-line); }
+.ms-rewards, .ms-note { padding-inline: 30px; }
+@media (width < 700px) { .ms-rewards, .ms-note, .ms-foot { padding-inline: 16px !important; } }
+.ms-foot { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 24px; padding: 16px 30px 20px; border-top: 1px solid var(--orokin-line); }
 .ms-foot__wiki { color: var(--energy); text-decoration: none; font-family: var(--font-hud); }
 .ms-link, .ms-link:visited { color: var(--gold-ink); text-decoration: none; }
 .ms-link:hover { color: var(--energy-hi, #7af0ea); }

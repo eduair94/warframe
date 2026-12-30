@@ -401,7 +401,7 @@ html { scroll-padding-block: 72px 96px; }
 .v-btn-toggle .v-btn,
 .v-btn-group .v-btn {
   border-radius: 0 !important;
-  color: var(--ink-dim) !important;
+  color: #b6bcd0 !important;
   font-family: var(--font-hud) !important;
   letter-spacing: 0.04em;
   /* A group that wraps gets `height: auto`, which left 18 px buttons on the set page. */
@@ -411,8 +411,8 @@ html { scroll-padding-block: 72px 96px; }
 .v-btn.v-btn--size-x-small { font-size: 0.75rem; }
 .v-btn-toggle .v-btn--active,
 .v-btn-group .v-btn--active {
-  background: var(--orokin-dim) !important;
-  color: var(--gold-ink) !important;
+  background: var(--orokin) !important;
+  color: #17131f !important;
 }
 .v-btn-toggle .v-btn--active .v-btn__overlay,
 .v-btn-group .v-btn--active .v-btn__overlay {

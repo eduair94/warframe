@@ -689,12 +689,6 @@ onMounted(async () => {
   text-transform: none;
   letter-spacing: 0;
   border-radius: 0;
-  color: #b6bcd0 !important;
-  background: transparent !important;
-}
-.ac-minitoggle :deep(.v-btn.v-btn--active) {
-  background: rgba(200, 168, 92, 0.9) !important;
-  color: #17130a !important;
 }
 .ac-switch :deep(.v-label) {
   font-family: 'Rajdhani', sans-serif;

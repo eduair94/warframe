@@ -58,6 +58,7 @@
       <div v-if="!setSlug" class="st-state">
         <span class="st-state__node" aria-hidden="true"></span>
         <p>{{ t('setDetail.pickPrompt') }}</p>
+        <StartPicks :picks="startPicks" :label="t('setDetail.pickPrompt')" @pick="onStartPick" />
         <nuxt-link class="st-state__link" :to="localePath('/comparison')">
           {{ t('setDetail.browseAll') }} →
         </nuxt-link>
@@ -419,6 +420,18 @@ const allSetsLocalized = computed(() =>
 )
 
 const setSlug = computed(() => route.params.set as string | undefined)
+const startPicks = computed(() =>
+  setSlug.value ? [] : mostSold(allSets.value).map((s) => ({
+    id: s.url_name as string,
+    name: localItemName(s),
+    thumb: itemThumb({ urlName: s.url_name }),
+    to: localePath('/set/' + s.url_name),
+    note: priceOrDash(s.market?.sell, (n) => String(Math.round(n))),
+  })),
+)
+function onStartPick(id: string) {
+  trackSelectItem(allSets.value.find((s) => s.url_name === id)?.item_name || id, { source: 'start_pick' })
+}
 const meantSet = meantSlug('set', setSlug.value, allSets.value)
 if (meantSet) await navigateTo(localePath('/set/' + meantSet), { redirectCode: 301, replace: true })
 const setName = computed(() => prettifySlug(setSlug.value))

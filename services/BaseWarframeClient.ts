@@ -600,6 +600,8 @@ export abstract class BaseWarframeClient {
    *   relic and every item, which took 2 to 7 s for each relic page nobody had opened lately.
    */
   async getRelicEv(urlName: string, readBoard: () => Promise<any[]> = () => this.getRelicsEv()): Promise<any | null> {
+    // A wrong name costs one lookup, not a board: without Redis the board is kept for three seconds only.
+    if (!(await this.relicService.findRelicByUrlName(urlName))) return null;
     const rows = await readBoard();
     return rows.find((r) => r.url_name === urlName) ?? null;
   }

@@ -108,6 +108,13 @@ function play() {
   background: #000;
   display: block;
 }
+/* The ring is drawn over the picture and its shade; the box of the video cuts one drawn outside. */
+.yt__poster:focus-visible::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--energy);
+}
 .yt__thumb {
   width: 100%;
   height: 100%;

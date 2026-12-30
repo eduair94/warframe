@@ -311,12 +311,6 @@
   text-transform: none;
   letter-spacing: 0;
   font-weight: 600;
-  color: #b6bcd0 !important;
-  background: transparent !important;
-}
-.an-refine .v-btn-toggle .v-btn.v-btn--active {
-  background: rgba(212, 175, 90, 0.9) !important;
-  color: #17131f !important;
 }
 
 .an-cats {
@@ -794,6 +788,9 @@
   align-items: center;
   gap: 12px;
 }
+/* The width that lines the verdicts up in a table takes a third of a phone card from the name. */
+.an-card__head > .pill { flex: none; min-width: 0; max-width: 50%; }
+.an-card__head + .an-card__blocks { margin-top: 13px; }
 .an-card__title {
   flex: 1;
   min-width: 0;

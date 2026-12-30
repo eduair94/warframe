@@ -145,7 +145,7 @@
           <div class="sc-panel__head">
             <div>
               <div class="an-eyebrow">{{ t('starChart.panel.missions', { count: selectedData.nodeCount }, selectedData.nodeCount) }}</div>
-              <h2 class="sc-panel__title">{{ selectedData.planet }}</h2>
+              <h2 class="sc-panel__title" tabindex="-1">{{ selectedData.planet }}</h2>
               <div class="sc-panel__wiki">
                 <a :href="worldWikiUrl(selectedData.planet)" target="_blank" rel="noopener noreferrer">
                   {{ t('starChart.panel.wiki') }} <v-icon size="11">mdi-open-in-new</v-icon>
@@ -574,6 +574,8 @@ const worlds = computed(() =>
 function pickWorld(name: string) {
   trackPlanetSelect(name, 'list')
   selectPlanet(name)
+  // On a desktop the world takes the place of the list, and the pressed button goes away with it.
+  if (!mobile.value) nextTick(() => panel.value?.querySelector<HTMLElement>('.sc-panel__title')?.focus({ preventScroll: true }))
 }
 function selectPlanet(name: string) {
   selected.value = name

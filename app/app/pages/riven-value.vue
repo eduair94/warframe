@@ -63,6 +63,7 @@
 
         <div v-else-if="!selected" class="an-empty">
           {{ t('rivenValue.states.pickWeapon') }}
+          <StartPicks :picks="startPicks" :label="t('rivenValue.states.pickWeapon')" @pick="onStartPick" />
         </div>
 
         <div v-else-if="loadingWeapon" class="an-empty">{{ t('rivenValue.states.loading') }}</div>
@@ -280,6 +281,18 @@ const weaponOptions = computed<any[]>(() =>
       item_name: w.item_name,
     })),
 )
+const { itemThumb } = useItemThumb()
+const startPicks = computed(() =>
+  mostAuctioned(weapons.value).map((w) => ({
+    id: w.url_name,
+    name: localName('riven-weapons', w.url_name, w.item_name),
+    thumb: itemThumb({ urlName: w.url_name, itemName: w.item_name, thumb: w.thumb }),
+  })),
+)
+function onStartPick(id: string) {
+  selected.value = id
+  onWeaponChange(id, 'start_pick')
+}
 // SSR-only crawlable snapshot for <SeoFallbackTable> (see that component for
 // why): the per-weapon riven listings (`pagedAuctions`) only exist after a
 // user picks a weapon (client-only $fetch in onWeaponChange), so they are NOT
@@ -381,7 +394,7 @@ watch(gradedAuctions, () => {
 })
 
 // ---- methods ----
-async function onWeaponChange(urlName: string, source: 'riven_picker' | 'link' = 'riven_picker') {
+async function onWeaponChange(urlName: string, source: 'riven_picker' | 'link' | 'start_pick' = 'riven_picker') {
   selectedPositives.value = []
   selectedNegative.value = ''
   weaponData.value = null

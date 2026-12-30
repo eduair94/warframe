@@ -189,7 +189,7 @@
                 >
                   {{ localItemName(row) }}
                 </a>
-                <span class="an-ago">{{ agoOf(row.url_name) }}</span>
+                <div class="an-ago">{{ agoOf(row.url_name) }}</div>
               </div>
               <MarketVerdictBadge :verdict="currentLiveUpdate(row.url_name)?.verdict ?? null" compact />
             </div>

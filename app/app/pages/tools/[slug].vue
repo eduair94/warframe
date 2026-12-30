@@ -3,7 +3,7 @@
   <div class="an td" v-if="tool">
     <article class="an-console">
       <!-- Breadcrumb -->
-      <nav class="td-crumb">
+      <nav class="td-crumb" :aria-label="t('communityTools.hero.title')">
         <NuxtLink :to="localePath('/tools')">{{ t('toolDetail.back') }}</NuxtLink>
         <span class="td-crumb__sep">/</span>
         <span class="td-crumb__cat">{{ t('communityTools.sections.' + tool.category) }}</span>

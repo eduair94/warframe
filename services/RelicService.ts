@@ -176,6 +176,18 @@ export class RelicService {
   }
 
   /**
+   * Finds a relic by its URL name
+   * 
+   * @param urlName - URL-friendly relic name
+   * @returns Promise resolving to relic or null
+   */
+  async findRelicByUrlName(urlName: string): Promise<IRelic | null> {
+    const { tier, name } = this.parseRelicUrlName(urlName);
+    const relicName = `${tier} ${name}`;
+    return this.relicRepository.findEntry({ relicName });
+  }
+
+  /**
    * Gets relic set data with item prices for display
    * 
    * @param urlName - URL-friendly relic name

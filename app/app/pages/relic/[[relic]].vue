@@ -42,6 +42,8 @@
       <div v-if="!relicSlug" class="rl-state">
         <span class="rl-state__node" aria-hidden="true"></span>
         <p>{{ t('relicLedger.pickPrompt') }}</p>
+        <StartPicks :picks="startPicks" :label="t('relicLedger.pickPrompt')" @pick="onStartPick" />
+        <nuxt-link class="rl-state__link" :to="localePath('/relics-value')">{{ t('relicLedger.browseAll') }} →</nuxt-link>
       </div>
 
       <!-- Not found -->
@@ -287,6 +289,18 @@ const items = useItemsStore()
 const allSets = computed(() => items.allRelics)
 
 const relicSlug = computed(() => route.params.relic as string | undefined)
+const startPicks = computed(() =>
+  relicSlug.value ? [] : mostSold(allSets.value).map((r) => ({
+    id: r.url_name as string,
+    name: localItemName(r),
+    thumb: itemThumb({ urlName: r.url_name }),
+    to: localePath('/relic/' + r.url_name),
+    note: priceOrDash(r.market?.sell, fmtInt),
+  })),
+)
+function onStartPick(id: string) {
+  trackSelectItem(allSets.value.find((r) => r.url_name === id)?.item_name || id, { source: 'start_pick' })
+}
 const meantRelic = meantSlug('relic', relicSlug.value, allSets.value)
 if (meantRelic) await navigateTo(localePath('/relic/' + meantRelic), { redirectCode: 301, replace: true })
 const relicName = computed(() => prettifySlug(relicSlug.value))

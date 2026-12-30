@@ -1263,12 +1263,6 @@ onMounted(() => {
   text-transform: none;
   letter-spacing: 0;
   font-weight: 600;
-  color: #b6bcd0 !important;
-  background: transparent !important;
-}
-.an-dir__toggle :deep(.v-btn.v-btn--active) {
-  background: rgba(212, 175, 90, 0.9) !important;
-  color: #17131f !important;
 }
 .endo-guide-link {
   color: #e7cf95;
@@ -1525,12 +1519,6 @@ onMounted(() => {
 .an-minitoggle :deep(.v-btn) {
   text-transform: none;
   letter-spacing: 0;
-  color: #b6bcd0 !important;
-  background: transparent !important;
-}
-.an-minitoggle :deep(.v-btn.v-btn--active) {
-  background: rgba(79, 179, 191, 0.85) !important;
-  color: #10171b !important;
 }
 .an-adv__grid {
   display: grid;

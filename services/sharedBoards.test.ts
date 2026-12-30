@@ -29,7 +29,12 @@ const get = (port: number, path: string) =>
 
 describe('a part of a cached board', () => {
   const build = jest.fn(async (): Promise<any> => ({ relics: [{ url_name: 'axi_a5_relic', price: 7 }, { url_name: 'axi_a6_relic', price: 9 }] }));
+  const findRelicByUrlName = async (name: string) => (name.startsWith('axi') ? { relicName: name } : null);
   const { getRelicEv, getMissionDetail } = BaseWarframeClient.prototype;
+  const brokenBuild = async (): Promise<any> => {
+    await new Promise((resolve) => setTimeout(resolve, 200));
+    throw new Error('database down');
+  };
   let listener: http.Server;
   let port = 0;
 
@@ -37,8 +42,10 @@ describe('a part of a cached board', () => {
     const server = new Express(0, '/');
     server.getJsonCache('board_under_test', build);
     server.getJsonCache('row_under_test/:name', async (req) =>
-      getRelicEv.call({} as any, String(req.params.name), async () => (await server.readShared('board_under_test', build)).relics),
+      getRelicEv.call({ relicService: { findRelicByUrlName } } as any, String(req.params.name), async () => (await server.readShared('board_under_test', build)).relics),
     );
+    server.getJsonCache('broken_board', brokenBuild);
+    server.getJsonCache('row_of_broken/:name', async () => (await server.readShared<any>('broken_board', brokenBuild)).relics ?? null);
     listener = http.createServer(server.getApp());
     await new Promise<void>((resolve) => listener.listen(0, '127.0.0.1', resolve));
     port = (listener.address() as AddressInfo).port;
@@ -51,6 +58,18 @@ describe('a part of a cached board', () => {
     expect(await get(port, '/row_under_test/not_a_relic')).toBeNull();
     expect(await get(port, '/row_under_test/another_wrong_one')).toBeNull();
     expect(build).toHaveBeenCalledTimes(1);
+  });
+
+  it('fails like the board when it joins a build that fails, and does not say "not found"', async () => {
+    const [board, row] = await Promise.all([get(port, '/broken_board'), get(port, '/row_of_broken/axi_a6_relic')]);
+    expect(board).toEqual({ error: 'database down' });
+    expect(row).toEqual({ error: 'database down' });
+  });
+
+  it('a wrong name does not read the board', async () => {
+    const readBoard = jest.fn(async () => []);
+    expect(await getRelicEv.call({ relicService: { findRelicByUrlName } } as any, 'not_a_relic', readBoard)).toBeNull();
+    expect(readBoard).not.toHaveBeenCalled();
   });
 
   it('finds a mission in the map it is given, without building the map', async () => {
