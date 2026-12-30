@@ -51,3 +51,14 @@ test('search index reacts to locale changes and supports non-Latin queries', () 
   state.search.value = 'estadisticas'
   assert.equal(state.resultCount.value, 0)
 })
+test('a phone app offers its own store pages, and nobody offers the page of another extension', () => {
+  const file = readFileSync(new URL('../app/data/toolResearch.ts', import.meta.url), 'utf8')
+  const context = { exports: {}, URL }
+  runInNewContext(compile(declarations(file, ['appStores']) + '\nexports.appStores = appStores;'), context)
+  const research = JSON.parse(readFileSync(new URL('../app/data/tools.research.json', import.meta.url), 'utf8'))
+  const names = slug => Array.from(context.exports.appStores(research[slug]), store => store.name)
+  assert.deepEqual(names('warframe-companion'), ['App Store', 'Google Play'])
+  assert.deepEqual(names('warframe-market'), [])
+  assert.deepEqual(names('no-such-tool'), [])
+  for (const tool of Object.values(research)) assert.ok(names(tool.slug).length <= 2, tool.slug)
+})

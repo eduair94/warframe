@@ -207,7 +207,7 @@ One-shot data importers run via `npm run <name>` / cron. They populate Mongo.
 
 | Module | Size |
 | --- | --- |
-| `app/i18n/messages/communityTools.ts` | 163 KB |
+| `app/i18n/messages/communityTools.ts` | 164 KB |
 | `app/i18n/messages/assistant.ts` | 137 KB |
 | `app/i18n/messages/account.ts` | 120 KB |
 | `app/i18n/messages/endo.ts` | 114 KB |

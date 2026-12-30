@@ -35,6 +35,7 @@ export default {
       card: {
         established: "Est. {year}",
         openSource: "Open source",
+        archived: "archived",
       },
       caveat: {
         rmt: "Real-money trading — against the Warframe EULA; ban risk.",
@@ -139,6 +140,7 @@ export default {
       card: {
         established: "Desde {year}",
         openSource: "Código abierto",
+        archived: "archivado",
       },
       caveat: {
         rmt: "Comercio con dinero real — contra el EULA de Warframe; riesgo de baneo.",
@@ -243,6 +245,7 @@ export default {
       card: {
         established: "Desde {year}",
         openSource: "Código aberto",
+        archived: "arquivado",
       },
       caveat: {
         rmt: "Comércio com dinheiro real — contra o EULA do Warframe; risco de banimento.",
@@ -347,6 +350,7 @@ export default {
       card: {
         established: "Seit {year}",
         openSource: "Open Source",
+        archived: "archiviert",
       },
       caveat: {
         rmt: "Echtgeldhandel — verstößt gegen die Warframe-EULA; Bann-Risiko.",
@@ -451,6 +455,7 @@ export default {
       card: {
         established: "Depuis {year}",
         openSource: "Open source",
+        archived: "archivé",
       },
       caveat: {
         rmt: "Commerce d'argent réel — contraire à l'EULA de Warframe ; risque de bannissement.",
@@ -555,6 +560,7 @@ export default {
       card: {
         established: "С {year} года",
         openSource: "Открытый исходный код",
+        archived: "в архиве",
       },
       caveat: {
         rmt: "Торговля за реальные деньги — нарушает EULA Warframe; риск бана.",
@@ -659,6 +665,7 @@ export default {
       card: {
         established: "{year}년 시작",
         openSource: "오픈소스",
+        archived: "보관됨",
       },
       caveat: {
         rmt: "실거래(RMT) — Warframe EULA 위반, 밴 위험 있음.",
@@ -763,6 +770,7 @@ export default {
       card: {
         established: "{year}年開始",
         openSource: "オープンソース",
+        archived: "アーカイブ済み",
       },
       caveat: {
         rmt: "リアルマネートレード — Warframe EULA違反、BAN（アカウント停止）のリスクあり。",
@@ -867,6 +875,7 @@ export default {
       card: {
         established: "始于 {year} 年",
         openSource: "开源",
+        archived: "已归档",
       },
       caveat: {
         rmt: "真实货币交易 — 违反 Warframe EULA，存在封号风险。",
@@ -971,6 +980,7 @@ export default {
       card: {
         established: "始於 {year} 年",
         openSource: "開源",
+        archived: "已封存",
       },
       caveat: {
         rmt: "真實貨幣交易 — 違反 Warframe EULA，有停權風險。",
@@ -1075,6 +1085,7 @@ export default {
       card: {
         established: "Od {year} roku",
         openSource: "Open source",
+        archived: "zarchiwizowane",
       },
       caveat: {
         rmt: "Handel za prawdziwe pieniądze — niezgodne z EULA Warframe; ryzyko bana.",
@@ -1179,6 +1190,7 @@ export default {
       card: {
         established: "Dal {year}",
         openSource: "Open source",
+        archived: "archiviato",
       },
       caveat: {
         rmt: "Commercio con denaro reale — contrario all'EULA di Warframe; rischio di ban.",
@@ -1283,6 +1295,7 @@ export default {
       card: {
         established: "З {year} року",
         openSource: "Відкритий код",
+        archived: "в архіві",
       },
       caveat: {
         rmt: "Торгівля за реальні гроші — порушує EULA Warframe; ризик бану.",

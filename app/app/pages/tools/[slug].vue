@@ -28,6 +28,7 @@
           </ul>
           <div class="td-hero__actions">
             <a class="ct-visit" :href="tool.url" target="_blank" rel="noopener nofollow" @click="onVisit">{{ t('communityTools.visit') }}</a>
+            <a v-for="store in stores" :key="store.url" class="ct-sub" :href="store.url" target="_blank" rel="noopener nofollow" @click="onVisit">{{ store.name }}</a>
             <a v-if="tool.github" class="ct-sub" :href="'https://github.com/' + tool.github" target="_blank" rel="noopener nofollow">{{ t('communityTools.viewGithub') }}</a>
             <NuxtLink class="ct-sub" :to="localePath('/tools/best')">{{ t('toolDetail.index.bestGuideCta') }}</NuxtLink>
           </div>
@@ -188,7 +189,7 @@
               <div><dt>{{ t('toolDetail.facts.category') }}</dt><dd>{{ t('communityTools.sections.' + tool.category) }}</dd></div>
               <div><dt>{{ t('toolDetail.facts.platforms') }}</dt><dd>{{ tool.platforms.map((p) => t('communityTools.platform.' + p)).join(', ') }}</dd></div>
               <div v-if="tool.openSource"><dt>{{ t('toolDetail.facts.source') }}</dt><dd>{{ t('communityTools.card.openSource') }}</dd></div>
-              <div v-if="tool.repo"><dt>GitHub</dt><dd>★ {{ tool.repo.stars }} · <time :datetime="tool.repo.lastCommit">{{ repoDate(tool.repo.lastCommit) }}</time><template v-if="tool.repo.archived"> · archived</template></dd></div>
+              <div v-if="tool.repo"><dt>GitHub</dt><dd>★ {{ tool.repo.stars }} · <time :datetime="tool.repo.lastCommit">{{ repoDate(tool.repo.lastCommit) }}</time><template v-if="tool.repo.archived"> · {{ t('communityTools.card.archived') }}</template></dd></div>
               <div v-if="research?.dataConfidence"><dt>{{ t('toolDetail.facts.confidence') }}</dt><dd>{{ t('toolDetail.confidence.' + research.dataConfidence) }}</dd></div>
             </dl>
           </div>
@@ -215,7 +216,7 @@
 import { computed, nextTick, onMounted } from 'vue'
 import { formatRepositoryDate } from '~/utils/guide-date'
 import { TOOLS } from '~/data/tools'
-import { RESEARCH, SELF_SLUG, selfRelation } from '~/data/toolResearch'
+import { RESEARCH, SELF_SLUG, appStores, selfRelation } from '~/data/toolResearch'
 
 // Localized per-tool research prose for the active locale (English fallback).
 const localizedResearch = await useLocalizedResearch(RESEARCH)
@@ -235,6 +236,7 @@ if (!tool.value) {
 }
 
 const research = computed(() => getResearch(slug.value))
+const stores = computed(() => appStores(research.value))
 const desc = computed(() => {
   const key = 'communityTools.desc.' + slug.value
   return te(key) ? t(key) : (research.value?.oneLiner || tool.value?.name || '')

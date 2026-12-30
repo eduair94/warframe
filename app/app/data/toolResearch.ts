@@ -59,6 +59,15 @@ export function getResearch(slug: string): ToolResearch | undefined {
   return RESEARCH[slug]
 }
 
+/** Where to install the app: the store pages already gathered as its reviews. */
+export function appStores(tool?: Pick<ToolResearch, 'otherReviews'>): { name: string; url: string }[] {
+  const stores: Record<string, string> = { 'play.google.com': 'Google Play', 'apps.apple.com': 'App Store' }
+  return (tool?.otherReviews || []).flatMap(({ url }) => {
+    const name = stores[new URL(url).hostname]
+    return name ? [{ name, url }] : []
+  })
+}
+
 /** Rank order for the "best tools" guide and tier badges (lower = higher tier). */
 export const TIER_ORDER: Record<Tier, number> = {
   essential: 0,

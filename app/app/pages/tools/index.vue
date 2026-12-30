@@ -65,7 +65,7 @@
               <div v-if="tool.repo || tool.openSource" class="ct-meta">
                 <span v-if="tool.repo" class="ct-meta__i" :class="{ 'is-stale': isStale(tool.repo.lastCommit) }">
                   ★ {{ tool.repo.stars }} · <time :datetime="tool.repo.lastCommit">{{ repoDate(tool.repo.lastCommit) }}</time>
-                  <template v-if="tool.repo.archived"> · archived</template>
+                  <template v-if="tool.repo.archived"> · {{ t('communityTools.card.archived') }}</template>
                 </span>
                 <span v-if="tool.openSource" class="ct-meta__i is-alt">{{ t('communityTools.card.openSource') }}</span>
               </div>
