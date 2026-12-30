@@ -108,6 +108,11 @@ export const PAGE_SEO: Record<string, PageSeo> = {
     description:
       'Sign in with Google or a one-tap email link to sync your watchlist, vault, farming goals and trade ledger across every device. Export or delete your data anytime.'
   },
+  '/terms': {
+    title: 'Terms of Use — Tenno Ledger',
+    description:
+      'The terms of Tenno Ledger in plain words: price estimates, accounts, API use, the supporter payment and refunds within 14 days.'
+  },
   '/privacy': {
     title: 'Privacy — Tenno Ledger',
     description:
