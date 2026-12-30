@@ -1,4 +1,5 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
+import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import {
   en, es, pt, de, fr, ru, ko, ja, zhHans, zhHant, pl, it, uk
@@ -6,6 +7,9 @@ import {
 import toolSources from './app/data/tools.source.json'
 import { AD_FREE_PAINT_SCRIPT, ADSENSE_CLIENT } from './app/utils/ads'
 import { MOVE_CATCH_SCRIPT } from './app/utils/moved-data'
+
+/** The address the stylesheet asks for, with its version: another one would download the font twice. */
+const ICON_FONT = readFileSync(new URL('./app/assets/mdi-subset.css', import.meta.url), 'utf8').match(/\/fonts\/mdi-subset[^"]+/)![0]
 
 // The service worker is compiled, so it must use the same API value as the
 // browser runtime config. Production deploy exports this from the PM2 app env.
@@ -250,7 +254,7 @@ export default defineNuxtConfig({
       // font and the donation icons on every navigation ("Use efficient cache
       // lifetimes", ~31 KB per page). These filenames only change when the file
       // changes — the icon font is regenerated with a new build, the images are
-      // versioned by hand — so a year is safe.
+      // versioned by hand — so a year is safe. The icon font carries its version in the address.
       // Nuxt asks for the styles with `crossorigin`: without this, the session recordings (Clarity) show pages with no styles.
       '/_nuxt/**': { headers: { 'access-control-allow-origin': '*' } },
       '/img/**': { headers: { 'cache-control': 'public, max-age=31536000, immutable' } },
@@ -311,7 +315,7 @@ export default defineNuxtConfig({
           rel: 'preload',
           as: 'font',
           type: 'font/woff2',
-          href: '/fonts/mdi-subset.woff2',
+          href: ICON_FONT,
           crossorigin: ''
         }
       ],
@@ -758,7 +762,8 @@ export default defineNuxtConfig({
       defaults: {
         // Vuetify draws every tooltip hidden in advance: 40 empty ones on the live
         // board, each announced to a screen reader as a tooltip without a text.
-        VTooltip: { eager: false }
+        // The pointer can move onto the text without closing it.
+        VTooltip: { eager: false, interactive: true }
       },
       icons: {
         defaultSet: 'mdi' // glyphs via @mdi/font, auto-injected by the module (see css comment above)

@@ -21,6 +21,8 @@ export default {
         signedIn: 'signed in',
         ordersPerMin: 'orders/min',
         latest: 'latest listings, live from warframe.market →',
+        pause: 'Pause',
+        resume: 'Resume',
       },
       stats: {
         goodBuys: 'Good buys (page)',
@@ -124,6 +126,8 @@ export default {
         signedIn: 'con sesión',
         ordersPerMin: 'órdenes/min',
         latest: 'últimos listados, en vivo desde warframe.market →',
+        pause: 'Pausar',
+        resume: 'Reanudar',
       },
       stats: {
         goodBuys: 'Buenas compras (página)',
@@ -227,6 +231,8 @@ export default {
         signedIn: 'logados',
         ordersPerMin: 'ordens/min',
         latest: 'últimos anúncios, ao vivo de warframe.market →',
+        pause: 'Pausar',
+        resume: 'Retomar',
       },
       stats: {
         goodBuys: 'Boas compras (página)',
@@ -330,6 +336,8 @@ export default {
         signedIn: 'angemeldet',
         ordersPerMin: 'Orders/Min',
         latest: 'neueste Angebote, live von warframe.market →',
+        pause: 'Anhalten',
+        resume: 'Fortsetzen',
       },
       stats: {
         goodBuys: 'Gute Käufe (Seite)',
@@ -433,6 +441,8 @@ export default {
         signedIn: 'connectés',
         ordersPerMin: 'ordres/min',
         latest: 'dernières annonces, en direct depuis warframe.market →',
+        pause: 'Pause',
+        resume: 'Reprendre',
       },
       stats: {
         goodBuys: 'Bons achats (page)',
@@ -536,6 +546,8 @@ export default {
         signedIn: 'авторизованы',
         ordersPerMin: 'ордеров/мин',
         latest: 'последние объявления, вживую с warframe.market →',
+        pause: 'Пауза',
+        resume: 'Продолжить',
       },
       stats: {
         goodBuys: 'Хорошие покупки (стр.)',
@@ -639,6 +651,8 @@ export default {
         signedIn: '로그인됨',
         ordersPerMin: '주문/분',
         latest: '최신 목록, warframe.market에서 실시간 →',
+        pause: '일시정지',
+        resume: '다시 시작',
       },
       stats: {
         goodBuys: '좋은 구매 (페이지)',
@@ -742,6 +756,8 @@ export default {
         signedIn: 'ログイン中',
         ordersPerMin: 'オーダー/分',
         latest: '最新の出品、warframe.market からライブ →',
+        pause: '一時停止',
+        resume: '再開',
       },
       stats: {
         goodBuys: 'お得な購入（ページ）',
@@ -845,6 +861,8 @@ export default {
         signedIn: '已登录',
         ordersPerMin: '订单/分钟',
         latest: '最新挂单，来自 warframe.market 实时 →',
+        pause: '暂停',
+        resume: '继续',
       },
       stats: {
         goodBuys: '优质买入（本页）',
@@ -948,6 +966,8 @@ export default {
         signedIn: '已登入',
         ordersPerMin: '訂單/分鐘',
         latest: '最新掛單，來自 warframe.market 即時 →',
+        pause: '暫停',
+        resume: '繼續',
       },
       stats: {
         goodBuys: '優質買入（本頁）',
@@ -1051,6 +1071,8 @@ export default {
         signedIn: 'zalogowani',
         ordersPerMin: 'zlecenia/min',
         latest: 'najnowsze oferty, na żywo z warframe.market →',
+        pause: 'Wstrzymaj',
+        resume: 'Wznów',
       },
       stats: {
         goodBuys: 'Dobre zakupy (strona)',
@@ -1154,6 +1176,8 @@ export default {
         signedIn: 'connessi',
         ordersPerMin: 'ordini/min',
         latest: 'ultimi annunci, in diretta da warframe.market →',
+        pause: 'Pausa',
+        resume: 'Riprendi',
       },
       stats: {
         goodBuys: 'Buoni acquisti (pagina)',
@@ -1257,6 +1281,8 @@ export default {
         signedIn: 'авторизовані',
         ordersPerMin: 'ордерів/хв',
         latest: 'останні оголошення, наживо з warframe.market →',
+        pause: 'Пауза',
+        resume: 'Продовжити',
       },
       stats: {
         goodBuys: 'Гарні покупки (стор.)',

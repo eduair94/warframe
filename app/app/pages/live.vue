@@ -33,12 +33,20 @@
               <span class="live-pulse__stat"><strong>{{ pulseOnline ? fmtVol(pulseOnline.authorizedUsers) : '—' }}</strong> {{ t('live.pulse.signedIn') }}</span>
               <span class="live-pulse__sep">·</span>
             </template>
-            <span class="live-pulse__stat"><strong>{{ pulse ? pulse.ordersPerMin : '—' }}</strong> {{ t('live.pulse.ordersPerMin') }}</span>
+            <span class="live-pulse__stat"><strong>{{ shownPulse ? shownPulse.ordersPerMin : '—' }}</strong> {{ t('live.pulse.ordersPerMin') }}</span>
             <span class="live-pulse__label">{{ t('live.pulse.latest') }}</span>
+            <v-btn
+              class="live-pulse__pause"
+              size="small"
+              variant="text"
+              :prepend-icon="paused ? 'mdi-play' : 'mdi-pause'"
+              :text="paused ? t('live.pulse.resume') : t('live.pulse.pause')"
+              @click="togglePause"
+            />
           </div>
           <div class="live-pulse__ticker">
             <span
-              v-for="o in pulse?.recent.slice(0, 14) ?? []"
+              v-for="o in shownPulse?.recent.slice(0, 14) ?? []"
               :key="o.itemId + '-' + o.at"
               class="ticker-item"
               :class="o.type"
@@ -330,7 +338,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vue'
 import { useDisplay } from 'vuetify'
 import { useItemsStore } from '~/stores/items'
 import type { LiveUpdate } from '~/utils/liveTypes'
@@ -500,7 +508,23 @@ const flashAt = ref<Record<string, number>>({})
 const prevKey = new Map<string, string>()
 let clock: ReturnType<typeof setInterval> | null = null
 
+// Paused, the figures on screen stay as they are; the newest of each item waits.
+const paused = ref(false)
+const frozenPulse = shallowRef(pulse.value)
+const shownPulse = computed(() => (paused.value ? frozenPulse.value : pulse.value))
+const waiting = new Map<string, LiveUpdate>()
+function togglePause() {
+  frozenPulse.value = pulse.value
+  paused.value = !paused.value
+  trackAction('live_pause', { paused: paused.value })
+  if (paused.value) return
+  now.value = Date.now()
+  waiting.forEach(onUpdate)
+  waiting.clear()
+}
+
 function onUpdate(u: LiveUpdate) {
+  if (paused.value) return void waiting.set(u.url_name, u)
   const key = `${u.book.bestBuy}|${u.book.bestSell}|${u.verdict.verdict}`
   const prev = prevKey.get(u.url_name)
   if (prev !== undefined && prev !== key) flashAt.value[u.url_name] = Date.now()
@@ -537,7 +561,7 @@ function currentLiveUpdate(url: string): LiveUpdate | null {
     && now.value >= at && now.value - at <= LIVE_BOOK_STALE_AFTER_MS ? update : null
 }
 const pulseOnline = computed(() => {
-  const report = pulse.value
+  const report = shownPulse.value
   if (!report) return null
   const at = report.onlineUpdatedAt
   return Number.isFinite(at) && at > 0
@@ -675,7 +699,7 @@ onMounted(() => {
   syncSubscriptions(paged.value)
   watch(paged, (rows) => syncSubscriptions(rows))
   clock = setInterval(() => {
-    now.value = Date.now()
+    if (!paused.value) now.value = Date.now()
   }, 1000)
 })
 onBeforeUnmount(() => {
@@ -715,16 +739,6 @@ function finishLoading(attempt = 0) {
 .live-dot.is-on {
   background: #4caf7d;
   box-shadow: 0 0 6px #4caf7d;
-  animation: pulse 2s ease-in-out infinite;
-}
-@keyframes pulse {
-  0%,
-  100% {
-    box-shadow: 0 0 4px #4caf7d;
-  }
-  50% {
-    box-shadow: 0 0 9px #4caf7d;
-  }
 }
 .live-state {
   font-size: 0.92em;

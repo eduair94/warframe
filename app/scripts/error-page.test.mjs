@@ -10,7 +10,7 @@ const lookup = (messages, key) => key.split('.').reduce((node, part) => node?.[p
 async function render(messages, statusCode) {
   let head
   const page = await loadSsrComponent(new URL('../app/error.vue', import.meta.url), {
-    computed: vue.computed, onMounted: () => {}, nextTick: vue.nextTick,
+    ref: vue.ref, computed: vue.computed, onMounted: () => {}, nextTick: vue.nextTick,
     // vue-i18n's contract: a key with no message comes back as the key.
     useI18n: () => ({ locale: vue.ref('es'), locales: vue.ref([{ code: 'es', language: 'es-ES' }]), t: (key, params = {}) => (lookup(messages, key) ?? key).replace('{code}', params.code) }),
     useLocalePath: () => path => path, clearError: () => {}, useHead: input => { head = input },

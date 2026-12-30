@@ -1,5 +1,5 @@
 <template>
-  <div class="nf">
+  <div class="nf" :class="{ 'is-still': still }">
     <!-- Ambient void: two drifting star layers + a breathing nebula (behind). -->
     <div class="nf__sky" aria-hidden="true" />
     <div class="nf__sky nf__sky--far" aria-hidden="true" />
@@ -210,7 +210,12 @@ function finishLoading(attempt = 0): void {
     else if (attempt < 20) finishLoading(attempt + 1)
   })
 }
-onMounted(() => finishLoading())
+// What moves by itself stops after five seconds.
+const still = ref(false)
+onMounted(() => {
+  finishLoading()
+  setTimeout(() => { still.value = true }, 5000)
+})
 </script>
 
 <style scoped>
@@ -689,6 +694,12 @@ onMounted(() => finishLoading())
 }
 
 /* ---- Reduced motion ---------------------------------------------------- */
+.nf.is-still,
+.nf.is-still *,
+.nf.is-still *::before,
+.nf.is-still *::after {
+  animation-play-state: paused !important;
+}
 @media (prefers-reduced-motion: reduce) {
   .nf::before,
   .nf__sky,

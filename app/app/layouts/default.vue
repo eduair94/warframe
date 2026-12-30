@@ -1,5 +1,6 @@
 <template>
   <v-app>
+    <a class="skip-link" href="#content" @click.prevent="skipToContent">{{ t('nav.skip') }}</a>
     <v-app-bar color="#0b0c16" class="app-bar-orokin" style="z-index: 100">
       <div class="app-bar-row">
         <v-btn
@@ -121,7 +122,7 @@
         </v-list-item>
       </v-list>
     </v-navigation-drawer>
-    <v-main class="main">
+    <v-main id="content" class="main" tabindex="-1">
       <v-container :class="{ 'market-container': route.path === localePath('/') }">
         <slot />
         <!-- A new page is a new unit; changing its filters is not. -->
@@ -228,6 +229,10 @@ const drawerSections = computed(() => {
     .filter((s) => s.items.length)
 })
 
+/** With the keyboard: past the bar, to the page. */
+function skipToContent() {
+  document.getElementById('content')?.focus()
+}
 function scrollTop() {
   window.scrollTo(0, 0)
 }
@@ -342,6 +347,23 @@ async function startTour() {
 
 
 <style>
+.skip-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 3000;
+  padding: 10px 16px;
+  border: 1px solid #c8a85c;
+  background: #0b0c16;
+  color: #e7cf95;
+  font-weight: 600;
+}
+.skip-link:not(:focus) {
+  transform: translateY(-200%);
+}
+#content:focus {
+  outline: none;
+}
 .main {
   background:
     radial-gradient(100% 55% at 50% 0%, rgba(200, 168, 92, 0.06), transparent 62%),

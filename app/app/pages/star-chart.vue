@@ -948,9 +948,9 @@ function finishLoading(attempt = 0) {
 }
 .sc-svg { width: 100%; height: auto; display: block; touch-action: manipulation; }
 
-.sc-sun-halo { animation: sc-pulse 5s ease-in-out infinite; transform-origin: center; }
+.sc-sun-halo { animation: sc-pulse 5s ease-in-out; transform-origin: center; }
 @keyframes sc-pulse { 0%, 100% { opacity: 0.85; } 50% { opacity: 1; } }
-.sc-stars circle { animation: sc-twinkle 4s ease-in-out infinite; }
+.sc-stars circle { animation: sc-twinkle 4s ease-in-out; }
 @keyframes sc-twinkle { 0%, 100% { opacity: 0.4; } 50% { opacity: 0.9; } }
 
 .sc-rail { stroke: rgba(200, 168, 92, 0.22); stroke-width: 1; }
@@ -967,7 +967,7 @@ function finishLoading(attempt = 0) {
   stroke: #fff;
   stroke-width: 1.4;
   opacity: 0.9;
-  animation: sc-ring 2.4s ease-in-out infinite;
+  animation: sc-ring 2.4s ease-in-out 2;
 }
 @keyframes sc-ring { 0%, 100% { opacity: 0.5; } 50% { opacity: 1; } }
 .sc-planet__label {
