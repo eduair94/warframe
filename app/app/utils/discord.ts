@@ -21,3 +21,9 @@ export const SUPPORTERS = [
 
 /** The address that `/link` gives: the token is in the fragment, which never reaches a server nor its logs. */
 export const DISCORD_LINK_HASH = 'discord='
+/** Where the browser keeps it until it is used. */
+export const DISCORD_LINK_STORE = 'discord-link'
+
+/** Whether a token of `/link` still works. It is a signature of 22 characters and then the time it ends, in base 36. */
+export const linkTokenWorks = (token: string, now = Date.now()): boolean =>
+  parseInt(token.slice(22).split('.')[0] ?? '', 36) * 1000 > now

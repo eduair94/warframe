@@ -298,7 +298,8 @@ import relativeTime from 'dayjs/plugin/relativeTime'
 import { computed, nextTick, onMounted, ref, watch } from 'vue'
 import { useDisplay } from 'vuetify'
 import type { AccountUser } from '~/composables/useUserApi'
-import { DISCORD_LINK_HASH } from '~/utils/discord'
+import { DISCORD_LINK_HASH, DISCORD_LINK_STORE, linkTokenWorks } from '~/utils/discord'
+import { readStored, writeStored } from '~/utils/safe-storage'
 import type { UserData, UserSettings } from '~/utils/userStorage'
 
 /**
@@ -333,10 +334,17 @@ const route = useRoute()
 const router = useRouter()
 const discordToken = ref('')
 onMounted(() => {
-  // A sign-in may load the page again: the tab keeps the token until it is used.
+  // Signing in may load the page again, or open it in another tab from a mail: the browser keeps the token meanwhile.
   if (route.hash.startsWith(`#${DISCORD_LINK_HASH}`)) {
-    sessionStorage.setItem(DISCORD_LINK_HASH, route.hash.slice(DISCORD_LINK_HASH.length + 1))
+    discordToken.value = route.hash.slice(DISCORD_LINK_HASH.length + 1)
+    writeStored(DISCORD_LINK_STORE, discordToken.value)
     void router.replace({ query: route.query, hash: '' })
+    return
+  }
+  const kept = readStored(DISCORD_LINK_STORE)
+  if (kept && linkTokenWorks(kept)) discordToken.value = kept
+  else if (kept) writeStored(DISCORD_LINK_STORE, null)
+})
   }
   discordToken.value = sessionStorage.getItem(DISCORD_LINK_HASH) ?? ''
 })

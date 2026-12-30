@@ -63,17 +63,16 @@ for (const { key, ...wanted } of ROLES) {
   const found = current.find((role) => role.name === wanted.name && !role.managed)
   roles[key] = (await api(found ? 'PATCH' : 'POST', `/guilds/${GUILD}/roles${found ? `/${found.id}` : ''}`, body)).id
 }
+const placed = await api('GET', `/guilds/${GUILD}/roles`)
+const own = placed.find((role) => role.tags?.bot_id === me.id)
+if (!own || placed.some((role) => Object.values(roles).includes(role.id) && role.position >= own.position)) {
+  throw new Error('The role of the bot must be above the ones it gives, or it cannot give the roles. Drag it to the top in Server settings, Roles.')
+}
 await api(
   'PATCH',
   `/guilds/${GUILD}/roles`,
   [...ROLES].reverse().map(({ key }, index) => ({ id: roles[key], position: index + 1 })),
 )
-
-const placed = await api('GET', `/guilds/${GUILD}/roles`)
-const own = placed.find((role) => role.tags?.bot_id === me.id)
-if (!own || placed.some((role) => role.id === roles[20] && role.position >= own.position)) {
-  throw new Error('The role of the bot must be above Axi, or it cannot give the roles. Drag it to the top in Server settings, Roles.')
-}
 
 // --- channels ---------------------------------------------------------------
 const TEXT = 0

@@ -69,3 +69,12 @@ export function readDiscordToken(text: unknown, now = Date.now()): DiscordPerson
   if (parseInt(match[1], 36) * 1000 < now) return null;
   return { id: match[2], name: Buffer.from(match[3], "base64url").toString("utf8") };
 }
+
+/** The result, or null when it takes longer. */
+export function within<T>(ms: number, work: Promise<T>): Promise<T | null> {
+  let timer: NodeJS.Timeout;
+  const late = new Promise<null>((resolve) => {
+    timer = setTimeout(() => resolve(null), ms);
+  });
+  return Promise.race([work, late]).finally(() => clearTimeout(timer));
+}

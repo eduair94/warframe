@@ -3,7 +3,7 @@ import { COLLECTIONS } from "../../constants";
 import { adFreePeriod, parseDate, type StoredPayment } from "../adFreeRules";
 import { collection } from "../collection";
 import { ApiError } from "../publicApi/params";
-import { discordCall, DiscordError, readDiscordToken } from "./api";
+import { discordCall, DiscordError, readDiscordToken, within } from "./api";
 
 /** An account of the site and the Discord account that belongs to it. One of each. */
 export interface DiscordLink {
@@ -39,7 +39,7 @@ export function rolesFor(amount: number, { roles } = DISCORD): string[] {
 }
 
 const NOT_IN_SERVER = 10007;
-/** In place of the account, when Discord did not answer while the link was being removed: the next passes finish it. */
+/** In place of the account, from the moment a link ends until its roles are taken back. */
 const removedMark = (discordId: string): string => `removed:${discordId}`;
 const isRemoved = (link: DiscordLink): boolean => link.uid === removedMark(link.discordId);
 /** Somebody who is not in the server is looked for again once a day, and at once with `/link`. */
@@ -63,8 +63,7 @@ async function applyRoles(link: DiscordLink, wanted: string[], now: Date): Promi
   let given = [...new Set([...(link.given ?? []), ...wanted])];
   await save({ given, settled: false });
   try {
-    // Also the ones that it should have: who left the server and came back lost them. Giving one twice changes nothing.
-    for (const role of wanted) await discordCall("PUT", rolePath(link.discordId, role));
+    // Taking back goes first: a role that cannot be given must not keep a paid one from ending.
     for (const role of given.filter((one) => !wanted.includes(one))) {
       await discordCall("DELETE", rolePath(link.discordId, role)).catch((error) => {
         if (!(error instanceof DiscordError) || error.code !== UNKNOWN_ROLE) throw error;
@@ -72,6 +71,8 @@ async function applyRoles(link: DiscordLink, wanted: string[], now: Date): Promi
       given = given.filter((one) => one !== role);
       await save({ given });
     }
+    // Also the ones that it should have: who left the server and came back lost them. Giving one twice changes nothing.
+    for (const role of wanted) await discordCall("PUT", rolePath(link.discordId, role));
     await save({ settled: true });
   } catch (error) {
     if (!(error instanceof DiscordError) || error.code !== NOT_IN_SERVER) throw error;
@@ -81,22 +82,28 @@ async function applyRoles(link: DiscordLink, wanted: string[], now: Date): Promi
 }
 
 const BATCH = 200;
+const SOON_MS = 4_000;
 const SLOW_DOWNS = 3;
 const MAX_WAIT_MS = 60_000;
 
 export class DiscordRoles {
   private running = false;
-  private last: Promise<unknown> = Promise.resolve();
+  private readonly turns = new Map<string, Promise<unknown>>();
 
   constructor(private readonly adsSince: string | undefined = process.env.ADS_LIVE_SINCE) {}
 
   /**
-   * One change at a time, each on the row as it is at that moment. The API is one process. Without this, a role given by
-   * one could arrive after another took it back and deleted the row.
+   * One change at a time for each Discord account, on the row as it is at that moment. The API is one process. Without
+   * this, a role given by one could arrive after another took it back and deleted the row. Never one turn inside another.
    */
-  private inTurn<T>(work: () => Promise<T>): Promise<T> {
-    const turn = this.last.then(work, work);
-    this.last = turn.catch(() => undefined);
+  private inTurn<T>(discordId: string, work: () => Promise<T>): Promise<T> {
+    const turn = (this.turns.get(discordId) ?? Promise.resolve()).then(work, work);
+    const done = turn
+      .catch(() => undefined)
+      .then(() => {
+        if (this.turns.get(discordId) === done) this.turns.delete(discordId);
+      });
+    this.turns.set(discordId, done);
     return turn;
   }
 
@@ -124,7 +131,7 @@ export class DiscordRoles {
     for (const link of links) {
       if (this.isRight(link, payments.get(link.uid) ?? [], now)) continue;
       try {
-        await this.patiently(() => this.inTurn(() => this.settle(link.discordId, now)));
+        await this.patiently(() => this.settle(link.discordId, now));
       } catch (error) {
         // Over the limit, the rest of the pass would fail too. Anything else is about this person only.
         if (error instanceof DiscordError && error.status === 429) throw error;
@@ -154,12 +161,19 @@ export class DiscordRoles {
     }
   }
 
-  /** Inside a turn: reads the row and the payments again and makes the roles right. */
-  private async settle(discordId: string, now: Date): Promise<void> {
-    const link = (await discordLinks().findOne({ discordId })) as DiscordLink | null;
-    if (!link || !DISCORD.guild) return;
-    if (isRemoved(link)) return this.remove(link);
-    await applyRoles(link, this.wanted((await paymentsOf([link.uid])).get(link.uid) ?? [], now), now);
+  /** Makes the roles of one Discord account right, from what the database says when its turn comes. */
+  private settle(discordId: string, now: Date): Promise<void> {
+    return this.inTurn(discordId, async () => {
+      const link = (await discordLinks().findOne({ discordId })) as DiscordLink | null;
+      if (!link) return;
+      if (isRemoved(link)) {
+        // The roles go first: without the row nobody would know that they have to be taken back.
+        if (link.given?.length && DISCORD.guild) await applyRoles(link, [], now);
+        await discordLinks().deleteOne({ uid: link.uid, discordId });
+      } else if (DISCORD.guild) {
+        await applyRoles(link, this.wanted((await paymentsOf([link.uid])).get(link.uid) ?? [], now), now);
+      }
+    });
   }
 
   private wanted(payments: StoredPayment[], now: Date): string[] {
@@ -167,53 +181,35 @@ export class DiscordRoles {
   }
 
   /** One person now, from nothing: when somebody came back to the server, or just paid. Null without a link. */
-  refresh(uid: string, now = new Date()): Promise<{ inServer: boolean } | null> {
-    return this.inTurn(async () => {
-      const link = await discordLinks().findOne({ uid });
-      if (!link) return null;
-      await this.settle(link.discordId, now);
-      return { inServer: !!DISCORD.guild && (await discordLinks().findOne({ uid }))?.given !== null };
-    });
+  async refresh(uid: string, now = new Date()): Promise<{ inServer: boolean } | null> {
+    const link = await discordLinks().findOne({ uid });
+    if (!link) return null;
+    await this.settle(link.discordId, now);
+    return (await this.read(uid)).linked;
   }
 
   /** What the account page shows. */
   async read(uid: string) {
     const link = await discordLinks().findOne({ uid });
-    return { linked: link ? { name: link.name, inServer: link.given !== null } : null };
+    return { linked: link ? { name: link.name, inServer: link.settled && link.given !== null } : null };
   }
 
   /** Joins the two accounts. Each of them leaves the one it had before. */
   async link(uid: string, token: unknown, now = new Date()) {
     const person = readDiscordToken(token);
     if (!person) throw new ApiError(400, "expired_link", "This link is no longer valid. Write /link to the bot again.");
-    await this.inTurn(async () => {
-      const own = (await discordLinks().findOne({ uid })) as DiscordLink | null;
-      if (own && own.discordId !== person.id) await this.remove(own);
-      // The row of a Discord account goes from one account to the other with the roles that it holds.
-      await discordLinks().updateOne(
+    const own = await discordLinks().findOne({ uid });
+    if (own && own.discordId !== person.id) await this.unlink({ uid });
+    // The row of a Discord account goes from one account to the other with the roles that it holds.
+    await this.inTurn(person.id, () =>
+      discordLinks().updateOne(
         { discordId: person.id },
         { $set: { uid, name: person.name, linkedAt: now, settled: false }, $setOnInsert: { given: [], triedAt: null } },
         { upsert: true }
-      );
-      // The accounts are joined also when Discord does not answer: the next pass gives the roles.
-      await this.settle(person.id, now).catch((error) => console.error("[discord] link:", (error as Error).message));
-    });
+      )
+    );
+    await this.soon(person.id, now);
     return this.read(uid);
-  }
-
-  /** Inside a turn. Never fails because of Discord: deleting an account of the site must not depend on it. */
-  private async remove(link: DiscordLink): Promise<void> {
-    const row = { uid: link.uid, discordId: link.discordId };
-    try {
-      // The roles go first: without the row nobody would know that they have to be taken back.
-      if (link.given?.length && DISCORD.guild) await applyRoles(link, [], new Date());
-      await discordLinks().deleteOne(row);
-    } catch (error) {
-      console.error("[discord] unlink:", (error as Error).message);
-      await discordLinks().updateOne(row, { $set: { uid: removedMark(link.discordId), name: "", settled: false } });
-      // Over the limit is worth a wait in the pass; the person who asked does not notice.
-      if (isRemoved(link) && error instanceof DiscordError && error.status === 429) throw error;
-    }
   }
 
   /** The account of the site that this Discord account belongs to. */
@@ -222,12 +218,21 @@ export class DiscordRoles {
     return link && !isRemoved(link as DiscordLink) ? link.uid : null;
   }
 
-  unlink(who: { uid: string } | { discordId: string }): Promise<boolean> {
-    return this.inTurn(async () => {
-      const link = (await discordLinks().findOne(who)) as DiscordLink | null;
-      if (!link || isRemoved(link)) return false;
-      await this.remove(link);
-      return true;
-    });
+  /** From here on the accounts are apart, whatever Discord answers: deleting an account must not depend on it. */
+  async unlink(who: { uid: string } | { discordId: string }): Promise<boolean> {
+    const link = (await discordLinks().findOne(who)) as DiscordLink | null;
+    if (!link || isRemoved(link)) return false;
+    await discordLinks().updateOne(
+      { uid: link.uid, discordId: link.discordId },
+      { $set: { uid: removedMark(link.discordId), name: "", settled: false } }
+    );
+    await this.soon(link.discordId, new Date());
+    return true;
+  }
+
+  /** Somebody waits: what Discord does not do in this time, or refuses, the next pass does. */
+  private async soon(discordId: string, now: Date): Promise<void> {
+    const work = this.settle(discordId, now).catch((error) => console.error("[discord] roles:", (error as Error).message));
+    await within(SOON_MS, work);
   }
 }

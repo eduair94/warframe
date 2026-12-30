@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, jest } from "@jest/globals";
 import { generateKeyPairSync, sign, type KeyObject } from "crypto";
+import { linkTokenWorks } from "../../app/app/utils/discord";
 import type { StoredPayment } from "../adFreeRules";
 import { ApiError } from "../publicApi/params";
 import { fromDiscord, discordToken, publicKeyOf, readDiscordToken } from "./api";
@@ -84,6 +85,9 @@ describe("link token", () => {
     expect(readDiscordToken(token, now + 16 * 60_000)).toBeNull();
     expect(readDiscordToken(token.replace("123456789012345678", "123456789012345679"), now)).toBeNull();
     expect(readDiscordToken(undefined)).toBeNull();
+    expect(linkTokenWorks(token, now)).toBe(true);
+    expect(linkTokenWorks(token, now + 16 * 60_000)).toBe(false);
+    expect(linkTokenWorks("", now)).toBe(false);
   });
 
   it("is worth nothing without a bot", () => {

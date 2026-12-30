@@ -43,6 +43,9 @@ jest.mock("../../app/app/utils/discord", () => ({
 /** What the server of Discord would hold, and how it answers. */
 const held = new Map<string, Set<string>>();
 let discordFails: { status: number; code: number } | null = null;
+let discordFailsFor = "";
+let discordHangs: Promise<void> | null = null;
+let letGo = (): void => undefined;
 let discordCalls = 0;
 jest.mock("../discord/api", () => {
   const real = jest.requireActual<typeof import("../discord/api")>("../discord/api");
@@ -53,6 +56,8 @@ jest.mock("../discord/api", () => {
       if (discordFails) throw new real.DiscordError(discordFails.status, discordFails.code, 0, "test");
       await new Promise((resolve) => setTimeout(resolve, 5));
       const [, person, role] = /members\/(\d+)\/roles\/(\w+)$/.exec(path)!;
+      if (discordHangs) await discordHangs;
+      if (role === discordFailsFor) throw new real.DiscordError(404, 10011, 0, "test");
       const roles = held.get(person) ?? new Set<string>();
       if (method === "PUT") roles.add(role);
       else roles.delete(role);
@@ -233,10 +238,36 @@ withMongo("with MongoDB", () => {
       await roles.link("tenno", token(), now);
       discordFails = { status: 500, code: 0 };
       await roles.unlink({ uid: "tenno" });
-      expect(await roles.link("other", token(), now)).toMatchObject({ linked: { name: "ordis" } });
+      expect(await roles.link("other", token(), now)).toEqual({ linked: { name: "ordis", inServer: false } });
       discordFails = null;
       await roles.syncAll(now);
       expect(rolesOf()).toEqual(["L"]);
+    });
+
+    it("ends a paid role also when another one cannot be given", async () => {
+      await pay("tenno", 20, "2026-02-01");
+      await roles.link("tenno", token(), new Date("2026-06-01"));
+      discordFailsFor = "L";
+      await roles.syncAll(new Date("2028-06-01"));
+      discordFailsFor = "";
+      expect(rolesOf()).toEqual(["L"]);
+    });
+
+    it("does not make a person wait for Discord, nor for the others", async () => {
+      await roles.link("tenno", token());
+      await roles.link("other", token("777777"));
+      discordHangs = new Promise((resolve) => (letGo = resolve));
+      const slow = roles.refresh("other");
+      const began = Date.now();
+      expect(await roles.unlink({ uid: "tenno" })).toBe(true);
+      expect(Date.now() - began).toBeLessThan(7_000);
+      expect(await roles.read("tenno")).toEqual({ linked: null });
+      letGo();
+      discordHangs = null;
+      await slow;
+      await roles.syncAll();
+      expect(rolesOf()).toEqual([]);
+      expect(rolesOf("777777")).toEqual(["L"]);
     });
 
     it("forgets a role that no longer exists in the server", async () => {

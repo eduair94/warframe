@@ -6,7 +6,7 @@ import { apiOrigin } from "../publicOrigin";
 import { FixedWindow, MINUTE } from "../publicApi/limits";
 import { ApiError } from "../publicApi/params";
 import type { ReadContext } from "../publicApi/registry";
-import { discordCall, discordConfigured, DiscordError, fromDiscord, discordToken, publicKeyOf, type DiscordPerson } from "./api";
+import { discordCall, discordConfigured, DiscordError, fromDiscord, discordToken, publicKeyOf, within, type DiscordPerson } from "./api";
 import { commandList, completions, linkButton, MARKET_COMMANDS, marketMessage, pageUrl } from "./commands";
 import { DiscordRoles } from "./links";
 import { botWords, siteLanguage } from "./words";
@@ -161,12 +161,3 @@ export class DiscordBot {
 /** Names of items and people never call anybody. */
 const safe = (message: Message): Message => ({ ...message, allowed_mentions: { parse: [] } });
 const reply = (message: Message): Message => ({ type: 4, data: safe(message) });
-
-/** The result, or null when it takes longer. */
-function within<T>(ms: number, work: Promise<T>): Promise<T | null> {
-  let timer: NodeJS.Timeout;
-  const late = new Promise<null>((resolve) => {
-    timer = setTimeout(() => resolve(null), ms);
-  });
-  return Promise.race([work, late]).finally(() => clearTimeout(timer));
-}

@@ -47,7 +47,8 @@
 </template>
 
 <script setup lang="ts">
-import { DISCORD, DISCORD_LINK_HASH, SUPPORTERS } from '~/utils/discord'
+import { DISCORD, DISCORD_LINK_STORE, SUPPORTERS } from '~/utils/discord'
+import { writeStored } from '~/utils/safe-storage'
 
 /** Joins the account with a Discord account, for the roles of our server. `token`: what `/link` of the bot gave. */
 const props = defineProps<{ token: string }>()
@@ -79,7 +80,7 @@ async function load() {
 onMounted(async () => {
   await load()
   if (!props.token || !shown.value) return
-  sessionStorage.removeItem(DISCORD_LINK_HASH)
+  writeStored(DISCORD_LINK_STORE, null)
   await run(async () => {
     person.value = (await call<{ name: string }>('/me/discord/check', { method: 'POST', body: { token: props.token } })).name
   }, texts)
