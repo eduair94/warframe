@@ -688,11 +688,12 @@ const redditThreadUrl =
   'https://www.reddit.com/r/Warframe/comments/1uuu7gj/built_a_free_opensource_market_analytics_tool_to/'
 
 const route = useRoute()
-const all_items = ref<any[]>([])
-// The server and the first paint need only the page they show; the browser takes the rest once it is running.
+// Shallow, as the store keeps them: sorting thousands of items through deep proxies holds a phone for a second.
+const all_items = shallowRef<any[]>([])
+// The server and the first paint need only the page they show; the browser takes the rest once it is idle.
 const FIRST_ROWS = 50
 const wholeTable = ref(false)
-onMounted(() => { wholeTable.value = true })
+onNuxtReady(() => { wholeTable.value = true })
 const tableItems = computed(() => (wholeTable.value ? all_items.value : mostTraded(all_items.value, FIRST_ROWS)))
 // Until then the count of the footer comes from here: the table only knows the rows it was given.
 const pageText = computed(() => (wholeTable.value || !tableItems.value.length
@@ -709,8 +710,8 @@ const scrollWidth = ref<string | number>(0)
 const includedTags = ref<string[]>([])
 const excludedTags = ref<string[]>([])
 const tagLogic = ref('AND')
-const selectedItems = ref<any[]>([])
-const expandedRows = ref<any[]>([])
+const selectedItems = shallowRef<any[]>([])
+const expandedRows = shallowRef<any[]>([])
 const rankPrices = ref<Record<string, NonNullable<OrderBook['rankPrices']>>>({})
 const ayatanPrices = ref<Record<string, NonNullable<OrderBook['ayatanPrices']>>>({})
 const rankLoading = ref<Record<string, boolean>>({})

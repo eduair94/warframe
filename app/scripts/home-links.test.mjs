@@ -69,6 +69,7 @@ catalogue.at(-1).market = { volume: 99, buy: 0, sell: 17.5, diff: 17.5 }
 const marketHref = item => 'https://warframe.market/items/' + item.url_name
 
 let rendered = []
+let given = []
 const storeOf = state => () => ({ allItems: [], failed: false, requested: false, requestCatalogue() {}, ...state })
 const emptyList = state => loadSsrComponent(new URL('../app/components/CatalogueEmpty.vue', import.meta.url), {
   useItemsStore: storeOf(state), useI18n: () => ({ t: key => key }),
@@ -85,7 +86,7 @@ async function renderHome(q = '') {
   }
   const scope = {
     exports: {}, require: name => { assert.ok(imports[name], name); return imports[name] },
-    compareSpread, spreadOf, mostTraded: (items, count) => rendered = mostTraded(items, count), useReturnFocus: () => {}, useApiBase: () => '', useAnalytics: () => ({}), useState: (_, init) => vue.ref(init()),
+    compareSpread, spreadOf, mostTraded: (items, count) => rendered = mostTraded(given = items, count), shallowRef: vue.shallowRef, onNuxtReady: () => {}, useReturnFocus: () => {}, useApiBase: () => '', useAnalytics: () => ({}), useState: (_, init) => vue.ref(init()),
     useRoute: () => router.currentRoute.value, useLocalePath: () => localePath,
     useI18n: () => ({ t: key => key, locale: localeRef }),
     useLocalizedName: () => ({ localItemName: item => item.item_name.replace('Lith C7 Relic', 'Reliquia Lith C7') }),
@@ -153,6 +154,8 @@ test('the first render explains the market, offers a real popular set and keeps 
 test('initial homepage searches filter SSR rows by localized or English names, including no matches', async () => {
   assert.deepEqual((await renderHome('reliquia')).hrefs, [marketHref(fixtures[1])])
   assert.deepEqual((await renderHome('Relic')).hrefs, [marketHref(fixtures[1])])
+  // Sorting the whole market through deep proxies takes four times as long, on the visitor's phone.
+  assert.equal(vue.isReactive(given), false)
   const empty = await renderHome('unlisted')
   assert.deepEqual(empty.hrefs, [])
   assert.ok(empty.tags('p').some(node => text(node) === 'portfolio.noMatches'))
