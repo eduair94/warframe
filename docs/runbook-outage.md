@@ -189,7 +189,7 @@ the reason of the block: run the workflow by hand with `sync_anyway`).
 **How fast prices can be** (measured 2026-12-30): the sync uses 1.9 % of one core; it waits for its request budget, so
 another language would change nothing. Each refresh spent two requests, orders and 48-hour statistics. The
 statistics now come from `warframe-item-statistics` for 2 h (busy items), 4 h (the others) or 1 h (when the average
-decides which orders are believed, `services/StatisticsStore.ts`), and the price budget is 1 request a second. Simulated with the real scheduler and catalogue: 17 -> 41 prices a minute,
+decides which orders are believed, `services/StatisticsStore.ts`), and the price budget is 1 request a second. Simulated with the real scheduler and catalogue: 17 -> 30 to 41 prices a minute,
 median age of busy items 59 -> 22 min, of the others 235 -> 95 min. All callers together stay near half of the
 documented 3 a second, from one address with our own name: spreading them over proxies would hide who asks, which the
 rules forbid and which got four of our addresses blocked.

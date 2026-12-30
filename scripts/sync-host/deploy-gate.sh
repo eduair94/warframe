@@ -47,18 +47,19 @@ INSTALLED=.git/sync-installed
 [ -s "$RUNNING" ] || git rev-parse HEAD > "$RUNNING"
 before=$(cat "$RUNNING")
 
-if [ "$(git rev-parse HEAD)" = "$before" ] && git diff --quiet "$before" "$sha" -- '*.ts' '*.json' 'ecosystem*.js' ':!app' ':!live.ts' ':!*.test.ts'; then
+# An app that is not registered (its last start failed) writes to pm2's default place.
+read -r state log < <(pm2 jlist 9>&- | node -e '
+  let s = ""
+  process.stdin.on("data", d => { s += d }).on("end", () => {
+    const app = JSON.parse(s).find(app => app.name === process.argv[1])
+    console.log(app ? `${app.pm2_env.status} ${app.pm2_env.pm_out_log_path}` : `missing ${process.argv[2]}`)
+  })' "$PRICES" "${PM2_HOME:-$HOME/.pm2}/logs/$PRICES-out.log")
+
+if [ "$state" = online ] && [ "$(git rev-parse HEAD)" = "$before" ] && git diff --quiet "$before" "$sha" -- '*.ts' '*.json' 'ecosystem*.js' ':!app' ':!live.ts' ':!*.test.ts'; then
   echo "sync host: nothing of the syncs changed since ${before:0:7}"
   exit 0
 fi
 
-# An app that is not registered (its last start failed) writes to pm2's default place.
-log=$(pm2 jlist 9>&- | node -e '
-  let s = ""
-  process.stdin.on("data", d => { s += d }).on("end", () => {
-    const app = JSON.parse(s).find(app => app.name === process.argv[1])
-    console.log(app ? app.pm2_env.pm_out_log_path : process.argv[2])
-  })' "$PRICES" "${PM2_HOME:-$HOME/.pm2}/logs/$PRICES-out.log")
 [ -f "$log" ] || : > "$log"
 if [ -z "$anyway" ] && tail -n 40 "$log" | grep 'last min' | tail -n 1 | grep -q 'paused until'; then
   fail "warframe.market is refusing the syncs: not touched. Run it again when prices are saved" 4
