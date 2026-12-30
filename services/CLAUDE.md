@@ -24,7 +24,9 @@ barrel export.
   nowhere else. Try it over live data with `npx ts-node --transpile-only scripts/dev/public-api-serve.ts`.
 - **`account/`** — what hangs from a signed-in account: API keys, alerts changed by a program, saved chats, and the routes.
 - **`alerts/`** — alert channels (email, Discord, Telegram, webhook, RSS): detect, store the event, deliver with retries.
-- **`collection.ts`** — driver access with atomic updates for the three above; `mailer.ts`, `dailyCounter.ts`,
+- **`discord/`** — the Discord bot: signed slash commands over the reads of `publicApi/registry.ts`, roles of our server for
+  connected accounts and supporters, daily message. The server itself is built by `scripts/discord-setup.mjs`.
+- **`collection.ts`** — driver access with atomic updates for the ones above; `mailer.ts`, `dailyCounter.ts`,
   `net/publicHost.ts` (the only way to call an address that a user wrote), `siteFeedback.ts`.
 - **`live/`** — real-time feed engine (own process, `live.ts`).
 
@@ -35,6 +37,6 @@ barrel export.
 - Imports are **relative** (`../constants`, `../database`). The `@services/*` aliases exist
   only in jest's `moduleNameMapper`, not in app code.
 - Code shared with the site is imported from `../app/app/utils/*`: only files without Vue, `~` or `import.meta`.
-- What needs a database is in `*.integration.test.ts`, which CI does not run. Its first lines say how to run it.
+- What needs a database is in `*.integration.test.ts`. CI runs only the one of `account/`. Its first lines say how to run it.
 - Pure calculators take data in / return data out — test those directly, no mocks.
 - Keep a service to one concern; if it grows two, split it (mirrors how it's already sliced).

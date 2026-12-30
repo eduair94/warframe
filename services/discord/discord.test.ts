@@ -177,6 +177,15 @@ describe("the bot", () => {
     expect(await send(bot, { type: 1 })).toEqual({ type: 1 });
   });
 
+  it("keeps the roles up to date also when Discord refuses its commands", async () => {
+    answers["PUT /applications/77/commands"] = { status: 400, data: {} };
+    const syncAll = jest.fn(async () => undefined);
+    await new DiscordBot(context, { syncAll } as any).start();
+    await jest.advanceTimersByTimeAsync(5 * 60_000);
+    expect(syncAll).toHaveBeenCalledTimes(1);
+    expect(calls.filter((one) => one.method === "PUT").length).toBeGreaterThan(1);
+  });
+
   it("refuses with 401 what is not signed", async () => {
     const bot = await started();
     const { rawBody } = signed({ type: 1 });

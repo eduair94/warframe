@@ -333,9 +333,12 @@ const route = useRoute()
 const router = useRouter()
 const discordToken = ref('')
 onMounted(() => {
-  if (!route.hash.startsWith(`#${DISCORD_LINK_HASH}`)) return
-  discordToken.value = route.hash.slice(DISCORD_LINK_HASH.length + 1)
-  void router.replace({ query: route.query, hash: '' })
+  // A sign-in may load the page again: the tab keeps the token until it is used.
+  if (route.hash.startsWith(`#${DISCORD_LINK_HASH}`)) {
+    sessionStorage.setItem(DISCORD_LINK_HASH, route.hash.slice(DISCORD_LINK_HASH.length + 1))
+    void router.replace({ query: route.query, hash: '' })
+  }
+  discordToken.value = sessionStorage.getItem(DISCORD_LINK_HASH) ?? ''
 })
 
 // Resolved on the SERVER as well as the client: it only reads runtime config,

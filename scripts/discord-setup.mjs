@@ -69,6 +69,12 @@ await api(
   [...ROLES].reverse().map(({ key }, index) => ({ id: roles[key], position: index + 1 })),
 )
 
+const placed = await api('GET', `/guilds/${GUILD}/roles`)
+const own = placed.find((role) => role.tags?.bot_id === me.id)
+if (!own || placed.some((role) => role.id === roles[20] && role.position >= own.position)) {
+  throw new Error('The role of the bot must be above Axi, or it cannot give the roles. Drag it to the top in Server settings, Roles.')
+}
+
 // --- channels ---------------------------------------------------------------
 const TEXT = 0
 const VOICE = 2
@@ -175,7 +181,8 @@ const RULES = [
 ]
 const moderation = await api('GET', `/guilds/${GUILD}/auto-moderation/rules`)
 for (const rule of RULES) {
-  const found = moderation.find((one) => one.name === rule.name)
+  // Discord allows one rule of each of these kinds, whatever its name.
+  const found = moderation.find((one) => one.name === rule.name || (rule.trigger_type !== 1 && one.trigger_type === rule.trigger_type))
   const { trigger_type: _fixed, ...changes } = rule
   await api(
     found ? 'PATCH' : 'POST',

@@ -22,3 +22,9 @@ export async function takeDaily(name: string, limit: number, now = new Date()): 
     return (await counters.updateOne(withRoom, { $inc: { used: 1 } })).matchedCount === 1;
   }
 }
+
+/** Gives back a use that came to nothing. */
+export async function returnDaily(name: string, now = new Date()): Promise<void> {
+  const counters = collection<{ _id: string; used: number }>(COLLECTIONS.COUNTERS);
+  await counters.updateOne({ _id: `${name}:${now.toISOString().slice(0, 10)}`, used: { $gt: 0 } }, { $inc: { used: -1 } });
+}

@@ -22,6 +22,10 @@ jobs:
   ci:
     name: Gates (lint / typecheck / unit tests)
     runs-on: ubuntu-latest
+    services:
+      mongo:
+        image: mongo:8
+        ports: ["27017:27017"]
     steps:
       - uses: actions/checkout@v4
 
@@ -66,6 +70,12 @@ jobs:
       # BLOCKING — must pass for the deploy to run.
       - name: Unit tests (API)
         run: npm run test:unit
+
+      # BLOCKING — accounts, alerts and the roles that people pay for, against a real database.
+      - name: Account tests with MongoDB (API)
+        run: npx jest services/account/account.integration.test.ts
+        env:
+          MONGODB_TEST_URI: mongodb://127.0.0.1:27017
 
       # BLOCKING — vue-i18n must compile every message. A literal @ (linked-msg
       # marker), unescaped {, or {{double-brace}} crashes the page in the prod

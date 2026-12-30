@@ -12,7 +12,7 @@ import { AlertDispatcher } from "../alerts/dispatcher";
 import { alertEvents, claimDue, recentEvents, type AlertEvent } from "../alerts/events";
 import type { Sent } from "../alerts/senders";
 import { collection } from "../collection";
-import { takeDaily } from "../dailyCounter";
+import { returnDaily, takeDaily } from "../dailyCounter";
 import type { PriceMap } from "../pushEval";
 import { discordToken, DiscordError } from "../discord/api";
 import { discordLinks, DiscordRoles } from "../discord/links";
@@ -51,6 +51,7 @@ jest.mock("../discord/api", () => {
     discordCall: async (method: string, path: string) => {
       discordCalls++;
       if (discordFails) throw new real.DiscordError(discordFails.status, discordFails.code, 0, "test");
+      await new Promise((resolve) => setTimeout(resolve, 5));
       const [, person, role] = /members\/(\d+)\/roles\/(\w+)$/.exec(path)!;
       const roles = held.get(person) ?? new Set<string>();
       if (method === "PUT") roles.add(role);
@@ -181,6 +182,67 @@ withMongo("with MongoDB", () => {
       discordFails = null;
       await roles.syncAll();
       expect(rolesOf()).toEqual([]);
+      expect(await discordLinks().countDocuments({})).toBe(0);
+    });
+
+    it("remembers a role through a failure, so that it can still be taken back", async () => {
+      const now = new Date("2026-06-01");
+      await pay("tenno", 20, "2026-02-01");
+      await roles.link("tenno", token(), now);
+      discordFails = { status: 500, code: 0 };
+      await expect(roles.refresh("tenno", now)).rejects.toBeInstanceOf(DiscordError);
+      discordFails = null;
+      await collection<any>(COLLECTIONS.AD_FREE_PAYMENTS).updateMany({}, { $set: { status: "refunded" } });
+      await roles.syncAll(now);
+      expect(rolesOf()).toEqual(["L"]);
+      discordFails = { status: 500, code: 0 };
+      await expect(roles.refresh("tenno", now)).rejects.toBeInstanceOf(DiscordError);
+      discordFails = null;
+      await roles.unlink({ uid: "tenno" });
+      expect(rolesOf()).toEqual([]);
+    });
+
+    it("gives in the next pass what a failure did not let it give", async () => {
+      discordFails = { status: 500, code: 0 };
+      await roles.link("tenno", token());
+      discordFails = null;
+      await roles.syncAll();
+      expect(rolesOf()).toEqual(["L"]);
+    });
+
+    it("leaves no role behind when everything happens at once", async () => {
+      const now = new Date("2026-06-01");
+      await pay("tenno", 20, "2026-02-01");
+      for (let round = 0; round < 5; round++) {
+        await roles.link("tenno", token(), now);
+        await Promise.all([
+          roles.refresh("tenno", now),
+          roles.syncAll(new Date("2028-06-01")),
+          roles.unlink({ discordId: ORDIS }),
+          roles.refresh("tenno", now),
+          roles.syncAll(now),
+        ]);
+        expect(rolesOf()).toEqual([]);
+        expect(await discordLinks().countDocuments({})).toBe(0);
+      }
+    });
+
+    it("links again while a removal waits, also to another account, and only with what that account paid", async () => {
+      const now = new Date("2026-06-01");
+      await pay("tenno", 20, "2026-02-01");
+      await roles.link("tenno", token(), now);
+      discordFails = { status: 500, code: 0 };
+      await roles.unlink({ uid: "tenno" });
+      expect(await roles.link("other", token(), now)).toMatchObject({ linked: { name: "ordis" } });
+      discordFails = null;
+      await roles.syncAll(now);
+      expect(rolesOf()).toEqual(["L"]);
+    });
+
+    it("forgets a role that no longer exists in the server", async () => {
+      await roles.link("tenno", token());
+      discordFails = { status: 404, code: 10011 };
+      await roles.unlink({ uid: "tenno" });
       expect(await discordLinks().countDocuments({})).toBe(0);
     });
 
@@ -458,6 +520,13 @@ withMongo("with MongoDB", () => {
     const taken = await Promise.all(Array.from({ length: 12 }, () => takeDaily("mail", 5)));
     expect(taken.filter(Boolean)).toHaveLength(5);
     expect(await takeDaily("mail", 5, new Date(Date.now() + 24 * 60 * 60_000))).toBe(true);
+  });
+
+  it("gives back a use that came to nothing", async () => {
+    expect(await takeDaily("message", 1)).toBe(true);
+    expect(await takeDaily("message", 1)).toBe(false);
+    await returnDaily("message");
+    expect(await takeDaily("message", 1)).toBe(true);
   });
 
   it("refuses nobody while a day has room, also when several calls start it", async () => {

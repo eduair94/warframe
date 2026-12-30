@@ -1,12 +1,12 @@
 import type { KeyObject } from "crypto";
 import { DISCORD, DISCORD_LINK_HASH } from "../../app/app/utils/discord";
-import { takeDaily } from "../dailyCounter";
+import { returnDaily, takeDaily } from "../dailyCounter";
 import { reportError } from "../ErrorReporting";
 import { apiOrigin } from "../publicOrigin";
 import { FixedWindow, MINUTE } from "../publicApi/limits";
 import { ApiError } from "../publicApi/params";
 import type { ReadContext } from "../publicApi/registry";
-import { discordCall, discordConfigured, fromDiscord, discordToken, publicKeyOf, type DiscordPerson } from "./api";
+import { discordCall, discordConfigured, DiscordError, fromDiscord, discordToken, publicKeyOf, type DiscordPerson } from "./api";
 import { commandList, completions, linkButton, MARKET_COMMANDS, marketMessage, pageUrl } from "./commands";
 import { DiscordRoles } from "./links";
 import { botWords, siteLanguage } from "./words";
@@ -24,6 +24,7 @@ const ROLES_EVERY_MS = 10 * MINUTE;
 const START_AGAIN_MS = 2 * MINUTE;
 /** The hour, in UTC, of the daily message. */
 const HIGHLIGHTS_HOUR = 15;
+const HIGHLIGHTS = "discord-highlights";
 
 type Message = Record<string, unknown>;
 
@@ -34,6 +35,7 @@ type Message = Record<string, unknown>;
 export class DiscordBot {
   private key: KeyObject | null = null;
   private applicationId = "";
+  private keepingUp = false;
   private readonly commands = new FixedWindow(COMMANDS_PER_MINUTE, MINUTE);
   private readonly typed = new FixedWindow(TYPED_PER_MINUTE, MINUTE);
 
@@ -53,6 +55,8 @@ export class DiscordBot {
       const app = await discordCall("GET", "/applications/@me");
       this.applicationId = app.id;
       this.key = publicKeyOf(app.verify_key);
+      // Before the rest, which may fail: a paid role has to end also while the commands do not work.
+      this.keepUp();
       await discordCall("PUT", `/applications/${app.id}/commands`, commandList());
       // Discord calls the address at once and refuses it if the answer is wrong, so the key has to be here already.
       const address = `${apiOrigin()}/discord/interactions`;
@@ -61,8 +65,12 @@ export class DiscordBot {
     } catch (error) {
       console.error("[discord] the bot did not start:", (error as Error).message);
       setTimeout(() => void this.start(), START_AGAIN_MS).unref();
-      return;
     }
+  }
+
+  private keepUp(): void {
+    if (this.keepingUp) return;
+    this.keepingUp = true;
     const pass = () =>
       void Promise.allSettled([this.roles.syncAll(), this.highlights()]).then((results) => {
         for (const one of results) if (one.status === "rejected") console.error("[discord]", one.reason?.message);
@@ -101,7 +109,9 @@ export class DiscordBot {
     const quick = await within(QUICK_MS, work);
     if (quick) return reply(quick);
     void work
-      .then((message) => {
+      .then(async (message) => {
+        // The message to change exists only once Discord has read the answer of below.
+        await new Promise((resolve) => setTimeout(resolve, 1_000));
         const { flags: _flags, ...rest } = message;
         return discordCall("PATCH", `/webhooks/${this.applicationId}/${sent.token}/messages/@original`, safe(rest));
       })
@@ -137,7 +147,14 @@ export class DiscordBot {
     const channel = DISCORD.channels.highlights;
     if (!channel || now.getUTCHours() < HIGHLIGHTS_HOUR) return;
     const message = await marketMessage("today", "", "en", this.context as ReadContext);
-    if (await takeDaily("discord-highlights", 1, now)) await discordCall("POST", `/channels/${channel}/messages`, safe(message));
+    if (!(await takeDaily(HIGHLIGHTS, 1, now))) return;
+    try {
+      await discordCall("POST", `/channels/${channel}/messages`, safe(message));
+    } catch (error) {
+      // Only when Discord said no. Without an answer the message may be there, and twice is worse than once less.
+      if (error instanceof DiscordError) await returnDaily(HIGHLIGHTS, now);
+      throw error;
+    }
   }
 }
 

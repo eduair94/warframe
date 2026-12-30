@@ -61,7 +61,8 @@ Do not leave the final commit undeployed or use `[skip ci]` to bypass this requi
 commit is needed, use the workflow's manual dispatch on `main`. If deployment fails, resolve it and
 retry; if an external blocker prevents completion, report it explicitly without claiming success.
 
-- **BLOCKING gates** (fail = no deploy): API `test:unit`, `guides:check`, `guides:test`,
+- **BLOCKING gates** (fail = no deploy): API `test:unit`, the account tests
+  with MongoDB (`services/account/account.integration.test.ts`), `guides:check`, `guides:test`,
   `repo:index:check`; app `i18n:check` and `test:frontend`.
 - **Advisory** (annotate only): lint, format:check, typecheck.
 
