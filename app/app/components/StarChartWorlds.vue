@@ -1,5 +1,5 @@
 <template>
-  <!-- The same worlds as the map, as buttons: on a phone a planet is 14 px wide and its name cannot be read. -->
+  <!-- The same worlds as the map, as buttons: on a phone a small moon is hard to hit. -->
   <div class="scw">
     <p class="scw__hint">{{ t('starChart.panel.idle') }}</p>
     <ul class="scw__list">
@@ -11,6 +11,7 @@
           :aria-pressed="w.planet === selected ? 'true' : 'false'"
           @click="emit('select', w.planet)"
         >
+          <img v-if="worldPicture(w.planet)" class="scw__pic" :src="worldPicture(w.planet)!" alt="" width="32" height="32" loading="lazy" decoding="async" />
           <span class="scw__name">{{ w.planet }}</span>
           <span class="scw__val">{{ format(w.value) }}<small>p</small></span>
         </button>
@@ -20,6 +21,8 @@
 </template>
 
 <script setup lang="ts">
+import { worldPicture } from '~/utils/starSystems'
+
 defineProps<{
   worlds: { planet: string; value: number }[]
   selected: string
@@ -43,7 +46,8 @@ const { t } = useI18n()
 }
 .scw__btn:hover { border-color: rgba(200, 168, 92, 0.55); }
 .scw__btn.is-on { border-color: var(--energy); background: rgba(53, 214, 208, 0.1); }
-.scw__name { overflow-wrap: anywhere; }
+.scw__pic { flex: none; width: 32px; height: 32px; object-fit: contain; }
+.scw__name { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 .scw__val { flex: none; color: var(--orokin-hi, #e7cf95); font-variant-numeric: tabular-nums; }
 .scw__val small { margin-inline-start: 1px; font-size: 0.75rem; }
 </style>

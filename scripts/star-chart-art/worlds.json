@@ -1,0 +1,134 @@
+{
+  "mapPrompt": "Create a seamless equirectangular planet surface map (2:1, full 360 by 180 degrees, plate carree projection) to wrap around a 3D sphere in a game star chart. The reference image shows how this world looks in the game Warframe: keep its exact palette, materials and kind of surface detail, but unroll it into a flat map that fills the whole canvas edge to edge. Flat even light: no sphere outline, no day and night shading, no highlight, no shadow side, no black space, no stars, no atmosphere halo, no text, no border. Horizontal features run along the latitude lines, the left and right edges continue each other, and the top and bottom rows are calm, even polar ground. Painterly realistic sci-fi detail, rich contrast that still reads when the globe is 60 pixels wide. World: ",
+  "cutoutPrompt": "Create one isolated object for a game star chart on a fully transparent background, centred, with a small even margin, nothing cropped. The reference image shows how it looks in the game Warframe: keep its shape, palette, materials and light faithful to it. Painterly realistic sci-fi rendering, crisp silhouette that still reads at 60 pixels. No text, no frame, no stars, no background, no ground shadow. Object: ",
+  "maps": {
+    "mercury": {
+      "ref": "MercuryCutout",
+      "look": "Mercury, ochre and sulphur yellow rock with rough raised relief, craters and darker brown cracks."
+    },
+    "venus": {
+      "ref": "VenusCutout",
+      "look": "Venus, golden orange clouds in thick swirls over dark ground, with a faint violet tint in the thin places."
+    },
+    "earth": {
+      "ref": "EarthCutout",
+      "look": "Earth centuries after its fall: deep blue oceans, reddish brown and dark green overgrown continents, streaks of white cloud. Use the real layout of the continents."
+    },
+    "mars": {
+      "ref": "MarsCutout",
+      "look": "Mars, saturated red and rust desert with large dark patches, canyons and a thin violet haze."
+    },
+    "ceres": {
+      "ref": "CeresCutout",
+      "look": "Ceres, dark olive brown industrial rock, cratered and dusty, with a few sickly green and amber stains."
+    },
+    "jupiter": {
+      "ref": "JupiterCutout",
+      "look": "Jupiter, dark brown and burnt orange gas bands with turbulent edges, one bright cream band and an oval storm."
+    },
+    "europa": {
+      "ref": "EuropaCutout",
+      "look": "Europa, an ice moon in dark teal and green that turns to pale yellow, crossed by long thin dark cracks."
+    },
+    "saturn": {
+      "ref": "SaturnCutout",
+      "look": "Saturn, soft wavy bands of pale gold, cream and light brown gas with low contrast. Only the surface, no rings."
+    },
+    "uranus": {
+      "ref": "UranusCutout",
+      "look": "Uranus, pale icy cyan and white clouds with wide soft areas of clear blue. Only the surface, no rings."
+    },
+    "neptune": {
+      "ref": "NeptuneCutout",
+      "look": "Neptune, saturated deep blue gas with streaks of grey blue haze and a dark storm."
+    },
+    "pluto": {
+      "ref": "PlutoCutout",
+      "look": "Pluto, white and violet blue ice with bright ray craters and darker frozen plains."
+    },
+    "eris": {
+      "ref": "ErisCutout",
+      "look": "Eris, pinkish copper cratered rock with infested fleshy veins and pale dust."
+    },
+    "sedna": {
+      "ref": "SednaCutout",
+      "look": "Sedna, very dark brown rock that turns to rusty red, scored by long thin lines."
+    },
+    "lua": {
+      "ref": "LuaCutout",
+      "look": "Lua, the shattered grey moon: pale grey cratered dust with deep dark fractures and a few faint golden lights inside them. Only the surface of the moon, without the golden structures that hold it."
+    },
+    "phobos": {
+      "ref": "PhobosCutout",
+      "look": "Phobos, very dark brown grey rock, deeply pitted and grooved."
+    },
+    "deimos": {
+      "ref": "DeimosCutout",
+      "look": "Deimos, a moon eaten by the Infestation: brown and orange flesh, ridges and tendrils with small glowing yellow spots."
+    },
+    "fornax": {
+      "ref": "FornaxKeyart",
+      "look": "the frozen giant planet inside the Fornax ring in the Tau system: blue grey ice and cloud, cratered and marbled, cold and slightly teal. Only the surface of the planet, without the metal ring, the moon, the stars and the ships."
+    },
+    "perita": {
+      "ref": "Perita",
+      "look": "Perita, a dark blue grey moon of the Tau system: basalt deserts and dust storms, with wide pale blue white sheets of cloud and the dark scars of an old war."
+    },
+    "veil-proxima": {
+      "ref": "Veil_ProximaCutout",
+      "look": "the Veil Proxima, a sphere of dark blood red nebula, grainy like dried blood under a microscope, crossed by thin pale grey glowing filaments that curl."
+    }
+  },
+  "cutouts": {
+    "void": {
+      "ref": "VoidCutout",
+      "look": "the Void, a translucent deep teal sphere of energy, whole and round, split by one long horizontal flare of white and pale violet light through its middle, with two thin curling filaments of pale light inside."
+    },
+    "lua-arcs": {
+      "ref": "LuaCutout",
+      "look": "Lua, the whole shattered grey moon, broken open by deep dark fractures, held inside three thin curved arcs of ivory and gold Orokin metal that meet at a spire on top. Show the whole round moon with its arcs."
+    },
+    "kuva-fortress": {
+      "ref": "Kuva_FortressCutout",
+      "look": "the Kuva Fortress, a Grineer asteroid fortress: a huge armoured hull of dark brown iron plates built on broken rock, a long gun-like bridge on top and red glowing furnace lights. Show the whole fortress."
+    },
+    "zariman": {
+      "ref": "ZarimanCutout",
+      "look": "the Zariman Ten Zero, a wrecked Orokin colony ship in pale turquoise ivory metal with a tall curved hull like a horn and round engine rings at its base, one side dissolving in turquoise Void mist. Show the whole ship."
+    },
+    "duviri": {
+      "ref": [
+        "DuviriIcon",
+        "DuviriNavigation"
+      ],
+      "look": "Duviri, the bronze and verdigris mask of a serene face with two long curved horns that sweep down at its sides, wrapped in a soft swirl of teal Void cloud. No buttons and no lettering from the screenshot."
+    },
+    "sanctuary": {
+      "ref": "SanctuaryOnslaught",
+      "look": "the Sanctuary Onslaught conduit: a round portal of blinding white and blue light inside thin concentric rings of light, its lower rim warm amber. Only the portal, no people and no creatures."
+    },
+    "hollvania": {
+      "ref": "HollvanianCourtyardSimulacrum",
+      "look": "Höllvania in the year 1999: one old Central European stone clock tower with arched windows on a small round island of wet cobblestones, swollen orange Infested growth bulging behind it, one small old car at its foot. Autumn amber light."
+    },
+    "dark-refractory": {
+      "ref": "DarkRefractoryScreen",
+      "look": "the Dark Refractory gate on the left of the screenshot: a tall egg-shaped vision of a burning red temple with columns, a dark throne and smoke that fades at its edges, with a thin golden Orokin ornament under it. No person, no buttons and no lettering."
+    },
+    "fornax-ring": {
+      "ref": "FornaxKeyart",
+      "look": "Fornax seen exactly from above, straight down its axis, as a flat circular ring: a colossal broken ring city of dark gunmetal and grey green armour ribs, cracked in several places with red orange light burning in the breaks, and one gap where the ring does not close. A thin ring band whose hole is about 70 percent of its width; the middle and the gap are fully transparent. No planet, no ships."
+    }
+  },
+  "cloudPrompt": "Create a square cloud of space gas seen from directly above, to lay under a game star chart on a black page. Pure black background that fills the corners; the gas fades to pure black well before the edges of the picture. The exact centre is left dark and empty, because stars are drawn there. Soft, low contrast, painterly, no stars, no planets, no text. Cloud: ",
+  "clouds": {
+    "cloud-origin": {
+      "ref": "StarChartU44.1.4.1",
+      "look": "the dust of the Origin System in the navigation screen of the game Warframe: thin smoky wisps, dusty brown and amber near the middle, teal green on one side and muted blue on the other."
+    },
+    "cloud-tau": {
+      "ref": "TauSystem",
+      "look": "the Tau System: a wide swirling disc of cyan, teal and pale blue gas drawn around a pair of stars, with long curved streams like whipped cloud."
+    }
+  }
+}

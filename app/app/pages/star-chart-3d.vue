@@ -13,6 +13,7 @@
         :worlds="galaxyWorlds"
         :selected="selected"
         :highlighted="highlightedWorlds"
+        :system="system"
         @select="onSceneSelect"
         @unsupported="unsupported = true; trackAction('webgl_unsupported')"
         @ready="onSceneReady"
@@ -25,7 +26,9 @@
 
         <header class="sc3-head">
           <div class="an-eyebrow">{{ t('starChart3d.eyebrow') }}</div>
-          <h1 class="sc3-title">{{ t('starChart3d.title') }}</h1>
+          <h1 class="sc3-title">{{ t(`starSystems.${system}`) }}</h1>
+          <StarSystemSwitch v-model="system" class="sc3-switch" :counts="loading ? null : systemCounts" />
+          <p v-if="system === 'tau'" class="sc3-tau-note">{{ t('starSystems.tauNote') }}</p>
           <div class="sc3-head__links">
             <NuxtLink :to="localePath('/star-chart')" class="sc3-2d">{{ t('starChart3d.view2d') }}</NuxtLink>
             <button class="sc3-guide-btn" @click="trackDialog('warframe_guide'); guideOpen = true">
@@ -84,8 +87,6 @@
         <div class="sc3-legend" aria-hidden="true">
           <span class="sc3-legend__bar"></span>
           <span>{{ t('starChart3d.legend.glow') }}</span>
-          <span class="sc3-legend__diamond">◆</span>
-          <span>{{ t('starChart3d.legend.voidZone') }}</span>
         </div>
 
         <!-- Helldivers-style control legend (wording follows the pointer type) -->
@@ -125,6 +126,9 @@
                 :active="w.planet === selected"
                 @click="trackAction('planet_select', { planet: w.planet, method: 'dock' }); selectPlanet(w.planet)"
               >
+                <template #prepend>
+                  <img v-if="worldPicture(w.planet)" class="sc3-dock__pic" :src="worldPicture(w.planet)!" alt="" width="30" height="30" loading="lazy" />
+                </template>
                 <v-list-item-title class="sc3-dock__row">
                   <span>{{ w.planet }}</span>
                   <span class="sc3-dock__val">{{ fmtPlat(w.value) }}p</span>
@@ -330,7 +334,7 @@
 
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
-
+import { parseStarSystem, sortByOrbit, starSystemOf, worldPicture, type StarSystem } from '~/utils/starSystems'
 
 const { loading, planets, planetsByName, maxValue, stats, load, rewardMeta, sortedRewards } = useDropMap()
 const { rewardIsForma } = useFormaRelics()
@@ -342,6 +346,7 @@ const localePath = useLocalePath()
 const { t } = useI18n()
 const { trackAction, trackDialog, trackFilter, trackSelectItem } = useAnalytics()
 
+const system = ref<StarSystem>(parseStarSystem(route.query.system))
 const selected = ref('')
 const openNode = ref('')
 const findItem = ref<string | null>(null)
@@ -409,29 +414,18 @@ function onGuideLocate(payload: { item: string; planet?: string; node?: string }
     })
   } else {
     selected.value = '' // relic: show the source list + map highlight
+    followFinds()
   }
 }
 
 const rankedPlanets = computed(() => planets.value.slice().sort((a, b) => b.value - a.value))
 
-// Spatial hop order for prev/next navigation: inner solar system outward
-// (moons right after their parent), then the void zones. Unknown new worlds
-// from the API land at the end instead of breaking the ring.
-const NAV_ORDER = [
-  'Mercury', 'Venus', 'Earth', 'Lua', 'Mars', 'Phobos', 'Deimos', 'Ceres',
-  'Jupiter', 'Europa', 'Saturn', 'Uranus', 'Neptune', 'Pluto', 'Eris',
-  'Sedna', 'Kuva Fortress',
-]
-const navWorlds = computed(() => {
-  const rank = new Map(NAV_ORDER.map((n, i) => [n, i]))
-  return planets.value
-    .slice()
-    .sort((a, b) => {
-      const ra = rank.has(a.planet) ? rank.get(a.planet)! : NAV_ORDER.length
-      const rb = rank.has(b.planet) ? rank.get(b.planet)! : NAV_ORDER.length
-      return ra - rb || a.planet.localeCompare(b.planet)
-    })
-})
+// Prev/next go through the system on show, from its star outwards.
+const navWorlds = computed(() =>
+  sortByOrbit(planets.value.map((p) => p.planet).filter((name) => starSystemOf(name) === system.value)).map(
+    (name) => planetsByName.value[name]!,
+  ),
+)
 
 function goWorld(dir: number) {
   const order = navWorlds.value.map((p) => p.planet)
@@ -524,6 +518,25 @@ const highlightedWorlds = computed<string[] | null>(() => {
   return null
 })
 
+// How many worlds each system has; with a search or the Forma filter on, how many of them have it.
+const systemCounts = computed(() => {
+  const n: Record<StarSystem, number> = { origin: 0, tau: 0 }
+  for (const name of highlightedWorlds.value ?? planets.value.map((p) => p.planet)) n[starSystemOf(name)]++
+  return n
+})
+/** Shows the other system when the one on show has nothing of what was found. */
+function followFinds() {
+  const other = system.value === 'tau' ? 'origin' : 'tau'
+  if (highlightedWorlds.value && !systemCounts.value[system.value] && systemCounts.value[other]) system.value = other
+}
+watch(system, (now) => {
+  if (selected.value && starSystemOf(selected.value) !== now) {
+    selected.value = ''
+    focusItem.value = ''
+  }
+  trackAction('star_system', { system: now })
+})
+
 /* ---------------- selection / panel ---------------- */
 
 const selectedData = computed(() => (selected.value ? planetsByName.value[selected.value] : null))
@@ -556,6 +569,7 @@ function onSceneSelect(name: string | null) {
 // stays and the panel marks that item's rewards (focusItem). Without a
 // search it is a plain planet drilldown.
 function selectPlanet(name: string) {
+  system.value = starSystemOf(name)
   focusItem.value = findItem.value || ''
   selected.value = name
   openNode.value = ''
@@ -605,6 +619,7 @@ function onFind(name: string | null) {
     // fires on selection/clear, not per keystroke, so it is safe to report as-is
     trackSelectItem(name, { source: 'map_find' })
     selected.value = ''
+    followFinds()
   }
 }
 
@@ -670,27 +685,31 @@ function applyQuery() {
   if (qi && itemIndexMap.value.has(qi)) {
     findItem.value = qi
     if (qp && planetsByName.value[qp]) selectPlanet(qp)
+    else followFinds()
   } else if (qp && planetsByName.value[qp]) {
     selectPlanet(qp)
   }
   queryReady = true
 }
 
-watch([selected, findItem, formaMode], () => {
+watch([selected, findItem, formaMode, system], () => {
   if (!queryReady) return
   // merge into the existing query so unrelated params (utm, locale…) survive
   const query: Record<string, any> = { ...route.query }
   delete query.planet
   delete query.item
   delete query.forma
+  delete query.system
   if (selected.value) query.planet = selected.value
   if (findItem.value) query.item = findItem.value
   if (formaMode.value) query.forma = '1'
+  if (system.value === 'tau') query.system = 'tau'
   const cur = route.query
   const same =
     (cur.planet || '') === (query.planet || '') &&
     (cur.item || '') === (query.item || '') &&
-    (cur.forma || '') === (query.forma || '')
+    (cur.forma || '') === (query.forma || '') &&
+    (cur.system || '') === (query.system || '')
   if (!same) router.replace({ query })
 })
 
@@ -848,6 +867,18 @@ onBeforeUnmount(() => {
   color: #f2ead6;
   margin: 2px 0 4px;
   text-shadow: 0 2px 18px rgba(3, 4, 10, 0.9);
+}
+.sc3-switch {
+  max-width: 400px;
+  margin: 8px 0 10px;
+}
+.sc3-tau-note {
+  max-width: 400px;
+  margin: 0 0 8px;
+  color: #cfd4e4;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 0.95rem;
+  text-shadow: 0 1px 8px rgba(3, 4, 10, 0.95);
 }
 .sc3-head__links {
   display: flex;
@@ -1024,10 +1055,6 @@ onBeforeUnmount(() => {
   background: linear-gradient(90deg, #5a6178, #9a8f6a, #c8a85c, #e7cf95);
   border-radius: 2px;
 }
-.sc3-legend__diamond {
-  color: #35d6d0;
-  margin-left: 10px;
-}
 
 /* Helldivers-style control legend */
 .sc3-controls {
@@ -1079,6 +1106,12 @@ onBeforeUnmount(() => {
   background: rgba(10, 11, 20, 0.72);
   border: 1px solid rgba(200, 168, 92, 0.35);
   clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+}
+.sc3-dock__pic {
+  width: 30px;
+  height: 30px;
+  margin-inline-end: 10px;
+  object-fit: contain;
 }
 .sc3-dock__arrow {
   background: none;
@@ -1588,6 +1621,7 @@ onBeforeUnmount(() => {
   .sc3-head {
     top: 12px;
     left: 14px;
+    right: 14px;
   }
   .sc3-stats {
     display: none;

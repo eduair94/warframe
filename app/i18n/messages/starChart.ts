@@ -7,7 +7,6 @@
 export default {
   en: {
     starChart: {
-      eyebrow: "Warframe · Origin System",
       forma: {
         toggle: "Forma relics",
         note: "Highlighting {n} worlds that drop a Forma relic. Dimmed worlds have none.",
@@ -32,7 +31,7 @@ export default {
         missionsPriced: "missions priced",
         topFarmNode: "top farm node",
       },
-      loading: "Charting the Origin System…",
+      loading: "Loading the star chart…",
       empty: {
         title: "Star chart data isn't loaded yet.",
         sub: "Run the drop sync to populate the map, then reload.",
@@ -66,7 +65,6 @@ export default {
   },
   es: {
     starChart: {
-      eyebrow: "Warframe · Sistema de Origen",
       hero: {
         title: "Dónde está realmente el {plat}.",
         titlePlat: "plat",
@@ -85,7 +83,7 @@ export default {
         missionsPriced: "misiones valoradas",
         topFarmNode: "mejor nodo de farmeo",
       },
-      loading: "Trazando el Sistema de Origen…",
+      loading: "Cargando el mapa estelar…",
       empty: {
         title: "Los datos del mapa estelar aún no están cargados.",
         sub: "Ejecuta la sincronización de drops para poblar el mapa y luego recarga.",
@@ -125,7 +123,6 @@ export default {
   },
   pt: {
     starChart: {
-      eyebrow: "Warframe · Sistema de Origem",
       hero: {
         title: "Onde a {plat} realmente está.",
         titlePlat: "plat",
@@ -144,7 +141,7 @@ export default {
         missionsPriced: "missões precificadas",
         topFarmNode: "melhor nó de farm",
       },
-      loading: "Mapeando o Sistema de Origem…",
+      loading: "Carregando o mapa estelar…",
       empty: {
         title: "Os dados do mapa estelar ainda não foram carregados.",
         sub: "Rode a sincronização de drops para preencher o mapa e recarregue.",
@@ -184,7 +181,6 @@ export default {
   },
   de: {
     starChart: {
-      eyebrow: "Warframe · Ursprungssystem",
       hero: {
         title: "Wo das {plat} wirklich ist.",
         titlePlat: "Platin",
@@ -203,7 +199,7 @@ export default {
         missionsPriced: "bewertete Missionen",
         topFarmNode: "bester Farm-Knoten",
       },
-      loading: "Das Ursprungssystem wird kartiert…",
+      loading: "Die Sternenkarte wird geladen…",
       empty: {
         title: "Die Sternenkarten-Daten sind noch nicht geladen.",
         sub: "Führe die Drop-Synchronisierung aus, um die Karte zu füllen, und lade dann neu.",
@@ -243,7 +239,6 @@ export default {
   },
   fr: {
     starChart: {
-      eyebrow: "Warframe · Système d'Origine",
       hero: {
         title: "Où est vraiment le {plat}.",
         titlePlat: "platine",
@@ -262,7 +257,7 @@ export default {
         missionsPriced: "missions évaluées",
         topFarmNode: "meilleur nœud de farm",
       },
-      loading: "Cartographie du Système d'Origine…",
+      loading: "Chargement de la carte stellaire…",
       empty: {
         title: "Les données de la carte stellaire ne sont pas encore chargées.",
         sub: "Lancez la synchronisation des drops pour remplir la carte, puis rechargez.",
@@ -302,7 +297,6 @@ export default {
   },
   ru: {
     starChart: {
-      eyebrow: "Warframe · Система Происхождения",
       hero: {
         title: "Где на самом деле {plat}.",
         titlePlat: "платина",
@@ -321,7 +315,7 @@ export default {
         missionsPriced: "миссий оценено",
         topFarmNode: "лучший узел для фарма",
       },
-      loading: "Картографирование Системы Происхождения…",
+      loading: "Загрузка звёздной карты…",
       empty: {
         title: "Данные звёздной карты ещё не загружены.",
         sub: "Запустите синхронизацию дропа, чтобы заполнить карту, затем перезагрузите.",
@@ -361,7 +355,6 @@ export default {
   },
   ko: {
     starChart: {
-      eyebrow: "Warframe · 기원 시스템",
       hero: {
         title: "{plat}이 진짜 모이는 곳.",
         titlePlat: "플래티넘",
@@ -380,7 +373,7 @@ export default {
         missionsPriced: "가치 산정된 임무",
         topFarmNode: "최고 파밍 노드",
       },
-      loading: "기원 시스템을 기록하는 중…",
+      loading: "성계도를 불러오는 중…",
       empty: {
         title: "스타 차트 데이터가 아직 로드되지 않았습니다.",
         sub: "드랍 동기화를 실행해 지도를 채운 뒤 다시 로드하세요.",
@@ -420,7 +413,6 @@ export default {
   },
   ja: {
     starChart: {
-      eyebrow: "Warframe · 起源系",
       hero: {
         title: "{plat}が本当にある場所。",
         titlePlat: "プラチナ",
@@ -439,7 +431,7 @@ export default {
         missionsPriced: "価格算定済みミッション",
         topFarmNode: "最高の周回ノード",
       },
-      loading: "起源系を記録中…",
+      loading: "スターチャートを読み込み中…",
       empty: {
         title: "スターチャートのデータがまだ読み込まれていません。",
         sub: "ドロップ同期を実行してマップを生成し、再読み込みしてください。",
@@ -479,7 +471,6 @@ export default {
   },
   'zh-hans': {
     starChart: {
-      eyebrow: "Warframe · 起源星系",
       hero: {
         title: "{plat}究竟在哪里。",
         titlePlat: "白金",
@@ -498,7 +489,7 @@ export default {
         missionsPriced: "已计价任务",
         topFarmNode: "最佳刷取节点",
       },
-      loading: "正在绘制起源星系…",
+      loading: "正在加载星图…",
       empty: {
         title: "星图数据尚未加载。",
         sub: "运行掉落同步以填充地图，然后重新加载。",
@@ -538,7 +529,6 @@ export default {
   },
   'zh-hant': {
     starChart: {
-      eyebrow: "Warframe · 起源星系",
       hero: {
         title: "{plat}究竟在哪裡。",
         titlePlat: "白金",
@@ -557,7 +547,7 @@ export default {
         missionsPriced: "已計價任務",
         topFarmNode: "最佳刷取節點",
       },
-      loading: "正在繪製起源星系…",
+      loading: "正在載入星圖…",
       empty: {
         title: "星圖資料尚未載入。",
         sub: "執行掉落同步以填充地圖，然後重新載入。",
@@ -597,7 +587,6 @@ export default {
   },
   pl: {
     starChart: {
-      eyebrow: "Warframe · Układ Pochodzenia",
       hero: {
         title: "Gdzie naprawdę jest {plat}.",
         titlePlat: "platyna",
@@ -616,7 +605,7 @@ export default {
         missionsPriced: "wycenione misje",
         topFarmNode: "najlepszy węzeł do farmienia",
       },
-      loading: "Mapowanie Układu Pochodzenia…",
+      loading: "Wczytywanie mapy gwiezdnej…",
       empty: {
         title: "Dane mapy gwiezdnej nie zostały jeszcze wczytane.",
         sub: "Uruchom synchronizację dropów, aby wypełnić mapę, a następnie odśwież.",
@@ -656,7 +645,6 @@ export default {
   },
   it: {
     starChart: {
-      eyebrow: "Warframe · Sistema Origine",
       hero: {
         title: "Dove si trova davvero il {plat}.",
         titlePlat: "platino",
@@ -675,7 +663,7 @@ export default {
         missionsPriced: "missioni valutate",
         topFarmNode: "miglior nodo di farming",
       },
-      loading: "Mappatura del Sistema Origine…",
+      loading: "Caricamento della mappa stellare…",
       empty: {
         title: "I dati della mappa stellare non sono ancora caricati.",
         sub: "Esegui la sincronizzazione dei drop per popolare la mappa, poi ricarica.",
@@ -715,7 +703,6 @@ export default {
   },
   uk: {
     starChart: {
-      eyebrow: "Warframe · Система Походження",
       hero: {
         title: "Де насправді {plat}.",
         titlePlat: "платина",
@@ -734,7 +721,7 @@ export default {
         missionsPriced: "місій оцінено",
         topFarmNode: "найкращий вузол для фарму",
       },
-      loading: "Картографування Системи Походження…",
+      loading: "Завантаження зоряної карти…",
       empty: {
         title: "Дані зоряної карти ще не завантажені.",
         sub: "Запустіть синхронізацію дропу, щоб заповнити карту, потім перезавантажте.",

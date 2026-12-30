@@ -6,19 +6,21 @@
 
 <script setup lang="ts">
 /**
- * The 3D Origin System — a Three.js orrery of the Warframe star chart.
+ * A Three.js orrery of the Warframe star chart: the Origin System or Tau.
  *
  * Pure presentation: receives the weighted world list (name / value /
- * normalized t), renders planets on compressed real-solar orbits around a sun,
- * moons beside their parents, void zones as Orokin diamonds on an outer ring,
- * and encodes each world's best plat/drop as a golden halo. Emits `select`
- * on planet click/tap; the page owns all data and panels.
+ * normalized t) and the system to show, renders its planets on compressed
+ * orbits around their star, moons beside their parents, zones on an outer
+ * ring, and encodes each world's best plat/drop as a golden halo. Where each
+ * world goes and which picture it wears is in utils/starSystems.ts. Emits
+ * `select` on planet click/tap; the page owns all data and panels.
  *
  * Client-only (.client.vue): Three.js touches WebGL/DOM at init.
  */
 import * as THREE from 'three'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { starSystemOf, starWorld, STAR_WORLDS, type StarSystem, type StarWorld } from '~/utils/starSystems'
 
 export interface GalaxyWorld {
   name: string
@@ -33,6 +35,7 @@ const props = defineProps<{
   selected: string
   /** item-search mode: world names that drop the searched item (null = off) */
   highlighted: string[] | null
+  system: StarSystem
 }>()
 
 const emit = defineEmits<{
@@ -45,7 +48,7 @@ const wrap = ref<HTMLElement | null>(null)
 const canvasEl = ref<HTMLCanvasElement | null>(null)
 
 /* ------------------------------------------------------------------ */
-/* Layout: compressed real-solar order (the reference "Origin System") */
+/* Layout                                                              */
 /* ------------------------------------------------------------------ */
 
 const GOLD = '#c8a85c'
@@ -53,41 +56,15 @@ const GOLD_BRIGHT = '#e7cf95'
 const CYAN = '#35d6d0'
 const CYAN_BRIGHT = '#7ff0eb'
 
-interface PlanetCfg {
-  orbit: number // index on the compressed solar ladder
-  angle: number // degrees around the sun (hand-spread, no overlaps)
-  size: number // sphere radius, world units
-  base: string // surface base colour
-  band: string // band colour
-  cap?: string // polar / speckle colour
-}
-
-const ORBIT_R0 = 18
+const ORBIT_R0 = 20
 const ORBIT_STEP = 7.4
 const SPECIAL_RING_R = 112
 
-const PLANETS: Record<string, PlanetCfg> = {
-  Mercury: { orbit: 0, angle: 210, size: 1.05, base: '#8f8577', band: '#6f6559' },
-  Venus: { orbit: 1, angle: 150, size: 1.55, base: '#d9b56f', band: '#b98d4e' },
-  Earth: { orbit: 2, angle: 95, size: 1.6, base: '#3f6fae', band: '#5c8f5f', cap: '#dfe8f2' },
-  Mars: { orbit: 3, angle: 30, size: 1.4, base: '#b5623d', band: '#8a4630', cap: '#d8c7b2' },
-  Ceres: { orbit: 4, angle: 335, size: 0.95, base: '#a06a3f', band: '#7c5230' },
-  Jupiter: { orbit: 5, angle: 285, size: 3.3, base: '#c79a5e', band: '#a3703c', cap: '#e8d9b8' },
-  Saturn: { orbit: 6, angle: 240, size: 2.9, base: '#d6b878', band: '#b3925a', cap: '#ecdcb4' },
-  Uranus: { orbit: 7, angle: 185, size: 2.2, base: '#7fd4d6', band: '#5cb3b8' },
-  Neptune: { orbit: 8, angle: 130, size: 2.15, base: '#3d5fc4', band: '#2c4aa0' },
-  Pluto: { orbit: 9, angle: 75, size: 1.0, base: '#cfd4dd', band: '#a8afc0' },
-  Eris: { orbit: 10, angle: 20, size: 1.05, base: '#7c8a6e', band: '#5d6b52' },
-  Sedna: { orbit: 11, angle: 300, size: 1.35, base: '#a63a3a', band: '#7c2828' },
-}
-
-/** Moons render beside their parent world (still selectable worlds of their own). */
-const MOONS: Record<string, { parent: string; angle: number; size: number; base: string; band: string }> = {
-  Lua: { parent: 'Earth', angle: 38, size: 0.62, base: '#cfc9bd', band: '#a9a397' },
-  Europa: { parent: 'Jupiter', angle: -55, size: 0.85, base: '#bcd7e8', band: '#8fb5cc' },
-  Phobos: { parent: 'Mars', angle: 55, size: 0.52, base: '#6d6158', band: '#544a42' },
-  Deimos: { parent: 'Mars', angle: -65, size: 0.5, base: '#5c544e', band: '#736a5f' },
-  'Kuva Fortress': { parent: 'Sedna', angle: 45, size: 0.8, base: '#4a2430', band: '#2e151d' },
+/** What a ring picture covers, in radii of its planet, and how it leans. */
+const RINGS: Record<string, { inner: number; outer: number; tilt: number; lean: number }> = {
+  saturn: { inner: 1.25, outer: 2.1, tilt: 0.38, lean: 0.25 },
+  uranus: { inner: 1.55, outer: 1.9, tilt: 0.5, lean: -0.5 },
+  fornax: { inner: 1.08, outer: 1.66, tilt: 0.3, lean: 0.5 },
 }
 
 function orbitRadius(i: number) {
@@ -96,10 +73,12 @@ function orbitRadius(i: number) {
 function yJitter(i: number) {
   return Math.sin(i * 2.7) * 1.5
 }
-function planetPos(cfg: PlanetCfg): THREE.Vector3 {
-  const r = orbitRadius(cfg.orbit)
-  const a = (cfg.angle * Math.PI) / 180
-  return new THREE.Vector3(r * Math.cos(a), yJitter(cfg.orbit), r * Math.sin(a))
+function around(angle: number, r: number, y: number): THREE.Vector3 {
+  const a = (angle * Math.PI) / 180
+  return new THREE.Vector3(r * Math.cos(a), y, r * Math.sin(a))
+}
+function planetPos(w: StarWorld): THREE.Vector3 {
+  return around(w.angle, orbitRadius(w.orbit!), yJitter(w.orbit!))
 }
 
 /* ------------------------------------------------------------------ */
@@ -132,10 +111,12 @@ let resizeObs: ResizeObserver | null = null
 let disposed = false
 let reduced = false
 
+let envGroup: THREE.Group | null = null
 let worldsGroup: THREE.Group | null = null
 let connectorsGroup: THREE.Group | null = null
 let reticle: THREE.Sprite | null = null
 let sunCore: THREE.Sprite | null = null
+let sunCoreSize = 14
 // Rajdhani gate: the worlds watcher must not bake label textures with the
 // fallback font before fontReady resolves (the sig check would then block the
 // correct-font rebuild forever).
@@ -154,8 +135,11 @@ let downY = 0
 let downAt = 0
 
 const ORIGIN = new THREE.Vector3(0, 0, 0)
-const HOME_POS = new THREE.Vector3(0, 72, 142)
-const OVERVIEW_DIST = HOME_POS.length()
+/** The view of a whole system: what the camera looks at and from how far. */
+const HOME: Record<StarSystem, { target: THREE.Vector3; from: THREE.Vector3 }> = {
+  origin: { target: ORIGIN, from: new THREE.Vector3(0, 84, 136) },
+  tau: { target: new THREE.Vector3(13, 0, 15), from: new THREE.Vector3(0, 42, 84) },
+}
 
 interface CamTween {
   t0: number
@@ -170,7 +154,7 @@ let camTween: CamTween | null = null
 let movesUntil = 5
 
 /* ------------------------------------------------------------------ */
-/* Texture helpers (all procedural — no assets)                        */
+/* Textures                                                            */
 /* ------------------------------------------------------------------ */
 
 const texCache = new Map<string, THREE.Texture>()
@@ -221,48 +205,40 @@ function reticleTexture(): THREE.Texture {
   })
 }
 
-/** Banded + speckled planet surface. Deterministic per world (seeded). */
-function planetTexture(name: string, base: string, band: string, cap?: string): THREE.Texture {
-  return canvasTexture(`planet:${name}`, 256, 128, (ctx) => {
-    let seed = 0
-    for (let i = 0; i < name.length; i++) seed = (seed * 31 + name.charCodeAt(i)) & 0x7fffffff
-    const rnd = () => {
-      seed = (seed * 1103515245 + 12345) & 0x7fffffff
-      return seed / 0x7fffffff
+/**
+ * A picture of the site. Until it arrives (or if it never does) the caller
+ * keeps what it draws without it.
+ */
+function picture(url: string, use: (tex: THREE.Texture) => void) {
+  const cached = texCache.get(url)
+  if (cached) {
+    use(cached)
+    return
+  }
+  new THREE.TextureLoader().load(url, (tex) => {
+    if (disposed) {
+      tex.dispose()
+      return
     }
-    ctx.fillStyle = base
-    ctx.fillRect(0, 0, 256, 128)
-    // latitude bands
-    const bands = 7 + Math.floor(rnd() * 6)
-    for (let i = 0; i < bands; i++) {
-      const y = rnd() * 128
-      const hgt = 3 + rnd() * 14
-      ctx.fillStyle = band
-      ctx.globalAlpha = 0.12 + rnd() * 0.26
-      ctx.fillRect(0, y, 256, hgt)
-    }
-    // speckle noise
-    for (let i = 0; i < 340; i++) {
-      const light = rnd() > 0.5
-      ctx.fillStyle = light ? '#ffffff' : '#000000'
-      ctx.globalAlpha = 0.025 + rnd() * 0.075
-      const s = 1 + rnd() * 2.4
-      ctx.fillRect(rnd() * 256, rnd() * 128, s, s)
-    }
-    // polar caps / clouds
-    if (cap) {
-      ctx.fillStyle = cap
-      ctx.globalAlpha = 0.5
-      ctx.fillRect(0, 0, 256, 7)
-      ctx.fillRect(0, 121, 256, 7)
-      ctx.globalAlpha = 0.14
-      for (let i = 0; i < 26; i++) {
-        ctx.beginPath()
-        ctx.ellipse(rnd() * 256, rnd() * 128, 6 + rnd() * 18, 2 + rnd() * 4, 0, 0, Math.PI * 2)
-        ctx.fill()
-      }
-    }
-    ctx.globalAlpha = 1
+    tex.colorSpace = THREE.SRGBColorSpace
+    tex.anisotropy = 8
+    // Two worlds may ask for one picture before it arrives.
+    const first = texCache.get(url)
+    if (first) tex.dispose()
+    else texCache.set(url, tex)
+    use(first ?? tex)
+  })
+}
+
+/** Puts the surface of a world on its globe. */
+function dress(mat: THREE.MeshStandardMaterial, art: string, size: 512 | 2048) {
+  picture(`/img/worlds/map/${art}-${size}.webp`, (tex) => {
+    if (mat.map && (mat.map.image as { width: number }).width > size) return // the big one came first
+    mat.map = tex
+    mat.emissiveMap = tex
+    mat.color.set('#ffffff')
+    mat.emissive.set('#ffffff')
+    mat.needsUpdate = true
   })
 }
 
@@ -338,8 +314,10 @@ function buildStarfield(s: THREE.Scene) {
   mk(150, 2.8, 0.95)
 }
 
-function buildNebulae(s: THREE.Scene) {
-  const tints = ['#274a66', '#3a2c5e', '#1f4d4a', '#4a3a22', '#26355e']
+function buildNebulae(s: THREE.Object3D, system: StarSystem) {
+  const tints = system === 'tau'
+    ? ['#1d5a78', '#1f4d6a', '#176a72', '#2a4a86', '#1b3f66']
+    : ['#274a66', '#3a2c5e', '#1f4d4a', '#4a3a22', '#26355e']
   let seed = 9
   const rnd = () => {
     seed = (seed * 1103515245 + 12345) & 0x7fffffff
@@ -365,8 +343,29 @@ function buildNebulae(s: THREE.Scene) {
   }
 }
 
+/** The gas of the system, lying under its orbits. */
+function buildCloud(s: THREE.Object3D, system: StarSystem) {
+  const size = system === 'tau' ? 230 : 300
+  const mat = new THREE.MeshBasicMaterial({
+    transparent: true,
+    opacity: 0,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false,
+    side: THREE.DoubleSide,
+  })
+  const plane = new THREE.Mesh(new THREE.PlaneGeometry(size, size), mat)
+  plane.rotation.x = -Math.PI / 2
+  plane.position.y = -9
+  s.add(plane)
+  picture(`/img/worlds/cloud-${system}.webp`, (tex) => {
+    mat.map = tex
+    mat.opacity = system === 'tau' ? 0.8 : 0.6
+    mat.needsUpdate = true
+  })
+}
+
 /** Faint astrolabe chart: concentric rings + radial spokes (the map's "paper"). */
-function buildChartGrid(s: THREE.Scene) {
+function buildChartGrid(s: THREE.Object3D) {
   const mat = new THREE.LineBasicMaterial({ color: '#8b7a4e', transparent: true, opacity: 0.06 })
   for (const r of [24, 48, 72, 96, 120]) {
     const pts: THREE.Vector3[] = []
@@ -396,13 +395,8 @@ function buildOrbitRing(parent: THREE.Object3D, r: number, y: number, color: str
   parent.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), mat))
 }
 
-function buildSun(s: THREE.Scene) {
-  const layers: [string, number, number][] = [
-    ['#fff7e0', 10, 0.95],
-    ['#ffe9b0', 22, 0.5],
-    ['#c8853d', 46, 0.22],
-  ]
-  for (const [color, size, opacity] of layers) {
+function buildStar(s: THREE.Object3D, at: THREE.Vector3, layers: [string, number, number][]) {
+  layers.forEach(([color, size, opacity], i) => {
     const mat = new THREE.SpriteMaterial({
       map: glowTexture(),
       color,
@@ -413,13 +407,35 @@ function buildSun(s: THREE.Scene) {
     })
     const sp = new THREE.Sprite(mat)
     sp.scale.set(size, size, 1)
+    sp.position.copy(at)
     sp.renderOrder = 5
     s.add(sp)
-    if (size === 10) sunCore = sp
+    if (!i && at === ORIGIN) {
+      sunCore = sp
+      sunCoreSize = size
+    }
+  })
+}
+
+/** Everything of a system that is not a world: its star or stars, gas and chart lines. */
+function buildSystem(system: StarSystem) {
+  if (!scene) return
+  if (envGroup) {
+    scene.remove(envGroup)
+    disposeObject(envGroup)
   }
-  const light = new THREE.PointLight('#ffe9c4', 2.3, 0, 0)
-  s.add(light)
-  s.add(new THREE.AmbientLight('#46507a', 0.85))
+  envGroup = new THREE.Group()
+  scene.add(envGroup)
+  buildNebulae(envGroup, system)
+  buildCloud(envGroup, system)
+  buildChartGrid(envGroup)
+  if (system === 'tau') {
+    buildStar(envGroup, ORIGIN, [['#ffffff', 20, 1], ['#bfeaff', 40, 0.6], ['#3aa6dc', 84, 0.28]])
+    buildStar(envGroup, new THREE.Vector3(17, 1.5, -9), [['#ffffff', 7, 0.95], ['#bfeaff', 16, 0.45]])
+  } else {
+    buildStar(envGroup, ORIGIN, [['#fff7e0', 14, 0.98], ['#ffe0a0', 30, 0.55], ['#c8703d', 62, 0.26]])
+  }
+  envGroup.add(new THREE.PointLight(system === 'tau' ? '#dff3ff' : '#ffe9c4', 2.1, 0, 0))
 }
 
 /* ------------------------------------------------------------------ */
@@ -434,11 +450,10 @@ function makeHalo(color: string, scale: number, opacity: number): THREE.Sprite {
     opacity,
     blending: THREE.AdditiveBlending,
     depthWrite: false,
-    depthTest: false,
   })
   const sp = new THREE.Sprite(mat)
   sp.scale.set(scale, scale, 1)
-  sp.renderOrder = 8
+  sp.renderOrder = 2 // behind its world: the globe hides the middle of it
   return sp
 }
 
@@ -454,7 +469,7 @@ function makeLabel(name: string, sub: string, color: string, radius: number): TH
   // base aspect only — the animate loop rescales labels each frame so they
   // keep a constant on-screen size at any zoom (Helldivers-style readouts)
   sp.scale.set(12, 12 * (192 / 512), 1)
-  sp.position.set(0, radius * 1.55 + 2.6, 0)
+  sp.position.set(0, radius * 1.3 + 2.4, 0)
   sp.renderOrder = 12
   return sp
 }
@@ -470,9 +485,116 @@ function fmtPlat(n: number): string {
   return v >= 100 ? String(Math.round(v)) : v.toFixed(1)
 }
 
-function buildWorlds(worlds: GalaxyWorld[]) {
-  if (!scene || !worlds.length) return
-  const sig = worlds.map((w) => `${w.name}:${Math.round(w.value * 10)}`).join('|')
+/** A thin lit edge of air, brighter where the globe turns away. */
+function makeRim(geo: THREE.BufferGeometry, color: string, radius: number): THREE.Mesh {
+  const mat = new THREE.ShaderMaterial({
+    uniforms: { tint: { value: new THREE.Color(color).lerp(new THREE.Color('#ffffff'), 0.45) } },
+    vertexShader: `varying float edge;
+      void main() {
+        vec4 view = modelViewMatrix * vec4(position, 1.0);
+        edge = 1.0 - max(dot(normalize(normalMatrix * normal), normalize(-view.xyz)), 0.0);
+        gl_Position = projectionMatrix * view;
+      }`,
+    fragmentShader: `uniform vec3 tint;
+      varying float edge;
+      void main() { gl_FragColor = vec4(tint * pow(edge, 3.0) * 0.75, 1.0); }`,
+    transparent: true,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false,
+  })
+  const rim = new THREE.Mesh(geo, mat)
+  rim.scale.setScalar(radius * 1.02)
+  rim.renderOrder = 3
+  return rim
+}
+
+/** The band of a ringed planet: its picture is the ring seen from above. */
+function makeRing(art: string, radius: number): THREE.Mesh {
+  const { inner, outer, tilt, lean } = RINGS[art]!
+  const mat = new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, side: THREE.DoubleSide, depthWrite: false })
+  const ring = new THREE.Mesh(new THREE.RingGeometry(radius * inner, radius * outer, 128), mat)
+  ring.rotation.set(-Math.PI / 2 + tilt, 0, 0)
+  ring.rotateZ(lean)
+  ring.renderOrder = 4
+  picture(`/img/worlds/ring-${art}.webp`, (tex) => {
+    mat.map = tex
+    mat.opacity = 1
+    mat.needsUpdate = true
+  })
+  return ring
+}
+
+/** The three Orokin arcs that hold the broken Lua together. */
+function makeArcs(radius: number): THREE.Group {
+  const arcs = new THREE.Group()
+  const geo = new THREE.TorusGeometry(radius * 1.3, radius * 0.035, 8, 64)
+  const mat = new THREE.MeshStandardMaterial({ color: '#e9dcb8', emissive: '#6b5a34', roughness: 0.4, metalness: 0.4 })
+  for (let i = 0; i < 3; i++) {
+    const arc = new THREE.Mesh(geo, mat)
+    arc.rotation.y = (i * Math.PI) / 3
+    arcs.add(arc)
+  }
+  return arcs
+}
+
+function makeGlobe(group: THREE.Group, geo: THREE.BufferGeometry, w: StarWorld, t: number): THREE.Mesh {
+  const color = w.color ?? '#8a8a96'
+  const mat = new THREE.MeshStandardMaterial({
+    color,
+    roughness: 1,
+    metalness: 0,
+    emissive: color,
+    emissiveIntensity: 0.16 + t * 0.14,
+  })
+  const globe = new THREE.Mesh(geo, mat)
+  globe.scale.setScalar(w.size)
+  group.add(makeRim(geo, color, w.size))
+  if (w.art) {
+    dress(mat, w.art, 512)
+    if (RINGS[w.art]) group.add(makeRing(w.art, w.size))
+    if (w.art === 'lua') group.add(makeArcs(w.size))
+  }
+  return globe
+}
+
+/** A place that is not a globe: its picture, or an Orokin diamond when it has none. */
+function makeZone(w: StarWorld, t: number): THREE.Object3D {
+  if (w.art) {
+    const mat = new THREE.SpriteMaterial({ transparent: true, opacity: 0, depthWrite: false })
+    const sp = new THREE.Sprite(mat)
+    sp.scale.setScalar(w.size * 2.6)
+    sp.renderOrder = 6
+    picture(`/img/worlds/${w.art}.webp`, (tex) => {
+      mat.map = tex
+      mat.opacity = 1
+      mat.needsUpdate = true
+    })
+    return sp
+  }
+  const geo = new THREE.OctahedronGeometry(w.size * 0.7, 0)
+  const m = new THREE.Mesh(
+    geo,
+    new THREE.MeshStandardMaterial({
+      color: '#0f3d3b',
+      emissive: CYAN,
+      emissiveIntensity: 0.35 + t * 0.5,
+      roughness: 0.35,
+      metalness: 0.1,
+    }),
+  )
+  m.add(
+    new THREE.LineSegments(
+      new THREE.EdgesGeometry(geo),
+      new THREE.LineBasicMaterial({ color: CYAN_BRIGHT, transparent: true, opacity: 0.85 }),
+    ),
+  )
+  return m
+}
+
+function buildWorlds(all: GalaxyWorld[]) {
+  const worlds = all.filter((w) => starSystemOf(w.name) === props.system)
+  if (!scene || !all.length) return
+  const sig = `${props.system}|` + worlds.map((w) => `${w.name}:${Math.round(w.value * 10)}`).join('|')
   if (sig === worldsSig) return
   worldsSig = sig
 
@@ -493,103 +615,39 @@ function buildWorlds(worlds: GalaxyWorld[]) {
   scene.add(worldsGroup)
   scene.add(connectorsGroup)
 
-  const sphereGeo = new THREE.SphereGeometry(1, 48, 24)
-  const specials = worlds.filter((w) => !PLANETS[w.name] && !MOONS[w.name])
+  const sphereGeo = new THREE.SphereGeometry(1, 64, 40)
+  const zones = worlds.filter((w) => starWorld(w.name).orbit === undefined && !starWorld(w.name).parent)
 
   worlds.forEach((w, wi) => {
     const group = new THREE.Group()
-    let mesh: THREE.Object3D
+    const cfg = starWorld(w.name)
+    const radius = cfg.size
     let pos: THREE.Vector3
-    let radius: number
     let type: WorldObj['type']
-    let labelColor = '#dfe3f0'
 
-    const pcfg = PLANETS[w.name]
-    const mcfg = MOONS[w.name]
-
-    if (pcfg) {
+    if (cfg.orbit !== undefined) {
       type = 'planet'
-      radius = pcfg.size
-      pos = planetPos(pcfg)
-      const mat = new THREE.MeshStandardMaterial({
-        map: planetTexture(w.name, pcfg.base, pcfg.band, pcfg.cap),
-        roughness: 1,
-        metalness: 0,
-        emissive: new THREE.Color(pcfg.base).lerp(new THREE.Color(GOLD_BRIGHT), w.t * 0.5),
-        emissiveIntensity: 0.10 + w.t * 0.22,
-      })
-      const m = new THREE.Mesh(sphereGeo, mat)
-      m.scale.setScalar(radius)
-      mesh = m
-      if (w.name === 'Saturn') {
-        const ringGeo = new THREE.RingGeometry(radius * 1.45, radius * 2.25, 96)
-        const ringMat = new THREE.MeshBasicMaterial({
-          color: '#d6b878',
-          transparent: true,
-          opacity: 0.32,
-          side: THREE.DoubleSide,
-          depthWrite: false,
-        })
-        const ring = new THREE.Mesh(ringGeo, ringMat)
-        ring.rotation.x = -Math.PI / 2 + 0.38
-        ring.rotation.z = 0.25
-        group.add(ring)
-      }
-      buildOrbitRing(connectorsGroup!, orbitRadius(pcfg.orbit), yJitter(pcfg.orbit), GOLD, 0.10)
-    } else if (mcfg && PLANETS[mcfg.parent]) {
+      pos = planetPos(cfg)
+      buildOrbitRing(connectorsGroup!, orbitRadius(cfg.orbit), yJitter(cfg.orbit), GOLD, 0.16)
+    } else if (cfg.parent) {
       type = 'moon'
-      radius = mcfg.size
-      const parentCfg = PLANETS[mcfg.parent]!
-      const ppos = planetPos(parentCfg)
-      const a = ((parentCfg.angle + mcfg.angle) * Math.PI) / 180
-      const d = parentCfg.size * 2.1 + 2.4
-      pos = new THREE.Vector3(ppos.x + d * Math.cos(a), ppos.y + 1.7, ppos.z + d * Math.sin(a))
-      const mat = new THREE.MeshStandardMaterial({
-        map: planetTexture(w.name, mcfg.base, mcfg.band),
-        roughness: 1,
-        metalness: 0,
-        emissive: new THREE.Color(mcfg.base).lerp(new THREE.Color(GOLD_BRIGHT), w.t * 0.5),
-        emissiveIntensity: 0.10 + w.t * 0.22,
-      })
-      const m = new THREE.Mesh(sphereGeo, mat)
-      m.scale.setScalar(radius)
-      mesh = m
-      // tether to parent
+      const parent = STAR_WORLDS[cfg.parent]!
+      const ppos = planetPos(parent)
+      pos = around(cfg.angle, parent.size * (RINGS[parent.art!] ? 2.3 : 1.7) + radius + 1.6, 1.4).add(ppos)
       const lineMat = new THREE.LineBasicMaterial({ color: CYAN, transparent: true, opacity: 0.22 })
-      const lineGeo = new THREE.BufferGeometry().setFromPoints([ppos, pos])
-      connectorsGroup!.add(new THREE.Line(lineGeo, lineMat))
+      connectorsGroup!.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([ppos, pos]), lineMat))
     } else {
-      // Void zones & anything the API adds later — Orokin diamonds, outer ring.
+      // Void zones & anything the API adds later: the outer ring.
       type = 'special'
-      radius = 1.2
-      labelColor = CYAN_BRIGHT
-      const idx = specials.indexOf(w)
-      const a = ((-20 - (idx * 360) / Math.max(specials.length, 1)) * Math.PI) / 180
-      pos = new THREE.Vector3(
-        SPECIAL_RING_R * Math.cos(a),
-        idx % 2 === 0 ? 3 : -3,
-        SPECIAL_RING_R * Math.sin(a),
-      )
-      const geo = new THREE.OctahedronGeometry(radius, 0)
-      const mat = new THREE.MeshStandardMaterial({
-        color: '#0f3d3b',
-        emissive: CYAN,
-        emissiveIntensity: 0.35 + w.t * 0.5,
-        roughness: 0.35,
-        metalness: 0.1,
-      })
-      const m = new THREE.Mesh(geo, mat)
-      const edges = new THREE.LineSegments(
-        new THREE.EdgesGeometry(geo),
-        new THREE.LineBasicMaterial({ color: CYAN_BRIGHT, transparent: true, opacity: 0.85 }),
-      )
-      m.add(edges)
-      mesh = m
+      const idx = zones.indexOf(w)
+      pos = around(-20 - (idx * 360) / zones.length, props.system === 'tau' ? 62 : SPECIAL_RING_R, idx % 2 === 0 ? 3 : -3)
     }
+    const mesh = cfg.shape === 'sphere' ? makeGlobe(group, sphereGeo, cfg, w.t) : makeZone(cfg, w.t)
+    const labelColor = type === 'special' ? CYAN_BRIGHT : '#eef1f8'
 
     const haloColor = type === 'special' ? CYAN : GOLD_BRIGHT
-    const baseHaloScale = radius * 3.2 + w.t * 10
-    const baseHaloOpacity = 0.14 + 0.62 * w.t
+    const baseHaloScale = radius * 3.4 + w.t * 9
+    const baseHaloOpacity = 0.12 + 0.8 * w.t
     const halo = makeHalo(haloColor, baseHaloScale, baseHaloOpacity)
     const label = makeLabel(w.name, `${fmtPlat(w.value)} P / DROP`, labelColor, radius)
     const pick = makePickProxy(radius)
@@ -620,9 +678,11 @@ function buildWorlds(worlds: GalaxyWorld[]) {
     })
   })
 
-  buildOrbitRing(connectorsGroup, SPECIAL_RING_R, 0, CYAN, 0.08)
+  if (zones.length && props.system === 'origin') buildOrbitRing(connectorsGroup, SPECIAL_RING_R, 0, CYAN, 0.08)
   applySelection(props.selected)
   applyHighlight(props.highlighted)
+  const chosen = worldObjs.get(props.selected)
+  if (chosen) sharpen(chosen)
 }
 
 /* ------------------------------------------------------------------ */
@@ -689,6 +749,24 @@ function flyTo(target: THREE.Vector3, dist: number) {
     fromP: camera.position.clone(),
     toP,
   }
+}
+
+/** Back to the whole system. On an upright screen that is from further away. */
+function flyHome() {
+  const { target, from } = HOME[props.system]
+  const aspect = camera ? camera.aspect : 1
+  flyTo(target, from.length() * (aspect < 1 ? Math.min(1.7, 1 / aspect ** 0.8) : 1))
+}
+
+/** Close enough to see the ground of a world, with its picture in full size. */
+function flyToWorld(w: WorldObj) {
+  flyTo(w.pos, THREE.MathUtils.clamp(w.radius * 7.5, 13, 60))
+  sharpen(w)
+}
+
+function sharpen(w: WorldObj) {
+  const { art, shape } = starWorld(w.name)
+  if (art && shape === 'sphere') dress((w.mesh as THREE.Mesh).material as THREE.MeshStandardMaterial, art, 2048)
 }
 
 function easeCubicOut(x: number) {
@@ -763,7 +841,8 @@ function init() {
   scene.background = new THREE.Color('#05060d')
 
   camera = new THREE.PerspectiveCamera(50, (el.clientWidth || 1) / (el.clientHeight || 1), 0.1, 4000)
-  camera.position.copy(reduced ? HOME_POS : new THREE.Vector3(0, 170, 330))
+  const { target, from } = HOME[props.system]
+  camera.position.copy(from).multiplyScalar(2.2).add(target)
 
   controls = new OrbitControls(camera, renderer.domElement)
   controls.enableDamping = true
@@ -772,8 +851,8 @@ function init() {
   // the chart plane, wheel / pinch zooms. Target is re-clamped every frame.
   controls.enablePan = true
   controls.screenSpacePanning = false
-  controls.minDistance = 10
-  controls.maxDistance = 340
+  controls.minDistance = 5
+  controls.maxDistance = 360
   controls.minPolarAngle = 0.2
   controls.maxPolarAngle = 1.45
   // No idle auto-rotation — the map stays still until the user drives it.
@@ -791,9 +870,13 @@ function init() {
   clock = new THREE.Clock()
 
   buildStarfield(scene)
-  buildNebulae(scene)
-  buildChartGrid(scene)
-  buildSun(scene)
+  buildSystem(props.system)
+  scene.add(new THREE.AmbientLight('#5a628c', 0.9))
+  // The game shows every world lit, also the ones between the reader and the star.
+  const lamp = new THREE.DirectionalLight('#ffffff', 1.15)
+  lamp.position.set(-0.4, 0.8, 1)
+  camera.add(lamp)
+  scene.add(camera)
 
   const retMat = new THREE.SpriteMaterial({
     map: reticleTexture(),
@@ -842,7 +925,9 @@ function init() {
     if (disposed) return
     fontLoaded = true
     buildWorlds(props.worlds)
-    if (!reduced) flyTo(ORIGIN, OVERVIEW_DIST)
+    const chosen = props.selected ? worldObjs.get(props.selected) : undefined
+    if (chosen) flyToWorld(chosen)
+    else flyHome()
     emit('ready')
     // onVisibility may already have started the loop during the font wait
     if (!raf) animate()
@@ -906,12 +991,11 @@ function animate() {
   // ambient life
   if (!reduced && t < movesUntil) {
     worldObjs.forEach((w) => {
-      if (w.type === 'special') w.mesh.rotation.y += dt * 0.4
-      else w.mesh.rotation.y += dt * w.spin
+      w.mesh.rotation.y += dt * w.spin
     })
     if (sunCore) {
       const p = 1 + Math.sin(t * 1.4) * 0.05
-      sunCore.scale.set(10 * p, 10 * p, 1)
+      sunCore.scale.set(sunCoreSize * p, sunCoreSize * p, 1)
     }
     if (reticle && reticle.visible) {
       const mat = reticle.material as THREE.SpriteMaterial
@@ -996,6 +1080,7 @@ function dispose() {
   }
   camera = null
   clock = null
+  envGroup = null
   worldsGroup = null
   connectorsGroup = null
   reticle = null
@@ -1021,14 +1106,27 @@ watch(
   },
 )
 
+// Before the one of `selected`: a world of the other system is built when it is looked for.
+watch(
+  () => props.system,
+  (system) => {
+    if (disposed || !scene) return
+    buildSystem(system)
+    if (!fontLoaded) return // the first build is still to come
+    buildWorlds(props.worlds)
+    if (camera && controls && !reduced) camera.position.sub(controls.target).multiplyScalar(1.8).add(controls.target)
+    flyHome()
+  },
+)
+
 watch(
   () => props.selected,
   (name) => {
     if (disposed) return
     applySelection(name)
     const w = name ? worldObjs.get(name) : undefined
-    if (w) flyTo(w.pos, THREE.MathUtils.clamp(w.radius * 13, 26, 60))
-    else flyTo(ORIGIN, OVERVIEW_DIST)
+    if (w) flyToWorld(w)
+    else flyHome()
   },
 )
 
