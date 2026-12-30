@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { mostAuctioned, mostSold } from '../app/utils/start-picks.ts'
-import { spreadOf, spreadText } from '../app/utils/marketLookup.ts'
+import { compareSpread, spreadOf, spreadText } from '../app/utils/marketLookup.ts'
 
 test('starting picks: what sells the most, never something nobody sells', () => {
   const item = (url_name, sell, volume) => ({ url_name, item_name: url_name, tags: [], market: { sell, volume } })
@@ -29,4 +29,12 @@ test('a spread needs a seller and a buyer', () => {
   assert.equal(spreadText({ sell: 60, buy: 0, diff: 60 }, String), '—')
   assert.equal(spreadText({ sell: 10, buy: 10, diff: 0 }, String), '0p')
   assert.equal(spreadText({ sell: 12, buy: 10, diff: 2 }, String), '2p')
+})
+
+test('items without a difference go last in both directions', () => {
+  const rows = [null, 3, null, 1, 0]
+  // Vuetify swaps the pair before it calls the function when the order is descending.
+  const sorted = order => rows.slice().sort((a, b) => (order === 'desc' ? compareSpread(b, a, order) : compareSpread(a, b, order)))
+  assert.deepEqual(sorted('asc'), [0, 1, 3, null, null])
+  assert.deepEqual(sorted('desc'), [3, 1, 0, null, null])
 })

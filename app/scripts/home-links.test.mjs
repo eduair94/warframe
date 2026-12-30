@@ -9,7 +9,7 @@ import * as renderer from 'vue/server-renderer'
 import { RouterLink } from 'vue-router'
 import * as vuetify from 'vuetify/dist/vuetify.js'
 import * as relativeTime from '../app/utils/relative-time.ts'
-import { spreadOf } from '../app/utils/marketLookup.ts'
+import { compareSpread, spreadOf } from '../app/utils/marketLookup.ts'
 import { compile, locales, createLocalizedRouting } from './helpers/locale-routing.mjs'
 
 const page = parse(await readFile(new URL('../app/pages/index.vue', import.meta.url), 'utf8')).descriptor
@@ -77,7 +77,7 @@ async function renderHome(q = '') {
   }
   const scope = {
     exports: {}, require: name => { assert.ok(imports[name], name); return imports[name] },
-    spreadOf, useApiBase: () => '', useAnalytics: () => ({}), useState: (_, init) => vue.ref(init()),
+    compareSpread, spreadOf, useApiBase: () => '', useAnalytics: () => ({}), useState: (_, init) => vue.ref(init()),
     useRoute: () => router.currentRoute.value, useLocalePath: () => localePath,
     useI18n: () => ({ t: key => key, locale: localeRef }),
     useLocalizedName: () => ({ localItemName: item => item.item_name.replace('Lith C7 Relic', 'Reliquia Lith C7') }),

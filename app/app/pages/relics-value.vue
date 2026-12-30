@@ -151,30 +151,14 @@
           <table class="an-table">
             <thead>
               <tr>
-                <th class="col-name an-sortable" :class="{ 'is-sorted': sortKey === 'name' }" :aria-sort="ariaSort('name')" @click="setSort('name')">
-                  {{ t('relicsValue.table.relic') }}<span class="an-caret">{{ sortArrow('name') }}</span>
-                </th>
-                <th class="grp-a an-sortable" :class="{ 'is-sorted': sortKey === 'out' }" :aria-sort="ariaSort('out')" :title="t('relicsValue.table.avgOutTip')" @click="setSort('out')">
-                  {{ t('relicsValue.table.avgOut') }}<span class="an-caret">{{ sortArrow('out') }}</span>
-                </th>
-                <th class="grp-a an-sortable" :class="{ 'is-sorted': sortKey === 'ev' }" :aria-sort="ariaSort('ev')" :title="t('relicsValue.table.evToOpenTip')" @click="setSort('ev')">
-                  {{ t('relicsValue.table.evToOpen') }}<span class="an-caret">{{ sortArrow('ev') }}</span>
-                </th>
-                <th class="grp-b an-sortable" :class="{ 'is-sorted': sortKey === 'sell' }" :aria-sort="ariaSort('sell')" :title="t('relicsValue.table.sellRelicTip')" @click="setSort('sell')">
-                  {{ t('relicsValue.table.sellRelic') }}<span class="an-caret">{{ sortArrow('sell') }}</span>
-                </th>
-                <th class="grp-a an-sortable" :class="{ 'is-sorted': sortKey === 'margin' }" :aria-sort="ariaSort('margin')" @click="setSort('margin')">
-                  {{ t('relicsValue.table.verdict') }}<span class="an-caret">{{ sortArrow('margin') }}</span>
-                </th>
-                <th class="an-sortable" :class="{ 'is-sorted': sortKey === 'demand' }" :aria-sort="ariaSort('demand')" @click="setSort('demand')">
-                  {{ t('relicsValue.table.demand') }}<span class="an-caret">{{ sortArrow('demand') }}</span>
-                </th>
-                <th class="an-sortable" :class="{ 'is-sorted': sortKey === 'topdrop' }" :aria-sort="ariaSort('topdrop')" @click="setSort('topdrop')">
-                  {{ t('relicsValue.table.topDrop') }}<span class="an-caret">{{ sortArrow('topdrop') }}</span>
-                </th>
-                <th class="an-sortable" :class="{ 'is-sorted': sortKey === 'volume' }" :aria-sort="ariaSort('volume')" @click="setSort('volume')">
-                  {{ t('relicsValue.table.vol') }}<span class="an-caret">{{ sortArrow('volume') }}</span>
-                </th>
+                <SortTh class="col-name" :dir="sortKey === 'name' ? sortDir : null" @sort="setSort('name')">{{ t('relicsValue.table.relic') }}</SortTh>
+                <SortTh class="grp-a" :dir="sortKey === 'out' ? sortDir : null" :title="t('relicsValue.table.avgOutTip')" @sort="setSort('out')">{{ t('relicsValue.table.avgOut') }}</SortTh>
+                <SortTh class="grp-a" :dir="sortKey === 'ev' ? sortDir : null" :title="t('relicsValue.table.evToOpenTip')" @sort="setSort('ev')">{{ t('relicsValue.table.evToOpen') }}</SortTh>
+                <SortTh class="grp-b" :dir="sortKey === 'sell' ? sortDir : null" :title="t('relicsValue.table.sellRelicTip')" @sort="setSort('sell')">{{ t('relicsValue.table.sellRelic') }}</SortTh>
+                <SortTh class="grp-a" :dir="sortKey === 'margin' ? sortDir : null" @sort="setSort('margin')">{{ t('relicsValue.table.verdict') }}</SortTh>
+                <SortTh :dir="sortKey === 'demand' ? sortDir : null" @sort="setSort('demand')">{{ t('relicsValue.table.demand') }}</SortTh>
+                <SortTh :dir="sortKey === 'topdrop' ? sortDir : null" @sort="setSort('topdrop')">{{ t('relicsValue.table.topDrop') }}</SortTh>
+                <SortTh :dir="sortKey === 'volume' ? sortDir : null" @sort="setSort('volume')">{{ t('relicsValue.table.vol') }}</SortTh>
                 <td></td>
               </tr>
             </thead>
@@ -553,16 +537,6 @@ function setSort(key: SortKey) {
   }
   trackSort(key + ':' + sortDir.value)
 }
-// ▲/▼ indicator on the active header column, blank otherwise.
-function sortArrow(key: SortKey): string {
-  if (sortKey.value !== key) return ''
-  return sortDir.value === 'asc' ? '▲' : '▼'
-}
-// Screen-reader sort state for a column header.
-function ariaSort(key: SortKey): 'ascending' | 'descending' | 'none' {
-  if (sortKey.value !== key) return 'none'
-  return sortDir.value === 'asc' ? 'ascending' : 'descending'
-}
 // SSR-only crawlable snapshot for <SeoFallbackTable> (see that component for
 // why): top 150 of the already-filtered/sorted board (EV desc by default).
 const fallbackRows = computed(() =>
@@ -840,24 +814,6 @@ onMounted(() => {
   background: rgba(159, 122, 234, 0.16);
   color: #c4b0ee;
   border: 1px solid rgba(159, 122, 234, 0.42);
-}
-/* Sortable column headers — click to sort, click again to flip direction. */
-.an-sortable {
-  cursor: pointer;
-  user-select: none;
-  white-space: nowrap;
-  transition: color 0.15s ease;
-}
-.an-sortable:hover,
-.an-sortable.is-sorted {
-  color: #e7cf95;
-}
-.an-caret {
-  display: inline-block;
-  width: 0.9em;
-  margin-left: 3px;
-  font-size: 0.72em;
-  color: #d4af5a;
 }
 /* Relic name is now a button (opens the details popup) but must read as the old
    link: strip native chrome, keep the flex thumb+text layout from .an-name. */

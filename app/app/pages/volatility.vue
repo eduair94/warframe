@@ -356,7 +356,7 @@ onMounted(() => {
 }
 .pill--bad {
   background: rgba(229, 115, 115, 0.14);
-  color: #e57373;
+  color: #f3a3a3;
   border-color: rgba(229, 115, 115, 0.45);
 }
 .an-spark {

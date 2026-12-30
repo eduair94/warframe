@@ -785,7 +785,14 @@ const headers = computed(() => {
         return priceA - priceB
       },
     },
-    { title: t('col_diff'), key: 'market.diff', width: 'auto', value: (item: any) => spreadOf(item.market) },
+    {
+      title: t('col_diff'),
+      key: 'market.diff',
+      width: 'auto',
+      value: (item: any) => spreadOf(item.market),
+      sort: (a: number | null, b: number | null) =>
+        compareSpread(a, b, sortBy.value.find((s) => s.key === 'market.diff')?.order),
+    },
     { title: t('home.landing.volume'), key: 'market.volume', width: 'auto' },
     { title: t('col_tags'), key: 'tags' },
     { title: t('home.headers.updated'), key: 'priceUpdate' },

@@ -3,7 +3,7 @@
     <v-card>
       <v-card-title class="d-flex justify-space-between align-center">
         {{ t('components.itemCompare.title') }}
-        <v-btn icon @click="close">
+        <v-btn icon :aria-label="t('components.itemCompare.close')" @click="close">
           <v-icon>mdi-close</v-icon>
         </v-btn>
       </v-card-title>

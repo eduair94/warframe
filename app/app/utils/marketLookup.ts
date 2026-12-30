@@ -124,6 +124,15 @@ export function spreadOf(market: MarketData | null | undefined): number | null {
   return diff < 0 ? null : diff
 }
 
+/**
+ * Sorts two differences with the missing ones last in both directions. Vuetify hands over the pair already swapped
+ * when the order is descending, so only the place of the missing ones depends on the order.
+ */
+export function compareSpread(a: number | null, b: number | null, order?: string): number {
+  if (a !== null && b !== null) return a - b
+  return (Number(a === null) - Number(b === null)) * (order === 'desc' ? -1 : 1)
+}
+
 /** The spread as text, or a dash. A spread of zero is a real one. */
 export function spreadText(market: MarketData | null | undefined, format: (n: number) => string): string {
   const spread = spreadOf(market)

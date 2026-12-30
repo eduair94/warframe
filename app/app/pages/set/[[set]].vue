@@ -711,10 +711,10 @@ function openDrops(node: SetNode) {
 // Picker + formatting helpers
 // ---------------------------------------------------------------------------
 
-// null, not undefined: the field shows its example only when it is empty.
-const pick = ref<string | null>(setSlug.value ?? null)
+// The slug is '' on /set, and the field shows its example only for null.
+const pick = ref<string | null>(setSlug.value || null)
 watch(setSlug, (slug) => {
-  pick.value = slug
+  pick.value = slug || null
 })
 function onPick(slug: string | null) {
   if (slug) {

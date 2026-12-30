@@ -119,13 +119,13 @@
           <table class="an-table">
             <thead>
               <tr>
-                <th class="col-name sortable" @click="sortBy('name')">{{ t('live.table.item') }}{{ sortArrow('name') }}</th>
-                <th class="an-num sortable" @click="sortBy('bestBuy')">{{ t('live.table.bestBuy') }}{{ sortArrow('bestBuy') }}</th>
-                <th class="an-num sortable" @click="sortBy('bestSell')">{{ t('live.table.bestSell') }}{{ sortArrow('bestSell') }}</th>
-                <th class="an-num sortable" @click="sortBy('fair')">{{ t('live.table.fair') }}{{ sortArrow('fair') }}</th>
-                <th class="an-num sortable" @click="sortBy('vol')">{{ t('live.table.vol') }}{{ sortArrow('vol') }}</th>
-                <th class="an-num sortable" @click="sortBy('flip')">{{ t('live.table.flip') }}{{ sortArrow('flip') }}</th>
-                <th class="sortable" @click="sortBy('signal')">{{ t('live.table.signal') }}{{ sortArrow('signal') }}</th>
+                <SortTh class="col-name" :dir="sortKey === 'name' ? sortDir : null" @sort="sortBy('name')">{{ t('live.table.item') }}</SortTh>
+                <SortTh class="an-num" :dir="sortKey === 'bestBuy' ? sortDir : null" @sort="sortBy('bestBuy')">{{ t('live.table.bestBuy') }}</SortTh>
+                <SortTh class="an-num" :dir="sortKey === 'bestSell' ? sortDir : null" @sort="sortBy('bestSell')">{{ t('live.table.bestSell') }}</SortTh>
+                <SortTh class="an-num" :dir="sortKey === 'fair' ? sortDir : null" @sort="sortBy('fair')">{{ t('live.table.fair') }}</SortTh>
+                <SortTh class="an-num" :dir="sortKey === 'vol' ? sortDir : null" @sort="sortBy('vol')">{{ t('live.table.vol') }}</SortTh>
+                <SortTh class="an-num" :dir="sortKey === 'flip' ? sortDir : null" @sort="sortBy('flip')">{{ t('live.table.flip') }}</SortTh>
+                <SortTh :dir="sortKey === 'signal' ? sortDir : null" @sort="sortBy('signal')">{{ t('live.table.signal') }}</SortTh>
                 <th class="an-num">{{ t('live.table.updated') }}</th>
               </tr>
             </thead>
@@ -242,7 +242,7 @@
               >
             </div>
             <MarketVerdictBadge :verdict="currentLiveUpdate(detailRow.url_name)?.verdict ?? null" />
-            <v-btn icon="mdi-close" size="small" variant="text" @click="showDetail = false" />
+            <v-btn icon="mdi-close" size="small" variant="text" :aria-label="t('components.itemCompare.close')" @click="showDetail = false" />
           </div>
 
           <div class="ob-advice">
@@ -472,10 +472,6 @@ function onModeChange(v: unknown) {
 }
 function onPageChange(p: number) {
   trackAction('paginate', { page: p })
-}
-function sortArrow(key: string): string {
-  if (sortKey.value !== key) return ''
-  return sortDir.value === 'asc' ? ' ▲' : ' ▼'
 }
 // Picking a mode also sets a sensible default sort for it.
 watch(mode, (m) => {
@@ -968,15 +964,7 @@ function finishLoading(attempt = 0) {
     flex-direction: column;
   }
 }
-/* sortable headers + filters + copy whisper */
-.sortable {
-  cursor: pointer;
-  user-select: none;
-  white-space: nowrap;
-}
-.sortable:hover {
-  color: #e7cf95;
-}
+/* filters + copy whisper */
 .live-filters {
   display: flex;
   align-items: center;

@@ -180,7 +180,8 @@ const { data: listData } = await useAsyncData('missions', async () => {
 const rows = computed<ListRow[]>(() => listData.value?.rows ?? [])
 const hasFaction = computed(() => rows.value.some(row => row.faction))
 const hasLevels = computed(() => rows.value.some(row => row.minLevel != null && row.maxLevel != null))
-const q = ref('')
+// Kept outside the page component: opening a mission and going back returns to the same place in the list.
+const q = useState('mission-search', () => '')
 const filteredRows = computed(() => {
   const s = (q.value || '').trim().toLowerCase()
   if (!s) return rows.value
@@ -190,10 +191,14 @@ const filteredRows = computed(() => {
 })
 // All 450 rows at once were 68,000 px of cards on a phone.
 const perPage = 50
-const page = ref(1)
+const page = useState('mission-page', () => 1)
 const pageCount = computed(() => Math.max(1, Math.ceil(filteredRows.value.length / perPage)))
 const paged = computed(() => filteredRows.value.slice((page.value - 1) * perPage, page.value * perPage))
-watch(filteredRows, () => { page.value = 1 })
+watch(q, () => { page.value = 1 })
+onBeforeRouteLeave(() => {
+  q.value = ''
+  page.value = 1
+})
 const fallbackRows = computed(() =>
   rows.value.slice(perPage).map((r) => ({
     key: r.slug,

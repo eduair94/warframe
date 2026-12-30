@@ -176,13 +176,13 @@
             <table class="an-table">
               <thead>
                 <tr>
-                  <th class="col-name sortable" :class="thCls('name', 'flip')" @click="sortFlip('name')">{{ t('endo.table.mod') }} <span class="sort-ind">{{ arrow('name', flipSortBy, flipSortDir) }}</span></th>
-                  <th class="grp-a sortable" :class="thCls('buyat', 'flip')" @click="sortFlip('buyat')">{{ t('endo.table.buyAt') }} <span class="sort-ind">{{ arrow('buyat', flipSortBy, flipSortDir) }}</span></th>
-                  <th class="grp-b sortable" :class="thCls('sell', 'flip')" @click="sortFlip('sell')">{{ t('endo.table.sellMaxed') }} <span class="sort-ind">{{ arrow('sell', flipSortBy, flipSortDir) }}</span></th>
-                  <th class="sortable" :class="thCls('profit', 'flip')" @click="sortFlip('profit')">{{ t('endo.table.profit') }} <span class="sort-ind">{{ arrow('profit', flipSortBy, flipSortDir) }}</span></th>
-                  <th class="sortable" :class="thCls('endo', 'flip')" @click="sortFlip('endo')">{{ t('endo.table.endo') }} <span class="sort-ind">{{ arrow('endo', flipSortBy, flipSortDir) }}</span></th>
-                  <th class="sortable" :class="thCls('eff', 'flip')" @click="sortFlip('eff')">{{ t('endo.table.platPer1k') }} <span class="sort-ind">{{ arrow('eff', flipSortBy, flipSortDir) }}</span></th>
-                  <th class="sortable" :class="thCls('volume', 'flip')" @click="sortFlip('volume')">{{ t('endo.table.demand') }} <span class="sort-ind">{{ arrow('volume', flipSortBy, flipSortDir) }}</span></th>
+                  <SortTh class="col-name" :dir="flipSortBy === 'name' ? flipSortDir : null" @sort="sortFlip('name')">{{ t('endo.table.mod') }}</SortTh>
+                  <SortTh class="grp-a" :dir="flipSortBy === 'buyat' ? flipSortDir : null" @sort="sortFlip('buyat')">{{ t('endo.table.buyAt') }}</SortTh>
+                  <SortTh class="grp-b" :dir="flipSortBy === 'sell' ? flipSortDir : null" @sort="sortFlip('sell')">{{ t('endo.table.sellMaxed') }}</SortTh>
+                  <SortTh :dir="flipSortBy === 'profit' ? flipSortDir : null" @sort="sortFlip('profit')">{{ t('endo.table.profit') }}</SortTh>
+                  <SortTh :dir="flipSortBy === 'endo' ? flipSortDir : null" @sort="sortFlip('endo')">{{ t('endo.table.endo') }}</SortTh>
+                  <SortTh :dir="flipSortBy === 'eff' ? flipSortDir : null" @sort="sortFlip('eff')">{{ t('endo.table.platPer1k') }}</SortTh>
+                  <SortTh :dir="flipSortBy === 'volume' ? flipSortDir : null" @sort="sortFlip('volume')">{{ t('endo.table.demand') }}</SortTh>
                   <td class="col-act"></td>
                 </tr>
               </thead>
@@ -316,7 +316,7 @@
               <v-text-field v-model="sourceSearch" density="compact" hide-details clearable prepend-inner-icon="mdi-magnify" :label="t('endo.sources.searchSource')" placeholder="Vallis" persistent-placeholder class="an-search"></v-text-field>
               <div class="an-sortctl">
                 <v-select v-model="srcSortBy" :items="sourceSortOptions" item-title="text" item-value="value" density="compact" hide-details :label="t('endo.filters.sortBy')" class="an-field" style="flex:1 1 190px" @update:model-value="onSrcSortSelect"></v-select>
-                <v-btn :icon="srcSortDir === 'desc' ? 'mdi-sort-descending' : 'mdi-sort-ascending'" size="small" variant="tonal" color="#d4af5a" @click="toggleSrcSortDir"></v-btn>
+                <v-btn :icon="srcSortDir === 'desc' ? 'mdi-sort-descending' : 'mdi-sort-ascending'" size="small" variant="tonal" color="#d4af5a" :title="srcSortDir === 'desc' ? t('endo.filters.descending') : t('endo.filters.ascending')" @click="toggleSrcSortDir"></v-btn>
               </div>
               <v-text-field v-model.number="minEpp" type="number" min="0" density="compact" hide-details clearable :label="t('endo.sources.minEpp')" placeholder="100" persistent-placeholder class="an-field" style="flex:0 1 150px"></v-text-field>
               <v-text-field v-model.number="maxCost" type="number" min="0" density="compact" hide-details clearable :label="t('endo.sources.maxCost')" placeholder="20" persistent-placeholder class="an-field" style="flex:0 1 140px"></v-text-field>
@@ -334,11 +334,11 @@
             <table class="an-table">
               <thead>
                 <tr>
-                  <th class="col-name sortable" :class="thCls('name', 'src')" @click="sortSrc('name')">{{ t('endo.table.source') }} <span class="sort-ind">{{ arrow('name', srcSortBy, srcSortDir) }}</span></th>
-                  <th class="grp-a sortable" :class="thCls('endo', 'src')" @click="sortSrc('endo')">{{ t('endo.table.endo') }} <span class="sort-ind">{{ arrow('endo', srcSortBy, srcSortDir) }}</span></th>
-                  <th class="grp-b sortable" :class="thCls('cost', 'src')" @click="sortSrc('cost')">{{ t('endo.table.cost') }} <span class="sort-ind">{{ arrow('cost', srcSortBy, srcSortDir) }}</span></th>
-                  <th class="sortable" :class="thCls('rate', 'src')" @click="sortSrc('rate')">{{ t('endo.table.endoPerPlat') }} <span class="sort-ind">{{ arrow('rate', srcSortBy, srcSortDir) }}</span></th>
-                  <th class="sortable" :class="thCls('volume', 'src')" @click="sortSrc('volume')">{{ t('endo.table.vol') }} <span class="sort-ind">{{ arrow('volume', srcSortBy, srcSortDir) }}</span></th>
+                  <SortTh class="col-name" :dir="srcSortBy === 'name' ? srcSortDir : null" @sort="sortSrc('name')">{{ t('endo.table.source') }}</SortTh>
+                  <SortTh class="grp-a" :dir="srcSortBy === 'endo' ? srcSortDir : null" @sort="sortSrc('endo')">{{ t('endo.table.endo') }}</SortTh>
+                  <SortTh class="grp-b" :dir="srcSortBy === 'cost' ? srcSortDir : null" @sort="sortSrc('cost')">{{ t('endo.table.cost') }}</SortTh>
+                  <SortTh :dir="srcSortBy === 'rate' ? srcSortDir : null" @sort="sortSrc('rate')">{{ t('endo.table.endoPerPlat') }}</SortTh>
+                  <SortTh :dir="srcSortBy === 'volume' ? srcSortDir : null" @sort="sortSrc('volume')">{{ t('endo.table.vol') }}</SortTh>
                   <td class="col-act"></td>
                 </tr>
               </thead>
@@ -560,14 +560,6 @@ function whisperTitle(row: FlipRowEval): string {
 }
 
 type Dir = 'asc' | 'desc'
-function arrow(key: string, activeKey: string, dir: Dir): string {
-  if (key !== activeKey) return '⇅'
-  return dir === 'asc' ? '▲' : '▼'
-}
-function thCls(key: string, which: 'flip' | 'src') {
-  const active = which === 'flip' ? flipSortBy.value : srcSortBy.value
-  return { 'is-sorted': key === active }
-}
 function sortBy<T>(list: T[], acc: (r: T) => number | string, dir: Dir): T[] {
   const sign = dir === 'asc' ? 1 : -1
   return list.slice().sort((a, b) => {
@@ -1309,27 +1301,6 @@ onMounted(() => {
   color: #d4af5a;
   flex: 0 0 auto;
 }
-/* Sortable headers */
-.an-table th.sortable {
-  cursor: pointer;
-  user-select: none;
-  white-space: nowrap;
-  transition: color 0.12s ease;
-}
-.an-table th.sortable:hover {
-  color: #f4e2b4;
-}
-.an-table th.is-sorted {
-  color: #d4af5a;
-}
-.sort-ind {
-  font-size: 0.72em;
-  opacity: 0.5;
-  margin-left: 2px;
-}
-.an-table th.is-sorted .sort-ind {
-  opacity: 1;
-}
 .col-act {
   width: 1%;
   white-space: nowrap;
@@ -1460,8 +1431,7 @@ onMounted(() => {
 }
 /* Visible keyboard focus for the interactive controls (quality floor). */
 .an-copy:focus-visible,
-.an-copybtn:focus-visible,
-.an-table th.sortable:focus-visible {
+.an-copybtn:focus-visible {
   outline: 2px solid #4fb3bf;
   outline-offset: 2px;
   color: #f4e2b4;

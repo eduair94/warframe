@@ -340,6 +340,7 @@ assert.ok(count, 'actual live count exists')
 const countRender = renderTemplate(count.loc.source, 'live-count.vue')
 const pageRender = renderTemplate(page.template.content, 'live.vue')
 const fallbackTable = await loadSsrComponent(new URL('../app/components/SeoFallbackTable.vue', import.meta.url))
+const sortHeader = await loadSsrComponent(new URL('../app/components/SortTh.vue', import.meta.url))
 
 for (const locale of Object.keys(messages)) {
   test(`${locale}: actual Streaming count reports fresh books rather than visible cached rows`, async () => {
@@ -447,6 +448,7 @@ for (const locale of Object.keys(messages)) {
     // allowing attributes to fall through would make this an invalid SSR test.
     app.component('ClientOnly', { inheritAttrs: false, setup: (_, { slots }) => () => slots.fallback?.() ?? vue.h('span') })
     app.component('SeoFallbackTable', fallbackTable)
+    app.component('SortTh', sortHeader)
     const interactive = new Set([...page.template.content.matchAll(/<(v-[a-z-]+)/g)].map(match => match[1]))
     interactive.add('MarketVerdictBadge')
     for (const tag of interactive) app.component(tag, { setup: () => () => { throw new Error(`${tag} escaped ClientOnly`) } })
