@@ -21,10 +21,13 @@
             :filter-keys="ITEM_FILTER_KEYS"
             item-value="url_name"
             :label="t('relic_search')"
+            placeholder="Ash Prime Set"
+            persistent-placeholder
             density="compact"
             hide-details
             variant="outlined"
             prepend-inner-icon="mdi-magnify"
+            v-bind="pickerProps"
             class="st-pick"
             @update:model-value="onPick"
           ></v-autocomplete>
@@ -56,6 +59,8 @@
       <div v-if="!setSlug" class="st-state">
         <span class="st-state__node" aria-hidden="true"></span>
         <p>{{ t('setDetail.pickPrompt') }}</p>
+        <CatalogueEmpty v-if="items.failed" />
+        <StartPicks v-else :picks="startPicks" :waiting="!allSets.length" :label="t('setDetail.pickPrompt')" @pick="onStartPick" />
         <nuxt-link class="st-state__link" :to="localePath('/comparison')">
           {{ t('setDetail.browseAll') }} →
         </nuxt-link>
@@ -128,7 +133,7 @@
             <v-btn
               v-for="key in BASIS_KEYS"
               :key="key"
-              :value="key"
+              :value="key" :aria-pressed="basis === key"
               size="small"
               :disabled="!supported[key]"
               :title="supported[key] ? t('setDetail.basisHelp.' + key) : t('setDetail.basisUnavailable')"
@@ -178,7 +183,7 @@
                 <th>{{ t('setDetail.cols.volume') }}</th>
                 <th>{{ t('setDetail.cols.ducats') }}</th>
                 <th>{{ t('setDetail.cols.trend') }}</th>
-                <th></th>
+                <td></td>
               </tr>
             </thead>
             <tbody>
@@ -197,7 +202,7 @@
                       <img
                         class="an-thumb"
                         :src="thumbOf(row.node)"
-                        :alt="nameOf(row.node)"
+                        alt=""
                         loading="lazy"
                         @error="onImgError"
                       />
@@ -265,7 +270,7 @@
               <img
                 class="an-thumb"
                 :src="thumbOf(row.node)"
-                :alt="nameOf(row.node)"
+                alt=""
                 loading="lazy"
                 @error="onImgError"
               />
@@ -410,15 +415,29 @@ const { trackAction, trackDialog, trackFilter, trackMarketOpen, trackSelectItem,
   useAnalytics()
 
 const items = useItemsStore()
+const { pickerProps, meantItem } = useCataloguePicker()
 const allSets = computed(() => items.allSets)
 // Localized suggestion titles for the picker; the bound value stays url_name.
+// Until they arrive (see useCataloguePicker) the box knows the set it is showing.
 const allSetsLocalized = computed(() =>
-  allSets.value.map((s: any) => ({ ...s, name: localItemName(s) })),
+  allSets.value.length || !setSlug.value
+    ? allSets.value.map((s: any) => ({ ...s, name: localItemName(s) }))
+    : [{ url_name: setSlug.value, item_name: setName.value, name: displayName.value }],
 )
 
 const setSlug = computed(() => route.params.set as string | undefined)
-const meantSet = meantSlug('set', setSlug.value, allSets.value)
-if (meantSet) await navigateTo(localePath('/set/' + meantSet), { redirectCode: 301, replace: true })
+const startPicks = computed(() =>
+  setSlug.value ? [] : mostSold(allSets.value).map((s) => ({
+    id: s.url_name as string,
+    name: localItemName(s),
+    thumb: itemThumb({ urlName: s.url_name }),
+    to: localePath('/set/' + s.url_name),
+    note: priceOrDash(s.market?.sell, (n) => String(Math.round(n))),
+  })),
+)
+function onStartPick(id: string) {
+  trackSelectItem(allSets.value.find((s) => s.url_name === id)?.item_name || id, { source: 'start_pick' })
+}
 const setName = computed(() => prettifySlug(setSlug.value))
 
 // Entity-specific SEO — the set name comes from the route param, so it can't
@@ -474,6 +493,12 @@ const { data: fetched, error, refresh } = await useAsyncData<SetFullPayload | nu
   },
   { watch: [setSlug] },
 )
+
+// Written another way (spaces, capitals, without `_set`), it leads to the right page.
+if (error.value?.statusCode === 404) {
+  const meant = await meantItem('set', setSlug.value)
+  if (meant) await navigateTo(localePath('/set/' + meant), { redirectCode: 301, replace: true })
+}
 
 // Unknown/part slugs are 404; outages are retryable 503 responses. Keep the
 // existing page and retry button, including last-good data on client refreshes.
@@ -563,11 +588,11 @@ watch(
 
 // Remember the user's choice across sets and sessions.
 onMounted(() => {
-  const stored = localStorage.getItem(BASIS_STORAGE_KEY) as BasisKey | null
+  const stored = readStored(BASIS_STORAGE_KEY) as BasisKey | null
   if (stored && BASIS_KEYS.includes(stored) && supported.value[stored]) basis.value = stored
 })
 watch(basis, (key) => {
-  if (import.meta.client) localStorage.setItem(BASIS_STORAGE_KEY, key)
+  if (import.meta.client) writeStored(BASIS_STORAGE_KEY, key)
 })
 
 /**
@@ -696,9 +721,10 @@ function openDrops(node: SetNode) {
 // Picker + formatting helpers
 // ---------------------------------------------------------------------------
 
-const pick = ref<string | undefined>(setSlug.value)
+// The slug is '' on /set, and the field shows its example only for null.
+const pick = ref<string | null>(setSlug.value || null)
 watch(setSlug, (slug) => {
-  pick.value = slug
+  pick.value = slug || null
 })
 function onPick(slug: string | null) {
   if (slug) {
@@ -816,7 +842,7 @@ onMounted(() => {
   font-family: var(--font-hud);
   text-transform: uppercase;
   letter-spacing: 0.22em;
-  font-size: 0.66rem;
+  font-size: 0.75rem;
   color: var(--ink-dim);
   display: flex;
   align-items: center;
@@ -862,7 +888,7 @@ onMounted(() => {
   font-family: var(--font-hud);
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   color: var(--energy);
   background: transparent;
   border: 1px solid rgba(53, 214, 208, 0.32);
@@ -885,7 +911,7 @@ onMounted(() => {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  font-size: 0.74rem;
+  font-size: 0.75rem;
   color: var(--rose);
   white-space: nowrap;
 }
@@ -959,7 +985,7 @@ onMounted(() => {
   font-family: var(--font-hud);
   text-transform: uppercase;
   letter-spacing: 0.14em;
-  font-size: 0.62rem;
+  font-size: 0.75rem;
   color: var(--rose);
   border: 1px solid rgba(217, 138, 138, 0.4);
   padding: 2px 8px;
@@ -987,7 +1013,7 @@ onMounted(() => {
   font-family: var(--font-hud);
   text-transform: uppercase;
   letter-spacing: 0.2em;
-  font-size: 0.62rem;
+  font-size: 0.75rem;
   color: var(--ink-dim);
 }
 .st-verdict__head {
@@ -1085,7 +1111,7 @@ onMounted(() => {
   font-family: var(--font-hud);
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   color: var(--ink-dim);
   background: transparent;
   border: 1px solid rgba(255, 255, 255, 0.12);

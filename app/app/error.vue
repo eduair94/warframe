@@ -1,20 +1,22 @@
 <template>
-  <div class="nf">
+  <div class="nf" :class="{ 'is-still': still }">
     <!-- Ambient void: two drifting star layers + a breathing nebula (behind). -->
     <div class="nf__sky" aria-hidden="true" />
     <div class="nf__sky nf__sky--far" aria-hidden="true" />
     <div class="nf__scan" aria-hidden="true" />
 
     <!-- Branding + escape hatch (no app-bar renders on the error boundary). -->
-    <a
-      class="nf__brand"
-      href="/"
-      :aria-label="t('error404.homeCta')"
-      @click.prevent="go('/')"
-    >
-      <img src="/favicon.svg" alt="" width="34" height="34" />
-      <span>Tenno Ledger</span>
-    </a>
+    <header>
+      <a
+        class="nf__brand"
+        href="/"
+        :title="t('error404.homeCta')"
+        @click.prevent="go('/')"
+      >
+        <img src="/favicon.svg" alt="" width="34" height="34" />
+        <span>Tenno Ledger</span>
+      </a>
+    </header>
 
     <main class="nf__console">
       <p class="nf__eyebrow">
@@ -128,9 +130,13 @@ const FALLBACK: Record<string, string> = {
 
 let i18nT: ((key: string, params?: Record<string, unknown>) => string) | null =
   null
+let language = 'en'
 try {
   const i = useI18n()
   i18nT = (key, params) => i.t(key, (params ?? {}) as any)
+  // The language of the words on the page: English when this locale's messages never loaded.
+  if (i.t('error404.homeCta') !== 'error404.homeCta')
+    language = i.locales.value.find((l) => l.code === i.locale.value)?.language ?? 'en'
 } catch {
   i18nT = null
 }
@@ -189,6 +195,7 @@ const waypoints = [
 ]
 
 useHead({
+  htmlAttrs: { lang: language },
   title: computed(() => `${code.value} · ${title.value}`),
   meta: [{ name: 'robots', content: 'noindex, follow' }],
 })
@@ -203,7 +210,12 @@ function finishLoading(attempt = 0): void {
     else if (attempt < 20) finishLoading(attempt + 1)
   })
 }
-onMounted(() => finishLoading())
+// What moves by itself stops after five seconds.
+const still = ref(false)
+onMounted(() => {
+  finishLoading()
+  setTimeout(() => { still.value = true }, 5000)
+})
 </script>
 
 <style scoped>
@@ -220,7 +232,7 @@ onMounted(() => finishLoading())
   --energy-hi: #7af0ea;
   --rose: #d98a8a;
   --ink: #eef1f8;
-  --ink-dim: #868ca6;
+  --ink-dim: #9ba1b9;
   --line: rgba(200, 168, 92, 0.32);
   --font-display: 'Cinzel', 'Trajan Pro', Georgia, serif;
   --font-hud: 'Rajdhani', 'Oxanium', 'Segoe UI', sans-serif;
@@ -326,10 +338,6 @@ onMounted(() => finishLoading())
 .nf__brand:hover {
   opacity: 1;
 }
-.nf__brand:focus-visible {
-  outline: 2px solid var(--energy);
-  outline-offset: 4px;
-}
 
 /* ---- Voidglass console ------------------------------------------------- */
 .nf__console {
@@ -371,7 +379,7 @@ onMounted(() => finishLoading())
   font-family: var(--font-hud);
   text-transform: uppercase;
   letter-spacing: 0.32em;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 600;
   color: var(--orokin);
 }
@@ -516,10 +524,6 @@ onMounted(() => finishLoading())
   background: rgba(53, 214, 208, 0.16);
   color: #fff;
 }
-.nf__btn:focus-visible {
-  outline: 2px solid var(--energy);
-  outline-offset: 3px;
-}
 
 .nf__report {
   min-height: 40px;
@@ -568,7 +572,7 @@ onMounted(() => finishLoading())
 }
 .nf__stat-lbl {
   font-family: var(--font-hud);
-  font-size: 0.64rem;
+  font-size: 0.75rem;
   text-transform: uppercase;
   letter-spacing: 0.16em;
   color: var(--ink-dim);
@@ -589,7 +593,7 @@ onMounted(() => finishLoading())
 .nf__waypoints-lbl {
   margin: 0 0 12px;
   font-family: var(--font-hud);
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   text-transform: uppercase;
   letter-spacing: 0.18em;
   color: var(--orokin);
@@ -631,10 +635,6 @@ onMounted(() => finishLoading())
   border-color: var(--line);
 }
 .nf__chip:hover .nf__chip-node { opacity: 1; }
-.nf__chip:focus-visible {
-  outline: 2px solid var(--energy);
-  outline-offset: 2px;
-}
 
 /* ---- Motion ------------------------------------------------------------ */
 @keyframes nf-spin {
@@ -689,11 +689,22 @@ onMounted(() => finishLoading())
   }
   .nf__eyebrow {
     letter-spacing: 0.22em;
-    font-size: 0.66rem;
+    font-size: 0.75rem;
   }
 }
 
 /* ---- Reduced motion ---------------------------------------------------- */
+.nf.is-still,
+.nf.is-still *,
+.nf.is-still *::before,
+.nf.is-still *::after {
+  animation-play-state: paused !important;
+}
+/* Never still in the middle of a glitch. */
+.nf.is-still .nf__num::before,
+.nf.is-still .nf__num::after {
+  animation: none !important;
+}
 @media (prefers-reduced-motion: reduce) {
   .nf::before,
   .nf__sky,

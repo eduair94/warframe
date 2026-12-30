@@ -1,4 +1,5 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
+import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import {
   en, es, pt, de, fr, ru, ko, ja, zhHans, zhHant, pl, it, uk
@@ -6,6 +7,9 @@ import {
 import toolSources from './app/data/tools.source.json'
 import { AD_FREE_PAINT_SCRIPT, ADSENSE_CLIENT } from './app/utils/ads'
 import { MOVE_CATCH_SCRIPT } from './app/utils/moved-data'
+
+/** The address the stylesheet asks for, with its version: another one would download the font twice. */
+const ICON_FONT = readFileSync(new URL('./app/assets/mdi-subset.css', import.meta.url), 'utf8').match(/\/fonts\/mdi-subset[^"]+/)![0]
 
 // The service worker is compiled, so it must use the same API value as the
 // browser runtime config. Production deploy exports this from the PM2 app env.
@@ -92,6 +96,8 @@ export default defineNuxtConfig({
     // need (HTML + `_payload.json` route + payload cache) on a shared, full
     // Redis. `/set`, `/relic` and `/mission` already rendered this way.
     payloadExtraction: false,
+    // `plugins/chunk-reload.client.ts` does it, and waits for the connection when there is none.
+    emitRouteChunkError: 'manual',
     defaults: {
       nuxtLink: {
         // Prefetch on hover/focus instead of on visibility, so the 30-entry
@@ -188,13 +194,27 @@ export default defineNuxtConfig({
       },
       // Google sign-in runs its helper page on the site's own domain, so the account chooser
       // names tennoledger.com and browsers do not treat it as a third party.
-      '/__/auth/**': { proxy: 'https://wf-market-analytics.firebaseapp.com/__/auth/**', cache: false },
+      '/__/auth/**': {
+        proxy: 'https://wf-market-analytics.firebaseapp.com/__/auth/**',
+        cache: false,
+        // Wins over the site's `x-frame-options`: a copy in development signs in through this same page.
+        headers: { 'content-security-policy': "frame-ancestors 'self' http://localhost:3312 http://127.0.0.1:3312" }
+      },
       '/__/firebase/**': { proxy: 'https://wf-market-analytics.firebaseapp.com/__/firebase/**', cache: false },
       // Cache rendered SSR HTML for 60s (stale-while-revalidate): repeat hits skip
       // the Vue render + the API fetch entirely. In-process memory cache (the app
       // is a single Nitro process); rebuilt on restart. Effective data freshness
       // is bounded by this plus the API's own 60s cache.
-      '/**': { swr: 60 },
+      '/**': {
+        swr: 60,
+        // The site has accounts and payments: no other site may show it inside a frame of its own.
+        headers: {
+          'x-frame-options': 'SAMEORIGIN',
+          'x-content-type-options': 'nosniff',
+          'referrer-policy': 'strict-origin-when-cross-origin',
+          'strict-transport-security': 'max-age=31536000'
+        }
+      },
       // Already answered from memory; a cached copy would only be older.
       '/api/site-reviews': { cache: false },
       // High-cardinality dynamic routes stay dynamic so the in-memory SWR cache
@@ -234,7 +254,9 @@ export default defineNuxtConfig({
       // font and the donation icons on every navigation ("Use efficient cache
       // lifetimes", ~31 KB per page). These filenames only change when the file
       // changes — the icon font is regenerated with a new build, the images are
-      // versioned by hand — so a year is safe.
+      // versioned by hand — so a year is safe. The icon font carries its version in the address.
+      // Nuxt asks for the styles with `crossorigin`: without this, the session recordings (Clarity) show pages with no styles.
+      '/_nuxt/**': { headers: { 'access-control-allow-origin': '*' } },
       '/img/**': { headers: { 'cache-control': 'public, max-age=31536000, immutable' } },
       '/fonts/**': { headers: { 'cache-control': 'public, max-age=31536000, immutable' } },
       '/_fonts/**': { headers: { 'cache-control': 'public, max-age=31536000, immutable' } }
@@ -293,7 +315,7 @@ export default defineNuxtConfig({
           rel: 'preload',
           as: 'font',
           type: 'font/woff2',
-          href: '/fonts/mdi-subset.woff2',
+          href: ICON_FONT,
           crossorigin: ''
         }
       ],
@@ -371,7 +393,7 @@ export default defineNuxtConfig({
     },
     families: [
       { name: 'Open Sans', weights: [400, 600, 700], global: true },
-      // These two DECORATIVE families (Cinzel headings, Rajdhani HUD/nav text)
+      // All three families (Open Sans body, Cinzel headings, Rajdhani HUD/nav text)
       // are forced to `font-display: optional` by the vite plugin in the `vite`
       // block below — @nuxt/fonts ignores a per-family `display` for
       // provider-resolved (Google) fonts, so it is rewritten in the built CSS.
@@ -382,7 +404,8 @@ export default defineNuxtConfig({
       // window, so it can never shift the layout after paint. The faces are
       // self-hosted, same-origin and small, so on a decent connection they make
       // that window and the branded look is preserved; on a slow one the reader
-      // gets a clean fallback with zero CLS. Open Sans (body) stays `swap`.
+      // gets a clean fallback with zero CLS. Open Sans too: arriving late it gave the
+      // lede one more line (CLS 0.18 on /endo on a slow phone, 2026-12-30).
       { name: 'Cinzel', weights: [500, 600, 700], global: true },
       { name: 'Rajdhani', weights: [500, 600, 700], global: true },
       { name: 'Noto Sans', src: '/fonts/noto-cyrillic-700.ttf', weight: 700, style: 'normal', global: true },
@@ -415,13 +438,11 @@ export default defineNuxtConfig({
     json: { stringify: true, namedExports: false },
     plugins: [
       {
-        // Force `font-display: optional` on the Cinzel and Rajdhani @font-face
+        // Force `font-display: optional` on the Google families' @font-face
         // blocks. @nuxt/fonts emits `swap` for provider (Google) fonts and gives
         // no per-family knob, so the display descriptor is rewritten here, in the
-        // built CSS, once. Only those two families are touched — the icon font
-        // (Material Design Icons) and body font (Open Sans) keep `swap`, so
-        // icons never vanish and body text always renders in Open Sans. See the
-        // `fonts` block above for why (font-swap CLS on headings).
+        // built CSS, once. The icon font (Material Design Icons) keeps `swap`, so
+        // icons never vanish. See the `fonts` block above for why.
         name: 'orokin-font-display-optional',
         enforce: 'post',
         generateBundle(_options: unknown, bundle: Record<string, any>) {
@@ -429,7 +450,7 @@ export default defineNuxtConfig({
             if (file.type !== 'asset' || !file.fileName.endsWith('.css')) continue
             if (typeof file.source !== 'string') continue
             file.source = file.source.replace(/@font-face\s*\{[^}]*\}/g, (block: string) =>
-              /font-family:\s*["']?(?:Cinzel|Rajdhani)["']?/i.test(block)
+              /font-family:\s*["']?(?:Cinzel|Rajdhani|Open Sans)["']?/i.test(block)
                 ? block.replace(/font-display:\s*swap/gi, 'font-display:optional')
                 : block
             )
@@ -738,6 +759,12 @@ export default defineNuxtConfig({
   //    are supplied here.
   vuetify: {
     vuetifyOptions: {
+      defaults: {
+        // Vuetify draws every tooltip hidden in advance: 40 empty ones on the live
+        // board, each announced to a screen reader as a tooltip without a text.
+        // The pointer can move onto the text without closing it.
+        VTooltip: { eager: false, interactive: true }
+      },
       icons: {
         defaultSet: 'mdi' // glyphs via @mdi/font, auto-injected by the module (see css comment above)
       },

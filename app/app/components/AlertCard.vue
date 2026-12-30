@@ -19,7 +19,7 @@
       <v-btn
         icon="mdi-close"
         variant="text"
-        size="x-small"
+        size="small"
         class="alert-card__del"
         :aria-label="t('portfolio.card.remove')"
         @click="emit('delete', entry.url_name)"
@@ -48,7 +48,7 @@
       block
       variant="tonal"
       color="primary"
-      size="small"
+      height="40"
       class="alert-card__edit"
       prepend-icon="mdi-tune-variant"
       @click="emit('edit', entry)"

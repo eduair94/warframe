@@ -3,7 +3,7 @@
   <div class="an td" v-if="tool">
     <article class="an-console">
       <!-- Breadcrumb -->
-      <nav class="td-crumb">
+      <nav class="td-crumb" :aria-label="t('communityTools.hero.title')">
         <NuxtLink :to="localePath('/tools')">{{ t('toolDetail.back') }}</NuxtLink>
         <span class="td-crumb__sep">/</span>
         <span class="td-crumb__cat">{{ t('communityTools.sections.' + tool.category) }}</span>
@@ -16,17 +16,16 @@
           <div v-else class="td-hero__shot--none">{{ tool.name }}</div>
         </div>
         <div class="td-hero__text">
-          <div class="td-hero__badges">
-            <span v-if="tool.self" class="an-chip td-self">★ {{ t('toolDetail.self.thisSite') }}</span>
-            <span class="an-chip td-tier" :class="'is-' + (research?.tier || 'niche')">{{ tierLabel }}</span>
-            <span v-if="tool.verified" class="an-chip td-verified">✓ {{ t('communityTools.verified') }}</span>
-            <span class="an-chip td-safety" :class="'is-' + (research?.safety.rating || 'safe')">{{ safetyLabel }}</span>
-          </div>
           <h1 class="an-title td-title">{{ tool.name }}</h1>
           <p class="td-oneliner">{{ research?.oneLiner || desc }}</p>
-          <div class="td-plats">
-            <span v-for="p in tool.platforms" :key="p" class="an-chip ct-plat">{{ t('communityTools.platform.' + p) }}</span>
-          </div>
+          <!-- Facts, not controls: people tapped these when they looked like buttons. -->
+          <ul class="td-badges">
+            <li v-if="tool.self"><v-icon size="18" color="#e7cf95" aria-hidden="true">mdi-star-four-points</v-icon>{{ t('toolDetail.self.thisSite') }}</li>
+            <li><v-icon size="18" color="#e7cf95" aria-hidden="true">mdi-medal-outline</v-icon>{{ tierLabel }}</li>
+            <li v-if="tool.verified"><v-icon size="18" color="#35d6d0" aria-hidden="true">mdi-check-decagram</v-icon>{{ t('communityTools.verified') }}</li>
+            <li class="td-safety" :class="'is-' + (research?.safety.rating || 'safe')"><v-icon size="18" aria-hidden="true">mdi-shield-half-full</v-icon>{{ safetyLabel }}</li>
+            <li v-if="tool.platforms.length"><v-icon size="18" color="#9ba1b9" aria-hidden="true">mdi-devices</v-icon>{{ tool.platforms.map((p) => t('communityTools.platform.' + p)).join(', ') }}</li>
+          </ul>
           <div class="td-hero__actions">
             <a class="ct-visit" :href="tool.url" target="_blank" rel="noopener nofollow" @click="onVisit">{{ t('communityTools.visit') }}</a>
             <a v-if="tool.github" class="ct-sub" :href="'https://github.com/' + tool.github" target="_blank" rel="noopener nofollow">{{ t('communityTools.viewGithub') }}</a>
@@ -357,28 +356,24 @@ onMounted(() => finishLoading())
 .td-hero__shot { aspect-ratio: 16 / 10; background: rgba(0, 0, 0, 0.35); overflow: hidden; border: 1px solid var(--orokin-line); }
 .td-hero__shot img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
 .td-hero__shot--none { display: flex; align-items: center; justify-content: center; height: 100%; color: var(--ink-dim); font-family: var(--font-hud); padding: 12px; text-align: center; }
-.td-hero__badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
 .td-title { margin: 0 0 6px; }
 .td-oneliner { color: #cdd2e4; font-size: 1rem; line-height: 1.55; margin: 0 0 12px; }
-.td-plats { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 14px; }
 .td-hero__actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .td-hero__actions .ct-visit { flex: 0 0 auto; }
 .td-warn { margin-top: 14px; }
 
-.td-tier { text-transform: uppercase; font-weight: 800; letter-spacing: 0.06em; }
-.td-tier.is-essential, .td-verdict__tier.is-essential { background: var(--energy) !important; color: #06201f !important; }
-.td-tier.is-recommended, .td-verdict__tier.is-recommended { background: var(--orokin) !important; color: #17130a !important; }
-.td-tier.is-situational, .td-tier.is-niche { background: rgba(255,255,255,0.1) !important; color: var(--ink) !important; }
-.td-tier.is-avoid, .td-verdict__tier.is-avoid { background: rgba(217,138,138,0.2) !important; color: #f0d2d2 !important; }
-.td-verified { background: rgba(79, 179, 191, 0.16) !important; color: var(--energy) !important; }
-.td-safety.is-safe { color: var(--energy) !important; }
-.td-safety.is-caution { color: var(--orokin) !important; }
-.td-safety.is-risky { color: var(--rose) !important; }
-.td-self { background: linear-gradient(90deg, var(--orokin), var(--gold-ink)) !important; color: #17130a !important; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; }
+.td-verdict__tier.is-essential { background: var(--energy) !important; color: #06201f !important; }
+.td-verdict__tier.is-recommended { background: var(--orokin) !important; color: #17130a !important; }
+.td-verdict__tier.is-avoid { background: rgba(217,138,138,0.2) !important; color: #f0d2d2 !important; }
+.td-badges { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0 0 16px; padding: 0; list-style: none; color: #cdd2e4; font-family: var(--font-hud); font-size: 1rem; }
+.td-badges li { display: inline-flex; align-items: center; gap: 6px; }
+.td-safety.is-safe { color: var(--energy); }
+.td-safety.is-caution { color: var(--orokin); }
+.td-safety.is-risky { color: var(--rose); }
 
 .td-selfref { margin: 0 30px 8px; padding: 16px 18px; display: flex; flex-direction: column; gap: 8px; background: rgba(79, 179, 191, 0.06); border: 1px solid rgba(79, 179, 191, 0.32); border-left: 3px solid var(--energy); clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px); }
 .td-selfref.is-enhancer { background: rgba(200, 168, 92, 0.07); border-color: var(--orokin-line); border-left-color: var(--orokin); }
-.td-selfref__label { font-family: var(--font-hud); text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.72rem; color: var(--energy); }
+.td-selfref__label { font-family: var(--font-hud); text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.75rem; color: var(--energy); }
 .td-selfref.is-enhancer .td-selfref__label { color: var(--gold-ink); }
 .td-selfref__body { color: #dfe3f0; font-size: 0.94rem; line-height: 1.55; }
 .td-selfref__body strong { color: var(--ink); }
@@ -406,7 +401,7 @@ onMounted(() => finishLoading())
 .td-link__body { min-width: 0; }
 .td-link__body a { color: var(--ink); font-size: 0.94rem; text-decoration: none; border-bottom: 1px solid var(--orokin-line); }
 .td-link__body a:hover { color: var(--gold-ink); }
-.td-link__meta { display: inline-block; margin-left: 8px; font-family: var(--font-hud); font-size: 0.74rem; color: var(--ink-dim); }
+.td-link__meta { display: inline-block; margin-left: 8px; font-family: var(--font-hud); font-size: 0.75rem; color: var(--ink-dim); }
 .td-link__snip { margin: 4px 0 0; color: var(--ink-dim); font-size: 0.86rem; line-height: 1.5; font-style: italic; }
 .td-dot { flex: none; width: 10px; height: 10px; border-radius: 50%; margin-top: 5px; }
 .td-dot.is-positive { background: var(--energy); }

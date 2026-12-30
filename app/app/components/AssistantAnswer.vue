@@ -279,8 +279,6 @@ function onClick(event: MouseEvent) {
 }
 
 .answer__next button:hover { background: var(--voidglass); }
-.answer__card:focus-visible,
-.answer__next button:focus-visible { outline: 2px solid var(--energy); outline-offset: 2px; }
 
 @container (width >= 560px) {
   .answer__cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }

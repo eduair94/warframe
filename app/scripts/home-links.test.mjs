@@ -9,6 +9,9 @@ import * as renderer from 'vue/server-renderer'
 import { RouterLink } from 'vue-router'
 import * as vuetify from 'vuetify/dist/vuetify.js'
 import * as relativeTime from '../app/utils/relative-time.ts'
+import { compareSpread, spreadOf } from '../app/utils/marketLookup.ts'
+import { mostTraded } from '../app/utils/first-rows.ts'
+import { loadSsrComponent } from './helpers/ssr-component.mjs'
 import { compile, locales, createLocalizedRouting } from './helpers/locale-routing.mjs'
 
 const page = parse(await readFile(new URL('../app/pages/index.vue', import.meta.url), 'utf8')).descriptor
@@ -60,8 +63,16 @@ const text = node => node.type === 2 ? node.content : (node.children ?? []).map(
 const catalogue = [
   ...Array.from({ length: 49 }, (_, i) => ({ item_name: 'Part ' + i, url_name: 'part_' + i, tags: [] })),
   ...fixtures,
-].map((item, index) => ({ ...item, thumb: 'part.png', market: { volume: index + 1, buy: 11.25, sell: 17.5 } }))
+].map((item, index) => ({ ...item, thumb: 'part.png', market: { volume: index + 1, buy: 11.25, sell: 17.5, diff: 6.25 } }))
+// Nobody buys the best seller: the API then writes the whole price as the difference.
+catalogue.at(-1).market = { volume: 99, buy: 0, sell: 17.5, diff: 17.5 }
 const marketHref = item => 'https://warframe.market/items/' + item.url_name
+
+let rendered = []
+const storeOf = state => () => ({ allItems: [], failed: false, requested: false, requestCatalogue() {}, ...state })
+const emptyList = state => loadSsrComponent(new URL('../app/components/CatalogueEmpty.vue', import.meta.url), {
+  useItemsStore: storeOf(state), useI18n: () => ({ t: key => key }),
+})
 
 async function renderHome(q = '') {
   const { router, localePath, localeRef } = await createLocalizedRouting('es', [
@@ -74,7 +85,7 @@ async function renderHome(q = '') {
   }
   const scope = {
     exports: {}, require: name => { assert.ok(imports[name], name); return imports[name] },
-    useApiBase: () => '', useAnalytics: () => ({}), useState: (_, init) => vue.ref(init()),
+    compareSpread, spreadOf, mostTraded: (items, count) => rendered = mostTraded(items, count), useReturnFocus: () => {}, useApiBase: () => '', useAnalytics: () => ({}), useState: (_, init) => vue.ref(init()),
     useRoute: () => router.currentRoute.value, useLocalePath: () => localePath,
     useI18n: () => ({ t: key => key, locale: localeRef }),
     useLocalizedName: () => ({ localItemName: item => item.item_name.replace('Lith C7 Relic', 'Reliquia Lith C7') }),
@@ -82,9 +93,11 @@ async function renderHome(q = '') {
   }
   runInNewContext(home, scope)
   const app = vue.createSSRApp(scope.exports.default)
+  app.config.globalProperties.spreadOf = spreadOf
   app.use(router)
   app.use(vuetify.createVuetify({ ssr: true, components: vuetify.components, directives: vuetify.directives }))
   app.component('NuxtLink', RouterLink)
+  app.component('CatalogueEmpty', await emptyList({ allItems: catalogue }))
   for (const name of ['MarketWatchButton', 'LastTransactionCell', 'ItemComparison', 'DropLocationsDialog',
     'OrderBookDialog', 'PriceHistoryChart', 'TradeMessageButtons', 'GitHubButton', 'SiteReviews']) {
     app.component(name, { render: () => null })
@@ -108,12 +121,15 @@ test('the homepage serves one searchable table with 50 localized rows ordered by
   assert.ok(!template.some(node => ['client-only', 'ClientOnly', 'SeoFallbackTable'].includes(node.tag)))
   const result = await renderHome()
   assert.deepEqual(result.hrefs, catalogue.slice(-50).reverse().map(marketHref))
+  // With all the rows, Vuetify stopped the server for seconds on every render of this page.
+  assert.equal(rendered.length, 50)
   assert.equal(text(result.links[1]).trim(), 'Reliquia Lith C7')
   const internal = result.tags('a').map(anchor => attribute(anchor, 'href'))
   assert.ok(internal.includes('/es/relic/lith_c7_relic'))
   assert.ok(internal.includes('/es/set/nami_skyla_prime_set'))
   const cells = result.tags('td').map(cell => text(cell).trim())
-  assert.equal(cells.filter(value => value === '11.25').length, 50)
+  assert.equal(cells.filter(value => value === '11.25').length, 49)
+  assert.equal(cells.filter(value => value === '6.25').length, 49)
   assert.equal(cells.filter(value => value === '17.5').length, 50)
 })
 
@@ -140,4 +156,19 @@ test('initial homepage searches filter SSR rows by localized or English names, i
   const empty = await renderHome('unlisted')
   assert.deepEqual(empty.hrefs, [])
   assert.ok(empty.tags('p').some(node => text(node) === 'portfolio.noMatches'))
+})
+
+test('an empty list says why: prices on their way, prices that did not arrive, or filters that match nothing', async () => {
+  const say = async state => {
+    const list = await emptyList(state)
+    const app = vue.createSSRApp({ render: () => vue.h(list, null, { default: () => 'nothing matches' }) })
+    app.component('VBtn', { setup: (_, { slots }) => () => vue.h('button', slots.default()) })
+    return renderer.renderToString(app)
+  }
+  assert.match(await say({ allItems: catalogue }), /nothing matches/)
+  assert.match(await say({}), /role="status"[^>]*>marketFreshness\.loading/)
+  const failed = await say({ failed: true })
+  assert.match(failed, /role="alert"[^>]*>marketFreshness\.loadError/)
+  assert.match(failed, /<button[^>]*>assistant\.retry/)
+  assert.doesNotMatch(failed, /nothing matches/)
 })

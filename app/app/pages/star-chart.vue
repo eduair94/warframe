@@ -29,6 +29,7 @@
           {{ richest.bestNode.location }} · {{ richest.bestNode.gameMode }}
         </div>
       </div>
+      <div v-else-if="loading" class="sc-hero__deal is-hold" aria-hidden="true"></div>
     </header>
 
     <div class="sc-stats">
@@ -122,6 +123,7 @@
             @keydown.space.prevent="selectPlanet(p.planet)"
           >
             <circle :cx="p.x" :cy="p.y" :r="p.glowR" :fill="p.type === 'special' ? '#35d6d0' : '#e7cf95'" :opacity="p.glowO" class="sc-planet__glow" />
+            <circle :cx="p.x" :cy="p.y" r="17" fill="transparent" />
             <circle v-if="p.planet === selected" :cx="p.x" :cy="p.y" :r="p.r + 7" class="sc-planet__ring" />
             <circle :cx="p.x" :cy="p.y" :r="p.r" :fill="p.color" class="sc-planet__disc" :stroke="p.type === 'special' ? '#7ff0eb' : '#f4e2b4'" />
             <text :x="p.x" :y="p.y + p.r + 15" class="sc-planet__label" text-anchor="middle">{{ p.planet }}</text>
@@ -134,19 +136,17 @@
           <span class="sc-legend__lbl">{{ t('starChart.legend.rich') }}</span>
           <span class="sc-legend__hint">{{ t('starChart.legend.hint') }}</span>
         </div>
+        <StarChartWorlds class="sc-worlds--phone" :worlds="worlds" :selected="selected" :format="fmtPlat" @select="pickWorld" />
       </section>
 
       <!-- ===== Detail panel ===== -->
       <aside ref="panel" class="sc-panel" aria-live="polite">
-        <div v-if="!selectedData" class="sc-panel__idle">
-          <v-icon color="#c8a85c" size="30">mdi-cursor-default-click-outline</v-icon>
-          <p>{{ t('starChart.panel.idle') }}</p>
-        </div>
+        <StarChartWorlds v-if="!selectedData" class="sc-panel__idle" :worlds="worlds" :selected="selected" :format="fmtPlat" @select="pickWorld" />
         <div v-else class="sc-panel__body">
           <div class="sc-panel__head">
             <div>
               <div class="an-eyebrow">{{ t('starChart.panel.missions', { count: selectedData.nodeCount }, selectedData.nodeCount) }}</div>
-              <h2 class="sc-panel__title">{{ selectedData.planet }}</h2>
+              <h2 class="sc-panel__title" tabindex="-1">{{ selectedData.planet }}</h2>
               <div class="sc-panel__wiki">
                 <a :href="worldWikiUrl(selectedData.planet)" target="_blank" rel="noopener noreferrer">
                   {{ t('starChart.panel.wiki') }} <v-icon size="11">mdi-open-in-new</v-icon>
@@ -238,6 +238,8 @@
         clearable
         prepend-inner-icon="mdi-magnify"
         :label="t('starChart.find.searchLabel')"
+        placeholder="Lith C7"
+        persistent-placeholder
         class="sc-find__input"
         @update:model-value="onFind"
       ></v-autocomplete>
@@ -332,7 +334,8 @@ const { t } = useI18n()
 const { localItemName, localName } = useLocalizedName()
 const items = useItemsStore()
 const { itemThumb } = useItemThumb()
-const { mobile } = useDisplay()
+// One column up to 900 px, like the styles below.
+const { mobile } = useDisplay({ mobileBreakpoint: 901 })
 const localePath = useLocalePath()
 const base = useApiBase()
 const route = useRoute()
@@ -566,6 +569,16 @@ async function load() {
     loading.value = false
   }
 }
+// The worlds as a list, best first; with the Forma filter on, only the ones that have Forma.
+const worlds = computed(() =>
+  scene.value.nodes.filter((n: any) => !formaMode.value || isFormaPlanet(n.planet)).sort((a: any, b: any) => b.value - a.value)
+)
+function pickWorld(name: string) {
+  trackPlanetSelect(name, 'list')
+  selectPlanet(name)
+  // On a desktop the world takes the place of the list, and the pressed button goes away with it.
+  if (!mobile.value) nextTick(() => panel.value?.querySelector<HTMLElement>('.sc-panel__title')?.focus({ preventScroll: true }))
+}
 function selectPlanet(name: string) {
   selected.value = name
   openNode.value = ''
@@ -730,7 +743,7 @@ function finishLoading(attempt = 0) {
   font-family: 'Rajdhani', sans-serif;
   text-transform: uppercase;
   letter-spacing: 0.22em;
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   color: #8f95ab;
   margin-bottom: 6px;
 }
@@ -768,11 +781,16 @@ function finishLoading(attempt = 0) {
   padding: 14px 18px;
   min-width: 210px;
 }
+/* Its place while the map loads. */
+.sc-hero__deal.is-hold {
+  min-height: 146px;
+  visibility: hidden;
+}
 .sc-hero__deal-label {
   font-family: 'Rajdhani', sans-serif;
   text-transform: uppercase;
   letter-spacing: 0.16em;
-  font-size: 0.64rem;
+  font-size: 0.75rem;
   color: #8f95ab;
 }
 .sc-hero__deal-name {
@@ -838,7 +856,6 @@ function finishLoading(attempt = 0) {
 }
 .sc-forma-btn:hover { background: rgba(79, 179, 191, 0.16); }
 .sc-forma-btn.is-on { background: #e7cf95; color: #17130a; border-color: #e7cf95; }
-.sc-forma-btn:focus-visible { outline: 2px solid #35d6d0; }
 .sc-forma-note {
   display: flex;
   align-items: center;
@@ -883,7 +900,7 @@ function finishLoading(attempt = 0) {
   font-family: 'Rajdhani', sans-serif;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   color: #8f95ab;
   margin-top: 2px;
 }
@@ -918,6 +935,7 @@ function finishLoading(attempt = 0) {
   gap: 18px;
   align-items: start;
 }
+.sc-main:has(> .sc-panel > .sc-panel__idle) { align-items: stretch; }
 .sc-chart {
   border: 1px solid rgba(200, 168, 92, 0.2);
   background:
@@ -930,9 +948,9 @@ function finishLoading(attempt = 0) {
 }
 .sc-svg { width: 100%; height: auto; display: block; touch-action: manipulation; }
 
-.sc-sun-halo { animation: sc-pulse 5s ease-in-out infinite; transform-origin: center; }
+.sc-sun-halo { animation: sc-pulse 5s ease-in-out; transform-origin: center; }
 @keyframes sc-pulse { 0%, 100% { opacity: 0.85; } 50% { opacity: 1; } }
-.sc-stars circle { animation: sc-twinkle 4s ease-in-out infinite; }
+.sc-stars circle { animation: sc-twinkle 4s ease-in-out; }
 @keyframes sc-twinkle { 0%, 100% { opacity: 0.4; } 50% { opacity: 0.9; } }
 
 .sc-rail { stroke: rgba(200, 168, 92, 0.22); stroke-width: 1; }
@@ -949,12 +967,12 @@ function finishLoading(attempt = 0) {
   stroke: #fff;
   stroke-width: 1.4;
   opacity: 0.9;
-  animation: sc-ring 2.4s ease-in-out infinite;
+  animation: sc-ring 2.4s ease-in-out 2;
 }
 @keyframes sc-ring { 0%, 100% { opacity: 0.5; } 50% { opacity: 1; } }
 .sc-planet__label {
   font-family: 'Rajdhani', sans-serif;
-  font-size: 11px;
+  font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.04em;
   fill: #c3c8dc;
@@ -976,7 +994,7 @@ function finishLoading(attempt = 0) {
   flex-wrap: wrap;
   padding: 8px 10px 6px;
   font-family: 'Rajdhani', sans-serif;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   color: #8f95ab;
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -986,7 +1004,7 @@ function finishLoading(attempt = 0) {
   background: linear-gradient(90deg, #5a6178, #9a8f6a, #c8a85c, #e7cf95);
   border-radius: 2px;
 }
-.sc-legend__hint { margin-left: auto; text-transform: none; letter-spacing: 0.02em; color: #767c92; }
+.sc-legend__hint { margin-left: auto; text-transform: none; letter-spacing: 0.02em; color: var(--ink-dim); }
 
 /* ---- detail panel ---- */
 .sc-panel {
@@ -995,11 +1013,7 @@ function finishLoading(attempt = 0) {
   clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
   min-height: 300px;
 }
-.sc-panel__idle {
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
-  gap: 10px; text-align: center; padding: 60px 20px; height: 100%;
-  color: #8f95ab; font-family: 'Rajdhani', sans-serif;
-}
+.sc-worlds--phone { display: none; }
 .sc-panel__head {
   display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
   padding: 16px 18px 12px;
@@ -1008,7 +1022,7 @@ function finishLoading(attempt = 0) {
 .sc-panel__title { font-family: 'Cinzel', serif; font-size: 1.6rem; color: #e7cf95; margin: 0; }
 .sc-panel__wiki {
   display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 4px;
-  font-family: 'Rajdhani', sans-serif; font-size: 0.72rem;
+  font-family: 'Rajdhani', sans-serif; font-size: 0.75rem;
   text-transform: uppercase; letter-spacing: 0.08em;
 }
 .sc-panel__wiki a { color: #8f95ab; text-decoration: none; }
@@ -1017,7 +1031,7 @@ function finishLoading(attempt = 0) {
 .sc-panel__wiki .sc-panel__wiki-map:hover { color: #aef6f2; }
 .sc-panel__best { text-align: right; white-space: nowrap; }
 .sc-panel__best span { font-family: 'Rajdhani', sans-serif; font-weight: 700; font-size: 1.5rem; color: #e7cf95; }
-.sc-panel__best small { display: block; font-size: 0.64rem; color: #8f95ab; text-transform: uppercase; letter-spacing: 0.1em; }
+.sc-panel__best small { display: block; font-size: 0.75rem; color: #8f95ab; text-transform: uppercase; letter-spacing: 0.1em; }
 
 .sc-nodes { list-style: none; margin: 0; padding: 6px; max-height: 620px; overflow-y: auto; }
 .sc-node { border-bottom: 1px solid rgba(255, 255, 255, 0.05); }
@@ -1028,15 +1042,14 @@ function finishLoading(attempt = 0) {
   padding: 10px 8px; text-align: left; color: inherit;
 }
 .sc-node__head:hover { background: rgba(200, 168, 92, 0.05); }
-.sc-node__head:focus-visible { outline: 2px solid #35d6d0; outline-offset: -2px; }
 .sc-node__id { flex: 1; min-width: 0; }
 .sc-node__name { display: block; font-weight: 600; color: #eef1f8; font-size: 0.98rem; }
 .sc-node__mode {
   font-family: 'Rajdhani', sans-serif; text-transform: uppercase;
-  letter-spacing: 0.06em; font-size: 0.72rem; color: #8f95ab;
+  letter-spacing: 0.06em; font-size: 0.75rem; color: #8f95ab;
 }
 .sc-node__val { font-family: 'Rajdhani', sans-serif; font-weight: 700; font-size: 1.08rem; white-space: nowrap; }
-.sc-node__val small { font-size: 0.66rem; color: #8f95ab; margin-left: 1px; }
+.sc-node__val small { font-size: 0.75rem; color: #8f95ab; margin-left: 1px; }
 .sc-node__val.is-gold { color: #e7cf95; }
 .sc-node__val.is-mid { color: #c8a85c; }
 .sc-node__val.is-low { color: #8f95ab; }
@@ -1053,14 +1066,14 @@ function finishLoading(attempt = 0) {
 .sc-rot { margin-bottom: 8px; }
 .sc-rot__head { display: flex; align-items: center; gap: 8px; margin: 6px 0 4px; }
 .sc-rot__badge {
-  font-family: 'Rajdhani', sans-serif; font-weight: 700; font-size: 0.72rem;
+  font-family: 'Rajdhani', sans-serif; font-weight: 700; font-size: 0.75rem;
   width: 18px; height: 18px; display: grid; place-items: center; color: #0c0d18;
 }
 .sc-rot__badge[data-rot='A'] { background: #6fae9b; }
 .sc-rot__badge[data-rot='B'] { background: #c8a85c; }
 .sc-rot__badge[data-rot='C'] { background: #cf7b57; }
 .sc-rot__badge[data-rot='D'] { background: #9a7bcf; }
-.sc-rot__val { font-family: 'Rajdhani', sans-serif; font-size: 0.74rem; color: #8f95ab; text-transform: uppercase; letter-spacing: 0.06em; }
+.sc-rot__val { font-family: 'Rajdhani', sans-serif; font-size: 0.75rem; color: #8f95ab; text-transform: uppercase; letter-spacing: 0.06em; }
 
 .sc-reward {
   display: grid;
@@ -1069,14 +1082,14 @@ function finishLoading(attempt = 0) {
   gap: 9px;
   padding: 5px 4px;
 }
-.sc-reward.is-dud { opacity: 0.5; }
+.sc-reward.is-dud { opacity: 0.75; }
 .sc-reward.is-focus {
   background: rgba(53, 214, 208, 0.1);
-  box-shadow: inset 2px 0 0 #35d6d0;
+  box-shadow: inset 0 0 0 1px rgba(53, 214, 208, 0.45);
   border-radius: 2px;
 }
 .sc-reward.is-focus .sc-reward__name { color: #7ff0eb; }
-.sc-reward.is-forma { background: rgba(231, 207, 149, 0.08); box-shadow: inset 2px 0 0 #e7cf95; }
+.sc-reward.is-forma { background: rgba(231, 207, 149, 0.08); box-shadow: inset 0 0 0 1px rgba(231, 207, 149, 0.35); }
 .sc-reward.is-forma .sc-reward__name { color: #e7cf95; }
 .sc-node__forma { vertical-align: -2px; margin-left: 5px; }
 .sc-reward__thumb { width: 30px; height: 30px; object-fit: contain; }
@@ -1090,7 +1103,7 @@ function finishLoading(attempt = 0) {
 .sc-reward__plat { display: flex; flex-direction: column; align-items: flex-end; line-height: 1.15; white-space: nowrap; }
 .sc-reward__price { font-family: 'Rajdhani', sans-serif; font-weight: 600; color: #e7cf95; font-size: 0.9rem; }
 .sc-reward__vol {
-  font-family: 'Rajdhani', sans-serif; font-size: 0.62rem; color: #8f95ab;
+  font-family: 'Rajdhani', sans-serif; font-size: 0.75rem; color: #8f95ab;
   text-transform: uppercase; letter-spacing: 0.04em; white-space: nowrap;
 }
 .sc-reward__vol.is-thin { color: #e0a3a3; }
@@ -1122,7 +1135,6 @@ function finishLoading(attempt = 0) {
   clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
 }
 .sc-guide-btn:hover { background: rgba(200, 168, 92, 0.16); }
-.sc-guide-btn:focus-visible { outline: 2px solid #35d6d0; }
 
 .sc-disclaimer { margin-top: 22px; }
 
@@ -1132,6 +1144,13 @@ function finishLoading(attempt = 0) {
   .sc-chart { position: static; }
   .sc-stats { grid-template-columns: repeat(2, 1fr); }
   .sc-nodes { max-height: none; }
+  /* The list is under the map here, where it stays after a world is picked. */
+  .sc-worlds--phone { display: block; }
+  .sc-panel:has(> .sc-panel__idle) { display: none; }
+}
+/* Below this width the names on the map are under 6 px: the list has them. */
+@media (max-width: 600px) {
+  .sc-planet__label { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .sc-sun-halo, .sc-stars circle, .sc-planet__ring, .sc-loading__orbit { animation: none !important; }

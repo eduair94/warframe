@@ -2,7 +2,7 @@
 <template>
   <div class="an tb">
     <article class="an-console">
-      <nav class="td-crumb">
+      <nav class="td-crumb" :aria-label="t('communityTools.hero.title')">
         <NuxtLink :to="localePath('/tools')">{{ t('toolDetail.back') }}</NuxtLink>
       </nav>
 

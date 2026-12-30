@@ -16,6 +16,7 @@
           <p class="an-lede">{{ t('vaultedWorth.hero.lede') }}</p>
         </div>
         <client-only>
+          <template #fallback><div class="an-hero__hold" aria-hidden="true"></div></template>
           <div v-if="topBuy" class="an-hero__deal">
             <div class="an-hero__deal-label">{{ t('vaultedWorth.hero.pickLabel') }}</div>
             <div class="an-hero__deal-plat is-up">{{ fmtPlat(priceOf(topBuy)) }}p</div>
@@ -61,16 +62,16 @@
 
         <section class="an-filters">
           <div class="an-filters__row">
-            <v-text-field v-model="search" density="compact" hide-details clearable prepend-inner-icon="mdi-magnify" :label="t('vaultedWorth.filters.search')" class="an-search"></v-text-field>
+            <v-text-field v-model="search" density="compact" hide-details clearable prepend-inner-icon="mdi-magnify" :label="t('vaultedWorth.filters.search')" placeholder="Ash Prime Set" persistent-placeholder class="an-search"></v-text-field>
             <div class="an-refine">
               <div class="an-refine__lbl">{{ t('vaultedWorth.filters.verdict') }}</div>
-              <v-chip-group v-model="verdictFilter" mandatory class="an-cats" @update:model-value="onVerdictChange">
-                <v-chip v-for="vk in verdictFilters" :key="vk" :value="vk" size="small" active-class="an-chip--on">{{ t('vaultedWorth.verdictFilters.' + vk) }}</v-chip>
+              <v-chip-group v-model="verdictFilter" mandatory column class="an-cats" @update:model-value="onVerdictChange" selected-class="an-chip--on">
+                <v-chip v-for="vk in verdictFilters" :key="vk" :value="vk" role="button" :aria-pressed="verdictFilter === vk" size="small">{{ t('vaultedWorth.verdictFilters.' + vk) }}</v-chip>
               </v-chip-group>
             </div>
           </div>
-          <v-chip-group v-model="category" mandatory column class="an-cats" @update:model-value="onCategoryChange">
-            <v-chip v-for="c in categoryOptions" :key="c" :value="c" size="small" active-class="an-chip--on">{{ t('vaultedWorth.categories.' + c) }}</v-chip>
+          <v-chip-group v-model="category" mandatory column class="an-cats" @update:model-value="onCategoryChange" selected-class="an-chip--on">
+            <v-chip v-for="c in categoryOptions" :key="c" :value="c" role="button" :aria-pressed="category === c" size="small">{{ t('vaultedWorth.categories.' + c) }}</v-chip>
           </v-chip-group>
           <div class="an-count">{{ t('vaultedWorth.filters.count', { n: filtered.length }, filtered.length) }}</div>
         </section>
@@ -100,7 +101,7 @@
               <tr v-for="(row, i) in paged" :key="row.url_name" :class="{ 'is-top': row.url_name === topBuyUrl }">
                 <td class="col-name">
                   <a class="an-name" :href="mkt(row.url_name)" target="_blank" rel="noopener" @click="onMarketOpen(row, 'row', i)">
-                    <img class="an-thumb" :src="assetUrl(row.thumb)" :alt="localItemName(row)" loading="lazy" @error="onImgError" />
+                    <img class="an-thumb" :src="assetUrl(row.thumb)" alt="" loading="lazy" @error="onImgError" />
                     <span>
                       {{ localItemName(row) }}
                       <small class="an-sub vw-reason">{{ t('vaultedWorth.reason.' + row._verdict) }}</small>
@@ -122,7 +123,7 @@
         <div v-else class="an-cards">
           <a v-for="(row, i) in paged" :key="row.url_name" class="an-card" :class="{ 'is-top': row.url_name === topBuyUrl }" :href="mkt(row.url_name)" target="_blank" rel="noopener" @click="onMarketOpen(row, 'mobile_card', i)">
             <div class="an-card__head">
-              <img class="an-thumb" :src="assetUrl(row.thumb)" :alt="localItemName(row)" loading="lazy" @error="onImgError" />
+              <img class="an-thumb" :src="assetUrl(row.thumb)" alt="" loading="lazy" @error="onImgError" />
               <div class="an-card__title">
                 <div class="an-card__name">{{ localItemName(row) }}</div>
                 <small class="an-sub">{{ t('vaultedWorth.card.sub', { price: fmtPlat(priceOf(row)), vol: fmtPlat(row.volume) }) }}</small>
@@ -164,6 +165,7 @@
 <script setup lang="ts">
 import { fetchMarketData } from '~/utils/market-fetch'
 import { isVaultedPrime } from '~/utils/vaulted-prime'
+import { sparkSvg } from '~/utils/spark'
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useDisplay } from 'vuetify'
 
@@ -173,16 +175,15 @@ const base = useApiBase()
 const { localItemName } = useLocalizedName()
 
 // Vaulted + live price + trend (the fusion source).
-const { data, error } = await useAsyncData('vaulted-worth-analytics', () =>
-  fetchMarketData<any>(`${base}/market_analytics`),
-)
+const { items, loadError } = await useMarketAnalytics('vaulted-worth-analytics', [
+  'url_name', 'item_name', 'thumb', 'tags', 'vaulted', 'sell', 'avg_price', 'spark',
+  'volume', 'change7d', 'change30d'
+], isVaultedPrime)
 // Relic EV — used only to derive which Primes are in Prime Resurgence (Varzia) now.
-const { data: relicData } = await useAsyncData('vaulted-worth-relics-ev', () =>
-  fetchMarketData<any>(`${base}/relics_ev`).catch(() => null),
+const { data: resurgenceNames } = await useAsyncData('vaulted-worth-resurgence', () =>
+  fetchMarketData<any>(`${base}/relics_ev`).then(resurgencePrimesOf, () => []),
 )
 
-const loadError = computed(() => !!error.value)
-const items = computed<any[]>(() => (data.value && data.value.items) || [])
 
 const { mobile } = useDisplay()
 const isMobile = computed(() => mobile.value)
@@ -205,11 +206,10 @@ const verdictFilters = ['buy', 'resurgence', 'watch', 'wait', 'all'] as const
 // that set (covers both the set and its individual parts).
 function primeOf(name: string): string | null {
   const m = String(name || '').match(/^(.+?\bPrime)\b/i)
-  return m ? m[1] : null
+  return m?.[1] ?? null
 }
-const resurgencePrimes = computed(() => {
+function resurgencePrimesOf(raw: any): string[] {
   const set = new Set<string>()
-  const raw = relicData.value
   const rows: any[] = Array.isArray(raw) ? raw : (raw && raw.relics) || []
   for (const relic of rows) {
     if (!relic || relic.resurgence !== true) continue
@@ -218,8 +218,9 @@ const resurgencePrimes = computed(() => {
       if (p) set.add(p.toLowerCase())
     }
   }
-  return set
-})
+  return [...set]
+}
+const resurgencePrimes = computed(() => new Set(resurgenceNames.value ?? []))
 function isResurgence(r: any): boolean {
   const p = primeOf(r.item_name)
   return !!p && resurgencePrimes.value.has(p.toLowerCase())
@@ -274,23 +275,6 @@ function changeClass(v: number): string {
   if (v > 0) return 'up'
   if (v < 0) return 'down'
   return 'flat'
-}
-function sparkSvg(spark: number[], change: number): string {
-  const pts = (spark || []).filter((n) => typeof n === 'number')
-  if (pts.length < 2) return ''
-  const w = 88, h = 24, pad = 2
-  const min = Math.min(...pts), max = Math.max(...pts)
-  const range = max - min || 1
-  const step = (w - pad * 2) / (pts.length - 1)
-  const coords = pts
-    .map((v, i) => {
-      const x = pad + i * step
-      const y = pad + (h - pad * 2) * (1 - (v - min) / range)
-      return `${x.toFixed(1)},${y.toFixed(1)}`
-    })
-    .join(' ')
-  const color = change > 0 ? '#4caf7d' : change < 0 ? '#e57373' : '#9aa0b4'
-  return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" fill="none" xmlns="http://www.w3.org/2000/svg"><polyline points="${coords}" stroke="${color}" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg>`
 }
 function fmtPlat(n: number): string {
   return Math.round(Number(n) || 0).toLocaleString('en-US')
@@ -399,9 +383,7 @@ const stats = computed(() => {
   }
 })
 
-watch([filtered], () => {
-  page.value = 1
-})
+usePageReset(filtered, page, pageCount)
 
 // ── Analytics ───────────────────────────────────────────────────────────────
 // Same schema as the other ledger pages (ducats / screener / vaulted) so the
@@ -466,13 +448,11 @@ onMounted(() => finishLoading())
 </script>
 
 <style scoped>
-.an-refine { flex: 0 0 auto; }
-.an-refine__lbl { font-size: 0.72rem; color: #9aa0b4; margin-bottom: 4px; }
 .an-hero__deal-plat.is-up { color: #4caf7d; }
 .an-stat__num.is-bad { color: #e57373; }
 .an-spark { display: inline-flex; align-items: center; vertical-align: middle; }
 .an-spark--wide :deep(svg) { width: 100%; height: 34px; }
-.vw-reason { display: block; color: #9aa0b4; font-size: 0.74rem; line-height: 1.35; margin-top: 2px; }
+.vw-reason { display: block; color: #9aa0b4; font-size: 0.75rem; line-height: 1.35; margin-top: 2px; }
 .vw-reason--card { margin: 2px 0 8px; font-size: 0.82rem; }
 
 /* Verdict pills reuse the shared .pill base from analytics.css (min-width,

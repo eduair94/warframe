@@ -5,6 +5,12 @@ Backend/build tooling. Not the `sync_*.ts` importers (those live at repo root an
 
 ## What's here
 
+- **`check-site-migration.mjs`** — read-only postdeploy check for tennoledger.com:
+  old/www permanent redirects with path/query preservation, canonical/hreflang,
+  headings, robots and all 13 locale sitemaps. Run `node scripts/check-site-migration.mjs`
+  after deployment; requires app dependencies. Retries transport/5xx failures twice,
+  never retries failed SEO assertions. Not an offline CI gate or a storage-handoff test.
+
 - **`gen-repo-index.mjs`** — regenerates `docs/repo-map.md` (routes, endpoints, services, i18n
   sizes) from source. `npm run repo:index` writes it; `npm run repo:index:check` (CI gate) fails
   if it's stale. Run the writer after adding a route/endpoint/page/service/i18n module.

@@ -19,18 +19,21 @@
             :filter-keys="ITEM_FILTER_KEYS"
             item-value="url_name"
             :label="t('relicsValue.filters.search')"
+            placeholder="Lith C7"
+            persistent-placeholder
             density="compact"
             hide-details
             variant="outlined"
             prepend-inner-icon="mdi-magnify"
+            v-bind="pickerProps"
             class="rl-pick"
             @update:model-value="onPick"
           ></v-autocomplete>
           <div class="rl-refine">
             <span class="rl-refine__lbl">{{ t('relicsValue.filters.refinement') }}</span>
             <v-btn-toggle v-model="refinement" mandatory density="comfortable" class="rl-seg" @update:model-value="onRefinementChange">
-              <v-btn value="Intact" size="small">{{ t('relicsValue.filters.intact') }}</v-btn>
-              <v-btn value="Radiant" size="small">{{ t('relicsValue.filters.radiant') }}</v-btn>
+              <v-btn value="Intact" :aria-pressed="refinement === 'Intact'" size="small">{{ t('relicsValue.filters.intact') }}</v-btn>
+              <v-btn value="Radiant" :aria-pressed="refinement === 'Radiant'" size="small">{{ t('relicsValue.filters.radiant') }}</v-btn>
             </v-btn-toggle>
           </div>
         </div>
@@ -40,6 +43,9 @@
       <div v-if="!relicSlug" class="rl-state">
         <span class="rl-state__node" aria-hidden="true"></span>
         <p>{{ t('relicLedger.pickPrompt') }}</p>
+        <CatalogueEmpty v-if="items.failed" />
+        <StartPicks v-else :picks="startPicks" :waiting="!allSets.length" :label="t('relicLedger.pickPrompt')" @pick="onStartPick" />
+        <nuxt-link class="rl-state__link" :to="localePath('/relics-value')">{{ t('relicLedger.browseAll') }} →</nuxt-link>
       </div>
 
       <!-- Not found -->
@@ -72,6 +78,7 @@
               <span>{{ t('relicLedger.meta.tier', { tier: relic.tier }) }}</span><span class="rl-meta__dot"></span>
               <span>{{ t('relicLedger.meta.drops', { n: relic.rewards.length }) }}</span><span class="rl-meta__dot"></span>
               <span>{{ t('relicLedger.meta.relicVol', { n: fmtInt(mkt.volume) }) }}</span>
+              <template v-if="updatedLabel"><span class="rl-meta__dot"></span><span>{{ t('setDetail.updated', { time: updatedLabel }) }}</span></template>
               <template v-if="mix.vaulted"><span class="rl-meta__dot"></span><span class="rl-vtag">{{ t('relicLedger.meta.partsVaulted', { n: mix.vaulted, total: relic.rewards.length }) }}</span></template>
             </div>
             <p class="rl-lede">{{ verdict.lede }}</p>
@@ -209,17 +216,17 @@
           <div class="rl-book">
             <div class="rl-cell rl-cell--hi">
               <div class="rl-cell__k">{{ t('relicLedger.book.clearsAt') }}</div>
-              <div class="rl-cell__v">{{ fmtEv(mkt.avgPrice || sellNow) }}<small>p</small></div>
+              <div class="rl-cell__v"><template v-if="mkt.avgPrice > 0">{{ fmtEv(mkt.avgPrice) }}<small>p</small></template><template v-else>—</template></div>
               <div class="rl-cell__sub">{{ t('relicLedger.book.clearsSub') }}</div>
             </div>
             <div class="rl-cell">
               <div class="rl-cell__k">{{ t('relicsValue.dialog.market.topBid') }}</div>
-              <div class="rl-cell__v">{{ fmtPlat(mkt.buy) }}<small>p</small></div>
+              <div class="rl-cell__v"><template v-if="mkt.buy > 0">{{ fmtPlat(mkt.buy) }}<small>p</small></template><template v-else>—</template></div>
               <div class="rl-cell__sub" :class="{ 'is-warn': bidInflated }">{{ bidInflated ? t('relicLedger.book.bidWarn', { mult: bidMult }) : t('relicLedger.book.bidSub') }}</div>
             </div>
             <div class="rl-cell">
               <div class="rl-cell__k">{{ t('relicsValue.dialog.market.lowAsk') }}</div>
-              <div class="rl-cell__v">{{ fmtPlat(mkt.sell) }}<small>p</small></div>
+              <div class="rl-cell__v"><template v-if="mkt.sell > 0">{{ fmtPlat(mkt.sell) }}<small>p</small></template><template v-else>—</template></div>
               <div class="rl-cell__sub">{{ t('relicLedger.book.askSub') }}</div>
             </div>
             <div class="rl-cell">
@@ -263,6 +270,7 @@
 
 <script setup lang="ts">
 import { fetchMarketData } from '~/utils/market-fetch'
+import { formatRelativeTime, parseRecordedTimestamp } from '~/utils/relative-time'
 import { computed, onMounted, ref, watch } from 'vue'
 import {
   RELIC_CHANCES,
@@ -282,11 +290,22 @@ const { itemThumb, THUMB_PLACEHOLDER } = useItemThumb()
 const { trackAction, trackDialog, trackFilter, trackMarketOpen, trackSelectItem, trackViewItem } = useAnalytics()
 
 const items = useItemsStore()
+const { pickerProps, meantItem } = useCataloguePicker()
 const allSets = computed(() => items.allRelics)
 
 const relicSlug = computed(() => route.params.relic as string | undefined)
-const meantRelic = meantSlug('relic', relicSlug.value, allSets.value)
-if (meantRelic) await navigateTo(localePath('/relic/' + meantRelic), { redirectCode: 301, replace: true })
+const startPicks = computed(() =>
+  relicSlug.value ? [] : mostSold(allSets.value).map((r) => ({
+    id: r.url_name as string,
+    name: localItemName(r),
+    thumb: itemThumb({ urlName: r.url_name }),
+    to: localePath('/relic/' + r.url_name),
+    note: priceOrDash(r.market?.sell, fmtInt),
+  })),
+)
+function onStartPick(id: string) {
+  trackSelectItem(allSets.value.find((r) => r.url_name === id)?.item_name || id, { source: 'start_pick' })
+}
 const relicName = computed(() => prettifySlug(relicSlug.value))
 
 // SSR fetch of the single relic's EV row (rewards + authoritative chances +
@@ -304,12 +323,24 @@ const { data: relic, error } = await useAsyncData<RelicRow | null>(
   },
   { watch: [relicSlug] },
 )
+// Written another way (spaces, capitals, without `_relic`), it leads to the right page.
+if (error.value?.statusCode === 404) {
+  const meant = await meantItem('relic', relicSlug.value)
+  if (meant) await navigateTo(localePath('/relic/' + meant), { redirectCode: 301, replace: true })
+}
 // Preserve the in-page empty/error states while returning an honest HTTP status
 // to crawlers. An unavailable API must never make a real relic look deleted.
 if (import.meta.server && relicSlug.value && !relic.value) {
   const event = useRequestEvent()
   if (event) setResponseStatus(event, error.value?.statusCode === 404 ? 404 : 503)
 }
+// The notice in app.vue owns the timer of this clock, and the server sends its value.
+const marketClock = useState<number>('market-freshness-clock', () => Date.now())
+const updatedLabel = computed(() => {
+  const stamp = parseRecordedTimestamp(relic.value?.newestPriceUpdate, marketClock.value)
+  return stamp === null ? '' : formatRelativeTime(stamp, marketClock.value, locale.value)
+})
+
 const loadError = computed(() => !!error.value && error.value.statusCode !== 404)
 
 const refinement = ref('Intact')
@@ -637,7 +668,7 @@ onMounted(() => {
   font-family: var(--font-hud);
   text-transform: uppercase;
   letter-spacing: 0.22em;
-  font-size: 0.66rem;
+  font-size: 0.75rem;
   color: var(--ink-dim);
   display: flex;
   align-items: center;
@@ -672,7 +703,7 @@ onMounted(() => {
   font-family: var(--font-hud);
   text-transform: uppercase;
   letter-spacing: 0.14em;
-  font-size: 0.64rem;
+  font-size: 0.75rem;
   color: var(--ink-dim);
 }
 
@@ -716,7 +747,7 @@ onMounted(() => {
   font-family: var(--font-hud);
   text-transform: uppercase;
   letter-spacing: 0.32em;
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   color: var(--orokin);
   font-weight: 600;
   display: flex;
@@ -754,7 +785,7 @@ onMounted(() => {
 }
 .rl-badge {
   font-family: var(--font-hud);
-  font-size: 0.62rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -819,7 +850,7 @@ onMounted(() => {
   font-family: var(--font-hud);
   text-transform: uppercase;
   letter-spacing: 0.16em;
-  font-size: 0.62rem;
+  font-size: 0.75rem;
   color: var(--ink-dim);
 }
 .rl-verdict__call {
@@ -866,7 +897,7 @@ onMounted(() => {
   font-family: var(--font-hud);
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  font-size: 0.66rem;
+  font-size: 0.75rem;
   color: var(--ink-dim);
   display: flex;
   align-items: center;
@@ -890,7 +921,7 @@ onMounted(() => {
 }
 .rl-pan__tag {
   font-family: var(--font-hud);
-  font-size: 0.56rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -923,8 +954,8 @@ onMounted(() => {
   margin-left: 2px;
 }
 .rl-pan__note {
-  font-size: 0.72rem;
-  color: var(--ink-faint, #626884);
+  font-size: 0.75rem;
+  color: var(--ink-dim);
   margin-top: 6px;
   line-height: 1.4;
 }
@@ -993,8 +1024,8 @@ onMounted(() => {
   transform: rotate(45deg);
 }
 .rl-sec__hint {
-  font-size: 0.74rem;
-  color: var(--ink-faint, #626884);
+  font-size: 0.75rem;
+  color: var(--ink-dim);
 }
 
 /* Odds & payout */
@@ -1003,7 +1034,7 @@ onMounted(() => {
   gap: 8px 18px;
   flex-wrap: wrap;
   align-items: center;
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   color: var(--ink-dim);
   padding: 14px 0 12px;
   border-bottom: 1px solid var(--line);
@@ -1021,7 +1052,7 @@ onMounted(() => {
   transform: rotate(45deg);
 }
 .rl-lg--muted {
-  color: var(--ink-faint, #626884);
+  color: var(--ink-dim);
   letter-spacing: 0.04em;
 }
 .rl-drops {
@@ -1108,7 +1139,7 @@ onMounted(() => {
   align-items: center;
   gap: 8px;
   margin-top: 3px;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   color: var(--ink-dim);
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -1126,7 +1157,7 @@ onMounted(() => {
   color: #c08457;
 }
 .rl-vtag {
-  font-size: 0.56rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -1155,12 +1186,12 @@ onMounted(() => {
   color: #e7cf95;
 }
 .rl-big span {
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   color: var(--ink-dim);
 }
 .rl-alt {
-  font-size: 0.62rem;
-  color: var(--ink-faint, #626884);
+  font-size: 0.75rem;
+  color: var(--ink-dim);
   text-transform: uppercase;
   letter-spacing: 0.05em;
   font-variant-numeric: tabular-nums;
@@ -1192,8 +1223,8 @@ onMounted(() => {
   display: flex;
   justify-content: space-between;
   margin-top: 5px;
-  font-size: 0.66rem;
-  color: var(--ink-faint, #626884);
+  font-size: 0.75rem;
+  color: var(--ink-dim);
   text-transform: uppercase;
   letter-spacing: 0.05em;
 }
@@ -1212,8 +1243,8 @@ onMounted(() => {
   font-variant-numeric: tabular-nums;
 }
 .rl-v {
-  font-size: 0.64rem;
-  color: var(--ink-faint, #626884);
+  font-size: 0.75rem;
+  color: var(--ink-dim);
   text-transform: uppercase;
   letter-spacing: 0.05em;
 }
@@ -1238,10 +1269,6 @@ onMounted(() => {
   border-color: rgba(212, 175, 90, 0.5);
   background: rgba(212, 175, 90, 0.08);
 }
-.rl-drop__drops:focus-visible {
-  outline: 2px solid var(--energy);
-  outline-offset: 2px;
-}
 .rl-odds-foot {
   display: flex;
   justify-content: space-between;
@@ -1254,7 +1281,7 @@ onMounted(() => {
   font-family: var(--font-hud);
   text-transform: uppercase;
   letter-spacing: 0.12em;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   color: var(--ink-dim);
 }
 .rl-totals {
@@ -1266,10 +1293,10 @@ onMounted(() => {
   text-align: right;
 }
 .rl-t__lbl {
-  font-size: 0.62rem;
+  font-size: 0.75rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: var(--ink-faint, #626884);
+  color: var(--ink-dim);
 }
 .rl-t__num {
   font-family: var(--font-display);
@@ -1298,7 +1325,7 @@ onMounted(() => {
   font-family: var(--font-hud);
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  font-size: 0.62rem;
+  font-size: 0.75rem;
   color: var(--ink-dim);
 }
 .rl-cell__v {
@@ -1313,12 +1340,12 @@ onMounted(() => {
   color: var(--gold-ink);
 }
 .rl-cell__v small {
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   color: var(--ink-dim);
 }
 .rl-cell__sub {
-  font-size: 0.62rem;
-  color: var(--ink-faint, #626884);
+  font-size: 0.75rem;
+  color: var(--ink-dim);
   margin-top: 2px;
 }
 .rl-cell__sub.is-warn {
@@ -1365,7 +1392,7 @@ onMounted(() => {
 }
 .rl-ref__arw {
   margin-left: 2px;
-  color: var(--ink-faint, #626884);
+  color: var(--ink-dim);
   font-size: 0.8rem;
 }
 

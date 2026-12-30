@@ -10,12 +10,14 @@
           <p class="an-lede">{{ t('vaultedPage.hero.lede') }}</p>
         </div>
         <client-only>
+          <template #fallback><div class="an-hero__hold" aria-hidden="true"></div></template>
           <div v-if="topDeal" class="an-hero__deal">
             <div class="an-hero__deal-label">{{ t('vaultedPage.hero.dealLabel') }}</div>
             <div class="an-hero__deal-plat">{{ fmtPlat(topDeal.market.sell) }}<span>p</span></div>
             <a class="an-hero__deal-name" :href="mkt(topDeal.url_name)" target="_blank" rel="noopener" @click="onMarketOpen(topDeal, 'hero')">{{ localItemName(topDeal) }} →</a>
             <div class="an-hero__deal-sub">{{ t('vaultedPage.hero.dealSub', { vol: fmtPlat(topDeal.market.volume) }) }}</div>
           </div>
+          <div v-else-if="!itemsStore.allItems.length" class="an-hero__hold" aria-hidden="true"></div>
         </client-only>
       </header>
 
@@ -41,12 +43,12 @@
 
         <section class="an-filters">
           <div class="an-filters__row">
-            <v-text-field v-model="search" density="compact" hide-details clearable prepend-inner-icon="mdi-magnify" :label="t('vaultedPage.filters.search')" class="an-search"></v-text-field>
-            <v-text-field v-model.number="minPrice" density="compact" hide-details type="number" min="0" :label="t('vaultedPage.filters.minPrice')" class="an-field"></v-text-field>
+            <v-text-field v-model="search" density="compact" hide-details clearable prepend-inner-icon="mdi-magnify" :label="t('vaultedPage.filters.search')" placeholder="Ash Prime Set" persistent-placeholder class="an-search"></v-text-field>
+            <v-text-field v-model.number="minPrice" density="compact" hide-details type="number" min="0" :label="t('vaultedPage.filters.minPrice')" placeholder="20" persistent-placeholder class="an-field"></v-text-field>
             <v-select v-model="sortKey" :items="sortOptions" density="compact" hide-details :label="t('vaultedPage.filters.sortBy')" class="an-field" style="flex: 0 1 220px" @update:model-value="onSortChange"></v-select>
           </div>
           <v-chip-group v-model="category" mandatory column selected-class="an-chip--on" class="an-cats" @update:model-value="onCategoryChange">
-            <v-chip v-for="c in categoryOptions" :key="c" :value="c" size="small">{{ t('vaultedPage.categories.' + c) }}</v-chip>
+            <v-chip v-for="c in categoryOptions" :key="c" :value="c" role="button" :aria-pressed="category === c" size="small">{{ t('vaultedPage.categories.' + c) }}</v-chip>
           </v-chip-group>
           <div class="an-toggles">
             <v-switch v-model="setsOnly" density="compact" hide-details inset color="#4caf7d" :label="t('vaultedPage.filters.setsOnly')" @update:model-value="onToggle('sets_only', $event)"></v-switch>
@@ -54,9 +56,9 @@
           <div class="an-count">{{ t('vaultedPage.filters.count', { n: filtered.length }, filtered.length) }}</div>
         </section>
 
-        <div v-if="!filtered.length" class="an-empty">
+        <CatalogueEmpty v-if="!filtered.length">
           {{ t('vaultedPage.empty') }}
-        </div>
+        </CatalogueEmpty>
 
         <div v-else-if="!isMobile" class="an-tablewrap">
           <table class="an-table">
@@ -67,24 +69,24 @@
                 <th class="grp-a">{{ t('vaultedPage.table.bid') }}</th>
                 <th>{{ t('vaultedPage.table.spread') }}</th>
                 <th>{{ t('vaultedPage.table.vol') }}</th>
-                <th></th>
+                <td></td>
               </tr>
             </thead>
             <tbody>
               <tr v-for="(row, i) in paged" :key="row.url_name" :class="{ 'is-top': row.url_name === topDealUrl }">
                 <td class="col-name">
                   <a class="an-name" :href="mkt(row.url_name)" target="_blank" rel="noopener" @click="onMarketOpen(row, 'row', i)">
-                    <img class="an-thumb" :src="assetUrl(row.thumb)" :alt="localItemName(row)" loading="lazy" @error="onImgError" />
+                    <img class="an-thumb" :src="assetUrl(row.thumb)" alt="" loading="lazy" @error="onImgError" />
                     <span>
                       {{ localItemName(row) }}
-                      <span v-if="row.set" class="an-badge">{{ t('vaultedPage.row.set') }}</span>
+                      <span v-if="isFullSet(row)" class="an-badge">{{ t('vaultedPage.row.set') }}</span>
                       <small class="an-sub">{{ t('vaultedPage.categories.' + categoryOf(row.tags)) }}</small>
                     </span>
                   </a>
                 </td>
-                <td class="grp-b an-num an-strong">{{ fmtPlat(row.market.sell) }}p</td>
-                <td class="grp-a an-num">{{ fmtPlat(row.market.buy) }}p</td>
-                <td class="an-num">{{ fmtPlat(row.market.diff) }}p</td>
+                <td class="grp-b an-num an-strong">{{ priceOrDash(row.market.sell, fmtPlat) }}</td>
+                <td class="grp-a an-num">{{ priceOrDash(row.market.buy, fmtPlat) }}</td>
+                <td class="an-num">{{ spreadText(row.market, fmtPlat) }}</td>
                 <td class="an-num">{{ fmtPlat(row.market.volume) }}</td>
                 <td>
                   <v-btn icon size="small" color="#4fb3bf" :href="mkt(row.url_name)" target="_blank" :aria-label="t('vaultedPage.row.open', { name: localItemName(row) })" @click="onMarketOpen(row, 'row', i)">
@@ -99,9 +101,9 @@
         <div v-else class="an-cards">
           <a v-for="(row, i) in paged" :key="row.url_name" class="an-card" :class="{ 'is-top': row.url_name === topDealUrl }" :href="mkt(row.url_name)" target="_blank" rel="noopener" @click="onMarketOpen(row, 'mobile_card', i)">
             <div class="an-card__head">
-              <img class="an-thumb" :src="assetUrl(row.thumb)" :alt="localItemName(row)" loading="lazy" @error="onImgError" />
+              <img class="an-thumb" :src="assetUrl(row.thumb)" alt="" loading="lazy" @error="onImgError" />
               <div class="an-card__title">
-                <div class="an-card__name">{{ localItemName(row) }}<span v-if="row.set" class="an-badge">{{ t('vaultedPage.row.set') }}</span></div>
+                <div class="an-card__name">{{ localItemName(row) }}<span v-if="isFullSet(row)" class="an-badge">{{ t('vaultedPage.row.set') }}</span></div>
                 <small class="an-sub">{{ t('vaultedPage.row.catVol', { cat: t('vaultedPage.categories.' + categoryOf(row.tags)), vol: fmtPlat(row.market.volume) }) }}</small>
               </div>
               <v-icon color="#4fb3bf">mdi-open-in-new</v-icon>
@@ -109,8 +111,8 @@
             <div class="an-card__blocks">
               <div class="an-block an-block--full">
                 <div class="an-block__lbl">{{ t('vaultedPage.card.marketValue') }}</div>
-                <div class="an-block__row"><span>{{ t('vaultedPage.table.ask') }}</span><b>{{ fmtPlat(row.market.sell) }}p</b></div>
-                <div class="an-block__row"><span>{{ t('vaultedPage.table.bid') }}</span><b>{{ fmtPlat(row.market.buy) }}p</b></div>
+                <div class="an-block__row"><span>{{ t('vaultedPage.table.ask') }}</span><b>{{ priceOrDash(row.market.sell, fmtPlat) }}</b></div>
+                <div class="an-block__row"><span>{{ t('vaultedPage.table.bid') }}</span><b>{{ priceOrDash(row.market.buy, fmtPlat) }}</b></div>
               </div>
             </div>
           </a>
@@ -152,6 +154,10 @@ const minPrice = ref<number>(0)
 const category = ref('All')
 const sortKey = ref('price')
 const setsOnly = ref(false)
+// The catalogue's `set` flag also marks the parts of a set; only the assembled set has this suffix.
+function isFullSet(row: any): boolean {
+  return row.url_name.endsWith('_set')
+}
 const page = ref(1)
 const perPage = 25
 const placeholderImg =
@@ -180,7 +186,7 @@ const filtered = computed<any[]>(() => {
     if (q && !(r.item_name.toLowerCase().includes(q) || localItemName(r).toLowerCase().includes(q))) return false
     if (category.value !== 'All' && categoryOf(r.tags) !== category.value) return false
     if ((r.market.sell || 0) < minP) return false
-    if (setsOnly.value && !r.set) return false
+    if (setsOnly.value && !isFullSet(r)) return false
     return true
   })
   const dir = (a: number, b: number) => b - a
@@ -199,13 +205,12 @@ const filtered = computed<any[]>(() => {
 const fallbackRows = computed(() =>
   filtered.value.slice(0, 150).map((row) => ({
     key: row.url_name,
-    // The catalogue's set flag also marks components; only assembled sets have this suffix.
-    href: row.url_name.endsWith('_set') ? localePath('/set/' + row.url_name) : mkt(row.url_name),
+    href: isFullSet(row) ? localePath('/set/' + row.url_name) : mkt(row.url_name),
     name: row.item_name,
     cells: [
-      `${fmtPlat(row.market.sell)}p`,
-      `${fmtPlat(row.market.buy)}p`,
-      `${fmtPlat(row.market.diff)}p`,
+      priceOrDash(row.market.sell, fmtPlat),
+      priceOrDash(row.market.buy, fmtPlat),
+      spreadText(row.market, fmtPlat),
       fmtPlat(row.market.volume),
     ],
   })),
@@ -237,13 +242,11 @@ const stats = computed<any>(() => {
     total: list.length,
     priciest: prices.length ? Math.max(...prices) : 0,
     avg: prices.length ? prices.reduce((s, v) => s + v, 0) / prices.length : 0,
-    sets: list.filter((r) => r.set).length,
+    sets: list.filter(isFullSet).length,
   }
 })
 
-watch(filtered, () => {
-  page.value = 1
-})
+usePageReset(filtered, page, pageCount)
 
 // ── Analytics ───────────────────────────────────────────────────────────────
 // Same schema as the other ledger pages (ducats / screener / vaulted-worth) so

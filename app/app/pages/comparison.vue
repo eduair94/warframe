@@ -24,7 +24,7 @@
         </client-only>
       </header>
 
-      <p class="text-body-2 mb-4">{{ t('comparison.pricingNote') }}</p>
+      <p class="an-note">{{ t('comparison.pricingNote') }}</p>
 
       <client-only>
         <template #fallback>
@@ -69,6 +69,8 @@
               clearable
               prepend-inner-icon="mdi-magnify"
               :label="t('comparison.filters.search')"
+              placeholder="Ash Prime"
+              persistent-placeholder
               class="an-search"
             ></v-text-field>
             <v-text-field
@@ -78,6 +80,8 @@
               type="number"
               min="0"
               :label="t('comparison.filters.minVolume')"
+              placeholder="10"
+              persistent-placeholder
               class="an-field"
             ></v-text-field>
             <v-select
@@ -96,7 +100,7 @@
             <v-chip
               v-for="cat in categoryOptions"
               :key="cat"
-              :value="cat"
+              :value="cat" role="button" :aria-pressed="category === cat"
               size="small"
             >
               {{ t('comparison.categories.' + cat) }}
@@ -143,18 +147,18 @@
                 <th class="col-grp grp-a" colspan="3">{{ t('comparison.table.costToAcquire') }}</th>
                 <th class="col-grp grp-b" colspan="3">{{ t('comparison.table.resaleValue') }}</th>
                 <th>{{ t('comparison.table.vol') }}</th>
-                <th></th>
+                <td></td>
               </tr>
               <tr class="an-table__subhead">
-                <th></th>
+                <td></td>
                 <th class="grp-a">{{ t('comparison.table.set') }}</th>
                 <th class="grp-a">{{ t('comparison.table.parts') }}</th>
                 <th class="grp-a">{{ t('comparison.table.verdict') }}</th>
                 <th class="grp-b">{{ t('comparison.table.set') }}</th>
                 <th class="grp-b">{{ t('comparison.table.parts') }}</th>
                 <th class="grp-b">Δ</th>
-                <th></th>
-                <th></th>
+                <td></td>
+                <td></td>
               </tr>
             </thead>
             <tbody>
@@ -165,7 +169,7 @@
               >
                 <td class="col-name">
                   <NuxtLink class="an-name" :to="localePath('/set/' + row.url_name)" @click="onSetNav(row, 'row')">
-                    <img class="an-thumb" :src="assetUrl(row.thumb)" :alt="localItemName(row)" loading="lazy" @error="onImgError" />
+                    <img class="an-thumb" :src="assetUrl(row.thumb)" alt="" loading="lazy" @error="onImgError" />
                     <span>
                       {{ localItemName(row).replace(' Set', '') }}
                       <span v-if="row.url_name === topDealUrl" class="an-badge">{{ t('comparison.row.best') }}</span>
@@ -208,7 +212,7 @@
             @click="onSetNav(row, 'mobile_card')"
           >
             <div class="an-card__head">
-              <img class="an-thumb" :src="assetUrl(row.thumb)" :alt="localItemName(row)" loading="lazy" @error="onImgError" />
+              <img class="an-thumb" :src="assetUrl(row.thumb)" alt="" loading="lazy" @error="onImgError" />
               <div class="an-card__title">
                 <div class="an-card__name">
                   {{ localItemName(row).replace(' Set', '') }}
@@ -437,9 +441,7 @@ const topDealUrl = computed<string>(() => {
 })
 const stats = computed(() => comparisonStats(sets.value))
 
-watch(filtered, () => {
-  page.value = 1
-})
+usePageReset(filtered, page, pageCount)
 
 // --- Analytics -------------------------------------------------------------
 // Both free-text fields re-filter on every keystroke, so they are reported only

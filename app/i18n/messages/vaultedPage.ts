@@ -59,7 +59,7 @@ export default {
         marketValue: 'Market value',
       },
       disclaimer:
-        "Vault status comes from Warframe Market. Prices are today's orders — not a guarantee of future value. Low-volume items can swing hard.",
+        "Vault status comes from the game's relic drop tables. Prices are today's orders — not a guarantee of future value. Low-volume items can swing hard.",
     },
   },
   es: {
@@ -117,7 +117,7 @@ export default {
         marketValue: 'Valor de mercado',
       },
       disclaimer:
-        'El estado de vedado proviene de Warframe Market. Los precios son las órdenes de hoy — no una garantía de valor futuro. Los objetos de bajo volumen pueden variar mucho.',
+        'El estado de vedado sale de las tablas de botín de reliquias del juego. Los precios son las órdenes de hoy — no una garantía de valor futuro. Los objetos de bajo volumen pueden variar mucho.',
     },
   },
   pt: {
@@ -175,7 +175,7 @@ export default {
         marketValue: 'Valor de mercado',
       },
       disclaimer:
-        'O status de vedado vem do Warframe Market. Os preços são as ordens de hoje — não uma garantia de valor futuro. Itens de baixo volume podem variar bastante.',
+        'O status de vedado vem das tabelas de drop de relíquias do jogo. Os preços são as ordens de hoje — não uma garantia de valor futuro. Itens de baixo volume podem variar bastante.',
     },
   },
   de: {
@@ -233,7 +233,7 @@ export default {
         marketValue: 'Marktwert',
       },
       disclaimer:
-        'Der Archiv-Status stammt von Warframe Market. Die Preise sind die heutigen Aufträge — keine Garantie für zukünftigen Wert. Gegenstände mit geringem Volumen können stark schwanken.',
+        'Der Archiv-Status stammt aus den Relikt-Droptabellen des Spiels. Die Preise sind die heutigen Aufträge — keine Garantie für zukünftigen Wert. Gegenstände mit geringem Volumen können stark schwanken.',
     },
   },
   fr: {
@@ -291,7 +291,7 @@ export default {
         marketValue: 'Valeur marchande',
       },
       disclaimer:
-        "Le statut d'archivé provient de Warframe Market. Les prix sont les ordres du jour — sans garantie de valeur future. Les objets à faible volume peuvent fortement varier.",
+        "Le statut d'archivé provient des tables de butin des reliques du jeu. Les prix sont les ordres du jour — sans garantie de valeur future. Les objets à faible volume peuvent fortement varier.",
     },
   },
   ru: {
@@ -349,7 +349,7 @@ export default {
         marketValue: 'Рыночная стоимость',
       },
       disclaimer:
-        'Статус архива берётся из Warframe Market. Цены — это сегодняшние ордера, а не гарантия будущей стоимости. Предметы с низким объёмом могут сильно колебаться.',
+        'Статус архива берётся из таблиц выпадения реликвий в игре. Цены — это сегодняшние ордера, а не гарантия будущей стоимости. Предметы с низким объёмом могут сильно колебаться.',
     },
   },
   ko: {
@@ -407,7 +407,7 @@ export default {
         marketValue: '시장 가치',
       },
       disclaimer:
-        '볼트 상태는 Warframe Market에서 가져옵니다. 가격은 오늘의 주문이며 — 미래 가치를 보장하지 않습니다. 거래량이 적은 아이템은 크게 변동할 수 있습니다.',
+        '볼트 상태는 게임의 성유물 드롭 테이블을 기준으로 합니다. 가격은 오늘의 주문이며 — 미래 가치를 보장하지 않습니다. 거래량이 적은 아이템은 크게 변동할 수 있습니다.',
     },
   },
   ja: {
@@ -465,7 +465,7 @@ export default {
         marketValue: '市場価値',
       },
       disclaimer:
-        '封印ステータスは Warframe Market から取得しています。価格は本日の注文であり — 将来の価値を保証するものではありません。取引量の少ないアイテムは大きく変動することがあります。',
+        '封印ステータスはゲームのレリックドロップテーブルに基づいています。価格は本日の注文であり — 将来の価値を保証するものではありません。取引量の少ないアイテムは大きく変動することがあります。',
     },
   },
   'zh-hans': {
@@ -523,7 +523,7 @@ export default {
         marketValue: '市场价值',
       },
       disclaimer:
-        '绝版状态来自 Warframe Market。价格为今日订单 — 并非未来价值的保证。低交易量的物品可能大幅波动。',
+        '绝版状态来自游戏的遗物掉落表。价格为今日订单 — 并非未来价值的保证。低交易量的物品可能大幅波动。',
     },
   },
   'zh-hant': {
@@ -581,7 +581,7 @@ export default {
         marketValue: '市場價值',
       },
       disclaimer:
-        '絕版狀態來自 Warframe Market。價格為今日訂單 — 並非未來價值的保證。低交易量的物品可能大幅波動。',
+        '絕版狀態來自遊戲的遺物掉落表。價格為今日訂單 — 並非未來價值的保證。低交易量的物品可能大幅波動。',
     },
   },
   pl: {
@@ -639,7 +639,7 @@ export default {
         marketValue: 'Wartość rynkowa',
       },
       disclaimer:
-        'Status archiwum pochodzi z Warframe Market. Ceny to dzisiejsze zlecenia — nie gwarancja przyszłej wartości. Przedmioty o niskim wolumenie mogą mocno się wahać.',
+        'Status archiwum pochodzi z tabel dropu reliktów w grze. Ceny to dzisiejsze zlecenia — nie gwarancja przyszłej wartości. Przedmioty o niskim wolumenie mogą mocno się wahać.',
     },
   },
   it: {
@@ -697,7 +697,7 @@ export default {
         marketValue: 'Valore di mercato',
       },
       disclaimer:
-        'Lo stato di archiviato proviene da Warframe Market. I prezzi sono gli ordini di oggi — non una garanzia di valore futuro. Gli oggetti a basso volume possono oscillare molto.',
+        'Lo stato di archiviato proviene dalle tabelle di drop delle reliquie del gioco. I prezzi sono gli ordini di oggi — non una garanzia di valore futuro. Gli oggetti a basso volume possono oscillare molto.',
     },
   },
   uk: {
@@ -755,7 +755,7 @@ export default {
         marketValue: 'Ринкова вартість',
       },
       disclaimer:
-        'Статус архіву надходить із Warframe Market. Ціни — це сьогоднішні замовлення, а не гарантія майбутньої вартості. Предмети з низьким обсягом можуть сильно коливатися.',
+        'Статус архіву береться з таблиць випадіння реліквій у грі. Ціни — це сьогоднішні замовлення, а не гарантія майбутньої вартості. Предмети з низьким обсягом можуть сильно коливатися.',
     },
   },
 }

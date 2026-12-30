@@ -5,8 +5,8 @@ import { runInNewContext } from 'node:vm'
 import { ofetch } from 'ofetch'
 import ts from 'typescript'
 import { parse } from '@vue/compiler-sfc'
-import { computed, reactive, ref, watch } from 'vue'
-import { packCatalogue, unpackCatalogue, routeNeedsCatalogue, routeNeedsItemNames } from '../app/utils/catalogue.ts'
+import { computed, reactive, shallowRef, ref, watch } from 'vue'
+import { catalogueAddress, packCatalogue, unpackCatalogue, routeNeedsCatalogue, routeNeedsItemNames } from '../app/utils/catalogue.ts'
 import { fetchMarketData } from '../app/utils/market-fetch.ts'
 
 afterEach(() => { delete globalThis.window; delete globalThis.$fetch })
@@ -77,12 +77,12 @@ test('explicit stronger caller cache policies remain intact', async () => {
 
 async function loadAsyncDataHandler(relativePath, key) {
   const source = await readFile(new URL(relativePath, import.meta.url), 'utf8')
-  const script = parse(source).descriptor.scriptSetup.content
+  const script = relativePath.endsWith('.vue') ? parse(source).descriptor.scriptSetup.content : source
   const file = ts.createSourceFile(relativePath, script, ts.ScriptTarget.Latest, true)
   let handler
   const visit = (node) => {
     if (ts.isCallExpression(node) && node.expression.getText(file) === 'useAsyncData'
-      && ts.isStringLiteral(node.arguments[0]) && node.arguments[0].text === key) handler = node.arguments[1]
+      && (node.arguments[0].text === key)) handler = node.arguments[1]
     ts.forEachChild(node, visit)
   }
   visit(file)
@@ -95,7 +95,7 @@ async function loadAsyncDataHandler(relativePath, key) {
     base: 'https://warframe.digitalshopuy.com',
     catalogueUrl: 'https://warframe.digitalshopuy.com/?schema=rank-prices-v1',
     needsCatalogue: true, CATALOGUE_FETCH: { retry: 2, retryDelay: 400, timeout: 25000 },
-    packCatalogue: (rows) => rows,
+    packCatalogue: (rows) => rows, packAnalytics: (rows) => rows, fields: [], keep: undefined,
   }
   runInNewContext(compiled, context)
   return context.exports.load
@@ -106,11 +106,8 @@ test('actual catalogue bootstrap and every analytics page loader pass revalidati
   const requests = useFetchAdapter(() => [{ price: 24 }])
   const pages = [
     ['../app/app.vue', 'app-items'],
-    ['../app/pages/movers.vue', 'movers-analytics'],
-    ['../app/pages/timing.vue', 'timing-analytics'],
-    ['../app/pages/volatility.vue', 'market-analytics-volatility'],
-    ['../app/pages/vault-spikes.vue', 'vault-spikes-market-analytics'],
-    ['../app/pages/vaulted-worth.vue', 'vaulted-worth-analytics'],
+    // The loader of /movers, /timing, /volatility, /vault-spikes and /vaulted-worth: each names its own `key`.
+    ['../app/composables/useMarketAnalytics.ts', 'key'],
     ['../app/pages/portfolio.vue', 'portfolio-market-analytics'],
     ['../app/pages/vault.vue', 'vault-market-analytics'],
   ]
@@ -144,7 +141,9 @@ async function mountCatalogue(name, initial = []) {
   const compiled = ts.transpileModule(script, {
     compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS },
   }).outputText
-  const route = reactive({ name })
+  // As in Nuxt: every field reads one ref, replaced on each move.
+  const current = shallowRef({ name, params: {}, query: {} })
+  const route = Object.defineProperties({}, Object.fromEntries(['name', 'params', 'query'].map(key => [key, { get: () => current.value[key] }])))
   const store = reactive({ allItems: [], requested: false, setItems(rows) { this.allItems = rows } })
   const pending = []
   const actions = []
@@ -157,7 +156,7 @@ async function mountCatalogue(name, initial = []) {
     addEventListener: (event, fn) => { events[event] = fn },
   }
   await runInNewContext(`(async () => { ${compiled} })()`, {
-    exports: {}, computed, watch, document, routeNeedsCatalogue, routeNeedsItemNames, unpackCatalogue, packCatalogue,
+    exports: {}, computed, watch, document, routeNeedsCatalogue, routeNeedsItemNames, unpackCatalogue, packCatalogue, catalogueAddress,
     require: (id) => {
       assert.equal(id, '~/utils/market-fetch')
       return { fetchMarketData: () => new Promise(resolve => pending.push(resolve)) }
@@ -168,20 +167,21 @@ async function mountCatalogue(name, initial = []) {
     useTranslationsStore: () => ({ ensureScope: (...args) => scopes.push(args) }),
     useAsyncData: () => ({ data: ref(packCatalogue(initial)) }),
     Date: class extends Date { static now() { return now } },
+    useMarketClock: () => { events.clock = true },
     setInterval: fn => { events.poll = fn }, onMounted: fn => fn(), onBeforeUnmount: () => {},
   })
   return {
     pending, store, actions, scopes, events, document,
     advance(ms) { now += ms },
-    async navigate(next) { route.name = next; await new Promise(setImmediate) },
+    async navigate(next, params = {}, query = {}) { current.value = { name: next, params, query }; await new Promise(setImmediate) },
     async answer(rows) { pending.shift()(rows); await new Promise(setImmediate) },
   }
 }
 
 test('reading a guide or tool never polls the market, and returning to prices refreshes once', async () => {
   const f = await mountCatalogue('guides-forma___es')
-  for (const route of ['guides___es', 'faq___es', 'creators___es', 'circuit___es', 'tools-slug___es']) {
-    await f.navigate(route)
+  for (const page of ['guides___es', 'faq___es', 'creators___es', 'circuit___es', 'tools-slug___es']) {
+    await f.navigate(page)
     f.advance(120_000)
     f.events.poll()
     f.events.visibilitychange()
@@ -214,9 +214,48 @@ test('reading a guide or tool never polls the market, and returning to prices re
   await f.answer([])
 })
 
+test('without prices, the notice stays still during the poll and starts over on another page', async () => {
+  const f = await mountCatalogue('index___es')
+  await f.answer([])
+  assert.equal(f.store.failed, true)
+  f.advance(120_000)
+  f.events.poll()
+  assert.deepEqual([f.pending.length, f.store.failed], [1, true])
+  await f.answer([])
+  await f.navigate('live___es')
+  assert.deepEqual([f.pending.length, f.store.failed], [1, false])
+  await f.answer([{ item_name: 'Example' }])
+  assert.equal(f.store.failed, false)
+})
+
+test('a filter written in the address is not a move: an outage is not asked about again', async () => {
+  const f = await mountCatalogue('endo___es')
+  await f.answer([])
+  for (const q of ['a', 'ab', 'abc']) await f.navigate('endo___es', {}, { q })
+  assert.deepEqual([f.pending.length, f.store.failed], [0, true])
+})
+
+test('the clock of "updated X ago" runs on every page', async () => {
+  assert.equal((await mountCatalogue('set-set___es')).events.clock, true)
+})
+
+test('the freshness notice is only where the catalogue is kept fresh', async () => {
+  const { template } = parse(await readFile(new URL('../app/app.vue', import.meta.url), 'utf8')).descriptor
+  assert.match(template.content, /<MarketFreshnessNotice v-if="currentNeedsCatalogue" \/>/)
+})
+
+test('leaving the page of a set for the list of sets, which has the same route name, brings the catalogue', async () => {
+  const f = await mountCatalogue('faq___es')
+  await f.navigate('set-set___es', { set: 'ash_prime_set' })
+  assert.deepEqual([f.pending.length, f.scopes], [0, [['items', 'es']]])
+  await f.navigate('set-set___es')
+  assert.equal(f.pending.length, 1)
+  await f.answer([{ item_name: 'Example' }])
+})
+
 test('mission pages ship item names without the catalogue, and fetch prices only when a dialog asks', async () => {
   for (const [name, catalogue, names] of [
-    ['mission-slug___pl', false, true], ['circuit___pl', false, false], ['relic-relic___pl', true, true], [undefined, true, true],
+    ['mission-slug___pl', false, true], ['circuit___pl', false, false], ['account___pl', false, false], ['terms___en', false, false], ['portfolio___pl', true, true], ['relic-relic___pl', true, true], [undefined, true, true],
   ]) {
     assert.equal(routeNeedsCatalogue(name), catalogue, String(name))
     assert.equal(routeNeedsItemNames(name), names, String(name))

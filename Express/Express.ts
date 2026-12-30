@@ -54,8 +54,9 @@ class Express {
 
     this.app.use(
       bodyParser.json({
-        limit: "50mb",
-        // PayPal and Discord sign the bytes they send: keep them as they came.
+        // The largest honest body is a question with three pictures (2.5 MB). It is read before the rate limit counts.
+        limit: "10mb",
+        // PayPal and Discord sign the bytes they send: keep them as they came (postWebhook).
         verify: (req: any, _res, buffer) => {
           if (/^\/(?:payments|discord)\//.test(req.url ?? "")) req.rawBody = buffer.toString("utf8");
         },
@@ -63,6 +64,13 @@ class Express {
     );
     this.app.set("trust proxy", true);
     this.app.use(bodyParser.urlencoded({ extended: false }));
+    // Express answers an error nobody handled with its stack, server paths included, unless this says production.
+    this.app.set("env", "production");
+    // A body that cannot be read (broken JSON, too large) is the caller's mistake, answered in the API's own format.
+    this.app.use((error: any, _req: Request, res: Response, next: NextFunction) => {
+      if (!error?.type || !(error.status >= 400 && error.status < 500)) return next(error);
+      res.status(error.status).json({ error: { code: "invalid_body", message: "The request body could not be read." } });
+    });
     // Built-in throttling to prevent API abuse (README "API Optimization").
     // Direct local reads serve every SSR visitor and the cache warmer; they
     // must not consume a shared public-IP quota. Proxied traffic still counts,
@@ -131,6 +139,19 @@ class Express {
       "Cache-Control",
       `public, max-age=${browserMaxAge}, s-maxage=${ttlSeconds}, stale-while-revalidate=${swr}, stale-if-error=86400`
     );
+  }
+
+  /**
+   * The answer of a cached route, for code that needs a part of it: one row of a board, one node of the map. Same
+   * copy and same key as the route, so the work is done once for everybody and the part always matches the whole.
+   *
+   * A route turns a failed build into `{ error }`. A reader that joins that build must fail too: taken as a board
+   * without rows, it would say "there is no such mission" about a real one.
+   */
+  public async readShared<T>(requestUrl: string, build: () => Promise<T>): Promise<T> {
+    const value: any = await cache.getOrSet(`${this.baseUrl}${requestUrl}`, DEFAULT_CACHE_TTL_SECONDS * 1000, build);
+    if (value?.error) throw new Error(String(value.error));
+    return value;
   }
 
   /**

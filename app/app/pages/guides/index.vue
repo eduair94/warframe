@@ -214,13 +214,15 @@ onMounted(() => finishLoading())
 .gh-section__title { font-family: var(--font-display); font-size: 1.35rem; color: var(--gold-ink); margin: 0; }
 .gh-section__blurb { color: var(--ink-dim); font-size: 0.9rem; margin: 2px 0 0; }
 
-.gh-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; }
+/* Flex, not grid: the cards of a last row that is not full share its width. */
+.gh-grid { display: flex; flex-wrap: wrap; gap: 14px; }
+.gh-grid > * { flex: 1 1 min(100%, 300px); }
 .gh-card { display: flex; flex-direction: column; gap: 8px; padding: 16px; text-decoration: none; transition: border-color 0.15s ease, transform 0.15s ease; }
 .gh-card:hover { transform: translateY(-2px); }
 .gh-card__top { display: flex; justify-content: space-between; align-items: center; }
 .gh-card__icon { color: var(--orokin) !important; font-size: 28px !important; }
 .gh-card__badge {
-  font-family: var(--font-hud); font-size: 0.6rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+  font-family: var(--font-hud); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
   color: #06201f; background: var(--energy); padding: 2px 8px;
   clip-path: polygon(5px 0, 100% 0, 100% calc(100% - 5px), calc(100% - 5px) 100%, 0 100%, 0 5px);
 }

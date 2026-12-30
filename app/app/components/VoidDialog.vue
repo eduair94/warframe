@@ -43,6 +43,7 @@ withDefaults(defineProps<{
 }>(), { eyebrow: undefined, tone: 'gold', maxWidth: 460 })
 const emit = defineEmits<{ submit: [] }>()
 const open = defineModel<boolean>({ default: false })
+useReturnFocus(open)
 </script>
 
 <style scoped>
@@ -90,7 +91,7 @@ const open = defineModel<boolean>({ default: false })
   font-family: 'Rajdhani', sans-serif;
   text-transform: uppercase;
   letter-spacing: 0.2em;
-  font-size: 0.64rem;
+  font-size: 0.75rem;
   color: var(--vd-eyebrow);
 }
 .vd__title {

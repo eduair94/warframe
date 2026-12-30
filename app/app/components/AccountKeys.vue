@@ -141,7 +141,7 @@ onMounted(load)
 }
 .ak-key__text span,
 .ak-key__sub {
-  color: #868ca6;
+  color: var(--ink-dim);
   font-size: 0.86rem;
 }
 .ak-key .ac-btn {

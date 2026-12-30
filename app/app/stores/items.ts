@@ -16,6 +16,8 @@ interface ItemsState {
   fortex: Record<string, any>
   /** Raised by requestCatalogue(); app.vue owns the fetch and lowers it once settled. */
   requested: boolean
+  /** The last try to bring the catalogue failed and there is nothing to show. */
+  failed: boolean
 }
 
 export const useItemsStore = defineStore('items', {
@@ -24,6 +26,7 @@ export const useItemsStore = defineStore('items', {
     locations: [], // dead: never filled anywhere in the app (parity only)
     fortex: {},     // dead: never filled anywhere in the app (parity only)
     requested: false,
+    failed: false,
   }),
   getters: {
     // old snake_case getter names -> camelCase (see SHARED CODE CONVENTIONS)
@@ -63,6 +66,7 @@ export const useItemsStore = defineStore('items', {
     // computed downstream still updates on refresh.
     setItems(payload: WarframeItem[]) {
       this.items = markRaw(payload)
+      this.failed = false
     },
     /**
      * Ask for live prices on a route that ships without the catalogue (see

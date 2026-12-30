@@ -53,17 +53,17 @@
 
         <section class="an-filters">
           <div class="an-filters__row">
-            <v-text-field v-model="search" density="compact" hide-details clearable prepend-inner-icon="mdi-magnify" :label="t('volatility.filters.search')" class="an-search"></v-text-field>
+            <v-text-field v-model="search" density="compact" hide-details clearable prepend-inner-icon="mdi-magnify" :label="t('volatility.filters.search')" placeholder="Ash Prime Set" persistent-placeholder class="an-search"></v-text-field>
             <div class="an-refine">
               <div class="an-refine__lbl">{{ t('volatility.filters.board') }}</div>
               <v-btn-toggle v-model="mode" mandatory density="compact">
-                <v-btn value="volatile" size="small">{{ t('volatility.filters.boardVolatile') }}</v-btn>
-                <v-btn value="stable" size="small">{{ t('volatility.filters.boardStable') }}</v-btn>
+                <v-btn value="volatile" :aria-pressed="mode === 'volatile'" size="small">{{ t('volatility.filters.boardVolatile') }}</v-btn>
+                <v-btn value="stable" :aria-pressed="mode === 'stable'" size="small">{{ t('volatility.filters.boardStable') }}</v-btn>
               </v-btn-toggle>
             </div>
           </div>
-          <v-chip-group v-model="category" mandatory column class="an-cats">
-            <v-chip v-for="c in categoryOptions" :key="c" :value="c" size="small" active-class="an-chip--on">{{ t('volatility.categories.' + c) }}</v-chip>
+          <v-chip-group v-model="category" mandatory column class="an-cats" selected-class="an-chip--on">
+            <v-chip v-for="c in categoryOptions" :key="c" :value="c" role="button" :aria-pressed="category === c" size="small">{{ t('volatility.categories.' + c) }}</v-chip>
           </v-chip-group>
           <div class="an-count">{{ t('volatility.filters.count', { n: filtered.length }, filtered.length) }}</div>
         </section>
@@ -91,7 +91,7 @@
               <tr v-for="(row, i) in paged" :key="row.url_name" :class="{ 'is-top': row.url_name === topDealUrl }">
                 <td class="col-name">
                   <a class="an-name" :href="mkt(row.url_name)" target="_blank" rel="noopener" @click="onMarketOpen(row, 'row', rank(i))">
-                    <img class="an-thumb" :src="assetUrl(row.thumb)" :alt="localItemName(row)" loading="lazy" @error="onImgError" />
+                    <img class="an-thumb" :src="assetUrl(row.thumb)" alt="" loading="lazy" @error="onImgError" />
                     <span>
                       {{ localItemName(row) }}
                       <span v-if="row.vaulted" class="an-badge">{{ t('volatility.row.vaulted') }}</span>
@@ -117,7 +117,7 @@
         <div v-else class="an-cards">
           <a v-for="(row, i) in paged" :key="row.url_name" class="an-card" :class="{ 'is-top': row.url_name === topDealUrl }" :href="mkt(row.url_name)" target="_blank" rel="noopener" @click="onMarketOpen(row, 'mobile_card', rank(i))">
             <div class="an-card__head">
-              <img class="an-thumb" :src="assetUrl(row.thumb)" :alt="localItemName(row)" loading="lazy" @error="onImgError" />
+              <img class="an-thumb" :src="assetUrl(row.thumb)" alt="" loading="lazy" @error="onImgError" />
               <div class="an-card__title">
                 <div class="an-card__name">{{ localItemName(row) }}<span v-if="row.vaulted" class="an-badge">{{ t('volatility.row.vaulted') }}</span></div>
                 <small class="an-sub">{{ t('volatility.card.priceTracked', { price: fmtPlat(priceOf(row)), days: row.dataDays }) }}</small>
@@ -152,24 +152,19 @@
 </template>
 
 <script setup lang="ts">
-import { fetchMarketData } from '~/utils/market-fetch'
+import { isTraded, tradedFirst } from '~/utils/traded'
+import { sparkSvg } from '~/utils/spark'
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useDisplay } from 'vuetify'
 
 const { t } = useI18n()
 const localePath = useLocalePath()
 const { localItemName } = useLocalizedName()
-const base = useApiBase()
 
-// SSR fetch — preserve old try/catch -> loadError intent
-const { data, error } = await useAsyncData('market-analytics-volatility', () =>
-  fetchMarketData<any>(`${base}/market_analytics`),
-)
-const loadError = computed(() => !!error.value)
-
-// map old asyncData return fields onto refs with the SAME defaults
-const items = computed<any[]>(() => (data.value && data.value.items) || [])
-const meta = computed<any>(() => (data.value && data.value.meta) || { count: 0, maxHistoryDays: 0 })
+const { items, meta, loadError } = await useMarketAnalytics('market-analytics-volatility', [
+  'url_name', 'item_name', 'thumb', 'tags', 'vaulted', 'sell', 'avg_price', 'spark',
+  'volume', 'dataDays', 'change7d', 'volatility', 'trend'
+])
 
 const { mobile } = useDisplay()
 
@@ -225,26 +220,6 @@ function trendArrow(t: string): string {
 function trendClass(t: string): string {
   return t === 'up' ? 'up' : t === 'down' ? 'down' : 'flat'
 }
-function sparkSvg(spark: number[], change: number): string {
-  const pts = (spark || []).filter((n) => typeof n === 'number')
-  if (pts.length < 2) return ''
-  const w = 88
-  const h = 24
-  const pad = 2
-  const min = Math.min(...pts)
-  const max = Math.max(...pts)
-  const range = max - min || 1
-  const step = (w - pad * 2) / (pts.length - 1)
-  const coords = pts
-    .map((v, i) => {
-      const x = pad + i * step
-      const y = pad + (h - pad * 2) * (1 - (v - min) / range)
-      return `${x.toFixed(1)},${y.toFixed(1)}`
-    })
-    .join(' ')
-  const color = change > 0 ? '#4caf7d' : change < 0 ? '#e57373' : '#9aa0b4'
-  return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" fill="none" xmlns="http://www.w3.org/2000/svg"><polyline points="${coords}" stroke="${color}" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg>`
-}
 function fmtPlat(n: number): string {
   return Math.round(Number(n) || 0).toLocaleString('en-US')
 }
@@ -268,8 +243,8 @@ const filtered = computed<any[]>(() => {
     if (mode.value === 'stable' && (r.dataDays || 0) < 7) return false
     return true
   })
-  if (mode.value === 'stable') list = list.slice().sort((a, b) => a.volatility - b.volatility)
-  else list = list.slice().sort((a, b) => b.volatility - a.volatility)
+  if (mode.value === 'stable') list = list.slice().sort(tradedFirst((a, b) => a.volatility - b.volatility))
+  else list = list.slice().sort(tradedFirst((a, b) => b.volatility - a.volatility))
   return list
 })
 
@@ -293,7 +268,7 @@ const paged = computed<any[]>(() => {
 const topDeal = computed<any>(() => {
   let best: any = null
   for (const r of items.value) {
-    if (r.volatility === null || r.volatility === undefined) continue
+    if (r.volatility === null || r.volatility === undefined || !isTraded(r)) continue
     if (!best || r.volatility > best.volatility) best = r
   }
   return best
@@ -306,8 +281,9 @@ const emptyMessage = computed(() => {
 })
 const stats = computed<any>(() => {
   const scored = items.value.filter((r) => r.volatility !== null && r.volatility !== undefined)
-  const stableVols = scored.filter((r) => (r.dataDays || 0) >= 7).map((r) => r.volatility)
-  const vols = scored.map((r) => r.volatility)
+  const traded = scored.filter(isTraded)
+  const stableVols = traded.filter((r) => (r.dataDays || 0) >= 7).map((r) => r.volatility)
+  const vols = traded.map((r) => r.volatility)
   return {
     scored: scored.length,
     mostVolatile: vols.length ? Math.max(...vols) : 0,
@@ -315,9 +291,7 @@ const stats = computed<any>(() => {
   }
 })
 
-watch(filtered, () => {
-  page.value = 1
-})
+usePageReset(filtered, page, pageCount)
 
 // --- Analytics -------------------------------------------------------------
 // This board is read-only, so the only questions worth answering are how people
@@ -375,36 +349,12 @@ onMounted(() => {
 </script>
 
 <style scoped>
-.an-refine {
-  flex: 0 0 auto;
-}
-.an-refine__lbl {
-  font-size: 0.72rem;
-  color: #9aa0b4;
-  margin-bottom: 4px;
-}
-.an-refine :deep(.v-btn-toggle) {
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 8px;
-  overflow: hidden;
-}
-.an-refine :deep(.v-btn-toggle .v-btn) {
-  text-transform: none;
-  letter-spacing: 0;
-  font-weight: 600;
-  color: #b6bcd0 !important;
-  background: transparent !important;
-}
-.an-refine :deep(.v-btn-toggle .v-btn.v-btn--active) {
-  background: rgba(212, 175, 90, 0.9) !important;
-  color: #17131f !important;
-}
 .an-stat__num.is-bad {
   color: #e57373;
 }
 .pill--bad {
   background: rgba(229, 115, 115, 0.14);
-  color: #e57373;
+  color: #f3a3a3;
   border-color: rgba(229, 115, 115, 0.45);
 }
 .an-spark {

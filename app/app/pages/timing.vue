@@ -53,18 +53,18 @@
 
         <section class="an-filters">
           <div class="an-filters__row">
-            <v-text-field v-model="search" density="compact" hide-details clearable prepend-inner-icon="mdi-magnify" :label="t('timing.filters.search')" class="an-search"></v-text-field>
+            <v-text-field v-model="search" density="compact" hide-details clearable prepend-inner-icon="mdi-magnify" :label="t('timing.filters.search')" placeholder="Ash Prime Set" persistent-placeholder class="an-search"></v-text-field>
             <div class="an-refine">
               <div class="an-refine__lbl">{{ t('timing.filters.signal') }}</div>
               <v-btn-toggle v-model="mode" mandatory density="compact">
-                <v-btn value="all" size="small">{{ t('timing.mode.all') }}</v-btn>
-                <v-btn value="buy" size="small">{{ t('timing.mode.buy') }}</v-btn>
-                <v-btn value="sell" size="small">{{ t('timing.mode.sell') }}</v-btn>
+                <v-btn value="all" :aria-pressed="mode === 'all'" size="small">{{ t('timing.mode.all') }}</v-btn>
+                <v-btn value="buy" :aria-pressed="mode === 'buy'" size="small">{{ t('timing.mode.buy') }}</v-btn>
+                <v-btn value="sell" :aria-pressed="mode === 'sell'" size="small">{{ t('timing.mode.sell') }}</v-btn>
               </v-btn-toggle>
             </div>
           </div>
           <v-chip-group v-model="category" mandatory column selected-class="an-chip--on" class="an-cats">
-            <v-chip v-for="c in categoryOptions" :key="c" :value="c" size="small">{{ t('timing.categories.' + c) }}</v-chip>
+            <v-chip v-for="c in categoryOptions" :key="c" :value="c" role="button" :aria-pressed="category === c" size="small">{{ t('timing.categories.' + c) }}</v-chip>
           </v-chip-group>
           <div class="an-count">{{ t('timing.filters.count', { n: filtered.length }, filtered.length) }}</div>
         </section>
@@ -93,7 +93,7 @@
               <tr v-for="(row, i) in paged" :key="row.url_name" :class="{ 'is-top': row.url_name === topDealUrl }">
                 <td class="col-name">
                   <a class="an-name" :href="mkt(row.url_name)" target="_blank" rel="noopener" @click="onMarketOpen(row, 'row', rank(i))">
-                    <img class="an-thumb" :src="assetUrl(row.thumb)" :alt="localItemName(row)" loading="lazy" @error="onImgError" />
+                    <img class="an-thumb" :src="assetUrl(row.thumb)" alt="" loading="lazy" @error="onImgError" />
                     <span>
                       {{ localItemName(row) }}
                       <span v-if="row.vaulted" class="an-badge">{{ t('timing.row.vaulted') }}</span>
@@ -103,7 +103,7 @@
                 </td>
                 <td class="an-num an-strong">{{ fmtPlat(priceOf(row)) }}p</td>
                 <td class="an-num an-strong" :class="vsLowClass(row)">+{{ row.pctFromAtl.toFixed(0) }}%</td>
-                <td class="an-num" :class="vsHighClass(row)">{{ row.pctFromAth.toFixed(0) }}%</td>
+                <td class="an-num" :class="vsHighClass(row)">{{ row.pctFromAth == null ? '—' : `${row.pctFromAth.toFixed(0)}%` }}</td>
                 <td>
                   <span class="pill" :class="signal(row).cls">
                     {{ t('timing.signal.' + signal(row).key + '.label') }}
@@ -120,7 +120,7 @@
         <div v-else class="an-cards">
           <a v-for="(row, i) in paged" :key="row.url_name" class="an-card" :class="{ 'is-top': row.url_name === topDealUrl }" :href="mkt(row.url_name)" target="_blank" rel="noopener" @click="onMarketOpen(row, 'mobile_card', rank(i))">
             <div class="an-card__head">
-              <img class="an-thumb" :src="assetUrl(row.thumb)" :alt="localItemName(row)" loading="lazy" @error="onImgError" />
+              <img class="an-thumb" :src="assetUrl(row.thumb)" alt="" loading="lazy" @error="onImgError" />
               <div class="an-card__title">
                 <div class="an-card__name">{{ localItemName(row) }}<span v-if="row.vaulted" class="an-badge">{{ t('timing.row.vaulted') }}</span></div>
                 <small class="an-sub">{{ fmtPlat(priceOf(row)) }}p · {{ t('timing.row.history', { days: row.dataDays }) }}</small>
@@ -136,7 +136,7 @@
               <div class="an-block">
                 <div class="an-block__lbl">{{ t('timing.card.priceBands') }}</div>
                 <div class="an-block__row"><span>{{ t('timing.card.vsLow') }}</span><b :class="vsLowClass(row)">+{{ row.pctFromAtl.toFixed(0) }}%</b></div>
-                <div class="an-block__row"><span>{{ t('timing.card.vsHigh') }}</span><b :class="vsHighClass(row)">{{ row.pctFromAth.toFixed(0) }}%</b></div>
+                <div class="an-block__row"><span>{{ t('timing.card.vsHigh') }}</span><b :class="vsHighClass(row)">{{ row.pctFromAth == null ? '—' : `${row.pctFromAth.toFixed(0)}%` }}</b></div>
               </div>
               <div class="an-block">
                 <div class="an-block__lbl">{{ t('timing.card.historyDays', { days: row.dataDays }) }}</div>
@@ -162,19 +162,18 @@
 </template>
 
 <script setup lang="ts">
-import { fetchMarketData } from '~/utils/market-fetch'
+import { isTraded, tradedFirst } from '~/utils/traded'
+import { sparkSvg } from '~/utils/spark'
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useDisplay } from 'vuetify'
 
 const { t } = useI18n()
 const { localItemName } = useLocalizedName()
-const base = useApiBase()
 
-const { data, error } = await useAsyncData('timing-analytics', () => fetchMarketData<any>(`${base}/market_analytics`))
-
-const loadError = computed(() => !!error.value)
-const items = computed<any[]>(() => (data.value && data.value.items) || [])
-const meta = computed<any>(() => (data.value && data.value.meta) || { count: 0, maxHistoryDays: 0 })
+const { items, meta, loadError } = await useMarketAnalytics('timing-analytics', [
+  'url_name', 'item_name', 'thumb', 'tags', 'vaulted', 'sell', 'avg_price', 'spark',
+  'volume', 'dataDays', 'change7d', 'trend', 'atl', 'ath', 'pctFromAtl', 'pctFromAth'
+])
 
 const { mobile } = useDisplay()
 const isMobile = computed(() => mobile.value)
@@ -215,14 +214,14 @@ function categoryOf(tags: string[] = []): string {
   return 'Other'
 }
 function signalable(row: any): boolean {
-  return !!row && row.dataDays >= 7 && row.atl != null && row.ath != null && row.pctFromAtl != null && row.pctFromAth != null
+  return !!row && row.dataDays >= 7 && row.atl != null && row.ath != null && row.pctFromAtl != null
 }
 // Returns a stable internal `key` (buy/sell/hold) used for filtering + counting;
 // the displayed label/note are localized in the template via t('timing.signal.<key>.*').
 function signal(row: any): { key: string; cls: string } {
   if (!signalable(row)) return { key: 'hold', cls: 'pill--even' }
   if (row.pctFromAtl <= 5) return { key: 'buy', cls: 'pill--good' }
-  if (row.pctFromAth >= -5) return { key: 'sell', cls: 'pill--alt' }
+  if (row.pctFromAth != null && row.pctFromAth >= -5) return { key: 'sell', cls: 'pill--alt' }
   return { key: 'hold', cls: 'pill--even' }
 }
 function vsLowClass(row: any): string {
@@ -236,26 +235,6 @@ function trendArrow(t: string): string {
 }
 function trendClass(t: string): string {
   return t === 'up' ? 'up' : t === 'down' ? 'down' : 'flat'
-}
-function sparkSvg(spark: number[], change: number): string {
-  const pts = (spark || []).filter((n) => typeof n === 'number')
-  if (pts.length < 2) return ''
-  const w = 88
-  const h = 24
-  const pad = 2
-  const min = Math.min(...pts)
-  const max = Math.max(...pts)
-  const range = max - min || 1
-  const step = (w - pad * 2) / (pts.length - 1)
-  const coords = pts
-    .map((v, i) => {
-      const x = pad + i * step
-      const y = pad + (h - pad * 2) * (1 - (v - min) / range)
-      return `${x.toFixed(1)},${y.toFixed(1)}`
-    })
-    .join(' ')
-  const color = change > 0 ? '#4caf7d' : change < 0 ? '#e57373' : '#9aa0b4'
-  return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" fill="none" xmlns="http://www.w3.org/2000/svg"><polyline points="${coords}" stroke="${color}" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg>`
 }
 function fmtPlat(n: number): string {
   return Math.round(Number(n) || 0).toLocaleString('en-US')
@@ -278,8 +257,8 @@ const filtered = computed<any[]>(() => {
     if (mode.value === 'sell' && key !== 'sell') return false
     return true
   })
-  if (mode.value === 'sell') list = list.slice().sort((a, b) => b.pctFromAth - a.pctFromAth)
-  else list = list.slice().sort((a, b) => a.pctFromAtl - b.pctFromAtl)
+  if (mode.value === 'sell') list = list.slice().sort(tradedFirst((a, b) => (b.pctFromAth ?? -Infinity) - (a.pctFromAth ?? -Infinity)))
+  else list = list.slice().sort(tradedFirst((a, b) => a.pctFromAtl - b.pctFromAtl))
   return list
 })
 // SSR-only crawlable snapshot for <SeoFallbackTable> (see that component for
@@ -302,7 +281,7 @@ const topDeal = computed<any>(() => {
   let best: any = null
   for (const r of signalItems.value) {
     if (signal(r).key !== 'buy') continue
-    if (!(Number(r.volume) > 0)) continue
+    if (!isTraded(r)) continue
     if (!best || r.pctFromAtl < best.pctFromAtl) best = r
   }
   return best
@@ -321,9 +300,7 @@ const stats = computed<any>(() => {
   return { withSignal: sig.length, buy, sell }
 })
 
-watch(filtered, () => {
-  page.value = 1
-})
+usePageReset(filtered, page, pageCount)
 
 // --- Analytics -------------------------------------------------------------
 // This board is read-only, so the only questions worth answering are how people
@@ -381,30 +358,6 @@ onMounted(() => {
 </script>
 
 <style scoped>
-.an-refine {
-  flex: 0 0 auto;
-}
-.an-refine__lbl {
-  font-size: 0.72rem;
-  color: #9aa0b4;
-  margin-bottom: 4px;
-}
-.an-refine :deep(.v-btn-toggle) {
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 8px;
-  overflow: hidden;
-}
-.an-refine :deep(.v-btn-toggle .v-btn) {
-  text-transform: none;
-  letter-spacing: 0;
-  font-weight: 600;
-  color: #b6bcd0 !important;
-  background: transparent !important;
-}
-.an-refine :deep(.v-btn-toggle .v-btn.v-btn--active) {
-  background: rgba(212, 175, 90, 0.9) !important;
-  color: #17131f !important;
-}
 .an-spark {
   display: inline-flex;
   align-items: center;

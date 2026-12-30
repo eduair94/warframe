@@ -30,7 +30,7 @@
 
       <div class="ct-search">
         <label for="tool-search">{{ t('home.filters.search') }}</label>
-        <input id="tool-search" v-model="search" type="search" :placeholder="t('home.filters.search')" />
+        <input id="tool-search" v-model="search" type="search" placeholder="AlecaFrame" />
         <span role="status" aria-live="polite">{{ resultCount }} {{ t('communityTools.stats.tools') }}</span>
       </div>
       <nav class="ct-category-nav" :aria-label="t('communityTools.hero.title')">
@@ -184,7 +184,7 @@ onMounted(() => finishLoading())
 .ct-category-nav { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 30px 20px; }
 .ct-category-nav a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 8px 12px; border: 1px solid var(--orokin-line); border-radius: 4px; color: var(--gold-ink); text-decoration: none; }
 .ct-category-nav a:hover { background: rgba(200, 168, 92, 0.12); }
-.ct-section { scroll-margin-top: 100px; }
+.ct-section { scroll-margin-top: 28px; }
 @media (max-width: 600px) { .ct-search, .ct-category-nav { padding-left: 16px; padding-right: 16px; } }
 .ct-section { padding: 8px 30px 24px; border-top: 1px solid rgba(255, 255, 255, 0.05); }
 .ct-section__title { font-family: var(--font-display); font-size: 1.3rem; color: var(--gold-ink); margin: 22px 0 14px; }
@@ -202,18 +202,11 @@ onMounted(() => finishLoading())
 .ct-guide-cta { display: inline-block; margin-top: 16px; font-family: var(--font-hud); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; font-size: 0.84rem; color: var(--gold-ink); text-decoration: none; padding: 9px 18px; border: 1px solid var(--orokin-line); clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px); }
 .ct-guide-cta:hover { background: rgba(200, 168, 92, 0.12); }
 .ct-plats { display: flex; flex-wrap: wrap; gap: 4px; justify-content: flex-end; }
-.ct-plat.an-chip { font-size: 0.62rem !important; padding: 1px 7px !important; }
+.ct-plat.an-chip { font-size: 0.75rem !important; padding: 1px 7px !important; }
 .ct-card__desc { color: #cdd2e4; font-size: 0.88rem; line-height: 1.5; margin: 0; flex: 1; }
-.ct-warn { font-size: 0.78rem; line-height: 1.4; padding: 7px 10px; clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px); }
-.ct-warn--rmt { background: rgba(217, 138, 138, 0.14); border: 1px solid rgba(217, 138, 138, 0.5); color: #f0d2d2; }
-.ct-warn--partial { background: rgba(200, 168, 92, 0.1); border: 1px solid var(--orokin-line); color: #ece4d0; }
-.ct-meta { display: flex; flex-wrap: wrap; gap: 4px 12px; font-family: var(--font-hud); font-size: 0.74rem; color: var(--ink-dim); }
+.ct-meta { display: flex; flex-wrap: wrap; gap: 4px 12px; font-family: var(--font-hud); font-size: 0.75rem; color: var(--ink-dim); }
 .ct-meta__i.is-alt { color: var(--energy); }
 .ct-meta__i.is-stale { color: var(--rose); }
 .ct-actions { display: flex; gap: 8px; margin-top: 4px; }
-.ct-visit { flex: 1; text-align: center; font-family: var(--font-hud); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; font-size: 0.82rem; color: #17130a; background: var(--orokin); text-decoration: none; padding: 9px 14px; clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px); }
-.ct-visit:hover { background: var(--gold-ink); }
-.ct-sub { font-family: var(--font-hud); font-size: 0.82rem; color: var(--gold-ink); text-decoration: none; padding: 9px 12px; border: 1px solid var(--orokin-line); }
-.ct-sub:hover { background: rgba(200, 168, 92, 0.12); }
 @media (max-width: 600px) { .ct-section { padding-left: 16px; padding-right: 16px; } .ct-grid { grid-template-columns: 1fr; } }
 </style>

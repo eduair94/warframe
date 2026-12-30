@@ -11,6 +11,7 @@
           <p class="an-lede">{{ t('screener.hero.lede') }}</p>
         </div>
         <client-only>
+          <template #fallback><div class="an-hero__hold" aria-hidden="true"></div></template>
           <div v-if="topDeal" class="an-hero__deal">
             <div class="an-hero__deal-label">{{ t('screener.hero.dealLabel') }}</div>
             <div class="an-hero__deal-plat">{{ fmtPct(topDeal.discount) }}<span>{{ t('screener.hero.off') }}</span></div>
@@ -19,6 +20,7 @@
             </a>
             <div class="an-hero__deal-sub">{{ t('screener.hero.dealSub', { sell: fmtPlat(topDeal.market.sell), avg: fmtPlat(topDeal.market.avg_price) }) }}</div>
           </div>
+          <div v-else-if="!store.allItems.length" class="an-hero__hold" aria-hidden="true"></div>
         </client-only>
       </header>
 
@@ -53,12 +55,12 @@
 
         <section class="an-filters">
           <div class="an-filters__row">
-            <v-text-field v-model="search" density="compact" hide-details clearable prepend-inner-icon="mdi-magnify" :label="t('screener.filters.search')" class="an-search"></v-text-field>
-            <v-text-field v-model.number="minVolume" density="compact" hide-details type="number" min="0" :label="t('screener.filters.minVolume')" class="an-field"></v-text-field>
+            <v-text-field v-model="search" density="compact" hide-details clearable prepend-inner-icon="mdi-magnify" :label="t('screener.filters.search')" placeholder="Ash Prime Set" persistent-placeholder class="an-search"></v-text-field>
+            <v-text-field v-model.number="minVolume" density="compact" hide-details type="number" min="0" :label="t('screener.filters.minVolume')" placeholder="10" persistent-placeholder class="an-field"></v-text-field>
             <v-select v-model="sortKey" :items="sortOptions" density="compact" hide-details :label="t('screener.filters.sortBy')" class="an-field" style="flex: 0 1 240px" @update:model-value="onSortChange"></v-select>
           </div>
           <v-chip-group v-model="category" mandatory column selected-class="an-chip--on" class="an-cats" @update:model-value="onCategoryChange">
-            <v-chip v-for="c in categoryOptions" :key="c" :value="c" size="small">{{ t('screener.categories.' + c) }}</v-chip>
+            <v-chip v-for="c in categoryOptions" :key="c" :value="c" role="button" :aria-pressed="category === c" size="small">{{ t('screener.categories.' + c) }}</v-chip>
           </v-chip-group>
           <div class="an-toggles">
             <v-switch v-model="onlyVaulted" density="compact" hide-details inset color="#4fb3bf" :label="t('screener.filters.onlyVaulted')" @update:model-value="onToggle('only_vaulted', $event)"></v-switch>
@@ -67,7 +69,7 @@
           <div class="an-count">{{ t('screener.filters.count', { n: filtered.length }, filtered.length) }}</div>
         </section>
 
-        <div v-if="!filtered.length" class="an-empty">{{ t('screener.empty') }}</div>
+        <CatalogueEmpty v-if="!filtered.length">{{ t('screener.empty') }}</CatalogueEmpty>
 
         <div v-else-if="!mobile" class="an-tablewrap">
           <table class="an-table">
@@ -87,7 +89,7 @@
               <tr v-for="(row, i) in paged" :key="row.url_name" :class="{ 'is-top': row.url_name === topDealUrl }">
                 <td class="col-name">
                   <a class="an-name" :href="mkt(row.url_name)" target="_blank" rel="noopener" @click="onMarketOpen(row, 'row', i)">
-                    <img class="an-thumb" :src="assetUrl(row.thumb)" :alt="localItemName(row)" loading="lazy" @error="onImgError" />
+                    <img class="an-thumb" :src="assetUrl(row.thumb)" alt="" loading="lazy" @error="onImgError" />
                     <span>
                       {{ localItemName(row) }}
                       <span v-if="row.vaulted" class="an-badge">{{ t('screener.row.vaulted') }}</span>
@@ -95,10 +97,10 @@
                     </span>
                   </a>
                 </td>
-                <td class="an-num an-strong">{{ fmtPlat(row.market.sell) }}p</td>
-                <td class="an-num">{{ fmtPlat(row.market.buy) }}p</td>
-                <td class="an-num" :class="{ up: row.market.diff > 0 }">{{ row.market.diff > 0 ? '+' : '' }}{{ fmtPlat(row.market.diff) }}p</td>
-                <td class="an-num">{{ fmtPct(spreadPct(row)) }}</td>
+                <td class="an-num an-strong">{{ priceOrDash(row.market.sell, fmtPlat) }}</td>
+                <td class="an-num">{{ priceOrDash(row.market.buy, fmtPlat) }}</td>
+                <td class="an-num" :class="{ up: Number(spreadOf(row.market)) > 0 }">{{ Number(spreadOf(row.market)) > 0 ? '+' : '' }}{{ spreadText(row.market, fmtPlat) }}</td>
+                <td class="an-num">{{ spreadOf(row.market) === null ? '—' : fmtPct(spreadPct(row)) }}</td>
                 <td class="an-num" :class="discountClass(row.discount)">{{ fmtSignedPct(row.discount) }}</td>
                 <td class="an-num">{{ fmtPlat(row.market.volume) }}</td>
                 <td class="an-num">{{ row.ducats ? fmtPlat(row.ducats) : '—' }}</td>
@@ -110,7 +112,7 @@
         <div v-else class="an-cards">
           <a v-for="(row, i) in paged" :key="row.url_name" class="an-card" :class="{ 'is-top': row.url_name === topDealUrl }" :href="mkt(row.url_name)" target="_blank" rel="noopener" @click="onMarketOpen(row, 'mobile_card', i)">
             <div class="an-card__head">
-              <img class="an-thumb" :src="assetUrl(row.thumb)" :alt="localItemName(row)" loading="lazy" @error="onImgError" />
+              <img class="an-thumb" :src="assetUrl(row.thumb)" alt="" loading="lazy" @error="onImgError" />
               <div class="an-card__title">
                 <div class="an-card__name">{{ localItemName(row) }}<span v-if="row.vaulted" class="an-badge">{{ t('screener.row.vaulted') }}</span></div>
                 <small class="an-sub">{{ t('screener.row.avgVol', { price: fmtPlat(row.market.avg_price), vol: fmtPlat(row.market.volume) }) }}</small>
@@ -120,12 +122,12 @@
             <div class="an-card__blocks">
               <div class="an-block">
                 <div class="an-block__lbl">{{ t('screener.card.prices') }}</div>
-                <div class="an-block__row"><span>{{ t('screener.table.sell') }}</span><b>{{ fmtPlat(row.market.sell) }}p</b></div>
-                <div class="an-block__row"><span>{{ t('screener.table.buy') }}</span><b>{{ fmtPlat(row.market.buy) }}p</b></div>
+                <div class="an-block__row"><span>{{ t('screener.table.sell') }}</span><b>{{ priceOrDash(row.market.sell, fmtPlat) }}</b></div>
+                <div class="an-block__row"><span>{{ t('screener.table.buy') }}</span><b>{{ priceOrDash(row.market.buy, fmtPlat) }}</b></div>
               </div>
               <div class="an-block">
                 <div class="an-block__lbl">{{ t('screener.card.signals') }}</div>
-                <div class="an-block__row"><span>{{ t('screener.table.spread') }}</span><b :class="{ up: row.market.diff > 0 }">{{ fmtPlat(row.market.diff) }}p</b></div>
+                <div class="an-block__row"><span>{{ t('screener.table.spread') }}</span><b :class="{ up: Number(spreadOf(row.market)) > 0 }">{{ spreadText(row.market, fmtPlat) }}</b></div>
                 <div class="an-block__row"><span>{{ t('screener.table.discount') }}</span><b :class="discountClass(row.discount)">{{ fmtSignedPct(row.discount) }}</b></div>
               </div>
             </div>
@@ -213,9 +215,11 @@ function discountOf(row: any): number {
   if (avg <= 0 || sell <= 0) return 0
   return ((avg - sell) / avg) * 100
 }
+/** Sorts after every real spread. */
+const NO_SPREAD = -1e9
 function spreadPct(row: any): number {
-  const sell = Number(row.market.sell) || 0
-  return sell > 0 ? ((row.market.diff || 0) / sell) * 100 : 0
+  const spread = spreadOf(row.market)
+  return spread === null ? NO_SPREAD : (spread / row.market.sell) * 100
 }
 function ducatEff(row: any): number {
   const sell = Number(row.market.sell) || 0
@@ -266,7 +270,7 @@ const filtered = computed<any[]>(() => {
   const dir = (a: number, b: number) => b - a
   const sorters: Record<string, (a: any, b: any) => number> = {
     discount: (a, b) => dir(a.discount, b.discount),
-    spread: (a, b) => dir(a.market.diff, b.market.diff),
+    spread: (a, b) => dir(spreadOf(a.market) ?? NO_SPREAD, spreadOf(b.market) ?? NO_SPREAD),
     spreadPct: (a, b) => dir(spreadPct(a), spreadPct(b)),
     volume: (a, b) => dir(a.market.volume || 0, b.market.volume || 0),
     ducatEff: (a, b) => dir(ducatEff(a), ducatEff(b)),
@@ -307,7 +311,7 @@ const topDealUrl = computed<string>(() => {
 
 const stats = computed<any>(() => {
   const list = priced.value
-  const spreads = list.map((r) => r.market.diff || 0)
+  const spreads = list.map((r) => spreadOf(r.market)).filter((s) => s !== null)
   return {
     total: list.length,
     underpriced: list.filter((r) => r.discount > 0).length,
@@ -317,9 +321,7 @@ const stats = computed<any>(() => {
 })
 
 // reset page when the filtered result set changes
-watch(filtered, () => {
-  page.value = 1
-})
+usePageReset(filtered, page, pageCount)
 
 // ── Analytics ───────────────────────────────────────────────────────────────
 // Same schema as the other ledger pages (ducats / vaulted / vaulted-worth) so

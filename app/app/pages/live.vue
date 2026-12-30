@@ -6,7 +6,7 @@
             <div class="an-eyebrow">
               {{ t('live.eyebrow') }}
               <span class="live-dot" :class="{ 'is-on': feedUp }" />
-              <span class="live-state" role="status">{{ feedUp ? t('live.status.live') : t('live.status.connecting') }}</span>
+              <span class="live-state" role="status" :data-longest="t('live.status.connecting')">{{ feedUp ? t('live.status.live') : t('live.status.connecting') }}</span>
             </div>
             <i18n-t keypath="live.hero.title" tag="h1" class="an-title">
               <template #signals><span class="accent-a">{{ t('live.hero.titleSignals') }}</span></template>
@@ -25,20 +25,28 @@
           />
         </template>
 
-        <div v-if="pulse" class="live-pulse">
+        <div class="live-pulse">
           <div class="live-pulse__stats">
-            <template v-if="pulseOnline">
-              <span class="live-pulse__stat"><strong>{{ fmtVol(pulseOnline.connections) }}</strong> {{ t('live.pulse.tradersOnline') }}</span>
+            <template v-if="pulseOnline || !pulse">
+              <span class="live-pulse__stat"><strong>{{ pulseOnline ? fmtVol(pulseOnline.connections) : '—' }}</strong> {{ t('live.pulse.tradersOnline') }}</span>
               <span class="live-pulse__sep">·</span>
-              <span class="live-pulse__stat"><strong>{{ fmtVol(pulseOnline.authorizedUsers) }}</strong> {{ t('live.pulse.signedIn') }}</span>
+              <span class="live-pulse__stat"><strong>{{ pulseOnline ? fmtVol(pulseOnline.authorizedUsers) : '—' }}</strong> {{ t('live.pulse.signedIn') }}</span>
               <span class="live-pulse__sep">·</span>
             </template>
-            <span class="live-pulse__stat"><strong>{{ pulse.ordersPerMin }}</strong> {{ t('live.pulse.ordersPerMin') }}</span>
+            <span class="live-pulse__stat"><strong>{{ shownPulse ? shownPulse.ordersPerMin : '—' }}</strong> {{ t('live.pulse.ordersPerMin') }}</span>
             <span class="live-pulse__label">{{ t('live.pulse.latest') }}</span>
+            <v-btn
+              class="live-pulse__pause"
+              size="small"
+              variant="text"
+              :prepend-icon="paused ? 'mdi-play' : 'mdi-pause'"
+              :text="paused ? t('live.pulse.resume') : t('live.pulse.pause')"
+              @click="togglePause"
+            />
           </div>
           <div class="live-pulse__ticker">
             <span
-              v-for="o in pulse.recent.slice(0, 14)"
+              v-for="o in shownPulse?.recent.slice(0, 14) ?? []"
               :key="o.itemId + '-' + o.at"
               class="ticker-item"
               :class="o.type"
@@ -78,6 +86,8 @@
               clearable
               prepend-inner-icon="mdi-magnify"
               :label="t('live.filters.search')"
+              placeholder="Ash Prime Set"
+              persistent-placeholder
               class="an-search"
             />
             <v-text-field
@@ -87,6 +97,8 @@
               density="compact"
               hide-details
               :label="t('live.filters.minVol')"
+              placeholder="10"
+              persistent-placeholder
               class="vol-field"
             />
             <v-btn-toggle
@@ -97,10 +109,10 @@
               color="#4fb3bf"
               @update:model-value="onModeChange"
             >
-              <v-btn value="all" size="small">{{ t('live.modes.all') }}</v-btn>
-              <v-btn value="buy" size="small">{{ t('live.modes.buy') }}</v-btn>
-              <v-btn value="sell" size="small">{{ t('live.modes.sell') }}</v-btn>
-              <v-btn value="flip" size="small">{{ t('live.modes.flip') }}</v-btn>
+              <v-btn value="all" :aria-pressed="mode === 'all'" size="small">{{ t('live.modes.all') }}</v-btn>
+              <v-btn value="buy" :aria-pressed="mode === 'buy'" size="small">{{ t('live.modes.buy') }}</v-btn>
+              <v-btn value="sell" :aria-pressed="mode === 'sell'" size="small">{{ t('live.modes.sell') }}</v-btn>
+              <v-btn value="flip" :aria-pressed="mode === 'flip'" size="small">{{ t('live.modes.flip') }}</v-btn>
             </v-btn-toggle>
           </div>
           <div class="an-count">
@@ -109,19 +121,19 @@
           </div>
         </section>
 
-        <div v-if="!filtered.length" class="an-empty">{{ t('live.empty') }}</div>
+        <CatalogueEmpty v-if="!filtered.length">{{ t('live.empty') }}</CatalogueEmpty>
 
         <div v-else-if="!isMobile" class="an-tablewrap">
           <table class="an-table">
             <thead>
               <tr>
-                <th class="col-name sortable" @click="sortBy('name')">{{ t('live.table.item') }}{{ sortArrow('name') }}</th>
-                <th class="an-num sortable" @click="sortBy('bestBuy')">{{ t('live.table.bestBuy') }}{{ sortArrow('bestBuy') }}</th>
-                <th class="an-num sortable" @click="sortBy('bestSell')">{{ t('live.table.bestSell') }}{{ sortArrow('bestSell') }}</th>
-                <th class="an-num sortable" @click="sortBy('fair')">{{ t('live.table.fair') }}{{ sortArrow('fair') }}</th>
-                <th class="an-num sortable" @click="sortBy('vol')">{{ t('live.table.vol') }}{{ sortArrow('vol') }}</th>
-                <th class="an-num sortable" @click="sortBy('flip')">{{ t('live.table.flip') }}{{ sortArrow('flip') }}</th>
-                <th class="sortable" @click="sortBy('signal')">{{ t('live.table.signal') }}{{ sortArrow('signal') }}</th>
+                <SortTh class="col-name" :dir="sortKey === 'name' ? sortDir : null" @sort="sortBy('name')">{{ t('live.table.item') }}</SortTh>
+                <SortTh class="an-num" :dir="sortKey === 'bestBuy' ? sortDir : null" @sort="sortBy('bestBuy')">{{ t('live.table.bestBuy') }}</SortTh>
+                <SortTh class="an-num" :dir="sortKey === 'bestSell' ? sortDir : null" @sort="sortBy('bestSell')">{{ t('live.table.bestSell') }}</SortTh>
+                <SortTh class="an-num" :dir="sortKey === 'fair' ? sortDir : null" @sort="sortBy('fair')">{{ t('live.table.fair') }}</SortTh>
+                <SortTh class="an-num" :dir="sortKey === 'vol' ? sortDir : null" @sort="sortBy('vol')">{{ t('live.table.vol') }}</SortTh>
+                <SortTh class="an-num" :dir="sortKey === 'flip' ? sortDir : null" @sort="sortBy('flip')">{{ t('live.table.flip') }}</SortTh>
+                <SortTh :dir="sortKey === 'signal' ? sortDir : null" @sort="sortBy('signal')">{{ t('live.table.signal') }}</SortTh>
                 <th class="an-num">{{ t('live.table.updated') }}</th>
               </tr>
             </thead>
@@ -144,7 +156,7 @@
                     <img
                       class="an-thumb"
                       :src="thumbOf(row)"
-                      :alt="localItemName(row)"
+                      alt=""
                       loading="lazy"
                     />
                     <span>{{ localItemName(row) }}</span>
@@ -158,7 +170,12 @@
                   <span v-if="isThin(row)" class="thin-flag" :title="t('live.thinTitle')">⚠</span>
                 </td>
                 <td class="an-num">{{ plat(row, 'flip') }}</td>
-                <td><MarketVerdictBadge :verdict="currentLiveUpdate(row.url_name)?.verdict ?? null" /></td>
+                <td>
+                  <button type="button" class="lv-open" :title="t('relicsValue.table.details', { name: localItemName(row) })" @click.stop="openDetail(row)">
+                    <MarketVerdictBadge :verdict="currentLiveUpdate(row.url_name)?.verdict ?? null" />
+                    <span class="visually-hidden">{{ t('relicsValue.table.details', { name: localItemName(row) }) }}</span>
+                  </button>
+                </td>
                 <td class="an-num an-ago">{{ agoOf(row.url_name) }}</td>
               </tr>
             </tbody>
@@ -174,7 +191,7 @@
             @click="openDetail(row)"
           >
             <div class="an-card__head">
-              <img class="an-thumb" :src="thumbOf(row)" :alt="localItemName(row)" loading="lazy" />
+              <img class="an-thumb" :src="thumbOf(row)" alt="" loading="lazy" />
               <div class="an-card__title">
                 <a
                   class="an-card__name"
@@ -185,9 +202,12 @@
                 >
                   {{ localItemName(row) }}
                 </a>
-                <span class="an-ago">{{ agoOf(row.url_name) }}</span>
+                <div class="an-ago">{{ agoOf(row.url_name) }}</div>
               </div>
-              <MarketVerdictBadge :verdict="currentLiveUpdate(row.url_name)?.verdict ?? null" compact />
+              <button type="button" class="lv-open" :title="t('relicsValue.table.details', { name: localItemName(row) })" @click.stop="openDetail(row)">
+                <MarketVerdictBadge :verdict="currentLiveUpdate(row.url_name)?.verdict ?? null" compact />
+                <span class="visually-hidden">{{ t('relicsValue.table.details', { name: localItemName(row) }) }}</span>
+              </button>
             </div>
             <div class="an-card__blocks">
               <div class="an-block">
@@ -225,7 +245,7 @@
       <v-dialog v-model="showDetail" max-width="760">
         <div v-if="detail && detailRow" class="order-book">
           <div class="ob-head">
-            <img class="an-thumb" :src="thumbOf(detailRow)" :alt="localItemName(detailRow)" />
+            <img class="an-thumb" :src="thumbOf(detailRow)" alt="" />
             <div class="ob-head__title">
               <div class="ob-head__name">{{ localItemName(detailRow) }}</div>
               <a
@@ -238,7 +258,7 @@
               >
             </div>
             <MarketVerdictBadge :verdict="currentLiveUpdate(detailRow.url_name)?.verdict ?? null" />
-            <v-btn icon="mdi-close" size="small" variant="text" @click="showDetail = false" />
+            <v-btn icon="mdi-close" size="small" variant="text" :aria-label="t('components.itemCompare.close')" @click="showDetail = false" />
           </div>
 
           <div class="ob-advice">
@@ -318,7 +338,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vue'
 import { useDisplay } from 'vuetify'
 import { useItemsStore } from '~/stores/items'
 import type { LiveUpdate } from '~/utils/liveTypes'
@@ -405,10 +425,15 @@ const filtered = computed<any[]>(() => {
   })
   const val = SORTERS[sortKey.value] || volP
   const dir = sortDir.value === 'asc' ? 1 : -1
+  const againstFair = sortKey.value === 'signal' || sortKey.value === 'overprice'
+  const isMissing = (r: any) => (againstFair ? !(avgP(r) > 0 && sellP(r) > 0) : typeof val(r) === 'number' && !(Number(val(r)) > 0))
   return base.slice().sort((a, b) => {
     const va = val(a)
     const vb = val(b)
     if (typeof va === 'string' || typeof vb === 'string') return dir * String(va).localeCompare(String(vb))
+    // A row that shows a dash in that column goes last in both directions.
+    const missing = Number(isMissing(a)) - Number(isMissing(b))
+    if (missing) return missing
     return dir * ((va as number) - (vb as number))
   })
 })
@@ -417,9 +442,7 @@ const paged = computed<any[]>(() => {
   const s = (page.value - 1) * perPage
   return filtered.value.slice(s, s + perPage)
 })
-watch(filtered, () => {
-  page.value = 1
-})
+usePageReset(filtered, page, pageCount)
 
 // SSR-only crawlable snapshot for <SeoFallbackTable>: top 150 of the same
 // default-filtered, default-sorted `filtered` list the live table renders,
@@ -469,10 +492,6 @@ function onModeChange(v: unknown) {
 function onPageChange(p: number) {
   trackAction('paginate', { page: p })
 }
-function sortArrow(key: string): string {
-  if (sortKey.value !== key) return ''
-  return sortDir.value === 'asc' ? ' ▲' : ' ▼'
-}
 // Picking a mode also sets a sensible default sort for it.
 watch(mode, (m) => {
   sortDir.value = 'desc'
@@ -489,7 +508,27 @@ const flashAt = ref<Record<string, number>>({})
 const prevKey = new Map<string, string>()
 let clock: ReturnType<typeof setInterval> | null = null
 
+// Paused, the figures on screen stay as they are; the newest of each item waits.
+const paused = ref(false)
+const frozenPulse = shallowRef(pulse.value)
+const shownPulse = computed(() => (paused.value ? frozenPulse.value : pulse.value))
+const waiting = new Map<string, LiveUpdate>()
+function togglePause() {
+  frozenPulse.value = pulse.value
+  paused.value = !paused.value
+  trackAction('live_pause', { paused: paused.value })
+  if (paused.value) return
+  now.value = Date.now()
+  waiting.forEach(onUpdate)
+  waiting.clear()
+}
+
 function onUpdate(u: LiveUpdate) {
+  if (paused.value) {
+    if (live.value[u.url_name]) return void waiting.set(u.url_name, u)
+    // The first figures of a row that just came on screen still show: its details open with them.
+    now.value = Math.max(now.value, u.book.updatedAt)
+  }
   const key = `${u.book.bestBuy}|${u.book.bestSell}|${u.verdict.verdict}`
   const prev = prevKey.get(u.url_name)
   if (prev !== undefined && prev !== key) flashAt.value[u.url_name] = Date.now()
@@ -503,6 +542,7 @@ function syncSubscriptions(rows: any[]) {
     if (!want.has(url)) {
       off()
       unsubs.delete(url)
+      waiting.delete(url)
       delete live.value[url]
       delete flashAt.value[url]
       prevKey.delete(url)
@@ -526,7 +566,7 @@ function currentLiveUpdate(url: string): LiveUpdate | null {
     && now.value >= at && now.value - at <= LIVE_BOOK_STALE_AFTER_MS ? update : null
 }
 const pulseOnline = computed(() => {
-  const report = pulse.value
+  const report = shownPulse.value
   if (!report) return null
   const at = report.onlineUpdatedAt
   return Number.isFinite(at) && at > 0
@@ -599,6 +639,7 @@ function agoOf(url: string): string {
 // --- order-book detail (click a row to see the real offers + a worth-it call) ---
 const detailRow = ref<any | null>(null)
 const showDetail = ref(false)
+useReturnFocus(showDetail)
 const detail = computed<LiveUpdate | null>(() =>
   detailRow.value ? live.value[detailRow.value.url_name] || null : null,
 )
@@ -663,7 +704,7 @@ onMounted(() => {
   syncSubscriptions(paged.value)
   watch(paged, (rows) => syncSubscriptions(rows))
   clock = setInterval(() => {
-    now.value = Date.now()
+    if (!paused.value) now.value = Date.now()
   }, 1000)
 })
 onBeforeUnmount(() => {
@@ -684,6 +725,13 @@ function finishLoading(attempt = 0) {
 </script>
 
 <style scoped>
+.lv-open {
+  min-height: 28px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
 .live-dot {
   display: inline-block;
   width: 8px;
@@ -696,30 +744,28 @@ function finishLoading(attempt = 0) {
 .live-dot.is-on {
   background: #4caf7d;
   box-shadow: 0 0 6px #4caf7d;
-  animation: pulse 2s ease-in-out infinite;
-}
-@keyframes pulse {
-  0%,
-  100% {
-    box-shadow: 0 0 4px #4caf7d;
-  }
-  50% {
-    box-shadow: 0 0 9px #4caf7d;
-  }
 }
 .live-state {
-  font-size: 0.85em;
+  font-size: 0.92em;
   opacity: 0.8;
   margin-left: 4px;
 }
+/* Keeps the width of the first message: on a phone the shorter one moved the whole page up a line. */
+.live-state::after {
+  content: attr(data-longest);
+  display: block;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+}
 .an-block__lbl {
   display: block;
-  opacity: 0.6;
-  font-size: 11px;
+  opacity: 0.8;
+  font-size: 12px;
 }
 .an-ago {
   font-size: 0.8em;
-  opacity: 0.55;
+  opacity: 0.8;
   font-variant-numeric: tabular-nums;
 }
 .thin-flag {
@@ -760,6 +806,10 @@ function finishLoading(attempt = 0) {
   color: #9fb3b3;
 }
 .live-pulse__stat strong {
+  /* Room for the figure while it is a dash: the line may not wrap when it arrives. */
+  display: inline-block;
+  min-width: 5ch;
+  font-variant-numeric: tabular-nums;
   color: #e7cf95;
 }
 .live-pulse__sep {
@@ -767,8 +817,8 @@ function finishLoading(attempt = 0) {
 }
 .live-pulse__label {
   margin-left: auto;
-  font-size: 11px;
-  opacity: 0.5;
+  font-size: 12px;
+  opacity: 0.8;
   text-transform: uppercase;
   letter-spacing: 0.04em;
 }
@@ -776,6 +826,8 @@ function finishLoading(attempt = 0) {
   display: flex;
   gap: 14px;
   margin-top: 6px;
+  /* Holds the line while the first listings arrive: nothing below may move. */
+  min-height: 1.6em;
   overflow-x: hidden;
   white-space: nowrap;
   font-size: 12.5px;
@@ -791,7 +843,7 @@ function finishLoading(attempt = 0) {
   margin-left: 4px;
 }
 .ticker-tag {
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
   padding: 0 4px;
   border-radius: 3px;
@@ -842,7 +894,7 @@ function finishLoading(attempt = 0) {
   color: #e7cf95;
 }
 .ob-head__link {
-  font-size: 11px;
+  font-size: 12px;
   color: #4fb3bf;
   text-decoration: none;
 }
@@ -860,7 +912,7 @@ function finishLoading(attempt = 0) {
   display: inline-block;
   min-width: 58px;
   font-weight: 700;
-  font-size: 11px;
+  font-size: 12px;
   text-transform: uppercase;
   margin-right: 8px;
 }
@@ -871,8 +923,8 @@ function finishLoading(attempt = 0) {
   color: #d4af5a;
 }
 .ob-advice__meta {
-  font-size: 11.5px;
-  opacity: 0.6;
+  font-size: 12px;
+  opacity: 0.8;
   margin-top: 6px;
 }
 .ob-cols {
@@ -893,7 +945,7 @@ function finishLoading(attempt = 0) {
   margin-bottom: 4px;
 }
 .ob-col__title span {
-  opacity: 0.45;
+  opacity: 0.8;
   font-weight: 400;
   text-transform: none;
   letter-spacing: 0;
@@ -937,40 +989,32 @@ function finishLoading(attempt = 0) {
   white-space: nowrap;
 }
 .ob-rank {
-  font-size: 10px;
-  opacity: 0.6;
+  font-size: 12px;
+  opacity: 0.8;
 }
 .ob-qty {
-  font-size: 11px;
-  opacity: 0.55;
+  font-size: 12px;
+  opacity: 0.8;
 }
 .ob-plat {
   color: #e7cf95;
 }
 .ob-empty {
   padding: 8px 6px;
-  opacity: 0.5;
+  opacity: 0.8;
   font-size: 12px;
 }
 .ob-foot {
   margin-top: 10px;
-  font-size: 11px;
-  opacity: 0.5;
+  font-size: 12px;
+  opacity: 0.8;
 }
 @media (max-width: 600px) {
   .ob-cols {
     flex-direction: column;
   }
 }
-/* sortable headers + filters + copy whisper */
-.sortable {
-  cursor: pointer;
-  user-select: none;
-  white-space: nowrap;
-}
-.sortable:hover {
-  color: #e7cf95;
-}
+/* filters + copy whisper */
 .live-filters {
   display: flex;
   align-items: center;
@@ -988,7 +1032,7 @@ function finishLoading(attempt = 0) {
   flex: 0 0 auto;
 }
 .mode-hint {
-  opacity: 0.6;
+  opacity: 0.8;
 }
 .ob-copy {
   margin-left: 6px;

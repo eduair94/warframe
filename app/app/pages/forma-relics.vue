@@ -69,6 +69,8 @@
               clearable
               prepend-inner-icon="mdi-magnify"
               label="Search a relic (e.g. Lith C7)"
+              placeholder="Lith C7"
+              persistent-placeholder
               class="an-search"
             ></v-text-field>
             <v-select
@@ -85,8 +87,8 @@
             ></v-select>
           </div>
 
-          <v-chip-group v-model="tier" mandatory column class="an-cats" @update:model-value="onTier">
-            <v-chip v-for="tv in tierOptions" :key="tv" :value="tv" size="small" active-class="an-chip--on">
+          <v-chip-group v-model="tier" mandatory column class="an-cats" @update:model-value="onTier" selected-class="an-chip--on">
+            <v-chip v-for="tv in tierOptions" :key="tv" :value="tv" role="button" :aria-pressed="tier === tv" size="small">
               {{ tv === 'All' ? 'All tiers' : tv }}
             </v-chip>
           </v-chip-group>
@@ -141,7 +143,7 @@
               <tr v-for="f in paged" :key="f.row.url_name">
                 <td class="col-name">
                   <nuxt-link class="an-name" :to="localePath('/relic/' + f.row.url_name)">
-                    <img class="an-thumb" :src="relicThumb(f.row)" :alt="localName('items', f.row.url_name, f.row.relicName)" loading="lazy" @error="onImgError" />
+                    <img class="an-thumb" :src="relicThumb(f.row)" alt="" loading="lazy" @error="onImgError" />
                     <span>
                       {{ localName('items', f.row.url_name, f.row.relicName) }}
                       <small class="an-sub">{{ f.row.tier }} · {{ f.row.rewards.length }} drops</small>
@@ -175,7 +177,7 @@
           <div v-for="f in paged" :key="f.row.url_name" class="an-card">
             <div class="an-card__head">
               <nuxt-link class="an-name" :to="localePath('/relic/' + f.row.url_name)">
-                <img class="an-thumb" :src="relicThumb(f.row)" :alt="localName('items', f.row.url_name, f.row.relicName)" loading="lazy" @error="onImgError" />
+                <img class="an-thumb" :src="relicThumb(f.row)" alt="" loading="lazy" @error="onImgError" />
                 <div class="an-card__title">
                   <div class="an-card__name">{{ localName('items', f.row.url_name, f.row.relicName) }}</div>
                   <small class="an-sub">{{ f.row.tier }} · {{ f.row.rewards.length }} drops</small>
@@ -336,9 +338,7 @@ const paged = computed<FormaRelic[]>(() => {
   return filtered.value.slice(start, start + perPage)
 })
 
-watch(filtered, () => {
-  page.value = 1
-})
+usePageReset(filtered, page, pageCount)
 
 // Searching re-filters on every keystroke, so report only what the user settled
 // on — and with the resulting row count, which is what makes "searched, found
@@ -455,7 +455,7 @@ onMounted(() => finishLoading())
   white-space: nowrap;
 }
 .fr-forma small {
-  font-size: 0.64rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -481,7 +481,7 @@ onMounted(() => finishLoading())
 .fr-status {
   display: inline-block;
   font-family: 'Rajdhani', sans-serif;
-  font-size: 0.66rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;

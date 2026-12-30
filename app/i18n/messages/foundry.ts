@@ -44,7 +44,6 @@ export default {
       progress: {
         title: "Progress by category",
         ratio: "{done} of {total}",
-        open: "Open the {category} checklist",
       },
       plat: {
         title: "Platinum to finish",
@@ -197,7 +196,6 @@ export default {
       progress: {
         title: "Progreso por categoría",
         ratio: "{done} de {total}",
-        open: "Abrir la lista de {category}",
       },
       plat: {
         title: "Platino para terminar",
@@ -350,7 +348,6 @@ export default {
       progress: {
         title: "Progresso por categoria",
         ratio: "{done} de {total}",
-        open: "Abrir a lista de {category}",
       },
       plat: {
         title: "Platina para concluir",
@@ -503,7 +500,6 @@ export default {
       progress: {
         title: "Fortschritt nach Kategorie",
         ratio: "{done} von {total}",
-        open: "Checkliste {category} öffnen",
       },
       plat: {
         title: "Platin bis zum Abschluss",
@@ -656,7 +652,6 @@ export default {
       progress: {
         title: "Progression par catégorie",
         ratio: "{done} sur {total}",
-        open: "Ouvrir la liste {category}",
       },
       plat: {
         title: "Platine pour terminer",
@@ -809,7 +804,6 @@ export default {
       progress: {
         title: "Прогресс по категориям",
         ratio: "{done} из {total}",
-        open: "Открыть чек-лист: {category}",
       },
       plat: {
         title: "Платина до завершения",
@@ -962,7 +956,6 @@ export default {
       progress: {
         title: "카테고리별 진행도",
         ratio: "{total} 중 {done}",
-        open: "{category} 체크리스트 열기",
       },
       plat: {
         title: "완성까지 필요한 플래티넘",
@@ -1115,7 +1108,6 @@ export default {
       progress: {
         title: "カテゴリ別の進捗",
         ratio: "{total}中{done}",
-        open: "{category}のチェックリストを開く",
       },
       plat: {
         title: "完成までのプラチナ",
@@ -1268,7 +1260,6 @@ export default {
       progress: {
         title: "各类别进度",
         ratio: "{done} / {total}",
-        open: "打开{category}清单",
       },
       plat: {
         title: "完成所需白金",
@@ -1421,7 +1412,6 @@ export default {
       progress: {
         title: "各類別進度",
         ratio: "{done} / {total}",
-        open: "開啟 {category} 清單",
       },
       plat: {
         title: "完成所需白金",
@@ -1574,7 +1564,6 @@ export default {
       progress: {
         title: "Postęp według kategorii",
         ratio: "{done} z {total}",
-        open: "Otwórz listę kontrolną: {category}",
       },
       plat: {
         title: "Platyna do ukończenia",
@@ -1727,7 +1716,6 @@ export default {
       progress: {
         title: "Progressi per categoria",
         ratio: "{done} di {total}",
-        open: "Apri la checklist di {category}",
       },
       plat: {
         title: "Platino per completare",
@@ -1880,7 +1868,6 @@ export default {
       progress: {
         title: "Прогрес за категоріями",
         ratio: "{done} з {total}",
-        open: "Відкрити список категорії {category}",
       },
       plat: {
         title: "Платина до завершення",

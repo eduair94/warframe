@@ -86,10 +86,9 @@ async function main() {
         const sets = await m.getSetsComparison();
         return { sets };
     });
-    server.getJsonCache('relics_ev', async (req: Request): Promise<any> => {
-        const relics = await m.getRelicsEv();
-        return { relics };
-    });
+    const buildRelicsBoard = async (): Promise<any> => ({ relics: await m.getRelicsEv() });
+    const relicsBoard = () => server.readShared('relics_ev', buildRelicsBoard);
+    server.getJsonCache('relics_ev', buildRelicsBoard);
     server.getJson('rivens', async (req: Request): Promise<any> => {
         return m.rivenMods();
     });   
@@ -122,7 +121,7 @@ async function main() {
     // url_name so a relic page and its value-board row stay in lockstep.
     server.getJsonCache('relic_ev/:url_name', async (req: Request): Promise<any> => {
         const url_name = req.params.url_name;
-        return m.getRelicEv(url_name);
+        return m.getRelicEv(url_name, async () => (await relicsBoard()).relics);
     });
     // Stored order-book depth plus per-rank prices for ranked items. Fetched on
     // demand by the order dialog and expandable home-table rows.
@@ -153,7 +152,7 @@ async function main() {
         const slug = String(req.params.slug || '');
         // Whitelist the slug: the cache key is req.originalUrl, so reject junk.
         if (!/^[a-z0-9-]+$/.test(slug)) return null;
-        return m.getMissionDetail(slug);
+        return m.getMissionDetail(slug, () => server.readShared('drops/map', () => m.getDropsMap()));
     });
     // Refreshes the node-metadata backup in Mongo (protected: triggers a real fetch).
     server.getJsonProtected('build_nodes', async (req: Request): Promise<any> => {

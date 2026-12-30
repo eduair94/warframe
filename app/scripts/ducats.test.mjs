@@ -98,7 +98,7 @@ test('SSR includes one localized heading and lede before the real fallback table
     // that boundary here catches the original missing-heading regression.
     app.component('ClientOnly', { setup: (_, { slots }) => () => slots.fallback?.() ?? vue.h('span') })
     app.component('SeoFallbackTable', fallbackTable)
-    for (const tag of ['VTextField', 'VSelect', 'VChipGroup', 'VChip', 'VBtn', 'VIcon', 'VPagination', 'VAlert']) {
+    for (const tag of ['CatalogueEmpty', 'VTextField', 'VSelect', 'VChipGroup', 'VChip', 'VBtn', 'VIcon', 'VPagination', 'VAlert']) {
       app.component(tag, { setup: () => () => { throw new Error(`${tag} must remain behind ClientOnly during SSR`) } })
     }
     const warnings = []

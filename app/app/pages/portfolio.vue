@@ -1,103 +1,108 @@
 <template>
-  <div class="my-4 portfolio-page">
-    <div class="d-flex flex-wrap align-center justify-space-between gap-10 mb-2">
-      <h1 class="text-h4">{{ t('portfolio.title') }}</h1>
-      <v-btn variant="text" size="small" prepend-icon="mdi-help-circle-outline" @click="startTour">
-        {{ t('portfolio.replayTour') }}
-      </v-btn>
-    </div>
-    <i18n-t keypath="portfolio.intro.text" tag="p" class="text-body-2 mb-4">
-      <template #atl><strong>{{ t('portfolio.intro.atl') }}</strong></template>
-    </i18n-t>
-
-    <!-- Add-alert panel: category chips (step 1) -> scoped search (step 2). -->
-    <v-card class="pa-4 mb-4" variant="outlined">
-      <div class="text-caption text-medium-emphasis mb-1">{{ t('portfolio.pickCategory') }}</div>
-      <v-chip-group
-        v-model="category"
-        data-tour="alerts-category"
-        mandatory
-        column
-        selected-class="text-primary"
-        class="mb-3"
-      >
-        <v-chip v-for="c in categoryOptions" :key="c" :value="c" size="small" variant="outlined">
-          {{ t('portfolio.categories.' + c) }}
-        </v-chip>
-      </v-chip-group>
-
-      <div class="d-flex flex-wrap align-center gap-10">
-        <v-autocomplete
-          v-model="pickerModel"
-          data-tour="alerts-search"
-          :items="searchItems"
-          item-title="name"
-          :filter-keys="ITEM_FILTER_KEYS"
-          item-value="url_name"
-          return-object
-          :label="t('portfolio.addLabel')"
-          :no-data-text="t('portfolio.noMatches')"
-          class="add-input"
-          density="compact"
-          variant="outlined"
-          hide-details
-          auto-select-first
-          @update:model-value="onPick"
-        >
-          <template #item="{ props: itemProps, item }">
-            <ItemPickerOption :item="item" :item-props="itemProps" rounded="sm" />
-          </template>
-        </v-autocomplete>
-      </div>
-
-      <div data-tour="alerts-notify" class="mt-3 d-flex flex-wrap align-center gap-10">
-        <v-btn
-          v-if="notificationPermission !== 'granted' && notificationPermission !== 'denied'"
-          color="secondary"
-          variant="outlined"
-          size="small"
-          @click="enableAlerts"
-        >
-          <v-icon size="small" class="mr-1">mdi-bell-outline</v-icon>
-          {{ t('portfolio.enableAlerts') }}
+  <div class="an">
+    <div class="an-console">
+      <header class="an-hero">
+        <div class="an-hero__text">
+          <h1 class="an-title">{{ t('portfolio.title') }}</h1>
+          <i18n-t keypath="portfolio.intro.text" tag="p" class="an-lede">
+            <template #atl><strong>{{ t('portfolio.intro.atl') }}</strong></template>
+          </i18n-t>
+        </div>
+        <v-btn variant="outlined" color="#e7cf95" height="44" prepend-icon="mdi-help-circle-outline" @click="startTour">
+          {{ t('portfolio.replayTour') }}
         </v-btn>
-        <span v-else-if="pushActive" class="text-caption d-flex align-center">
-          <v-icon size="small" color="green" class="mr-1">mdi-cloud-check-outline</v-icon>
-          {{ t('portfolio.pushOn') }}
-        </span>
-        <span v-else-if="notificationPermission === 'granted'" class="text-caption d-flex align-center">
-          <v-icon size="small" color="green" class="mr-1">mdi-bell-check</v-icon>
-          {{ t('portfolio.alertsEnabled') }}
-        </span>
-        <span v-if="notificationPermission === 'denied'" class="text-caption text-error d-flex align-center">
-          <v-icon size="x-small" class="mr-1">mdi-bell-off-outline</v-icon>{{ t('portfolio.pushBlocked') }}
-        </span>
-        <span v-else-if="!pushActive" class="text-caption text-medium-emphasis">
-          <v-icon size="x-small" class="mr-1">mdi-information-outline</v-icon>{{ t('portfolio.tabOnlyNote') }}
-        </span>
+      </header>
+
+      <!-- Add-alert panel: category chips (step 1) -> scoped search (step 2). -->
+      <section class="an-filters pf-add">
+        <h2 class="an-refine__lbl">{{ t('portfolio.pickCategory') }}</h2>
+        <v-chip-group
+          v-model="category"
+          data-tour="alerts-category"
+          mandatory
+          column
+          selected-class="an-chip--on"
+          class="an-cats"
+        >
+          <v-chip v-for="c in categoryOptions" :key="c" :value="c" role="button" :aria-pressed="category === c">
+            {{ t('portfolio.categories.' + c) }}
+          </v-chip>
+        </v-chip-group>
+
+        <div class="pf-row">
+          <v-autocomplete
+            v-model="pickerModel"
+            data-tour="alerts-search"
+            :items="searchItems"
+            item-title="name"
+            :filter-keys="ITEM_FILTER_KEYS"
+            item-value="url_name"
+            return-object
+            :label="t('portfolio.addLabel')"
+            :no-data-text="t('portfolio.noMatches')"
+            placeholder="Ash Prime Set"
+            persistent-placeholder
+            class="an-search"
+            density="compact"
+            hide-details
+            auto-select-first
+            @update:model-value="onPick"
+          >
+            <template #item="{ props: itemProps, item }">
+              <ItemPickerOption :item="item" :item-props="itemProps" rounded="sm" />
+            </template>
+          </v-autocomplete>
+        </div>
+
+        <div data-tour="alerts-notify" class="pf-row">
+          <v-btn
+            v-if="notificationPermission !== 'granted' && notificationPermission !== 'denied'"
+            color="secondary"
+            variant="outlined"
+            height="44"
+            @click="enableAlerts"
+          >
+            <v-icon size="small" class="mr-1">mdi-bell-outline</v-icon>
+            {{ t('portfolio.enableAlerts') }}
+          </v-btn>
+          <span v-else-if="pushActive" class="text-caption d-flex align-center">
+            <v-icon size="small" color="green" class="mr-1">mdi-cloud-check-outline</v-icon>
+            {{ t('portfolio.pushOn') }}
+          </span>
+          <span v-else-if="notificationPermission === 'granted'" class="text-caption d-flex align-center">
+            <v-icon size="small" color="green" class="mr-1">mdi-bell-check</v-icon>
+            {{ t('portfolio.alertsEnabled') }}
+          </span>
+          <span v-if="notificationPermission === 'denied'" class="text-caption text-error d-flex align-center">
+            <v-icon size="x-small" class="mr-1">mdi-bell-off-outline</v-icon>{{ t('portfolio.pushBlocked') }}
+          </span>
+          <span v-else-if="!pushActive" class="text-caption text-medium-emphasis">
+            <v-icon size="x-small" class="mr-1">mdi-information-outline</v-icon>{{ t('portfolio.tabOnlyNote') }}
+          </span>
+        </div>
+      </section>
+
+      <v-alert v-if="notificationPermission === 'unsupported'" type="info" density="compact" variant="outlined" class="ma-5">
+        {{ t('portfolio.unsupported') }}
+      </v-alert>
+
+      <div v-if="!watchlist.length" class="an-empty">
+        <v-icon size="40" class="mb-2 d-block mx-auto">mdi-bell-plus-outline</v-icon>
+        {{ t('portfolio.empty') }}
       </div>
-    </v-card>
 
-    <v-alert v-if="notificationPermission === 'unsupported'" type="info" density="compact" variant="outlined" class="mb-4">
-      {{ t('portfolio.unsupported') }}
-    </v-alert>
-
-    <div v-if="!watchlist.length" class="text-body-2 text-medium-emphasis text-center py-8">
-      <v-icon size="40" class="mb-2 d-block mx-auto" color="grey">mdi-bell-plus-outline</v-icon>
-      {{ t('portfolio.empty') }}
+      <section v-else class="pf-list">
+        <div class="d-flex align-center justify-space-between mb-2">
+          <span class="text-caption text-medium-emphasis">{{ t('portfolio.watching', { n: watchlist.length }) }}</span>
+          <span class="text-subtitle-2">{{ t('portfolio.totalValue') }} <strong>{{ totalValue.toFixed(0) }}p</strong></span>
+        </div>
+        <v-row data-tour="alerts-list" dense>
+          <v-col v-for="entry in enrichedWatchlist" :key="entry.url_name" cols="12" sm="6" md="4">
+            <AlertCard :entry="entry" @edit="openEdit" @delete="removeItem" />
+          </v-col>
+        </v-row>
+      </section>
     </div>
-
-    <template v-else>
-      <div class="d-flex align-center justify-space-between mb-2">
-        <span class="text-caption text-medium-emphasis">{{ t('portfolio.watching', { n: watchlist.length }) }}</span>
-        <span class="text-subtitle-2">{{ t('portfolio.totalValue') }} <strong>{{ totalValue.toFixed(0) }}p</strong></span>
-      </div>
-      <v-row data-tour="alerts-list" dense>
-        <v-col v-for="entry in enrichedWatchlist" :key="entry.url_name" cols="12" sm="6" md="4">
-          <AlertCard :entry="entry" @edit="openEdit" @delete="removeItem" />
-        </v-col>
-      </v-row>
-    </template>
 
     <v-snackbar v-model="saveFailed" color="error">{{ t('account.sync.error') }}</v-snackbar>
     <AlertEditSheet v-model="sheetOpen" :entry="activeEntry" @save="saveAlert" @delete="removeFromSheet" />
@@ -471,8 +476,17 @@ onBeforeUnmount(() => {
 </script>
 
 <style scoped>
-.add-input {
-  flex: 1 1 auto;
-  max-width: 420px;
+.pf-add .an-refine__lbl { font-weight: 500; }
+.pf-add .an-cats { margin-top: 0; }
+.pf-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+  margin-top: 16px;
+}
+.pf-list { padding: 20px 30px 30px; }
+@media (max-width: 600px) {
+  .pf-list { padding: 16px 16px 24px; }
 }
 </style>

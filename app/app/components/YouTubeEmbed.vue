@@ -108,6 +108,13 @@ function play() {
   background: #000;
   display: block;
 }
+/* The ring is drawn over the picture and its shade; the box of the video cuts one drawn outside. */
+.yt__poster:focus-visible::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--energy);
+}
 .yt__thumb {
   width: 100%;
   height: 100%;
@@ -168,7 +175,7 @@ function play() {
 }
 .yt__chan {
   font-family: var(--font-hud, 'Rajdhani', sans-serif);
-  font-size: 0.74rem;
+  font-size: 0.75rem;
   letter-spacing: 0.04em;
   color: var(--orokin, #c8a85c);
   text-transform: uppercase;

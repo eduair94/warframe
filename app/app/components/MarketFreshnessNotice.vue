@@ -23,18 +23,9 @@ import { catalogueFreshness, marketTimestampUtc } from '~/utils/market-freshness
 
 const items = useItemsStore()
 const { t } = useI18n()
-// Nuxt serializes this clock with SSR, so hydration makes the same decision.
+// Moved by useMarketClock, in app.vue.
 const clock = useState<number>('market-freshness-clock', () => Date.now())
 const freshness = computed(() => catalogueFreshness(items.allItems, clock.value))
-let timer: ReturnType<typeof setInterval> | undefined
-
-onMounted(() => {
-  clock.value = Date.now()
-  timer = setInterval(() => { clock.value = Date.now() }, 60_000)
-})
-onBeforeUnmount(() => {
-  if (timer !== undefined) clearInterval(timer)
-})
 </script>
 
 <style scoped>
@@ -42,7 +33,6 @@ onBeforeUnmount(() => {
   margin: 0 0 1rem;
   padding: 0.85rem 1rem;
   border: 1px solid rgba(212, 175, 90, 0.35);
-  border-left: 3px solid #d4af5a;
   border-radius: 6px;
   background: rgba(212, 175, 90, 0.06);
   color: #d2d6e0;

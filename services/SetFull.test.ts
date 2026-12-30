@@ -169,6 +169,16 @@ describe('PriceHistoryService.getManyHistories', () => {
     expect(out.get('b')!.points).toHaveLength(1);
   });
 
+  it('leaves out the days nobody bought: an ask is not a price', async () => {
+    const asked = { ...point('2026-07-02', 0), sell: 120 };
+    const doc = { url_name: 'a', points: [point('2026-07-01', 6), asked, point('2026-07-03', 6)] };
+    const svc = new PriceHistoryService({ allEntries: async () => [doc], findEntry: async () => doc } as any);
+    for (const { points, trend } of [(await svc.getManyHistories(['a'])).get('a')!, await svc.getHistoryWithTrend('a')]) {
+      expect(points.map((p) => p.date)).toEqual(['2026-07-01', '2026-07-03']);
+      expect(trend.direction).toBe('flat');
+    }
+  });
+
   it('returns an empty map for an empty request without querying', async () => {
     let calls = 0;
     const repo = { allEntries: async () => { calls++; return []; } } as any;

@@ -166,6 +166,8 @@ interface CamTween {
   toP: THREE.Vector3
 }
 let camTween: CamTween | null = null
+/** Seconds of the clock until which the worlds turn: what moves by itself stops after five. */
+let movesUntil = 5
 
 /* ------------------------------------------------------------------ */
 /* Texture helpers (all procedural — no assets)                        */
@@ -881,6 +883,7 @@ function animate() {
 
   // camera tween
   if (camTween) {
+    movesUntil = t + 5
     const k = Math.min((t - camTween.t0) / camTween.dur, 1)
     const e = easeCubicOut(k)
     controls.target.lerpVectors(camTween.fromT, camTween.toT, e)
@@ -901,7 +904,7 @@ function animate() {
   tgt.y = THREE.MathUtils.clamp(tgt.y, -30, 30)
 
   // ambient life
-  if (!reduced) {
+  if (!reduced && t < movesUntil) {
     worldObjs.forEach((w) => {
       if (w.type === 'special') w.mesh.rotation.y += dt * 0.4
       else w.mesh.rotation.y += dt * w.spin

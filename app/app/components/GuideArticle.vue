@@ -360,7 +360,8 @@ onMounted(() => finishLoading())
   padding: 1px 6px;
   font-size: 0.9em;
 }
-.ga :deep(strong) { color: var(--gold-ink); font-weight: 700; }
+/* White, not gold: gold is what the links wear, and readers tapped the bold words. */
+.ga :deep(strong) { color: #fff; font-weight: 700; }
 
 /* ── Hero meta row ──────────────────────────────────────────────────── */
 .ga-hero { padding-bottom: 18px; }
@@ -388,7 +389,7 @@ onMounted(() => finishLoading())
 }
 .ga-toc__title {
   font-family: var(--font-hud); text-transform: uppercase; letter-spacing: 0.16em;
-  font-size: 0.7rem; color: var(--orokin); margin-bottom: 10px;
+  font-size: 0.75rem; color: var(--orokin); margin-bottom: 10px;
 }
 .ga-toc__list {
   columns: 2; column-gap: 28px; list-style: none; padding: 0; margin: 0;
@@ -407,7 +408,7 @@ onMounted(() => finishLoading())
 @media (max-width: 620px) { .ga-toc__list { columns: 1; } }
 
 /* ── Sections ───────────────────────────────────────────────────────── */
-.ga-section { padding: 10px 30px 8px; border-top: 1px solid rgba(255, 255, 255, 0.05); scroll-margin-top: 84px; }
+.ga-section { padding: 10px 30px 8px; border-top: 1px solid rgba(255, 255, 255, 0.05); scroll-margin-top: 12px; }
 .ga-section__title {
   font-family: var(--font-display); font-size: 1.42rem; color: var(--gold-ink);
   margin: 24px 0 14px; letter-spacing: 0.01em; line-height: 1.2;
@@ -449,7 +450,7 @@ onMounted(() => finishLoading())
   margin: 4px 0 18px; padding: 13px 18px; line-height: 1.6; font-size: 0.95rem;
   clip-path: polygon(11px 0, 100% 0, 100% calc(100% - 11px), calc(100% - 11px) 100%, 0 100%, 0 11px);
 }
-.ga-call__tag { font-family: var(--font-hud); font-weight: 700; letter-spacing: 0.1em; font-size: 0.68rem; white-space: nowrap; }
+.ga-call__tag { font-family: var(--font-hud); font-weight: 700; letter-spacing: 0.1em; font-size: 0.75rem; white-space: nowrap; }
 .ga-call--tip { background: rgba(53, 214, 208, 0.08); border: 1px solid rgba(53, 214, 208, 0.3); color: #d7e6ea; }
 .ga-call--tip .ga-call__tag { color: var(--energy); }
 .ga-call--warn { background: rgba(217, 138, 138, 0.1); border: 1px solid rgba(217, 138, 138, 0.4); color: #f0dada; }
@@ -482,7 +483,7 @@ onMounted(() => finishLoading())
 
 /* ── Link cards ─────────────────────────────────────────────────────── */
 .ga-links { margin: 6px 0 18px; }
-.ga-links__title { font-family: var(--font-hud); text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.72rem; color: var(--orokin); margin-bottom: 10px; }
+.ga-links__title { font-family: var(--font-hud); text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.75rem; color: var(--orokin); margin-bottom: 10px; }
 .ga-linkgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; }
 .ga-linkcard {
   display: flex; align-items: center; gap: 12px; padding: 14px 16px; text-decoration: none;
@@ -514,7 +515,7 @@ onMounted(() => finishLoading())
 /* ── Sources ────────────────────────────────────────────────────────── */
 .ga-section--related { padding-bottom: 20px; }
 .ga-sources { padding: 18px 30px 26px; border-top: 1px solid rgba(255, 255, 255, 0.05); display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; }
-.ga-sources__tag { font-family: var(--font-hud); text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.68rem; color: var(--ink-dim); }
+.ga-sources__tag { font-family: var(--font-hud); text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.75rem; color: var(--ink-dim); }
 .ga-sources__link { color: var(--orokin); text-decoration: none; font-size: 0.86rem; }
 .ga-sources__link:hover { color: var(--gold-ink); }
 .ga-sources__sep { color: var(--ink-dim); }

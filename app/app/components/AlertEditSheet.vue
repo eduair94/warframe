@@ -41,10 +41,10 @@
         <!-- Direction: which single threshold this target arms. Both persist independently. -->
         <div class="text-caption text-medium-emphasis mb-1">{{ t('portfolio.sheet.directionLabel') }}</div>
         <v-btn-toggle v-model="direction" mandatory divided density="comfortable" color="primary" class="aes__dir mb-4">
-          <v-btn value="below" size="large" class="flex-1-1">
+          <v-btn value="below" :aria-pressed="direction === 'below'" size="large" class="flex-1-1">
             <v-icon start>mdi-arrow-down-bold</v-icon>{{ t('portfolio.sheet.below') }}
           </v-btn>
-          <v-btn value="above" size="large" class="flex-1-1">
+          <v-btn value="above" :aria-pressed="direction === 'above'" size="large" class="flex-1-1">
             <v-icon start>mdi-arrow-up-bold</v-icon>{{ t('portfolio.sheet.above') }}
           </v-btn>
         </v-btn-toggle>
@@ -56,6 +56,7 @@
           :placeholder="suggestedTarget"
           :label="t('portfolio.sheet.targetLabel')"
           :min="0"
+          :max="MAX_PLATINUM"
           control-variant="split"
           density="comfortable"
           variant="outlined"
@@ -69,6 +70,7 @@
             :key="p.label"
             size="small"
             variant="tonal"
+            role="button"
             :disabled="p.value == null"
             @click="applyPreset(p)"
           >
@@ -92,7 +94,10 @@
           type="number"
           inputmode="numeric"
           :min="0"
+          :max="MAX_UNITS"
           :label="t('portfolio.sheet.ownedQty')"
+          placeholder="1"
+          persistent-placeholder
           density="comfortable"
           variant="outlined"
           hide-details
@@ -225,8 +230,8 @@ const sparkPoints = computed<string | null>(() => {
   return pts.map((v, i) => `${(i * step).toFixed(1)},${(SPARK_H - (SPARK_H - 2) * ((v - min) / range) - 1).toFixed(1)}`).join(' ')
 })
 
-function onSave() {
-  if (!props.entry) return
+function onSave(event: Event) {
+  if (!props.entry || !rowIsValid(event, '.aes')) return
   emit('save', {
     url_name: props.entry.url_name,
     alertBelow: below.value,

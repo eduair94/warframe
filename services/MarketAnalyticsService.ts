@@ -16,6 +16,8 @@
  * supplies the already-loaded items and history documents.
  */
 
+import { PriceHistoryService } from './PriceHistoryService';
+
 /** A stored daily price point (matches PriceHistoryService.IPricePoint) */
 export interface IHistoryPoint {
   date: string; // 'YYYY-MM-DD'
@@ -94,6 +96,8 @@ const FLAT_TREND_THRESHOLD_PERCENT = 1;
 /** How many trailing points to expose for the sparkline */
 const SPARK_POINTS = 30;
 const MS_PER_DAY = 86_400_000;
+/** Relics sell every few days: how old a sale may be and still stand in for a day without one */
+const MIN_LOOKBACK_DAYS = 2;
 
 export class MarketAnalyticsService {
   private static tagsOf(item: IAnalyticsItemInput): string[] {
@@ -120,6 +124,14 @@ export class MarketAnalyticsService {
     return Number(p.sell) || 0;
   }
 
+  /** The days with a price; the newest one carries what the row shows now, so both agree. */
+  private static pricedDays(points: IHistoryPoint[], soldNow: number): IHistoryPoint[] {
+    const newest = points[points.length - 1];
+    return PriceHistoryService.pricedDays(
+      newest && soldNow > 0 ? [...points.slice(0, -1), { ...newest, avg_price: soldNow }] : points
+    );
+  }
+
   /** Shifts an ISO 'YYYY-MM-DD' date string by -n days (string-comparable). */
   private static shiftDate(iso: string, days: number): string {
     const t = Date.parse(iso + 'T00:00:00Z');
@@ -131,9 +143,11 @@ export class MarketAnalyticsService {
    * Percent change of the newest price versus the price ~n days earlier.
    * Returns null when the series does not reach back far enough.
    */
-  private static changeOverDays(points: IHistoryPoint[], n: number): number | null {
+  private static changeOverDays(points: IHistoryPoint[], n: number, today: string): number | null {
     if (points.length < 2) return null;
     const last = points[points.length - 1];
+    // Not sold for days: there is no change to report, only an old one.
+    if (last.date < MarketAnalyticsService.shiftDate(today, MIN_LOOKBACK_DAYS)) return null;
     const target = MarketAnalyticsService.shiftDate(last.date, n);
     // The series is oldest-first; if even the oldest point is newer than the
     // target date we simply don't have n days of history yet.
@@ -146,6 +160,8 @@ export class MarketAnalyticsService {
       else break;
     }
     if (!baseline || baseline === last) return null;
+    // A sale from months ago is not the price "a day ago": look back as far again, no further.
+    if (baseline.date < MarketAnalyticsService.shiftDate(target, Math.max(n, MIN_LOOKBACK_DAYS))) return null;
 
     const from = MarketAnalyticsService.priceOf(baseline);
     const to = MarketAnalyticsService.priceOf(last);
@@ -198,13 +214,20 @@ export class MarketAnalyticsService {
       const discountPct = avg_price > 0 && sell > 0 ? ((avg_price - sell) / avg_price) * 100 : 0;
 
       const points = historyByUrl.get(item.url_name) || [];
-      const prices = points.map((p) => MarketAnalyticsService.priceOf(p));
-      const validPrices = prices.filter((p) => p > 0);
+      const today = points.length ? points[points.length - 1].date : '';
+      const priced = MarketAnalyticsService.pricedDays(points, avg_price);
+      const validPrices = priced.map((p) => MarketAnalyticsService.priceOf(p));
 
-      const atl = validPrices.length ? Math.min(...validPrices) : null;
-      const ath = validPrices.length ? Math.max(...validPrices) : null;
+      // Today's price counts: below every stored day, it is the new low, not "-40% above the low".
+      const seen = validPrices.length && curPrice > 0 ? [...validPrices, curPrice] : validPrices;
+      const atl = seen.length ? Math.min(...seen) : null;
+      // The high is a sale, never an ask: anyone can list a 10p relic at 443p. Without a sale
+      // today there is no price to hold against it.
+      const onlyAsked = avg_price <= 0 && points.some((p) => Number(p.avg_price) > 0);
+      const highs = onlyAsked ? validPrices : seen;
+      const ath = highs.length ? Math.max(...highs) : null;
       const pctFromAtl = atl && atl > 0 && curPrice > 0 ? ((curPrice - atl) / atl) * 100 : null;
-      const pctFromAth = ath && ath > 0 && curPrice > 0 ? ((curPrice - ath) / ath) * 100 : null;
+      const pctFromAth = !onlyAsked && ath && ath > 0 && curPrice > 0 ? ((curPrice - ath) / ath) * 100 : null;
 
       let trend: 'up' | 'down' | 'flat' = 'flat';
       if (validPrices.length >= 2) {
@@ -229,16 +252,16 @@ export class MarketAnalyticsService {
         spreadPct,
         discountPct,
         dataDays: points.length,
-        change24h: MarketAnalyticsService.changeOverDays(points, 1),
-        change7d: MarketAnalyticsService.changeOverDays(points, 7),
-        change30d: MarketAnalyticsService.changeOverDays(points, 30),
-        volatility: MarketAnalyticsService.volatilityOf(prices),
+        change24h: MarketAnalyticsService.changeOverDays(priced, 1, today),
+        change7d: MarketAnalyticsService.changeOverDays(priced, 7, today),
+        change30d: MarketAnalyticsService.changeOverDays(priced, 30, today),
+        volatility: MarketAnalyticsService.volatilityOf(validPrices),
         trend,
         atl,
         ath,
         pctFromAtl,
         pctFromAth,
-        spark: prices.slice(-SPARK_POINTS).map((p) => Math.round(p)),
+        spark: validPrices.slice(-SPARK_POINTS).map((p) => Math.round(p)),
       });
     }
 

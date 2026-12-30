@@ -85,10 +85,10 @@ const lastY = computed(() => (points.value.length ? (points.value[points.value.l
   align-items: center;
   line-height: 0;
   /* Token fallbacks keep the component usable outside an .an subtree. */
-  --spark: var(--ink-dim, #868ca6);
+  --spark: var(--ink-dim, #9ba1b9);
 }
 .spark--empty {
-  color: var(--ink-dim, #868ca6);
+  color: var(--ink-dim, #9ba1b9);
   font-size: 0.8rem;
   line-height: 1;
 }

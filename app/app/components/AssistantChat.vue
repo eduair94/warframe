@@ -474,8 +474,6 @@ function onDrop(event: DragEvent) {
   background: var(--voidglass);
 }
 
-.chat__starter:focus-visible,
-.chat__trial button:focus-visible { outline: 2px solid var(--energy); outline-offset: 2px; }
 .chat__starter .v-icon { color: var(--orokin); }
 
 .chat__turn + .chat__turn { margin-top: 16px; }
@@ -535,7 +533,7 @@ function onDrop(event: DragEvent) {
   cursor: text;
 }
 
-.chat__composer:has(textarea:focus) { outline: 2px solid var(--energy); outline-offset: 1px; }
+.chat__composer:has(textarea:focus) { outline: 2px solid var(--energy); outline-offset: -2px; }
 .chat__composer :deep(.attach) { padding: 8px 8px 0; }
 
 /* The border is the one of the whole box: the field only holds the text. */
@@ -596,7 +594,8 @@ function onDrop(event: DragEvent) {
 .chat__trial { color: var(--ink); }
 
 .chat__trial button {
-  padding: 0 4px;
+  margin: -4px 0;
+  padding: 4px;
   border: 0;
   background: transparent;
   color: var(--gold-ink);

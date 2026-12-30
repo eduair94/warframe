@@ -1,5 +1,6 @@
 <template>
   <v-app>
+    <a class="skip-link" href="#content" @click.prevent="skipToContent">{{ t('nav.skip') }}</a>
     <v-app-bar color="#0b0c16" class="app-bar-orokin" style="z-index: 100">
       <div class="app-bar-row">
         <v-btn
@@ -13,20 +14,16 @@
           <v-icon>mdi-menu</v-icon>
           <span class="app-bar-label">{{ t('nav.menu') }}</span>
         </v-btn>
-        <v-tooltip text="Tenno Ledger" location="bottom" open-on-click>
-          <template #activator="{ props }">
-            <button
-              v-bind="props"
-              type="button"
-              class="app-brand"
-              aria-label="Tenno Ledger"
-              @click="scrollTop"
-            >
-              <img src="/favicon.svg" alt="" width="34" height="34" />
-              <span class="app-brand__name">Tenno <span>Ledger</span></span>
-            </button>
-          </template>
-        </v-tooltip>
+        <button
+          type="button"
+          class="app-brand"
+          aria-label="Tenno Ledger"
+          title="Tenno Ledger"
+          @click="scrollTop"
+        >
+          <img src="/favicon.svg" alt="" width="34" height="34" />
+          <span class="app-brand__name">Tenno <span>Ledger</span></span>
+        </button>
         <div class="app-bar-tools">
           <!-- Install availability is browser-only. Let its button grow into
                the free space on the left, keeping every other action fixed. -->
@@ -68,6 +65,7 @@
       id="site-navigation"
       v-model="drawer"
       :temporary="!tourActive"
+      :retain-focus="!tourActive"
       color="#0a0b14"
       width="278"
       class="nav-drawer"
@@ -124,69 +122,19 @@
         </v-list-item>
       </v-list>
     </v-navigation-drawer>
-    <v-main class="main">
+    <v-main id="content" class="main" tabindex="-1">
       <v-container :class="{ 'market-container': route.path === localePath('/') }">
         <slot />
         <!-- A new page is a new unit; changing its filters is not. -->
         <AdSlot :key="route.path" placement="content-end" />
       </v-container>
     </v-main>
-    <v-footer>
-      <div class="d-flex footer_content">
-        <span
-          >Tenno Ledger &copy; {{ new Date().getFullYear() }}</span
-        >
-        <a
-          class="footer_star"
-          href="https://github.com/eduair94/warframe"
-          target="_blank"
-          rel="noopener noreferrer"
-          @click="trackAction('footer_star_click')"
-        >
-          <v-icon size="14">mdi-star</v-icon> {{ t('star_on_github') }}
-        </a>
-        <a
-          v-if="onTrustpilot"
-          :href="TRUSTPILOT.page"
-          target="_blank"
-          rel="noopener noreferrer"
-          @click="trackAction('trustpilot_click', { source: 'footer', target: 'page' })"
-        >
-          Trustpilot
-        </a>
-        <span>{{ t('siteReviews.contact') }}: <span v-html="CONTACT_LINK" /></span>
-        <nuxt-link class="footer_star" :to="localePath('/privacy')">{{ t('privacyPage.link') }}</nuxt-link>
-        <nuxt-link class="footer_star" :to="localePath('/terms')">{{ t('termsPage.link') }}</nuxt-link>
-        <nuxt-link class="footer_star" :to="localePath('/developers')">{{ t('nav.items.developers') }}</nuxt-link>
-        <a
-          v-if="DISCORD.invite"
-          class="footer_star"
-          :href="DISCORD.invite"
-          target="_blank"
-          rel="noopener noreferrer"
-          @click="trackAction('discord_open', { source: 'footer' })"
-        >
-          Discord
-        </a>
-        <FeedbackLinks source="footer" />
-        <v-spacer />
-        <span
-          >{{ t('madeWith') }} <v-icon color="red">mdi-heart</v-icon>
-          {{ t('por') }}
-          <a href="https://www.linkedin.com/in/eduardo-airaudo/"
-            >Eduardo Airaudo</a
-          >
-          {{ t('and') }}
-          <a href="https://www.linkedin.com/in/reginascagliotti/"
-            >Regina Scagliotti</a
-          >
-        </span>
-      </div>
-    </v-footer>
+    <SiteFooter />
 
     <!-- Browser-language suggestion (client-only, cache-safe): offers a one-tap
          switch when the visitor's browser language differs from the current one. -->
     <LocaleSuggestion />
+    <OfflineNotice />
     <!-- Loaded with the first click: the footer links must not weigh on the page. -->
     <LazyFeedbackDialog v-if="feedbackUsed" />
     <ClientOnly><AssistantBubble /></ClientOnly>
@@ -195,8 +143,7 @@
 
 <script setup lang="ts">
 // LanguageMenu / GitHubButton auto-import from app/components — no manual import
-import { DISCORD } from '~/utils/discord'
-import { CONTACT_LINK } from '~/utils/contact'
+import { navLinks, type NavLink } from '~/utils/site-nav'
 import { FEEDBACK_KINDS, kindFromHash, type FeedbackKind } from '~/utils/siteFeedback'
 
 const { t, locale } = useI18n()
@@ -204,13 +151,6 @@ const { t, locale } = useI18n()
 const localePath = useLocalePath()
 const { trackAction, trackTour } = useAnalytics()
 const { viewer, salesOpen } = useAdFree()
-
-// The link shows only once the site has a Trustpilot page. Its own key: the
-// homepage reads the same endpoint for the reviews, the footer needs a yes or no.
-const { data: onTrustpilot } = useFetch('/api/site-reviews', {
-  key: 'on-trustpilot',
-  transform: ({ reviews }) => reviews !== null,
-})
 
 // Per-route SEO — one place that gives every page a unique, keyword-rich title
 // and meta description (og/twitter mirrors included). Pages only set i18n
@@ -260,15 +200,6 @@ defineOgImage('Void', {
 // BreadcrumbList JSON-LD for every non-home route (localized names + URLs).
 useBreadcrumbsLd()
 
-interface NavLink {
-  to: string
-  // i18n token resolved via t('nav.items.' + key)
-  key: string
-  icon: string
-  exact?: boolean
-  group?: string | null
-}
-
 const drawer = ref(false)
 // While the guided tour runs the drawer must stay open and NOT auto-close on
 // outside clicks (clicking driver.js's "Next" counts as one) — a temporary
@@ -276,47 +207,6 @@ const drawer = ref(false)
 // off-screen element. Non-temporary during the tour keeps the nav visible and
 // static so each step highlights correctly.
 const tourActive = ref(false)
-
-// Single source of truth for the grouped mobile/tablet drawer
-const navLinks: NavLink[] = [
-  { to: '/', key: 'home', icon: 'mdi-home-variant', exact: true, group: null },
-  { to: '/set', key: 'setPrices', icon: 'mdi-cube-outline', group: 'Prices' },
-  { to: '/relic', key: 'relicPrices', icon: 'mdi-diamond-stone', group: 'Prices' },
-  { to: '/live', key: 'liveSignals', icon: 'mdi-access-point', group: 'Analytics' },
-  { to: '/comparison', key: 'setVsParts', icon: 'mdi-scale-balance', group: 'Analytics' },
-  { to: '/relics-value', key: 'relicValue', icon: 'mdi-treasure-chest-outline', group: 'Analytics' },
-  { to: '/flip', key: 'flipFinder', icon: 'mdi-trending-up', group: 'Analytics' },
-  { to: '/screener', key: 'screener', icon: 'mdi-table-search', group: 'Analytics' },
-  { to: '/movers', key: 'topMovers', icon: 'mdi-swap-vertical-bold', group: 'Analytics' },
-  { to: '/volatility', key: 'volatility', icon: 'mdi-pulse', group: 'Analytics' },
-  { to: '/timing', key: 'timing', icon: 'mdi-clock-alert-outline', group: 'Analytics' },
-  { to: '/vault-spikes', key: 'vaultSpikes', icon: 'mdi-rocket-launch-outline', group: 'Analytics' },
-  { to: '/vaulted', key: 'vaulted', icon: 'mdi-lock-outline', group: 'Analytics' },
-  { to: '/vaulted-worth', key: 'vaultedWorth', icon: 'mdi-cart-check', group: 'Analytics' },
-  { to: '/star-chart', key: 'starChart', icon: 'mdi-orbit', group: 'Analytics' },
-  { to: '/star-chart-3d', key: 'dropMap3d', icon: 'mdi-rotate-orbit', group: 'Analytics' },
-  { to: '/mission', key: 'missions', icon: 'mdi-map-search-outline', group: 'Analytics' },
-  { to: '/ducats', key: 'ducats', icon: 'mdi-cash-multiple', group: 'Analytics' },
-  { to: '/endo', key: 'endoPlat', icon: 'mdi-swap-horizontal', group: 'Tools' },
-  { to: '/relic-farming', key: 'relicFarming', icon: 'mdi-timer-sand', group: 'Tools' },
-  { to: '/forma-relics', key: 'formaRelics', icon: 'mdi-vector-triangle', group: 'Tools' },
-  { to: '/riven-value', key: 'rivenValue', icon: 'mdi-star-four-points-outline', group: 'Tools' },
-  { to: '/assistant', key: 'assistant', icon: 'mdi-creation', group: 'Tools' },
-  { to: '/portfolio', key: 'portfolio', icon: 'mdi-briefcase-variant-outline', group: 'Tools' },
-  { to: '/tools', key: 'communityTools', icon: 'mdi-tools', group: 'Tools' },
-  { to: '/foundry', key: 'foundry', icon: 'mdi-anvil', group: 'Account' },
-  { to: '/vault', key: 'vault', icon: 'mdi-treasure-chest', group: 'Account' },
-  { to: '/goals', key: 'goals', icon: 'mdi-target', group: 'Account' },
-  { to: '/ledger', key: 'ledger', icon: 'mdi-notebook-outline', group: 'Account' },
-  { to: '/account', key: 'account', icon: 'mdi-account-cog-outline', group: 'Account' },
-  { to: '/guides', key: 'knowledgeCenter', icon: 'mdi-book-open-page-variant', group: 'Guides' },
-  { to: '/guides/new-player', key: 'newPlayerGuide', icon: 'mdi-flag-checkered', group: 'Guides' },
-  { to: '/faq', key: 'faq', icon: 'mdi-help-circle-outline', group: 'Guides' },
-  { to: '/guides/endo', key: 'endoGuide', icon: 'mdi-book-open-variant', group: 'Guides' },
-  { to: '/circuit', key: 'circuit', icon: 'mdi-calendar-sync', group: 'Resources' },
-  { to: '/creators', key: 'creators', icon: 'mdi-youtube', group: 'Resources' },
-  { to: '/developers', key: 'developers', icon: 'mdi-api', group: 'Resources' },
-]
 
 // Groups the nav links for the drawer, in a fixed section order
 const SECTION_KEYS: Record<string, string> = {
@@ -339,9 +229,26 @@ const drawerSections = computed(() => {
     .filter((s) => s.items.length)
 })
 
+/** With the keyboard: past the bar, to the page. */
+function skipToContent() {
+  document.getElementById('content')?.focus()
+}
 function scrollTop() {
   window.scrollTo(0, 0)
 }
+
+// The open menu covers the page, so the keyboard goes into it, stays there, and Escape closes it.
+useReturnFocus(drawer)
+function closeOnEscape(event: KeyboardEvent) {
+  if (event.key === 'Escape') drawer.value = false
+}
+watch(() => drawer.value && !tourActive.value, async (open) => {
+  if (!open) return document.removeEventListener('keydown', closeOnEscape)
+  document.addEventListener('keydown', closeOnEscape)
+  await nextTick()
+  document.querySelector<HTMLElement>('#site-navigation a')?.focus({ preventScroll: true })
+})
+onBeforeUnmount(() => document.removeEventListener('keydown', closeOnEscape))
 
 function toggleDrawer() {
   drawer.value = !drawer.value
@@ -440,6 +347,23 @@ async function startTour() {
 
 
 <style>
+.skip-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 3000;
+  padding: 10px 16px;
+  border: 1px solid #c8a85c;
+  background: #0b0c16;
+  color: #e7cf95;
+  font-weight: 600;
+}
+.skip-link:not(:focus) {
+  transform: translateY(-200%);
+}
+#content:focus {
+  outline: none;
+}
 .main {
   background:
     radial-gradient(100% 55% at 50% 0%, rgba(200, 168, 92, 0.06), transparent 62%),
@@ -510,10 +434,6 @@ async function startTour() {
   background: rgba(200, 168, 92, 0.11);
   box-shadow: none;
   transform: none;
-}
-.app-bar-row :is(.v-btn, .app-brand):focus-visible {
-  outline: 2px solid var(--energy);
-  outline-offset: 1px;
 }
 .app-brand {
   background: transparent;
@@ -641,23 +561,12 @@ body .v-app-bar.v-app-bar--fixed {
   height: 264px;
 }
 
-@media (min-width: 768px) {
-  .footer_content {
-    max-width: calc(100vw - 150px);
-    width: 100%;
-  }
-}
-
 #arc-widget-container iframe {
   display: none !important;
   pointer-events: none !important;
 }
 
 @media (max-width: 768px) {
-  body .v-footer {
-    padding-bottom: max(16px, env(safe-area-inset-bottom));
-    height: auto !important;
-  }
   body .v-data-table > .v-data-table__wrapper > table > tbody > tr > td,
   .v-data-table > .v-data-table__wrapper > table > thead > tr > td,
   .v-data-table > .v-data-table__wrapper > table > tfoot > tr > td {
@@ -743,10 +652,6 @@ body .v-app-bar.v-app-bar--fixed {
   color: #e7cf95 !important;
   background: rgba(200, 168, 92, 0.12);
 }
-.app-nav__item:focus-visible {
-  outline: 2px solid #35d6d0;
-  outline-offset: -2px;
-}
 .app-nav__item.nuxt-link-exact-active {
   color: #17130a !important;
   background: #c8a85c;
@@ -784,7 +689,7 @@ body .v-app-bar.v-app-bar--fixed {
   font-family: 'Rajdhani', sans-serif;
   text-transform: uppercase;
   letter-spacing: 0.2em;
-  font-size: 0.66rem;
+  font-size: 0.75rem;
   color: #8f95ab;
 }
 .nav-drawer__title {
@@ -797,7 +702,7 @@ body .v-app-bar.v-app-bar--fixed {
   font-family: 'Rajdhani', sans-serif !important;
   text-transform: uppercase;
   letter-spacing: 0.16em;
-  font-size: 0.68rem !important;
+  font-size: 0.75rem !important;
   color: #c8a85c !important;
   height: auto !important;
   padding: 14px 16px 6px !important;
@@ -822,6 +727,9 @@ body .v-app-bar.v-app-bar--fixed {
 .nav-drawer .v-list-item--active .v-list-item__title {
   color: #e7cf95 !important;
 }
+.nav-drawer .v-list-item-title {
+  white-space: normal;
+}
 .nav-drawer .v-list-item__title {
   font-family: 'Rajdhani', sans-serif;
   font-weight: 600;
@@ -844,6 +752,8 @@ body .v-app-bar.v-app-bar--fixed {
 }
 /* Use the available desktop width for the market's price columns. */
 .v-container.market-container { max-width: 1680px; }
+/* The air before the footer belongs to the page, with its background. */
+.main > .v-container { padding-bottom: 40px; }
 /* Leave room for Drops at laptop widths. Keep narrow mobile cards unchanged. */
 @media (min-width: 600px) and (max-width: 1499px) {
   .v-container.market-container .money_table > .v-table__wrapper > table > :is(thead, tbody) > tr > :is(th, td) {
@@ -1020,34 +930,6 @@ body .v-app-bar.v-app-bar--fixed {
   color: #c8a85c !important;
   font-family: 'Rajdhani', sans-serif;
   letter-spacing: 0.04em;
-}
-
-/* ---- Footer (Orokin void) --------------------------------------------- */
-body .v-footer {
-  background: #0a0b14 !important;
-  border-top: 1px solid rgba(200, 168, 92, 0.28) !important;
-  color: #9aa0b8 !important;
-  font-family: 'Rajdhani', sans-serif;
-  letter-spacing: 0.03em;
-}
-body .v-footer a {
-  color: #c8a85c !important;
-  text-decoration: none;
-}
-body .v-footer a:hover {
-  color: #e7cf95 !important;
-}
-.footer_content {
-  flex-wrap: wrap;
-  gap: 4px 14px;
-}
-.footer_star {
-  display: inline-flex;
-  align-items: center;
-  gap: 3px;
-}
-.footer_star .v-icon {
-  color: #c8a85c;
 }
 
 body {

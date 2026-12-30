@@ -121,15 +121,15 @@
           </div>
           <div class="rld__mstat">
             <span class="rld__mlbl">{{ t('relicsValue.dialog.market.topBid') }}</span>
-            <span class="rld__mval">{{ fmtPlat(mkt.buy) }}p</span>
+            <span class="rld__mval">{{ priceOrDash(mkt.buy, fmtPlat) }}</span>
           </div>
           <div class="rld__mstat">
             <span class="rld__mlbl">{{ t('relicsValue.dialog.market.lowAsk') }}</span>
-            <span class="rld__mval">{{ fmtPlat(mkt.sell) }}p</span>
+            <span class="rld__mval">{{ priceOrDash(mkt.sell, fmtPlat) }}</span>
           </div>
           <div class="rld__mstat">
             <span class="rld__mlbl">{{ t('relicsValue.dialog.market.avg48h') }}</span>
-            <span class="rld__mval">{{ fmtPlat(mkt.avgPrice) }}p</span>
+            <span class="rld__mval">{{ priceOrDash(mkt.avgPrice, fmtPlat) }}</span>
           </div>
           <div class="rld__mstat">
             <span class="rld__mlbl">{{ t('relicsValue.dialog.market.vol48h') }}</span>
@@ -294,6 +294,7 @@ const emit = defineEmits<{
   (e: 'update:modelValue', value: boolean): void
   (e: 'open-item', itemName: string, thumb: string): void
 }>()
+useReturnFocus(() => props.modelValue)
 
 const { t } = useI18n()
 const { localName, localItemName } = useLocalizedName()
@@ -612,7 +613,7 @@ function rarityColor(rarity: string): string {
   font-family: 'Rajdhani', sans-serif;
   text-transform: uppercase;
   letter-spacing: 0.2em;
-  font-size: 0.64rem;
+  font-size: 0.75rem;
   color: #8f95ab;
 }
 .rld__title {
@@ -628,7 +629,7 @@ function rarityColor(rarity: string): string {
 }
 .rld__badge {
   font-family: 'Rajdhani', sans-serif;
-  font-size: 0.58rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   padding: 2px 6px;
@@ -656,7 +657,6 @@ function rarityColor(rarity: string): string {
   transition: color 0.15s ease, border-color 0.15s ease;
 }
 .rld__close:hover { color: #e7cf95; border-color: rgba(200, 168, 92, 0.5); }
-.rld__close:focus-visible { outline: 2px solid #35d6d0; outline-offset: 2px; }
 
 .rld__body { padding: 16px 20px; overflow-y: auto; overflow-x: hidden; }
 
@@ -688,7 +688,7 @@ function rarityColor(rarity: string): string {
   font-family: 'Rajdhani', sans-serif;
   text-transform: uppercase;
   letter-spacing: 0.09em;
-  font-size: 0.66rem;
+  font-size: 0.75rem;
   color: #8f95ab;
 }
 .rld__pan-val {
@@ -702,7 +702,7 @@ function rarityColor(rarity: string): string {
 .rld__pan-val span { font-size: 0.9rem; color: #9aa0b8; margin-left: 2px; }
 .rld__pan.is-win .rld__pan-val { color: #e7cf95; }
 .rld__ledger.is-sell .rld__pan.is-win .rld__pan-val { color: #7fd8df; }
-.rld__pan-note { font-size: 0.66rem; color: #6f758c; margin-top: 5px; }
+.rld__pan-note { font-size: 0.75rem; color: var(--ink-dim); margin-top: 5px; }
 .rld__vs {
   display: flex;
   flex-direction: column;
@@ -725,13 +725,13 @@ function rarityColor(rarity: string): string {
 .rld__vs-txt.is-good { color: #7bd6a4; }
 .rld__vs-txt.is-alt { color: #4fb3bf; }
 .rld__vs-txt.is-even { color: #b6bcd0; }
-.rld__vs-amt { font-size: 0.68rem; color: #8f95ab; text-align: center; }
+.rld__vs-amt { font-size: 0.75rem; color: #8f95ab; text-align: center; }
 
 /* Refinement toggle */
 .rld__refine-row { display: flex; align-items: center; gap: 12px; margin-top: 14px; }
 .rld__refine-lbl {
   font-family: 'Rajdhani', sans-serif; text-transform: uppercase;
-  letter-spacing: 0.1em; font-size: 0.66rem; color: #8f95ab;
+  letter-spacing: 0.1em; font-size: 0.75rem; color: #8f95ab;
 }
 .rld__refine-toggle {
   display: inline-flex;
@@ -752,7 +752,6 @@ function rarityColor(rarity: string): string {
 }
 .rld__refine-btn:hover { color: #e7cf95; }
 .rld__refine-btn.is-on { background: rgba(212, 175, 90, 0.9); color: #17131f; }
-.rld__refine-btn:focus-visible { outline: 2px solid #35d6d0; outline-offset: -2px; }
 
 /* Where this relic drops — mission-node farm list */
 .rld__farm {
@@ -779,10 +778,10 @@ function rarityColor(rarity: string): string {
 .rld__node-where--link { cursor: pointer; border-radius: 6px; transition: background 120ms ease; }
 .rld__node-where--link:hover .rld__node-place { color: #7af0ea; }
 .rld__node-place { color: #eef1f8; font-weight: 600; font-size: 0.92rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.rld__node-planet { color: #8f95ab; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.06em; }
+.rld__node-planet { color: #8f95ab; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; }
 .rld__node-mode { color: #b6bcd0; font-size: 0.78rem; white-space: nowrap; flex: none; }
 .rld__node-rot {
-  font-family: 'Rajdhani', sans-serif; font-weight: 700; font-size: 0.7rem;
+  font-family: 'Rajdhani', sans-serif; font-weight: 700; font-size: 0.75rem;
   width: 19px; height: 19px; flex: none;
   display: grid; place-items: center; border-radius: 2px; color: #0c0d18; background: #6f7796;
 }
@@ -795,7 +794,7 @@ function rarityColor(rarity: string): string {
 .rld__morebtn {
   margin-top: 8px;
   font-family: 'Rajdhani', sans-serif; text-transform: uppercase; letter-spacing: 0.06em;
-  font-size: 0.72rem; color: #8f95ab; background: transparent;
+  font-size: 0.75rem; color: #8f95ab; background: transparent;
   border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 4px; padding: 4px 12px; cursor: pointer;
   transition: color 0.15s ease, border-color 0.15s ease;
 }
@@ -814,14 +813,14 @@ function rarityColor(rarity: string): string {
 .rld__mstat { display: flex; flex-direction: column; min-width: 0; }
 .rld__mlbl {
   font-family: 'Rajdhani', sans-serif; text-transform: uppercase;
-  letter-spacing: 0.1em; font-size: 0.6rem; color: #8f95ab;
+  letter-spacing: 0.1em; font-size: 0.75rem; color: #8f95ab;
 }
 .rld__mval { font-variant-numeric: tabular-nums; color: #eef1f8; font-size: 0.98rem; font-weight: 600; }
 .rld__mstat.is-strong .rld__mval { color: #e7cf95; }
 .rld__mval.is-thin { color: #e0a3a3; }
 .rld__flag {
   font-family: 'Rajdhani', sans-serif;
-  font-size: 0.74rem;
+  font-size: 0.75rem;
   color: #d9b45a;
   margin: 9px 2px 0;
   line-height: 1.4;
@@ -853,7 +852,6 @@ function rarityColor(rarity: string): string {
 }
 .rld__qty-btn:hover:not(:disabled) { background: rgba(79, 179, 191, 0.22); color: #fff; }
 .rld__qty-btn:disabled { opacity: 0.4; cursor: default; }
-.rld__qty-btn:focus-visible { outline: 2px solid #35d6d0; outline-offset: 2px; }
 .rld__qty-in {
   width: 58px; text-align: center;
   font-variant-numeric: tabular-nums; font-size: 0.98rem; font-weight: 700;
@@ -864,7 +862,7 @@ function rarityColor(rarity: string): string {
 .rld__qty-in:focus-visible { outline: 2px solid #35d6d0; outline-offset: 1px; }
 .rld__qty-lbl {
   font-family: 'Rajdhani', sans-serif; text-transform: uppercase;
-  letter-spacing: 0.08em; font-size: 0.68rem; color: #8f95ab;
+  letter-spacing: 0.08em; font-size: 0.75rem; color: #8f95ab;
 }
 .rld__bulk-state {
   font-family: 'Rajdhani', sans-serif; font-size: 0.86rem; color: #8f95ab;
@@ -891,30 +889,30 @@ function rarityColor(rarity: string): string {
 .rld__quote--buy { border-left: 2px solid #c8a85c; }
 .rld__quote-lbl {
   font-family: 'Rajdhani', sans-serif; text-transform: uppercase;
-  letter-spacing: 0.06em; font-size: 0.66rem; color: #8f95ab;
+  letter-spacing: 0.06em; font-size: 0.75rem; color: #8f95ab;
 }
 .rld__quote-val {
   font-family: 'Cinzel', serif; font-size: 1.5rem; line-height: 1.1;
   color: #eef1f8; margin-top: 3px; font-variant-numeric: tabular-nums;
 }
-.rld__quote-val span { font-size: 0.72rem; color: #9aa0b8; margin-left: 3px; }
+.rld__quote-val span { font-size: 0.75rem; color: #9aa0b8; margin-left: 3px; }
 .rld__quote--sell .rld__quote-val { color: #7fd8df; }
 .rld__quote--buy .rld__quote-val { color: #e7cf95; }
 .rld__quote-val.is-none { font-family: 'Rajdhani', sans-serif; font-size: 0.9rem; color: #8f95ab; font-style: italic; }
 .rld__quote-sub { font-size: 0.76rem; color: #b6bcd0; margin-top: 3px; font-variant-numeric: tabular-nums; }
-.rld__quote-warn { font-size: 0.7rem; color: #e0a35a; margin-top: 4px; }
-.rld__quote-note { font-size: 0.66rem; color: #6f758c; margin-top: 5px; }
+.rld__quote-warn { font-size: 0.75rem; color: #e0a35a; margin-top: 4px; }
+.rld__quote-note { font-size: 0.75rem; color: var(--ink-dim); margin-top: 5px; }
 /* The one genuinely-wide element — the fill ladder — scrolls on its own axis
    so the dialog body never has to. */
 .rld__ladderwrap { overflow-x: auto; margin-top: 7px; padding-bottom: 2px; }
 .rld__ladder { display: inline-flex; gap: 5px; white-space: nowrap; }
 .rld__rung {
   flex: none;
-  font-size: 0.7rem; font-variant-numeric: tabular-nums; color: #cfd4e4;
+  font-size: 0.75rem; font-variant-numeric: tabular-nums; color: #cfd4e4;
   background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 3px; padding: 2px 6px;
 }
-.rld__rung small { color: #7f879c; margin-left: 1px; }
+.rld__rung small { color: var(--ink-dim); margin-left: 1px; }
 
 /* Drops */
 .rld__sec { margin-top: 18px; }
@@ -926,7 +924,7 @@ function rarityColor(rarity: string): string {
   font-size: 0.8rem;
   color: #c8a85c;
 }
-.rld__sec-hint { font-size: 0.72rem; color: #6f758c; }
+.rld__sec-hint { font-size: 0.75rem; color: var(--ink-dim); }
 .rld__drops { list-style: none; padding: 0; margin: 0; }
 .rld__drop {
   display: flex;
@@ -951,24 +949,24 @@ a.rld__drop-name:hover { color: #7ff0eb; text-decoration: underline; }
 .rld__drop-name.is-plain { color: #b6bcd0; }
 .rld__vtag {
   display: inline-block; width: fit-content;
-  font-size: 0.58rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
+  font-size: 0.75rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
   color: #b6bcd0; background: rgba(138, 143, 163, 0.16);
   border: 1px solid rgba(138, 143, 163, 0.38); border-radius: 4px; padding: 0 5px;
 }
 .rld__drop-meta {
   display: inline-flex; align-items: center; gap: 6px;
-  font-size: 0.74rem; color: #8f95ab;
+  font-size: 0.75rem; color: #8f95ab;
 }
 .rld__dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex: none; }
 .rld__drop-num { text-align: right; flex: none; display: flex; flex-direction: column; }
 .rld__drop-price { font-variant-numeric: tabular-nums; color: #eef1f8; font-size: 0.94rem; font-weight: 600; }
-.rld__drop-vol { font-size: 0.66rem; color: #6f758c; text-transform: uppercase; letter-spacing: 0.05em; }
+.rld__drop-vol { font-size: 0.75rem; color: var(--ink-dim); text-transform: uppercase; letter-spacing: 0.05em; }
 .rld__drop-contrib {
   text-align: right; flex: none; display: flex; flex-direction: column;
   min-width: 62px;
 }
 .rld__contrib-val { font-variant-numeric: tabular-nums; color: #7bd6a4; font-size: 0.9rem; font-weight: 700; }
-.rld__contrib-lbl { font-size: 0.6rem; color: #6f758c; text-transform: uppercase; letter-spacing: 0.05em; }
+.rld__contrib-lbl { font-size: 0.75rem; color: var(--ink-dim); text-transform: uppercase; letter-spacing: 0.05em; }
 .rld__drop-drops {
   flex: none; color: #4fb3bf; background: transparent;
   border: 1px solid rgba(79, 179, 191, 0.3);
@@ -977,7 +975,6 @@ a.rld__drop-name:hover { color: #7ff0eb; text-decoration: underline; }
   transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
 }
 .rld__drop-drops:hover { color: #d4af5a; border-color: rgba(212, 175, 90, 0.5); background: rgba(212, 175, 90, 0.08); }
-.rld__drop-drops:focus-visible { outline: 2px solid #35d6d0; outline-offset: 2px; }
 
 /* Footer links */
 .rld__foot {

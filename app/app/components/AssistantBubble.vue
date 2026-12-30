@@ -8,7 +8,7 @@
       variant="flat"
       height="48"
       aria-haspopup="dialog"
-      :aria-label="t('assistant.open')"
+      :aria-label="`${t('assistant.ask')} · ${t('assistant.open')}`"
       @click="show"
     >
       <v-icon size="22">mdi-creation</v-icon>
@@ -175,8 +175,15 @@ watch(() => route.fullPath, () => {
   body:has(.v-snackbar.v-overlay--active) .ask { --ask-lift: 128px; }
 }
 
-/* The last links of the page are never under the button. */
+/* The last line of the page leaves its corner to the button. */
+@media (width < 1290px) {
+  body:has(.ask) .foot__end {
+    min-height: 48px;
+    padding-inline-end: 144px;
+  }
+}
+
 @media (width <= 768px) {
-  body:has(.ask) .v-footer.v-footer { padding-bottom: calc(80px + env(safe-area-inset-bottom)); }
+  body:has(.ask) .foot__end { padding-inline-end: 64px; }
 }
 </style>

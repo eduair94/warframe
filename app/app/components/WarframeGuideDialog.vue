@@ -129,6 +129,8 @@
             bg-color="rgba(10,11,20,0.8)"
             prepend-inner-icon="mdi-magnify"
             :label="t('guideDialog.search')"
+            placeholder="Forma"
+            persistent-placeholder
           ></v-text-field>
           <div class="wg-tabs">
             <button
@@ -187,6 +189,7 @@ const emit = defineEmits<{
   (e: 'update:modelValue', v: boolean): void
   (e: 'locate', payload: GuideLocate): void
 }>()
+useReturnFocus(() => props.modelValue)
 
 // fullscreen below 960px — matches this component's own CSS breakpoint
 // (Vuetify's default `mobile` flips at 1280, which would fullscreen desktops)
@@ -336,7 +339,7 @@ function fmtChanceRange(src: GuideDropSource): string {
   font-family: 'Rajdhani', sans-serif;
   text-transform: uppercase;
   letter-spacing: 0.22em;
-  font-size: 0.66rem;
+  font-size: 0.75rem;
   color: #8f95ab;
 }
 .wg-head {
@@ -456,10 +459,6 @@ function fmtChanceRange(src: GuideDropSource): string {
 .wg-row:hover {
   background: rgba(200, 168, 92, 0.06);
 }
-.wg-row:focus-visible {
-  outline: 2px solid #35d6d0;
-  outline-offset: -2px;
-}
 .wg-row__name {
   font-family: 'Rajdhani', sans-serif;
   font-weight: 700;
@@ -482,15 +481,15 @@ function fmtChanceRange(src: GuideDropSource): string {
 }
 .wg-source-note {
   margin: 14px 2px 0;
-  font-size: 0.74rem;
-  color: #767c92;
+  font-size: 0.75rem;
+  color: var(--ink-dim);
 }
 
 /* badges */
 .wg-badge {
   font-family: 'Rajdhani', sans-serif;
   font-weight: 700;
-  font-size: 0.64rem;
+  font-size: 0.75rem;
   text-transform: uppercase;
   letter-spacing: 0.1em;
   padding: 2px 8px;
@@ -626,14 +625,10 @@ function fmtChanceRange(src: GuideDropSource): string {
 .wg-chip em {
   font-style: normal;
   color: #8f95ab;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
 }
 button.wg-chip {
   cursor: pointer;
-}
-button.wg-chip:focus-visible {
-  outline: 2px solid #35d6d0;
-  outline-offset: 1px;
 }
 .wg-chip--relic {
   border-color: rgba(53, 214, 208, 0.45);
@@ -650,7 +645,7 @@ button.wg-chip:focus-visible {
   background: rgba(231, 207, 149, 0.08);
 }
 .wg-chip__vault {
-  font-size: 0.62rem;
+  font-size: 0.75rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: #e0a3a3;
@@ -658,8 +653,8 @@ button.wg-chip:focus-visible {
   padding-left: 6px;
 }
 .wg-more {
-  font-size: 0.74rem;
-  color: #767c92;
+  font-size: 0.75rem;
+  color: var(--ink-dim);
   font-family: 'Rajdhani', sans-serif;
 }
 </style>

@@ -29,8 +29,8 @@
               {{ t('home.filters.search') }}
             </v-btn>
           </form>
-          <div v-if="popularSets.length" class="market-popular">
-            <span>{{ t('home.landing.popular') }}</span>
+          <div v-if="popularSets.length || !allItems.length" class="market-popular">
+            <span v-if="popularSets.length">{{ t('home.landing.popular') }}</span>
             <button
               v-for="item in popularSets"
               :key="item.url_name"
@@ -73,9 +73,10 @@
           v-model:page="marketPage"
           :row-props="rowProps"
           :headers="headers"
-          :items="all_items"
-          :items-per-page="50"
+          :items="tableItems"
+          :items-per-page="FIRST_ROWS"
           :items-per-page-options="[10, 20, 30, 40, 50]"
+          :page-text="pageText"
           class="money_table"
           @update:page="onPageUpdate"
           @update:sort-by="onSortBy"
@@ -104,6 +105,7 @@
                       <template v-if="multiSort" #chip="{ item }">
                         <v-chip
                           size="small"
+                          role="button"
                           :append-icon="getSortIcon(item)"
                           @mousedown.stop.prevent
                           @click.stop="toggleSort(item, undefined, true)"
@@ -177,6 +179,8 @@
                     type="number"
                     min="0"
                     :label="t('home.filters.minVolume')"
+                    placeholder="10"
+                    persistent-placeholder
                     hide-details
                     variant="outlined"
                     density="compact"
@@ -224,6 +228,8 @@
                     item-title="text"
                     item-value="value"
                     :label="t('home.advanced.includeTags')"
+                    placeholder="Prime"
+                    persistent-placeholder
                     :menu-props="marketMenu"
                     multiple
                     chips
@@ -243,6 +249,8 @@
                     item-title="text"
                     item-value="value"
                     :label="t('home.advanced.excludeTags')"
+                    placeholder="Relic"
+                    persistent-placeholder
                     :menu-props="marketMenu"
                     multiple
                     chips
@@ -275,12 +283,12 @@
             </v-theme-provider>
           </template>
           <template #no-data>
-            <div class="py-5">
+            <CatalogueEmpty>
               <p role="status" class="mb-2">{{ t('portfolio.noMatches') }}</p>
               <v-btn variant="outlined" prepend-icon="mdi-restore" @click="reset">
                 {{ t('home.a11y.resetFilters') }}
               </v-btn>
-            </div>
+            </CatalogueEmpty>
           </template>
           <template #expanded-row="{ columns, item }">
             <tr class="rank-detail-row">
@@ -363,7 +371,7 @@
             </tr>
           </template>
           <template #item.item_name="{ item, index }">
-            <div class="market-item">
+            <div class="market-item" @click="onCardTap($event, item)">
               <img
                 width="50"
                 height="50"
@@ -454,6 +462,9 @@
           <template #item.market.avg_price="{ item }">
              {{ fixPrice(item.market.avg_price) }}
           </template>
+          <template #item.market.diff="{ item }">
+            {{ spreadOf(item.market) ?? '—' }}
+          </template>
           <template #item.market.last_completed="{ item }">
             <LastTransactionCell
               :last-completed="item.market.last_completed"
@@ -470,6 +481,8 @@
                 v-for="(tag, index) in item.tags"
                 :key="index"
                 size="small"
+                role="button"
+                :aria-pressed="includedTags.includes(tag)"
                 @click.stop="addTagToFilter(tag)"
                 style="cursor: pointer"
                 :color="includedTags.includes(tag) ? 'primary' : undefined"
@@ -676,6 +689,15 @@ const redditThreadUrl =
 
 const route = useRoute()
 const all_items = ref<any[]>([])
+// The server and the first paint need only the page they show; the browser takes the rest once it is running.
+const FIRST_ROWS = 50
+const wholeTable = ref(false)
+onMounted(() => { wholeTable.value = true })
+const tableItems = computed(() => (wholeTable.value ? all_items.value : mostTraded(all_items.value, FIRST_ROWS)))
+// Until then the count of the footer comes from here: the table only knows the rows it was given.
+const pageText = computed(() => (wholeTable.value || !tableItems.value.length
+  ? undefined
+  : vuetifyText('$vuetify.dataFooter.pageText', 1, tableItems.value.length, all_items.value.length)))
 const min_volume = ref(0)
 // Deep-linkable search (?q=…): powers the WebSite SearchAction / sitelinks
 // searchbox declared in app.vue and lets any /?q=ash+prime link land pre-filtered.
@@ -714,6 +736,7 @@ const activeFilters = computed(() =>
 )
 const detailedItems = ref(new Set<string>())
 const transactionDialog = ref(false)
+useReturnFocus(transactionDialog)
 const selectedTransactionItem = ref<any>(null)
 const priceHistoryPoints = ref<any[]>([])
 const priceHistoryTrend = ref<any>(null)
@@ -776,7 +799,14 @@ const headers = computed(() => {
         return priceA - priceB
       },
     },
-    { title: t('col_diff'), key: 'market.diff', width: 'auto' },
+    {
+      title: t('col_diff'),
+      key: 'market.diff',
+      width: 'auto',
+      value: (item: any) => spreadOf(item.market),
+      sort: (a: number | null, b: number | null) =>
+        compareSpread(a, b, sortBy.value.find((s) => s.key === 'market.diff')?.order),
+    },
     { title: t('home.landing.volume'), key: 'market.volume', width: 'auto' },
     { title: t('col_tags'), key: 'tags' },
     { title: t('home.headers.updated'), key: 'priceUpdate' },
@@ -949,7 +979,7 @@ async function loadRankPrices(item: any, force = false) {
 }
 
 function fixPrice(price: number) {
-  if (!price) return 0
+  if (!price) return '—'
   return Math.round(price * 100) / 100
 }
 
@@ -1192,6 +1222,11 @@ function tableSource() {
   return window.matchMedia('(max-width: 1199.98px)').matches ? 'mobile_card' : 'table'
 }
 
+/** On the phone layout the whole head of a card opens it, not only its arrow. */
+function onCardTap(event: MouseEvent, item: any) {
+  if (tableSource() === 'mobile_card' && !(event.target as Element).closest('a, button')) toggleDetails(item)
+}
+
 function onMarketLink(item: any, index?: number) {
   trackMarketOpen(item.item_name, {
     position: typeof index === 'number' ? index + 1 : undefined,
@@ -1382,7 +1417,7 @@ onBeforeUnmount(() => {
 }
 .rd-banner__node-icon { transform: rotate(-45deg); color: #ff4500; }
 .rd-banner__text { flex: 1; min-width: 0; }
-.rd-banner__eyebrow { font-family: 'Rajdhani', sans-serif; text-transform: uppercase; letter-spacing: 0.18em; font-size: 0.66rem; color: #ff4500; margin-bottom: 3px; }
+.rd-banner__eyebrow { font-family: 'Rajdhani', sans-serif; text-transform: uppercase; letter-spacing: 0.18em; font-size: 0.75rem; color: #ff4500; margin-bottom: 3px; }
 .rd-banner__title { font-family: 'Cinzel', serif; color: #e7cf95; font-size: 1.05rem; line-height: 1.25; font-weight: 400; margin: 0; }
 .rd-banner__sub { color: #b6bcd0; font-size: 0.86rem; margin-top: 4px; line-height: 1.5; }
 .rd-banner__cta.v-btn {
@@ -1413,7 +1448,6 @@ onBeforeUnmount(() => {
 }
 .rank-detail {
   padding: 14px 18px 18px;
-  scroll-margin-top: 72px;
   border-top: 1px solid rgba(53, 214, 208, 0.18);
   border-bottom: 1px solid rgba(200, 168, 92, 0.2);
 }
@@ -1435,7 +1469,7 @@ onBeforeUnmount(() => {
   background: #14162a !important;
   color: #8f95ab !important;
   font-family: 'Rajdhani', sans-serif;
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }

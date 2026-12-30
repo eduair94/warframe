@@ -9,6 +9,7 @@ import * as renderer from 'vue/server-renderer'
 import { RouterLink } from 'vue-router'
 import { compile, declarations, locales, createLocalizedRouting } from './helpers/locale-routing.mjs'
 import { loadSsrComponent } from './helpers/ssr-component.mjs'
+import { priceOrDash, spreadText } from '../app/utils/marketLookup.ts'
 
 const names = ['comparison', 'vault-spikes', 'vaulted-worth', 'volatility', 'vaulted']
 const fallbackNames = [...names, 'flip', 'movers', 'screener']
@@ -38,12 +39,13 @@ function scopeFor(name, localePath) {
     filtered: vue.ref(rows), items: vue.ref(rows), decorated: vue.ref(rows),
     changeKey: vue.ref('change7d'), fmtSignedPlat: String, fmtPlat: String, fmtQuote: String, fmtSignedPct: String, fmtVol: String, trendArrow: String,
     priceOf: row => row.price, num: (value, fallback = 0) => value ?? fallback, VERDICT_RANK: { buy: 3 },
-    localItemName: row => row.item_name, t: key => key,
+    localItemName: row => row.item_name, t: key => key, priceOrDash, spreadText,
   }
+  scope.vaultedPrimes = vue.computed(() => scope.items.value)
   const script = pages.get(name).scriptSetup.content
   const bindings = [
     ...(script.includes('const localePath =') ? ['localePath'] : []),
-    ...(name === 'comparison' ? [] : ['mkt']), 'fallbackRows',
+    ...(name === 'comparison' ? [] : ['mkt']), ...(name === 'vaulted' ? ['isFullSet'] : []), 'fallbackRows',
   ]
   runInNewContext(compile(declarations(script, bindings) + `\nexports.bindings = { ${bindings.join(',')} };`), scope)
   return { ...scope, ...scope.exports.bindings, row: set, i: 0, paged: rows, topDeal: set, topBuy: set,

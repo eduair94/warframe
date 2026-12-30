@@ -7,6 +7,7 @@ export default {
     nav: {
       menu: "Menu",
       openMenu: "Open navigation menu",
+      skip: "Skip to content",
       tour: "Tour",
       tourAria: "Take a guided tour",
       heading: "Navigation",
@@ -86,6 +87,7 @@ export default {
     nav: {
       menu: "Menú",
       openMenu: "Abrir menú de navegación",
+      skip: "Saltar al contenido",
       tour: "Tour",
       tourAria: "Hacer un tour guiado",
       heading: "Navegación",
@@ -165,6 +167,7 @@ export default {
     nav: {
       menu: "Menu",
       openMenu: "Abrir menu de navegação",
+      skip: "Ir para o conteúdo",
       tour: "Tour",
       tourAria: "Fazer um tour guiado",
       heading: "Navegação",
@@ -244,6 +247,7 @@ export default {
     nav: {
       menu: "Menü",
       openMenu: "Navigationsmenü öffnen",
+      skip: "Zum Inhalt springen",
       tour: "Tour",
       tourAria: "Geführte Tour starten",
       heading: "Navigation",
@@ -323,6 +327,7 @@ export default {
     nav: {
       menu: "Menu",
       openMenu: "Ouvrir le menu de navigation",
+      skip: "Aller au contenu",
       tour: "Visite",
       tourAria: "Faire une visite guidée",
       heading: "Navigation",
@@ -402,6 +407,7 @@ export default {
     nav: {
       menu: "Меню",
       openMenu: "Открыть меню навигации",
+      skip: "Перейти к содержанию",
       tour: "Тур",
       tourAria: "Пройти обзорный тур",
       heading: "Навигация",
@@ -481,8 +487,9 @@ export default {
     nav: {
       menu: "메뉴",
       openMenu: "내비게이션 메뉴 열기",
+      skip: "본문으로 건너뛰기",
       tour: "둘러보기",
-      tourAria: "가이드 투어 시작",
+      tourAria: "가이드와 함께 둘러보기",
       heading: "내비게이션",
       eyebrow: "Warframe Market",
       sourceCode: "소스 코드",
@@ -560,6 +567,7 @@ export default {
     nav: {
       menu: "メニュー",
       openMenu: "ナビゲーションメニューを開く",
+      skip: "本文へスキップ",
       tour: "ツアー",
       tourAria: "ガイドツアーを開始",
       heading: "ナビゲーション",
@@ -639,6 +647,7 @@ export default {
     nav: {
       menu: "菜单",
       openMenu: "打开导航菜单",
+      skip: "跳到正文",
       tour: "导览",
       tourAria: "开始引导导览",
       heading: "导航",
@@ -718,6 +727,7 @@ export default {
     nav: {
       menu: "選單",
       openMenu: "開啟導航選單",
+      skip: "跳至內文",
       tour: "導覽",
       tourAria: "進行引導導覽",
       heading: "導航",
@@ -797,6 +807,7 @@ export default {
     nav: {
       menu: "Menu",
       openMenu: "Otwórz menu nawigacji",
+      skip: "Przejdź do treści",
       tour: "Przewodnik",
       tourAria: "Rozpocznij przewodnik",
       heading: "Nawigacja",
@@ -876,6 +887,7 @@ export default {
     nav: {
       menu: "Menu",
       openMenu: "Apri il menu di navigazione",
+      skip: "Vai al contenuto",
       tour: "Tour",
       tourAria: "Fai un tour guidato",
       heading: "Navigazione",
@@ -955,6 +967,7 @@ export default {
     nav: {
       menu: "Меню",
       openMenu: "Відкрити меню навігації",
+      skip: "Перейти до вмісту",
       tour: "Тур",
       tourAria: "Пройти оглядовий тур",
       heading: "Навігація",

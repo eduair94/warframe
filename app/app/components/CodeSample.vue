@@ -1,6 +1,6 @@
 <template>
   <div class="code-sample">
-    <pre tabindex="0" :aria-label="label"><code>{{ code }}</code></pre>
+    <pre tabindex="0" role="group" :aria-label="label"><code>{{ code }}</code></pre>
     <CopyButton class="code-sample__copy" :value="code" :label="t('access.copy')" />
   </div>
 </template>

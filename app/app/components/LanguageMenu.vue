@@ -6,7 +6,7 @@
           v-bind="props"
           variant="text"
           class="app-language-btn"
-          :aria-label="currentLocale?.name"
+          :aria-label="`${shortCode} · ${currentLocale?.name}`"
           :title="currentLocale?.name"
         >
           {{ shortCode }}<v-icon>mdi-chevron-down</v-icon>

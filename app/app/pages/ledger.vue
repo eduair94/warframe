@@ -60,8 +60,8 @@
           <div class="le-legend">{{ t('ledger.form.legend') }}</div>
           <div class="an-filters__row le-form">
             <v-btn-toggle v-model="side" mandatory density="compact" class="le-side">
-              <v-btn value="buy" size="small">{{ t('ledger.form.buy') }}</v-btn>
-              <v-btn value="sell" size="small">{{ t('ledger.form.sell') }}</v-btn>
+              <v-btn value="buy" :aria-pressed="side === 'buy'" size="small">{{ t('ledger.form.buy') }}</v-btn>
+              <v-btn value="sell" :aria-pressed="side === 'sell'" size="small">{{ t('ledger.form.sell') }}</v-btn>
             </v-btn-toggle>
 
             <v-autocomplete
@@ -78,6 +78,8 @@
               prepend-inner-icon="mdi-magnify"
               :label="t('ledger.form.item')"
               :no-data-text="t('ledger.form.noMatches')"
+              placeholder="Ash Prime Set"
+              persistent-placeholder
               class="an-search le-item"
               @update:model-value="onPick"
             >
@@ -90,25 +92,34 @@
               v-model.number="qty"
               type="number"
               min="1"
+              :max="MAX_UNITS"
               step="1"
               density="compact"
               hide-details
               :label="t('ledger.form.qty')"
+              placeholder="1"
+              persistent-placeholder
               class="an-field le-num"
             ></v-text-field>
             <v-text-field
               v-model.number="price"
               type="number"
               min="0"
-              step="1"
+              :max="MAX_PLATINUM"
+              required
+              step="any"
               density="compact"
               hide-details
               :label="t('ledger.form.price')"
+              placeholder="85"
+              persistent-placeholder
               class="an-field le-num"
             ></v-text-field>
             <v-text-field
               v-model="date"
               type="date"
+              min="2013-03-25"
+              :max="todayISO()"
               density="compact"
               hide-details
               :label="t('ledger.form.date')"
@@ -120,6 +131,8 @@
               hide-details
               clearable
               :label="t('ledger.form.note')"
+              placeholder="Baro Ki'Teer"
+              persistent-placeholder
               class="an-field le-note"
             ></v-text-field>
 
@@ -213,7 +226,7 @@
                   <tr v-for="row in positions" :key="row.url_name">
                     <td class="col-name">
                       <nuxt-link class="an-name" :to="localePath('/set/' + row.url_name)">
-                        <img class="an-thumb" :src="thumbFor(row)" :alt="nameFor(row)" loading="lazy" />
+                        <img class="an-thumb" :src="thumbFor(row)" alt="" loading="lazy" />
                         <span>
                           {{ nameFor(row) }}
                           <small class="an-sub">{{ row.url_name }}</small>
@@ -240,7 +253,7 @@
             <div v-else class="an-cards">
               <div v-for="row in positions" :key="row.url_name" class="an-card">
                 <nuxt-link class="an-card__head" :to="localePath('/set/' + row.url_name)">
-                  <img class="an-thumb" :src="thumbFor(row)" :alt="nameFor(row)" loading="lazy" />
+                  <img class="an-thumb" :src="thumbFor(row)" alt="" loading="lazy" />
                   <div class="an-card__title">
                     <div class="an-card__name">{{ nameFor(row) }}</div>
                     <small class="an-sub">{{ t('ledger.positions.held') }} {{ row.qty }}</small>
@@ -305,7 +318,7 @@
                         <th class="grp-a an-num">{{ t('ledger.log.total') }}</th>
                         <th class="grp-b an-num">{{ t('ledger.log.realized') }}</th>
                         <th>{{ t('ledger.log.note') }}</th>
-                        <th class="col-act"></th>
+                        <td class="col-act"></td>
                       </tr>
                     </thead>
                     <tbody>
@@ -350,7 +363,7 @@
                 <div v-else class="an-cards">
                   <div v-for="row in logPaged" :key="row.id" class="an-card">
                     <div class="an-card__head">
-                      <img class="an-thumb" :src="thumbFor(row)" :alt="nameFor(row)" loading="lazy" />
+                      <img class="an-thumb" :src="thumbFor(row)" alt="" loading="lazy" />
                       <div class="an-card__title">
                         <div class="an-card__name">{{ nameFor(row) }}</div>
                         <small class="an-sub">{{ shortDate(row.at) }} · {{ row.qty }} × {{ fmtPlat(row.price) }}p</small>
@@ -435,7 +448,7 @@ const page = ref(1)
 const perPage = 25
 
 function todayISO(): string {
-  return new Date().toISOString().slice(0, 10)
+  return new Date().toLocaleDateString('sv-SE') // the reader's day, as yyyy-mm-dd
 }
 
 /** Tradeable catalogue: anything warframe.market actually prices. */
@@ -478,9 +491,9 @@ function onPick(value: any) {
   if (value.sell > 0) price.value = value.sell
 }
 
-function submit() {
+function submit(event: Event) {
   const item = picked.value
-  if (!item?.url_name) return
+  if (!item?.url_name || !rowIsValid(event, '.an-filters__row')) return
   const units = Math.max(1, Math.round(Number(qty.value) || 1))
   const each = Math.max(0, Number(price.value) || 0)
   const trade = ud.addTrade(
@@ -653,7 +666,7 @@ onMounted(() => {
 /* ---- Record-trade form -------------------------------------------------- */
 .le-legend {
   font-family: var(--font-hud);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   letter-spacing: 0.22em;
   text-transform: uppercase;
   color: var(--orokin);
@@ -690,12 +703,6 @@ onMounted(() => {
   letter-spacing: 0.04em;
   font-family: var(--font-hud);
   font-weight: 700;
-  color: #b6bcd0 !important;
-  background: transparent !important;
-}
-.le-side :deep(.v-btn.v-btn--active) {
-  background: rgba(212, 175, 90, 0.9) !important;
-  color: #17130a !important;
 }
 .le-submit {
   flex: 0 0 auto;
@@ -724,7 +731,7 @@ onMounted(() => {
 }
 .le-hint {
   font-family: var(--font-hud);
-  font-size: 0.74rem;
+  font-size: 0.75rem;
   letter-spacing: 0.02em;
   color: var(--ink-dim);
 }
@@ -745,7 +752,7 @@ onMounted(() => {
   border: 1px solid rgba(200, 168, 92, 0.45);
   padding: 3px 12px;
   font-family: var(--font-hud);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -793,7 +800,7 @@ onMounted(() => {
 }
 .le-count {
   font-family: var(--font-hud);
-  font-size: 0.74rem;
+  font-size: 0.75rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--ink-dim);
@@ -808,7 +815,7 @@ onMounted(() => {
   border: 1px solid var(--line);
   padding: 4px 11px;
   font-family: var(--font-hud);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -859,7 +866,7 @@ onMounted(() => {
   gap: 10px;
   margin-top: 6px;
   font-family: var(--font-hud);
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   letter-spacing: 0.08em;
   color: var(--ink-dim);
   font-variant-numeric: tabular-nums;
@@ -894,7 +901,7 @@ onMounted(() => {
 .le-side-tag {
   display: inline-block;
   font-family: var(--font-hud);
-  font-size: 0.66rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -954,7 +961,7 @@ onMounted(() => {
 .le-empty__hint {
   margin: 0;
   font-size: 0.82rem;
-  opacity: 0.75;
+  opacity: 0.9;
 }
 
 /* A negative bottom line must not be dressed in gold. */

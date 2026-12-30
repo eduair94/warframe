@@ -75,6 +75,8 @@
             bg-color="rgba(10,11,20,0.82)"
             prepend-inner-icon="mdi-magnify"
             :label="t('starChart3d.searchLabel')"
+            placeholder="Lith C7"
+            persistent-placeholder
             @update:model-value="onFind"
           ></v-autocomplete>
         </div>
@@ -787,7 +789,7 @@ onBeforeUnmount(() => {
   font-family: 'Rajdhani', sans-serif;
   text-transform: uppercase;
   letter-spacing: 0.22em;
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   color: #8f95ab;
 }
 
@@ -884,9 +886,6 @@ onBeforeUnmount(() => {
 .sc3-guide-btn:hover {
   background: rgba(200, 168, 92, 0.16);
 }
-.sc3-guide-btn:focus-visible {
-  outline: 2px solid #35d6d0;
-}
 .sc3-forma-btn {
   display: inline-flex;
   align-items: center;
@@ -910,9 +909,6 @@ onBeforeUnmount(() => {
   background: #e7cf95;
   color: #17130a;
   border-color: #e7cf95;
-}
-.sc3-forma-btn:focus-visible {
-  outline: 2px solid #35d6d0;
 }
 .sc3-forma-note {
   pointer-events: auto;
@@ -981,7 +977,7 @@ onBeforeUnmount(() => {
   font-family: 'Rajdhani', sans-serif;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  font-size: 0.6rem;
+  font-size: 0.75rem;
   color: #8f95ab;
 }
 
@@ -1017,7 +1013,7 @@ onBeforeUnmount(() => {
   align-items: center;
   gap: 8px;
   font-family: 'Rajdhani', sans-serif;
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   text-transform: uppercase;
   letter-spacing: 0.07em;
   color: #8f95ab;
@@ -1043,7 +1039,7 @@ onBeforeUnmount(() => {
   gap: 12px;
   padding: 7px 14px;
   font-family: 'Rajdhani', sans-serif;
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   text-transform: uppercase;
   letter-spacing: 0.07em;
   color: #9aa0b8;
@@ -1096,11 +1092,6 @@ onBeforeUnmount(() => {
 .sc3-dock__arrow:hover {
   color: #e7cf95;
   background: rgba(200, 168, 92, 0.08);
-}
-.sc3-dock__arrow:focus-visible,
-.sc3-dock__name:focus-visible {
-  outline: 2px solid #35d6d0;
-  outline-offset: -2px;
 }
 .sc3-dock__name {
   background: none;
@@ -1220,7 +1211,7 @@ onBeforeUnmount(() => {
 }
 .sc3-panel__best small {
   display: block;
-  font-size: 0.6rem;
+  font-size: 0.75rem;
   color: #8f95ab;
   text-transform: uppercase;
   letter-spacing: 0.1em;
@@ -1230,7 +1221,7 @@ onBeforeUnmount(() => {
 }
 .sc3-panel__focus {
   font-family: 'Rajdhani', sans-serif;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   color: #7ff0eb;
   margin-top: 3px;
 }
@@ -1244,7 +1235,7 @@ onBeforeUnmount(() => {
   flex-wrap: wrap;
   margin-top: 4px;
   font-family: 'Rajdhani', sans-serif;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
 }
@@ -1295,10 +1286,6 @@ onBeforeUnmount(() => {
 .sc3-node__head:hover {
   background: rgba(200, 168, 92, 0.05);
 }
-.sc3-node__head:focus-visible {
-  outline: 2px solid #35d6d0;
-  outline-offset: -2px;
-}
 .sc3-node__id {
   flex: 1;
   min-width: 0;
@@ -1313,7 +1300,7 @@ onBeforeUnmount(() => {
   font-family: 'Rajdhani', sans-serif;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   color: #8f95ab;
 }
 .sc3-node__val {
@@ -1323,7 +1310,7 @@ onBeforeUnmount(() => {
   white-space: nowrap;
 }
 .sc3-node__val small {
-  font-size: 0.64rem;
+  font-size: 0.75rem;
   color: #8f95ab;
   margin-left: 1px;
 }
@@ -1369,7 +1356,7 @@ onBeforeUnmount(() => {
 .sc3-rot__badge {
   font-family: 'Rajdhani', sans-serif;
   font-weight: 700;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   width: 18px;
   height: 18px;
   display: grid;
@@ -1390,7 +1377,7 @@ onBeforeUnmount(() => {
 }
 .sc3-rot__val {
   font-family: 'Rajdhani', sans-serif;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   color: #8f95ab;
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -1403,7 +1390,7 @@ onBeforeUnmount(() => {
   padding: 4px 4px;
 }
 .sc3-reward.is-dud {
-  opacity: 0.5;
+  opacity: 0.75;
 }
 .sc3-reward.is-focus {
   background: rgba(53, 214, 208, 0.08);
@@ -1458,7 +1445,7 @@ onBeforeUnmount(() => {
 }
 .sc3-reward__vol {
   font-family: 'Rajdhani', sans-serif;
-  font-size: 0.6rem;
+  font-size: 0.75rem;
   color: #8f95ab;
   text-transform: uppercase;
   letter-spacing: 0.04em;

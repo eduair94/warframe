@@ -42,10 +42,10 @@ function elements(node, tag) {
 }
 const text = node => node.type === 2 ? node.content : (node.children ?? []).map(text).join('')
 const fallbackTable = await loadSsrComponent(new URL('../app/components/SeoFallbackTable.vue', import.meta.url))
-const layout = await readFile(new URL('../app/layouts/default.vue', import.meta.url), 'utf8')
-const relicPricesRoute = layout.match(/to:\s*'([^']+)',\s*key:\s*'relicPrices'/)?.[1]
+const menu = await readFile(new URL('../app/utils/site-nav.ts', import.meta.url), 'utf8')
+const relicPricesRoute = menu.match(/to:\s*'([^']+)',\s*key:\s*'relicPrices'/)?.[1]
 assert.ok(relicPricesRoute, 'Resolve the actual relic catalogue route from navigation')
-const setPricesRoute = layout.match(/to:\s*'([^']+)',\s*key:\s*'setPrices'/)?.[1]
+const setPricesRoute = menu.match(/to:\s*'([^']+)',\s*key:\s*'setPrices'/)?.[1]
 assert.ok(setPricesRoute, 'Resolve the actual set catalogue route from navigation')
 
 for (const [page, namespace, slots] of pages) {
@@ -67,7 +67,7 @@ for (const [page, namespace, slots] of pages) {
       // Match Nuxt's server boundary; only the fallback is rendered before hydration.
       app.component('ClientOnly', { setup: (_, { slots }) => () => slots.fallback?.() ?? vue.h('span') })
       app.component('SeoFallbackTable', fallbackTable)
-      for (const tag of new Set([...template.content.matchAll(/<(v-[a-z-]+)/g)].map(match => match[1]))) {
+      for (const tag of new Set([...template.content.matchAll(/<(v-[a-z-]+|CatalogueEmpty)/g)].map(match => match[1]))) {
         app.component(tag, { setup: () => () => { throw new Error(`${tag} escaped its client boundary`) } })
       }
       const hasResurgenceLinks = ['vaulted', 'vaulted-worth'].includes(page)

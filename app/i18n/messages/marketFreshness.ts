@@ -2,6 +2,8 @@
 export default {
   en: {
     marketFreshness: {
+      loadError: "Prices did not load. Check your connection and try again.",
+      loading: "Loading prices…",
       title: "Market prices may be outdated",
       partialTitle: "Some market prices may be outdated",
       coverageTiered: "Check current listings before trading. Catalogue updates: {fresh} on schedule (traded items every 2–6 hours, empty markets daily), {stale} overdue, {unknown} without a valid date.",
@@ -12,6 +14,8 @@ export default {
   },
   es: {
     marketFreshness: {
+      loadError: "Los precios no se cargaron. Revisa tu conexión e inténtalo de nuevo.",
+      loading: "Cargando precios…",
       title: "Los precios de mercado pueden estar desactualizados",
       body: "Consulte los listados actuales antes de negociar. Estos precios no se han actualizado recientemente.",
       latest: "Precio registrado más reciente: {time}",
@@ -22,6 +26,8 @@ export default {
   },
   pt: {
     marketFreshness: {
+      loadError: "Os preços não carregaram. Verifique sua conexão e tente novamente.",
+      loading: "Carregando preços…",
       title: "Os preços de mercado podem estar desatualizados",
       body: "Verifique as listagens atuais antes de negociar. Esses preços não foram atualizados recentemente.",
       latest: "Preço registrado mais recente: {time}",
@@ -32,6 +38,8 @@ export default {
   },
   de: {
     marketFreshness: {
+      loadError: "Die Preise wurden nicht geladen. Prüfe deine Verbindung und versuche es erneut.",
+      loading: "Preise werden geladen…",
       title: "Marktpreise können veraltet sein",
       body: "Überprüfen Sie vor dem Handel die aktuellen Angebote. Diese Preise wurden in letzter Zeit nicht aktualisiert.",
       latest: "Zuletzt aufgezeichneter Preis: {time}",
@@ -42,6 +50,8 @@ export default {
   },
   fr: {
     marketFreshness: {
+      loadError: "Les prix ne se sont pas chargés. Vérifiez votre connexion et réessayez.",
+      loading: "Chargement des prix…",
       title: "Les prix du marché peuvent être obsolètes",
       body: "Vérifiez les annonces actuelles avant de négocier. Ces prix n'ont pas été actualisés récemment.",
       latest: "Prix ​​enregistré le plus récemment : {time}",
@@ -52,6 +62,8 @@ export default {
   },
   ru: {
     marketFreshness: {
+      loadError: "Цены не загрузились. Проверьте соединение и попробуйте снова.",
+      loading: "Загрузка цен…",
       title: "Рыночные цены могут быть устаревшими.",
       body: "Проверьте текущие листинги перед торговлей. Эти цены в последнее время не обновлялись.",
       latest: "Самая последняя зарегистрированная цена: {time}",
@@ -62,6 +74,8 @@ export default {
   },
   ko: {
     marketFreshness: {
+      loadError: "가격을 불러오지 못했습니다. 연결을 확인하고 다시 시도하세요.",
+      loading: "가격 불러오는 중…",
       title: "시장 가격이 오래되었을 수 있습니다.",
       body: "거래하기 전에 현재 목록을 확인하세요. 이 가격은 최근에 새로 고쳐지지 않았습니다.",
       latest: "가장 최근에 기록된 가격: {time}",
@@ -72,6 +86,8 @@ export default {
   },
   ja: {
     marketFreshness: {
+      loadError: "価格を読み込めませんでした。接続を確認して、もう一度お試しください。",
+      loading: "価格を読み込み中…",
       title: "市場価格が古い可能性があります",
       body: "取引前に現在のリストを確認してください。これらの価格は最近更新されていません。",
       latest: "最新の記録価格: {time}",
@@ -82,6 +98,8 @@ export default {
   },
   'zh-hans': {
     marketFreshness: {
+      loadError: "价格未能加载。请检查网络连接后重试。",
+      loading: "正在加载价格…",
       title: "市场价格可能已经过时",
       body: "交易前检查当前列表。这些价格最近没有刷新。",
       latest: "最近记录的价格：{time}",
@@ -92,6 +110,8 @@ export default {
   },
   'zh-hant': {
     marketFreshness: {
+      loadError: "價格未能載入。請檢查網路連線後重試。",
+      loading: "正在載入價格…",
       title: "市場價格可能已經過時",
       body: "交易前檢查當前清單。這些價格最近沒有刷新。",
       latest: "最近記錄的價格：{time}",
@@ -102,6 +122,8 @@ export default {
   },
   pl: {
     marketFreshness: {
+      loadError: "Ceny się nie wczytały. Sprawdź połączenie i spróbuj ponownie.",
+      loading: "Wczytywanie cen…",
       title: "Ceny rynkowe mogą być nieaktualne",
       body: "Przed przystąpieniem do handlu sprawdź aktualne oferty. Ceny te nie były ostatnio odświeżane.",
       latest: "Ostatnia zarejestrowana cena: {time}",
@@ -112,6 +134,8 @@ export default {
   },
   it: {
     marketFreshness: {
+      loadError: "I prezzi non sono stati caricati. Controlla la connessione e riprova.",
+      loading: "Caricamento dei prezzi…",
       title: "I prezzi di mercato potrebbero essere obsoleti",
       body: "Controlla le inserzioni attuali prima di fare trading. Questi prezzi non sono stati aggiornati di recente.",
       latest: "Prezzo registrato più recente: {time}",
@@ -122,6 +146,8 @@ export default {
   },
   uk: {
     marketFreshness: {
+      loadError: "Ціни не завантажилися. Перевірте з’єднання та спробуйте знову.",
+      loading: "Завантаження цін…",
       title: "Ринкові ціни можуть бути застарілими",
       body: "Перевірте поточні списки перед торгівлею. Ці ціни нещодавно не оновлювалися.",
       latest: "Остання зареєстрована ціна: {time}",

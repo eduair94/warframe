@@ -83,7 +83,7 @@ export class PriceHistoryService {
    * called from anywhere in the app.
    */
   async getHistoryWithTrend(urlName: string): Promise<{ points: IPricePoint[]; trend: ITrendResult }> {
-    const points = await this.getHistory(urlName);
+    const points = PriceHistoryService.pricedDays(await this.getHistory(urlName));
     return { points, trend: PriceHistoryService.trendOf(points) };
   }
 
@@ -110,7 +110,7 @@ export class PriceHistoryService {
 
     for (const doc of docs || []) {
       if (!doc || !doc.url_name) continue;
-      const all: IPricePoint[] = Array.isArray(doc.points) ? doc.points : [];
+      const all: IPricePoint[] = PriceHistoryService.pricedDays(Array.isArray(doc.points) ? doc.points : []);
       // Points are appended oldest-first, so the tail is the recent window.
       const points = limit > 0 && all.length > limit ? all.slice(-limit) : all;
       // Trend is computed over the TRIMMED window so it describes the series the
@@ -119,6 +119,16 @@ export class PriceHistoryService {
     }
 
     return out;
+  }
+
+  /**
+   * The days that say what the item was worth. A day without a sale only holds what
+   * somebody asked, or nothing: a 6p relic listed at 120p looked like "+1655%", and a
+   * day with no listing like "-100%". Asks count only for an item nobody ever bought.
+   */
+  static pricedDays<T extends { avg_price: number; sell: number }>(points: T[]): T[] {
+    const sold = points.filter((p) => Number(p.avg_price) > 0);
+    return sold.length ? sold : points.filter((p) => Number(p.sell) > 0);
   }
 
   /**

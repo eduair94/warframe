@@ -181,14 +181,15 @@ for (const statement of script.statements) {
   else if (ts.isFunctionDeclaration(statement) && statement.name) declarations.set(statement.name.text, statement.getText(script))
 }
 const bookBindings = ['live', 'now', 'flashAt', 'prevKey', 'LIVE_BOOK_STALE_AFTER_MS', 'currentLiveUpdate',
-  'onUpdate', 'buyCount', 'sellCount', 'liveCount', 'liveOrStatic', 'agoOf', 'detailRow', 'detail', 'pulseOnline']
+  'onUpdate', 'buyCount', 'sellCount', 'liveCount', 'liveOrStatic', 'agoOf', 'detailRow', 'detail',
+  'paused', 'frozenPulse', 'shownPulse', 'waiting', 'togglePause', 'pulseOnline']
 const bookCode = compile(bookBindings.map(name => {
   assert.ok(declarations.has(name), `actual live page binding: ${name}`)
   return declarations.get(name)
 }).join('\n') + `\nexports.bindings = { ${bookBindings.join(',')} };`)
 
 function setupBooks(feed, urls = ['a']) {
-  const context = { exports: {}, ref: vue.ref, computed: vue.computed, feedUp: feed.state.feedUp,
+  const context = { exports: {}, ref: vue.ref, shallowRef: vue.shallowRef, computed: vue.computed, trackAction() {}, feedUp: feed.state.feedUp,
     pulse: feed.state.pulse, paged: vue.ref(urls.map(url_name => ({ url_name }))), t: key => key }
   runInNewContext(bookCode, context)
   const b = context.exports.bindings
@@ -340,6 +341,27 @@ assert.ok(count, 'actual live count exists')
 const countRender = renderTemplate(count.loc.source, 'live-count.vue')
 const pageRender = renderTemplate(page.template.content, 'live.vue')
 const fallbackTable = await loadSsrComponent(new URL('../app/components/SeoFallbackTable.vue', import.meta.url))
+const sortHeader = await loadSsrComponent(new URL('../app/components/SortTh.vue', import.meta.url))
+
+test('paused, the figures stay as they are; resumed, the newest of each item shows', () => {
+  const f = activeFeed()
+  f.receive('source-status', { books: true, orders: true })
+  f.receive('pulse', validPulse(199_000))
+  const b = setupBooks(f)
+  b.onUpdate(book('a', 199_000, 'buy'))
+  b.togglePause()
+  b.onUpdate(book('a', 199_500, 'sell'))
+  f.receive('pulse', { ...validPulse(199_500), ordersPerMin: 7 })
+  assert.equal(b.live.value.a.verdict.verdict, 'buy')
+  assert.equal(b.shownPulse.value.ordersPerMin, 0)
+  b.onUpdate(book('c', 200_500))
+  b.detailRow.value = { url_name: 'c' }
+  assert.ok(b.detail.value, 'the details of a row that came on screen while paused')
+  assert.ok(b.currentLiveUpdate('c'))
+  b.togglePause()
+  assert.equal(b.live.value.a.verdict.verdict, 'sell')
+  assert.equal(b.shownPulse.value.ordersPerMin, 7)
+})
 
 for (const locale of Object.keys(messages)) {
   test(`${locale}: actual Streaming count reports fresh books rather than visible cached rows`, async () => {
@@ -388,8 +410,9 @@ for (const locale of Object.keys(messages)) {
       const warnings = []
       const app = vue.createSSRApp({ ssrRender: headerRender, setup: () => {
         const { t } = useI18n({ useScope: 'local', messages })
-        return { ...f.state, pulseOnline: b.pulseOnline, t, fmtVol: n => String(n), localItemName: row => row.item_name }
+        return { ...f.state, shownPulse: b.shownPulse, paused: b.paused, togglePause: b.togglePause, pulseOnline: b.pulseOnline, t, fmtVol: n => String(n), localItemName: row => row.item_name }
       } })
+      app.component('VBtn', { props: ['text'], render() { return vue.h('button', this.text) } })
       app.use(i18n)
       app.config.warnHandler = message => warnings.push(message)
       const html = await renderer.renderToString(app)
@@ -401,7 +424,12 @@ for (const locale of Object.keys(messages)) {
       const dot = elements(rendered, 'span').find(node => hasClass(node, 'live-dot'))
       assert.equal(text(state), messages[locale].live.status[isUp ? 'live' : 'connecting'])
       assert.equal(hasClass(dot, 'is-on'), isUp)
-      assert.equal(elements(rendered, 'div').some(node => hasClass(node, 'live-pulse')), hasPulse)
+      // The strip keeps its place while it waits (nothing below may move) and shows a dash, never an old figure.
+      assert.equal(elements(rendered, 'div').filter(node => hasClass(node, 'live-pulse')).length, 1)
+      const figures = elements(rendered, 'span').filter(node => hasClass(node, 'live-pulse__stat')).map(text)
+      assert.equal(figures.some(label => /\d/.test(label)), hasPulse)
+      assert.equal(figures.every(label => label.includes('—')), !hasPulse)
+      assert.equal(elements(rendered, 'span').some(node => hasClass(node, 'ticker-item')), hasPulse)
       assert.equal(elements(rendered, 'h1').length, 1)
     }
     checkState(await render(), false, false)
@@ -442,8 +470,10 @@ for (const locale of Object.keys(messages)) {
     // allowing attributes to fall through would make this an invalid SSR test.
     app.component('ClientOnly', { inheritAttrs: false, setup: (_, { slots }) => () => slots.fallback?.() ?? vue.h('span') })
     app.component('SeoFallbackTable', fallbackTable)
+    app.component('SortTh', sortHeader)
     const interactive = new Set([...page.template.content.matchAll(/<(v-[a-z-]+)/g)].map(match => match[1]))
     interactive.add('MarketVerdictBadge')
+    interactive.add('CatalogueEmpty')
     for (const tag of interactive) app.component(tag, { setup: () => () => { throw new Error(`${tag} escaped ClientOnly`) } })
     const warnings = []
     app.config.warnHandler = warning => warnings.push(warning)

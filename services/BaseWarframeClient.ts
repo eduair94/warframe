@@ -24,7 +24,7 @@
 import { Schema } from 'mongoose';
 import { COLLECTIONS } from '../constants';
 import { MongooseServer } from '../database';
-import { DropService } from './DropService';
+import { DropService, IDropsMapResult } from './DropService';
 import { ItemProcessor } from './ItemProcessor';
 import { ItemService } from './ItemService';
 import { MarketService, PriceCalculationConfig } from './MarketService';
@@ -321,9 +321,36 @@ export abstract class BaseWarframeClient {
    * Gets all items from database, processed for frontend display
    */
   async getItemsDatabaseServer(): Promise<any[]> {
-    return this.itemService.getAllItemsForDisplay(
-      (item: any) => this.processItem(item)
+    return this.withVaultStatus(
+      await this.itemService.getAllItemsForDisplay((item: any) => this.processItem(item))
     );
+  }
+
+  /** The vault status of Prime gear, kept for ten minutes: relics and drop tables change once a day. */
+  private primeVault: { until: number; status: Promise<Map<string, boolean>> } | null = null;
+
+  private primeVaultStatus(): Promise<Map<string, boolean>> {
+    if (!this.primeVault || this.primeVault.until < Date.now()) {
+      const status = Promise.all([this.relicService.getAllRelics(), this.dropService.getDroppingRelicKeys()])
+        .then(([relics, droppingKeys]) => this.relicService.primeVaultStatus(relics, droppingKeys))
+        .catch((error) => {
+          // The lists still have to render: the status stays unknown and the next request asks again.
+          console.error('Prime vault status:', error);
+          this.primeVault = null;
+          return new Map<string, boolean>();
+        });
+      this.primeVault = { until: Date.now() + 10 * 60_000, status };
+    }
+    return this.primeVault.status;
+  }
+
+  private async withVaultStatus<T>(items: T[]): Promise<T[]> {
+    const status = await this.primeVaultStatus();
+    for (const item of items as { item_name?: string; vaulted?: boolean }[]) {
+      const vaulted = status.get(item?.item_name ?? '');
+      if (vaulted !== undefined) item.vaulted = vaulted;
+    }
+    return items;
   }
 
   /**
@@ -418,7 +445,7 @@ export abstract class BaseWarframeClient {
     items: import('./MarketAnalyticsService').IItemAnalytics[];
   }> {
     const [items, historyDocs] = await Promise.all([
-      this.itemService.getAllItems(),
+      this.itemService.getAllItems().then((all) => this.withVaultStatus(all)),
       this.dbPriceHistory.allEntries({}) as Promise<any[]>,
     ]);
     const { items: analytics, maxHistoryDays } = MarketAnalyticsService.buildAnalytics(
@@ -516,7 +543,9 @@ export abstract class BaseWarframeClient {
    * `sync_repair_sets` one-shot the deploy runs. See isIncompleteSetRoster.
    */
   async getSetFull(urlName: string): Promise<any> {
-    return this.setService.getSetFullData(urlName);
+    const full = await this.setService.getSetFullData(urlName);
+    await this.withVaultStatus([full.set, ...full.parts]);
+    return full;
   }
 
   /**
@@ -566,18 +595,14 @@ export abstract class BaseWarframeClient {
    * flag genuinely needs every relic (a part is farmable iff SOME dropping relic
    * yields it), so this reuses the full builder and picks the one row rather than
    * re-deriving a partial, inconsistent answer. Returns null for an unknown relic.
+   *
+   * @param readBoard where the board comes from. The route passes the cached board: building it reads every
+   *   relic and every item, which took 2 to 7 s for each relic page nobody had opened lately.
    */
-  async getRelicEv(urlName: string): Promise<any | null> {
-    // Cheap existence gate FIRST: a bad/typo/enumerated slug misses here via a
-    // targeted indexed lookup and returns null without touching the heavy join
-    // below. Without it, every unknown slug would run the full getRelicsEv scan
-    // (all relics + all items + the drop index); its null result is uncacheable,
-    // so a burst of distinct invalid slugs each re-scans Mongo — the exact
-    // full-collection stampede the cache layer exists to prevent. The old
-    // relic/:url_name route missed cheaply the same way.
-    const relic = await this.relicService.findRelicByUrlName(urlName);
-    if (!relic) return null;
-    const rows = await this.getRelicsEv();
+  async getRelicEv(urlName: string, readBoard: () => Promise<any[]> = () => this.getRelicsEv()): Promise<any | null> {
+    // A wrong name costs one lookup, not a board: without Redis the board is kept for three seconds only.
+    if (!(await this.relicService.findRelicByUrlName(urlName))) return null;
+    const rows = await readBoard();
     return rows.find((r) => r.url_name === urlName) ?? null;
   }
 
@@ -723,10 +748,14 @@ export abstract class BaseWarframeClient {
     return { rows: MissionService.buildMissionList(map.planets, nodes), meta: map.meta };
   }
 
-  /** /mission/<slug> detail, or null for an unknown slug. */
-  async getMissionDetail(slug: string) {
+  /**
+   * /mission/<slug> detail, or null for an unknown slug.
+   *
+   * @param readMap where the priced drop map comes from; the route passes the cached one (see getRelicEv).
+   */
+  async getMissionDetail(slug: string, readMap: () => Promise<IDropsMapResult> = () => this.dropService.getDropsMap()) {
     const [map, nodes] = await Promise.all([
-      this.dropService.getDropsMap(),
+      readMap(),
       this.missionService.getNodesIndex(),
     ]);
     return MissionService.buildMissionDetail(slug, map.planets, nodes);

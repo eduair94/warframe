@@ -35,7 +35,7 @@
         <button
           type="button"
           class="cr-chip"
-          :class="{ 'is-on': activeTag === null }"
+          :class="{ 'is-on': activeTag === null }" :aria-pressed="activeTag === null"
           @click="pickTag(null)"
         >{{ t('creators.all') }}</button>
         <button
@@ -43,7 +43,7 @@
           :key="tag"
           type="button"
           class="cr-chip"
-          :class="{ 'is-on': activeTag === tag }"
+          :class="{ 'is-on': activeTag === tag }" :aria-pressed="activeTag === tag"
           @click="pickTag(activeTag === tag ? null : tag)"
         >{{ tag }}</button>
       </div>
@@ -196,7 +196,7 @@ onMounted(() => finishLoading())
 .cr-blurb { color: #cdd2e4; font-size: 0.9rem; line-height: 1.55; margin: 0; flex: 1; }
 .cr-tags { display: flex; flex-wrap: wrap; gap: 5px; }
 .cr-tag {
-  font-family: var(--font-hud); font-size: 0.66rem; letter-spacing: 0.04em; text-transform: uppercase;
+  font-family: var(--font-hud); font-size: 0.75rem; letter-spacing: 0.04em; text-transform: uppercase;
   color: var(--energy); background: rgba(53, 214, 208, 0.08); border: 1px solid rgba(53, 214, 208, 0.28);
   padding: 2px 8px;
 }

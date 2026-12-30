@@ -63,13 +63,15 @@
               clearable
               prepend-inner-icon="mdi-magnify"
               :label="t('relicsValue.filters.search')"
+              placeholder="Lith C7"
+              persistent-placeholder
               class="an-search"
             ></v-text-field>
             <div class="an-refine">
               <div class="an-refine__lbl">{{ t('relicsValue.filters.refinement') }}</div>
               <v-btn-toggle v-model="refinement" mandatory density="comfortable" @update:model-value="onRefinementChange">
-                <v-btn value="Intact" size="small">{{ t('relicsValue.filters.intact') }}</v-btn>
-                <v-btn value="Radiant" size="small">{{ t('relicsValue.filters.radiant') }}</v-btn>
+                <v-btn value="Intact" :aria-pressed="refinement === 'Intact'" size="small">{{ t('relicsValue.filters.intact') }}</v-btn>
+                <v-btn value="Radiant" :aria-pressed="refinement === 'Radiant'" size="small">{{ t('relicsValue.filters.radiant') }}</v-btn>
               </v-btn-toggle>
             </div>
             <v-select
@@ -86,13 +88,12 @@
             ></v-select>
           </div>
 
-          <v-chip-group v-model="tier" mandatory column class="an-cats" @update:model-value="onTierChange">
+          <v-chip-group v-model="tier" mandatory column class="an-cats" @update:model-value="onTierChange" selected-class="an-chip--on">
             <v-chip
               v-for="tierName in tierOptions"
               :key="tierName"
-              :value="tierName"
+              :value="tierName" role="button" :aria-pressed="tier === tierName"
               size="small"
-              active-class="an-chip--on"
             >
               {{ tierName === 'All' ? t('relicsValue.filters.allTiers') : tierName }}
             </v-chip>
@@ -150,31 +151,15 @@
           <table class="an-table">
             <thead>
               <tr>
-                <th class="col-name an-sortable" :class="{ 'is-sorted': sortKey === 'name' }" :aria-sort="ariaSort('name')" @click="setSort('name')">
-                  {{ t('relicsValue.table.relic') }}<span class="an-caret">{{ sortArrow('name') }}</span>
-                </th>
-                <th class="grp-a an-sortable" :class="{ 'is-sorted': sortKey === 'out' }" :aria-sort="ariaSort('out')" :title="t('relicsValue.table.avgOutTip')" @click="setSort('out')">
-                  {{ t('relicsValue.table.avgOut') }}<span class="an-caret">{{ sortArrow('out') }}</span>
-                </th>
-                <th class="grp-a an-sortable" :class="{ 'is-sorted': sortKey === 'ev' }" :aria-sort="ariaSort('ev')" :title="t('relicsValue.table.evToOpenTip')" @click="setSort('ev')">
-                  {{ t('relicsValue.table.evToOpen') }}<span class="an-caret">{{ sortArrow('ev') }}</span>
-                </th>
-                <th class="grp-b an-sortable" :class="{ 'is-sorted': sortKey === 'sell' }" :aria-sort="ariaSort('sell')" :title="t('relicsValue.table.sellRelicTip')" @click="setSort('sell')">
-                  {{ t('relicsValue.table.sellRelic') }}<span class="an-caret">{{ sortArrow('sell') }}</span>
-                </th>
-                <th class="grp-a an-sortable" :class="{ 'is-sorted': sortKey === 'margin' }" :aria-sort="ariaSort('margin')" @click="setSort('margin')">
-                  {{ t('relicsValue.table.verdict') }}<span class="an-caret">{{ sortArrow('margin') }}</span>
-                </th>
-                <th class="an-sortable" :class="{ 'is-sorted': sortKey === 'demand' }" :aria-sort="ariaSort('demand')" @click="setSort('demand')">
-                  {{ t('relicsValue.table.demand') }}<span class="an-caret">{{ sortArrow('demand') }}</span>
-                </th>
-                <th class="an-sortable" :class="{ 'is-sorted': sortKey === 'topdrop' }" :aria-sort="ariaSort('topdrop')" @click="setSort('topdrop')">
-                  {{ t('relicsValue.table.topDrop') }}<span class="an-caret">{{ sortArrow('topdrop') }}</span>
-                </th>
-                <th class="an-sortable" :class="{ 'is-sorted': sortKey === 'volume' }" :aria-sort="ariaSort('volume')" @click="setSort('volume')">
-                  {{ t('relicsValue.table.vol') }}<span class="an-caret">{{ sortArrow('volume') }}</span>
-                </th>
-                <th></th>
+                <SortTh class="col-name" :dir="sortKey === 'name' ? sortDir : null" @sort="setSort('name')">{{ t('relicsValue.table.relic') }}</SortTh>
+                <SortTh class="grp-a" :dir="sortKey === 'out' ? sortDir : null" :title="t('relicsValue.table.avgOutTip')" @sort="setSort('out')">{{ t('relicsValue.table.avgOut') }}</SortTh>
+                <SortTh class="grp-a" :dir="sortKey === 'ev' ? sortDir : null" :title="t('relicsValue.table.evToOpenTip')" @sort="setSort('ev')">{{ t('relicsValue.table.evToOpen') }}</SortTh>
+                <SortTh class="grp-b" :dir="sortKey === 'sell' ? sortDir : null" :title="t('relicsValue.table.sellRelicTip')" @sort="setSort('sell')">{{ t('relicsValue.table.sellRelic') }}</SortTh>
+                <SortTh class="grp-a" :dir="sortKey === 'margin' ? sortDir : null" @sort="setSort('margin')">{{ t('relicsValue.table.verdict') }}</SortTh>
+                <SortTh :dir="sortKey === 'demand' ? sortDir : null" @sort="setSort('demand')">{{ t('relicsValue.table.demand') }}</SortTh>
+                <SortTh :dir="sortKey === 'topdrop' ? sortDir : null" @sort="setSort('topdrop')">{{ t('relicsValue.table.topDrop') }}</SortTh>
+                <SortTh :dir="sortKey === 'volume' ? sortDir : null" @sort="setSort('volume')">{{ t('relicsValue.table.vol') }}</SortTh>
+                <td></td>
               </tr>
             </thead>
             <tbody>
@@ -190,7 +175,7 @@
                     :title="t('relicsValue.table.details', { name: localName('items', row.url_name, row.relicName) })"
                     @click="openDetails(row)"
                   >
-                    <img class="an-thumb" :src="assetUrl(row.thumb)" :alt="localName('items', row.url_name, row.relicName)" loading="lazy" @error="onImgError" />
+                    <img class="an-thumb" :src="assetUrl(row.thumb)" alt="" loading="lazy" @error="onImgError" />
                     <span>
                       {{ localName('items', row.url_name, row.relicName) }}
                       <span v-if="row.url_name === topDealUrl" class="an-badge">{{ t('relicsValue.tags.top') }}</span>
@@ -257,18 +242,14 @@
             :key="row.url_name"
             class="an-card"
             :class="{ 'is-top': row.url_name === topDealUrl }"
-            role="button"
-            tabindex="0"
-            :aria-label="t('relicsValue.table.details', { name: localName('items', row.url_name, row.relicName) })"
             @click="openDetails(row)"
-            @keydown.enter="openDetails(row)"
-            @keydown.space.prevent="openDetails(row)"
           >
             <div class="an-card__head">
-              <img class="an-thumb" :src="assetUrl(row.thumb)" :alt="localName('items', row.url_name, row.relicName)" loading="lazy" @error="onImgError" />
+              <img class="an-thumb" :src="assetUrl(row.thumb)" alt="" loading="lazy" @error="onImgError" />
               <div class="an-card__title">
                 <div class="an-card__name">
-                  {{ localName('items', row.url_name, row.relicName) }}
+                  <!-- The whole card opens the details; this is the same for the keyboard. -->
+                  <button type="button" class="an-card__open" @click.stop="openDetails(row)">{{ localName('items', row.url_name, row.relicName) }}</button>
                   <span v-if="row.url_name === topDealUrl" class="an-badge">{{ t('relicsValue.tags.top') }}</span>
                   <span v-if="row.vaulted" class="an-badge an-badge--vault">{{ t('relicsValue.tags.vaultedBadge') }}</span>
                   <span v-else-if="row.resurgence" class="an-badge an-badge--resurgence" :title="t('relicsValue.tags.resurgenceTitle')">{{ t('relicsValue.tags.resurgence') }}</span>
@@ -556,16 +537,6 @@ function setSort(key: SortKey) {
   }
   trackSort(key + ':' + sortDir.value)
 }
-// ▲/▼ indicator on the active header column, blank otherwise.
-function sortArrow(key: SortKey): string {
-  if (sortKey.value !== key) return ''
-  return sortDir.value === 'asc' ? '▲' : '▼'
-}
-// Screen-reader sort state for a column header.
-function ariaSort(key: SortKey): 'ascending' | 'descending' | 'none' {
-  if (sortKey.value !== key) return 'none'
-  return sortDir.value === 'asc' ? 'ascending' : 'descending'
-}
 // SSR-only crawlable snapshot for <SeoFallbackTable> (see that component for
 // why): top 150 of the already-filtered/sorted board (EV desc by default).
 const fallbackRows = computed(() =>
@@ -608,9 +579,7 @@ const stats = computed<any>(() => {
 })
 
 // reset paging when the filtered set changes
-watch(filtered, () => {
-  page.value = 1
-})
+usePageReset(filtered, page, pageCount)
 
 // --- URL query-sync --------------------------------------------------------
 // Mirror the board's state into the query string so a filtered/sorted view is a
@@ -703,36 +672,9 @@ onMounted(() => {
 </script>
 
 <style scoped>
-.an-refine {
-  flex: 0 0 auto;
-}
-.an-refine__lbl {
-  font-size: 0.72rem;
-  color: #9aa0b4;
-  margin-bottom: 4px;
-}
-.an-refine :deep(.v-btn-toggle) {
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 8px;
-  overflow: hidden;
-}
-.an-refine :deep(.v-btn-toggle .v-btn) {
-  text-transform: none;
-  letter-spacing: 0;
-  font-weight: 600;
-  color: #b6bcd0 !important;
-  background: transparent !important;
-}
-.an-refine :deep(.v-btn-toggle .v-btn.v-btn--active) {
-  background: rgba(212, 175, 90, 0.9) !important;
-  color: #17131f !important;
-}
 .an-topdrop {
   display: inline-block;
   max-width: 160px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
   vertical-align: bottom;
   font-weight: 600;
 }
@@ -782,10 +724,6 @@ onMounted(() => {
   border-color: rgba(212, 175, 90, 0.5);
   background: rgba(212, 175, 90, 0.08);
 }
-.an-iconbtn:focus-visible {
-  outline: 2px solid #35d6d0;
-  outline-offset: 2px;
-}
 .an-iconbtn--go {
   color: #d4af5a;
   border-color: rgba(212, 175, 90, 0.4);
@@ -797,7 +735,7 @@ onMounted(() => {
    price — the value nobody actually fills. */
 .an-bidflag {
   display: block;
-  font-size: 0.62rem;
+  font-size: 0.75rem;
   color: #9aa0b4;
   letter-spacing: 0.02em;
   margin-top: 2px;
@@ -816,7 +754,7 @@ onMounted(() => {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.02em;
   white-space: nowrap;
@@ -824,7 +762,7 @@ onMounted(() => {
 /* "vaulted" tag on an individual scarce drop. */
 .an-vtag {
   display: inline-block;
-  font-size: 0.6rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -872,24 +810,6 @@ onMounted(() => {
   color: #c4b0ee;
   border: 1px solid rgba(159, 122, 234, 0.42);
 }
-/* Sortable column headers — click to sort, click again to flip direction. */
-.an-sortable {
-  cursor: pointer;
-  user-select: none;
-  white-space: nowrap;
-  transition: color 0.15s ease;
-}
-.an-sortable:hover,
-.an-sortable.is-sorted {
-  color: #e7cf95;
-}
-.an-caret {
-  display: inline-block;
-  width: 0.9em;
-  margin-left: 3px;
-  font-size: 0.72em;
-  color: #d4af5a;
-}
 /* Relic name is now a button (opens the details popup) but must read as the old
    link: strip native chrome, keep the flex thumb+text layout from .an-name. */
 .an-name--btn {
@@ -903,22 +823,25 @@ onMounted(() => {
   width: 100%;
   text-align: left;
 }
-.an-name--btn:focus-visible {
-  outline: 2px solid #35d6d0;
-  outline-offset: 2px;
-}
 /* Mobile card is now a button (opens the popup); keep pointer + focus ring. The
    inner full-page link escapes the card click via @click.stop. */
 .an-cards .an-card[role='button'] {
   cursor: pointer;
 }
-.an-cards .an-card[role='button']:focus-visible {
-  outline: 2px solid #35d6d0;
-  outline-offset: 2px;
+.an-card__open {
+  min-height: 28px;
+  padding: 0;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  color: inherit;
+  font: inherit;
+  text-align: start;
 }
 .an-card__full {
   display: inline-block;
-  margin-top: 10px;
+  margin-top: 6px;
+  padding-block: 6px;
   font-family: 'Rajdhani', sans-serif;
   text-transform: uppercase;
   letter-spacing: 0.07em;

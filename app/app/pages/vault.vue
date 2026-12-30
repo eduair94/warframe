@@ -83,6 +83,8 @@
               clearable
               :label="t('vault.add.item')"
               :no-data-text="t('vault.add.noMatches')"
+              placeholder="Ash Prime Set"
+              persistent-placeholder
               class="an-search va-picker"
             >
               <template #item="{ props: itemProps, item }">
@@ -93,18 +95,25 @@
               v-model="addQty"
               type="number"
               min="1"
+              :max="MAX_UNITS"
               density="compact"
               hide-details
               :label="t('vault.add.qty')"
+              placeholder="1"
+              persistent-placeholder
               class="an-field va-num"
             ></v-text-field>
             <v-text-field
               v-model="addCost"
               type="number"
               min="0"
+              :max="MAX_PLATINUM"
+              step="any"
               density="compact"
               hide-details
               :label="t('vault.add.cost')"
+              placeholder="85"
+              persistent-placeholder
               class="an-field va-num va-num--wide"
             ></v-text-field>
             <v-btn
@@ -126,6 +135,8 @@
               clearable
               prepend-inner-icon="mdi-magnify"
               :label="t('vault.filters.search')"
+              placeholder="Ash Prime Set"
+              persistent-placeholder
               class="an-search"
             ></v-text-field>
             <v-select
@@ -156,8 +167,8 @@
             </v-btn>
           </div>
 
-          <v-chip-group v-if="categoryOptions.length > 2" v-model="category" mandatory column class="an-cats" @update:model-value="onCategory">
-            <v-chip v-for="c in categoryOptions" :key="c" :value="c" size="small" active-class="an-chip--on">
+          <v-chip-group v-if="categoryOptions.length > 2" v-model="category" mandatory column selected-class="an-chip--on" class="an-cats" @update:model-value="onCategory">
+            <v-chip v-for="c in categoryOptions" :key="c" :value="c" role="button" :aria-pressed="category === c" size="small">
               {{ c }}
             </v-chip>
           </v-chip-group>
@@ -216,7 +227,7 @@
               <tr v-for="row in paged" :key="row.url_name" :class="{ 'is-top': row.url_name === topHoldingUrl }">
                 <td class="col-name">
                   <nuxt-link class="an-name" :to="localePath(marketDestination(row))">
-                    <img class="an-thumb" :src="row.thumb" :alt="row.name" loading="lazy" />
+                    <img class="an-thumb" :src="row.thumb" alt="" loading="lazy" />
                     <span>
                       {{ row.name }}
                       <span v-if="row.vaulted" class="an-badge an-badge--vault">{{ t('vault.row.vaulted') }}</span>
@@ -287,7 +298,7 @@
             :class="{ 'is-top': row.url_name === topHoldingUrl }"
           >
             <div class="an-card__head">
-              <img class="an-thumb" :src="row.thumb" :alt="row.name" loading="lazy" />
+              <img class="an-thumb" :src="row.thumb" alt="" loading="lazy" />
               <div class="an-card__title">
                 <div class="an-card__name">
                   {{ row.name }}
@@ -331,6 +342,8 @@
                 density="compact"
                 hide-details
                 :label="t('vault.table.qty')"
+                placeholder="1"
+                persistent-placeholder
                 class="va-num"
                 @update:model-value="onQtyInput(row, $event)"
                 @blur="commitQty(row)"
@@ -342,6 +355,8 @@
                 density="compact"
                 hide-details
                 :label="t('vault.table.cost')"
+                placeholder="85"
+                persistent-placeholder
                 class="va-num va-num--wide"
                 @update:model-value="onCostInput(row, $event)"
                 @blur="commitCost(row)"
@@ -602,9 +617,9 @@ const pickerItems = computed<any[]>(() =>
     })),
 )
 
-function addItem() {
+function addItem(event: Event) {
   const picked = picker.value
-  if (!picked || !picked.url_name) return
+  if (!picked || !picked.url_name || !rowIsValid(event, '.va-add')) return
   const qty = Math.max(1, Math.round(Number(addQty.value) || 1))
   const costNum = Number(addCost.value)
   const hasCost = addCost.value !== '' && addCost.value !== null && Number.isFinite(costNum)
@@ -663,9 +678,9 @@ function commitQty(row: VaultViewRow) {
   const next = { ...qtyDraft.value }
   delete next[row.url_name]
   qtyDraft.value = next
-  // A blank field is a no-op, not a delete — deleting is the trash button's job.
-  if (raw.trim() === '') return
-  const qty = Math.max(0, Math.round(Number(raw) || 0))
+  // A blank or impossible number is a no-op, not a delete — deleting is the trash button's job.
+  if (raw.trim() === '' || !(Number(raw) >= 0 && Number(raw) <= MAX_UNITS)) return
+  const qty = Math.round(Number(raw))
   if (qty === row.qty) return
   ud.setVaultQty({ url_name: row.url_name, item_name: row.item_name }, qty)
   trackAction('vault_qty', { url_name: row.url_name, qty })
@@ -677,7 +692,8 @@ function commitCost(row: VaultViewRow) {
   const next = { ...costDraft.value }
   delete next[row.url_name]
   costDraft.value = next
-  const cost = raw.trim() === '' ? null : Math.max(0, Number(raw) || 0)
+  if (raw.trim() !== '' && !(Number(raw) >= 0 && Number(raw) <= MAX_PLATINUM)) return
+  const cost = raw.trim() === '' ? null : Number(raw)
   if (cost === (row.cost ?? null)) return
   ud.setVaultQty({ url_name: row.url_name, item_name: row.item_name }, row.qty, { cost })
   trackAction('vault_cost', { url_name: row.url_name })
@@ -929,7 +945,7 @@ onMounted(() => {
 /* Mobile card verdict row + editors. */
 .va-verdicttag {
   font-family: var(--font-hud);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;

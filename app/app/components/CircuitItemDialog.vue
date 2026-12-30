@@ -45,6 +45,7 @@ const props = defineProps<{
   activeUntilMs?: number
 }>()
 defineEmits<{ 'update:modelValue': [open: boolean] }>()
+useReturnFocus(() => props.modelValue)
 
 const { t, locale } = useI18n()
 const localePath = useLocalePath()
@@ -141,10 +142,5 @@ function download() {
 }
 .cid__btn:hover {
   border-color: #e7cf95;
-}
-.cid__close:focus-visible,
-.cid__btn:focus-visible {
-  outline: 2px solid #35d6d0;
-  outline-offset: 2px;
 }
 </style>

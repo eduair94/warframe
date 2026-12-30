@@ -43,6 +43,8 @@
               clearable
               prepend-inner-icon="mdi-sword"
               :label="t('rivenValue.filters.chooseWeapon')"
+              placeholder="Rubico"
+              persistent-placeholder
               class="an-search"
               @update:model-value="onWeaponChange($event)"
             ></v-autocomplete>
@@ -61,6 +63,7 @@
 
         <div v-else-if="!selected" class="an-empty">
           {{ t('rivenValue.states.pickWeapon') }}
+          <StartPicks :picks="startPicks" :label="t('rivenValue.states.pickWeapon')" @pick="onStartPick" />
         </div>
 
         <div v-else-if="loadingWeapon" class="an-empty">{{ t('rivenValue.states.loading') }}</div>
@@ -81,7 +84,7 @@
                   :key="'p-' + opt"
                   type="button"
                   class="rv-chip"
-                  :class="{ 'rv-chip--on': selectedPositives.includes(opt) }"
+                  :class="{ 'rv-chip--on': selectedPositives.includes(opt) }" :aria-pressed="selectedPositives.includes(opt)"
                   @click="togglePositive(opt)"
                 >
                   {{ attrDisplay(opt) }}
@@ -94,7 +97,7 @@
                 <button
                   type="button"
                   class="rv-chip"
-                  :class="{ 'rv-chip--on': selectedNegative === '' }"
+                  :class="{ 'rv-chip--on': selectedNegative === '' }" :aria-pressed="selectedNegative === ''"
                   @click="clearNegative()"
                 >
                   {{ t('rivenValue.estimator.anyNone') }}
@@ -104,7 +107,7 @@
                   :key="'n-' + opt"
                   type="button"
                   class="rv-chip rv-chip--neg"
-                  :class="{ 'rv-chip--on': selectedNegative === opt }"
+                  :class="{ 'rv-chip--on': selectedNegative === opt }" :aria-pressed="selectedNegative === opt"
                   @click="toggleNegative(opt)"
                 >
                   − {{ attrDisplay(opt) }}
@@ -237,7 +240,7 @@ const loadError = computed(() => !!error.value)
 
 // ---- local state (old data()) ----
 const route = useRoute()
-const selected = ref<string>('')
+const selected = ref<string | null>(null)
 const weaponData = ref<any>(null)
 const loadingWeapon = ref(false)
 const selectedPositives = ref<string[]>([])
@@ -278,6 +281,18 @@ const weaponOptions = computed<any[]>(() =>
       item_name: w.item_name,
     })),
 )
+const { itemThumb } = useItemThumb()
+const startPicks = computed(() =>
+  mostAuctioned(weapons.value).map((w) => ({
+    id: w.url_name,
+    name: localName('riven-weapons', w.url_name, w.item_name),
+    thumb: itemThumb({ urlName: w.url_name, itemName: w.item_name, thumb: w.thumb }),
+  })),
+)
+function onStartPick(id: string) {
+  selected.value = id
+  onWeaponChange(id, 'start_pick')
+}
 // SSR-only crawlable snapshot for <SeoFallbackTable> (see that component for
 // why): the per-weapon riven listings (`pagedAuctions`) only exist after a
 // user picks a weapon (client-only $fetch in onWeaponChange), so they are NOT
@@ -379,7 +394,7 @@ watch(gradedAuctions, () => {
 })
 
 // ---- methods ----
-async function onWeaponChange(urlName: string, source: 'riven_picker' | 'link' = 'riven_picker') {
+async function onWeaponChange(urlName: string, source: 'riven_picker' | 'link' | 'start_pick' = 'riven_picker') {
   selectedPositives.value = []
   selectedNegative.value = ''
   weaponData.value = null
@@ -444,7 +459,7 @@ function trackSelectionGrade() {
   const est = estimate.value
   if (!est.count) return
   trackCalc('riven_grade', {
-    weapon: selected.value,
+    weapon: selected.value ?? undefined,
     grade: estimateGrade(est.median),
     positives_count: selectedPositives.value.length,
     has_negative: !!selectedNegative.value,
@@ -516,7 +531,7 @@ onMounted(() => {
   color: #eef0f6;
 }
 .rv-meta__lbl {
-  font-size: 0.66rem;
+  font-size: 0.75rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: #9aa0b4;
@@ -542,7 +557,7 @@ onMounted(() => {
   margin-bottom: 14px;
 }
 .rv-group__lbl {
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
   margin-bottom: 8px;
@@ -644,7 +659,7 @@ onMounted(() => {
   gap: 6px;
 }
 .rv-attr {
-  font-size: 0.74rem;
+  font-size: 0.75rem;
   font-weight: 600;
   padding: 2px 8px;
   border-radius: 6px;

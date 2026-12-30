@@ -118,7 +118,7 @@ export function useDropMap() {
   )
 
   const planetsByName = computed<Record<string, DropPlanet>>(() => {
-    const map: Record<string, DropPlanet> = {}
+    const map: Record<string, DropPlanet> = Object.create(null) // asked with a name from the address
     for (const p of planets.value) map[p.planet] = p
     return map
   })

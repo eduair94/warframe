@@ -11,12 +11,14 @@
           <p class="an-lede">{{ t('ducatsPage.hero.lede') }}</p>
         </div>
         <client-only>
+          <template #fallback><div class="an-hero__hold" aria-hidden="true"></div></template>
           <div v-if="topDeal" class="an-hero__deal">
             <div class="an-hero__deal-label">{{ t('ducatsPage.hero.dealLabel') }}</div>
             <div class="an-hero__deal-plat">{{ eff(topDeal).toFixed(1) }}<span>d/p</span></div>
             <a class="an-hero__deal-name" :href="mkt(topDeal.url_name)" target="_blank" rel="noopener" @click="onMarketOpen(topDeal, 'hero')">{{ localItemName(topDeal) }} →</a>
             <div class="an-hero__deal-sub">{{ t('ducatsPage.hero.dealSub', { ducats: topDeal.ducats, sell: fmtPlat(topDeal.market.sell) }) }}</div>
           </div>
+          <div v-else-if="!itemsStore.allItems.length" class="an-hero__hold" aria-hidden="true"></div>
         </client-only>
       </header>
 
@@ -38,19 +40,19 @@
 
         <section class="an-filters">
           <div class="an-filters__row">
-            <v-text-field v-model="search" density="compact" hide-details clearable prepend-inner-icon="mdi-magnify" :label="t('ducatsPage.filters.search')" class="an-search"></v-text-field>
-            <v-text-field v-model.number="maxPrice" density="compact" hide-details type="number" min="0" :label="t('ducatsPage.filters.maxPrice')" class="an-field"></v-text-field>
+            <v-text-field v-model="search" density="compact" hide-details clearable prepend-inner-icon="mdi-magnify" :label="t('ducatsPage.filters.search')" placeholder="Ash Prime Systems" persistent-placeholder class="an-search"></v-text-field>
+            <v-text-field v-model.number="maxPrice" density="compact" hide-details type="number" min="0" :label="t('ducatsPage.filters.maxPrice')" placeholder="15" persistent-placeholder class="an-field"></v-text-field>
             <v-select v-model="sortKey" :items="sortOptions" density="compact" hide-details :label="t('ducatsPage.filters.sortBy')" class="an-field" style="flex: 0 1 220px" @update:model-value="onSortChange"></v-select>
           </div>
           <v-chip-group v-model="category" mandatory column selected-class="an-chip--on" class="an-cats" @update:model-value="onCategoryChange">
-            <v-chip v-for="c in categoryOptions" :key="c" :value="c" size="small">{{ t('ducatsPage.categories.' + c) }}</v-chip>
+            <v-chip v-for="c in categoryOptions" :key="c" :value="c" role="button" :aria-pressed="category === c" size="small">{{ t('ducatsPage.categories.' + c) }}</v-chip>
           </v-chip-group>
           <div class="an-count">{{ t('ducatsPage.filters.count', { n: filtered.length }, filtered.length) }}</div>
         </section>
 
-        <div v-if="!filtered.length" class="an-empty">
+        <CatalogueEmpty v-if="!filtered.length">
           {{ t('ducatsPage.empty') }}
-        </div>
+        </CatalogueEmpty>
 
         <div v-else-if="!isMobile" class="an-tablewrap">
           <table class="an-table">
@@ -61,14 +63,14 @@
                 <th class="grp-b">{{ t('ducatsPage.table.ducats') }}</th>
                 <th>{{ t('ducatsPage.table.ducatsPerPlat') }}</th>
                 <th>{{ t('ducatsPage.table.vol') }}</th>
-                <th></th>
+                <td></td>
               </tr>
             </thead>
             <tbody>
               <tr v-for="(row, i) in paged" :key="row.url_name" :class="{ 'is-top': row.url_name === topDealUrl }">
                 <td class="col-name">
                   <a class="an-name" :href="mkt(row.url_name)" target="_blank" rel="noopener" @click="onMarketOpen(row, 'row', i)">
-                    <img class="an-thumb" :src="assetUrl(row.thumb)" :alt="localItemName(row)" loading="lazy" @error="onImgError" />
+                    <img class="an-thumb" :src="assetUrl(row.thumb)" alt="" loading="lazy" @error="onImgError" />
                     <span>
                       {{ localItemName(row) }}
                       <span v-if="row.url_name === topDealUrl" class="an-badge">{{ t('ducatsPage.row.best') }}</span>
@@ -91,7 +93,7 @@
         <div v-else class="an-cards">
           <a v-for="(row, i) in paged" :key="row.url_name" class="an-card" :class="{ 'is-top': row.url_name === topDealUrl }" :href="mkt(row.url_name)" target="_blank" rel="noopener" @click="onMarketOpen(row, 'mobile_card', i)">
             <div class="an-card__head">
-              <img class="an-thumb" :src="assetUrl(row.thumb)" :alt="localItemName(row)" loading="lazy" @error="onImgError" />
+              <img class="an-thumb" :src="assetUrl(row.thumb)" alt="" loading="lazy" @error="onImgError" />
               <div class="an-card__title">
                 <div class="an-card__name">{{ localItemName(row) }}<span v-if="row.url_name === topDealUrl" class="an-badge">{{ t('ducatsPage.row.best') }}</span></div>
                 <small class="an-sub">{{ t('ducatsPage.row.vol', { vol: fmtPlat(row.market.volume) }) }}</small>
@@ -269,9 +271,7 @@ const stats = computed<any>(() => {
   }
 })
 
-watch(filtered, () => {
-  page.value = 1
-})
+usePageReset(filtered, page, pageCount)
 
 // ── Analytics ───────────────────────────────────────────────────────────────
 // Same schema as the other ledger pages (screener / vaulted / vaulted-worth) so

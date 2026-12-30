@@ -64,13 +64,15 @@
               clearable
               prepend-inner-icon="mdi-magnify"
               :label="t('relicFarming.filters.search')"
+              placeholder="Lith C7"
+              persistent-placeholder
               class="an-search"
             ></v-text-field>
             <div class="an-refine">
               <div class="an-refine__lbl">{{ t('relicFarming.filters.refinement') }}</div>
               <v-btn-toggle v-model="refinement" mandatory density="compact" @update:model-value="onRefinement">
-                <v-btn value="Intact" size="small">{{ t('relicFarming.filters.intact') }}</v-btn>
-                <v-btn value="Radiant" size="small">{{ t('relicFarming.filters.radiant') }}</v-btn>
+                <v-btn value="Intact" :aria-pressed="refinement === 'Intact'" size="small">{{ t('relicFarming.filters.intact') }}</v-btn>
+                <v-btn value="Radiant" :aria-pressed="refinement === 'Radiant'" size="small">{{ t('relicFarming.filters.radiant') }}</v-btn>
               </v-btn-toggle>
             </div>
             <div class="an-mins">
@@ -107,13 +109,12 @@
             ></v-select>
           </div>
 
-          <v-chip-group v-model="tier" mandatory column class="an-cats" @update:model-value="onTier">
+          <v-chip-group v-model="tier" mandatory column class="an-cats" @update:model-value="onTier" selected-class="an-chip--on">
             <v-chip
               v-for="tv in tierOptions"
               :key="tv"
-              :value="tv"
+              :value="tv" role="button" :aria-pressed="tier === tv"
               size="small"
-              active-class="an-chip--on"
             >
               {{ tv === 'All' ? t('relicFarming.filters.allTiers') : tv }}
             </v-chip>
@@ -193,7 +194,7 @@
                 <td class="col-name">
                   <div class="an-namewrap">
                     <nuxt-link class="an-name" :to="localePath('/relic/' + row.url_name)">
-                      <img class="an-thumb" :src="relicThumb(row)" :alt="localName('items', row.url_name, row.relicName)" loading="lazy" @error="onImgError" />
+                      <img class="an-thumb" :src="relicThumb(row)" alt="" loading="lazy" @error="onImgError" />
                       <span>
                         {{ localName('items', row.url_name, row.relicName) }}
                         <span v-if="row.url_name === topDealUrl" class="an-badge">{{ t('relicFarming.tags.top') }}</span>
@@ -239,7 +240,7 @@
             :to="localePath('/relic/' + row.url_name)"
           >
             <div class="an-card__head">
-              <img class="an-thumb" :src="relicThumb(row)" :alt="localName('items', row.url_name, row.relicName)" loading="lazy" @error="onImgError" />
+              <img class="an-thumb" :src="relicThumb(row)" alt="" loading="lazy" @error="onImgError" />
               <div class="an-card__title">
                 <div class="an-card__name">
                   {{ localName('items', row.url_name, row.relicName) }}
@@ -549,9 +550,7 @@ const stats = computed<any>(() => {
   }
 })
 
-watch(filtered, () => {
-  page.value = 1
-})
+usePageReset(filtered, page, pageCount)
 
 // Searching re-filters on every keystroke, so report only what the user settled
 // on — and with the resulting row count, which is what makes "searched, found
@@ -638,7 +637,7 @@ onMounted(() => {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.02em;
   white-space: nowrap;
@@ -646,7 +645,7 @@ onMounted(() => {
 /* "vaulted" tag on an individual scarce drop. */
 .an-vtag {
   display: inline-block;
-  font-size: 0.6rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -694,37 +693,13 @@ onMounted(() => {
   color: #c4b0ee;
   border: 1px solid rgba(159, 122, 234, 0.42);
 }
-.an-refine {
-  flex: 0 0 auto;
-}
-.an-refine__lbl {
-  font-size: 0.72rem;
-  color: #9aa0b4;
-  margin-bottom: 4px;
-}
-.an-refine :deep(.v-btn-toggle) {
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 8px;
-  overflow: hidden;
-}
-.an-refine :deep(.v-btn-toggle .v-btn) {
-  text-transform: none;
-  letter-spacing: 0;
-  font-weight: 600;
-  color: #b6bcd0 !important;
-  background: transparent !important;
-}
-.an-refine :deep(.v-btn-toggle .v-btn.v-btn--active) {
-  background: rgba(212, 175, 90, 0.9) !important;
-  color: #17131f !important;
-}
 .an-mins {
   flex: 1 1 220px;
   max-width: 300px;
   min-width: 200px;
 }
 .an-mins__lbl {
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   color: #9aa0b4;
   margin-bottom: 2px;
   white-space: nowrap;
@@ -740,9 +715,6 @@ onMounted(() => {
 .an-topdrop {
   display: inline-block;
   max-width: 160px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
   vertical-align: bottom;
   font-weight: 600;
 }

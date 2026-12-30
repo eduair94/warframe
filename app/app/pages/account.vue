@@ -15,6 +15,7 @@
         <!-- Identity card: the one panel that must never render on the server
              (Firebase resolves the session in the browser). -->
         <client-only>
+          <template #fallback><div class="an-hero__hold ac-id__hold" /></template>
           <div class="an-hero__deal ac-id">
             <template v-if="signedIn">
               <div class="an-hero__deal-label">{{ t('account.profile.title') }}</div>
@@ -105,7 +106,7 @@
             <span>{{ t('account.signedOut.google') }}</span>
           </button>
         </div>
-        <p v-if="authErrorText" class="ac-error">{{ authErrorText }}</p>
+        <p v-if="authErrorText" class="ac-error" role="alert">{{ authErrorText }}</p>
       </section>
 
       <!-- Signed in: identity detail + sync console. -->
@@ -164,7 +165,7 @@
               </tbody>
             </table>
           </div>
-          <p v-if="authErrorText" class="ac-error">{{ authErrorText }}</p>
+          <p v-if="authErrorText" class="ac-error" role="alert">{{ authErrorText }}</p>
         </section>
         <!-- `key`: another account starts with its own empty panels. -->
         <AccountChannels v-if="signedIn" :key="`channels-${auth.profile?.uid}`" />
@@ -213,7 +214,7 @@
           </div>
         </div>
 
-        <p v-if="notice" class="ac-notice" :class="notice.ok ? 'is-ok' : 'is-bad'">{{ notice.text }}</p>
+        <p v-if="notice" role="status" class="ac-notice" :class="notice.ok ? 'is-ok' : 'is-bad'">{{ notice.text }}</p>
       </section>
 
       <!-- Valuation preferences: the one canonical place these live. -->
@@ -225,10 +226,10 @@
           <div class="ac-set">
             <div class="ac-set__lbl">{{ t('account.prefs.basis') }}</div>
             <v-btn-toggle v-model="basis" mandatory density="compact" class="ac-minitoggle">
-              <v-btn value="sell" size="x-small">{{ t('account.prefs.basisOptions.sell') }}</v-btn>
-              <v-btn value="buy" size="x-small">{{ t('account.prefs.basisOptions.buy') }}</v-btn>
-              <v-btn value="avg" size="x-small">{{ t('account.prefs.basisOptions.avg') }}</v-btn>
-              <v-btn value="median" size="x-small">{{ t('account.prefs.basisOptions.median') }}</v-btn>
+              <v-btn value="sell" :aria-pressed="basis === 'sell'" size="x-small">{{ t('account.prefs.basisOptions.sell') }}</v-btn>
+              <v-btn value="buy" :aria-pressed="basis === 'buy'" size="x-small">{{ t('account.prefs.basisOptions.buy') }}</v-btn>
+              <v-btn value="avg" :aria-pressed="basis === 'avg'" size="x-small">{{ t('account.prefs.basisOptions.avg') }}</v-btn>
+              <v-btn value="median" :aria-pressed="basis === 'median'" size="x-small">{{ t('account.prefs.basisOptions.median') }}</v-btn>
             </v-btn-toggle>
             <div class="ac-set__help">{{ t('account.prefs.basisHelp') }}</div>
           </div>
@@ -622,6 +623,8 @@ onMounted(async () => {
   text-align: left;
   min-width: 260px;
 }
+/* The height of the card before the browser knows whether someone is signed in. */
+.ac-id__hold { min-height: 130px; }
 .ac-id__row {
   display: flex;
   align-items: center;
@@ -654,9 +657,9 @@ onMounted(async () => {
   font-family: 'Rajdhani', sans-serif;
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   font-weight: 600;
-  color: #868ca6;
+  color: var(--ink-dim);
 }
 .ac-id__sync--idle,
 .ac-state--idle {
@@ -688,7 +691,7 @@ onMounted(async () => {
 }
 .ac-set__lbl {
   font-family: 'Rajdhani', sans-serif;
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.12em;
@@ -699,7 +702,7 @@ onMounted(async () => {
   font-family: 'Rajdhani', sans-serif;
   font-size: 0.78rem;
   line-height: 1.45;
-  color: #868ca6;
+  color: var(--ink-dim);
   margin-top: 6px;
 }
 .ac-minitoggle :deep(.v-btn-toggle) {
@@ -710,12 +713,6 @@ onMounted(async () => {
   text-transform: none;
   letter-spacing: 0;
   border-radius: 0;
-  color: #b6bcd0 !important;
-  background: transparent !important;
-}
-.ac-minitoggle :deep(.v-btn.v-btn--active) {
-  background: rgba(200, 168, 92, 0.9) !important;
-  color: #17130a !important;
 }
 .ac-switch :deep(.v-label) {
   font-family: 'Rajdhani', sans-serif;
@@ -727,7 +724,7 @@ onMounted(async () => {
 /* ---- Privacy ----------------------------------------------------------- */
 .ac-privacy {
   font-family: 'Rajdhani', sans-serif;
-  color: #868ca6;
+  color: var(--ink-dim);
   font-size: 0.9rem;
   line-height: 1.6;
   margin: 0 0 10px;

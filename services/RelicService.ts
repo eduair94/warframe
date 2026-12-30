@@ -279,20 +279,15 @@ export class RelicService {
       if (item.url_name) byUrl.set(item.url_name, item);
     }
 
-    // Authoritative "currently dropping" = the relic appears in the live WFCD drop
-    // tables (same source the drop-locations dialog shows). warframe.market's own
-    // per-relic `vaulted` flag is unreliable — it read non-vaulted for dozens of
-    // relics that no longer drop, leaking them onto the farming board. We fall
-    // back to that flag ONLY when no drop data is supplied (pre-sync), so the
-    // board never silently marks every relic vaulted.
+    // warframe.market's own per-relic `vaulted` flag is unreliable — it read
+    // non-vaulted for dozens of relics that no longer drop, leaking them onto the
+    // farming board. We fall back to it ONLY when no drop data is supplied
+    // (pre-sync), so the board never silently marks every relic vaulted.
     const hasDropData = !!droppingKeys && droppingKeys.size > 0;
     const isRelicDropping = (relic: IRelic): boolean => {
       const meta = this.relicMeta(relic);
       if (!meta) return false;
-      if (hasDropData) {
-        const key = DropService.relicKey(`${meta.displayName} Relic`);
-        return key ? droppingKeys!.has(key) : false;
-      }
+      if (hasDropData) return this.isInDropTables(relic, droppingKeys!);
       const relicItem = byUrl.get(meta.url_name) || byUrl.get(meta.baseUrl);
       return !(relicItem?.vaulted === true);
     };
@@ -326,9 +321,11 @@ export class RelicService {
         ? !isRelicDropping(relic) && !resurgence
         : relicItem?.vaulted === true;
 
+      let newest = new Date(relicItem?.priceUpdate ?? 0).getTime() || 0;
       const rewards = relic.rewards.map((reward) => {
         const item = byName.get(reward.itemName);
         const m = item?.market;
+        newest = Math.max(newest, new Date(item?.priceUpdate ?? 0).getTime() || 0);
         return {
           item_name: reward.itemName,
           url_name: item?.url_name ?? '',
@@ -362,11 +359,42 @@ export class RelicService {
           volume: relicItem?.market?.volume ?? 0,
           avgPrice: relicItem?.market?.avg_price ?? 0,
         },
+        newestPriceUpdate: newest ? new Date(newest).toISOString() : null,
         rewards,
       });
     }
 
     return rows;
+  }
+
+  /** Authoritative "currently dropping": the relic is in the live WFCD drop tables (what the drops dialog shows). */
+  private isInDropTables(relic: IRelic, droppingKeys: Set<string>): boolean {
+    const meta = this.relicMeta(relic);
+    const key = meta && DropService.relicKey(`${meta.displayName} Relic`);
+    return !!key && droppingKeys.has(key);
+  }
+
+  /**
+   * Item name -> vaulted, for the Prime parts and sets. warframe.market only says
+   * it of relics, so without this every Prime reads "unknown". A part is vaulted
+   * when no dropping relic holds it, a set when none of its parts drops. What no
+   * relic holds is not in the map; without drop data the map is empty.
+   */
+  primeVaultStatus(relics: IRelic[], droppingKeys: Set<string>): Map<string, boolean> {
+    const vaulted = new Map<string, boolean>();
+    if (!droppingKeys.size) return vaulted;
+    for (const relic of relics) {
+      if (!relic?.rewards?.length) continue;
+      const dropping = this.isInDropTables(relic, droppingKeys);
+      for (const { itemName } of relic.rewards) {
+        const prime = /^.+? Prime\b/.exec(itemName)?.[0];
+        if (!prime) continue;
+        // The one set the market does not call "<name> Prime Set".
+        const set = prime === 'Kavasa Prime' ? 'Kavasa Prime Kubrow Collar Set' : `${prime} Set`;
+        for (const name of [itemName, set]) vaulted.set(name, (vaulted.get(name) ?? true) && !dropping);
+      }
+    }
+    return vaulted;
   }
 
   /**

@@ -33,15 +33,15 @@
         <section class="obk__market" aria-label="Current market">
           <div class="obk__mstat is-buy">
             <span class="obk__mlbl">{{ t('components.orderBook.current.topBid') }}</span>
-            <span class="obk__mval">{{ fmtPlat(mkt.buy) }}p</span>
+            <span class="obk__mval">{{ priceOrDash(mkt.buy, fmtPlat) }}</span>
           </div>
           <div class="obk__mstat is-sell">
             <span class="obk__mlbl">{{ t('components.orderBook.current.lowAsk') }}</span>
-            <span class="obk__mval">{{ fmtPlat(mkt.sell) }}p</span>
+            <span class="obk__mval">{{ priceOrDash(mkt.sell, fmtPlat) }}</span>
           </div>
           <div class="obk__mstat">
             <span class="obk__mlbl">{{ t('components.orderBook.current.avg48h') }}</span>
-            <span class="obk__mval">{{ fmtPlat(mkt.avg_price) }}p</span>
+            <span class="obk__mval">{{ priceOrDash(mkt.avg_price, fmtPlat) }}</span>
           </div>
           <div class="obk__mstat">
             <span class="obk__mlbl">{{ t('components.orderBook.current.vol48h') }}</span>
@@ -177,6 +177,7 @@ const props = withDefaults(
   { modelValue: false, item: null },
 )
 const emit = defineEmits<{ (e: 'update:modelValue', value: boolean): void }>()
+useReturnFocus(() => props.modelValue)
 
 const { t } = useI18n()
 const { localItemName } = useLocalizedName()
@@ -366,7 +367,7 @@ function fmtInt(n: any): string {
   font-family: 'Rajdhani', sans-serif;
   text-transform: uppercase;
   letter-spacing: 0.2em;
-  font-size: 0.64rem;
+  font-size: 0.75rem;
   color: #8f95ab;
 }
 .obk__title {
@@ -379,7 +380,7 @@ function fmtInt(n: any): string {
 }
 .obk__sub {
   font-family: 'Rajdhani', sans-serif;
-  font-size: 0.74rem;
+  font-size: 0.75rem;
   color: #8f95ab;
   margin-top: 3px;
   text-transform: uppercase;
@@ -397,7 +398,6 @@ function fmtInt(n: any): string {
   transition: color 0.15s ease, border-color 0.15s ease;
 }
 .obk__close:hover { color: #e7cf95; border-color: rgba(200, 168, 92, 0.5); }
-.obk__close:focus-visible { outline: 2px solid #35d6d0; outline-offset: 2px; }
 
 .obk__body { padding: 16px 20px; overflow-y: auto; overflow-x: hidden; }
 
@@ -413,7 +413,7 @@ function fmtInt(n: any): string {
 .obk__mstat { display: flex; flex-direction: column; min-width: 0; }
 .obk__mlbl {
   font-family: 'Rajdhani', sans-serif; text-transform: uppercase;
-  letter-spacing: 0.1em; font-size: 0.6rem; color: #8f95ab;
+  letter-spacing: 0.1em; font-size: 0.75rem; color: #8f95ab;
 }
 .obk__mval { font-variant-numeric: tabular-nums; color: #eef1f8; font-size: 0.98rem; font-weight: 600; }
 .obk__mstat.is-buy .obk__mval { color: #e7cf95; }
@@ -450,11 +450,11 @@ function fmtInt(n: any): string {
 .obk__side-head { display: flex; flex-direction: column; margin-bottom: 8px; }
 .obk__side-title {
   font-family: 'Rajdhani', sans-serif; text-transform: uppercase;
-  letter-spacing: 0.09em; font-size: 0.74rem; font-weight: 700;
+  letter-spacing: 0.09em; font-size: 0.75rem; font-weight: 700;
 }
 .obk__side--sell .obk__side-title { color: #7fd8df; }
 .obk__side--buy .obk__side-title { color: #e7cf95; }
-.obk__side-hint { font-size: 0.64rem; color: #6f758c; }
+.obk__side-hint { font-size: 0.75rem; color: var(--ink-dim); }
 
 .obk__list { list-style: none; padding: 0; margin: 0; }
 .obk__row {
@@ -467,9 +467,9 @@ function fmtInt(n: any): string {
 }
 .obk__row:last-child { border-bottom: none; }
 .obk__price { font-variant-numeric: tabular-nums; font-weight: 700; font-size: 0.98rem; color: #eef1f8; }
-.obk__price small { font-size: 0.68rem; color: #9aa0b8; margin-left: 1px; }
+.obk__price small { font-size: 0.75rem; color: #9aa0b8; margin-left: 1px; }
 .obk__qty {
-  font-variant-numeric: tabular-nums; font-size: 0.72rem; color: #8f95ab;
+  font-variant-numeric: tabular-nums; font-size: 0.75rem; color: #8f95ab;
 }
 .obk__trader { display: inline-flex; align-items: center; gap: 5px; min-width: 0; }
 .obk__pres { width: 8px; height: 8px; border-radius: 50%; flex: none; background: #6f758c; }
@@ -484,7 +484,7 @@ function fmtInt(n: any): string {
   justify-self: start;
   display: inline-flex; align-items: center; gap: 4px;
   font-family: 'Rajdhani', sans-serif; text-transform: uppercase; letter-spacing: 0.05em;
-  font-size: 0.68rem; font-weight: 700;
+  font-size: 0.75rem; font-weight: 700;
   color: #cfe9e7; background: rgba(79, 179, 191, 0.1);
   border: 1px solid rgba(79, 179, 191, 0.3); border-radius: 5px;
   padding: 2px 9px; cursor: pointer; margin-top: 1px;
@@ -493,18 +493,17 @@ function fmtInt(n: any): string {
 .obk__side--buy .obk__wbtn { color: #f0dca6; background: rgba(200, 168, 92, 0.1); border-color: rgba(200, 168, 92, 0.32); }
 .obk__wbtn:hover { background: rgba(79, 179, 191, 0.22); color: #fff; }
 .obk__side--buy .obk__wbtn:hover { background: rgba(200, 168, 92, 0.24); color: #fff; }
-.obk__wbtn:focus-visible { outline: 2px solid #35d6d0; outline-offset: 2px; }
 
 .obk__none {
   font-family: 'Rajdhani', sans-serif; font-size: 0.84rem; color: #8f95ab;
   font-style: italic; margin: 4px 0;
 }
 .obk__flag {
-  font-family: 'Rajdhani', sans-serif; font-size: 0.74rem; color: #d9b45a;
+  font-family: 'Rajdhani', sans-serif; font-size: 0.75rem; color: #d9b45a;
   margin: 12px 2px 0; line-height: 1.4;
 }
 .obk__note {
-  font-size: 0.68rem; color: #6f758c; margin: 10px 2px 0; line-height: 1.4;
+  font-size: 0.75rem; color: var(--ink-dim); margin: 10px 2px 0; line-height: 1.4;
 }
 
 /* Footer */

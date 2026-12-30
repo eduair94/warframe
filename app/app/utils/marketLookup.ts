@@ -104,3 +104,37 @@ export function marketSignal(market: MarketData | null | undefined): MarketSigna
   const note = overpriced ? 'price above recent avg' : thin ? 'thin' : ''
   return { thin, overpriced, note }
 }
+
+/**
+ * A price, or a dash when there is none. The market writes a missing order as 0, and "lowest listing: 0p" says that
+ * somebody gives the item away.
+ */
+export function priceOrDash(price: number | null | undefined, format: (n: number) => string): string {
+  return Number(price) > 0 ? `${format(Number(price))}p` : '—'
+}
+
+/**
+ * Cheapest seller minus best buyer; null when there is nothing to compare: one side is missing, or the buyer pays more
+ * than the seller asks. That second case is two different things under one name (a maxed arcane wanted at 600p, a rank 0
+ * one for sale at 125p; a filled and an empty Ayatan), and "−475p" is no difference anybody can use.
+ */
+export function spreadOf(market: MarketData | null | undefined): number | null {
+  if (!(Number(market?.sell) > 0 && Number(market?.buy) > 0)) return null
+  const diff = Number(market?.diff) || 0
+  return diff < 0 ? null : diff
+}
+
+/**
+ * Sorts two differences with the missing ones last in both directions. Vuetify hands over the pair already swapped
+ * when the order is descending, so only the place of the missing ones depends on the order.
+ */
+export function compareSpread(a: number | null, b: number | null, order?: string): number {
+  if (a !== null && b !== null) return a - b
+  return (Number(a === null) - Number(b === null)) * (order === 'desc' ? -1 : 1)
+}
+
+/** The spread as text, or a dash. A spread of zero is a real one. */
+export function spreadText(market: MarketData | null | undefined, format: (n: number) => string): string {
+  const spread = spreadOf(market)
+  return spread === null ? '—' : `${format(spread)}p`
+}

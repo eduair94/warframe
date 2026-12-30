@@ -102,7 +102,9 @@ async function setupCode(path, names, hooks = []) {
 
 const endoCode = await setupCode('../app/pages/endo.vue', ['marketClock', 'updatedLabel'])
 const setCode = await setupCode('../app/pages/set/[[set]].vue', ['marketClock', 'updatedLabel'])
-const noticeCode = await setupCode('../app/components/MarketFreshnessNotice.vue', ['clock', 'timer'], ['onMounted', 'onBeforeUnmount'])
+const clockCode = ts.transpileModule(await readFile(new URL('../app/composables/useMarketClock.ts', import.meta.url), 'utf8'), {
+  compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS },
+}).outputText
 
 function endoSetup(state, locale, flipData, actualNow = now) {
   const context = {
@@ -183,9 +185,10 @@ test('SSR and hydration share the existing market clock; only the notice runs a 
     setInterval: (callback, delay) => { assert.equal(delay, 60_000); timers.set(1, callback); return 1 },
     clearInterval: (id) => timers.delete(id),
   }
-  runInNewContext(noticeCode, notice)
+  runInNewContext(clockCode, notice)
+  const clock = notice.exports.useMarketClock()
   assert.equal(timers.size, 0)
-  assert.equal(notice.exports.bindings.clock, browser.marketClock, 'notice and page read the same Nuxt state')
+  assert.equal(clock, browser.marketClock, 'the root and the page share the same Nuxt state')
   mounted.forEach((callback) => callback())
   assert.equal(timers.size, 1)
   assert.equal(await render(browser), '<span>hace 3 minutos</span>')

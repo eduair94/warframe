@@ -3,12 +3,12 @@
     <v-card>
       <v-card-title class="d-flex justify-space-between align-center">
         {{ t('components.itemCompare.title') }}
-        <v-btn icon @click="close">
+        <v-btn icon :aria-label="t('components.itemCompare.close')" @click="close">
           <v-icon>mdi-close</v-icon>
         </v-btn>
       </v-card-title>
       <v-card-text>
-        <v-data-table mobile-breakpoint="sm" :headers="compareHeaders" :items="props.items ?? []" hide-default-footer class="elevation-1">
+        <v-data-table v-model:sort-by="sortBy" mobile-breakpoint="sm" :headers="compareHeaders" :items="props.items ?? []" hide-default-footer class="elevation-1">
           <template #item.item_name="{ item, index }">
             <div class="d-flex justify-start align-center py-2">
               <img class="mr-3" width="40px" :alt="localItemName(item)" :src="'https://warframe.market/static/assets/' + item.thumb" />
@@ -20,6 +20,15 @@
                 >{{ localItemName(item) }}</a
               >
             </div>
+          </template>
+          <template #item.market.buy="{ item }">
+            {{ fixPrice(item.market.buy) }}
+          </template>
+          <template #item.market.sell="{ item }">
+            {{ fixPrice(item.market.sell) }}
+          </template>
+          <template #item.market.diff="{ item }">
+            {{ spreadOf(item.market) ?? '—' }}
           </template>
           <template #item.market.buyAvg="{ item }">
             {{ fixPrice(item.market.buyAvg) }}
@@ -53,11 +62,16 @@ const { localItemName } = useLocalizedName();
 const { trackMarketOpen } = useAnalytics();
 
 const dialog = defineModel<boolean>({ required: true });
+useReturnFocus(dialog);
 
 const props = defineProps<{
   items?: any[];
   headers?: { title: string; key: string; [k: string]: any }[];
 }>();
+
+// The dialog has its own order: the Difference column of the main table asks the main table for it.
+const sortBy = ref<{ key: string; order: 'asc' | 'desc' }[]>([]);
+const compareDiff = (a: number | null, b: number | null) => compareSpread(a, b, sortBy.value[0]?.order);
 
 const compareHeaders = computed(() => {
   // The parent hands us the full main-table header set. Drop the columns this
@@ -73,7 +87,9 @@ const compareHeaders = computed(() => {
     'market.diff',
     'market.volume',
   ];
-  return (props.headers ?? []).filter((h) => allowed.includes(h.key));
+  return (props.headers ?? [])
+    .filter((h) => allowed.includes(h.key))
+    .map((h) => (h.key === 'market.diff' ? { ...h, sort: compareDiff } : h));
 });
 
 function close() {
@@ -90,7 +106,7 @@ function onMarketLink(item: any, index?: number) {
 }
 
 function fixPrice(price: number) {
-  if (!price) return 0;
+  if (!price) return '—';
   return Math.round(price * 100) / 100;
 }
 </script>

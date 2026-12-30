@@ -122,7 +122,6 @@
                 :key="row.category"
                 class="fo-barrow"
                 :to="localePath('/foundry/' + row.category)"
-                :aria-label="t('foundry.progress.open', { category: t('foundry.cat.' + row.category) })"
                 @click="onTab(row.category)"
               >
                 <span class="fo-barrow__lbl">{{ t('foundry.cat.' + row.category) }}</span>
@@ -196,12 +195,15 @@
                   :model-value="counterDraft[c.key]"
                   type="number"
                   min="0"
+                  :max="MAX_COUNTER"
                   density="compact"
                   hide-details
                   :label="t('foundry.counters.' + c.key)"
+                  placeholder="0"
+                  persistent-placeholder
                   class="fo-num"
                   @update:model-value="onCounterInput(c.key, $event)"
-                  @blur="flushCounters"
+                  @blur="leaveCounters"
                 ></v-text-field>
                 <div class="fo-counter__pts">{{ t('foundry.counters.each', { n: fmtInt(c.points) }) }}</div>
               </div>
@@ -244,6 +246,8 @@
                 clearable
                 prepend-inner-icon="mdi-magnify"
                 :label="t('foundry.res.search')"
+                placeholder="Orokin Cell"
+                persistent-placeholder
                 class="an-search"
               ></v-text-field>
               <v-select
@@ -296,7 +300,7 @@
                 <tr v-for="row in resourceRows" :key="row.uniqueKey">
                   <td class="col-name">
                     <span class="an-name">
-                      <img class="an-thumb" :src="row.img" :alt="row.name" loading="lazy" @error="onImgError" />
+                      <img class="an-thumb" :src="row.img" alt="" loading="lazy" @error="onImgError" />
                       <span>{{ row.name }}</span>
                     </span>
                   </td>
@@ -309,6 +313,8 @@
                       density="compact"
                       hide-details
                       :aria-label="t('foundry.res.col.have')"
+                      placeholder="0"
+                      persistent-placeholder
                       class="fo-num fo-num--tight"
                       @update:model-value="onHaveInput(row.uniqueKey, $event)"
                       @blur="flushHave"
@@ -329,7 +335,7 @@
           <div v-else class="an-cards">
             <div v-for="row in resourceRows" :key="row.uniqueKey" class="an-card">
               <div class="an-card__head">
-                <img class="an-thumb" :src="row.img" :alt="row.name" loading="lazy" @error="onImgError" />
+                <img class="an-thumb" :src="row.img" alt="" loading="lazy" @error="onImgError" />
                 <div class="an-card__title">
                   <div class="an-card__name">{{ row.name }}</div>
                   <small class="an-sub">{{ t('foundry.res.col.needed') }} {{ fmtInt(row.needed) }}</small>
@@ -353,6 +359,8 @@
                     density="compact"
                     hide-details
                     :aria-label="t('foundry.res.col.have')"
+                    placeholder="0"
+                    persistent-placeholder
                     class="fo-num"
                     @update:model-value="onHaveInput(row.uniqueKey, $event)"
                     @blur="flushHave"
@@ -374,6 +382,8 @@
                 clearable
                 prepend-inner-icon="mdi-magnify"
                 :label="t('foundry.filters.search')"
+                placeholder="Ash Prime"
+                persistent-placeholder
                 class="an-search"
               ></v-text-field>
               <v-select
@@ -437,6 +447,8 @@
                 density="compact"
                 hide-details
                 :label="t('foundry.bulk.label')"
+                placeholder="8"
+                persistent-placeholder
                 class="fo-num fo-bulk__num"
               ></v-text-field>
               <button type="button" class="fo-btn fo-btn--gold" :aria-label="t('foundry.bulk.apply')" @click="applyBulk">
@@ -590,7 +602,7 @@
               class="fo-paste"
               :label="t('foundry.import.pasteLabel')"
             ></v-textarea>
-            <p v-if="importMsg" class="fo-dlg__msg" :class="{ 'is-bad': importBad }">{{ importMsg }}</p>
+            <p v-if="importMsg" role="alert" class="fo-dlg__msg" :class="{ 'is-bad': importBad }">{{ importMsg }}</p>
           </div>
           <footer class="fo-dlg__foot">
             <button type="button" class="fo-btn" @click="importOpen = false">{{ t('foundry.import.close') }}</button>
@@ -678,6 +690,8 @@ const tab = computed<string>(() => {
   const raw = String(route.params.tab || '')
   return raw === 'resources' || CATEGORY_SET.has(raw) ? raw : ''
 })
+// Not under its own address, though: every made-up tab was one more copy of the overview for search engines.
+if (route.params.tab && !tab.value) await navigateTo(localePath('/foundry'), { redirectCode: 301, replace: true })
 
 // ---------------------------------------------------------------- data
 const { data: catalogueData, status: catalogueStatus } = await useAsyncData('foundry-catalogue', () =>
@@ -969,6 +983,8 @@ function haveValue(row: ResourceRow): string {
   const draft = haveDraft.value[row.uniqueKey]
   return draft !== undefined ? draft : String(row.have)
 }
+/** The most credits an account can hold. */
+const MAX_RESOURCE = 2_147_483_647
 let haveTimer: ReturnType<typeof setTimeout> | null = null
 function onHaveInput(key: string, value: any) {
   haveDraft.value = { ...haveDraft.value, [key]: String(value ?? '') }
@@ -982,12 +998,15 @@ function flushHave() {
   }
   const draft = haveDraft.value
   for (const key of Object.keys(draft)) {
-    ud.setFoundryResource(key, Number(draft[key]) || 0)
+    const have = countUpTo(draft[key], MAX_RESOURCE)
+    if (have !== null) ud.setFoundryResource(key, have)
   }
   if (Object.keys(draft).length) haveDraft.value = {}
 }
 
 // ---------------------------------------------------------- counters
+/** Far above what the game holds; one key held down must not make a rank with 90 digits. */
+const MAX_COUNTER = 99_999
 const counterDraft = ref<Record<string, string>>({})
 function syncCounterDraft() {
   const c = (progress.value.counters || {}) as Record<string, number>
@@ -1008,13 +1027,20 @@ function flushCounters() {
   }
   const patch: Record<string, number> = {}
   for (const item of COUNTERS) {
-    patch[item.key] = Math.max(0, Math.round(Number(counterDraft.value[item.key]) || 0))
+    const count = countUpTo(counterDraft.value[item.key], MAX_COUNTER)
+    if (count !== null) patch[item.key] = count
   }
   ud.setFoundryCounters(patch as any)
+}
+/** Leaving a box: an impossible number gives way to the saved one. */
+function leaveCounters() {
+  flushCounters()
+  syncCounterDraft()
 }
 
 // ---------------------------------------------------- import / export
 const importOpen = ref(false)
+useReturnFocus(importOpen)
 const importMsg = ref('')
 const importBad = ref(false)
 const pasteText = ref('')
@@ -1197,7 +1223,7 @@ onMounted(() => {
 }
 .fo-sync a {
   color: var(--energy);
-  text-decoration: none;
+  text-underline-offset: 3px;
   white-space: nowrap;
 }
 .fo-sync a:hover {
@@ -1246,13 +1272,9 @@ onMounted(() => {
   font-weight: 700;
 }
 .fo-tab__n {
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   opacity: 0.7;
   font-variant-numeric: tabular-nums;
-}
-.fo-tab:focus-visible {
-  outline: 2px solid var(--energy);
-  outline-offset: 2px;
 }
 
 /* ---- Panels ----------------------------------------------------------- */
@@ -1291,7 +1313,7 @@ onMounted(() => {
 }
 .fo-help a {
   color: var(--energy);
-  text-decoration: none;
+  text-underline-offset: 3px;
   white-space: nowrap;
 }
 .fo-help a:hover {
@@ -1377,7 +1399,7 @@ onMounted(() => {
   font-family: var(--font-hud);
   text-transform: uppercase;
   letter-spacing: 0.12em;
-  font-size: 0.66rem;
+  font-size: 0.75rem;
   color: var(--ink-dim);
   margin-top: 7px;
 }
@@ -1398,7 +1420,7 @@ onMounted(() => {
 }
 .fo-counter__pts {
   font-family: var(--font-hud);
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--ink-dim);
@@ -1447,10 +1469,6 @@ onMounted(() => {
 .fo-btn--gold:hover {
   background: var(--gold-ink);
   color: #17130a;
-}
-.fo-btn:focus-visible {
-  outline: 2px solid var(--energy);
-  outline-offset: 2px;
 }
 .fo-data__acts {
   display: flex;
@@ -1534,7 +1552,7 @@ onMounted(() => {
   border-color: rgba(53, 214, 208, 0.34);
 }
 .fo-card.is-hidden {
-  opacity: 0.48;
+  opacity: 0.75;
 }
 .fo-card__head {
   display: flex;
@@ -1592,7 +1610,7 @@ onMounted(() => {
 }
 .fo-link {
   font-family: var(--font-hud);
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--energy);
@@ -1617,10 +1635,6 @@ onMounted(() => {
 .fo-eye:hover {
   color: var(--gold-ink);
   border-color: var(--orokin-line);
-}
-.fo-eye:focus-visible {
-  outline: 2px solid var(--energy);
-  outline-offset: 2px;
 }
 .fo-card__ticks {
   display: flex;
@@ -1662,7 +1676,7 @@ onMounted(() => {
 }
 .fo-comps--none {
   font-family: var(--font-hud);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   color: var(--ink-dim);
   font-style: italic;
 }
@@ -1673,7 +1687,7 @@ onMounted(() => {
   max-width: 100%;
   padding: 4px 9px;
   font-family: var(--font-hud);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   letter-spacing: 0.04em;
   color: #dbe0ef;
   background-color: rgba(255, 255, 255, 0.03);
@@ -1691,10 +1705,6 @@ onMounted(() => {
   border-color: rgba(200, 168, 92, 0.55);
   color: #17130a;
   font-weight: 700;
-}
-.fo-comp:focus-visible {
-  outline: 2px solid var(--energy);
-  outline-offset: 2px;
 }
 .fo-comp__n {
   overflow: hidden;
@@ -1770,7 +1780,7 @@ onMounted(() => {
   font-family: var(--font-hud);
   text-transform: uppercase;
   letter-spacing: 0.2em;
-  font-size: 0.62rem;
+  font-size: 0.75rem;
   color: var(--ink-dim);
 }
 .fo-dlg__title {
@@ -1834,7 +1844,7 @@ onMounted(() => {
   }
   .fo-tab {
     padding: 6px 10px;
-    font-size: 0.7rem;
+    font-size: 0.75rem;
     letter-spacing: 0.06em;
   }
   .fo-grid {

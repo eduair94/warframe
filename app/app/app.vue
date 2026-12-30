@@ -1,5 +1,6 @@
 <template>
   <NuxtLayout>
+    <!-- Only where the catalogue is kept fresh: elsewhere an old copy would accuse prices that were just read. -->
     <MarketFreshnessNotice v-if="currentNeedsCatalogue" />
     <NuxtPage />
   </NuxtLayout>
@@ -18,11 +19,9 @@ import type { WarframeItem } from './stores/items'
 // server -> internal origin (no Cloudflare round-trip for the ~2MB SSR fetch),
 // client -> public apiURL. See composables/useApiBase.ts.
 const base = useApiBase()
-// Bump when the catalogue row shape changes. Cloudflare may retain the previous
-// root payload across a deploy; a schema-keyed URL prevents new UI from hydrating
-// against an old shape (the rank expander needs `maxRank`).
-const catalogueUrl = `${base}${base.includes('?') ? '&' : '?'}schema=rank-prices-v1`
+const catalogueUrl = catalogueAddress(base)
 const items = useItemsStore()
+useMarketClock()
 const translations = useTranslationsStore()
 const { locale } = useI18n()
 // Resolved before the top-level await below so it still runs inside setup's
@@ -125,7 +124,7 @@ useHead({
 // were paying the full download-and-revive cost for a store they never read.
 const CATALOGUE_FETCH = { retry: 2, retryDelay: 400, timeout: 25000 } as const
 const route = useRoute()
-const currentNeedsCatalogue = computed(() => routeNeedsCatalogue(route.name))
+const currentNeedsCatalogue = computed(() => routeNeedsCatalogue(route.name, route.params))
 // Bootstrap belongs to the initial route. Refreshes follow the current one.
 const needsCatalogue = currentNeedsCatalogue.value
 const { data } = await useAsyncData('app-items', async () => {
@@ -180,13 +179,19 @@ const refreshCatalogue = (force = false, onRequest = false) => {
   if ((!currentNeedsCatalogue.value && !onRequest) || refreshing) return
   if (!force && Date.now() - lastRefreshAt < REFRESH_MIN_GAP_MS) return
   refreshing = true
+  // A page just opened starts over as "loading". A try on the page being read does not: the button shows its
+  // own wait, and the poll would swap the notice, and move the page, every two minutes of an outage.
+  if (force && !onRequest) items.failed = false
   lastRefreshAt = Date.now()
   fetchMarketData<WarframeItem[]>(catalogueUrl, CATALOGUE_FETCH)
     .then((list) => {
       if (list?.length) items.setItems(list)
     })
     .catch(() => {})
-    .finally(() => { refreshing = items.requested = false })
+    .finally(() => {
+      refreshing = items.requested = false
+      items.failed = !items.allItems.length
+    })
 }
 // A dialog on a catalogue-free page asked for live prices. Pages that carry the
 // catalogue already keep it fresh, so the request costs them nothing.
@@ -207,12 +212,13 @@ const onVisibilityChange = () => {
 // including back/forward navigation. An empty store bypasses the cooldown
 // so an earlier failed request cannot leave the next market page blank.
 watch(
-  () => route.name,
-  (name, previous) => {
+  // Two sources, not one array: a filter written in the address is not a move.
+  [() => route.name, currentNeedsCatalogue],
+  ([name, needed], [, neededBefore]) => {
     if (routeNeedsItemNames(name)) translations.ensureScope('items', locale.value)
-    if (!routeNeedsCatalogue(name)) return
+    if (!needed) return
     if (!items.allItems.length) refreshCatalogue(true)
-    else if (!routeNeedsCatalogue(previous)) refreshCatalogue()
+    else if (!neededBefore) refreshCatalogue()
   }
 )
 

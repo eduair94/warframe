@@ -6,10 +6,6 @@
   --control-radius: 6px;
   color: var(--ink);
 }
-.market-home :is(button, a):focus-visible {
-  outline: 2px solid var(--energy);
-  outline-offset: 2px;
-}
 .market-home ::selection { background: var(--energy); color: var(--void); }
 
 /* A single, stable image box. The text stays in normal flow for long locales. */
@@ -126,7 +122,7 @@
 
 /* All market controls share the same geometry, including Vuetify's
    combobox, mobile sort and single-line selects. */
-.market-board { margin: 12px auto 0; scroll-margin-top: 74px; }
+.market-board { margin: 12px auto 0; }
 .market-board:focus { outline: none; }
 .market-home .money_table { border: 0; }
 .market-home :is(.market-board, .market-hero, .market-source) :deep(.v-btn) {
@@ -507,12 +503,12 @@
     grid-template-columns: 46px minmax(0, 1fr) 44px;
     gap: 10px;
     padding-block: 12px;
+    cursor: pointer;
   }
   .market-item__body { display: contents; }
   .market-item img { width: 46px; height: 46px; }
   .item-name-line { grid-column: 2; min-width: 0; }
   .market-item .no_link { font-size: 1rem; }
-  .market-item .no_link:focus-visible { outline-offset: 0; }
   .price-open { min-width: 44px; justify-content: center; }
   .market-item .detail-toggle { display: inline-grid; grid-column: 3; align-self: stretch; }
   .item-actions {

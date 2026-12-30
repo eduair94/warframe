@@ -1,4 +1,5 @@
 import { defineStore } from 'pinia'
+import { readStored, writeStored } from '~/utils/safe-storage'
 import {
   isFirebaseConfigured,
   resolveFirebaseConfig,
@@ -64,27 +65,12 @@ let authHandle: any = null
 let sdk: any = null
 let initPromise: Promise<void> | null = null
 
-function isBrowser(): boolean {
-  return typeof window !== 'undefined' && typeof window.localStorage !== 'undefined'
-}
-
 function readHint(): boolean {
-  if (!isBrowser()) return false
-  try {
-    return window.localStorage.getItem(SESSION_HINT_KEY) === '1'
-  } catch {
-    return false
-  }
+  return readStored(SESSION_HINT_KEY) === '1'
 }
 
 function writeHint(on: boolean): void {
-  if (!isBrowser()) return
-  try {
-    if (on) window.localStorage.setItem(SESSION_HINT_KEY, '1')
-    else window.localStorage.removeItem(SESSION_HINT_KEY)
-  } catch {
-    /* ignore */
-  }
+  writeStored(SESSION_HINT_KEY, on ? '1' : null)
 }
 
 function toProfile(user: any): AuthProfile {
@@ -275,11 +261,7 @@ export const useAuthStore = defineStore('auth', {
           url,
           handleCodeInApp: true,
         })
-        try {
-          window.localStorage.setItem(MAGIC_EMAIL_KEY, clean)
-        } catch {
-          /* ignore */
-        }
+        writeStored(MAGIC_EMAIL_KEY, clean)
         this.pendingEmail = clean
         return 'sent'
       } catch (e: any) {
@@ -303,12 +285,7 @@ export const useAuthStore = defineStore('auth', {
       if (!sdk.isSignInWithEmailLink(authHandle, href)) return null
       this.busy = true
       try {
-        let email = ''
-        try {
-          email = window.localStorage.getItem(MAGIC_EMAIL_KEY) || ''
-        } catch {
-          /* ignore */
-        }
+        let email = readStored(MAGIC_EMAIL_KEY) || ''
         // Opening the link on a different device loses the cached address, so
         // ask for it rather than failing (Firebase requires the same address).
         if (!email) {
@@ -319,11 +296,7 @@ export const useAuthStore = defineStore('auth', {
           return 'error'
         }
         await sdk.signInWithEmailLink(authHandle, email, href)
-        try {
-          window.localStorage.removeItem(MAGIC_EMAIL_KEY)
-        } catch {
-          /* ignore */
-        }
+        writeStored(MAGIC_EMAIL_KEY, null)
         this.pendingEmail = null
         return 'signed-in'
       } catch (e: any) {

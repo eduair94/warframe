@@ -59,10 +59,10 @@
             <div v-if="rot.rotation" class="ms-rot__lbl">{{ t('mission.rotation', { r: rot.rotation }) }}</div>
             <ul class="ms-list">
               <li v-for="(rw, wi) in rot.rewards" :key="'rw' + wi" class="ms-row">
-                <img class="an-thumb" :src="itemThumb({ itemName: rw.itemName, thumb: rw.thumb, urlName: rw.url_name })" :alt="rw.itemName" @error="onImgError" />
+                <img class="an-thumb" :src="itemThumb({ itemName: rw.itemName, thumb: rw.thumb, urlName: rw.url_name })" alt="" @error="onImgError" />
                 <button class="ms-row__name" type="button" @click="openDrops(rw)">{{ localName('items', rw.url_name, rw.itemName) }}</button>
                 <span class="ms-row__chance"><i class="ms-dot" :style="{ background: rarityColor(rw.rarity) }"></i>{{ fmtChance(rw.chance) }}%</span>
-                <span class="ms-row__plat">{{ rw.tradeable ? fmtPlat(rw.price) + 'p' : '—' }}</span>
+                <span class="ms-row__plat">{{ rw.tradeable ? priceOrDash(rw.price, fmtPlat) : '—' }}</span>
               </li>
             </ul>
             <p v-if="!rot.rewards.length" class="an-empty">{{ t('mission.noRewards') }}</p>
@@ -100,7 +100,7 @@
           </div>
         </header>
         <div class="an-filters"><div class="an-filters__row">
-          <input v-model="q" type="search" class="an-search an-field" :aria-label="t('mission.searchPlaceholder')" :placeholder="t('mission.searchPlaceholder')" />
+          <v-text-field v-model="q" density="compact" hide-details clearable prepend-inner-icon="mdi-magnify" :aria-label="t('mission.searchPlaceholder')" :placeholder="t('mission.searchPlaceholder')" class="an-search"></v-text-field>
         </div></div>
         <div class="an-tablewrap">
           <table class="an-table is-stack">
@@ -113,7 +113,7 @@
               <th class="an-num">{{ t('mission.col.value') }}</th>
             </tr></thead>
             <tbody>
-              <tr v-for="row in filteredRows" :key="row.slug">
+              <tr v-for="row in paged" :key="row.slug">
                 <td class="col-name"><nuxt-link :to="localePath('/mission/' + row.slug)" class="ms-link">{{ row.location }}</nuxt-link></td>
                 <td :data-label="t('mission.col.planet')">{{ row.planet }}</td>
                 <td :data-label="t('mission.col.type')">{{ row.missionType || (row.gameMode !== 'Normal' ? row.gameMode : '—') }}</td>
@@ -124,6 +124,20 @@
             </tbody>
           </table>
         </div>
+        <!-- The links of the other pages, for readers without JavaScript. -->
+        <client-only>
+          <template #fallback>
+            <SeoFallbackTable
+              :caption="t('mission.hubTitle')"
+              :name-label="t('mission.col.node')"
+              :columns="[t('mission.col.planet'), t('mission.col.value')]"
+              :rows="fallbackRows"
+            />
+          </template>
+          <div v-if="filteredRows.length > perPage" class="an-pager">
+            <v-pagination v-model="page" :length="pageCount" :total-visible="mobile ? 5 : 9" color="#d4af5a" @update:model-value="onPageChange"></v-pagination>
+          </div>
+        </client-only>
       </div>
     </template>
 
@@ -132,6 +146,7 @@
 </template>
 
 <script setup lang="ts">
+import { useDisplay } from 'vuetify'
 import { fetchMarketData } from '~/utils/market-fetch'
 import { missionNote } from '~/data/missionNotes'
 
@@ -150,6 +165,8 @@ const localePath = useLocalePath()
 const base = useApiBase() as string
 const { localName } = useLocalizedName()
 const { itemThumb } = useItemThumb()
+const { mobile } = useDisplay()
+const { trackAction } = useAnalytics()
 
 const slug = computed(() => route.params.slug as string | undefined)
 
@@ -163,14 +180,36 @@ const { data: listData } = await useAsyncData('missions', async () => {
 const rows = computed<ListRow[]>(() => listData.value?.rows ?? [])
 const hasFaction = computed(() => rows.value.some(row => row.faction))
 const hasLevels = computed(() => rows.value.some(row => row.minLevel != null && row.maxLevel != null))
-const q = ref('')
+// Kept outside the page component: opening a mission and going back returns to the same place in the list.
+const q = useState('mission-search', () => '')
 const filteredRows = computed(() => {
-  const s = q.value.trim().toLowerCase()
+  const s = (q.value || '').trim().toLowerCase()
   if (!s) return rows.value
   return rows.value.filter((r) =>
     [r.location, r.planet, r.missionType, r.gameMode, r.faction].join(' ').toLowerCase().includes(s),
   )
 })
+// All 450 rows at once were 68,000 px of cards on a phone.
+const perPage = 50
+const page = useState('mission-page', () => 1)
+const pageCount = computed(() => Math.max(1, Math.ceil(filteredRows.value.length / perPage)))
+const paged = computed(() => filteredRows.value.slice((page.value - 1) * perPage, page.value * perPage))
+watch(q, () => { page.value = 1 })
+onBeforeRouteLeave(() => {
+  q.value = ''
+  page.value = 1
+})
+const fallbackRows = computed(() =>
+  rows.value.slice(perPage).map((r) => ({
+    key: r.slug,
+    href: localePath('/mission/' + r.slug),
+    name: r.location,
+    cells: [r.planet, priceOrDash(r.bestValue, fmtPlat)],
+  })),
+)
+function onPageChange(p: number) {
+  trackAction('page_change', { page: p, results_count: filteredRows.value.length })
+}
 
 // Detail
 const { data: detail, error: detailErr } = await useAsyncData<Detail | null>(
@@ -191,7 +230,7 @@ if (import.meta.server && slug.value && !detail.value) {
   if (event) setResponseStatus(event, detailErr.value?.statusCode === 404 ? 404 : 503)
 }
 const detailError = computed(() => !!detailErr.value && detailErr.value.statusCode !== 404)
-const displayTitle = computed(() => (detail.value ? `${detail.value.location} — ${detail.value.planet}` : ''))
+const displayTitle = computed(() => (detail.value ? `${detail.value.location} — ${detail.value.planet}` : prettify(slug.value)))
 
 const note = computed(() =>
   detail.value ? missionNote(detail.value.slug, detail.value.gameMode, detail.value.planet) : null,
@@ -263,8 +302,8 @@ onMounted(() => {
 .ms-h3 { font-family: var(--font-display); color: var(--gold-ink); font-size: 1.1rem; margin: 24px 0 12px; }
 .ms-rot__lbl { color: var(--energy); font-family: var(--font-hud); font-size: 0.85rem; margin: 12px 0 6px; }
 .ms-list { list-style: none; margin: 0; padding: 0; }
-.ms-row { display: grid; grid-template-columns: 34px 1fr auto auto; align-items: center; gap: 12px; padding: 6px 0; border-bottom: 1px solid var(--line); }
-.ms-row__name { background: none; border: none; color: var(--ink); text-align: left; cursor: pointer; font: inherit; padding: 0; }
+.ms-row { display: grid; grid-template-columns: auto 1fr auto auto; align-items: center; gap: 12px; padding: 6px 0; border-bottom: 1px solid var(--line); }
+.ms-row__name { background: none; border: none; color: var(--ink); text-align: left; cursor: pointer; font: inherit; padding: 0; min-height: 44px; }
 .ms-row__name:hover { color: var(--energy-hi, #7af0ea); }
 .ms-row__chance { color: var(--ink-dim); font-family: var(--font-hud); }
 .ms-row__plat { color: var(--gold-ink); font-family: var(--font-hud); min-width: 56px; text-align: right; }
@@ -273,7 +312,9 @@ onMounted(() => {
 .ms-note__tips { color: var(--ink-dim); }
 .ms-note__rel { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 12px; }
 .ms-note__rel-lbl { color: var(--ink-dim); font-family: var(--font-hud); font-size: 0.85rem; }
-.ms-foot { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--orokin-line); }
+.ms-rewards, .ms-note { padding-inline: 30px; }
+@media (width < 700px) { .ms-rewards, .ms-note, .ms-foot { padding-inline: 16px !important; } }
+.ms-foot { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 24px; padding: 16px 30px 20px; border-top: 1px solid var(--orokin-line); }
 .ms-foot__wiki { color: var(--energy); text-decoration: none; font-family: var(--font-hud); }
 .ms-link, .ms-link:visited { color: var(--gold-ink); text-decoration: none; }
 .ms-link:hover { color: var(--energy-hi, #7af0ea); }

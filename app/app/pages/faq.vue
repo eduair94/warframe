@@ -32,7 +32,7 @@
           <button
             type="button"
             class="cr-chip"
-            :class="{ 'is-on': activeCat === null }"
+            :class="{ 'is-on': activeCat === null }" :aria-pressed="activeCat === null"
             @click="pickCat(null)"
           >{{ t('faq.all') }} <span class="cr-chip__n">{{ FAQS.length }}</span></button>
           <button
@@ -40,7 +40,7 @@
             :key="c.key"
             type="button"
             class="cr-chip"
-            :class="{ 'is-on': activeCat === c.key }"
+            :class="{ 'is-on': activeCat === c.key }" :aria-pressed="activeCat === c.key"
             @click="pickCat(activeCat === c.key ? null : c.key)"
           >
             {{ c.title }} <span class="cr-chip__n">{{ countByCat(c.key) }}</span>
@@ -200,7 +200,7 @@ onMounted(() => finishLoading())
 }
 .cr-chip:hover { color: var(--gold-ink); border-color: var(--orokin-line); }
 .cr-chip.is-on { color: #17130a; background: var(--orokin); border-color: var(--orokin); font-weight: 700; }
-.cr-chip__n { opacity: 0.6; font-size: 0.86em; }
+.cr-chip__n { opacity: 0.85; font-size: 0.86em; }
 .cr-chip.is-on .cr-chip__n { opacity: 0.8; }
 
 .fq-group { margin-bottom: 22px; }

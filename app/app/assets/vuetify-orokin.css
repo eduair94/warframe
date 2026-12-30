@@ -41,7 +41,7 @@
   --energy-hi: #7af0ea;
   --rose: #d98a8a;
   --ink: #eef1f8;
-  --ink-dim: #868ca6;
+  --ink-dim: #9ba1b9;
   --line: rgba(255, 255, 255, 0.06);
   --font-display: 'Cinzel', 'Trajan Pro', 'Georgia', serif;
   --font-hud: 'Rajdhani', 'Oxanium', 'Segoe UI', sans-serif;
@@ -65,6 +65,20 @@
 .v-application .v-main {
   --v-layout-top: 64px !important;
 }
+/* The bar on top and the floating "Ask" button cover what the browser scrolls to: an anchor, or the control a
+   keyboard reaches. */
+html { scroll-padding-block: 72px 96px; }
+
+/* Where the keyboard is. The bevels are cut with clip-path, which also cuts an outline drawn outside the
+   box, so the ring goes inside: cyan, with a dark one next to it for the gold buttons. */
+:is(a, button, summary, [role='button'], [tabindex='0']):focus-visible,
+.fq-search:focus-within {
+  outline: 2px solid var(--energy) !important;
+  outline-offset: -2px !important;
+  box-shadow: inset 0 0 0 4px #080910 !important;
+}
+/* A link that is only text has no padding for the ring to sit on, and nothing cuts it: outside, clear of the letters. */
+:is(p, td, .v-footer li) a:focus-visible { outline-offset: 2px !important; box-shadow: none !important; }
 
 /* -------------------------------------------------------------------------
    1. Form fields — v-text-field / v-select / v-autocomplete / v-combobox
@@ -387,14 +401,19 @@
 .v-btn-toggle .v-btn,
 .v-btn-group .v-btn {
   border-radius: 0 !important;
-  color: var(--ink-dim) !important;
+  color: #b6bcd0 !important;
+  background: transparent !important;
   font-family: var(--font-hud) !important;
   letter-spacing: 0.04em;
+  /* A group that wraps gets `height: auto`, which left 18 px buttons on the set page. */
+  min-height: 32px;
 }
+/* Vuetify writes this size at 10 px, which is too small to read. */
+.v-btn.v-btn--size-x-small { font-size: 0.75rem; }
 .v-btn-toggle .v-btn--active,
 .v-btn-group .v-btn--active {
-  background: var(--orokin-dim) !important;
-  color: var(--gold-ink) !important;
+  background: var(--orokin) !important;
+  color: #17131f !important;
 }
 .v-btn-toggle .v-btn--active .v-btn__overlay,
 .v-btn-group .v-btn--active .v-btn__overlay {
@@ -499,3 +518,12 @@
 .v-snackbar__content {
   color: var(--ink) !important;
 }
+
+/* A filled button that waits for something keeps its words readable: Vuetify
+   paints grey over the gold, and "Add" was a blank gold box. */
+.v-btn--variant-flat.v-btn--disabled {
+  background: #23263a !important;
+  color: #a4aabf !important;
+  opacity: 1;
+}
+.v-btn--variant-flat.v-btn--disabled .v-btn__overlay { opacity: 0; }
