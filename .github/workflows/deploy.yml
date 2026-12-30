@@ -329,6 +329,36 @@ jobs:
           echo "::warning::Deploy succeeded on the box but the public endpoint is not answering — check the Cloudflare Tunnel."
           exit 1
 
+  # The syncs that call warframe.market run on another host (docs/runbook-outage.md, "The sync host"). Its key runs
+  # scripts/sync-host/deploy-gate.sh and nothing else. Off until the variable SYNC_DEPLOY_ENABLED is "true".
+  deploy-sync-host:
+    name: Deploy the sync host
+    needs: deploy
+    if: vars.SYNC_DEPLOY_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Join the tailnet
+        uses: tailscale/github-action@v4
+        with:
+          oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}
+          oauth-secret: ${{ secrets.TS_OAUTH_SECRET }}
+          tags: tag:ci
+          ping: 100.96.167.41
+      - name: Build and restart the syncs, or go back
+        env:
+          SYNC_SSH_KEY: ${{ secrets.SYNC_SSH_KEY }}
+          SYNC_KNOWN_HOSTS: ${{ secrets.SYNC_KNOWN_HOSTS }}
+        run: |
+          set -euo pipefail
+          umask 077
+          mkdir -p ~/.ssh
+          printf '%s\n' "$SYNC_SSH_KEY" > ~/.ssh/sync
+          printf '%s\n' "$SYNC_KNOWN_HOSTS" > ~/.ssh/sync_known_hosts
+          ssh -i ~/.ssh/sync -p 2223 -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes \
+            -o UserKnownHostsFile=~/.ssh/sync_known_hosts -o ServerAliveInterval=15 \
+            root@100.96.167.41 "deploy ${GITHUB_SHA}"
+
   # Bing and Yandex send most of the organic visits: tell them which pages this
   # deploy changed. Advisory — a failure here says nothing about the deploy.
   indexnow:

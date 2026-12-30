@@ -20,6 +20,7 @@ import { OrderCalculator, ITopOrder } from './OrderCalculator';
 import { StatisticsCalculator, IStatisticsDataPoint } from './StatisticsCalculator';
 import { buildModFlipData, buildRankPriceData, IModFlipData, IRankPriceData } from './ModFlipCalculator';
 import { buildAyatanPriceData, IAyatanPriceData } from './AyatanPriceCalculator';
+import type { StatisticsStore } from './StatisticsStore';
 import { rarityTier, isEndoRankableMod } from './EndoCost';
 import { WarframeItemsResponse } from "./WarframeItems.interface";
 
@@ -54,12 +55,14 @@ export type PriceCalculationConfig = {
    * come from v2 orders and the stored volume / avg_price are carried forward.
    */
   fetchStatistics?: boolean;
+  /** Where the last statistics are kept between refreshes; without it each refresh asks for them. */
+  statisticsStore?: StatisticsStore;
 };
 
 /**
  * Default price calculation configuration
  */
-const DEFAULT_PRICE_CONFIG: Required<PriceCalculationConfig> = {
+const DEFAULT_PRICE_CONFIG: PriceCalculationConfig = {
   topOrdersCount: PRICE_CONFIG.TOP_ORDERS_COUNT,
   requiredStatus: PRICE_CONFIG.REQUIRED_STATUS as 'ingame',
   ordersMinDelay: 500,
@@ -106,7 +109,7 @@ export class MarketService {
     private readonly httpClient: IHttpClient,
     priceConfig: Partial<PriceCalculationConfig> = {}
   ) {
-    this.priceConfig = { ...DEFAULT_PRICE_CONFIG, ...priceConfig } as Required<PriceCalculationConfig>;
+    this.priceConfig = { ...DEFAULT_PRICE_CONFIG, ...priceConfig };
   }
 
   // =====================================
@@ -516,6 +519,27 @@ export class MarketService {
     );
   }
 
+  /**
+   * The 48-hour points of an item, from the store while they are recent. The store only saves requests: when the
+   * database does not answer, warframe.market is asked, as without a store.
+   */
+  private async get48hStatistics(urlName: string, volume: number): Promise<IStatisticsDataPoint[]> {
+    const store = this.priceConfig.statisticsStore;
+    const missed = (error: any) => {
+      console.warn(`⚠ Statistics store: ${urlName}: ${error?.message || error}`);
+      return null;
+    };
+    const stored = await store?.read(urlName, volume).catch(missed);
+    if (stored) return stored;
+    const response = await this.getItemStatistics<{
+      payload: { statistics_closed: { '48hours': IStatisticsDataPoint[] } }
+    }>(urlName);
+    const points = response?.payload?.statistics_closed?.['48hours'];
+    // An answer without the list is not "no trades": do not remember it.
+    if (points) await store?.write(urlName, points).catch(missed);
+    return points || [];
+  }
+
   // =====================================
   // API METHODS - Riven Fetching
   // =====================================
@@ -644,10 +668,7 @@ export class MarketService {
         };
         statsCarried = true;
       } else try {
-        const statsResponse = await this.getItemStatistics<{
-          payload: { statistics_closed: { '48hours': IStatisticsDataPoint[] } }
-        }>(item.url_name);
-        rawStats48h = statsResponse?.payload?.statistics_closed?.['48hours'] || [];
+        rawStats48h = await this.get48hStatistics(item.url_name, item.market?.volume ?? 0);
         stats = StatisticsCalculator.calculate(rawStats48h, {
           modRank: maxRank,
           subtype,

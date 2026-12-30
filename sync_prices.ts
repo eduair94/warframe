@@ -27,6 +27,7 @@ import { PriceRefreshScheduler, RefreshOutcome, readPriceRefreshPolicy } from ".
 import { wfmRateLimiter } from "./services/WfmRateLimiter";
 import { proxyLabel, readWfmProxyUrl } from "./services/WfmProxy";
 import { WFM_CLIENT_VERSION } from "./services/WfmIdentity";
+import { createStatisticsStore, STATISTICS_COLLECTION, StoredStatistics } from "./services/StatisticsStore";
 import { PRICES_SYNC_ID, SYNC_STATUS_COLLECTION, SyncStatusReport } from "./services/SyncStatus";
 
 const int = (value: string | undefined, fallback: number, min: number): number => {
@@ -101,7 +102,8 @@ async function main() {
     maxDelay: 0,
     maxRetries: 5,
     // Pacing happens per request in the HTTP client's limiter.
-    priceConfig: { ordersMinDelay: 0, ordersMaxDelay: 0, statsMinDelay: 0, statsMaxDelay: 0 },
+    priceConfig: { ordersMinDelay: 0, ordersMaxDelay: 0, statsMinDelay: 0, statsMaxDelay: 0,
+      statisticsStore: createStatisticsStore(mongoose.connection.db!.collection<StoredStatistics>(STATISTICS_COLLECTION)) },
   });
 
   const scheduler = new PriceRefreshScheduler<any>(policy);
