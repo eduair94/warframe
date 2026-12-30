@@ -11,6 +11,7 @@
           <p class="an-lede">{{ t('screener.hero.lede') }}</p>
         </div>
         <client-only>
+          <template #fallback><div class="an-hero__hold" aria-hidden="true"></div></template>
           <div v-if="topDeal" class="an-hero__deal">
             <div class="an-hero__deal-label">{{ t('screener.hero.dealLabel') }}</div>
             <div class="an-hero__deal-plat">{{ fmtPct(topDeal.discount) }}<span>{{ t('screener.hero.off') }}</span></div>
@@ -19,6 +20,7 @@
             </a>
             <div class="an-hero__deal-sub">{{ t('screener.hero.dealSub', { sell: fmtPlat(topDeal.market.sell), avg: fmtPlat(topDeal.market.avg_price) }) }}</div>
           </div>
+          <div v-else-if="!store.allItems.length" class="an-hero__hold" aria-hidden="true"></div>
         </client-only>
       </header>
 

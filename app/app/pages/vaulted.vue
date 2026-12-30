@@ -17,6 +17,7 @@
             <a class="an-hero__deal-name" :href="mkt(topDeal.url_name)" target="_blank" rel="noopener" @click="onMarketOpen(topDeal, 'hero')">{{ localItemName(topDeal) }} →</a>
             <div class="an-hero__deal-sub">{{ t('vaultedPage.hero.dealSub', { vol: fmtPlat(topDeal.market.volume) }) }}</div>
           </div>
+          <div v-else-if="!itemsStore.allItems.length" class="an-hero__hold" aria-hidden="true"></div>
         </client-only>
       </header>
 

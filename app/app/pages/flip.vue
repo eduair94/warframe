@@ -14,6 +14,7 @@
           </i18n-t>
         </div>
         <client-only>
+          <template #fallback><div class="an-hero__hold" aria-hidden="true"></div></template>
           <div v-if="topDeal" class="an-hero__deal">
             <div class="an-hero__deal-label">{{ t('flip.hero.bestFlip') }}</div>
             <div class="an-hero__deal-plat">+{{ fmtPlat(topDeal.s.realMargin) }}<span>p</span></div>
@@ -24,6 +25,7 @@
               {{ t('flip.hero.dealSub', { tier: topDeal.s.tier.label, conf: topDeal.s.confidence, vol: fmtPlat(topDeal.s.vol) }) }}
             </div>
           </div>
+          <div v-else-if="!itemsStore.allItems.length" class="an-hero__hold" aria-hidden="true"></div>
         </client-only>
       </header>
 

@@ -180,6 +180,8 @@ const refreshCatalogue = (force = false, onRequest = false) => {
   if ((!currentNeedsCatalogue.value && !onRequest) || refreshing) return
   if (!force && Date.now() - lastRefreshAt < REFRESH_MIN_GAP_MS) return
   refreshing = true
+  // The button shows its own wait; any other try starts over as "loading".
+  if (!onRequest) items.failed = false
   lastRefreshAt = Date.now()
   fetchMarketData<WarframeItem[]>(catalogueUrl, CATALOGUE_FETCH)
     .then((list) => {

@@ -968,9 +968,9 @@ const QUERY_PARAMS: Array<[string, any, any, PType, readonly string[]?]> = [
   ['mineff', minEff, null, 'num'],
   ['maxendo', maxEndoFinish, null, 'num'],
   ['minvol', minVolume, 50, 'num'],
-  ['rarity', rarityFilter, [], 'csv'],
-  ['types', modTypeFilter, [], 'csv'],
-  ['syndicates', syndicateFilter, [], 'csv'],
+  ['rarity', rarityFilter, [], 'csv', rarityOptions],
+  ['types', modTypeFilter, [], 'csv', modTypeOptions],
+  ['syndicates', syndicateFilter, [], 'csv', syndicateOptions],
   ['partial', partialOnly, false, 'bool'],
   ['thin', hideThin, true, 'bool'],
   ['sq', sourceSearch, '', 'str'],
@@ -991,11 +991,10 @@ function hydrateFromQuery() {
     // Older shared links used `cat` for special mod families. Keep those
     // bookmarks useful now that max rank and mod type are independent facets.
     if (key === 'cat') {
-      const legacyTypes: Record<string, string> = {
-        Aura: 'Aura',
-        'Primed/Umbral': 'Primed/Umbral/Archon',
-      }
-      const migrated = legacyTypes[String(v)]
+      const migrated = new Map([
+        ['Aura', 'Aura'],
+        ['Primed/Umbral', 'Primed/Umbral/Archon'],
+      ]).get(v)
       if (migrated) {
         modTypeFilter.value = [migrated]
         continue

@@ -51,7 +51,7 @@ const queryStatement = file.statements.find((statement) => ts.isVariableStatemen
   && statement.declarationList.declarations.some((declaration) => declaration.name.getText(file) === 'QUERY_PARAMS'))
 const queryRows = queryStatement.declarationList.declarations[0].initializer.elements
 const queryRefs = queryRows.map((row) => row.elements[1].getText(file))
-const queryChoices = ['FLIP_RANKS', 'flipAccessors', 'sourceKindOptions', 'srcAccessors', 'ORDER']
+const queryChoices = ['FLIP_RANKS', 'rarityOptions', 'MOD_TYPE_ORDER', 'modTypeOptions', 'syndicateOptions', 'flipAccessors', 'sourceKindOptions', 'srcAccessors', 'ORDER']
 const names = [...queryRefs, ...queryChoices, 'QUERY_PARAMS', 'sameCsv', 'hydrateFromQuery', 'buildQuery', 'flipRows']
 const pageCode = compile(names.map((name) => {
   assert.ok(declarations.has(name), `actual page binding exists: ${name}`)
@@ -61,7 +61,7 @@ const pageCode = compile(names.map((name) => {
 function setupPage(mods, query = {}) {
   const context = {
     exports: {}, ref, computed, route: { query }, flipData: ref({ mods }),
-    ...valuation, ...queryParams,
+    ...valuation, ...queryParams, SYNDICATE_ORDER: ['Steel Meridian'],
   }
   runInNewContext(pageCode, context)
   return context.exports.page
@@ -160,4 +160,7 @@ test('a link with an unknown order or price keeps the defaults of the page', () 
   assert.equal(page.sellBasis.value, 'ask')
   assert.equal(page.flipRows.value.length, 1)
   assert.deepEqual({ ...page.buildQuery() }, { minvol: '0' })
+  // An unknown filter has no chip to switch it off, so it would leave an empty list for ever.
+  for (const cat of ['__proto__', 'constructor']) assert.deepEqual({ ...setupPage([], { cat, types: 'zzz' }).buildQuery() }, {})
+  assert.deepEqual({ ...setupPage([], { cat: 'Aura' }).buildQuery() }, { types: 'Aura' })
 })

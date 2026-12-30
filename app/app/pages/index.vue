@@ -29,8 +29,8 @@
               {{ t('home.filters.search') }}
             </v-btn>
           </form>
-          <div v-if="popularSets.length" class="market-popular">
-            <span>{{ t('home.landing.popular') }}</span>
+          <div v-if="popularSets.length || !allItems.length" class="market-popular">
+            <span v-if="popularSets.length">{{ t('home.landing.popular') }}</span>
             <button
               v-for="item in popularSets"
               :key="item.url_name"
@@ -76,6 +76,7 @@
           :items="tableItems"
           :items-per-page="FIRST_ROWS"
           :items-per-page-options="[10, 20, 30, 40, 50]"
+          :page-text="pageText"
           class="money_table"
           @update:page="onPageUpdate"
           @update:sort-by="onSortBy"
@@ -693,6 +694,10 @@ const FIRST_ROWS = 50
 const wholeTable = ref(false)
 onMounted(() => { wholeTable.value = true })
 const tableItems = computed(() => (wholeTable.value ? all_items.value : mostTraded(all_items.value, FIRST_ROWS)))
+// Until then the count of the footer comes from here: the table only knows the rows it was given.
+const pageText = computed(() => (wholeTable.value || !tableItems.value.length
+  ? undefined
+  : vuetifyText('$vuetify.dataFooter.pageText', 1, tableItems.value.length, all_items.value.length)))
 const min_volume = ref(0)
 // Deep-linkable search (?q=…): powers the WebSite SearchAction / sitelinks
 // searchbox declared in app.vue and lets any /?q=ash+prime link land pre-filtered.

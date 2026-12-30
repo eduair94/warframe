@@ -13,4 +13,5 @@ test('a link with an option the page does not know keeps its default', () => {
   assert.deepEqual(['5', '-5', '', 'abc', '1e999'].map(value => queryOption(value, 'num')), [5, -5, null, undefined, undefined])
   assert.deepEqual(['1', 'true', '0'].map(value => queryOption(value, 'bool')), [true, true, false])
   assert.deepEqual(queryOption('Aura,,Rare', 'csv'), ['Aura', 'Rare'])
+  assert.deepEqual(queryOption('Aura,zzz,constructor', 'csv', ['Aura', 'Stance']), ['Aura'])
 })

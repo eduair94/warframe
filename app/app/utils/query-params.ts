@@ -6,7 +6,7 @@ export function queryOption(
   raw: string, type: 'str' | 'num' | 'bool' | 'csv', choices?: readonly string[],
 ): string | number | boolean | string[] | null | undefined {
   if (type === 'bool') return raw === '1' || raw === 'true'
-  if (type === 'csv') return raw.split(',').filter(Boolean)
+  if (type === 'csv') return raw.split(',').filter(value => value && (!choices || choices.includes(value)))
   if (type === 'num') return raw === '' ? null : Number.isFinite(Number(raw)) ? Number(raw) : undefined
   return !choices || choices.includes(raw) ? raw : undefined
 }

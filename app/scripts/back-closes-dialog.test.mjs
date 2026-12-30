@@ -11,13 +11,20 @@ function setup(layerOpen) {
   let guard, after, pop
   const keys = []
   runInNewContext(code, {
-    exports: {}, defineNuxtPlugin: run => run(),
+    exports: {}, setTimeout: () => 0, defineNuxtPlugin: run => run(),
     useRouter: () => ({ beforeEach: fn => { guard = fn }, afterEach: fn => { after = fn } }),
     window: { addEventListener: (name, fn, options) => { assert.equal(name, 'popstate'); assert.equal(options.capture, true); pop = fn } },
     document: { querySelector: () => layerOpen ? {} : null, activeElement: { dispatchEvent: event => keys.push(event.key) } },
     KeyboardEvent: class { constructor(type, init) { Object.assign(this, { type, ...init }) } },
   })
-  const go = (to, from, byBack) => { if (byBack) pop(); const answer = guard({ path: to }, { path: from }); after(); return answer }
+  // As vue-router does: a refused "Back" is undone with another move of the history, once the navigation is over.
+  const go = (to, from, byBack) => {
+    if (byBack) pop()
+    const answer = guard({ path: to }, { path: from })
+    after()
+    if (byBack && answer === false) pop()
+    return answer
+  }
   return { go, keys }
 }
 
@@ -25,6 +32,9 @@ test('back closes the open dialog and stays; the next back leaves', () => {
   const page = setup(true)
   assert.equal(page.go('/faq', '/live', true), false)
   assert.deepEqual(page.keys, ['Escape'])
+  // Opened again: its links work, and so does another "Back".
+  assert.equal(page.go('/set/ash_prime_set', '/live', false), undefined)
+  assert.equal(page.go('/faq', '/live', true), false)
   assert.equal(setup(false).go('/faq', '/live', true), undefined)
 })
 
