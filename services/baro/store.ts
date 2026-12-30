@@ -1,6 +1,6 @@
 import { COLLECTIONS } from '../../constants';
 import type { BaroPoint } from '../../app/app/utils/baro-types';
-import { collection } from '../collection';
+import { collection, modelCollection } from '../collection';
 import type { StoredMarket } from './analysis';
 import type { StoredVideo } from './videos';
 import type { TraderVisit } from './worldState';
@@ -49,7 +49,7 @@ export const mongoBaroStore: BaroStore = {
   },
 
   async marketItems(slugs) {
-    return (await collection(COLLECTIONS.ITEMS)
+    return (await modelCollection(COLLECTIONS.ITEMS)
       .find(
         { url_name: { $in: slugs } },
         {
@@ -64,7 +64,7 @@ export const mongoBaroStore: BaroStore = {
   },
 
   async histories(slugs) {
-    return (await collection(COLLECTIONS.PRICE_HISTORY)
+    return (await modelCollection(COLLECTIONS.PRICE_HISTORY)
       .find(
         { url_name: { $in: slugs } },
         { projection: { _id: 0, url_name: 1, 'points.date': 1, 'points.avg_price': 1, 'points.buy': 1, 'points.sell': 1 } }
