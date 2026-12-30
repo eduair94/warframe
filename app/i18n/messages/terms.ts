@@ -80,7 +80,7 @@ export default {
       siteTitle: "O que é este site",
       siteText: "O Tenno Ledger é um projeto de fã, gratuito e independente. Não é afiliado à Digital Extremes nem ao Warframe.market. Warframe, seus nomes e suas imagens pertencem aos respectivos donos.",
       numbersTitle: "Os números são estimativas",
-      numbersText: "Calculamos preços, tendências e conselhos a partir de dados públicos. Eles podem estar atrasados ou errados. Você decide cada negociação, e não nos responsabilizamos por platinum ou itens perdidos.",
+      numbersText: "Calculamos preços, tendências e conselhos a partir de dados públicos. Eles podem estar atrasados ou errados. Você decide cada negociação, e não nos responsabilizamos por platina ou itens perdidos.",
       accountTitle: "Sua conta",
       accountText: "Quase tudo funciona sem uma conta. Para ter uma, você precisa ter pelo menos 13 anos, ou a idade que o seu país exigir, se for maior. Cuide do seu acesso e das suas chaves de API: o que for feito com eles conta como feito por você.",
       fairTitle: "Uso justo",
