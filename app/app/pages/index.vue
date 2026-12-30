@@ -104,6 +104,7 @@
                       <template v-if="multiSort" #chip="{ item }">
                         <v-chip
                           size="small"
+                          role="button"
                           :append-icon="getSortIcon(item)"
                           @mousedown.stop.prevent
                           @click.stop="toggleSort(item, undefined, true)"
@@ -479,6 +480,8 @@
                 v-for="(tag, index) in item.tags"
                 :key="index"
                 size="small"
+                role="button"
+                :aria-pressed="includedTags.includes(tag)"
                 @click.stop="addTagToFilter(tag)"
                 style="cursor: pointer"
                 :color="includedTags.includes(tag) ? 'primary' : undefined"

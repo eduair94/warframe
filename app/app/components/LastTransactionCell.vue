@@ -1,13 +1,15 @@
 <template>
   <div>
-    <div
+    <component
+      :is="clickable || showIcon ? 'button' : 'div'"
       v-if="lastCompleted"
+      :type="clickable || showIcon ? 'button' : undefined"
       :class="{ 'last-transaction-cell': clickable || showIcon }"
       @click="$emit('click')"
     >
       {{ fixPrice(lastCompleted.avg_price) }}
       <v-icon v-if="showIcon" size="small" color="primary">mdi-information-outline</v-icon>
-    </div>
+    </component>
     <div v-else>-</div>
   </div>
 </template>
@@ -53,6 +55,10 @@ export default defineComponent({
 
 <style scoped>
 .last-transaction-cell {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
   cursor: pointer;
   text-decoration: underline;
   color: #e7cf95;

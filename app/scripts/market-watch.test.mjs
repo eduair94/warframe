@@ -173,7 +173,7 @@ test('a delayed price chart cannot erase edits or arm a hidden target', async ()
   const sheet = await component('components/AlertEditSheet.vue')
   const ctx = {
     exports: {}, require: name => name === 'vue' ? vue : name === 'vuetify' ? { useDisplay: () => ({}) } : {},
-    useI18n: () => ({ t: key => key }), useItemThumb: () => ({}), useAnalytics: () => ({}),
+    rowIsValid: () => true, useI18n: () => ({ t: key => key }), useItemThumb: () => ({}), useAnalytics: () => ({}),
   }
   runInNewContext(compile(compileScript(sheet, { id: 'watch-alert' }).content), ctx)
   const props = vue.reactive({ modelValue: true, entry: { ...mod, currentSell: 40 } })

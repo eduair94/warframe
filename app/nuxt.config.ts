@@ -196,7 +196,16 @@ export default defineNuxtConfig({
       // the Vue render + the API fetch entirely. In-process memory cache (the app
       // is a single Nitro process); rebuilt on restart. Effective data freshness
       // is bounded by this plus the API's own 60s cache.
-      '/**': { swr: 60 },
+      '/**': {
+        swr: 60,
+        // The site has accounts and payments: no other site may show it inside a frame of its own.
+        headers: {
+          'x-frame-options': 'SAMEORIGIN',
+          'x-content-type-options': 'nosniff',
+          'referrer-policy': 'strict-origin-when-cross-origin',
+          'strict-transport-security': 'max-age=31536000'
+        }
+      },
       // Already answered from memory; a cached copy would only be older.
       '/api/site-reviews': { cache: false },
       // High-cardinality dynamic routes stay dynamic so the in-memory SWR cache

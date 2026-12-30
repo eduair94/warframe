@@ -56,6 +56,7 @@
           :placeholder="suggestedTarget"
           :label="t('portfolio.sheet.targetLabel')"
           :min="0"
+          :max="MAX_PLATINUM"
           control-variant="split"
           density="comfortable"
           variant="outlined"
@@ -69,6 +70,7 @@
             :key="p.label"
             size="small"
             variant="tonal"
+            role="button"
             :disabled="p.value == null"
             @click="applyPreset(p)"
           >
@@ -92,6 +94,7 @@
           type="number"
           inputmode="numeric"
           :min="0"
+          :max="MAX_UNITS"
           :label="t('portfolio.sheet.ownedQty')"
           placeholder="1"
           persistent-placeholder
@@ -227,8 +230,8 @@ const sparkPoints = computed<string | null>(() => {
   return pts.map((v, i) => `${(i * step).toFixed(1)},${(SPARK_H - (SPARK_H - 2) * ((v - min) / range) - 1).toFixed(1)}`).join(' ')
 })
 
-function onSave() {
-  if (!props.entry) return
+function onSave(event: Event) {
+  if (!props.entry || !rowIsValid(event, '.aes')) return
   emit('save', {
     url_name: props.entry.url_name,
     alertBelow: below.value,

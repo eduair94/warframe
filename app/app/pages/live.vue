@@ -162,7 +162,12 @@
                   <span v-if="isThin(row)" class="thin-flag" :title="t('live.thinTitle')">⚠</span>
                 </td>
                 <td class="an-num">{{ plat(row, 'flip') }}</td>
-                <td><MarketVerdictBadge :verdict="currentLiveUpdate(row.url_name)?.verdict ?? null" /></td>
+                <td>
+                  <button type="button" class="lv-open" :title="t('relicsValue.table.details', { name: localItemName(row) })" @click.stop="openDetail(row)">
+                    <MarketVerdictBadge :verdict="currentLiveUpdate(row.url_name)?.verdict ?? null" />
+                    <span class="visually-hidden">{{ t('relicsValue.table.details', { name: localItemName(row) }) }}</span>
+                  </button>
+                </td>
                 <td class="an-num an-ago">{{ agoOf(row.url_name) }}</td>
               </tr>
             </tbody>
@@ -191,7 +196,10 @@
                 </a>
                 <div class="an-ago">{{ agoOf(row.url_name) }}</div>
               </div>
-              <MarketVerdictBadge :verdict="currentLiveUpdate(row.url_name)?.verdict ?? null" compact />
+              <button type="button" class="lv-open" :title="t('relicsValue.table.details', { name: localItemName(row) })" @click.stop="openDetail(row)">
+                <MarketVerdictBadge :verdict="currentLiveUpdate(row.url_name)?.verdict ?? null" compact />
+                <span class="visually-hidden">{{ t('relicsValue.table.details', { name: localItemName(row) }) }}</span>
+              </button>
             </div>
             <div class="an-card__blocks">
               <div class="an-block">
@@ -688,6 +696,13 @@ function finishLoading(attempt = 0) {
 </script>
 
 <style scoped>
+.lv-open {
+  min-height: 28px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
 .live-dot {
   display: inline-block;
   width: 8px;
