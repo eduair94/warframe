@@ -345,9 +345,6 @@ onMounted(() => {
   if (kept && linkTokenWorks(kept)) discordToken.value = kept
   else if (kept) writeStored(DISCORD_LINK_STORE, null)
 })
-  }
-  discordToken.value = sessionStorage.getItem(DISCORD_LINK_HASH) ?? ''
-})
 
 // Resolved on the SERVER as well as the client: it only reads runtime config,
 // and knowing it during SSR is what keeps the "sign in" / "accounts are off"
