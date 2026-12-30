@@ -12,7 +12,7 @@
         <v-icon start size="small">mdi-content-copy</v-icon>
         {{ $t('components.trade.copyWtb') }}
       </v-btn>
-      <span v-if="copied" class="text-caption text-green align-self-center">{{ $t('components.trade.copied') }}</span>
+      <span v-if="copied" role="status" class="text-caption text-green align-self-center">{{ $t('components.trade.copied') }}</span>
     </div>
   </div>
 </template>

@@ -211,7 +211,7 @@
           </div>
         </div>
 
-        <p v-if="notice" class="ac-notice" :class="notice.ok ? 'is-ok' : 'is-bad'">{{ notice.text }}</p>
+        <p v-if="notice" role="status" class="ac-notice" :class="notice.ok ? 'is-ok' : 'is-bad'">{{ notice.text }}</p>
       </section>
 
       <!-- Valuation preferences: the one canonical place these live. -->

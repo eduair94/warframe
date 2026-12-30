@@ -16,7 +16,7 @@
     </div>
 
     <template v-else-if="sent">
-      <div class="auth__sent">
+      <div class="auth__sent" role="status">
         <v-icon size="34" color="#35d6d0">mdi-email-fast-outline</v-icon>
         <div class="auth__sent-title">{{ t('auth.sentTitle') }}</div>
         <p class="auth__sent-body">{{ t('auth.sentBody', { email: auth.pendingEmail || email }) }}</p>
@@ -59,7 +59,7 @@
       </form>
     </template>
 
-    <p v-if="errorText" class="auth__error">{{ errorText }}</p>
+    <p v-if="errorText" class="auth__error" role="alert">{{ errorText }}</p>
 
     <template #note>
       <v-icon size="15" color="#8f95ab">mdi-shield-lock-outline</v-icon>

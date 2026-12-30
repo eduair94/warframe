@@ -602,7 +602,7 @@
               class="fo-paste"
               :label="t('foundry.import.pasteLabel')"
             ></v-textarea>
-            <p v-if="importMsg" class="fo-dlg__msg" :class="{ 'is-bad': importBad }">{{ importMsg }}</p>
+            <p v-if="importMsg" role="alert" class="fo-dlg__msg" :class="{ 'is-bad': importBad }">{{ importMsg }}</p>
           </div>
           <footer class="fo-dlg__foot">
             <button type="button" class="fo-btn" @click="importOpen = false">{{ t('foundry.import.close') }}</button>
