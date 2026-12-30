@@ -1,6 +1,9 @@
 <template>
   <!-- What to open on a page that works on one item and has none yet. A pick with an address is a link. -->
-  <ul class="sp" :aria-label="label">
+  <ul v-if="waiting" class="sp" aria-hidden="true">
+    <li v-for="n in START_PICKS" :key="n"><span class="sp__pick" /></li>
+  </ul>
+  <ul v-else class="sp" :aria-label="label">
     <li v-for="p in picks" :key="p.id">
       <component
         :is="p.to ? NuxtLink : 'button'"
@@ -18,9 +21,14 @@
 
 <script setup lang="ts">
 import { NuxtLink } from '#components'
-import type { StartPick } from '~/utils/start-picks'
+import { START_PICKS, type StartPick } from '~/utils/start-picks'
 
-defineProps<{ picks: StartPick[]; label: string }>()
+defineProps<{
+  picks: StartPick[]
+  label: string
+  /** They are on their way: keeps their place, so what follows does not move. */
+  waiting?: boolean
+}>()
 const emit = defineEmits<{ pick: [id: string] }>()
 
 function onImgError(e: Event) {

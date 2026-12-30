@@ -59,7 +59,8 @@
       <div v-if="!setSlug" class="st-state">
         <span class="st-state__node" aria-hidden="true"></span>
         <p>{{ t('setDetail.pickPrompt') }}</p>
-        <StartPicks :picks="startPicks" :label="t('setDetail.pickPrompt')" @pick="onStartPick" />
+        <CatalogueEmpty v-if="items.failed" />
+        <StartPicks v-else :picks="startPicks" :waiting="!allSets.length" :label="t('setDetail.pickPrompt')" @pick="onStartPick" />
         <nuxt-link class="st-state__link" :to="localePath('/comparison')">
           {{ t('setDetail.browseAll') }} →
         </nuxt-link>

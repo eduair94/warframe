@@ -43,7 +43,8 @@
       <div v-if="!relicSlug" class="rl-state">
         <span class="rl-state__node" aria-hidden="true"></span>
         <p>{{ t('relicLedger.pickPrompt') }}</p>
-        <StartPicks :picks="startPicks" :label="t('relicLedger.pickPrompt')" @pick="onStartPick" />
+        <CatalogueEmpty v-if="items.failed" />
+        <StartPicks v-else :picks="startPicks" :waiting="!allSets.length" :label="t('relicLedger.pickPrompt')" @pick="onStartPick" />
         <nuxt-link class="rl-state__link" :to="localePath('/relics-value')">{{ t('relicLedger.browseAll') }} →</nuxt-link>
       </div>
 
