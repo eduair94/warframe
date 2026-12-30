@@ -76,14 +76,14 @@ type PackedRow = [
 ]
 
 /** What a page that ships only its first rows says about the catalogue it left out. */
-export interface PartialCatalogue {
+export interface CatalogueSummary {
   total: number
   freshness: CatalogueFreshness
 }
 
 export interface PackedCatalogue {
   /** Set when `rows` is only what the page opens with (see opensWithFirstRows). */
-  partial?: PartialCatalogue
+  summary?: CatalogueSummary
   /** Format version — bump if the tuple layout ever changes. */
   v: 1 | 2
   /** Tag dictionary; rows reference tags by index. */

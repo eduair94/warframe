@@ -61,6 +61,8 @@
       <!-- Keep the same table through hydration. CSS selects the visible
            header and lays out cards without guessing the viewport on the server. -->
       <section id="market-prices" class="market-board" tabindex="-1" :aria-label="t('home.h1')">
+        <!-- The rows the page opened with stay: this says why there are no more, and tries again. -->
+        <CatalogueEmpty v-if="opening && items.failed && tableItems.length" />
         <v-data-table
           hide-default-header
           :mobile="false"
@@ -667,7 +669,8 @@ const { t: vuetifyText } = useLocale()
 const { trackAction, trackDialog, trackFilter, trackMarketOpen, trackSearch, trackSort } = useAnalytics()
 
 const items = useItemsStore()
-const allItems = computed<any[]>(() => items.allItems)
+const opening = computed(() => (items.allItems.length ? null : items.opening))
+const allItems = computed<any[]>(() => opening.value?.items ?? items.allItems)
 const { watchlist } = useUserData()
 const watchedCount = computed(() => Object.keys(watchlist.value).length)
 const watchedOnly = ref(false)
@@ -696,13 +699,16 @@ const all_items = shallowRef<any[]>([])
 // The server and the first paint need only the page they show; the browser takes the rest once it is idle.
 const idle = ref(false)
 onNuxtReady(() => { idle.value = true })
-const wholeTable = computed(() => idle.value && (!items.partial || items.failed))
-const tableItems = computed(() => (wholeTable.value ? all_items.value : mostTraded(all_items.value, FIRST_ROWS)))
+const wholeTable = computed(() => idle.value && !opening.value)
+const tableItems = computed(() => {
+  if (wholeTable.value) return all_items.value
+  // The rows the page opened with answer no search, filter or order: the list says it is loading instead.
+  return opening.value && !asOpened.value ? [] : mostTraded(all_items.value, FIRST_ROWS)
+})
 // Until then the count of the footer comes from here: the table only knows the rows it was given.
 const pageText = computed(() => (wholeTable.value || !tableItems.value.length
   ? undefined
-  : vuetifyText('$vuetify.dataFooter.pageText', 1, tableItems.value.length,
-    items.partial && all_items.value.length === allItems.value.length ? items.partial.total : all_items.value.length)))
+  : vuetifyText('$vuetify.dataFooter.pageText', '{0}', '{1}', opening.value?.total ?? all_items.value.length)))
 const min_volume = ref(0)
 // Deep-linkable search (?q=…): powers the WebSite SearchAction / sitelinks
 // searchbox declared in app.vue and lets any /?q=ash+prime link land pre-filtered.
@@ -726,6 +732,11 @@ const compareDialog = ref(false)
 const sortBy = ref<{ key: string; order: 'asc' | 'desc' }[]>([
   { key: 'market.volume', order: 'desc' },
 ])
+const asOpened = computed(() => {
+  const [first, ...others] = sortBy.value
+  return !search.value?.trim() && !activeFilters.value && !watchedOnly.value
+    && !others.length && first?.key === 'market.volume' && first.order === 'desc'
+})
 const multiSort = ref(false)
 const marketPage = ref(1)
 const sortDirectionLabel = computed(() => vuetifyText(

@@ -134,11 +134,14 @@ const { data } = await useAsyncData('app-items', async (): Promise<PackedCatalog
   const list = await fetchMarketData<WarframeItem[]>(catalogueUrl, CATALOGUE_FETCH).catch(() => null)
   if (!list?.length) return null
   if (!firstRowsOnly) return packCatalogue(list)
-  return { ...packCatalogue(openingItems(list)), partial: { total: list.length, freshness: catalogueFreshness(list, Date.now()) } }
+  return { ...packCatalogue(openingItems(list)), summary: { total: list.length, freshness: catalogueFreshness(list, Date.now()) } }
 })
 const catalogue = unpackCatalogue(data.value)
-if (catalogue.length) {
-  items.setItems(catalogue, data.value?.partial)
+const summary = data.value?.summary
+if (catalogue.length && summary) {
+  items.setOpening(catalogue, summary)
+} else if (catalogue.length) {
+  items.setItems(catalogue)
 } else if (import.meta.server && needsCatalogue) {
   const event = useRequestEvent()
   if (event) event.node.res.setHeader('Cache-Control', 'no-store, must-revalidate')
@@ -152,7 +155,12 @@ if (catalogue.length) {
 // Skipped on routes that render no item names (see routeNeedsItemNames): there
 // the dictionary would be fetched, serialised into the payload and revived for
 // nothing.
-if (routeNeedsItemNames(route.name)) await translations.ensureScope('items', locale.value)
+// Does nothing once they are here, so whoever may still miss some just asks.
+const loadItemNames = async () => {
+  if (routeNeedsItemNames(route.name)) await translations.ensureScope('items', locale.value)
+}
+// The home brings the names of the rows it opens with: the page does not wait for the others.
+if (import.meta.server || !summary) await loadItemNames()
 
 // ---- Near-realtime catalogue refresh ---------------------------------------
 // The incremental price sync re-prices a few items every few seconds (busy
@@ -179,7 +187,6 @@ const newestPriceAt = (list: readonly WarframeItem[]): number => {
 let refreshTimer: ReturnType<typeof setInterval> | undefined
 let lastRefreshAt = catalogue.length ? Date.now() : 0
 let refreshing = false
-const incomplete = () => !items.allItems.length || !!items.partial
 const refreshCatalogue = (force = false, onRequest = false) => {
   if ((!currentNeedsCatalogue.value && !onRequest) || refreshing) return
   if (!force && Date.now() - lastRefreshAt < REFRESH_MIN_GAP_MS) return
@@ -195,7 +202,7 @@ const refreshCatalogue = (force = false, onRequest = false) => {
     .catch(() => {})
     .finally(() => {
       refreshing = items.requested = false
-      items.failed = incomplete()
+      items.failed = !items.allItems.length
     })
 }
 // A dialog on a catalogue-free page asked for live prices. Pages that carry the
@@ -204,8 +211,8 @@ watch(
   () => items.requested,
   (requested) => {
     if (!requested) return
-    const missing = incomplete()
-    if (missing || !currentNeedsCatalogue.value) refreshCatalogue(missing, true)
+    const empty = !items.allItems.length
+    if (empty || !currentNeedsCatalogue.value) refreshCatalogue(empty, true)
     if (!refreshing) items.requested = false
   }
 )
@@ -220,9 +227,9 @@ watch(
   // Two sources, not one array: a filter written in the address is not a move.
   [() => route.name, currentNeedsCatalogue],
   ([name, needed], [, neededBefore]) => {
-    if (routeNeedsItemNames(name)) translations.ensureScope('items', locale.value)
+    loadItemNames()
     if (!needed) return
-    if (incomplete()) refreshCatalogue(true)
+    if (!items.allItems.length) refreshCatalogue(true)
     else if (!neededBefore) refreshCatalogue()
   }
 )
@@ -244,7 +251,13 @@ watch(locale, (l, prev) => {
 onMounted(() => {
   const el = document.getElementById('spinner-wrapper')
   if (el) el.style.display = 'none'
-  if (needsCatalogue && !items.allItems.length) {
+  if (items.opening) {
+    // The rest of the market, and of its names, once the page answers.
+    onNuxtReady(() => {
+      loadItemNames()
+      if (!items.allItems.length) refreshCatalogue(true)
+    })
+  } else if (needsCatalogue && !items.allItems.length) {
     // Self-heal (see bootstrap note #3): if SSR delivered an empty catalogue (slow/
     // cold API, or an SWR-cached blank render), the store is empty and every page
     // would render blank. Refetch client-side from the public API so the UI recovers
@@ -254,17 +267,13 @@ onMounted(() => {
     // blank-render rate is visible instead of only showing up as bounces.
     trackAction('catalogue_empty')
     refreshCatalogue(true)
-  } else if (items.partial) {
-    // The rest of the market, and of its names, once the page answers.
-    onNuxtReady(() => {
-      if (routeNeedsItemNames(route.name)) translations.ensureScope('items', locale.value, true)
-      refreshCatalogue(true)
-    })
   } else if (needsCatalogue && Date.now() - newestPriceAt(items.allItems) > MOUNT_REFRESH_AFTER_MS) {
     refreshCatalogue(true)
   }
   refreshTimer = setInterval(() => {
-    if (!document.hidden) refreshCatalogue()
+    if (document.hidden) return
+    loadItemNames()
+    refreshCatalogue()
   }, REFRESH_INTERVAL_MS)
   document.addEventListener('visibilitychange', onVisibilityChange)
 })

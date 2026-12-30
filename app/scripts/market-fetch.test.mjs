@@ -136,7 +136,7 @@ test('the initial market table receives maxRank, including zero, without padding
 
 // Run the app's actual setup with Vue's reactive route and controllable browser
 // events. A click and Back/Forward both change the route through the router.
-async function mountCatalogue(name, initial = [], partial) {
+async function mountCatalogue(name, initial = [], { summary, translations, ready = fn => fn() } = {}) {
   const source = await readFile(new URL('../app/app.vue', import.meta.url), 'utf8')
   const script = parse(source).descriptor.scriptSetup.content.replaceAll('import.meta.server', 'false')
   const compiled = ts.transpileModule(script, {
@@ -145,7 +145,8 @@ async function mountCatalogue(name, initial = [], partial) {
   // As in Nuxt: every field reads one ref, replaced on each move.
   const current = shallowRef({ name, params: {}, query: {} })
   const route = Object.defineProperties({}, Object.fromEntries(['name', 'params', 'query'].map(key => [key, { get: () => current.value[key] }])))
-  const store = reactive({ allItems: [], requested: false, setItems(rows, part = null) { this.allItems = rows; this.partial = part } })
+  const store = reactive({ allItems: [], requested: false, opening: null,
+    setItems(rows) { this.allItems = rows; this.opening = null }, setOpening(items, rest) { this.opening = { ...rest, items } } })
   const pending = []
   const actions = []
   const scopes = []
@@ -165,8 +166,8 @@ async function mountCatalogue(name, initial = [], partial) {
     useApiBase: () => 'https://example.test', useSiteOrigin: () => 'https://example.test',
     useItemsStore: () => store, useRoute: () => route, useI18n: () => ({ locale: ref('es') }),
     useAnalytics: () => ({ trackAction: action => actions.push(action) }), useHead: () => {},
-    useTranslationsStore: () => ({ ensureScope: (...args) => scopes.push(args) }),
-    useAsyncData: () => ({ data: ref({ ...packCatalogue(initial), partial }) }), opensWithFirstRows, onNuxtReady: fn => fn(),
+    useTranslationsStore: () => translations ?? { ensureScope: (...args) => scopes.push(args) },
+    useAsyncData: () => ({ data: ref({ ...packCatalogue(initial), summary }) }), opensWithFirstRows, onNuxtReady: ready,
     Date: class extends Date { static now() { return now } },
     useMarketClock: () => { events.clock = true },
     setInterval: fn => { events.poll = fn }, onMounted: fn => fn(), onBeforeUnmount: () => {},
@@ -231,7 +232,7 @@ test('the home carries only what it opens with, in the order of the catalogue', 
   useFetchAdapter(() => market)
   const load = await loadAsyncDataHandler('../app/app.vue', 'app-items', { firstRowsOnly: true, openingItems, packCatalogue, catalogueFreshness: list => ({ status: 'seen ' + list.length }) })
   const sent = await load()
-  assert.deepEqual([sent.rows.length, sent.partial.total, sent.partial.freshness.status], [53, 300, 'seen 300'])
+  assert.deepEqual([sent.rows.length, sent.summary.total, sent.summary.freshness.status], [53, 300, 'seen 300'])
 })
 
 test('the document of the home has the names of its rows, not the whole dictionary', async () => {
@@ -243,23 +244,67 @@ test('the document of the home has the names of its rows, not the whole dictiona
     return JSON.parse(JSON.stringify(nuxtApp.payload.pinia))
   }
   const maps = { 'items:es': { ash: 'Ceniza', loki: 'Loqui' }, 'weapons:es': { braton: 'Fusil' } }
-  const store = partial => ({ items: { items: [{ url_name: 'ash' }, { url_name: 'new' }], partial }, translations: { maps, loaded: { 'items:es': true } } })
-  const first = trim(store({ total: 300 }))
-  assert.deepEqual(first.items, { items: [], partial: { total: 300 } })
-  assert.deepEqual(first.translations, { maps: { 'items:es': { ash: 'Ceniza' }, 'weapons:es': { braton: 'Fusil' } }, loaded: { 'items:es': true } })
-  assert.deepEqual(trim(store(null)).translations.maps, maps)
+  const loaded = { 'items:es': true, 'weapons:es': true }
+  const rows = [{ url_name: 'ash' }, { url_name: 'new' }]
+  const first = trim({ items: { items: [], opening: { total: 300, items: rows } }, translations: { maps, loaded } })
+  assert.deepEqual(first.items, { items: [], opening: null })
+  assert.deepEqual(first.translations, { maps: { 'items:es': { ash: 'Ceniza' }, 'weapons:es': { braton: 'Fusil' } }, loaded: { 'weapons:es': true } })
+  assert.deepEqual(trim({ items: { items: rows, opening: null }, translations: { maps, loaded } }), { items: { items: [], opening: null }, translations: { maps, loaded } })
 })
 
-test('the home brings the rest of the market and of its names by itself, and says when it could not', async () => {
-  const f = await mountCatalogue('index___es', market.slice(0, 53), { total: 300 })
-  assert.equal(f.store.partial.total, 300)
-  assert.deepEqual([f.pending.length, f.actions, f.scopes.at(-1)], [1, [], ['items', 'es', true]])
+/** The store itself, holding what the document of the Spanish home brought, with an API that waits to be answered. */
+async function openingNames() {
+  const source = await readFile(new URL('../app/stores/translations.ts', import.meta.url), 'utf8')
+  const code = ts.transpileModule(source, { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS } }).outputText
+  const asked = []
+  const scope = {
+    exports: {}, require: () => ({ defineStore: (_, options) => options }), useApiBase: () => '',
+    $fetch: url => new Promise((resolve, reject) => asked.push({ url, resolve, reject })),
+  }
+  runInNewContext(code, scope)
+  const { state, actions } = scope.exports.useTranslationsStore
+  return { asked, store: Object.assign(state(), actions, { maps: { 'items:es': { part_1: 'Pieza 1' } } }) }
+}
+
+test('the home brings the rest of the market by itself, and no other page takes the first rows for all of it', async () => {
+  const f = await mountCatalogue('index___es', market.slice(0, 53), { summary: { total: 300 } })
+  assert.deepEqual([f.store.allItems.length, f.store.opening.items.length, f.store.opening.total], [0, 53, 300])
+  assert.deepEqual([f.pending.length, f.actions], [1, []])
   await f.answer([])
-  assert.deepEqual([f.store.allItems.length, f.store.failed], [53, true])
+  assert.deepEqual([f.store.allItems.length, f.store.failed], [0, true])
   await f.navigate('live___es')
-  assert.deepEqual([f.pending.length, f.store.failed], [1, false], 'another page does not settle for the first rows')
+  assert.deepEqual([f.pending.length, f.store.failed], [1, false])
   await f.answer(market)
-  assert.deepEqual([f.store.allItems.length, f.store.partial, f.store.failed], [300, null, false])
+  assert.deepEqual([f.store.allItems.length, f.store.opening, f.store.failed], [300, null, false])
+})
+
+test('somebody who leaves the home before it is idle gets the market and the names all the same', async () => {
+  const names = await openingNames()
+  let idle
+  const f = await mountCatalogue('index___es', market.slice(0, 53), { summary: { total: 300 }, translations: names.store, ready: fn => { idle = fn } })
+  assert.deepEqual([f.pending.length, names.asked.length], [0, 0], 'the page does not wait for either')
+  await f.navigate('guides-forma___es')
+  idle()
+  assert.deepEqual([f.pending.length, names.asked.length], [0, 0])
+  await f.navigate('flip___es')
+  assert.deepEqual([f.pending.length, names.asked.map(({ url }) => url)], [1, ['/i18n/items/es']])
+})
+
+test('names that did not arrive are asked for again, and those of the page stay meanwhile', async () => {
+  const names = await openingNames()
+  const f = await mountCatalogue('index___es', market.slice(0, 53), { summary: { total: 300 }, translations: names.store })
+  await f.answer(market)
+  names.asked[0].reject(new Error('timeout'))
+  await new Promise(setImmediate)
+  assert.deepEqual({ ...names.store.maps['items:es'] }, { part_1: 'Pieza 1' })
+  f.advance(120_000)
+  f.events.poll()
+  assert.equal(names.asked.length, 2)
+  names.asked[1].resolve({ map: { part_1: 'Pieza 1', part_2: 'Pieza 2' } })
+  await new Promise(setImmediate)
+  f.advance(120_000)
+  f.events.poll()
+  assert.deepEqual([Object.keys(names.store.maps['items:es']).length, names.asked.length], [2, 2])
 })
 
 test('without prices, the notice stays still during the poll and starts over on another page', async () => {
@@ -333,8 +378,9 @@ test('mission pages ship item names without the catalogue, and fetch prices only
   await f.answer([{ item_name: 'Example' }])
 
   await f.navigate('index___es')
+  const asked = f.scopes.length
   await f.navigate('mission-slug___es')
-  assert.equal(f.scopes.length, 3, 'client navigation loads the names too')
+  assert.equal(f.scopes.length, asked + 1, 'client navigation loads the names too')
   await f.navigate('index___es')
   f.advance(120_000)
   await ask()

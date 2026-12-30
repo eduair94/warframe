@@ -1,5 +1,5 @@
 import { defineStore } from 'pinia'
-import type { PartialCatalogue } from '~/utils/catalogue'
+import type { CatalogueSummary } from '~/utils/catalogue'
 
 export interface WarframeItem {
   item_name: string
@@ -15,11 +15,14 @@ interface ItemsState {
   items: WarframeItem[]
   locations: any[]
   fortex: Record<string, any>
-  /** Set while `items` is only what the page opened with; app.vue brings the rest. */
-  partial: PartialCatalogue | null
+  /**
+   * What the home shows until the catalogue arrives (see opensWithFirstRows). Apart from `items` on purpose:
+   * every other reader takes `items` for the whole market, and an empty one for "still loading".
+   */
+  opening: (CatalogueSummary & { items: WarframeItem[] }) | null
   /** Raised by requestCatalogue(); app.vue owns the fetch and lowers it once settled. */
   requested: boolean
-  /** The last try to bring the catalogue failed, and it is missing or partial. */
+  /** The last try to bring the catalogue failed and there is nothing to show. */
   failed: boolean
 }
 
@@ -28,7 +31,7 @@ export const useItemsStore = defineStore('items', {
     items: [],
     locations: [], // dead: never filled anywhere in the app (parity only)
     fortex: {},     // dead: never filled anywhere in the app (parity only)
-    partial: null,
+    opening: null,
     requested: false,
     failed: false,
   }),
@@ -68,10 +71,13 @@ export const useItemsStore = defineStore('items', {
     // and the only writer is this action replacing the array wholesale. That
     // replacement is still tracked (the state PROPERTY is reactive), so every
     // computed downstream still updates on refresh.
-    setItems(payload: WarframeItem[], partial: PartialCatalogue | null = null) {
+    setItems(payload: WarframeItem[]) {
       this.items = markRaw(payload)
-      this.partial = partial
+      this.opening = null
       this.failed = false
+    },
+    setOpening(rows: WarframeItem[], summary: CatalogueSummary) {
+      this.opening = { ...summary, items: markRaw(rows) }
     },
     /**
      * Ask for live prices on a route that ships without the catalogue (see

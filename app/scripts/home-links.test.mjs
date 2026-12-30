@@ -72,7 +72,7 @@ let rendered = []
 let given = []
 const storeOf = state => () => ({ allItems: [], failed: false, requested: false, requestCatalogue() {}, ...state })
 const emptyList = state => loadSsrComponent(new URL('../app/components/CatalogueEmpty.vue', import.meta.url), {
-  computed: vue.computed, useItemsStore: storeOf(state), useI18n: () => ({ t: key => key }),
+  useItemsStore: storeOf(state), useI18n: () => ({ t: key => key }),
 })
 
 async function renderHome(q = '', store = { allItems: catalogue }) {
@@ -98,7 +98,7 @@ async function renderHome(q = '', store = { allItems: catalogue }) {
   app.use(router)
   app.use(vuetify.createVuetify({ ssr: true, components: vuetify.components, directives: vuetify.directives }))
   app.component('NuxtLink', RouterLink)
-  app.component('CatalogueEmpty', await emptyList({ allItems: catalogue }))
+  app.component('CatalogueEmpty', await emptyList(store))
   for (const name of ['MarketWatchButton', 'LastTransactionCell', 'ItemComparison', 'DropLocationsDialog',
     'OrderBookDialog', 'PriceHistoryChart', 'TradeMessageButtons', 'GitHubButton', 'SiteReviews']) {
     app.component(name, { render: () => null })
@@ -153,11 +153,23 @@ test('the first render explains the market, offers a real popular set and keeps 
 
 test('with only its first rows the home shows the same page, and counts the whole market', async () => {
   const whole = await renderHome()
-  const first = await renderHome('', { allItems: openingItems(catalogue), partial: { total: 4005 } })
+  const opening = { items: openingItems(catalogue), total: 4005 }
+  const first = await renderHome('', { allItems: [], opening })
   assert.deepEqual(first.hrefs, whole.hrefs)
   const buttons = page => page.tags('button').map(node => text(node).trim())
   assert.deepEqual(buttons(first), buttons(whole))
-  assert.ok(first.tags('div').some(node => text(node).trim() === '1-50 of 4005'))
+  const says = (page, count) => page.tags('div').some(node => text(node).trim() === count)
+  assert.ok(says(first, '1-50 of 4005'))
+  assert.ok(!first.tags('p').some(node => text(node) === 'nothing matches'))
+  // The rest did not arrive: the rows stay, the count stays true, and the page says so.
+  const failed = await renderHome('', { allItems: [], opening, failed: true })
+  assert.deepEqual(failed.hrefs, whole.hrefs)
+  assert.ok(says(failed, '1-50 of 4005'))
+  assert.equal(failed.tags('p').filter(node => attribute(node, 'role') === 'alert').length, 1)
+  // A search among the first rows would answer for the whole market.
+  const searched = await renderHome('part', { allItems: [], opening })
+  assert.deepEqual(searched.hrefs, [])
+  assert.ok(searched.tags('p').some(node => text(node) === 'marketFreshness.loading'))
 })
 
 test('initial homepage searches filter SSR rows by localized or English names, including no matches', async () => {
@@ -178,9 +190,6 @@ test('an empty list says why: prices on their way, prices that did not arrive, o
     return renderer.renderToString(app)
   }
   assert.match(await say({ allItems: catalogue }), /nothing matches/)
-  // The first rows are not the market: nothing among them is not nothing.
-  assert.match(await say({ allItems: catalogue, partial: { total: 4005 } }), /marketFreshness\.loading/)
-  assert.match(await say({ allItems: catalogue, partial: { total: 4005 }, failed: true }), /marketFreshness\.loadError/)
   assert.match(await say({}), /role="status"[^>]*>marketFreshness\.loading/)
   const failed = await say({ failed: true })
   assert.match(failed, /role="alert"[^>]*>marketFreshness\.loadError/)
