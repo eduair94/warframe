@@ -11,7 +11,9 @@ const NOISE: RegExp[] = [
   /Failed to fetch(?! dynamically)|NetworkError when attempting|^Load failed|network connection was lost|<no response>/i,
   /AbortError|The operation was aborted|signal is aborted/i,
   // Injected by in-app browsers and extensions.
-  /webkit\.messageHandlers|__firefox__|instantSearchSDK|Extension context invalidated/i
+  /webkit\.messageHandlers|__firefox__|instantSearchSDK|Extension context invalidated/i,
+  // The link scanner of Outlook, which opens the page in its own browser.
+  /^Object Not Found Matching Id:\d+, MethodName:\w+, ParamCount:\d+$/
 ]
 const EXTENSION_FRAME = /(?:chrome|moz|safari-web|safari)-extension:\/\//i
 const BOT = /bot\b|crawl|spider|slurp|headless|lighthouse|pagespeed|yandex\.com\/bots/i
@@ -46,12 +48,14 @@ export function isReportable(error: unknown, { server = false, path = '' } = {})
 /**
  * The live feed drops a slow visitor's half-sent request when it closes that
  * visitor's session, and the proxy in front of it reads that as a failed fetch.
- * The browser reconnects by itself. A feed that is down says ECONNREFUSED instead.
+ * A connection cut while it was being made (`connect ECONNRESET`) is the feed
+ * restarting with a deploy. The browser reconnects by itself in both cases. A feed
+ * that is down says ECONNREFUSED instead, and that one is reported.
  */
 function isAbandonedLiveRequest(error: unknown, path: string): boolean {
   if (!path.startsWith('/live-io/')) return false
   for (let e = error as { message?: unknown; cause?: unknown } | undefined, depth = 0; e && depth < 5; e = e.cause as typeof e, depth++) {
-    if (e.message === 'other side closed') return true
+    if (e.message === 'other side closed' || /^connect ECONNRESET\b/.test(String(e.message))) return true
   }
   return false
 }

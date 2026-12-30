@@ -31,9 +31,13 @@
       </div>
 
       <!-- ── Table of contents ────────────────────────────────────────── -->
-      <nav v-if="toc.length > 2" class="ga-toc" :aria-label="onThisPage">
+      <!-- Closed on a phone, where it stood between the reader and the first sentence. -->
+      <nav v-if="toc.length > 2" class="ga-toc" :class="{ 'is-open': tocOpen }" :aria-label="onThisPage">
         <div class="ga-toc__title">{{ onThisPage }}</div>
-        <ol class="ga-toc__list">
+        <button type="button" class="ga-toc__toggle" :aria-expanded="tocOpen" aria-controls="guide-toc" @click="tocOpen = !tocOpen">
+          <span>{{ onThisPage }}</span><span class="ga-toc__count">{{ toc.length }}</span>
+        </button>
+        <ol id="guide-toc" class="ga-toc__list">
           <li v-for="s in toc" :key="s.id">
             <a :href="`#${s.id}`" @click.prevent="onTocClick(s.id)">{{ s.title }}</a>
           </li>
@@ -189,7 +193,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, nextTick, onMounted } from 'vue'
+import { computed, nextTick, onMounted, ref } from 'vue'
 // Real NuxtLink component for the ga-linkcards' `<component :is>`. A bare
 // `:is="'NuxtLink'"` string doesn't resolve at runtime (renders an inert
 // <nuxtlink> with no href/navigation) — the imported component does.
@@ -216,6 +220,8 @@ const sourcesLabel = computed(() => t('guidesChrome.sources'))
 const disclaimer = computed(() => t('guidesChrome.disclaimer'))
 
 const toc = computed(() => props.guide.sections.map((s) => ({ id: s.id, title: s.title })))
+/** Only phones have the button; wider screens always show the list. */
+const tocOpen = ref(false)
 
 function toneClass(tone?: string) {
   return tone === 'good' ? 'is-good' : tone === 'alt' ? 'is-alt' : tone === 'gold' ? 'is-gold' : ''
@@ -406,6 +412,22 @@ onMounted(() => finishLoading())
 }
 .ga-toc__list a:hover { color: var(--gold-ink); }
 @media (max-width: 620px) { .ga-toc__list { columns: 1; } }
+.ga-toc__toggle { display: none; }
+@media (max-width: 600px) {
+  .ga-toc { padding: 0; }
+  .ga-toc__title { display: none; }
+  .ga-toc__toggle {
+    display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; padding: 0 18px; border: 0; background: none;
+    font-family: var(--font-hud); text-transform: uppercase; letter-spacing: 0.12em;
+    font-size: 0.8rem; font-weight: 600; color: var(--orokin); text-align: left; cursor: pointer;
+  }
+  .ga-toc__toggle:focus-visible { outline: 2px solid var(--energy); outline-offset: -4px; }
+  .ga-toc__count { color: var(--ink-dim); letter-spacing: 0; }
+  .ga-toc__toggle::after { content: '+'; margin-left: auto; font-size: 1.3rem; line-height: 1; }
+  .ga-toc.is-open .ga-toc__toggle::after { content: '−'; }
+  .ga-toc__list { padding: 4px 18px 12px; }
+  .ga-toc:not(.is-open) .ga-toc__list { display: none; }
+}
 
 /* ── Sections ───────────────────────────────────────────────────────── */
 .ga-section { padding: 10px 30px 8px; border-top: 1px solid rgba(255, 255, 255, 0.05); scroll-margin-top: 12px; }
@@ -522,7 +544,23 @@ onMounted(() => finishLoading())
 
 @media (max-width: 600px) {
   .ga-section, .ga-sources { padding-left: 18px; padding-right: 18px; }
-  .ga-toc { margin-left: 18px; margin-right: 18px; }
+  .ga-toc { margin: 12px 18px 0; }
+  .ga-hero { padding-top: 18px; padding-bottom: 14px; }
+  .ga-hero .an-eyebrow, .ga-hero .an-title { margin-bottom: 8px; }
+  .ga-hero .an-lede { font-size: 0.92rem; line-height: 1.5; }
+  .ga-meta { margin-top: 10px; gap: 4px 14px; }
+  .ga-section { padding-top: 0; }
+  .ga-toc + .ga-section { border-top: 0; }
+  .ga-section__title { margin: 18px 0 10px; }
+  /* One line per figure, label first: the tiles took 230 to 350 px in Russian. */
+  .ga-stats, .ga-stats:has(> .an-stat:nth-child(3):last-child) { grid-template-columns: 1fr; padding: 4px 18px; }
+  .ga-stats .an-stat, .ga-stats .an-stat:nth-child(3):last-child {
+    display: flex; flex-direction: row-reverse; align-items: baseline; justify-content: space-between;
+    gap: 14px; padding: 4px 0; border-top: 0; text-align: left;
+  }
+  .ga-stats .an-stat::before, .ga-stats .an-stat::after { display: none; }
+  .ga-stats .an-stat__num { flex: none; font-size: 1.05rem; white-space: nowrap; }
+  .ga-stats .an-stat__lbl { margin-top: 0; letter-spacing: 0.04em; text-transform: none; font-size: 0.85rem; }
   .ga-kv__row { flex-direction: column; }
   .ga-kv__k { max-width: none; flex-basis: auto; }
 }

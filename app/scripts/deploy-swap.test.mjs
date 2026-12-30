@@ -37,6 +37,38 @@ test('a finished build replaces the live one, and the last one is kept', async (
   } finally { await rm(app, { recursive: true, force: true }) }
 })
 
+test('the server that is leaving keeps its scripts, for one deploy only', async () => {
+  const app = await mkdtemp(join(tmpdir(), 'swap build '))
+  const has = id => existsSync(join(app, '.output/public/_nuxt', `${id}.js`))
+  try {
+    await build(app, '.output', 'first') // made before the list existed
+    await mkdir(join(app, '.output/public/_nuxt/builds'), { recursive: true })
+    await writeFile(join(app, '.output/public/_nuxt/builds/a.json'), 'old')
+    await writeFile(join(app, '.output/public/_nuxt/same.js'), 'old')
+    await build(app, '.output-next', 'second')
+    await writeFile(join(app, '.output-next/public/_nuxt/same.js'), 'new')
+    swap(app)
+    assert.deepEqual([has('first'), has('second')], [true, true])
+    assert.ok(existsSync(join(app, '.output/public/_nuxt/builds/a.json')))
+    assert.equal(await readFile(join(app, '.output/public/_nuxt/same.js'), 'utf8'), 'new')
+    await build(app, '.output-next', 'third')
+    swap(app)
+    assert.deepEqual([has('first'), has('second'), has('third')], [false, true, true])
+  } finally { await rm(app, { recursive: true, force: true }) }
+})
+
+test('scripts that cannot be carried over do not stop the deploy', async () => {
+  const app = await mkdtemp(join(tmpdir(), 'swap build '))
+  try {
+    await build(app, '.output', 'first')
+    await writeFile(join(app, '.output/.own-files'), './gone.js\n./first.js\n')
+    await build(app, '.output-next', 'second')
+    swap(app)
+    assert.equal(await live(app), 'second')
+    assert.ok(existsSync(join(app, '.output/public/_nuxt/second.js')))
+  } finally { await rm(app, { recursive: true, force: true }) }
+})
+
 test('a missing or half-made build never touches the live one', async () => {
   const app = await mkdtemp(join(tmpdir(), 'swap build '))
   try {

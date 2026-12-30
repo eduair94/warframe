@@ -38,6 +38,8 @@ test('a live request its visitor left half sent is not an outage, a feed that is
   const reported = (message, path) => isReportable(failed(message), { server: true, path })
   assert.equal(reported('other side closed', '/live-io/?EIO=4&transport=polling'), false)
   assert.equal(reported('connect ECONNREFUSED 127.0.0.1:3530', '/live-io/'), true)
+  assert.equal(reported('connect ECONNRESET 127.0.0.1:3530', '/live-io/?EIO=4'), false) // restarting with a deploy
+  assert.equal(reported('connect ECONNRESET 127.0.0.1:3529', '/api/site-reviews'), true)
   assert.equal(reported('other side closed', '/api/site-reviews'), true)
   assert.equal(reported('other side closed', undefined), true)
 })
@@ -77,4 +79,9 @@ test('crawlers and automation do not report', () => {
   assert.equal(isAutomatedBrowser({ webdriver: true, userAgent: 'Mozilla/5.0' }), true)
   assert.equal(isAutomatedBrowser({ userAgent: 'Mozilla/5.0 (compatible; bingbot/2.0)' }), true)
   assert.equal(isAutomatedBrowser({ userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 19_0 like Mac OS X) Safari/604.1' }), false)
+})
+
+test('the link scanner of Outlook is not an error of the site', () => {
+  assert.equal(isReportable(new Error('Object Not Found Matching Id:2, MethodName:update, ParamCount:4')), false)
+  assert.equal(isReportable(new Error('Object Not Found')), true)
 })
