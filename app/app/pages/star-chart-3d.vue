@@ -1651,9 +1651,14 @@ onBeforeUnmount(() => {
   .sc3-guide-btn,
   .sc3-forma-btn {
     padding: 4px 8px;
-    letter-spacing: 0.04em;
+    font-size: 0.75rem;
+    letter-spacing: 0.03em;
+  }
+  .sc3-head__links .v-icon {
+    display: none;
   }
   .sc3-2d {
+    font-size: 0.75rem;
     letter-spacing: 0.02em;
   }
   /* what is left of the map belongs to the chosen world */

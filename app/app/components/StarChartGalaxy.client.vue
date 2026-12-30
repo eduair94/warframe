@@ -20,7 +20,7 @@
 import * as THREE from 'three'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
-import { starSystemOf, starWorld, STAR_WORLDS, type StarSystem, type StarWorld } from '~/utils/starSystems'
+import { nameLines, starSystemOf, starWorld, STAR_WORLDS, type StarSystem, type StarWorld } from '~/utils/starSystems'
 
 export interface GalaxyWorld {
   name: string
@@ -84,9 +84,13 @@ function yJitter(i: number) {
 }
 /** How much bigger than its orbit asks a world is drawn, so that it is seen in the whole view. */
 let bodyScale = 1
-function setBodyScale() {
-  const upright = (wrap.value?.clientWidth ?? 1000) < 700
+/** Width of the orbits for their depth: on a phone they are upright, as the screen is. */
+let orbitWidth = 1
+function setProportions() {
+  const el = wrap.value
+  const upright = !!el && el.clientWidth < 700 && el.clientWidth < el.clientHeight
   bodyScale = props.system === 'tau' ? 1 : upright ? 1.9 : 1.45
+  orbitWidth = props.system === 'origin' && upright ? 0.62 : 1
 }
 /** Zones go around the back and the sides: in front they would be next to the lens. */
 function zoneAngle(i: number, count: number) {
@@ -96,8 +100,14 @@ function around(angle: number, r: number, y: number): THREE.Vector3 {
   const a = (angle * Math.PI) / 180
   return new THREE.Vector3(r * Math.cos(a), y, r * Math.sin(a))
 }
+/** The same for what goes around the star. */
+function onOrbit(angle: number, r: number, y: number): THREE.Vector3 {
+  const at = around(angle, r, y)
+  at.x *= orbitWidth
+  return at
+}
 function planetPos(w: StarWorld): THREE.Vector3 {
-  return around(w.angle, orbitRadius(w.orbit!), yJitter(w.orbit!))
+  return onOrbit(w.angle, orbitRadius(w.orbit!), yJitter(w.orbit!))
 }
 
 /* ------------------------------------------------------------------ */
@@ -114,6 +124,7 @@ interface WorldObj {
   label: THREE.Sprite
   /** Half the width of its text, in px of the label's texture. */
   labelHalf: number
+  labelTall: number
   /** Where the label is on the screen, for taps on it; null while it is not drawn. */
   labelBox: { x0: number; y0: number; x1: number; y1: number } | null
   pos: THREE.Vector3
@@ -266,11 +277,11 @@ function dress(mat: THREE.MeshStandardMaterial, art: string, size: 512 | 2048) {
 }
 
 const LABEL_W = 640
-const LABEL_H = 128
+const LABEL_H = 184
 const LABEL_NAME_PX = 48
 
-/** Two-line world label: NAME / value readout. */
-function labelTexture(name: string, sub: string, color: string): { tex: THREE.CanvasTexture; half: number } {
+/** World label: its name, in two lines when it is long, over its value. `half` and `tall` are the size of the text. */
+function labelTexture(name: string, sub: string, color: string) {
   const c = document.createElement('canvas')
   c.width = LABEL_W
   c.height = LABEL_H
@@ -285,10 +296,14 @@ function labelTexture(name: string, sub: string, color: string): { tex: THREE.Ca
     ctx.fillText(value, LABEL_W / 2, y, LABEL_W - 24) // twice: a darker shadow over bright gas
     return Math.min(ctx.measureText(value).width, LABEL_W - 24) / 2
   }
-  const half = Math.max(text(name, LABEL_NAME_PX, color, 56), text(sub, 40, GOLD_BRIGHT, 106))
+  const lines = nameLines(name, 14)
+  const half = Math.max(
+    text(sub, 40, GOLD_BRIGHT, LABEL_H - 22),
+    ...lines.map((line, i) => text(line, LABEL_NAME_PX, color, LABEL_H - 72 - (lines.length - 1 - i) * 50)),
+  )
   const tex = new THREE.CanvasTexture(c)
   tex.colorSpace = THREE.SRGBColorSpace
-  return { tex, half }
+  return { tex, half, tall: 66 + lines.length * 50 }
 }
 
 /* ------------------------------------------------------------------ */
@@ -389,7 +404,7 @@ function buildCloud(s: THREE.Object3D, system: StarSystem) {
 
 /** Faint astrolabe chart: concentric rings + radial spokes (the map's "paper"). */
 function buildChartGrid(s: THREE.Object3D) {
-  const mat = new THREE.LineBasicMaterial({ color: '#8b7a4e', transparent: true, opacity: 0.06 })
+  const mat = new THREE.LineBasicMaterial({ color: '#8b7a4e', transparent: true, opacity: 0.06, depthWrite: false })
   for (const r of [24, 48, 72, 96, 120]) {
     const pts: THREE.Vector3[] = []
     for (let i = 0; i <= 128; i++) {
@@ -404,7 +419,7 @@ function buildChartGrid(s: THREE.Object3D) {
     spokes.push(new THREE.Vector3(14 * Math.cos(a), 0, 14 * Math.sin(a)))
     spokes.push(new THREE.Vector3(122 * Math.cos(a), 0, 122 * Math.sin(a)))
   }
-  const spokeMat = new THREE.LineBasicMaterial({ color: '#8b7a4e', transparent: true, opacity: 0.04 })
+  const spokeMat = new THREE.LineBasicMaterial({ color: '#8b7a4e', transparent: true, opacity: 0.04, depthWrite: false })
   s.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(spokes), spokeMat))
 }
 
@@ -412,9 +427,9 @@ function buildOrbitRing(parent: THREE.Object3D, r: number, y: number, color: str
   const pts: THREE.Vector3[] = []
   for (let i = 0; i <= 160; i++) {
     const a = (i / 160) * Math.PI * 2
-    pts.push(new THREE.Vector3(r * Math.cos(a), y, r * Math.sin(a)))
+    pts.push(new THREE.Vector3(r * Math.cos(a) * orbitWidth, y, r * Math.sin(a)))
   }
-  const mat = new THREE.LineBasicMaterial({ color, transparent: true, opacity })
+  const mat = new THREE.LineBasicMaterial({ color, transparent: true, opacity, depthWrite: false })
   parent.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), mat))
 }
 
@@ -443,6 +458,7 @@ function buildStar(s: THREE.Object3D, at: THREE.Vector3, layers: [string, number
 /** Everything of a system that is not a world: its star or stars, gas and chart lines. */
 function buildSystem(system: StarSystem) {
   if (!scene) return
+  setProportions()
   if (envGroup) {
     scene.remove(envGroup)
     disposeObject(envGroup)
@@ -451,7 +467,10 @@ function buildSystem(system: StarSystem) {
   scene.add(envGroup)
   buildNebulae(envGroup, system)
   buildCloud(envGroup, system)
-  buildChartGrid(envGroup)
+  const grid = new THREE.Group()
+  grid.scale.x = orbitWidth
+  buildChartGrid(grid)
+  envGroup.add(grid)
   if (system === 'tau') {
     buildStar(envGroup, ORIGIN, [['#ffffff', 20, 1], ['#bfeaff', 40, 0.6], ['#3aa6dc', 84, 0.28]])
     buildStar(envGroup, new THREE.Vector3(17, 1.5, -9), [['#ffffff', 7, 0.95], ['#bfeaff', 16, 0.45]])
@@ -480,8 +499,8 @@ function makeHalo(color: string, scale: number, opacity: number): THREE.Sprite {
   return sp
 }
 
-function makeLabel(name: string, sub: string, color: string): { sprite: THREE.Sprite; half: number } {
-  const { tex, half } = labelTexture(name, sub, color)
+function makeLabel(name: string, sub: string, color: string) {
+  const { tex, half, tall } = labelTexture(name, sub, color)
   const mat = new THREE.SpriteMaterial({
     map: tex,
     transparent: true,
@@ -493,7 +512,7 @@ function makeLabel(name: string, sub: string, color: string): { sprite: THREE.Sp
   const sprite = new THREE.Sprite(mat)
   sprite.center.set(0.5, 0)
   sprite.renderOrder = 12
-  return { sprite, half }
+  return { sprite, half, tall }
 }
 
 function makePickProxy(radius: number): THREE.Mesh {
@@ -607,7 +626,7 @@ function makeZone(w: StarWorld, radius: number, t: number): THREE.Object3D {
   m.add(
     new THREE.LineSegments(
       new THREE.EdgesGeometry(geo),
-      new THREE.LineBasicMaterial({ color: CYAN_BRIGHT, transparent: true, opacity: 0.85 }),
+      new THREE.LineBasicMaterial({ color: CYAN_BRIGHT, transparent: true, opacity: 0.85, depthWrite: false }),
     ),
   )
   return m
@@ -616,8 +635,7 @@ function makeZone(w: StarWorld, radius: number, t: number): THREE.Object3D {
 function buildWorlds(all: GalaxyWorld[]) {
   const worlds = all.filter((w) => starSystemOf(w.name) === props.system)
   if (!scene || !all.length) return
-  setBodyScale()
-  const sig = `${props.system}|${bodyScale}|` + worlds.map((w) => `${w.name}:${Math.round(w.value * 10)}`).join('|')
+  const sig = `${props.system}|${orbitWidth}|` + worlds.map((w) => `${w.name}:${Math.round(w.value * 10)}`).join('|')
   if (sig === worldsSig) return
   worldsSig = sig
 
@@ -657,13 +675,13 @@ function buildWorlds(all: GalaxyWorld[]) {
       const parent = STAR_WORLDS[cfg.parent]!
       const ppos = planetPos(parent)
       pos = around(cfg.angle, parent.size * bodyScale * (RINGS[parent.art!] ? 2.3 : 1.7) + radius + 1.6, 1.4).add(ppos)
-      const lineMat = new THREE.LineBasicMaterial({ color: CYAN, transparent: true, opacity: 0.22 })
+      const lineMat = new THREE.LineBasicMaterial({ color: CYAN, transparent: true, opacity: 0.22, depthWrite: false })
       connectorsGroup!.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([ppos, pos]), lineMat))
     } else {
       // Void zones & anything the API adds later: the outer ring.
       type = 'special'
       const idx = zones.indexOf(w)
-      pos = around(zoneAngle(idx, zones.length), props.system === 'tau' ? 62 : SPECIAL_RING_R, idx % 2 === 0 ? 3 : -3)
+      pos = onOrbit(zoneAngle(idx, zones.length), props.system === 'tau' ? 62 : SPECIAL_RING_R, idx % 2 === 0 ? 3 : -3)
     }
     const mesh = cfg.shape === 'sphere' ? makeGlobe(group, sphereGeo, cfg, radius, w.t) : makeZone(cfg, radius, w.t)
     const labelColor = type === 'special' ? CYAN_BRIGHT : '#eef1f8'
@@ -672,7 +690,7 @@ function buildWorlds(all: GalaxyWorld[]) {
     const baseHaloScale = radius * 3.4 + w.t * 9
     const baseHaloOpacity = 0.12 + 0.8 * w.t
     const halo = makeHalo(haloColor, baseHaloScale, baseHaloOpacity)
-    const { sprite: label, half: labelHalf } = makeLabel(w.name, `${fmtPlat(w.value)}p`, labelColor)
+    const { sprite: label, half: labelHalf, tall: labelTall } = makeLabel(w.name, `${fmtPlat(w.value)}p`, labelColor)
     const pick = makePickProxy(radius)
     pick.userData.world = w.name
 
@@ -693,6 +711,7 @@ function buildWorlds(all: GalaxyWorld[]) {
       halo,
       label,
       labelHalf,
+      labelTall,
       labelBox: null,
       pos: pos.clone(),
       radius,
@@ -719,7 +738,7 @@ function applySelection(name: string) {
   const w = name ? worldObjs.get(name) : undefined
   if (w) {
     reticle.visible = true
-    const s = Math.max(w.radius * 3.6, 4.6)
+    const s = Math.max(w.radius * Math.max(3.6, (starWorld(name).reach ?? 1) * 2.7), 4.6)
     reticle.scale.set(s, s, 1)
     reticle.position.copy(w.pos)
   } else {
@@ -820,7 +839,7 @@ function flyHome() {
         const side = Math.max(r, (w.labelHalf * labelPx()) / LABEL_NAME_PX) / k
         x0 = Math.min(x0, w.pos.x - side)
         x1 = Math.max(x1, w.pos.x + side)
-        return y - r - labelPx() * 2.4 > -area.height / 2 && y + r + 8 < area.height / 2
+        return y - r - (w.labelTall * labelPx()) / LABEL_NAME_PX > -area.height / 2 && y + r + 8 < area.height / 2
       })
       if (!fits) continue
       const x = (x0 + x1) / 2
@@ -835,7 +854,7 @@ function flyHome() {
   }
   let dist = 40
   let at = lookAt(dist)
-  while (!at && dist < 340) at = lookAt((dist += 4))
+  while (!at && dist < 480) at = lookAt((dist += 4))
   flyTo(new THREE.Vector3(at?.x ?? 0, 0, at?.y ?? 0), new THREE.Vector3(0, sin, cos), dist)
 }
 
@@ -965,10 +984,13 @@ function placeLabels() {
     const depth = toWorld.copy(w.pos).sub(camera.position).dot(camDir)
     const at = depth > 0 ? toScreen(w.pos) : null
     if (!at) continue
-    const above = w.radius * (starWorld(w.name).shape === 'object' ? 1.25 : 1.08)
+    const { art, shape } = starWorld(w.name)
+    // Seen from above, a ring reaches higher on the screen than its planet.
+    const ring = RINGS[art ?? '']?.outer ?? 0
+    const above = w.radius * (shape === 'object' ? 1.25 : Math.max(1.08, ring * Math.abs(camDir.y)))
     const base = at.y - (above * px) / depth
     const half = w.labelHalf * scale
-    const box = { x0: at.x - half, x1: at.x + half, y0: base - labelPx() * 2.3, y1: base }
+    const box = { x0: at.x - half, x1: at.x + half, y0: base - w.labelTall * scale, y1: base }
     if (taken.some((b) => box.x0 < b.x1 + 4 && box.x1 > b.x0 - 4 && box.y0 < b.y1 && box.y1 > b.y0)) continue
     taken.push(box)
     w.labelBox = box
@@ -1023,7 +1045,7 @@ function init() {
   controls.enablePan = true
   controls.screenSpacePanning = false
   controls.minDistance = 5
-  controls.maxDistance = 360
+  controls.maxDistance = 500
   controls.minPolarAngle = 0.2
   controls.maxPolarAngle = 1.45
   // No idle auto-rotation — the map stays still until the user drives it.
@@ -1084,7 +1106,13 @@ function init() {
     shift.set(area.x, area.y)
     applyShift()
     if (!fontLoaded) return
-    buildWorlds(props.worlds) // a phone that turns changes how big the worlds are
+    // A phone that turns gets the other proportions.
+    const before = orbitWidth
+    setProportions()
+    if (orbitWidth !== before) {
+      buildSystem(props.system)
+      buildWorlds(props.worlds)
+    }
     if (atHome) flyHome()
   })
   resizeObs.observe(el)

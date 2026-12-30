@@ -12,10 +12,8 @@
           @click="emit('select', w.planet)"
         >
           <img v-if="worldPicture(w.planet)" class="scw__pic" :src="worldPicture(w.planet)!" alt="" width="40" height="40" loading="lazy" decoding="async" />
-          <span class="scw__text">
-            <span class="scw__name">{{ w.planet }}</span>
-            <span class="scw__val">{{ format(w.value) }}<small>p</small></span>
-          </span>
+          <span class="scw__name">{{ w.planet }}</span>
+          <span class="scw__val">{{ format(w.value) }}<small>p</small></span>
         </button>
       </li>
     </ul>
@@ -37,7 +35,7 @@ const { t } = useI18n()
 <style scoped>
 .scw { padding: 14px; }
 .scw__hint { margin: 0 0 10px; color: var(--ink-soft, #b6bcd0); font-family: 'Rajdhani', sans-serif; font-size: 1rem; }
-.scw__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.scw__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: 6px; }
 .scw__btn {
   display: flex; align-items: center; gap: 10px;
   width: 100%; height: 100%; min-height: 44px; padding: 6px 12px;
@@ -49,8 +47,7 @@ const { t } = useI18n()
 .scw__btn:hover { border-color: rgba(200, 168, 92, 0.55); }
 .scw__btn.is-on { border-color: var(--energy); background: rgba(53, 214, 208, 0.1); }
 .scw__pic { flex: none; width: 40px; height: 40px; object-fit: contain; }
-.scw__text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
-.scw__name { overflow-wrap: break-word; }
-.scw__val { color: var(--orokin-hi, #e7cf95); font-variant-numeric: tabular-nums; }
+.scw__name { flex: 1; min-width: 0; overflow-wrap: break-word; }
+.scw__val { flex: none; color: var(--orokin-hi, #e7cf95); font-variant-numeric: tabular-nums; }
 .scw__val small { margin-inline-start: 1px; font-size: 0.75rem; }
 </style>
