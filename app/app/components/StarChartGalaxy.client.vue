@@ -89,7 +89,7 @@ let orbitWidth = 1
 function setProportions() {
   const el = wrap.value
   const upright = !!el && el.clientWidth < 700 && el.clientWidth < el.clientHeight
-  bodyScale = props.system === 'tau' ? 1 : upright ? 1.9 : 1.45
+  bodyScale = props.system === 'tau' ? 1 : upright ? 1.5 : 1.45
   orbitWidth = props.system === 'origin' && upright ? 0.62 : 1
 }
 /** Zones go around the back and the sides: in front they would be next to the lens. */
@@ -140,7 +140,7 @@ let scene: THREE.Scene | null = null
 let camera: THREE.PerspectiveCamera | null = null
 let controls: OrbitControls | null = null
 let raf = 0
-let clock: THREE.Clock | null = null
+let clock: THREE.Timer | null = null
 let resizeObs: ResizeObserver | null = null
 let disposed = false
 let reduced = false
@@ -184,6 +184,8 @@ let camTween: CamTween | null = null
 const shift = new THREE.Vector2()
 /** The whole system is on show and the reader has not moved the camera. */
 let atHome = true
+/** What was covered when the camera last found its place, in px: no name goes under the header. */
+let coveredTop = 0
 /** Seconds of the clock until which the worlds turn: what moves by itself stops after five. */
 let movesUntil = 5
 
@@ -776,6 +778,7 @@ function freeArea() {
   const width = wrap.value?.clientWidth || 1
   const height = wrap.value?.clientHeight || 1
   const c = props.covered()
+  coveredTop = c.top
   // A small landscape phone may have it all covered: then the whole canvas counts.
   const w = width - c.left - c.right
   const h = height - c.top - c.bottom
@@ -801,7 +804,7 @@ function flyTo(target: THREE.Vector3, dir: THREE.Vector3, dist: number) {
   if (!camera || !controls || !clock) return
   const area = freeArea()
   camTween = {
-    t0: clock.elapsedTime,
+    t0: clock.getElapsed(),
     dur: reduced ? 0.001 : 0.95,
     fromT: controls.target.clone(),
     toT: target.clone(),
@@ -991,6 +994,7 @@ function placeLabels() {
     const base = at.y - (above * px) / depth
     const half = w.labelHalf * scale
     const box = { x0: at.x - half, x1: at.x + half, y0: base - w.labelTall * scale, y1: base }
+    if (box.y0 < coveredTop && w.name !== props.selected) continue
     if (taken.some((b) => box.x0 < b.x1 + 4 && box.x1 > b.x0 - 4 && box.y0 < b.y1 && box.y1 > b.y0)) continue
     taken.push(box)
     w.labelBox = box
@@ -1061,7 +1065,7 @@ function init() {
     if (renderer) renderer.domElement.style.cursor = hovered ? 'pointer' : 'grab'
   })
 
-  clock = new THREE.Clock()
+  clock = new THREE.Timer()
 
   buildStarfield(scene)
   buildSystem(props.system)
@@ -1144,7 +1148,7 @@ function onVisibility() {
     cancelAnimationFrame(raf)
     raf = 0
   } else if (!raf && !disposed) {
-    if (clock) clock.getDelta() // swallow the hidden-time delta
+    if (clock) clock.update() // swallow the hidden-time delta
     animate()
   }
 }
@@ -1160,7 +1164,7 @@ function onContextLost(e: Event) {
 
 function onContextRestored() {
   if (!disposed && !raf) {
-    if (clock) clock.getDelta()
+    if (clock) clock.update()
     animate()
   }
 }
@@ -1168,8 +1172,9 @@ function onContextRestored() {
 function animate() {
   if (disposed || !renderer || !scene || !camera || !controls || !clock) return
   raf = requestAnimationFrame(animate)
+  clock.update()
   const dt = Math.min(clock.getDelta(), 0.1)
-  const t = clock.elapsedTime
+  const t = clock.getElapsed()
 
   // camera tween
   if (camTween) {

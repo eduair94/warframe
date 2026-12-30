@@ -743,7 +743,14 @@ function finishLoading(attempt = 0) {
   gap: 18px;
   align-items: start;
 }
-.sc-main:has(> .sc-panel > .sc-panel__idle) { align-items: stretch; }
+/* Beside the map the panel is as tall as the map, and its list scrolls inside. */
+@media (min-width: 902px) {
+  .sc-main { align-items: stretch; }
+  .sc-panel { position: relative; min-height: 560px; }
+  .sc-panel__idle { position: absolute; inset: 0; overflow-y: auto; }
+  .sc-panel__body { position: absolute; inset: 0; display: flex; flex-direction: column; }
+  .sc-panel__body .sc-nodes { flex: 1; min-height: 0; }
+}
 .sc-chart {
   border: 1px solid rgba(200, 168, 92, 0.2);
   background:
@@ -840,7 +847,7 @@ function finishLoading(attempt = 0) {
 .sc-panel__best span { font-family: 'Rajdhani', sans-serif; font-weight: 700; font-size: 1.5rem; color: #e7cf95; }
 .sc-panel__best small { display: block; font-size: 0.75rem; color: #8f95ab; text-transform: uppercase; letter-spacing: 0.1em; }
 
-.sc-nodes { list-style: none; margin: 0; padding: 6px; max-height: 620px; overflow-y: auto; }
+.sc-nodes { list-style: none; margin: 0; padding: 6px; overflow-y: auto; }
 .sc-node { border-bottom: 1px solid rgba(255, 255, 255, 0.05); }
 .sc-node__head {
   width: 100%;
@@ -950,7 +957,6 @@ function finishLoading(attempt = 0) {
   .sc-main { grid-template-columns: 1fr; }
   .sc-chart { position: static; }
   .sc-stats { grid-template-columns: repeat(2, 1fr); }
-  .sc-nodes { max-height: none; }
   /* The list is under the map here, where it stays after a world is picked. */
   .sc-worlds--phone { display: block; }
   .sc-panel:has(> .sc-panel__idle) { display: none; }

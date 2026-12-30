@@ -91,7 +91,7 @@
         </div>
 
         <!-- Helldivers-style control legend (wording follows the pointer type) -->
-        <div class="sc3-controls" aria-hidden="true">
+        <div v-if="!panelOpen" class="sc3-controls" aria-hidden="true">
           <span class="sc3-controls__item">
             <v-icon size="15">{{ coarsePointer ? 'mdi-gesture-swipe' : 'mdi-gesture-swipe-horizontal' }}</v-icon>
             <em>{{ coarsePointer ? t('starChart3d.controls.oneFinger') : t('starChart3d.controls.drag') }}</em> {{ t('starChart3d.controls.rotate') }}
@@ -660,7 +660,7 @@ function scrollPanelIntoView() {
   if (!mobile.value) return
   nextTick(() => {
     const el = mapEl.value
-    if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'end' })
+    if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'start' })
   })
 }
 
@@ -878,6 +878,15 @@ onBeforeUnmount(() => {
   left: 26px;
   pointer-events: auto;
 }
+/* Behind the header the sky is dark, whatever the camera shows there. */
+.sc3-head::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -40px -120px -60px -60px;
+  background: radial-gradient(closest-side, rgba(5, 6, 13, 0.88) 45%, transparent);
+  pointer-events: none;
+}
 .sc3-title {
   font-family: 'Cinzel', serif;
   font-weight: 700;
@@ -1078,8 +1087,8 @@ onBeforeUnmount(() => {
 /* Helldivers-style control legend */
 .sc3-controls {
   position: absolute;
-  right: 26px;
-  bottom: 16px;
+  left: 26px;
+  bottom: 44px;
   display: flex;
   align-items: center;
   gap: 12px;
@@ -1152,6 +1161,7 @@ onBeforeUnmount(() => {
   border-right: 1px solid rgba(200, 168, 92, 0.25);
   cursor: pointer;
   min-width: 172px;
+  white-space: nowrap;
   padding: 7px 14px;
   font-family: 'Rajdhani', sans-serif;
   font-weight: 700;
@@ -1686,7 +1696,10 @@ onBeforeUnmount(() => {
     display: none;
   }
   .sc3-search {
-    bottom: 92px;
+    bottom: 96px;
+  }
+  .sc3-dock__name {
+    letter-spacing: 0.06em;
   }
   /* bottom sheet covers it — remove it from the tab order entirely */
   .sc3-search.is-panel-open {

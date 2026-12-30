@@ -144,12 +144,12 @@ export function flatStarMap(system: StarSystem, all: string[], narrow: boolean):
   const font = narrow ? 21 : 17
   const perRow = narrow ? 4 : 7
   const rowHeight = narrow ? 138 : 136
-  const mapHeight = system === 'tau' ? (narrow ? 700 : 640) : narrow ? 880 : 780
+  const mapHeight = system === 'tau' ? (narrow ? 700 : 780) : narrow ? 880 : 780
   const height = mapHeight + Math.ceil(zones.length / perRow) * rowHeight
 
   const tau = system === 'tau'
   const star = tau
-    ? { x: width * (narrow ? 0.3 : 0.27), y: mapHeight * (narrow ? 0.2 : 0.36), r: narrow ? 58 : 66 }
+    ? { x: width * (narrow ? 0.3 : 0.27), y: mapHeight * (narrow ? 0.2 : 0.36), r: narrow ? 58 : 80 }
     : { x: width / 2, y: mapHeight / 2 - 8, r: narrow ? 26 : 30 }
   const r0 = narrow ? 74 : 78
   const reachX = width / 2 - (narrow ? 44 : 62)
@@ -164,10 +164,10 @@ export function flatStarMap(system: StarSystem, all: string[], narrow: boolean):
     const w = starWorld(name)
     const angle = (w.angle * Math.PI) / 180
     if (w.orbit !== undefined && tau) {
-      const at = narrow ? { x: width * 0.5, y: mapHeight * 0.6 } : { x: width * 0.6, y: mapHeight * 0.56 }
+      const at = narrow ? { x: width * 0.5, y: mapHeight * 0.6 } : { x: width * 0.6, y: mapHeight * 0.6 }
       const rx = Math.hypot(at.x - star.x, at.y - star.y)
       orbits.push({ cx: star.x, cy: star.y, rx, ry: rx })
-      add(name, at.x, at.y, narrow ? 84 : 96)
+      add(name, at.x, at.y, narrow ? 84 : 122)
     } else if (w.orbit !== undefined) {
       const k = w.orbit / 11
       const rx = r0 + (reachX - r0) * k
@@ -181,8 +181,8 @@ export function flatStarMap(system: StarSystem, all: string[], narrow: boolean):
     const parent = w.parent ? [...place.values()].find((p) => starWorld(p.name) === STAR_WORLDS[w.parent!]) : null
     if (!parent) continue
     const angle = (w.angle * Math.PI) / 180
-    const r = tau ? (narrow ? 44 : 50) : radius(w)
-    const far = tau ? (narrow ? 200 : 235) : parent.r + r + (narrow ? 22 : 26)
+    const r = tau ? (narrow ? 44 : 62) : radius(w)
+    const far = tau ? (narrow ? 200 : 300) : parent.r + r + (narrow ? 22 : 26)
     if (tau) orbits.push({ cx: parent.x, cy: parent.y, rx: far, ry: far })
     add(name, parent.x + far * Math.cos(angle), parent.y + far * Math.sin(angle), r)
   }
