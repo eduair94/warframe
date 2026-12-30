@@ -1,0 +1,10 @@
+{
+  "name": "tenno-ledger",
+  "version": "1.0.0",
+  "description": "Warframe trading analytics from tennoledger.com: price trends, relic and set values, riven statistics and drops. Fan-made, not affiliated with Digital Extremes or warframe.market.",
+  "mcpServers": {
+    "tenno-ledger": {
+      "httpUrl": "https://warframe.digitalshopuy.com/mcp"
+    }
+  }
+}
