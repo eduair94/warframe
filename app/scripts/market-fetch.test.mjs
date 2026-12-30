@@ -141,7 +141,7 @@ async function mountCatalogue(name, initial = []) {
   const compiled = ts.transpileModule(script, {
     compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS },
   }).outputText
-  const route = reactive({ name, params: {} })
+  const route = reactive({ name, params: {}, query: {} })
   const store = reactive({ allItems: [], requested: false, setItems(rows) { this.allItems = rows } })
   const pending = []
   const actions = []
@@ -165,12 +165,13 @@ async function mountCatalogue(name, initial = []) {
     useTranslationsStore: () => ({ ensureScope: (...args) => scopes.push(args) }),
     useAsyncData: () => ({ data: ref(packCatalogue(initial)) }),
     Date: class extends Date { static now() { return now } },
+    useMarketClock: () => { events.clock = true },
     setInterval: fn => { events.poll = fn }, onMounted: fn => fn(), onBeforeUnmount: () => {},
   })
   return {
     pending, store, actions, scopes, events, document,
     advance(ms) { now += ms },
-    async navigate(next, params = {}) { Object.assign(route, { name: next, params }); await new Promise(setImmediate) },
+    async navigate(next, params = {}, query = {}) { Object.assign(route, { name: next, params, query }); await new Promise(setImmediate) },
     async answer(rows) { pending.shift()(rows); await new Promise(setImmediate) },
   }
 }
@@ -223,6 +224,22 @@ test('without prices, the notice stays still during the poll and starts over on 
   assert.deepEqual([f.pending.length, f.store.failed], [1, false])
   await f.answer([{ item_name: 'Example' }])
   assert.equal(f.store.failed, false)
+})
+
+test('a filter written in the address is not a move: an outage is not asked about again', async () => {
+  const f = await mountCatalogue('endo___es')
+  await f.answer([])
+  for (const q of ['a', 'ab', 'abc']) await f.navigate('endo___es', {}, { q })
+  assert.deepEqual([f.pending.length, f.store.failed], [0, true])
+})
+
+test('the clock of "updated X ago" runs on every page', async () => {
+  assert.equal((await mountCatalogue('set-set___es')).events.clock, true)
+})
+
+test('the freshness notice is only where the catalogue is kept fresh', async () => {
+  const { template } = parse(await readFile(new URL('../app/app.vue', import.meta.url), 'utf8')).descriptor
+  assert.match(template.content, /<MarketFreshnessNotice v-if="currentNeedsCatalogue" \/>/)
 })
 
 test('leaving the page of a set for the list of sets, which has the same route name, brings the catalogue', async () => {

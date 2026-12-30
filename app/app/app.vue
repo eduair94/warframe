@@ -1,7 +1,7 @@
 <template>
   <NuxtLayout>
-    <!-- Also keeps the clock of the pages that say how old their prices are. -->
-    <MarketFreshnessNotice v-if="routeNeedsItemNames(route.name)" />
+    <!-- Only where the catalogue is kept fresh: elsewhere an old copy would accuse prices that were just read. -->
+    <MarketFreshnessNotice v-if="currentNeedsCatalogue" />
     <NuxtPage />
   </NuxtLayout>
   <!-- Global route-loading overlay (#spinner-wrapper). Shown on navigation by
@@ -21,6 +21,7 @@ import type { WarframeItem } from './stores/items'
 const base = useApiBase()
 const catalogueUrl = catalogueAddress(base)
 const items = useItemsStore()
+useMarketClock()
 const translations = useTranslationsStore()
 const { locale } = useI18n()
 // Resolved before the top-level await below so it still runs inside setup's
@@ -211,7 +212,8 @@ const onVisibilityChange = () => {
 // including back/forward navigation. An empty store bypasses the cooldown
 // so an earlier failed request cannot leave the next market page blank.
 watch(
-  () => [route.name, currentNeedsCatalogue.value] as const,
+  // Two sources, not one array: a filter written in the address is not a move.
+  [() => route.name, currentNeedsCatalogue],
   ([name, needed], [, neededBefore]) => {
     if (routeNeedsItemNames(name)) translations.ensureScope('items', locale.value)
     if (!needed) return
