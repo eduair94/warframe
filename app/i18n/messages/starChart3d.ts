@@ -14,7 +14,6 @@ export default {
         nodeTip: "Drops a relic that contains a Forma Blueprint",
       },
       eyebrow: "Warframe · 3D drop map",
-      title: "Origin System",
       view2d: "◂ 2D chart view",
       guide: "Warframe guide",
       stats: {
@@ -25,7 +24,6 @@ export default {
       searchLabel: "Where do I farm…?",
       legend: {
         glow: "glow = plat / drop",
-        voidZone: "void zone",
       },
       controls: {
         rotate: "rotate",
@@ -44,7 +42,7 @@ export default {
         next: "Next world",
         select: "Select a world",
       },
-      loading: "Charting the Origin System…",
+      loading: "Loading the star chart…",
       empty: {
         title: "Star chart data isn't loaded yet.",
         hint: "Run the drop sync to populate the map, then reload.",
@@ -70,7 +68,7 @@ export default {
       about: {
         eyebrow: "About this map",
         title: "The Warframe drop map, in three dimensions",
-        body: "Every world of the Origin System — planets, moons and void zones — rendered as an interactive 3D star chart. Each world glows by what its best mission actually pays: drop chances from the community drop tables, priced against live Warframe Market sell orders and discounted by real 48-hour trade volume, so a mission full of items nobody buys doesn't pretend to be a gold mine. Select a world to break its missions down by rotation, reward, drop chance and realizable platinum — or search any prime part, relic or item to light up exactly where it drops.",
+        body: "Every world of the Origin System and the Tau System — planets, moons and void zones — rendered as an interactive 3D star chart. Each world glows by what its best mission actually pays: drop chances from the community drop tables, priced against live Warframe Market sell orders and discounted by real 48-hour trade volume, so a mission full of items nobody buys doesn't pretend to be a gold mine. Select a world to break its missions down by rotation, reward, drop chance and realizable platinum — or search any prime part, relic or item to light up exactly where it drops.",
         flatView: "Prefer a flat view? The classic {link} ranks the same worlds and missions on a single screen.",
         flatViewLink: "2D star chart",
         disclaimer: "Expected p/drop = Σ (drop chance × realizable value) across a mission's reward table. Realizable value uses each drop's 48h average sell price, weighted by its 48h trade volume (liquidity) — so overpriced drops nobody actually buys don't inflate a mission's worth. Drop chances come from community drop data; prices and volume are from Warframe Market. Untradeable rewards (Forma, resources, credits) count as zero.",
@@ -85,7 +83,6 @@ export default {
     starChart3d: {
       mapAria: "Mapa de drops 3D interactivo de Warframe. Las flechas recorren los mundos y abren sus misiones; Escape borra la selección.",
       eyebrow: "Warframe · Mapa de drops 3D",
-      title: "Sistema de Origen",
       view2d: "◂ Vista de mapa 2D",
       guide: "Guía de Warframe",
       stats: {
@@ -96,7 +93,6 @@ export default {
       searchLabel: "¿Dónde farmeo…?",
       legend: {
         glow: "brillo = plat / drop",
-        voidZone: "zona del Vacío",
       },
       controls: {
         rotate: "rotar",
@@ -115,7 +111,7 @@ export default {
         next: "Mundo siguiente",
         select: "Selecciona un mundo",
       },
-      loading: "Cartografiando el Sistema de Origen…",
+      loading: "Cargando el mapa estelar…",
       empty: {
         title: "Los datos del mapa estelar aún no están cargados.",
         hint: "Ejecuta la sincronización de drops para llenar el mapa y luego recarga.",
@@ -141,7 +137,7 @@ export default {
       about: {
         eyebrow: "Sobre este mapa",
         title: "El mapa de drops de Warframe, en tres dimensiones",
-        body: "Cada mundo del Sistema de Origen — planetas, lunas y zonas del Vacío — renderizado como un mapa estelar 3D interactivo. Cada mundo brilla según lo que realmente paga su mejor misión: probabilidades de drop de las tablas comunitarias, valoradas con las órdenes de venta en vivo de Warframe Market y descontadas por el volumen real de comercio de 48 horas, para que una misión llena de objetos que nadie compra no aparente ser una mina de oro. Selecciona un mundo para desglosar sus misiones por rotación, recompensa, probabilidad de drop y platino realizable — o busca cualquier parte prime, reliquia u objeto para iluminar exactamente dónde cae.",
+        body: "Cada mundo del Sistema de Origen y del Sistema Tau — planetas, lunas y zonas del Vacío — renderizado como un mapa estelar 3D interactivo. Cada mundo brilla según lo que realmente paga su mejor misión: probabilidades de drop de las tablas comunitarias, valoradas con las órdenes de venta en vivo de Warframe Market y descontadas por el volumen real de comercio de 48 horas, para que una misión llena de objetos que nadie compra no aparente ser una mina de oro. Selecciona un mundo para desglosar sus misiones por rotación, recompensa, probabilidad de drop y platino realizable — o busca cualquier parte prime, reliquia u objeto para iluminar exactamente dónde cae.",
         flatView: "¿Prefieres una vista plana? El clásico {link} ordena los mismos mundos y misiones en una sola pantalla.",
         flatViewLink: "mapa estelar 2D",
         disclaimer: "p/drop esperado = Σ (probabilidad de drop × valor realizable) en la tabla de recompensas de una misión. El valor realizable usa el precio de venta promedio de 48h de cada drop, ponderado por su volumen de comercio de 48h (liquidez) — así los drops sobrevalorados que nadie compra no inflan el valor de una misión. Las probabilidades de drop provienen de datos comunitarios; los precios y el volumen son de Warframe Market. Las recompensas no comerciables (Forma, recursos, créditos) cuentan como cero.",
@@ -162,7 +158,6 @@ export default {
     starChart3d: {
       mapAria: "Mapa de drops 3D interativo de Warframe. As setas percorrem os mundos e abrem suas missões; Escape limpa a seleção.",
       eyebrow: "Warframe · Mapa de drops 3D",
-      title: "Sistema de Origem",
       view2d: "◂ Vista de mapa 2D",
       guide: "Guia de Warframe",
       stats: {
@@ -173,7 +168,6 @@ export default {
       searchLabel: "Onde eu farmo…?",
       legend: {
         glow: "brilho = plat / drop",
-        voidZone: "zona do Vazio",
       },
       controls: {
         rotate: "girar",
@@ -192,7 +186,7 @@ export default {
         next: "Próximo mundo",
         select: "Selecione um mundo",
       },
-      loading: "Mapeando o Sistema de Origem…",
+      loading: "Carregando o mapa estelar…",
       empty: {
         title: "Os dados do mapa estelar ainda não foram carregados.",
         hint: "Execute a sincronização de drops para preencher o mapa e recarregue.",
@@ -218,7 +212,7 @@ export default {
       about: {
         eyebrow: "Sobre este mapa",
         title: "O mapa de drops de Warframe, em três dimensões",
-        body: "Cada mundo do Sistema de Origem — planetas, luas e zonas do Vazio — renderizado como um mapa estelar 3D interativo. Cada mundo brilha conforme o que sua melhor missão realmente paga: chances de drop das tabelas da comunidade, precificadas com as ordens de venda ao vivo do Warframe Market e descontadas pelo volume real de comércio de 48 horas, para que uma missão cheia de itens que ninguém compra não finja ser uma mina de ouro. Selecione um mundo para detalhar suas missões por rotação, recompensa, chance de drop e platina realizável — ou busque qualquer peça prime, relíquia ou item para iluminar exatamente onde ele cai.",
+        body: "Cada mundo do Sistema de Origem e do Sistema Tau — planetas, luas e zonas do Vazio — renderizado como um mapa estelar 3D interativo. Cada mundo brilha conforme o que sua melhor missão realmente paga: chances de drop das tabelas da comunidade, precificadas com as ordens de venda ao vivo do Warframe Market e descontadas pelo volume real de comércio de 48 horas, para que uma missão cheia de itens que ninguém compra não finja ser uma mina de ouro. Selecione um mundo para detalhar suas missões por rotação, recompensa, chance de drop e platina realizável — ou busque qualquer peça prime, relíquia ou item para iluminar exatamente onde ele cai.",
         flatView: "Prefere uma vista plana? O clássico {link} classifica os mesmos mundos e missões em uma única tela.",
         flatViewLink: "mapa estelar 2D",
         disclaimer: "p/drop esperado = Σ (chance de drop × valor realizável) na tabela de recompensas de uma missão. O valor realizável usa o preço de venda médio de 48h de cada drop, ponderado pelo seu volume de comércio de 48h (liquidez) — assim os drops supervalorizados que ninguém compra não inflam o valor de uma missão. As chances de drop vêm de dados da comunidade; os preços e o volume são do Warframe Market. Recompensas não comercializáveis (Forma, recursos, créditos) contam como zero.",
@@ -239,7 +233,6 @@ export default {
     starChart3d: {
       mapAria: "Interaktive 3D-Drop-Karte von Warframe. Die Pfeiltasten wechseln durch die Welten und öffnen ihre Missionen; Escape hebt die Auswahl auf.",
       eyebrow: "Warframe · 3D-Drop-Karte",
-      title: "Ursprungssystem",
       view2d: "◂ 2D-Kartenansicht",
       guide: "Warframe-Guide",
       stats: {
@@ -250,7 +243,6 @@ export default {
       searchLabel: "Wo farme ich…?",
       legend: {
         glow: "Leuchten = Platin / Drop",
-        voidZone: "Void-Zone",
       },
       controls: {
         rotate: "drehen",
@@ -269,7 +261,7 @@ export default {
         next: "Nächste Welt",
         select: "Wähle eine Welt",
       },
-      loading: "Das Ursprungssystem wird kartiert…",
+      loading: "Die Sternenkarte wird geladen…",
       empty: {
         title: "Die Sternenkarten-Daten sind noch nicht geladen.",
         hint: "Führe die Drop-Synchronisierung aus, um die Karte zu füllen, und lade dann neu.",
@@ -295,7 +287,7 @@ export default {
       about: {
         eyebrow: "Über diese Karte",
         title: "Die Warframe-Drop-Karte, in drei Dimensionen",
-        body: "Jede Welt des Ursprungssystems — Planeten, Monde und Void-Zonen — als interaktive 3D-Sternenkarte dargestellt. Jede Welt leuchtet danach, was ihre beste Mission tatsächlich einbringt: Drop-Chancen aus den Community-Drop-Tabellen, bewertet anhand der aktuellen Verkaufsangebote im Warframe Market und abgewertet nach dem realen Handelsvolumen der letzten 48 Stunden, damit eine Mission voller Gegenstände, die niemand kauft, nicht so tut, als wäre sie eine Goldgrube. Wähle eine Welt, um ihre Missionen nach Rotation, Belohnung, Drop-Chance und realisierbarem Platin aufzuschlüsseln — oder suche ein beliebiges Prime-Teil, eine Reliquie oder einen Gegenstand, um genau zu sehen, wo es fällt.",
+        body: "Jede Welt des Ursprungssystems und des Tau-Systems — Planeten, Monde und Void-Zonen — als interaktive 3D-Sternenkarte dargestellt. Jede Welt leuchtet danach, was ihre beste Mission tatsächlich einbringt: Drop-Chancen aus den Community-Drop-Tabellen, bewertet anhand der aktuellen Verkaufsangebote im Warframe Market und abgewertet nach dem realen Handelsvolumen der letzten 48 Stunden, damit eine Mission voller Gegenstände, die niemand kauft, nicht so tut, als wäre sie eine Goldgrube. Wähle eine Welt, um ihre Missionen nach Rotation, Belohnung, Drop-Chance und realisierbarem Platin aufzuschlüsseln — oder suche ein beliebiges Prime-Teil, eine Reliquie oder einen Gegenstand, um genau zu sehen, wo es fällt.",
         flatView: "Lieber eine flache Ansicht? Die klassische {link} ordnet dieselben Welten und Missionen auf einem einzigen Bildschirm.",
         flatViewLink: "2D-Sternenkarte",
         disclaimer: "Erwartetes p/drop = Σ (Drop-Chance × realisierbarer Wert) über die Belohnungstabelle einer Mission. Der realisierbare Wert nutzt den durchschnittlichen 48h-Verkaufspreis jedes Drops, gewichtet nach seinem 48h-Handelsvolumen (Liquidität) — so blähen überteuerte Drops, die niemand wirklich kauft, den Wert einer Mission nicht auf. Drop-Chancen stammen aus Community-Drop-Daten; Preise und Volumen kommen von Warframe Market. Nicht handelbare Belohnungen (Forma, Ressourcen, Credits) zählen als null.",
@@ -316,7 +308,6 @@ export default {
     starChart3d: {
       mapAria: "Carte des drops 3D interactive de Warframe. Les flèches parcourent les mondes et ouvrent leurs missions ; Échap efface la sélection.",
       eyebrow: "Warframe · Carte des drops 3D",
-      title: "Système Origine",
       view2d: "◂ Vue carte 2D",
       guide: "Guide Warframe",
       stats: {
@@ -327,7 +318,6 @@ export default {
       searchLabel: "Où farmer…?",
       legend: {
         glow: "lueur = platine / drop",
-        voidZone: "zone Void",
       },
       controls: {
         rotate: "pivoter",
@@ -346,7 +336,7 @@ export default {
         next: "Monde suivant",
         select: "Sélectionne un monde",
       },
-      loading: "Cartographie du Système Origine…",
+      loading: "Chargement de la carte stellaire…",
       empty: {
         title: "Les données de la carte stellaire ne sont pas encore chargées.",
         hint: "Lance la synchronisation des drops pour remplir la carte, puis recharge.",
@@ -372,7 +362,7 @@ export default {
       about: {
         eyebrow: "À propos de cette carte",
         title: "La carte des drops de Warframe, en trois dimensions",
-        body: "Chaque monde du Système Origine — planètes, lunes et zones Void — rendu sous forme de carte stellaire 3D interactive. Chaque monde brille selon ce que sa meilleure mission rapporte vraiment : chances de drop issues des tables de la communauté, évaluées face aux ordres de vente en direct du Warframe Market et minorées par le volume d'échange réel sur 48 heures, pour qu'une mission pleine d'objets que personne n'achète ne prétende pas être une mine d'or. Sélectionne un monde pour détailler ses missions par rotation, récompense, chance de drop et platine réalisable — ou recherche n'importe quelle pièce prime, relique ou objet pour révéler exactement où elle tombe.",
+        body: "Chaque monde du Système Origine et du Système Tau — planètes, lunes et zones Void — rendu sous forme de carte stellaire 3D interactive. Chaque monde brille selon ce que sa meilleure mission rapporte vraiment : chances de drop issues des tables de la communauté, évaluées face aux ordres de vente en direct du Warframe Market et minorées par le volume d'échange réel sur 48 heures, pour qu'une mission pleine d'objets que personne n'achète ne prétende pas être une mine d'or. Sélectionne un monde pour détailler ses missions par rotation, récompense, chance de drop et platine réalisable — ou recherche n'importe quelle pièce prime, relique ou objet pour révéler exactement où elle tombe.",
         flatView: "Tu préfères une vue plate ? Le classique {link} classe les mêmes mondes et missions sur un seul écran.",
         flatViewLink: "carte stellaire 2D",
         disclaimer: "p/drop attendu = Σ (chance de drop × valeur réalisable) sur la table de récompenses d'une mission. La valeur réalisable utilise le prix de vente moyen sur 48h de chaque drop, pondéré par son volume d'échange sur 48h (liquidité) — ainsi les drops surévalués que personne n'achète vraiment ne gonflent pas la valeur d'une mission. Les chances de drop proviennent des données de la communauté ; les prix et le volume viennent du Warframe Market. Les récompenses non échangeables (Forma, ressources, crédits) comptent pour zéro.",
@@ -393,7 +383,6 @@ export default {
     starChart3d: {
       mapAria: "Интерактивная 3D-карта дропа Warframe. Стрелки переключают миры и открывают их миссии; Escape сбрасывает выбор.",
       eyebrow: "Warframe · 3D-карта дропа",
-      title: "Изначальная система",
       view2d: "◂ Вид 2D-карты",
       guide: "Гайд по Warframe",
       stats: {
@@ -404,7 +393,6 @@ export default {
       searchLabel: "Где фармить…?",
       legend: {
         glow: "свечение = платина / дроп",
-        voidZone: "зона Void",
       },
       controls: {
         rotate: "вращать",
@@ -423,7 +411,7 @@ export default {
         next: "Следующий мир",
         select: "Выберите мир",
       },
-      loading: "Составление карты Изначальной системы…",
+      loading: "Загрузка звёздной карты…",
       empty: {
         title: "Данные звёздной карты ещё не загружены.",
         hint: "Запустите синхронизацию дропа, чтобы заполнить карту, затем перезагрузите.",
@@ -449,7 +437,7 @@ export default {
       about: {
         eyebrow: "Об этой карте",
         title: "Карта дропа Warframe в трёх измерениях",
-        body: "Каждый мир Изначальной системы — планеты, луны и зоны Void — отрисован как интерактивная 3D-звёздная карта. Каждый мир светится в зависимости от того, сколько на самом деле приносит его лучшая миссия: шансы дропа из общественных таблиц дропа, оценённые по актуальным ордерам продажи на Warframe Market и сниженные с учётом реального объёма торгов за 48 часов, чтобы миссия, полная предметов, которые никто не покупает, не притворялась золотой жилой. Выберите мир, чтобы разложить его миссии по ротации, наградам, шансу дропа и реализуемой платине — или найдите любую prime-деталь, реликвию или предмет, чтобы подсветить, где именно он выпадает.",
+        body: "Каждый мир Изначальной системы и системы Тау — планеты, луны и зоны Void — отрисован как интерактивная 3D-звёздная карта. Каждый мир светится в зависимости от того, сколько на самом деле приносит его лучшая миссия: шансы дропа из общественных таблиц дропа, оценённые по актуальным ордерам продажи на Warframe Market и сниженные с учётом реального объёма торгов за 48 часов, чтобы миссия, полная предметов, которые никто не покупает, не притворялась золотой жилой. Выберите мир, чтобы разложить его миссии по ротации, наградам, шансу дропа и реализуемой платине — или найдите любую prime-деталь, реликвию или предмет, чтобы подсветить, где именно он выпадает.",
         flatView: "Предпочитаете плоский вид? Классическая {link} упорядочивает те же миры и миссии на одном экране.",
         flatViewLink: "2D-звёздная карта",
         disclaimer: "Ожидаемый p/drop = Σ (шанс дропа × реализуемая ценность) по таблице наград миссии. Реализуемая ценность использует среднюю цену продажи каждого дропа за 48 часов, взвешенную по его объёму торгов за 48 часов (ликвидность) — так переоценённые дропы, которые никто на самом деле не покупает, не завышают ценность миссии. Шансы дропа берутся из общественных данных; цены и объём — с Warframe Market. Неторгуемые награды (Forma, ресурсы, кредиты) считаются нулём.",
@@ -470,7 +458,6 @@ export default {
     starChart3d: {
       mapAria: "Warframe 3D 인터랙티브 드롭 지도. 방향키로 월드를 이동하며 미션을 열고, Escape로 선택을 해제합니다.",
       eyebrow: "Warframe · 3D 드롭 지도",
-      title: "기원 성계",
       view2d: "◂ 2D 지도 보기",
       guide: "Warframe 가이드",
       stats: {
@@ -481,7 +468,6 @@ export default {
       searchLabel: "어디서 파밍하나요…?",
       legend: {
         glow: "광채 = 플래티넘 / 드롭",
-        voidZone: "Void 구역",
       },
       controls: {
         rotate: "회전",
@@ -500,7 +486,7 @@ export default {
         next: "다음 월드",
         select: "월드를 선택하세요",
       },
-      loading: "기원 성계를 그리는 중…",
+      loading: "성계도를 불러오는 중…",
       empty: {
         title: "성계도 데이터가 아직 로드되지 않았습니다.",
         hint: "드롭 동기화를 실행해 지도를 채운 뒤 새로고침하세요.",
@@ -526,7 +512,7 @@ export default {
       about: {
         eyebrow: "이 지도 소개",
         title: "3차원으로 보는 Warframe 드롭 지도",
-        body: "기원 성계의 모든 월드 — 행성, 위성, Void 구역 — 를 인터랙티브 3D 성계도로 렌더링했습니다. 각 월드는 최고의 미션이 실제로 얼마를 주는지에 따라 빛납니다: 커뮤니티 드롭 테이블의 드롭 확률을 Warframe Market의 실시간 판매 주문으로 가격을 매기고 실제 48시간 거래량으로 할인해, 아무도 사지 않는 아이템으로 가득한 미션이 금광인 척하지 못하게 합니다. 월드를 선택하면 로테이션, 보상, 드롭 확률, 실현 가능한 플래티넘별로 미션을 세분화할 수 있으며 — Prime 부품, 렐릭, 아이템을 검색하면 그것이 정확히 어디서 떨어지는지 밝혀집니다.",
+        body: "기원 성계와 타우 성계의 모든 월드 — 행성, 위성, Void 구역 — 를 인터랙티브 3D 성계도로 렌더링했습니다. 각 월드는 최고의 미션이 실제로 얼마를 주는지에 따라 빛납니다: 커뮤니티 드롭 테이블의 드롭 확률을 Warframe Market의 실시간 판매 주문으로 가격을 매기고 실제 48시간 거래량으로 할인해, 아무도 사지 않는 아이템으로 가득한 미션이 금광인 척하지 못하게 합니다. 월드를 선택하면 로테이션, 보상, 드롭 확률, 실현 가능한 플래티넘별로 미션을 세분화할 수 있으며 — Prime 부품, 렐릭, 아이템을 검색하면 그것이 정확히 어디서 떨어지는지 밝혀집니다.",
         flatView: "평면 보기를 선호하시나요? 클래식한 {link}는 같은 월드와 미션을 한 화면에 정리해 보여줍니다.",
         flatViewLink: "2D 성계도",
         disclaimer: "예상 p/drop = Σ (드롭 확률 × 실현 가능 가치), 미션의 보상 테이블 전체 기준. 실현 가능 가치는 각 드롭의 48시간 평균 판매 가격을 48시간 거래량(유동성)으로 가중해 사용합니다 — 그래서 아무도 실제로 사지 않는 고평가된 드롭이 미션의 가치를 부풀리지 않습니다. 드롭 확률은 커뮤니티 드롭 데이터에서 가져오며, 가격과 거래량은 Warframe Market에서 가져옵니다. 거래 불가 보상(Forma, 자원, 크레딧)은 0으로 계산됩니다.",
@@ -547,7 +533,6 @@ export default {
     starChart3d: {
       mapAria: "Warframeの3Dインタラクティブなドロップマップ。矢印キーでワールドを切り替えてミッションを開き、Escapeで選択を解除します。",
       eyebrow: "Warframe · 3Dドロップマップ",
-      title: "オリジンシステム",
       view2d: "◂ 2Dマップ表示",
       guide: "Warframeガイド",
       stats: {
@@ -558,7 +543,6 @@ export default {
       searchLabel: "どこで周回する…?",
       legend: {
         glow: "輝き = プラチナ / ドロップ",
-        voidZone: "Voidゾーン",
       },
       controls: {
         rotate: "回転",
@@ -577,7 +561,7 @@ export default {
         next: "次のワールド",
         select: "ワールドを選択",
       },
-      loading: "オリジンシステムを描画中…",
+      loading: "スターチャートを読み込み中…",
       empty: {
         title: "スターチャートのデータがまだ読み込まれていません。",
         hint: "ドロップ同期を実行してマップを生成し、再読み込みしてください。",
@@ -603,7 +587,7 @@ export default {
       about: {
         eyebrow: "このマップについて",
         title: "Warframeのドロップマップを3次元で",
-        body: "オリジンシステムのすべてのワールド — 惑星、衛星、Voidゾーン — をインタラクティブな3Dスターチャートとして描画。各ワールドは、その最高のミッションが実際にどれだけ稼げるかに応じて輝きます。コミュニティのドロップテーブルによるドロップ確率を、Warframe Market のリアルタイム売り注文で価格付けし、実際の48時間の取引量で割り引くため、誰も買わないアイテムだらけのミッションが金鉱のふりをすることはありません。ワールドを選択すると、そのミッションをローテーション、報酬、ドロップ確率、実現可能なプラチナごとに分解できます — または任意のPrimeパーツ、レリック、アイテムを検索して、それがどこでドロップするかを正確に照らし出します。",
+        body: "オリジンシステムとタウシステムのすべてのワールド — 惑星、衛星、Voidゾーン — をインタラクティブな3Dスターチャートとして描画。各ワールドは、その最高のミッションが実際にどれだけ稼げるかに応じて輝きます。コミュニティのドロップテーブルによるドロップ確率を、Warframe Market のリアルタイム売り注文で価格付けし、実際の48時間の取引量で割り引くため、誰も買わないアイテムだらけのミッションが金鉱のふりをすることはありません。ワールドを選択すると、そのミッションをローテーション、報酬、ドロップ確率、実現可能なプラチナごとに分解できます — または任意のPrimeパーツ、レリック、アイテムを検索して、それがどこでドロップするかを正確に照らし出します。",
         flatView: "平面表示がお好みですか？クラシックな {link} は同じワールドとミッションを1画面にまとめます。",
         flatViewLink: "2Dスターチャート",
         disclaimer: "期待 p/drop = Σ（ドロップ確率 × 実現可能価値）、ミッションの報酬テーブル全体。実現可能価値は各ドロップの48時間平均売却価格を、その48時間取引量（流動性）で加重して使用します — そのため、誰も実際には買わない過大評価されたドロップがミッションの価値を水増しすることはありません。ドロップ確率はコミュニティのドロップデータから、価格と取引量は Warframe Market から取得します。取引不可の報酬（Forma、リソース、クレジット）はゼロとして計算されます。",
@@ -624,7 +608,6 @@ export default {
     starChart3d: {
       mapAria: "Warframe 3D 交互式掉落地图。方向键切换世界并打开其任务，Escape 清除选择。",
       eyebrow: "Warframe · 3D 掉落地图",
-      title: "始源星系",
       view2d: "◂ 2D 地图视图",
       guide: "Warframe 指南",
       stats: {
@@ -635,7 +618,6 @@ export default {
       searchLabel: "去哪里刷…?",
       legend: {
         glow: "光晕 = 白金 / 掉落",
-        voidZone: "Void 区域",
       },
       controls: {
         rotate: "旋转",
@@ -654,7 +636,7 @@ export default {
         next: "下一个世界",
         select: "选择一个世界",
       },
-      loading: "正在绘制始源星系…",
+      loading: "正在加载星图…",
       empty: {
         title: "星图数据尚未加载。",
         hint: "运行掉落同步以填充地图，然后重新加载。",
@@ -680,7 +662,7 @@ export default {
       about: {
         eyebrow: "关于此地图",
         title: "Warframe 掉落地图，三维呈现",
-        body: "始源星系的每一个世界 —— 行星、卫星和 Void 区域 —— 都渲染为交互式 3D 星图。每个世界的光亮取决于其最佳任务实际能带来多少收益：来自社区掉落表的掉落几率，依据 Warframe Market 的实时出售订单定价，并按真实的 48 小时交易量折算，这样一个充满无人购买物品的任务就不会伪装成金矿。选择一个世界，即可按轮换、奖励、掉落几率和可变现白金拆解其任务 —— 或搜索任意 Prime 部件、遗物或物品，精确点亮它的掉落位置。",
+        body: "始源星系与 Tau 星系的每一个世界 —— 行星、卫星和 Void 区域 —— 都渲染为交互式 3D 星图。每个世界的光亮取决于其最佳任务实际能带来多少收益：来自社区掉落表的掉落几率，依据 Warframe Market 的实时出售订单定价，并按真实的 48 小时交易量折算，这样一个充满无人购买物品的任务就不会伪装成金矿。选择一个世界，即可按轮换、奖励、掉落几率和可变现白金拆解其任务 —— 或搜索任意 Prime 部件、遗物或物品，精确点亮它的掉落位置。",
         flatView: "更喜欢平面视图？经典的 {link} 将相同的世界和任务整理在一个屏幕上。",
         flatViewLink: "2D 星图",
         disclaimer: "预期 p/drop = Σ（掉落几率 × 可变现价值），涵盖任务的整个奖励表。可变现价值采用每个掉落的 48 小时平均出售价格，并按其 48 小时交易量（流动性）加权 —— 因此无人真正购买的高价掉落不会虚增任务价值。掉落几率来自社区掉落数据；价格和交易量来自 Warframe Market。不可交易的奖励（Forma、资源、现金）计为零。",
@@ -701,7 +683,6 @@ export default {
     starChart3d: {
       mapAria: "Warframe 3D 互動式掉落地圖。方向鍵切換世界並開啟其任務，Escape 清除選擇。",
       eyebrow: "Warframe · 3D 掉落地圖",
-      title: "始源星系",
       view2d: "◂ 2D 地圖檢視",
       guide: "Warframe 指南",
       stats: {
@@ -712,7 +693,6 @@ export default {
       searchLabel: "去哪裡刷…?",
       legend: {
         glow: "光暈 = 白金 / 掉落",
-        voidZone: "Void 區域",
       },
       controls: {
         rotate: "旋轉",
@@ -731,7 +711,7 @@ export default {
         next: "下一個世界",
         select: "選擇一個世界",
       },
-      loading: "正在繪製始源星系…",
+      loading: "正在載入星圖…",
       empty: {
         title: "星圖資料尚未載入。",
         hint: "執行掉落同步以填入地圖，然後重新載入。",
@@ -757,7 +737,7 @@ export default {
       about: {
         eyebrow: "關於此地圖",
         title: "Warframe 掉落地圖，三維呈現",
-        body: "始源星系的每一個世界 —— 行星、衛星和 Void 區域 —— 皆算繪為互動式 3D 星圖。每個世界的亮度取決於其最佳任務實際能帶來多少收益：來自社群掉落表的掉落機率，依據 Warframe Market 的即時出售訂單定價，並按真實的 48 小時交易量折算，這樣一個充滿無人購買物品的任務就不會偽裝成金礦。選擇一個世界，即可依輪換、獎勵、掉落機率與可變現白金拆解其任務 —— 或搜尋任意 Prime 部件、遺物或物品，精確點亮它的掉落位置。",
+        body: "始源星系與 Tau 星系的每一個世界 —— 行星、衛星和 Void 區域 —— 皆算繪為互動式 3D 星圖。每個世界的亮度取決於其最佳任務實際能帶來多少收益：來自社群掉落表的掉落機率，依據 Warframe Market 的即時出售訂單定價，並按真實的 48 小時交易量折算，這樣一個充滿無人購買物品的任務就不會偽裝成金礦。選擇一個世界，即可依輪換、獎勵、掉落機率與可變現白金拆解其任務 —— 或搜尋任意 Prime 部件、遺物或物品，精確點亮它的掉落位置。",
         flatView: "偏好平面檢視？經典的 {link} 將相同的世界與任務整理在一個畫面上。",
         flatViewLink: "2D 星圖",
         disclaimer: "預期 p/drop = Σ（掉落機率 × 可變現價值），涵蓋任務的整個獎勵表。可變現價值採用每個掉落的 48 小時平均出售價格，並按其 48 小時交易量（流動性）加權 —— 因此無人真正購買的高價掉落不會虛增任務價值。掉落機率來自社群掉落資料；價格與交易量來自 Warframe Market。不可交易的獎勵（Forma、資源、現金）計為零。",
@@ -778,7 +758,6 @@ export default {
     starChart3d: {
       mapAria: "Interaktywna mapa dropów 3D Warframe. Strzałki przełączają światy i otwierają ich misje; Escape czyści wybór.",
       eyebrow: "Warframe · Mapa dropów 3D",
-      title: "Układ Pochodzenia",
       view2d: "◂ Widok mapy 2D",
       guide: "Poradnik Warframe",
       stats: {
@@ -789,7 +768,6 @@ export default {
       searchLabel: "Gdzie farmić…?",
       legend: {
         glow: "poświata = platyna / drop",
-        voidZone: "strefa Void",
       },
       controls: {
         rotate: "obróć",
@@ -808,7 +786,7 @@ export default {
         next: "Następny świat",
         select: "Wybierz świat",
       },
-      loading: "Mapowanie Układu Pochodzenia…",
+      loading: "Wczytywanie mapy gwiezdnej…",
       empty: {
         title: "Dane mapy gwiezdnej nie są jeszcze wczytane.",
         hint: "Uruchom synchronizację dropów, aby wypełnić mapę, a następnie odśwież.",
@@ -834,7 +812,7 @@ export default {
       about: {
         eyebrow: "O tej mapie",
         title: "Mapa dropów Warframe w trzech wymiarach",
-        body: "Każdy świat Układu Pochodzenia — planety, księżyce i strefy Void — wyrenderowany jako interaktywna mapa gwiezdna 3D. Każdy świat świeci w zależności od tego, ile naprawdę daje jego najlepsza misja: szanse na drop z tabel dropów społeczności, wycenione według aktualnych ofert sprzedaży w Warframe Market i pomniejszone o rzeczywisty wolumen handlu z 48 godzin, aby misja pełna przedmiotów, których nikt nie kupuje, nie udawała żyły złota. Wybierz świat, aby rozbić jego misje według rotacji, nagrody, szansy na drop i możliwej do uzyskania platyny — albo wyszukaj dowolną część prime, relikwię lub przedmiot, aby podświetlić dokładnie to, gdzie wypada.",
+        body: "Każdy świat Układu Pochodzenia i Układu Tau — planety, księżyce i strefy Void — wyrenderowany jako interaktywna mapa gwiezdna 3D. Każdy świat świeci w zależności od tego, ile naprawdę daje jego najlepsza misja: szanse na drop z tabel dropów społeczności, wycenione według aktualnych ofert sprzedaży w Warframe Market i pomniejszone o rzeczywisty wolumen handlu z 48 godzin, aby misja pełna przedmiotów, których nikt nie kupuje, nie udawała żyły złota. Wybierz świat, aby rozbić jego misje według rotacji, nagrody, szansy na drop i możliwej do uzyskania platyny — albo wyszukaj dowolną część prime, relikwię lub przedmiot, aby podświetlić dokładnie to, gdzie wypada.",
         flatView: "Wolisz widok płaski? Klasyczna {link} porządkuje te same światy i misje na jednym ekranie.",
         flatViewLink: "mapa gwiezdna 2D",
         disclaimer: "Oczekiwane p/drop = Σ (szansa na drop × wartość możliwa do uzyskania) w tabeli nagród misji. Wartość możliwa do uzyskania korzysta ze średniej ceny sprzedaży każdego dropu z 48 godzin, ważonej jego wolumenem handlu z 48 godzin (płynność) — dzięki temu przewartościowane dropy, których nikt naprawdę nie kupuje, nie zawyżają wartości misji. Szanse na drop pochodzą z danych społeczności; ceny i wolumen pochodzą z Warframe Market. Nagrody niezbywalne (Forma, surowce, kredyty) liczą się jako zero.",
@@ -855,7 +833,6 @@ export default {
     starChart3d: {
       mapAria: "Mappa dei drop 3D interattiva di Warframe. Le frecce scorrono i mondi e aprono le loro missioni; Esc cancella la selezione.",
       eyebrow: "Warframe · Mappa dei drop 3D",
-      title: "Sistema Origine",
       view2d: "◂ Vista mappa 2D",
       guide: "Guida di Warframe",
       stats: {
@@ -866,7 +843,6 @@ export default {
       searchLabel: "Dove farmare…?",
       legend: {
         glow: "bagliore = platino / drop",
-        voidZone: "zona Void",
       },
       controls: {
         rotate: "ruota",
@@ -885,7 +861,7 @@ export default {
         next: "Mondo successivo",
         select: "Seleziona un mondo",
       },
-      loading: "Mappatura del Sistema Origine…",
+      loading: "Caricamento della mappa stellare…",
       empty: {
         title: "I dati della mappa stellare non sono ancora caricati.",
         hint: "Esegui la sincronizzazione dei drop per popolare la mappa, poi ricarica.",
@@ -911,7 +887,7 @@ export default {
       about: {
         eyebrow: "Informazioni su questa mappa",
         title: "La mappa dei drop di Warframe, in tre dimensioni",
-        body: "Ogni mondo del Sistema Origine — pianeti, lune e zone Void — reso come mappa stellare 3D interattiva. Ogni mondo brilla in base a quanto rende davvero la sua missione migliore: probabilità di drop dalle tabelle della community, valutate rispetto agli ordini di vendita in tempo reale del Warframe Market e scontate in base al volume di scambi reale di 48 ore, così una missione piena di oggetti che nessuno compra non finge di essere una miniera d'oro. Seleziona un mondo per scomporre le sue missioni per rotazione, ricompensa, probabilità di drop e platino ottenibile — oppure cerca qualsiasi parte prime, reliquia o oggetto per illuminare esattamente dove cade.",
+        body: "Ogni mondo del Sistema Origine e del Sistema Tau — pianeti, lune e zone Void — reso come mappa stellare 3D interattiva. Ogni mondo brilla in base a quanto rende davvero la sua missione migliore: probabilità di drop dalle tabelle della community, valutate rispetto agli ordini di vendita in tempo reale del Warframe Market e scontate in base al volume di scambi reale di 48 ore, così una missione piena di oggetti che nessuno compra non finge di essere una miniera d'oro. Seleziona un mondo per scomporre le sue missioni per rotazione, ricompensa, probabilità di drop e platino ottenibile — oppure cerca qualsiasi parte prime, reliquia o oggetto per illuminare esattamente dove cade.",
         flatView: "Preferisci una vista piatta? La classica {link} ordina gli stessi mondi e missioni su un unico schermo.",
         flatViewLink: "mappa stellare 2D",
         disclaimer: "p/drop previsto = Σ (probabilità di drop × valore ottenibile) sulla tabella delle ricompense di una missione. Il valore ottenibile usa il prezzo di vendita medio di 48h di ogni drop, ponderato per il suo volume di scambi di 48h (liquidità) — così i drop sopravvalutati che nessuno compra davvero non gonfiano il valore di una missione. Le probabilità di drop provengono dai dati della community; i prezzi e il volume sono di Warframe Market. Le ricompense non scambiabili (Forma, risorse, crediti) contano come zero.",
@@ -932,7 +908,6 @@ export default {
     starChart3d: {
       mapAria: "Інтерактивна 3D-карта дропу Warframe. Стрілки перемикають світи й відкривають їхні місії; Escape скасовує вибір.",
       eyebrow: "Warframe · 3D-карта дропу",
-      title: "Початкова система",
       view2d: "◂ Вигляд 2D-карти",
       guide: "Гайд по Warframe",
       stats: {
@@ -943,7 +918,6 @@ export default {
       searchLabel: "Де фармити…?",
       legend: {
         glow: "сяйво = платина / дроп",
-        voidZone: "зона Void",
       },
       controls: {
         rotate: "обертати",
@@ -962,7 +936,7 @@ export default {
         next: "Наступний світ",
         select: "Виберіть світ",
       },
-      loading: "Складання карти Початкової системи…",
+      loading: "Завантаження зоряної карти…",
       empty: {
         title: "Дані зоряної карти ще не завантажені.",
         hint: "Запустіть синхронізацію дропу, щоб заповнити карту, потім перезавантажте.",
@@ -988,7 +962,7 @@ export default {
       about: {
         eyebrow: "Про цю карту",
         title: "Карта дропу Warframe у трьох вимірах",
-        body: "Кожен світ Початкової системи — планети, місяці та зони Void — відтворено як інтерактивну 3D-зоряну карту. Кожен світ світиться залежно від того, скільки насправді приносить його найкраща місія: шанси дропу з громадських таблиць дропу, оцінені за актуальними ордерами продажу на Warframe Market і знижені з урахуванням реального обсягу торгів за 48 годин, щоб місія, повна предметів, яких ніхто не купує, не вдавала золоту жилу. Виберіть світ, щоб розкласти його місії за ротацією, нагородою, шансом дропу та реалізовною платиною — або знайдіть будь-яку prime-деталь, реліквію чи предмет, щоб підсвітити, де саме вона випадає.",
+        body: "Кожен світ Початкової системи та системи Тау — планети, місяці та зони Void — відтворено як інтерактивну 3D-зоряну карту. Кожен світ світиться залежно від того, скільки насправді приносить його найкраща місія: шанси дропу з громадських таблиць дропу, оцінені за актуальними ордерами продажу на Warframe Market і знижені з урахуванням реального обсягу торгів за 48 годин, щоб місія, повна предметів, яких ніхто не купує, не вдавала золоту жилу. Виберіть світ, щоб розкласти його місії за ротацією, нагородою, шансом дропу та реалізовною платиною — або знайдіть будь-яку prime-деталь, реліквію чи предмет, щоб підсвітити, де саме вона випадає.",
         flatView: "Віддаєте перевагу пласкому вигляду? Класична {link} упорядковує ті самі світи та місії на одному екрані.",
         flatViewLink: "2D-зоряна карта",
         disclaimer: "Очікуваний p/drop = Σ (шанс дропу × реалізовна вартість) за таблицею нагород місії. Реалізовна вартість використовує середню ціну продажу кожного дропу за 48 годин, зважену за його обсягом торгів за 48 годин (ліквідність) — тож переоцінені дропи, які ніхто насправді не купує, не завищують вартість місії. Шанси дропу беруться з громадських даних; ціни й обсяг — з Warframe Market. Необмінні нагороди (Forma, ресурси, кредити) рахуються як нуль.",

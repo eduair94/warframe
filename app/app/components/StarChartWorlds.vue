@@ -1,5 +1,5 @@
 <template>
-  <!-- The same worlds as the map, as buttons: on a phone a planet is 14 px wide and its name cannot be read. -->
+  <!-- The same worlds as the map, as buttons: on a phone a small moon is hard to hit. -->
   <div class="scw">
     <p class="scw__hint">{{ t('starChart.panel.idle') }}</p>
     <ul class="scw__list">
@@ -11,6 +11,7 @@
           :aria-pressed="w.planet === selected ? 'true' : 'false'"
           @click="emit('select', w.planet)"
         >
+          <img v-if="worldPicture(w.planet)" class="scw__pic" :src="worldPicture(w.planet)!" alt="" width="40" height="40" loading="lazy" decoding="async" />
           <span class="scw__name">{{ w.planet }}</span>
           <span class="scw__val">{{ format(w.value) }}<small>p</small></span>
         </button>
@@ -20,6 +21,8 @@
 </template>
 
 <script setup lang="ts">
+import { worldPicture } from '~/utils/starSystems'
+
 defineProps<{
   worlds: { planet: string; value: number }[]
   selected: string
@@ -32,9 +35,9 @@ const { t } = useI18n()
 <style scoped>
 .scw { padding: 14px; }
 .scw__hint { margin: 0 0 10px; color: var(--ink-soft, #b6bcd0); font-family: 'Rajdhani', sans-serif; font-size: 1rem; }
-.scw__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.scw__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
 .scw__btn {
-  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  display: flex; align-items: center; gap: 10px;
   width: 100%; height: 100%; min-height: 44px; padding: 6px 12px;
   border: 1px solid rgba(200, 168, 92, 0.2);
   background: rgba(16, 18, 34, 0.7);
@@ -43,7 +46,8 @@ const { t } = useI18n()
 }
 .scw__btn:hover { border-color: rgba(200, 168, 92, 0.55); }
 .scw__btn.is-on { border-color: var(--energy); background: rgba(53, 214, 208, 0.1); }
-.scw__name { overflow-wrap: anywhere; }
+.scw__pic { flex: none; width: 40px; height: 40px; object-fit: contain; }
+.scw__name { flex: 1; min-width: 0; overflow-wrap: break-word; }
 .scw__val { flex: none; color: var(--orokin-hi, #e7cf95); font-variant-numeric: tabular-nums; }
 .scw__val small { margin-inline-start: 1px; font-size: 0.75rem; }
 </style>

@@ -13,6 +13,8 @@
         :worlds="galaxyWorlds"
         :selected="selected"
         :highlighted="highlightedWorlds"
+        :system="system"
+        :covered="mapCovered"
         @select="onSceneSelect"
         @unsupported="unsupported = true; trackAction('webgl_unsupported')"
         @ready="onSceneReady"
@@ -23,11 +25,13 @@
         <div class="sc3-hud__corner sc3-hud__corner--tl" aria-hidden="true"></div>
         <div class="sc3-hud__corner sc3-hud__corner--br" aria-hidden="true"></div>
 
-        <header class="sc3-head">
+        <header class="sc3-head" :class="{ 'is-panel-open': panelOpen }">
           <div class="an-eyebrow">{{ t('starChart3d.eyebrow') }}</div>
-          <h1 class="sc3-title">{{ t('starChart3d.title') }}</h1>
+          <h1 class="sc3-title">{{ t(`starSystems.${system}`) }}</h1>
+          <StarSystemSwitch v-model="system" class="sc3-switch" :counts="loading ? null : systemCounts" />
+          <p v-if="system === 'tau'" class="sc3-tau-note">{{ t('starSystems.tauNote') }}</p>
           <div class="sc3-head__links">
-            <NuxtLink :to="localePath('/star-chart')" class="sc3-2d">{{ t('starChart3d.view2d') }}</NuxtLink>
+            <NuxtLink :to="localePath(system === 'tau' ? '/star-chart?system=tau' : '/star-chart')" class="sc3-2d">{{ t('starChart3d.view2d') }}</NuxtLink>
             <button class="sc3-guide-btn" @click="trackDialog('warframe_guide'); guideOpen = true">
               <v-icon size="15">mdi-shield-star-outline</v-icon>
               {{ t('starChart3d.guide') }}
@@ -84,12 +88,10 @@
         <div class="sc3-legend" aria-hidden="true">
           <span class="sc3-legend__bar"></span>
           <span>{{ t('starChart3d.legend.glow') }}</span>
-          <span class="sc3-legend__diamond">◆</span>
-          <span>{{ t('starChart3d.legend.voidZone') }}</span>
         </div>
 
         <!-- Helldivers-style control legend (wording follows the pointer type) -->
-        <div class="sc3-controls" aria-hidden="true">
+        <div v-if="!panelOpen" class="sc3-controls" aria-hidden="true">
           <span class="sc3-controls__item">
             <v-icon size="15">{{ coarsePointer ? 'mdi-gesture-swipe' : 'mdi-gesture-swipe-horizontal' }}</v-icon>
             <em>{{ coarsePointer ? t('starChart3d.controls.oneFinger') : t('starChart3d.controls.drag') }}</em> {{ t('starChart3d.controls.rotate') }}
@@ -125,6 +127,9 @@
                 :active="w.planet === selected"
                 @click="trackAction('planet_select', { planet: w.planet, method: 'dock' }); selectPlanet(w.planet)"
               >
+                <template #prepend>
+                  <img v-if="worldPicture(w.planet)" class="sc3-dock__pic" :src="worldPicture(w.planet)!" alt="" width="30" height="30" loading="lazy" />
+                </template>
                 <v-list-item-title class="sc3-dock__row">
                   <span>{{ w.planet }}</span>
                   <span class="sc3-dock__val">{{ fmtPlat(w.value) }}p</span>
@@ -330,7 +335,7 @@
 
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
-
+import { parseStarSystem, sortByOrbit, starSystemOf, worldPicture, type StarSystem } from '~/utils/starSystems'
 
 const { loading, planets, planetsByName, maxValue, stats, load, rewardMeta, sortedRewards } = useDropMap()
 const { rewardIsForma } = useFormaRelics()
@@ -342,6 +347,7 @@ const localePath = useLocalePath()
 const { t } = useI18n()
 const { trackAction, trackDialog, trackFilter, trackSelectItem } = useAnalytics()
 
+const system = ref<StarSystem>(parseStarSystem(route.query.system))
 const selected = ref('')
 const openNode = ref('')
 const findItem = ref<string | null>(null)
@@ -399,7 +405,7 @@ function onGuideLocate(payload: { item: string; planet?: string; node?: string }
   findItem.value = payload.item
   if (payload.planet && planetsByName.value[payload.planet]) {
     selectPlanet(payload.planet) // sets focusItem = findItem, opens the focus node
-    const p = planetsByName.value[payload.planet]
+    const p = planetsByName.value[payload.planet]!
     if (payload.node && p.nodes.some((n) => n.location === payload.node)) {
       openNode.value = payload.node
     }
@@ -409,29 +415,18 @@ function onGuideLocate(payload: { item: string; planet?: string; node?: string }
     })
   } else {
     selected.value = '' // relic: show the source list + map highlight
+    followFinds()
   }
 }
 
 const rankedPlanets = computed(() => planets.value.slice().sort((a, b) => b.value - a.value))
 
-// Spatial hop order for prev/next navigation: inner solar system outward
-// (moons right after their parent), then the void zones. Unknown new worlds
-// from the API land at the end instead of breaking the ring.
-const NAV_ORDER = [
-  'Mercury', 'Venus', 'Earth', 'Lua', 'Mars', 'Phobos', 'Deimos', 'Ceres',
-  'Jupiter', 'Europa', 'Saturn', 'Uranus', 'Neptune', 'Pluto', 'Eris',
-  'Sedna', 'Kuva Fortress',
-]
-const navWorlds = computed(() => {
-  const rank = new Map(NAV_ORDER.map((n, i) => [n, i]))
-  return planets.value
-    .slice()
-    .sort((a, b) => {
-      const ra = rank.has(a.planet) ? rank.get(a.planet)! : NAV_ORDER.length
-      const rb = rank.has(b.planet) ? rank.get(b.planet)! : NAV_ORDER.length
-      return ra - rb || a.planet.localeCompare(b.planet)
-    })
-})
+// Prev/next go through the system on show, from its star outwards.
+const navWorlds = computed(() =>
+  sortByOrbit(planets.value.map((p) => p.planet).filter((name) => starSystemOf(name) === system.value)).map(
+    (name) => planetsByName.value[name]!,
+  ),
+)
 
 function goWorld(dir: number) {
   const order = navWorlds.value.map((p) => p.planet)
@@ -524,6 +519,25 @@ const highlightedWorlds = computed<string[] | null>(() => {
   return null
 })
 
+// How many worlds each system has; with a search or the Forma filter on, how many of them have it.
+const systemCounts = computed(() => {
+  const n: Record<StarSystem, number> = { origin: 0, tau: 0 }
+  for (const name of highlightedWorlds.value ?? planets.value.map((p) => p.planet)) n[starSystemOf(name)]++
+  return n
+})
+/** Shows the other system when the one on show has nothing of what was found. */
+function followFinds() {
+  const other = system.value === 'tau' ? 'origin' : 'tau'
+  if (highlightedWorlds.value && !systemCounts.value[system.value] && systemCounts.value[other]) system.value = other
+}
+watch(system, (now) => {
+  if (selected.value && starSystemOf(selected.value) !== now) {
+    selected.value = ''
+    focusItem.value = ''
+  }
+  trackAction('star_system', { system: now })
+})
+
 /* ---------------- selection / panel ---------------- */
 
 const selectedData = computed(() => (selected.value ? planetsByName.value[selected.value] : null))
@@ -552,10 +566,29 @@ function onSceneSelect(name: string | null) {
   }
 }
 
+/** What the header, the panel and the controls cover of the map. */
+function mapCovered() {
+  const part = (name: string) => {
+    const el = mapEl.value?.querySelector<HTMLElement>(name)
+    return el?.offsetHeight ? el : null
+  }
+  const total = mapEl.value?.clientHeight ?? 0
+  const head = part('.sc3-head')
+  const panel = panelOpen.value ? part('.sc3-panel') : null // one that is closing is still in the page
+  const dock = part('.sc3-dock')
+  const top = head ? head.offsetTop + head.offsetHeight : 0
+  if (mobile.value) {
+    const lowest = part('.sc3-search') ?? dock ?? panel
+    return { top, right: 0, bottom: lowest ? total - lowest.offsetTop : 0, left: 0 }
+  }
+  return { top, right: panel ? panel.offsetWidth + 26 : 0, bottom: dock ? total - dock.offsetTop : 40, left: 0 }
+}
+
 // Selecting a world keeps an active item search alive: the map highlight
 // stays and the panel marks that item's rewards (focusItem). Without a
 // search it is a plain planet drilldown.
 function selectPlanet(name: string) {
+  system.value = starSystemOf(name)
   focusItem.value = findItem.value || ''
   selected.value = name
   openNode.value = ''
@@ -605,6 +638,7 @@ function onFind(name: string | null) {
     // fires on selection/clear, not per keystroke, so it is safe to report as-is
     trackSelectItem(name, { source: 'map_find' })
     selected.value = ''
+    followFinds()
   }
 }
 
@@ -626,7 +660,7 @@ function scrollPanelIntoView() {
   if (!mobile.value) return
   nextTick(() => {
     const el = mapEl.value
-    if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'end' })
+    if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'start' })
   })
 }
 
@@ -670,27 +704,31 @@ function applyQuery() {
   if (qi && itemIndexMap.value.has(qi)) {
     findItem.value = qi
     if (qp && planetsByName.value[qp]) selectPlanet(qp)
+    else followFinds()
   } else if (qp && planetsByName.value[qp]) {
     selectPlanet(qp)
   }
   queryReady = true
 }
 
-watch([selected, findItem, formaMode], () => {
+watch([selected, findItem, formaMode, system], () => {
   if (!queryReady) return
   // merge into the existing query so unrelated params (utm, locale…) survive
   const query: Record<string, any> = { ...route.query }
   delete query.planet
   delete query.item
   delete query.forma
+  delete query.system
   if (selected.value) query.planet = selected.value
   if (findItem.value) query.item = findItem.value
   if (formaMode.value) query.forma = '1'
+  if (system.value === 'tau') query.system = 'tau'
   const cur = route.query
   const same =
     (cur.planet || '') === (query.planet || '') &&
     (cur.item || '') === (query.item || '') &&
-    (cur.forma || '') === (query.forma || '')
+    (cur.forma || '') === (query.forma || '') &&
+    (cur.system || '') === (query.system || '')
   if (!same) router.replace({ query })
 })
 
@@ -840,6 +878,15 @@ onBeforeUnmount(() => {
   left: 26px;
   pointer-events: auto;
 }
+/* Behind the header the sky is dark, whatever the camera shows there. */
+.sc3-head::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -40px -120px -60px -60px;
+  background: radial-gradient(closest-side, rgba(5, 6, 13, 0.88) 45%, transparent);
+  pointer-events: none;
+}
 .sc3-title {
   font-family: 'Cinzel', serif;
   font-weight: 700;
@@ -848,6 +895,18 @@ onBeforeUnmount(() => {
   color: #f2ead6;
   margin: 2px 0 4px;
   text-shadow: 0 2px 18px rgba(3, 4, 10, 0.9);
+}
+.sc3-switch {
+  max-width: 400px;
+  margin: 8px 0 10px;
+}
+.sc3-tau-note {
+  max-width: 400px;
+  margin: 0 0 8px;
+  color: #cfd4e4;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 0.95rem;
+  text-shadow: 0 1px 8px rgba(3, 4, 10, 0.95);
 }
 .sc3-head__links {
   display: flex;
@@ -1024,16 +1083,12 @@ onBeforeUnmount(() => {
   background: linear-gradient(90deg, #5a6178, #9a8f6a, #c8a85c, #e7cf95);
   border-radius: 2px;
 }
-.sc3-legend__diamond {
-  color: #35d6d0;
-  margin-left: 10px;
-}
 
 /* Helldivers-style control legend */
 .sc3-controls {
   position: absolute;
-  right: 26px;
-  bottom: 16px;
+  left: 26px;
+  bottom: 44px;
   display: flex;
   align-items: center;
   gap: 12px;
@@ -1080,6 +1135,12 @@ onBeforeUnmount(() => {
   border: 1px solid rgba(200, 168, 92, 0.35);
   clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
 }
+.sc3-dock__pic {
+  width: 30px;
+  height: 30px;
+  margin-inline-end: 10px;
+  object-fit: contain;
+}
 .sc3-dock__arrow {
   background: none;
   border: none;
@@ -1100,6 +1161,7 @@ onBeforeUnmount(() => {
   border-right: 1px solid rgba(200, 168, 92, 0.25);
   cursor: pointer;
   min-width: 172px;
+  white-space: nowrap;
   padding: 7px 14px;
   font-family: 'Rajdhani', sans-serif;
   font-weight: 700;
@@ -1588,6 +1650,34 @@ onBeforeUnmount(() => {
   .sc3-head {
     top: 12px;
     left: 14px;
+    right: 14px;
+  }
+  .sc3-head .an-eyebrow {
+    display: none;
+  }
+  .sc3-head::before {
+    inset: -12px -14px -4px;
+    background: linear-gradient(rgba(5, 6, 13, 0.8) 70%, transparent);
+  }
+  .sc3-head__links {
+    gap: 8px;
+  }
+  .sc3-guide-btn,
+  .sc3-forma-btn {
+    padding: 4px 8px;
+    font-size: 0.75rem;
+    letter-spacing: 0.03em;
+  }
+  .sc3-head__links .v-icon {
+    display: none;
+  }
+  .sc3-2d {
+    font-size: 0.75rem;
+    letter-spacing: 0.02em;
+  }
+  /* what is left of the map belongs to the chosen world */
+  .sc3-head.is-panel-open {
+    display: none;
   }
   .sc3-stats {
     display: none;
@@ -1610,7 +1700,10 @@ onBeforeUnmount(() => {
     display: none;
   }
   .sc3-search {
-    bottom: 92px;
+    bottom: 96px;
+  }
+  .sc3-dock__name {
+    letter-spacing: 0.06em;
   }
   /* bottom sheet covers it — remove it from the tab order entirely */
   .sc3-search.is-panel-open {

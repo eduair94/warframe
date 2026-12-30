@@ -2,13 +2,13 @@
   <div class="sc">
     <header class="sc-hero">
       <div class="sc-hero__text">
-        <div class="an-eyebrow">{{ t('starChart.eyebrow') }}</div>
+        <div class="an-eyebrow">Warframe · {{ t(`starSystems.${system}`) }}</div>
         <i18n-t keypath="starChart.hero.title" tag="h1" class="sc-title">
           <template #plat><span class="sc-accent">{{ t('starChart.hero.titlePlat') }}</span></template>
         </i18n-t>
         <p class="sc-lede">{{ t('starChart.hero.lede') }}</p>
         <div class="sc-hero__btns">
-          <NuxtLink :to="localePath('/star-chart-3d')" class="sc-3d-btn">
+          <NuxtLink :to="localePath(system === 'tau' ? '/star-chart-3d?system=tau' : '/star-chart-3d')" class="sc-3d-btn">
             <v-icon size="18">mdi-rotate-orbit</v-icon>
             {{ t('starChart.hero.button3d') }}
             <span class="sc-3d-btn__arrow">→</span>
@@ -66,8 +66,10 @@
     <div v-else class="sc-main">
       <!-- ===== The chart ===== -->
       <section class="sc-chart" :aria-label="t('starChart.a11y.chart')">
+        <StarSystemSwitch v-model="system" :counts="systemCounts" />
+        <p v-if="system === 'tau'" class="sc-tau-note">{{ t('starSystems.tauNote') }}</p>
         <svg
-          :viewBox="viewBox"
+          :viewBox="`0 0 ${map.width} ${map.height}`"
           class="sc-svg"
           role="group"
           aria-roledescription="star chart"
@@ -75,58 +77,64 @@
         >
           <defs>
             <radialGradient id="sunGrad" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stop-color="#fff4d6" />
-              <stop offset="45%" stop-color="#e7cf95" />
-              <stop offset="100%" stop-color="#c8853d" stop-opacity="0" />
+              <stop offset="0%" stop-color="#fff8e6" />
+              <stop offset="28%" stop-color="#ffe0a0" />
+              <stop offset="55%" stop-color="#e79a45" stop-opacity="0.42" />
+              <stop offset="100%" stop-color="#c8653d" stop-opacity="0" />
+            </radialGradient>
+            <radialGradient id="tauGrad" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#ffffff" />
+              <stop offset="26%" stop-color="#d9f3ff" />
+              <stop offset="55%" stop-color="#5fc4f0" stop-opacity="0.45" />
+              <stop offset="100%" stop-color="#2a8fc8" stop-opacity="0" />
             </radialGradient>
             <radialGradient id="glowGrad" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.9" />
-              <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+              <stop offset="45%" stop-color="#ffdf9a" stop-opacity="0.95" />
+              <stop offset="72%" stop-color="#e7b95c" stop-opacity="0.4" />
+              <stop offset="100%" stop-color="#e7b95c" stop-opacity="0" />
             </radialGradient>
           </defs>
 
-          <!-- starfield -->
-          <g class="sc-stars" aria-hidden="true">
-            <circle v-for="(s, i) in starfield" :key="'s' + i" :cx="s.x" :cy="s.y" :r="s.r" :opacity="s.o" fill="#cfd6ea" />
-          </g>
-
-          <!-- solar rails (junction connections) -->
-          <g class="sc-rails" aria-hidden="true">
-            <line
-              v-for="(e, i) in scene.edges"
-              :key="'e' + i"
-              :x1="e.x1" :y1="e.y1" :x2="e.x2" :y2="e.y2"
-              class="sc-rail"
-              :class="{ 'sc-rail--special': e.special }"
-            />
-          </g>
-
-          <!-- the Sun -->
           <g aria-hidden="true">
-            <circle :cx="scene.sun.x" :cy="scene.sun.y" r="44" fill="url(#sunGrad)" class="sc-sun-halo" />
-            <circle :cx="scene.sun.x" :cy="scene.sun.y" r="12" fill="#ffe9b0" />
+            <image :href="`/img/worlds/cloud-${system}.webp`" v-bind="cloudBox" class="sc-cloud" preserveAspectRatio="none" />
+            <g class="sc-stars">
+              <circle v-for="(s, i) in starfield" :key="'s' + i" :cx="s.x * map.width" :cy="s.y * map.height" :r="s.r" :opacity="s.o" fill="#cfd6ea" />
+            </g>
+            <ellipse v-for="(o, i) in map.orbits" :key="'o' + i" v-bind="o" class="sc-orbit" />
+            <!-- solar rails (junction connections) -->
+            <line v-for="(e, i) in map.rails" :key="'e' + i" v-bind="e" class="sc-rail" />
+            <!-- the Sun, or the two stars of Tau -->
+            <template v-if="system === 'tau'">
+              <circle :cx="map.star.x" :cy="map.star.y" :r="map.star.r" fill="url(#tauGrad)" class="sc-sun-halo" />
+              <circle :cx="map.star.x + map.star.r * 1.15" :cy="map.star.y - map.star.r * 0.3" :r="map.star.r * 0.42" fill="url(#tauGrad)" />
+            </template>
+            <circle v-else :cx="map.star.x" :cy="map.star.y" :r="map.star.r * 1.7" fill="url(#sunGrad)" class="sc-sun-halo" />
           </g>
 
           <!-- planets -->
           <g
-            v-for="p in scene.nodes"
-            :key="p.planet"
+            v-for="p in scene"
+            :key="p.name"
             class="sc-planet"
-            :class="{ 'is-selected': p.planet === selected, 'is-forma-hot': formaMode && isFormaPlanet(p.planet), 'is-forma-cold': formaMode && !isFormaPlanet(p.planet) }"
+            :class="{ 'is-selected': p.name === selected, 'is-forma-hot': formaMode && isFormaPlanet(p.name), 'is-forma-cold': formaMode && !isFormaPlanet(p.name) }"
             role="button"
             tabindex="0"
-            :aria-label="t('starChart.a11y.planet', { planet: p.planet, value: fmtPlat(p.value), count: p.nodeCount })"
-            :aria-pressed="p.planet === selected ? 'true' : 'false'"
-            @click="trackPlanetSelect(p.planet, 'tile'); selectPlanet(p.planet)"
-            @focus="onPlanetFocus(p.planet)"
-            @keydown.enter.prevent="selectPlanet(p.planet)"
-            @keydown.space.prevent="selectPlanet(p.planet)"
+            :aria-label="t('starChart.a11y.planet', { planet: p.name, value: fmtPlat(p.value), count: p.nodeCount })"
+            :aria-pressed="p.name === selected ? 'true' : 'false'"
+            @click="trackPlanetSelect(p.name, 'tile'); selectPlanet(p.name)"
+            @focus="onPlanetFocus(p.name)"
+            @keydown.enter.prevent="selectPlanet(p.name)"
+            @keydown.space.prevent="selectPlanet(p.name)"
           >
-            <circle :cx="p.x" :cy="p.y" :r="p.glowR" :fill="p.type === 'special' ? '#35d6d0' : '#e7cf95'" :opacity="p.glowO" class="sc-planet__glow" />
-            <circle :cx="p.x" :cy="p.y" r="17" fill="transparent" />
-            <circle v-if="p.planet === selected" :cx="p.x" :cy="p.y" :r="p.r + 7" class="sc-planet__ring" />
-            <circle :cx="p.x" :cy="p.y" :r="p.r" :fill="p.color" class="sc-planet__disc" :stroke="p.type === 'special' ? '#7ff0eb' : '#f4e2b4'" />
-            <text :x="p.x" :y="p.y + p.r + 15" class="sc-planet__label" text-anchor="middle">{{ p.planet }}</text>
+            <circle :cx="p.x" :cy="p.y" :r="p.r * 1.22 + p.t * 22" fill="url(#glowGrad)" :opacity="0.08 + p.t * 0.92" class="sc-planet__glow" />
+            <circle :cx="p.x" :cy="p.y" :r="Math.max(p.r + 6, 30)" fill="transparent" />
+            <image v-if="p.picture" :href="p.picture" :x="p.x - p.half" :y="p.y - p.half" :width="p.half * 2" :height="p.half * 2" class="sc-planet__pic" />
+            <path v-else :d="`M${p.x} ${p.y - p.r}L${p.x + p.r} ${p.y}L${p.x} ${p.y + p.r}L${p.x - p.r} ${p.y}Z`" class="sc-planet__zone" />
+            <circle :cx="p.x" :cy="p.y" :r="p.r + 6" class="sc-planet__ring" />
+            <text :x="p.x" :y="p.y + p.r + 4" class="sc-planet__label" :font-size="map.font" text-anchor="middle">
+              <tspan v-for="(line, i) in p.lines" :key="i" :x="p.x" dy="1em">{{ line }}</tspan>
+              <tspan v-if="!narrow" :x="p.x" dy="1.05em" class="sc-planet__plat">{{ fmtPlat(p.value) }}p</tspan>
+            </text>
           </g>
         </svg>
 
@@ -134,7 +142,7 @@
           <span class="sc-legend__lbl">{{ t('starChart.legend.sparse') }}</span>
           <span class="sc-legend__bar"></span>
           <span class="sc-legend__lbl">{{ t('starChart.legend.rich') }}</span>
-          <span class="sc-legend__hint">{{ t('starChart.legend.hint') }}</span>
+          <span class="sc-legend__hint">{{ system === 'tau' ? t('starChart3d.legend.glow') : t('starChart.legend.hint') }}</span>
         </div>
         <StarChartWorlds class="sc-worlds--phone" :worlds="worlds" :selected="selected" :format="fmtPlat" @select="pickWorld" />
       </section>
@@ -263,46 +271,12 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, onMounted, nextTick } from 'vue'
+import { ref, computed, onMounted, nextTick, watch } from 'vue'
 import { useDisplay } from 'vuetify'
+import type { DropReward } from '~/composables/useDropMap'
+import { flatStarMap, parseStarSystem, starSystemOf, worldPicture, type StarSystem } from '~/utils/starSystems'
 
-// --- Faithful Star Chart topology (real Solar Rail junction progression) ---
-// The main chain is the order the game unlocks worlds through Junctions.
-const CHAIN = [
-  'Earth', 'Mercury', 'Venus', 'Mars', 'Phobos', 'Ceres', 'Jupiter',
-  'Europa', 'Saturn', 'Uranus', 'Neptune', 'Pluto', 'Sedna', 'Eris',
-]
-// Off-chain worlds reachable directly from a parent (no junction).
-const SATELLITES: Record<string, string> = {
-  Lua: 'Earth',
-  Deimos: 'Mars',
-  'Kuva Fortress': 'Sedna',
-}
-// Consecutive junctions + the direct offshoots — drawn as Solar Rails.
-const CHAIN_EDGES: [string, string][] = CHAIN.slice(1).map((p, i) => [CHAIN[i]!, p])
-const SPECIAL_EDGES: [string, string][] = Object.entries(SATELLITES).map(([s, p]) => [p, s])
-
-// spiral geometry
-const VB = { w: 960, h: 840 }
-const CX = 470
-const CY = 402
-const A0 = -108 // start angle (deg)
-const STEP = 24.5 // deg per chain step
-const R0 = 122
-const RSTEP = 19
-
-// Liquidity half-weight: a drop's realizable value counts at 50% when its 48h
-// volume equals VOL_K, approaching full value as volume grows and ~0 for unsold
-// (overpriced, zero-volume) drops — so illiquid asks can't inflate a mission.
-const VOL_K = 10
-
-function toRad(deg: number) {
-  return (deg * Math.PI) / 180
-}
-function polar(r: number, deg: number) {
-  return { x: CX + r * Math.cos(toRad(deg)), y: CY + r * Math.sin(toRad(deg)) }
-}
-// Deterministic pseudo-stars (no Math.random so SSR/CSR match)
+// Deterministic pseudo-stars (no Math.random so SSR/CSR match), in parts of the map.
 function makeStars(n: number) {
   const out = []
   let seed = 7
@@ -311,7 +285,7 @@ function makeStars(n: number) {
     return seed / 0x7fffffff
   }
   for (let i = 0; i < n; i++) {
-    out.push({ x: rnd() * VB.w, y: rnd() * VB.h, r: 0.4 + rnd() * 1.1, o: 0.15 + rnd() * 0.5 })
+    out.push({ x: rnd(), y: rnd(), r: 0.4 + rnd() * 1.1, o: 0.15 + rnd() * 0.5 })
   }
   return out
 }
@@ -320,24 +294,16 @@ function makeStars(n: number) {
 const PLACEHOLDER_IMG =
   "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Crect width='40' height='40' fill='%232a2a3d'/%3E%3Cpath d='M20 9 L29 20 L20 31 L11 20 Z' fill='none' stroke='%23c8a85c' stroke-width='2' opacity='0.7'/%3E%3C/svg%3E"
 
-// A single mission reward row (relic/item drop joined with market price).
-interface ScReward {
-  itemName: string
-  thumb?: string
-  chance: number
-  price: number
-  rarity: string
-  tradeable?: boolean
-}
-
 const { t } = useI18n()
 const { localItemName, localName } = useLocalizedName()
 const items = useItemsStore()
 const { itemThumb } = useItemThumb()
 // One column up to 900 px, like the styles below.
 const { mobile } = useDisplay({ mobileBreakpoint: 901 })
+// The upright map, with bigger names.
+const { mobile: narrow } = useDisplay({ mobileBreakpoint: 700 })
+const { loading, planets, planetsByName, maxValue, richest, stats, load, rewardMeta, sortedRewards } = useDropMap()
 const localePath = useLocalePath()
-const base = useApiBase()
 const route = useRoute()
 const router = useRouter()
 const { rewardIsForma } = useFormaRelics()
@@ -351,8 +317,7 @@ function trackPlanetSelect(planet: string, method: string) {
   trackAction('planet_select', { planet, method })
 }
 
-const loading = ref(true)
-const planets = ref<any[]>([])
+const system = ref<StarSystem>(parseStarSystem(route.query.system))
 const selected = ref('')
 const openNode = ref('')
 const dropsDialog = ref(false)
@@ -367,67 +332,12 @@ const panel = ref<HTMLElement | null>(null)
 const allItems = computed(() => items.allItems)
 const itemIndex = computed(() => buildItemIndex(allItems.value as any[]))
 
-// Re-scores every mission's plat/drop using each reward's 48h average sell price
-// weighted by its 48h volume (liquidity), instead of the raw lowest ask the API
-// sends. Overpriced zero-volume drops fall out of the ranking (glow + stats too).
-const weightedPlanets = computed<any[]>(() =>
-  planets.value.map((p) => {
-    const nodes = (p.nodes || []).map((n: any) => {
-      const rotations = (n.rotations || []).map((rot: any) => {
-        const value = (rot.rewards || []).reduce(
-          (sum: number, rw: any) => sum + (Number(rw.chance) / 100) * effectivePlat(rw),
-          0,
-        )
-        return { ...rot, value }
-      })
-      const nodeValue = rotations.reduce((mx: number, r: any) => Math.max(mx, r.value), 0)
-      return { ...n, rotations, value: nodeValue }
-    })
-    nodes.sort((a: any, b: any) => b.value - a.value)
-    const best = nodes[0] || null
-    return {
-      ...p,
-      nodes,
-      nodeCount: nodes.length,
-      value: best ? best.value : 0,
-      bestNode: best ? { location: best.location, gameMode: best.gameMode, value: best.value } : null,
-    }
-  }),
-)
-
-const planetsByName = computed<Record<string, any>>(() => {
-  const map: Record<string, any> = {}
-  for (const p of weightedPlanets.value) map[p.planet] = p
-  return map
-})
-const maxValue = computed(() =>
-  weightedPlanets.value.reduce((m, p) => Math.max(m, p.value || 0), 0) || 1,
-)
-const richest = computed(
-  () => weightedPlanets.value.slice().sort((a, b) => b.value - a.value)[0] || null,
-)
-const stats = computed(() => {
-  let topNode: any = null
-  let nodes = 0
-  for (const p of weightedPlanets.value) {
-    nodes += p.nodeCount
-    if (p.bestNode && (!topNode || p.bestNode.value > topNode.value)) {
-      topNode = { ...p.bestNode, planet: p.planet }
-    }
-  }
-  return {
-    planets: weightedPlanets.value.length,
-    nodes,
-    topValue: richest.value ? richest.value.value : 0,
-    topNode,
-  }
-})
 // --- Forma preset -------------------------------------------------------
 // Worlds whose nodes drop a currently-dropping Forma relic. Drives the dim /
 // highlight of the star map when Forma mode is on.
 const formaPlanetSet = computed<Set<string>>(() => {
   const s = new Set<string>()
-  for (const p of weightedPlanets.value) {
+  for (const p of planets.value) {
     if ((p.nodes || []).some((n: any) => nodeHasForma(n))) s.add(p.planet)
   }
   return s
@@ -462,93 +372,35 @@ const itemChoices = computed<{ title: string; value: string }[]>(() =>
     .filter((i) => i && i.item_name)
     .map((i) => ({ title: localItemName(i), value: i.item_name })),
 )
-const chartPlanetNames = computed(() => new Set(weightedPlanets.value.map((p) => p.planet)))
+const chartPlanetNames = computed(() => new Set(planets.value.map((p) => p.planet)))
 
-// Builds every planet's position, size and glow, plus the rail edges.
-const scene = computed(() => {
-  const chainPolar: Record<string, { r: number; deg: number }> = {}
-  CHAIN.forEach((name, i) => {
-    chainPolar[name] = { r: R0 + i * RSTEP, deg: A0 + i * STEP }
-  })
-  const maxR = R0 + (CHAIN.length - 1) * RSTEP
-
-  const posOf = (name: string, specialIndex: number, specialCount: number) => {
-    if (chainPolar[name]) return polar(chainPolar[name].r, chainPolar[name].deg)
-    if (SATELLITES[name] && chainPolar[SATELLITES[name]]) {
-      const pp = chainPolar[SATELLITES[name]]!
-      return polar(pp.r + 30, pp.deg + 9)
-    }
-    // unknown / special zones (Void, Zariman, …) on an outer arc
-    const deg = 250 + (specialCount > 1 ? (specialIndex / (specialCount - 1)) * 80 : 40)
-    return polar(maxR + 40, deg)
-  }
-
-  const specials = weightedPlanets.value.filter((p) => !chainPolar[p.planet] && !SATELLITES[p.planet])
-  const nodes = weightedPlanets.value.map((p) => {
-    const type = chainPolar[p.planet]
-      ? 'planet'
-      : SATELLITES[p.planet]
-      ? 'satellite'
-      : 'special'
-    const pos = posOf(p.planet, specials.indexOf(p), specials.length)
-    const t = Math.min(1, (p.value || 0) / maxValue.value)
-    const baseR = type === 'satellite' ? 6.5 : 8.5
-    return {
-      planet: p.planet,
-      value: p.value,
-      nodeCount: p.nodeCount,
-      type,
-      x: pos.x,
-      y: pos.y,
-      r: baseR + t * (type === 'satellite' ? 4 : 6),
-      glowR: baseR + 4 + t * 12,
-      glowO: 0.1 + 0.34 * t,
-      color: discColor(t, type),
-    }
-  })
-
-  const byName: Record<string, any> = {}
-  nodes.forEach((n) => (byName[n.planet] = n))
-  const edges = [
-    ...CHAIN_EDGES.map((e) => ({ e, special: false })),
-    ...SPECIAL_EDGES.map((e) => ({ e, special: true })),
-  ]
-    .filter(({ e }) => byName[e[0]] && byName[e[1]])
-    .map(({ e, special }) => ({
-      x1: byName[e[0]]!.x, y1: byName[e[0]]!.y,
-      x2: byName[e[1]]!.x, y2: byName[e[1]]!.y,
-      special,
-    }))
-
-  return { sun: { x: CX, y: CY }, nodes, edges }
+const map = computed(() => flatStarMap(system.value, planets.value.map((p) => p.planet), narrow.value))
+// Every world of the system on show: where it goes, and how bright its best mission makes it.
+const scene = computed(() =>
+  map.value.worlds.map((w) => {
+    const p = planetsByName.value[w.name]!
+    return { ...w, value: p.value, nodeCount: p.nodeCount, t: Math.min(1, p.value / maxValue.value), picture: worldPicture(w.name) }
+  }),
+)
+const cloudBox = computed(() => {
+  const { star, width, height } = map.value
+  const half = system.value === 'tau' ? Math.max(width, height) * 0.62 : 0
+  return half
+    ? { x: star.x - half, y: star.y - half, width: half * 2, height: half * 2 }
+    : { x: -width * 0.12, y: star.y - height * 0.56, width: width * 1.24, height: height * 1.12 }
 })
-
-// Fit the SVG viewport to every planet's disc, glow AND label. The special
-// worlds (Void/Zariman/Sanctuary/Veil Proxima…) sit on an outer arc that
-// pushed some discs above y=0, so a fixed `0 0 960 840` box sliced their
-// tops off. Expand the box to whatever the scene actually spans, never
-// smaller than the base frame, with padding so nothing touches an edge.
-const viewBox = computed<string>(() => {
-  const nodes = scene.value.nodes
-  let minX = 0
-  let minY = 0
-  let maxX = VB.w
-  let maxY = VB.h
-  for (const n of nodes) {
-    // label sits below the disc, centred; ~6.6px per char at 11px Rajdhani
-    const halfLabel = ((n.planet || '').length * 6.6) / 2 + 4
-    const reach = Math.max(n.glowR, n.r + 4)
-    minX = Math.min(minX, n.x - reach, n.x - halfLabel)
-    maxX = Math.max(maxX, n.x + reach, n.x + halfLabel)
-    minY = Math.min(minY, n.y - reach)
-    maxY = Math.max(maxY, n.y + n.r + 15 + 13) // label baseline + height
-  }
-  const pad = 14
-  minX -= pad
-  minY -= pad
-  maxX += pad
-  maxY += pad
-  return `${minX} ${minY} ${maxX - minX} ${maxY - minY}`
+const systemCounts = computed(() => {
+  const n: Record<StarSystem, number> = { origin: 0, tau: 0 }
+  for (const p of planets.value) if (!formaMode.value || isFormaPlanet(p.planet)) n[starSystemOf(p.planet)]++
+  return n
+})
+watch(system, (now) => {
+  if (selected.value && starSystemOf(selected.value) !== now) selected.value = ''
+  trackAction('star_system', { system: now })
+  const query: Record<string, any> = { ...route.query }
+  if (now === 'tau') query.system = 'tau'
+  else delete query.system
+  router.replace({ query })
 })
 
 onMounted(() => {
@@ -558,21 +410,18 @@ onMounted(() => {
   finishLoading()
 })
 
-async function load() {
-  loading.value = true
-  try {
-    const res: any = await $fetch(`${base}/drops/map`)
-    planets.value = (res && res.planets) || []
-  } catch (e) {
-    planets.value = []
-  } finally {
-    loading.value = false
-  }
-}
 // The worlds as a list, best first; with the Forma filter on, only the ones that have Forma.
 const worlds = computed(() =>
-  scene.value.nodes.filter((n: any) => !formaMode.value || isFormaPlanet(n.planet)).sort((a: any, b: any) => b.value - a.value)
+  scene.value
+    .filter((w) => !formaMode.value || isFormaPlanet(w.name))
+    .map((w) => ({ planet: w.name, value: w.value }))
+    .sort((a, b) => b.value - a.value),
 )
+// Tau has two worlds: beside its map there is room to open the best one at once.
+watch([system, () => planets.value.length], () => {
+  const best = worlds.value[0]
+  if (system.value === 'tau' && best && !selected.value && !mobile.value) selectPlanet(best.planet)
+}, { flush: 'post' })
 function pickWorld(name: string) {
   trackPlanetSelect(name, 'list')
   selectPlanet(name)
@@ -580,11 +429,12 @@ function pickWorld(name: string) {
   if (!mobile.value) nextTick(() => panel.value?.querySelector<HTMLElement>('.sc-panel__title')?.focus({ preventScroll: true }))
 }
 function selectPlanet(name: string) {
+  system.value = starSystemOf(name)
   selected.value = name
   openNode.value = ''
   focusItem.value = ''
   const first = planetsByName.value[name]
-  if (first && first.nodes && first.nodes.length) openNode.value = first.nodes[0].location
+  if (first && first.nodes && first.nodes.length) openNode.value = first.nodes[0]!.location
   if (mobile.value) {
     nextTick(() => {
       const el = panel.value
@@ -600,7 +450,7 @@ function onGuideLocate(payload: { item: string; planet?: string; node?: string }
   if (payload.planet && planetsByName.value[payload.planet]) {
     selectPlanet(payload.planet)
     focusItem.value = payload.item || ''
-    const p = planetsByName.value[payload.planet]
+    const p = planetsByName.value[payload.planet]!
     const target =
       (payload.node && p.nodes.find((n: any) => n.location === payload.node)) ||
       p.nodes.find((n: any) =>
@@ -624,12 +474,12 @@ function onPlanetFocus(name: string) {
 function onSvgKey(e: KeyboardEvent) {
   const keys = ['ArrowRight', 'ArrowDown', 'ArrowLeft', 'ArrowUp']
   if (!keys.includes(e.key)) return
-  const order = scene.value.nodes.map((n: any) => n.planet)
+  const order = scene.value.map((w) => w.name)
   if (!order.length) return
   e.preventDefault()
   const cur = order.indexOf(selected.value)
   const dir = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : -1
-  const next = order[(cur + dir + order.length) % order.length] || order[0]
+  const next = order[(cur + dir + order.length) % order.length]!
   selectPlanet(next)
 }
 function toggleNode(location: string) {
@@ -637,45 +487,10 @@ function toggleNode(location: string) {
   // only the expand is a read of the reward table; the collapse is noise
   if (openNode.value) trackAction('node_expand', { node: location })
 }
-function sortedRewards(rewards: ScReward[]): ScReward[] {
-  // Items with real 48h volume (actually selling) always rank above zero-volume
-  // / untraded "trash" nobody buys, then by liquidity-weighted expected value
-  // (same basis as the mission's plat/drop).
-  const hasVol = (rw: ScReward) => (rewardMeta(rw).vol || 0) > 0 ? 1 : 0
-  return rewards.slice().sort((a, b) => {
-    const dv = hasVol(b) - hasVol(a)
-    if (dv) return dv
-    return (
-      (b.chance / 100) * effectivePlat(b) - (a.chance / 100) * effectivePlat(a) ||
-      b.chance - a.chance
-    )
-  })
-}
-// Liquidity- and average-weighted realizable plat for one reward: the 48h
-// average sell price (falling back to the live ask) discounted by a volume
-// weight so unsold, overpriced drops contribute ~nothing to a mission.
-function effectivePlat(rw: ScReward): number {
-  if (!rw || !rw.tradeable) return 0
-  const item = resolveMarketItem(rw.itemName, itemIndex.value)
-  const market: any = item && item.market ? item.market : null
-  const sell = market ? Number(market.sell) || 0 : Number(rw.price) || 0
-  const avg = market ? Number(market.avg_price) || 0 : 0
-  const vol = market ? Number(market.volume) || 0 : 0
-  const basis = avg > 0 ? avg : sell
-  const liq = vol / (vol + VOL_K)
-  return basis * liq
-}
-// Live market volume + thin flag for a reward's inline signal.
-function rewardMeta(rw: ScReward): { vol: number | null; thin: boolean; note: string } {
-  const item = resolveMarketItem(rw && rw.itemName, itemIndex.value)
-  const market: any = item && item.market ? item.market : null
-  const sig = marketSignal(market)
-  return { vol: market ? Number(market.volume) || 0 : null, thin: sig.thin, note: sig.note }
-}
 // Localized reward display name (items scope). The English itemName stays the
 // lookup key everywhere (thumb, drops dialog, market resolve); only text/alt
 // use this. Falls back to the English name when unresolved or on the en locale.
-function rewardName(rw: ScReward): string {
+function rewardName(rw: DropReward): string {
   const item = resolveMarketItem(rw && rw.itemName, itemIndex.value)
   return localName('items', item?.url_name, (rw && rw.itemName) || '')
 }
@@ -690,13 +505,6 @@ function onFind(name: string) {
     trackSelectItem(name, { source: 'map_find' })
     openDrops(name)
   }
-}
-function discColor(t: number, type: string): string {
-  if (type === 'special') return t >= 0.4 ? '#35d6d0' : '#2b8f8b'
-  if (t >= 0.66) return '#e7cf95'
-  if (t >= 0.33) return '#c8a85c'
-  if (t >= 0.1) return '#9a8f6a'
-  return '#5a6178'
 }
 function valueClass(v: number): string {
   const t = v / maxValue.value
@@ -935,47 +743,53 @@ function finishLoading(attempt = 0) {
   gap: 18px;
   align-items: start;
 }
-.sc-main:has(> .sc-panel > .sc-panel__idle) { align-items: stretch; }
+/* Beside the map the panel is as tall as the map, and its list scrolls inside. */
+@media (min-width: 902px) {
+  .sc-main { align-items: stretch; }
+  .sc-panel { position: relative; min-height: 560px; }
+  .sc-panel__idle { position: absolute; inset: 0; overflow-y: auto; }
+  .sc-panel__body { position: absolute; inset: 0; display: flex; flex-direction: column; }
+  .sc-panel__body .sc-nodes { flex: 1; min-height: 0; }
+}
 .sc-chart {
   border: 1px solid rgba(200, 168, 92, 0.2);
   background:
     radial-gradient(60% 50% at 50% 45%, rgba(53, 214, 208, 0.05), transparent 70%),
     linear-gradient(180deg, #0a0b16 0%, #06070e 100%);
   clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
-  padding: 8px 8px 4px;
+  padding: 12px 12px 4px;
   position: sticky;
   top: 12px;
 }
-.sc-svg { width: 100%; height: auto; display: block; touch-action: manipulation; }
+.sc-svg { width: 100%; height: auto; display: block; margin-top: 8px; touch-action: manipulation; }
+.sc-tau-note { margin: 10px 4px 0; font-family: 'Rajdhani', sans-serif; font-size: 0.95rem; color: #b6bcd0; }
+.sc-cloud { opacity: 0.8; }
 
 .sc-sun-halo { animation: sc-pulse 5s ease-in-out; transform-origin: center; }
 @keyframes sc-pulse { 0%, 100% { opacity: 0.85; } 50% { opacity: 1; } }
 .sc-stars circle { animation: sc-twinkle 4s ease-in-out; }
 @keyframes sc-twinkle { 0%, 100% { opacity: 0.4; } 50% { opacity: 0.9; } }
 
-.sc-rail { stroke: rgba(200, 168, 92, 0.22); stroke-width: 1; }
-.sc-rail--special { stroke: rgba(53, 214, 208, 0.22); stroke-dasharray: 3 4; }
+.sc-orbit { fill: none; stroke: rgba(190, 200, 230, 0.13); stroke-width: 1; stroke-dasharray: 2 5; }
+.sc-rail { stroke: rgba(231, 207, 149, 0.26); stroke-width: 1.2; }
 
 .sc-planet { cursor: pointer; outline: none; transition: opacity 0.25s ease; }
 .sc-planet.is-forma-cold { opacity: 0.16; }
-.sc-planet.is-forma-hot .sc-planet__disc { stroke: #e7cf95; stroke-width: 2.4; }
-.sc-planet.is-forma-hot .sc-planet__glow { opacity: 0.6 !important; }
-.sc-planet__disc { stroke-width: 1.2; transition: r 0.15s ease; }
+.sc-planet.is-forma-hot .sc-planet__glow { opacity: 1; }
+.sc-planet__pic { transition: transform 0.18s ease; transform-box: fill-box; transform-origin: center; }
+.sc-planet:hover .sc-planet__pic { transform: scale(1.07); }
+.sc-planet__zone { fill: #0f3d3b; stroke: #7ff0eb; stroke-width: 1.5; }
 .sc-planet__glow { transition: opacity 0.2s ease; pointer-events: none; }
-.sc-planet__ring {
-  fill: none;
-  stroke: #fff;
-  stroke-width: 1.4;
-  opacity: 0.9;
-  animation: sc-ring 2.4s ease-in-out 2;
-}
+.sc-planet__ring { fill: none; stroke: transparent; stroke-width: 2; pointer-events: none; }
+.sc-planet:hover .sc-planet__ring { stroke: rgba(231, 207, 149, 0.55); }
+.sc-planet.is-selected .sc-planet__ring { stroke: #fff; animation: sc-ring 2.4s ease-in-out 2; }
+.sc-planet:focus-visible .sc-planet__ring { stroke: #35d6d0; stroke-width: 3.5; }
 @keyframes sc-ring { 0%, 100% { opacity: 0.5; } 50% { opacity: 1; } }
 .sc-planet__label {
   font-family: 'Rajdhani', sans-serif;
-  font-size: 0.75rem;
   font-weight: 600;
-  letter-spacing: 0.04em;
-  fill: #c3c8dc;
+  letter-spacing: 0.02em;
+  fill: #dfe3f0;
   pointer-events: none;
   paint-order: stroke;
   stroke: #06070e;
@@ -984,7 +798,7 @@ function finishLoading(attempt = 0) {
 }
 .sc-planet.is-selected .sc-planet__label { fill: #f2ead6; }
 .sc-planet:hover .sc-planet__label { fill: #e7cf95; }
-.sc-planet:focus-visible .sc-planet__disc { stroke: #35d6d0; stroke-width: 2.4; }
+.sc-planet__plat { fill: #e7cf95; }
 .sc-planet:focus-visible .sc-planet__label { fill: #35d6d0; }
 
 .sc-legend {
@@ -1001,7 +815,7 @@ function finishLoading(attempt = 0) {
 }
 .sc-legend__bar {
   width: 90px; height: 8px;
-  background: linear-gradient(90deg, #5a6178, #9a8f6a, #c8a85c, #e7cf95);
+  background: linear-gradient(90deg, rgba(231, 185, 92, 0.1), #e7b95c 70%, #ffdf9a);
   border-radius: 2px;
 }
 .sc-legend__hint { margin-left: auto; text-transform: none; letter-spacing: 0.02em; color: var(--ink-dim); }
@@ -1033,7 +847,7 @@ function finishLoading(attempt = 0) {
 .sc-panel__best span { font-family: 'Rajdhani', sans-serif; font-weight: 700; font-size: 1.5rem; color: #e7cf95; }
 .sc-panel__best small { display: block; font-size: 0.75rem; color: #8f95ab; text-transform: uppercase; letter-spacing: 0.1em; }
 
-.sc-nodes { list-style: none; margin: 0; padding: 6px; max-height: 620px; overflow-y: auto; }
+.sc-nodes { list-style: none; margin: 0; padding: 6px; overflow-y: auto; }
 .sc-node { border-bottom: 1px solid rgba(255, 255, 255, 0.05); }
 .sc-node__head {
   width: 100%;
@@ -1143,16 +957,12 @@ function finishLoading(attempt = 0) {
   .sc-main { grid-template-columns: 1fr; }
   .sc-chart { position: static; }
   .sc-stats { grid-template-columns: repeat(2, 1fr); }
-  .sc-nodes { max-height: none; }
   /* The list is under the map here, where it stays after a world is picked. */
   .sc-worlds--phone { display: block; }
   .sc-panel:has(> .sc-panel__idle) { display: none; }
 }
-/* Below this width the names on the map are under 6 px: the list has them. */
-@media (max-width: 600px) {
-  .sc-planet__label { display: none; }
-}
 @media (prefers-reduced-motion: reduce) {
   .sc-sun-halo, .sc-stars circle, .sc-planet__ring, .sc-loading__orbit { animation: none !important; }
+  .sc-planet:hover .sc-planet__pic { transform: none; }
 }
 </style>

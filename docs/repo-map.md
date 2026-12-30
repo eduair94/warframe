@@ -203,7 +203,7 @@ One-shot data importers run via `npm run <name>` / cron. They populate Mongo.
 
 ## i18n modules (`app/i18n/messages/`) — token traps
 
-50 locale modules. **Large ones — read narrowly (offset/limit or grep a key), never whole:**
+51 locale modules. **Large ones — read narrowly (offset/limit or grep a key), never whole:**
 
 | Module | Size |
 | --- | --- |
@@ -218,7 +218,7 @@ One-shot data importers run via `npm run <name>` / cron. They populate Mongo.
 | `app/i18n/messages/setDetail.ts` | 60 KB |
 | `app/i18n/messages/privacy.ts` | 60 KB |
 | `app/i18n/messages/access.ts` | 57 KB |
-| `app/i18n/messages/starChart3d.ts` | 54 KB |
+| `app/i18n/messages/starChart3d.ts` | 53 KB |
 | `app/i18n/messages/adFree.ts` | 52 KB |
 | `app/i18n/messages/terms.ts` | 52 KB |
 | `app/i18n/messages/vault.ts` | 51 KB |
@@ -235,13 +235,13 @@ One-shot data importers run via `npm run <name>` / cron. They populate Mongo.
 | `app/i18n/messages/vaultedWorth.ts` | 42 KB |
 | `app/i18n/messages/comparison.ts` | 41 KB |
 | `app/i18n/messages/developers.ts` | 39 KB |
-| `app/i18n/messages/starChart.ts` | 38 KB |
 | `app/i18n/messages/circuit.ts` | 37 KB |
 | `app/i18n/messages/volatility.ts` | 37 KB |
 | `app/i18n/messages/timing.ts` | 37 KB |
+| `app/i18n/messages/starChart.ts` | 37 KB |
 | `app/i18n/messages/screener.ts` | 34 KB |
 | `app/i18n/messages/vaultSpikes.ts` | 33 KB |
 | `app/i18n/messages/movers.ts` | 33 KB |
 | `app/i18n/messages/toolDetail.ts` | 31 KB |
 
-_14 smaller modules omitted. See `app/i18n/CLAUDE.md`._
+_15 smaller modules omitted. See `app/i18n/CLAUDE.md`._
