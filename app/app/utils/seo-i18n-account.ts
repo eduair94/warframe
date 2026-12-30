@@ -17,6 +17,10 @@ export const PAGE_SEO_I18N_ACCOUNT: Record<string, Record<string, PageSeo>> = {
       "title": "Warframe Market API & MCP Server — Prices, Relics, Rivens",
       "description": "Free API, MCP server and Claude skill for Warframe trading data: item prices and trends, relic and set values, riven statistics, drops and signed webhooks."
     },
+    "/terms": {
+      "title": "Terms of Use — Tenno Ledger",
+      "description": "The terms of Tenno Ledger in plain words: price estimates, accounts, API use, the supporter payment and refunds within 14 days."
+    },
     "/privacy": {
       "title": "Privacy — Tenno Ledger",
       "description": "What this site keeps, what it measures and how to avoid it. Google Analytics, Microsoft Clarity, Sentry, Firebase."
@@ -54,6 +58,10 @@ export const PAGE_SEO_I18N_ACCOUNT: Record<string, Record<string, PageSeo>> = {
     "/developers": {
       "title": "API y servidor MCP de Warframe Market — Precios, Relics, Rivens",
       "description": "API gratuita, servidor MCP y skill de Claude para datos de comercio en Warframe: precios y tendencias de objetos, valores de Relics y sets, estadísticas de Rivens, drops y webhooks firmados."
+    },
+    "/terms": {
+      "title": "Términos de uso — Tenno Ledger",
+      "description": "Los términos de Tenno Ledger en palabras simples: precios estimados, cuentas, uso de la API, el pago de apoyo y devoluciones dentro de los 14 días."
     },
     "/privacy": {
       "title": "Privacidad — Tenno Ledger",
@@ -93,6 +101,10 @@ export const PAGE_SEO_I18N_ACCOUNT: Record<string, Record<string, PageSeo>> = {
       "title": "API e Servidor MCP de Warframe Market — Preços, Relics, Rivens",
       "description": "API gratuita, servidor MCP e skill do Claude para dados de negociação de Warframe: preços e tendências de itens, valores de Relics e sets, estatísticas de rivens, drops e webhooks assinados."
     },
+    "/terms": {
+      "title": "Termos de uso — Tenno Ledger",
+      "description": "Os termos do Tenno Ledger em linguagem simples: estimativas de preço, contas, uso da API, o pagamento de apoiador e reembolsos em até 14 dias."
+    },
     "/privacy": {
       "title": "Privacidade — Tenno Ledger",
       "description": "O que este site guarda, o que mede e como evitar isso. Google Analytics, Microsoft Clarity, Sentry, Firebase."
@@ -130,6 +142,10 @@ export const PAGE_SEO_I18N_ACCOUNT: Record<string, Record<string, PageSeo>> = {
     "/developers": {
       "title": "Warframe Market API & MCP-Server — Preise, Relics, Rivens",
       "description": "Kostenlose API, MCP-Server und Claude-Skill für Warframe-Trading-Daten: Itempreise und Trends, Relic- und Set-Werte, Riven-Statistiken, Drops und signierte Webhooks."
+    },
+    "/terms": {
+      "title": "Nutzungsbedingungen — Tenno Ledger",
+      "description": "Die Bedingungen von Tenno Ledger in einfachen Worten: Preisschätzungen, Konten, API-Nutzung, Unterstützerzahlung und Rückerstattung innerhalb von 14 Tagen."
     },
     "/privacy": {
       "title": "Datenschutz — Tenno Ledger",
@@ -169,6 +185,10 @@ export const PAGE_SEO_I18N_ACCOUNT: Record<string, Record<string, PageSeo>> = {
       "title": "API et serveur MCP Warframe Market — Prix, Relics, Rivens",
       "description": "API gratuite, serveur MCP et skill Claude pour les données de trading Warframe : prix et tendances des objets, valeur des Relics et des sets, statistiques de Rivens, drops et webhooks signés."
     },
+    "/terms": {
+      "title": "Conditions d’utilisation — Tenno Ledger",
+      "description": "Les conditions de Tenno Ledger en mots simples : estimations de prix, comptes, usage de l’API, paiement de soutien et remboursements sous 14 jours."
+    },
     "/privacy": {
       "title": "Confidentialité — Tenno Ledger",
       "description": "Ce que ce site conserve, ce qu’il mesure et comment l’éviter. Google Analytics, Microsoft Clarity, Sentry, Firebase."
@@ -206,6 +226,10 @@ export const PAGE_SEO_I18N_ACCOUNT: Record<string, Record<string, PageSeo>> = {
     "/developers": {
       "title": "API и MCP-сервер Warframe Market — цены, Relic, Riven",
       "description": "Бесплатные API, MCP-сервер и навык Claude для торговых данных Warframe: цены и тренды предметов, стоимость Relic и сетов, статистика Riven, дроп и подписанные вебхуки."
+    },
+    "/terms": {
+      "title": "Условия использования — Tenno Ledger",
+      "description": "Условия Tenno Ledger простыми словами: оценки цен, аккаунты, использование API, платёж поддержки и возврат денег в течение 14 дней."
     },
     "/privacy": {
       "title": "Конфиденциальность — Tenno Ledger",
@@ -245,6 +269,10 @@ export const PAGE_SEO_I18N_ACCOUNT: Record<string, Record<string, PageSeo>> = {
       "title": "Warframe Market API 및 MCP 서버 — 시세, Relic, 리벤",
       "description": "Warframe 거래 데이터를 위한 무료 API, MCP 서버 및 Claude 스킬: 아이템 시세 및 추세, Relic 및 세트 가치, 리벤 통계, 드롭처 및 서명된 웹훅."
     },
+    "/terms": {
+      "title": "이용약관 — Tenno Ledger",
+      "description": "쉬운 말로 정리한 Tenno Ledger 약관이에요. 가격 추정치, 계정, API 이용, 서포터 결제, 14일 이내 환불을 안내해요."
+    },
     "/privacy": {
       "title": "개인정보 보호 — Tenno Ledger",
       "description": "이 사이트가 저장하고 측정하는 정보와 이를 피하는 방법입니다. Google Analytics, Microsoft Clarity, Sentry, Firebase."
@@ -282,6 +310,10 @@ export const PAGE_SEO_I18N_ACCOUNT: Record<string, Record<string, PageSeo>> = {
     "/developers": {
       "title": "Warframe Market API & MCPサーバー — 相場、Relic、Riven",
       "description": "Warframeトレードデータ向けの無料API、MCPサーバー、Claudeスキル：アイテム相場と推移、Relicやセットの価値、Riven統計、ドロップ情報、署名付きWebhook。"
+    },
+    "/terms": {
+      "title": "利用規約 — Tenno Ledger",
+      "description": "Tenno Ledgerの利用規約をわかりやすく説明します。価格の推定、アカウント、APIの利用、サポーター支払い、14日以内の返金について記載しています。"
     },
     "/privacy": {
       "title": "プライバシー — Tenno Ledger",
@@ -321,6 +353,10 @@ export const PAGE_SEO_I18N_ACCOUNT: Record<string, Record<string, PageSeo>> = {
       "title": "Warframe Market API 与 MCP 服务器 —— 价格、Relic、紫卡",
       "description": "提供 Warframe 交易数据的免费 API、MCP 服务器与 Claude Skill：涵盖物品价格及走势、Relic 与整套价值、紫卡统计、掉落信息和签名 Webhook。"
     },
+    "/terms": {
+      "title": "使用条款 — Tenno Ledger",
+      "description": "用通俗语言说明 Tenno Ledger 的条款：价格估算、账户、API 使用、支持者付款以及 14 天内退款。"
+    },
     "/privacy": {
       "title": "隐私 — Tenno Ledger",
       "description": "本站保存哪些信息、统计哪些内容，以及如何避免。 Google Analytics, Microsoft Clarity, Sentry, Firebase."
@@ -358,6 +394,10 @@ export const PAGE_SEO_I18N_ACCOUNT: Record<string, Record<string, PageSeo>> = {
     "/developers": {
       "title": "Warframe 市場 API 與 MCP 伺服器 — 價格、Relic、紫卡",
       "description": "用於 Warframe 交易數據的免費 API、MCP 伺服器與 Claude Skill：物品價格與趨勢、Relic 與套裝價值、紫卡統計數據、掉落資訊與簽章 Webhook。"
+    },
+    "/terms": {
+      "title": "使用條款 — Tenno Ledger",
+      "description": "以淺白文字說明 Tenno Ledger 的條款：價格估計、帳號、API 使用、贊助者付款，以及 14 天內退款。"
     },
     "/privacy": {
       "title": "隱私權 — Tenno Ledger",
@@ -397,6 +437,10 @@ export const PAGE_SEO_I18N_ACCOUNT: Record<string, Record<string, PageSeo>> = {
       "title": "API i serwer MCP rynku Warframe — ceny, Relics, Rivens",
       "description": "Darmowe API, serwer MCP i skill Claude dla danych handlowych Warframe: ceny i trendy przedmiotów, wartości Relic i zestawów, statystyki Riven, dropy i podpisane webhooki."
     },
+    "/terms": {
+      "title": "Warunki korzystania — Tenno Ledger",
+      "description": "Warunki Tenno Ledger prostym językiem: szacunki cen, konta, korzystanie z API, płatność wspierająca i zwroty w ciągu 14 dni."
+    },
     "/privacy": {
       "title": "Prywatność — Tenno Ledger",
       "description": "Co ta strona przechowuje, co mierzy i jak tego uniknąć. Google Analytics, Microsoft Clarity, Sentry, Firebase."
@@ -435,6 +479,10 @@ export const PAGE_SEO_I18N_ACCOUNT: Record<string, Record<string, PageSeo>> = {
       "title": "API e server MCP per Warframe Market — Prezzi, Relic, Riven",
       "description": "API gratuita, server MCP e skill per Claude per i dati di trading di Warframe: prezzi e trend degli oggetti, valori di Relic e set, statistiche sui Riven, drop e webhook firmati."
     },
+    "/terms": {
+      "title": "Condizioni d'uso — Tenno Ledger",
+      "description": "Le condizioni di Tenno Ledger in parole semplici: stime dei prezzi, account, uso dell'API, pagamento sostenitore e rimborsi entro 14 giorni."
+    },
     "/privacy": {
       "title": "Privacy — Tenno Ledger",
       "description": "Che cosa conserva questo sito, che cosa misura e come evitarlo. Google Analytics, Microsoft Clarity, Sentry, Firebase."
@@ -472,6 +520,10 @@ export const PAGE_SEO_I18N_ACCOUNT: Record<string, Record<string, PageSeo>> = {
     "/developers": {
       "title": "Warframe Market API та MCP-сервер — ціни, Relic, Riven",
       "description": "Безкоштовні API, MCP-сервер і навичка Claude для торгових даних Warframe: ціни й тренди предметів, вартість Relic і сетів, статистика Riven, дроп та підписані вебхуки."
+    },
+    "/terms": {
+      "title": "Умови використання — Tenno Ledger",
+      "description": "Умови Tenno Ledger простими словами: оцінки цін, облікові записи, використання API, платіж за підтримку та повернення коштів протягом 14 днів."
     },
     "/privacy": {
       "title": "Конфіденційність — Tenno Ledger",

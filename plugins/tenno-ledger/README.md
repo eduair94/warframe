@@ -40,7 +40,7 @@ The arguments of each tool call, and your key if you set one, go to `warframe.di
 are counted by IP address or account in memory, to limit abuse. We keep a fingerprint of the key, never the key. Alerts
 that you create are kept in your account until you delete them.
 
-[Privacy policy](https://tennoledger.com/privacy). Support: warframe@digitalshopuy.com
+[Privacy policy](https://tennoledger.com/privacy). [Terms](https://tennoledger.com/terms). Support: warframe@digitalshopuy.com
 
 ## License
 

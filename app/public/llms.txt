@@ -79,6 +79,8 @@ Every URL above has localized equivalents at the locale prefixes /es /pt /de /fr
 ## Source & data
 - Source code (open source): https://github.com/eduair94/warframe
 - Data source: Warframe.market public order data
+- Terms of use: https://tennoledger.com/terms
+- Privacy: https://tennoledger.com/privacy
 - Author: Eduardo Airaudo — https://www.linkedin.com/in/eduardo-airaudo/
 
 ## Notes for citation

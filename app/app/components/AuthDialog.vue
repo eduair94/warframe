@@ -61,7 +61,7 @@
 
     <template #note>
       <v-icon size="15" color="#8f95ab">mdi-shield-lock-outline</v-icon>
-      <span>{{ t('auth.privacy') }}</span>
+      <span>{{ t('auth.privacy') }} <TermsNote /></span>
     </template>
   </VoidDialog>
 </template>

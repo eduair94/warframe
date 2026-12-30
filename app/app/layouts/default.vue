@@ -154,8 +154,9 @@
         >
           Trustpilot
         </a>
-        <span>{{ t('siteReviews.contact') }}: <span v-html="contactLink" /></span>
+        <span>{{ t('siteReviews.contact') }}: <span v-html="CONTACT_LINK" /></span>
         <nuxt-link class="footer_star" :to="localePath('/privacy')">{{ t('privacyPage.link') }}</nuxt-link>
+        <nuxt-link class="footer_star" :to="localePath('/terms')">{{ t('termsPage.link') }}</nuxt-link>
         <nuxt-link class="footer_star" :to="localePath('/developers')">{{ t('nav.items.developers') }}</nuxt-link>
         <a
           v-if="DISCORD.invite"
@@ -195,6 +196,7 @@
 <script setup lang="ts">
 // LanguageMenu / GitHubButton auto-import from app/components — no manual import
 import { DISCORD } from '~/utils/discord'
+import { CONTACT_LINK } from '~/utils/contact'
 import { FEEDBACK_KINDS, kindFromHash, type FeedbackKind } from '~/utils/siteFeedback'
 
 const { t, locale } = useI18n()
@@ -209,10 +211,6 @@ const { data: onTrustpilot } = useFetch('/api/site-reviews', {
   key: 'on-trustpilot',
   transform: ({ reviews }) => reviews !== null,
 })
-// Cloudflare rewrites addresses in the HTML ("Email Address Obfuscation"), which
-// breaks hydration. Its opt-out is a comment, and Vue drops template comments.
-const contactLink =
-  '<!--email_off--><a href="mailto:warframe@digitalshopuy.com">warframe@digitalshopuy.com</a><!--/email_off-->'
 
 // Per-route SEO — one place that gives every page a unique, keyword-rich title
 // and meta description (og/twitter mirrors included). Pages only set i18n
