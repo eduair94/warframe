@@ -77,7 +77,7 @@
                     <img class="an-thumb" :src="assetUrl(row.thumb)" alt="" loading="lazy" @error="onImgError" />
                     <span>
                       {{ localItemName(row) }}
-                      <span v-if="row.set" class="an-badge">{{ t('vaultedPage.row.set') }}</span>
+                      <span v-if="isFullSet(row)" class="an-badge">{{ t('vaultedPage.row.set') }}</span>
                       <small class="an-sub">{{ t('vaultedPage.categories.' + categoryOf(row.tags)) }}</small>
                     </span>
                   </a>
@@ -101,7 +101,7 @@
             <div class="an-card__head">
               <img class="an-thumb" :src="assetUrl(row.thumb)" alt="" loading="lazy" @error="onImgError" />
               <div class="an-card__title">
-                <div class="an-card__name">{{ localItemName(row) }}<span v-if="row.set" class="an-badge">{{ t('vaultedPage.row.set') }}</span></div>
+                <div class="an-card__name">{{ localItemName(row) }}<span v-if="isFullSet(row)" class="an-badge">{{ t('vaultedPage.row.set') }}</span></div>
                 <small class="an-sub">{{ t('vaultedPage.row.catVol', { cat: t('vaultedPage.categories.' + categoryOf(row.tags)), vol: fmtPlat(row.market.volume) }) }}</small>
               </div>
               <v-icon color="#4fb3bf">mdi-open-in-new</v-icon>
@@ -152,6 +152,10 @@ const minPrice = ref<number>(0)
 const category = ref('All')
 const sortKey = ref('price')
 const setsOnly = ref(false)
+// The catalogue's `set` flag also marks the parts of a set; only the assembled set has this suffix.
+function isFullSet(row: any): boolean {
+  return row.url_name.endsWith('_set')
+}
 const page = ref(1)
 const perPage = 25
 const placeholderImg =
@@ -180,7 +184,7 @@ const filtered = computed<any[]>(() => {
     if (q && !(r.item_name.toLowerCase().includes(q) || localItemName(r).toLowerCase().includes(q))) return false
     if (category.value !== 'All' && categoryOf(r.tags) !== category.value) return false
     if ((r.market.sell || 0) < minP) return false
-    if (setsOnly.value && !r.set) return false
+    if (setsOnly.value && !isFullSet(r)) return false
     return true
   })
   const dir = (a: number, b: number) => b - a
@@ -199,8 +203,7 @@ const filtered = computed<any[]>(() => {
 const fallbackRows = computed(() =>
   filtered.value.slice(0, 150).map((row) => ({
     key: row.url_name,
-    // The catalogue's set flag also marks components; only assembled sets have this suffix.
-    href: row.url_name.endsWith('_set') ? localePath('/set/' + row.url_name) : mkt(row.url_name),
+    href: isFullSet(row) ? localePath('/set/' + row.url_name) : mkt(row.url_name),
     name: row.item_name,
     cells: [
       `${fmtPlat(row.market.sell)}p`,
@@ -237,7 +240,7 @@ const stats = computed<any>(() => {
     total: list.length,
     priciest: prices.length ? Math.max(...prices) : 0,
     avg: prices.length ? prices.reduce((s, v) => s + v, 0) / prices.length : 0,
-    sets: list.filter((r) => r.set).length,
+    sets: list.filter(isFullSet).length,
   }
 })
 

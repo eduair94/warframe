@@ -390,6 +390,8 @@
   color: var(--ink-dim) !important;
   font-family: var(--font-hud) !important;
   letter-spacing: 0.04em;
+  /* A group that wraps gets `height: auto`, which left 18 px buttons on the set page. */
+  min-height: 32px;
 }
 .v-btn-toggle .v-btn--active,
 .v-btn-group .v-btn--active {

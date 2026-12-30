@@ -143,7 +143,10 @@
 }
 /* A board is a table: it takes the room a wide screen has. */
 @media (width >= 1280px) {
-  .v-container:has(> .an > .an-console > .an-hero) { max-width: 1320px; }
+  .v-container:has(> .an > .an-console > .an-hero),
+  .v-container:has(> .an > .st-console),
+  .v-container:has(> .an > .rl-console),
+  .v-container:has(> .sc) { max-width: 1320px; }
 }
 
 /* A sentence that belongs to the whole board, between the hero and the numbers. */

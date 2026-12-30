@@ -44,7 +44,7 @@ function scopeFor(name, localePath) {
   const script = pages.get(name).scriptSetup.content
   const bindings = [
     ...(script.includes('const localePath =') ? ['localePath'] : []),
-    ...(name === 'comparison' ? [] : ['mkt']), 'fallbackRows',
+    ...(name === 'comparison' ? [] : ['mkt']), ...(name === 'vaulted' ? ['isFullSet'] : []), 'fallbackRows',
   ]
   runInNewContext(compile(declarations(script, bindings) + `\nexports.bindings = { ${bindings.join(',')} };`), scope)
   return { ...scope, ...scope.exports.bindings, row: set, i: 0, paged: rows, topDeal: set, topBuy: set,
