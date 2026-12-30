@@ -106,6 +106,7 @@
               type="number"
               min="0"
               :max="MAX_PLATINUM"
+              required
               step="any"
               density="compact"
               hide-details
