@@ -67,7 +67,7 @@ for (const [page, namespace, slots] of pages) {
       // Match Nuxt's server boundary; only the fallback is rendered before hydration.
       app.component('ClientOnly', { setup: (_, { slots }) => () => slots.fallback?.() ?? vue.h('span') })
       app.component('SeoFallbackTable', fallbackTable)
-      for (const tag of new Set([...template.content.matchAll(/<(v-[a-z-]+)/g)].map(match => match[1]))) {
+      for (const tag of new Set([...template.content.matchAll(/<(v-[a-z-]+|CatalogueEmpty)/g)].map(match => match[1]))) {
         app.component(tag, { setup: () => () => { throw new Error(`${tag} escaped its client boundary`) } })
       }
       const hasResurgenceLinks = ['vaulted', 'vaulted-worth'].includes(page)

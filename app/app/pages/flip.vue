@@ -71,10 +71,10 @@
           <div class="an-count">{{ filtered.length === 1 ? t('flip.filters.matchOne', { n: filtered.length }) : t('flip.filters.matchMany', { n: filtered.length }) }}</div>
         </section>
 
-        <div v-if="!filtered.length" class="an-empty">
+        <CatalogueEmpty v-if="!filtered.length">
           {{ includeSpeculative ? t('flip.empty.any') : t('flip.empty.plausible') }}
           {{ includeSpeculative ? t('flip.empty.hintSpeculative') : t('flip.empty.hintPlausible') }}
-        </div>
+        </CatalogueEmpty>
 
         <div v-else-if="!isMobile" class="an-tablewrap">
           <table class="an-table">

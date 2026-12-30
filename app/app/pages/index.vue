@@ -73,8 +73,8 @@
           v-model:page="marketPage"
           :row-props="rowProps"
           :headers="headers"
-          :items="all_items"
-          :items-per-page="50"
+          :items="tableItems"
+          :items-per-page="FIRST_ROWS"
           :items-per-page-options="[10, 20, 30, 40, 50]"
           class="money_table"
           @update:page="onPageUpdate"
@@ -282,12 +282,12 @@
             </v-theme-provider>
           </template>
           <template #no-data>
-            <div class="py-5">
+            <CatalogueEmpty>
               <p role="status" class="mb-2">{{ t('portfolio.noMatches') }}</p>
               <v-btn variant="outlined" prepend-icon="mdi-restore" @click="reset">
                 {{ t('home.a11y.resetFilters') }}
               </v-btn>
-            </div>
+            </CatalogueEmpty>
           </template>
           <template #expanded-row="{ columns, item }">
             <tr class="rank-detail-row">
@@ -688,6 +688,11 @@ const redditThreadUrl =
 
 const route = useRoute()
 const all_items = ref<any[]>([])
+// The server and the first paint need only the page they show; the browser takes the rest once it is running.
+const FIRST_ROWS = 50
+const wholeTable = ref(false)
+onMounted(() => { wholeTable.value = true })
+const tableItems = computed(() => (wholeTable.value ? all_items.value : mostTraded(all_items.value, FIRST_ROWS)))
 const min_volume = ref(0)
 // Deep-linkable search (?q=…): powers the WebSite SearchAction / sitelinks
 // searchbox declared in app.vue and lets any /?q=ash+prime link land pre-filtered.

@@ -121,7 +121,7 @@
           </div>
         </section>
 
-        <div v-if="!filtered.length" class="an-empty">{{ t('live.empty') }}</div>
+        <CatalogueEmpty v-if="!filtered.length">{{ t('live.empty') }}</CatalogueEmpty>
 
         <div v-else-if="!isMobile" class="an-tablewrap">
           <table class="an-table">

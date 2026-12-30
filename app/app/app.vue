@@ -186,7 +186,10 @@ const refreshCatalogue = (force = false, onRequest = false) => {
       if (list?.length) items.setItems(list)
     })
     .catch(() => {})
-    .finally(() => { refreshing = items.requested = false })
+    .finally(() => {
+      refreshing = items.requested = false
+      items.failed = !items.allItems.length
+    })
 }
 // A dialog on a catalogue-free page asked for live prices. Pages that carry the
 // catalogue already keep it fresh, so the request costs them nothing.

@@ -67,7 +67,7 @@
           <div class="an-count">{{ t('screener.filters.count', { n: filtered.length }, filtered.length) }}</div>
         </section>
 
-        <div v-if="!filtered.length" class="an-empty">{{ t('screener.empty') }}</div>
+        <CatalogueEmpty v-if="!filtered.length">{{ t('screener.empty') }}</CatalogueEmpty>
 
         <div v-else-if="!mobile" class="an-tablewrap">
           <table class="an-table">

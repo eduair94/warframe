@@ -48,9 +48,9 @@
           <div class="an-count">{{ t('ducatsPage.filters.count', { n: filtered.length }, filtered.length) }}</div>
         </section>
 
-        <div v-if="!filtered.length" class="an-empty">
+        <CatalogueEmpty v-if="!filtered.length">
           {{ t('ducatsPage.empty') }}
-        </div>
+        </CatalogueEmpty>
 
         <div v-else-if="!isMobile" class="an-tablewrap">
           <table class="an-table">
