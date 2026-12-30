@@ -60,7 +60,7 @@ module.exports = {
       autorestart: true,
       restart_delay: 5000,
     },
-    // With the statistics reused (services/StatisticsStore.ts) this is ~50 prices a minute. The targets are what that
+    // With the statistics reused (services/StatisticsStore.ts) this is ~40 prices a minute. The targets are what that
     // speed can keep; the site promises less (2 h and 6 h, app/app/utils/market-freshness.ts). A 429 halves the rate.
     app("sync-prices", "dist/sync_prices.js", 1, {
       autorestart: true,
