@@ -10,7 +10,7 @@ Object.defineProperty(globalThis, 'navigator', { value: { get onLine() { return 
 Object.assign(globalThis, {
   window: { addEventListener: (_, run) => listeners.push(run) },
   setTimeout: () => 0, // only the `online` event wakes the wait in these tests
-  fetch: async () => { if (!net.answers) throw new TypeError('Failed to fetch') },
+  fetch: async (_, { signal }) => { assert.ok(signal, 'a site that never answers must not hold the reader'); if (!net.answers) throw new TypeError('Failed to fetch') },
   defineNuxtPlugin: setup => setup,
   useRouter: () => ({
     beforeEach: run => { routerHooks.beforeEach = run },
@@ -72,10 +72,12 @@ test('a filter of the page being read keeps the wait; another page ends it', asy
 
 test('after a new version, a page is asked to the server only when it can answer', async () => {
   hooks['app:manifest:update']()
-  assert.equal(await routerHooks.beforeResolve({ fullPath: '/flip' }), undefined)
+  const flip = [{ path: '/flip', fullPath: '/flip' }, { path: '/endo' }]
+  assert.equal(await routerHooks.beforeResolve(...flip), undefined)
   assert.deepEqual(loaded.splice(0), ['/flip'])
   disconnect()
-  assert.equal(await routerHooks.beforeResolve({ fullPath: '/flip' }), false)
+  assert.equal(await routerHooks.beforeResolve({ path: '/endo', fullPath: '/endo?sort=ask' }, { path: '/endo' }), undefined)
+  assert.equal(await routerHooks.beforeResolve(...flip), false)
   await settle()
   assert.deepEqual(loaded, [])
   assert.equal(state.value, '/flip')

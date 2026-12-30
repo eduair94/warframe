@@ -190,7 +190,12 @@ export default defineNuxtConfig({
       },
       // Google sign-in runs its helper page on the site's own domain, so the account chooser
       // names tennoledger.com and browsers do not treat it as a third party.
-      '/__/auth/**': { proxy: 'https://wf-market-analytics.firebaseapp.com/__/auth/**', cache: false },
+      '/__/auth/**': {
+        proxy: 'https://wf-market-analytics.firebaseapp.com/__/auth/**',
+        cache: false,
+        // Wins over the site's `x-frame-options`: a copy in development signs in through this same page.
+        headers: { 'content-security-policy': "frame-ancestors 'self' http://localhost:3312 http://127.0.0.1:3312" }
+      },
       '/__/firebase/**': { proxy: 'https://wf-market-analytics.firebaseapp.com/__/firebase/**', cache: false },
       // Cache rendered SSR HTML for 60s (stale-while-revalidate): repeat hits skip
       // the Vue render + the API fetch entirely. In-process memory cache (the app
@@ -246,6 +251,8 @@ export default defineNuxtConfig({
       // lifetimes", ~31 KB per page). These filenames only change when the file
       // changes — the icon font is regenerated with a new build, the images are
       // versioned by hand — so a year is safe.
+      // Nuxt asks for the styles with `crossorigin`: without this, the session recordings (Clarity) show pages with no styles.
+      '/_nuxt/**': { headers: { 'access-control-allow-origin': '*' } },
       '/img/**': { headers: { 'cache-control': 'public, max-age=31536000, immutable' } },
       '/fonts/**': { headers: { 'cache-control': 'public, max-age=31536000, immutable' } },
       '/_fonts/**': { headers: { 'cache-control': 'public, max-age=31536000, immutable' } }

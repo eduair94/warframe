@@ -6,7 +6,7 @@
             <div class="an-eyebrow">
               {{ t('live.eyebrow') }}
               <span class="live-dot" :class="{ 'is-on': feedUp }" />
-              <span class="live-state" role="status">{{ feedUp ? t('live.status.live') : t('live.status.connecting') }}</span>
+              <span class="live-state" role="status" :data-longest="t('live.status.connecting')">{{ feedUp ? t('live.status.live') : t('live.status.connecting') }}</span>
             </div>
             <i18n-t keypath="live.hero.title" tag="h1" class="an-title">
               <template #signals><span class="accent-a">{{ t('live.hero.titleSignals') }}</span></template>
@@ -731,6 +731,14 @@ function finishLoading(attempt = 0) {
   opacity: 0.8;
   margin-left: 4px;
 }
+/* Keeps the width of the first message: on a phone the shorter one moved the whole page up a line. */
+.live-state::after {
+  content: attr(data-longest);
+  display: block;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+}
 .an-block__lbl {
   display: block;
   opacity: 0.8;
@@ -779,6 +787,10 @@ function finishLoading(attempt = 0) {
   color: #9fb3b3;
 }
 .live-pulse__stat strong {
+  /* Room for the figure while it is a dash: the line may not wrap when it arrives. */
+  display: inline-block;
+  min-width: 5ch;
+  font-variant-numeric: tabular-nums;
   color: #e7cf95;
 }
 .live-pulse__sep {

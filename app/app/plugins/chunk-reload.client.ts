@@ -14,7 +14,7 @@ export default defineNuxtPlugin((nuxtApp) => {
   async function siteAnswers(): Promise<boolean> {
     if (!navigator.onLine) return false
     try {
-      await fetch('/robots.txt', { method: 'HEAD', cache: 'no-store' })
+      await fetch('/robots.txt', { method: 'HEAD', cache: 'no-store', signal: AbortSignal.timeout(5000) })
       return true
     } catch {
       return false
@@ -47,7 +47,8 @@ export default defineNuxtPlugin((nuxtApp) => {
   nuxtApp.hook('app:chunkError', ({ error }) => { failed.add(error) })
   // A new version of the site is out: its pages come from the server.
   nuxtApp.hook('app:manifest:update', () => {
-    router.beforeResolve(async (to) => {
+    router.beforeResolve(async (to, from) => {
+      if (to.path === from.path) return
       if (await siteAnswers()) return void load(to.fullPath)
       void open(to.fullPath)
       return false
