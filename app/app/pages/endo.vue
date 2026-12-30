@@ -58,8 +58,8 @@
         <!-- Direction toggle + freshness -->
         <div class="an-dir">
           <v-btn-toggle v-model="direction" mandatory density="compact" class="an-dir__toggle" @update:model-value="onDirectionChange">
-            <v-btn value="flip" size="small">{{ t('endo.dir.spend') }}</v-btn>
-            <v-btn value="sources" size="small">{{ t('endo.dir.getCheap') }}</v-btn>
+            <v-btn value="flip" :aria-pressed="direction === 'flip'" size="small">{{ t('endo.dir.spend') }}</v-btn>
+            <v-btn value="sources" :aria-pressed="direction === 'sources'" size="small">{{ t('endo.dir.getCheap') }}</v-btn>
           </v-btn-toggle>
           <div class="an-dir__right">
             <span v-if="updatedLabel" class="an-fresh" :title="t('endo.dir.freshTitle')">
@@ -108,9 +108,9 @@
                   <div class="an-set">
                     <div class="an-set__lbl">{{ t('endo.filters.sellMaxedAt') }}</div>
                     <v-btn-toggle v-model="sellBasis" mandatory density="compact" class="an-minitoggle" @update:model-value="onSellBasisChange">
-                      <v-btn value="ask" size="x-small">{{ t('endo.filters.currentAsk') }}</v-btn>
-                      <v-btn value="instant" size="x-small">{{ t('endo.filters.instant') }}</v-btn>
-                      <v-btn value="avg" size="x-small">{{ t('endo.filters.avg48h') }}</v-btn>
+                      <v-btn value="ask" :aria-pressed="sellBasis === 'ask'" size="x-small">{{ t('endo.filters.currentAsk') }}</v-btn>
+                      <v-btn value="instant" :aria-pressed="sellBasis === 'instant'" size="x-small">{{ t('endo.filters.instant') }}</v-btn>
+                      <v-btn value="avg" :aria-pressed="sellBasis === 'avg'" size="x-small">{{ t('endo.filters.avg48h') }}</v-btn>
                     </v-btn-toggle>
                   </div>
                   <div class="an-set">
@@ -131,7 +131,7 @@
                 <div class="an-adv__chips">
                   <span class="an-adv__lbl">{{ t('endo.filters.rarity') }}</span>
                   <v-chip-group v-model="rarityFilter" multiple column class="an-cats" @update:model-value="onRarityChange" selected-class="an-chip--on">
-                    <v-chip v-for="r in rarityOptions" :key="r" :value="r" size="small" filter>{{ rarityLabel(r) }}</v-chip>
+                    <v-chip v-for="r in rarityOptions" :key="r" :value="r" role="button" :aria-pressed="rarityFilter.includes(r)" size="small" filter>{{ rarityLabel(r) }}</v-chip>
                   </v-chip-group>
                 </div>
                 <div class="an-toggles">
@@ -146,19 +146,19 @@
               <div class="an-filter-facet">
                 <span class="an-filter-facet__label">{{ t('endo.filters.maxRank') }}</span>
                 <v-chip-group v-model="flipCat" mandatory column class="an-cats" role="group" :aria-label="t('endo.filters.maxRank')" @update:model-value="onFlipCatChange" selected-class="an-chip--on">
-                  <v-chip v-for="c in flipCatOptions" :key="c" :value="c" size="small">{{ flipCatLabel(c) }}</v-chip>
+                  <v-chip v-for="c in flipCatOptions" :key="c" :value="c" role="button" :aria-pressed="flipCat === c" size="small">{{ flipCatLabel(c) }}</v-chip>
                 </v-chip-group>
               </div>
               <div class="an-filter-facet">
                 <span class="an-filter-facet__label">{{ t('endo.filters.modType') }}</span>
                 <v-chip-group v-model="modTypeFilter" multiple column class="an-cats" role="group" :aria-label="t('endo.filters.modType')" @update:model-value="onModTypeChange" selected-class="an-chip--on">
-                  <v-chip v-for="type in modTypeOptions" :key="type" :value="type" size="small" filter>{{ modTypeLabel(type) }}</v-chip>
+                  <v-chip v-for="type in modTypeOptions" :key="type" :value="type" role="button" :aria-pressed="modTypeFilter.includes(type)" size="small" filter>{{ modTypeLabel(type) }}</v-chip>
                 </v-chip-group>
               </div>
               <div class="an-filter-facet">
                 <span class="an-filter-facet__label">{{ t('endo.filters.syndicate') }}</span>
                 <v-chip-group v-model="syndicateFilter" multiple column class="an-cats" role="group" :aria-label="t('endo.filters.syndicate')" @update:model-value="onSyndicateChange" selected-class="an-chip--on">
-                  <v-chip v-for="syndicate in syndicateOptions" :key="syndicate" :value="syndicate" size="small" filter>{{ syndicate }}</v-chip>
+                  <v-chip v-for="syndicate in syndicateOptions" :key="syndicate" :value="syndicate" role="button" :aria-pressed="syndicateFilter.includes(syndicate)" size="small" filter>{{ syndicate }}</v-chip>
                 </v-chip-group>
               </div>
             </div>
@@ -322,7 +322,7 @@
               <v-text-field v-model.number="maxCost" type="number" min="0" density="compact" hide-details clearable :label="t('endo.sources.maxCost')" placeholder="20" persistent-placeholder class="an-field" style="flex:0 1 140px"></v-text-field>
             </div>
             <v-chip-group v-model="sourceKind" mandatory column class="an-cats" @update:model-value="onSourceKindChange" selected-class="an-chip--on">
-              <v-chip v-for="c in sourceKindOptions" :key="c" :value="c" size="small">{{ srcKindLabel(c) }}</v-chip>
+              <v-chip v-for="c in sourceKindOptions" :key="c" :value="c" role="button" :aria-pressed="sourceKind === c" size="small">{{ srcKindLabel(c) }}</v-chip>
             </v-chip-group>
             <div class="an-count">{{ t('endo.sources.count', { n: sourceFiltered.length }, sourceFiltered.length) }}</div>
           </section>

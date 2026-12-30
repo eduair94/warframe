@@ -88,7 +88,7 @@
           </div>
 
           <v-chip-group v-model="tier" mandatory column class="an-cats" @update:model-value="onTier" selected-class="an-chip--on">
-            <v-chip v-for="tv in tierOptions" :key="tv" :value="tv" size="small">
+            <v-chip v-for="tv in tierOptions" :key="tv" :value="tv" role="button" :aria-pressed="tier === tv" size="small">
               {{ tv === 'All' ? 'All tiers' : tv }}
             </v-chip>
           </v-chip-group>

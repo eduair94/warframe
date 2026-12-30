@@ -24,7 +24,7 @@
           selected-class="an-chip--on"
           class="an-cats"
         >
-          <v-chip v-for="c in categoryOptions" :key="c" :value="c">
+          <v-chip v-for="c in categoryOptions" :key="c" :value="c" role="button" :aria-pressed="category === c">
             {{ t('portfolio.categories.' + c) }}
           </v-chip>
         </v-chip-group>

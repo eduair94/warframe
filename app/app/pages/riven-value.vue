@@ -84,7 +84,7 @@
                   :key="'p-' + opt"
                   type="button"
                   class="rv-chip"
-                  :class="{ 'rv-chip--on': selectedPositives.includes(opt) }"
+                  :class="{ 'rv-chip--on': selectedPositives.includes(opt) }" :aria-pressed="selectedPositives.includes(opt)"
                   @click="togglePositive(opt)"
                 >
                   {{ attrDisplay(opt) }}
@@ -97,7 +97,7 @@
                 <button
                   type="button"
                   class="rv-chip"
-                  :class="{ 'rv-chip--on': selectedNegative === '' }"
+                  :class="{ 'rv-chip--on': selectedNegative === '' }" :aria-pressed="selectedNegative === ''"
                   @click="clearNegative()"
                 >
                   {{ t('rivenValue.estimator.anyNone') }}
@@ -107,7 +107,7 @@
                   :key="'n-' + opt"
                   type="button"
                   class="rv-chip rv-chip--neg"
-                  :class="{ 'rv-chip--on': selectedNegative === opt }"
+                  :class="{ 'rv-chip--on': selectedNegative === opt }" :aria-pressed="selectedNegative === opt"
                   @click="toggleNegative(opt)"
                 >
                   − {{ attrDisplay(opt) }}

@@ -63,7 +63,7 @@
               v-for="k in activeKinds"
               :key="k"
               class="fh-chip"
-              :class="{ 'is-on': kindFilter === k }"
+              :class="{ 'is-on': kindFilter === k }" :aria-pressed="kindFilter === k"
               type="button"
               @click="toggleKind(k)"
             >

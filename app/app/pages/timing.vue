@@ -57,14 +57,14 @@
             <div class="an-refine">
               <div class="an-refine__lbl">{{ t('timing.filters.signal') }}</div>
               <v-btn-toggle v-model="mode" mandatory density="compact">
-                <v-btn value="all" size="small">{{ t('timing.mode.all') }}</v-btn>
-                <v-btn value="buy" size="small">{{ t('timing.mode.buy') }}</v-btn>
-                <v-btn value="sell" size="small">{{ t('timing.mode.sell') }}</v-btn>
+                <v-btn value="all" :aria-pressed="mode === 'all'" size="small">{{ t('timing.mode.all') }}</v-btn>
+                <v-btn value="buy" :aria-pressed="mode === 'buy'" size="small">{{ t('timing.mode.buy') }}</v-btn>
+                <v-btn value="sell" :aria-pressed="mode === 'sell'" size="small">{{ t('timing.mode.sell') }}</v-btn>
               </v-btn-toggle>
             </div>
           </div>
           <v-chip-group v-model="category" mandatory column selected-class="an-chip--on" class="an-cats">
-            <v-chip v-for="c in categoryOptions" :key="c" :value="c" size="small">{{ t('timing.categories.' + c) }}</v-chip>
+            <v-chip v-for="c in categoryOptions" :key="c" :value="c" role="button" :aria-pressed="category === c" size="small">{{ t('timing.categories.' + c) }}</v-chip>
           </v-chip-group>
           <div class="an-count">{{ t('timing.filters.count', { n: filtered.length }, filtered.length) }}</div>
         </section>

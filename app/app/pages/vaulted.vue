@@ -47,7 +47,7 @@
             <v-select v-model="sortKey" :items="sortOptions" density="compact" hide-details :label="t('vaultedPage.filters.sortBy')" class="an-field" style="flex: 0 1 220px" @update:model-value="onSortChange"></v-select>
           </div>
           <v-chip-group v-model="category" mandatory column selected-class="an-chip--on" class="an-cats" @update:model-value="onCategoryChange">
-            <v-chip v-for="c in categoryOptions" :key="c" :value="c" size="small">{{ t('vaultedPage.categories.' + c) }}</v-chip>
+            <v-chip v-for="c in categoryOptions" :key="c" :value="c" role="button" :aria-pressed="category === c" size="small">{{ t('vaultedPage.categories.' + c) }}</v-chip>
           </v-chip-group>
           <div class="an-toggles">
             <v-switch v-model="setsOnly" density="compact" hide-details inset color="#4caf7d" :label="t('vaultedPage.filters.setsOnly')" @update:model-value="onToggle('sets_only', $event)"></v-switch>

@@ -100,7 +100,7 @@
             <v-chip
               v-for="cat in categoryOptions"
               :key="cat"
-              :value="cat"
+              :value="cat" role="button" :aria-pressed="category === cat"
               size="small"
             >
               {{ t('comparison.categories.' + cat) }}

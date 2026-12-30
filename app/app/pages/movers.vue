@@ -59,22 +59,22 @@
             <div class="an-refine">
               <div class="an-refine__lbl">{{ t('movers.filters.board') }}</div>
               <v-btn-toggle v-model="mode" mandatory density="compact">
-                <v-btn value="gainers" size="small">{{ t('movers.boards.gainers') }}</v-btn>
-                <v-btn value="losers" size="small">{{ t('movers.boards.losers') }}</v-btn>
-                <v-btn value="volume" size="small">{{ t('movers.boards.volume') }}</v-btn>
+                <v-btn value="gainers" :aria-pressed="mode === 'gainers'" size="small">{{ t('movers.boards.gainers') }}</v-btn>
+                <v-btn value="losers" :aria-pressed="mode === 'losers'" size="small">{{ t('movers.boards.losers') }}</v-btn>
+                <v-btn value="volume" :aria-pressed="mode === 'volume'" size="small">{{ t('movers.boards.volume') }}</v-btn>
               </v-btn-toggle>
             </div>
             <div class="an-refine">
               <div class="an-refine__lbl">{{ t('movers.filters.window') }}</div>
               <v-btn-toggle v-model="timeframe" mandatory density="compact">
-                <v-btn value="change24h" size="small">24h</v-btn>
-                <v-btn value="change7d" size="small">7d</v-btn>
-                <v-btn value="change30d" size="small">30d</v-btn>
+                <v-btn value="change24h" :aria-pressed="timeframe === 'change24h'" size="small">24h</v-btn>
+                <v-btn value="change7d" :aria-pressed="timeframe === 'change7d'" size="small">7d</v-btn>
+                <v-btn value="change30d" :aria-pressed="timeframe === 'change30d'" size="small">30d</v-btn>
               </v-btn-toggle>
             </div>
           </div>
           <v-chip-group v-model="category" mandatory column selected-class="an-chip--on" class="an-cats">
-            <v-chip v-for="c in categoryOptions" :key="c" :value="c" size="small">{{ t('movers.categories.' + c) }}</v-chip>
+            <v-chip v-for="c in categoryOptions" :key="c" :value="c" role="button" :aria-pressed="category === c" size="small">{{ t('movers.categories.' + c) }}</v-chip>
           </v-chip-group>
           <div class="an-count">{{ t('movers.filters.count', { n: filtered.length }, filtered.length) }}</div>
         </section>

@@ -37,7 +37,7 @@
             <h2 class="af-title">{{ t('adFree.amountTitle') }}</h2>
             <p>{{ t('adFree.amountHelp', { months: AD_FREE_MONTHS }) }}</p>
             <v-btn-toggle v-model="amount" mandatory divided color="#e7cf95" class="af-amounts" role="group" :aria-label="t('adFree.amountTitle')" :disabled="!salesOpen">
-              <v-btn v-for="value in AD_FREE_AMOUNTS" :key="value" :value="value">{{ money(value) }}</v-btn>
+              <v-btn v-for="value in AD_FREE_AMOUNTS" :key="value" :value="value" :aria-pressed="amount === value">{{ money(value) }}</v-btn>
             </v-btn-toggle>
             <p v-if="!salesOpen">{{ t('adFree.closed') }}</p>
             <template v-else>

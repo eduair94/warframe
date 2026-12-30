@@ -35,7 +35,7 @@
         <button
           type="button"
           class="cr-chip"
-          :class="{ 'is-on': activeTag === null }"
+          :class="{ 'is-on': activeTag === null }" :aria-pressed="activeTag === null"
           @click="pickTag(null)"
         >{{ t('creators.all') }}</button>
         <button
@@ -43,7 +43,7 @@
           :key="tag"
           type="button"
           class="cr-chip"
-          :class="{ 'is-on': activeTag === tag }"
+          :class="{ 'is-on': activeTag === tag }" :aria-pressed="activeTag === tag"
           @click="pickTag(activeTag === tag ? null : tag)"
         >{{ tag }}</button>
       </div>

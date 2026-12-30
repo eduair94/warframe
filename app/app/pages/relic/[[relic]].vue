@@ -31,8 +31,8 @@
           <div class="rl-refine">
             <span class="rl-refine__lbl">{{ t('relicsValue.filters.refinement') }}</span>
             <v-btn-toggle v-model="refinement" mandatory density="comfortable" class="rl-seg" @update:model-value="onRefinementChange">
-              <v-btn value="Intact" size="small">{{ t('relicsValue.filters.intact') }}</v-btn>
-              <v-btn value="Radiant" size="small">{{ t('relicsValue.filters.radiant') }}</v-btn>
+              <v-btn value="Intact" :aria-pressed="refinement === 'Intact'" size="small">{{ t('relicsValue.filters.intact') }}</v-btn>
+              <v-btn value="Radiant" :aria-pressed="refinement === 'Radiant'" size="small">{{ t('relicsValue.filters.radiant') }}</v-btn>
             </v-btn-toggle>
           </div>
         </div>

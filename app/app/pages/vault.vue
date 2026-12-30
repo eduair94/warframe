@@ -168,7 +168,7 @@
           </div>
 
           <v-chip-group v-if="categoryOptions.length > 2" v-model="category" mandatory column selected-class="an-chip--on" class="an-cats" @update:model-value="onCategory">
-            <v-chip v-for="c in categoryOptions" :key="c" :value="c" size="small">
+            <v-chip v-for="c in categoryOptions" :key="c" :value="c" role="button" :aria-pressed="category === c" size="small">
               {{ c }}
             </v-chip>
           </v-chip-group>

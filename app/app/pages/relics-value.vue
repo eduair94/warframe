@@ -70,8 +70,8 @@
             <div class="an-refine">
               <div class="an-refine__lbl">{{ t('relicsValue.filters.refinement') }}</div>
               <v-btn-toggle v-model="refinement" mandatory density="comfortable" @update:model-value="onRefinementChange">
-                <v-btn value="Intact" size="small">{{ t('relicsValue.filters.intact') }}</v-btn>
-                <v-btn value="Radiant" size="small">{{ t('relicsValue.filters.radiant') }}</v-btn>
+                <v-btn value="Intact" :aria-pressed="refinement === 'Intact'" size="small">{{ t('relicsValue.filters.intact') }}</v-btn>
+                <v-btn value="Radiant" :aria-pressed="refinement === 'Radiant'" size="small">{{ t('relicsValue.filters.radiant') }}</v-btn>
               </v-btn-toggle>
             </div>
             <v-select
@@ -92,7 +92,7 @@
             <v-chip
               v-for="tierName in tierOptions"
               :key="tierName"
-              :value="tierName"
+              :value="tierName" role="button" :aria-pressed="tier === tierName"
               size="small"
             >
               {{ tierName === 'All' ? t('relicsValue.filters.allTiers') : tierName }}

@@ -60,8 +60,8 @@
           <div class="le-legend">{{ t('ledger.form.legend') }}</div>
           <div class="an-filters__row le-form">
             <v-btn-toggle v-model="side" mandatory density="compact" class="le-side">
-              <v-btn value="buy" size="small">{{ t('ledger.form.buy') }}</v-btn>
-              <v-btn value="sell" size="small">{{ t('ledger.form.sell') }}</v-btn>
+              <v-btn value="buy" :aria-pressed="side === 'buy'" size="small">{{ t('ledger.form.buy') }}</v-btn>
+              <v-btn value="sell" :aria-pressed="side === 'sell'" size="small">{{ t('ledger.form.sell') }}</v-btn>
             </v-btn-toggle>
 
             <v-autocomplete

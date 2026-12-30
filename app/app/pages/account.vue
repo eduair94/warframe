@@ -223,10 +223,10 @@
           <div class="ac-set">
             <div class="ac-set__lbl">{{ t('account.prefs.basis') }}</div>
             <v-btn-toggle v-model="basis" mandatory density="compact" class="ac-minitoggle">
-              <v-btn value="sell" size="x-small">{{ t('account.prefs.basisOptions.sell') }}</v-btn>
-              <v-btn value="buy" size="x-small">{{ t('account.prefs.basisOptions.buy') }}</v-btn>
-              <v-btn value="avg" size="x-small">{{ t('account.prefs.basisOptions.avg') }}</v-btn>
-              <v-btn value="median" size="x-small">{{ t('account.prefs.basisOptions.median') }}</v-btn>
+              <v-btn value="sell" :aria-pressed="basis === 'sell'" size="x-small">{{ t('account.prefs.basisOptions.sell') }}</v-btn>
+              <v-btn value="buy" :aria-pressed="basis === 'buy'" size="x-small">{{ t('account.prefs.basisOptions.buy') }}</v-btn>
+              <v-btn value="avg" :aria-pressed="basis === 'avg'" size="x-small">{{ t('account.prefs.basisOptions.avg') }}</v-btn>
+              <v-btn value="median" :aria-pressed="basis === 'median'" size="x-small">{{ t('account.prefs.basisOptions.median') }}</v-btn>
             </v-btn-toggle>
             <div class="ac-set__help">{{ t('account.prefs.basisHelp') }}</div>
           </div>

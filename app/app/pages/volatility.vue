@@ -57,13 +57,13 @@
             <div class="an-refine">
               <div class="an-refine__lbl">{{ t('volatility.filters.board') }}</div>
               <v-btn-toggle v-model="mode" mandatory density="compact">
-                <v-btn value="volatile" size="small">{{ t('volatility.filters.boardVolatile') }}</v-btn>
-                <v-btn value="stable" size="small">{{ t('volatility.filters.boardStable') }}</v-btn>
+                <v-btn value="volatile" :aria-pressed="mode === 'volatile'" size="small">{{ t('volatility.filters.boardVolatile') }}</v-btn>
+                <v-btn value="stable" :aria-pressed="mode === 'stable'" size="small">{{ t('volatility.filters.boardStable') }}</v-btn>
               </v-btn-toggle>
             </div>
           </div>
           <v-chip-group v-model="category" mandatory column class="an-cats" selected-class="an-chip--on">
-            <v-chip v-for="c in categoryOptions" :key="c" :value="c" size="small">{{ t('volatility.categories.' + c) }}</v-chip>
+            <v-chip v-for="c in categoryOptions" :key="c" :value="c" role="button" :aria-pressed="category === c" size="small">{{ t('volatility.categories.' + c) }}</v-chip>
           </v-chip-group>
           <div class="an-count">{{ t('volatility.filters.count', { n: filtered.length }, filtered.length) }}</div>
         </section>

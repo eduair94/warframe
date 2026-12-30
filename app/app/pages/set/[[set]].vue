@@ -131,7 +131,7 @@
             <v-btn
               v-for="key in BASIS_KEYS"
               :key="key"
-              :value="key"
+              :value="key" :aria-pressed="basis === key"
               size="small"
               :disabled="!supported[key]"
               :title="supported[key] ? t('setDetail.basisHelp.' + key) : t('setDetail.basisUnavailable')"

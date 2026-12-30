@@ -58,8 +58,8 @@
             <div class="an-refine">
               <div class="an-refine__lbl">{{ t('vaultSpikes.filters.window') }}</div>
               <v-btn-toggle v-model="timeframe" mandatory density="compact">
-                <v-btn value="change7d" size="small">7d</v-btn>
-                <v-btn value="change30d" size="small">30d</v-btn>
+                <v-btn value="change7d" :aria-pressed="timeframe === 'change7d'" size="small">7d</v-btn>
+                <v-btn value="change30d" :aria-pressed="timeframe === 'change30d'" size="small">30d</v-btn>
               </v-btn-toggle>
             </div>
             <div class="an-refine">
@@ -68,7 +68,7 @@
             </div>
           </div>
           <v-chip-group v-model="category" mandatory column class="an-cats" selected-class="an-chip--on">
-            <v-chip v-for="c in categoryOptions" :key="c" :value="c" size="small">{{ t('vaultSpikes.categories.' + c) }}</v-chip>
+            <v-chip v-for="c in categoryOptions" :key="c" :value="c" role="button" :aria-pressed="category === c" size="small">{{ t('vaultSpikes.categories.' + c) }}</v-chip>
           </v-chip-group>
           <div class="an-count">{{ t('vaultSpikes.filters.count', { n: filtered.length }, filtered.length) }}</div>
         </section>

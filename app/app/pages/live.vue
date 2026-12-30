@@ -101,10 +101,10 @@
               color="#4fb3bf"
               @update:model-value="onModeChange"
             >
-              <v-btn value="all" size="small">{{ t('live.modes.all') }}</v-btn>
-              <v-btn value="buy" size="small">{{ t('live.modes.buy') }}</v-btn>
-              <v-btn value="sell" size="small">{{ t('live.modes.sell') }}</v-btn>
-              <v-btn value="flip" size="small">{{ t('live.modes.flip') }}</v-btn>
+              <v-btn value="all" :aria-pressed="mode === 'all'" size="small">{{ t('live.modes.all') }}</v-btn>
+              <v-btn value="buy" :aria-pressed="mode === 'buy'" size="small">{{ t('live.modes.buy') }}</v-btn>
+              <v-btn value="sell" :aria-pressed="mode === 'sell'" size="small">{{ t('live.modes.sell') }}</v-btn>
+              <v-btn value="flip" :aria-pressed="mode === 'flip'" size="small">{{ t('live.modes.flip') }}</v-btn>
             </v-btn-toggle>
           </div>
           <div class="an-count">

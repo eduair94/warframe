@@ -43,7 +43,7 @@
             <v-select v-model="sortKey" :items="sortOptions" density="compact" hide-details :label="t('ducatsPage.filters.sortBy')" class="an-field" style="flex: 0 1 220px" @update:model-value="onSortChange"></v-select>
           </div>
           <v-chip-group v-model="category" mandatory column selected-class="an-chip--on" class="an-cats" @update:model-value="onCategoryChange">
-            <v-chip v-for="c in categoryOptions" :key="c" :value="c" size="small">{{ t('ducatsPage.categories.' + c) }}</v-chip>
+            <v-chip v-for="c in categoryOptions" :key="c" :value="c" role="button" :aria-pressed="category === c" size="small">{{ t('ducatsPage.categories.' + c) }}</v-chip>
           </v-chip-group>
           <div class="an-count">{{ t('ducatsPage.filters.count', { n: filtered.length }, filtered.length) }}</div>
         </section>

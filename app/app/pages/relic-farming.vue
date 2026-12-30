@@ -71,8 +71,8 @@
             <div class="an-refine">
               <div class="an-refine__lbl">{{ t('relicFarming.filters.refinement') }}</div>
               <v-btn-toggle v-model="refinement" mandatory density="compact" @update:model-value="onRefinement">
-                <v-btn value="Intact" size="small">{{ t('relicFarming.filters.intact') }}</v-btn>
-                <v-btn value="Radiant" size="small">{{ t('relicFarming.filters.radiant') }}</v-btn>
+                <v-btn value="Intact" :aria-pressed="refinement === 'Intact'" size="small">{{ t('relicFarming.filters.intact') }}</v-btn>
+                <v-btn value="Radiant" :aria-pressed="refinement === 'Radiant'" size="small">{{ t('relicFarming.filters.radiant') }}</v-btn>
               </v-btn-toggle>
             </div>
             <div class="an-mins">
@@ -113,7 +113,7 @@
             <v-chip
               v-for="tv in tierOptions"
               :key="tv"
-              :value="tv"
+              :value="tv" role="button" :aria-pressed="tier === tv"
               size="small"
             >
               {{ tv === 'All' ? t('relicFarming.filters.allTiers') : tv }}

@@ -63,7 +63,7 @@
             <v-select v-model="sortKey" :items="sortOptions" density="compact" hide-details :label="t('flip.filters.sortBy')" class="an-field" style="flex: 0 1 240px" @update:model-value="onSortChange"></v-select>
           </div>
           <v-chip-group v-model="category" mandatory column selected-class="an-chip--on" class="an-cats" @update:model-value="onCategoryChange">
-            <v-chip v-for="c in categoryOptions" :key="c" :value="c" size="small">{{ catLabel(c) }}</v-chip>
+            <v-chip v-for="c in categoryOptions" :key="c" :value="c" role="button" :aria-pressed="category === c" size="small">{{ catLabel(c) }}</v-chip>
           </v-chip-group>
           <div class="an-toggles">
             <v-switch v-model="includeSpeculative" density="compact" hide-details inset color="#d4af5a" :label="t('flip.filters.includeSpeculative')" @update:model-value="onSpeculativeChange"></v-switch>

@@ -41,10 +41,10 @@
         <!-- Direction: which single threshold this target arms. Both persist independently. -->
         <div class="text-caption text-medium-emphasis mb-1">{{ t('portfolio.sheet.directionLabel') }}</div>
         <v-btn-toggle v-model="direction" mandatory divided density="comfortable" color="primary" class="aes__dir mb-4">
-          <v-btn value="below" size="large" class="flex-1-1">
+          <v-btn value="below" :aria-pressed="direction === 'below'" size="large" class="flex-1-1">
             <v-icon start>mdi-arrow-down-bold</v-icon>{{ t('portfolio.sheet.below') }}
           </v-btn>
-          <v-btn value="above" size="large" class="flex-1-1">
+          <v-btn value="above" :aria-pressed="direction === 'above'" size="large" class="flex-1-1">
             <v-icon start>mdi-arrow-up-bold</v-icon>{{ t('portfolio.sheet.above') }}
           </v-btn>
         </v-btn-toggle>

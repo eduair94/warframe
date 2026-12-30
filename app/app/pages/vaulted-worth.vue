@@ -66,12 +66,12 @@
             <div class="an-refine">
               <div class="an-refine__lbl">{{ t('vaultedWorth.filters.verdict') }}</div>
               <v-chip-group v-model="verdictFilter" mandatory column class="an-cats" @update:model-value="onVerdictChange" selected-class="an-chip--on">
-                <v-chip v-for="vk in verdictFilters" :key="vk" :value="vk" size="small">{{ t('vaultedWorth.verdictFilters.' + vk) }}</v-chip>
+                <v-chip v-for="vk in verdictFilters" :key="vk" :value="vk" role="button" :aria-pressed="verdictFilter === vk" size="small">{{ t('vaultedWorth.verdictFilters.' + vk) }}</v-chip>
               </v-chip-group>
             </div>
           </div>
           <v-chip-group v-model="category" mandatory column class="an-cats" @update:model-value="onCategoryChange" selected-class="an-chip--on">
-            <v-chip v-for="c in categoryOptions" :key="c" :value="c" size="small">{{ t('vaultedWorth.categories.' + c) }}</v-chip>
+            <v-chip v-for="c in categoryOptions" :key="c" :value="c" role="button" :aria-pressed="category === c" size="small">{{ t('vaultedWorth.categories.' + c) }}</v-chip>
           </v-chip-group>
           <div class="an-count">{{ t('vaultedWorth.filters.count', { n: filtered.length }, filtered.length) }}</div>
         </section>

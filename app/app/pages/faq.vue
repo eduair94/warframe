@@ -32,7 +32,7 @@
           <button
             type="button"
             class="cr-chip"
-            :class="{ 'is-on': activeCat === null }"
+            :class="{ 'is-on': activeCat === null }" :aria-pressed="activeCat === null"
             @click="pickCat(null)"
           >{{ t('faq.all') }} <span class="cr-chip__n">{{ FAQS.length }}</span></button>
           <button
@@ -40,7 +40,7 @@
             :key="c.key"
             type="button"
             class="cr-chip"
-            :class="{ 'is-on': activeCat === c.key }"
+            :class="{ 'is-on': activeCat === c.key }" :aria-pressed="activeCat === c.key"
             @click="pickCat(activeCat === c.key ? null : c.key)"
           >
             {{ c.title }} <span class="cr-chip__n">{{ countByCat(c.key) }}</span>
