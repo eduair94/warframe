@@ -1,3 +1,6 @@
+import type { WarframeItem } from '~/stores/items'
+import type { NameMap } from '~/stores/translations'
+
 /**
  * Keeps the item catalogue out of the Pinia hydration payload.
  *
@@ -16,7 +19,16 @@
  * hook, replacing the catalogue with an empty array in the payload copy. The
  * live store is left untouched (a shallow clone is written to the payload), and
  * every other store still hydrates normally.
+ *
+ * A page that opens with its first rows takes only the names of those rows: the
+ * dictionary of a language is another 60 KB, and app.vue brings it with the rest.
  */
+const namesOf = (items: WarframeItem[], maps: Record<string, NameMap>) => Object.fromEntries(
+  Object.entries(maps).map(([key, names]) => [key, !key.startsWith('items:') ? names : Object.fromEntries(
+    items.flatMap(({ url_name: slug }) => (slug && names[slug] ? [[slug, names[slug]]] : [])),
+  )]),
+)
+
 export default defineNuxtPlugin({
   name: 'pinia-payload-trim',
   enforce: 'post',
@@ -28,6 +40,9 @@ export default defineNuxtPlugin({
       nuxtApp.payload.pinia = {
         ...pinia,
         items: { ...pinia.items, items: [] },
+        ...(pinia.items.partial && pinia.translations && {
+          translations: { ...pinia.translations, maps: namesOf(pinia.items.items, pinia.translations.maps) },
+        }),
       }
     },
   },

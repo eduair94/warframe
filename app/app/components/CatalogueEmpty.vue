@@ -1,6 +1,6 @@
 <template>
-  <div class="an-empty" :class="{ 'an-empty--waiting': !items.allItems.length && !items.failed }">
-    <slot v-if="items.allItems.length" />
+  <div class="an-empty" :class="{ 'an-empty--waiting': !complete && !items.failed }">
+    <slot v-if="complete" />
     <template v-else-if="items.failed">
       <p role="alert">{{ t('marketFreshness.loadError') }}</p>
       <v-btn variant="outlined" :loading="items.requested" @click="items.requestCatalogue()">{{ t('assistant.retry') }}</v-btn>
@@ -15,6 +15,7 @@
  * once the prices are here: before that the list is empty because they did not arrive.
  */
 const items = useItemsStore()
+const complete = computed(() => items.allItems.length > 0 && !items.partial)
 const { t } = useI18n()
 </script>
 

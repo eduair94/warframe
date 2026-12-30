@@ -672,10 +672,7 @@ const watchedOnly = ref(false)
 const suggestions = computed(() => allItems.value.map((item) => localItemName(item)))
 // Use the same 48-hour market volume as the default table, independently
 // of the current search. The displayed Prime names are the canonical game names.
-const popularSets = computed(() => allItems.value
-  .filter(item => item.item_name.endsWith(' Prime Set') && item.market.volume > 0)
-  .sort((a, b) => b.market.volume - a.market.volume)
-  .slice(0, 3))
+const popularSets = computed(() => popularPrimeSets(allItems.value))
 const marketMenu = { contentClass: 'market-popover' }
 const shortcuts = [
   // First on purpose: it is the page people look for on Google every week.
@@ -694,14 +691,15 @@ const route = useRoute()
 // Shallow, as the store keeps them: sorting thousands of items through deep proxies holds a phone for a second.
 const all_items = shallowRef<any[]>([])
 // The server and the first paint need only the page they show; the browser takes the rest once it is idle.
-const FIRST_ROWS = 50
-const wholeTable = ref(false)
-onNuxtReady(() => { wholeTable.value = true })
+const idle = ref(false)
+onNuxtReady(() => { idle.value = true })
+const wholeTable = computed(() => idle.value && (!items.partial || items.failed))
 const tableItems = computed(() => (wholeTable.value ? all_items.value : mostTraded(all_items.value, FIRST_ROWS)))
 // Until then the count of the footer comes from here: the table only knows the rows it was given.
 const pageText = computed(() => (wholeTable.value || !tableItems.value.length
   ? undefined
-  : vuetifyText('$vuetify.dataFooter.pageText', 1, tableItems.value.length, all_items.value.length)))
+  : vuetifyText('$vuetify.dataFooter.pageText', 1, tableItems.value.length,
+    items.partial && all_items.value.length === allItems.value.length ? items.partial.total : all_items.value.length)))
 const min_volume = ref(0)
 // Deep-linkable search (?q=…): powers the WebSite SearchAction / sitelinks
 // searchbox declared in app.vue and lets any /?q=ash+prime link land pre-filtered.

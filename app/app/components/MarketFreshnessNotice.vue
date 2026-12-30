@@ -25,7 +25,8 @@ const items = useItemsStore()
 const { t } = useI18n()
 // Moved by useMarketClock, in app.vue.
 const clock = useState<number>('market-freshness-clock', () => Date.now())
-const freshness = computed(() => catalogueFreshness(items.allItems, clock.value))
+// The first rows cannot speak for the whole catalogue: the server read it and says it for them.
+const freshness = computed(() => items.partial?.freshness ?? catalogueFreshness(items.allItems, clock.value))
 </script>
 
 <style scoped>

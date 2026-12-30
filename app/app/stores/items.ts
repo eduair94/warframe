@@ -1,4 +1,5 @@
 import { defineStore } from 'pinia'
+import type { PartialCatalogue } from '~/utils/catalogue'
 
 export interface WarframeItem {
   item_name: string
@@ -14,9 +15,11 @@ interface ItemsState {
   items: WarframeItem[]
   locations: any[]
   fortex: Record<string, any>
+  /** Set while `items` is only what the page opened with; app.vue brings the rest. */
+  partial: PartialCatalogue | null
   /** Raised by requestCatalogue(); app.vue owns the fetch and lowers it once settled. */
   requested: boolean
-  /** The last try to bring the catalogue failed and there is nothing to show. */
+  /** The last try to bring the catalogue failed, and it is missing or partial. */
   failed: boolean
 }
 
@@ -25,6 +28,7 @@ export const useItemsStore = defineStore('items', {
     items: [],
     locations: [], // dead: never filled anywhere in the app (parity only)
     fortex: {},     // dead: never filled anywhere in the app (parity only)
+    partial: null,
     requested: false,
     failed: false,
   }),
@@ -64,8 +68,9 @@ export const useItemsStore = defineStore('items', {
     // and the only writer is this action replacing the array wholesale. That
     // replacement is still tracked (the state PROPERTY is reactive), so every
     // computed downstream still updates on refresh.
-    setItems(payload: WarframeItem[]) {
+    setItems(payload: WarframeItem[], partial: PartialCatalogue | null = null) {
       this.items = markRaw(payload)
+      this.partial = partial
       this.failed = false
     },
     /**

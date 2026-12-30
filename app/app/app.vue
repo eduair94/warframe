@@ -14,6 +14,7 @@
 
 <script setup lang="ts">
 import { fetchMarketData } from '~/utils/market-fetch'
+import type { PackedCatalogue } from '~/utils/catalogue'
 import type { WarframeItem } from './stores/items'
 
 // server -> internal origin (no Cloudflare round-trip for the ~2MB SSR fetch),
@@ -127,14 +128,17 @@ const route = useRoute()
 const currentNeedsCatalogue = computed(() => routeNeedsCatalogue(route.name, route.params))
 // Bootstrap belongs to the initial route. Refreshes follow the current one.
 const needsCatalogue = currentNeedsCatalogue.value
-const { data } = await useAsyncData('app-items', async () => {
+const firstRowsOnly = opensWithFirstRows(route.name, route.query)
+const { data } = await useAsyncData('app-items', async (): Promise<PackedCatalogue | null> => {
   if (!needsCatalogue) return null
   const list = await fetchMarketData<WarframeItem[]>(catalogueUrl, CATALOGUE_FETCH).catch(() => null)
-  return list?.length ? packCatalogue(list) : null
+  if (!list?.length) return null
+  if (!firstRowsOnly) return packCatalogue(list)
+  return { ...packCatalogue(openingItems(list)), partial: { total: list.length, freshness: catalogueFreshness(list, Date.now()) } }
 })
 const catalogue = unpackCatalogue(data.value)
 if (catalogue.length) {
-  items.setItems(catalogue)
+  items.setItems(catalogue, data.value?.partial)
 } else if (import.meta.server && needsCatalogue) {
   const event = useRequestEvent()
   if (event) event.node.res.setHeader('Cache-Control', 'no-store, must-revalidate')
@@ -175,6 +179,7 @@ const newestPriceAt = (list: readonly WarframeItem[]): number => {
 let refreshTimer: ReturnType<typeof setInterval> | undefined
 let lastRefreshAt = catalogue.length ? Date.now() : 0
 let refreshing = false
+const incomplete = () => !items.allItems.length || !!items.partial
 const refreshCatalogue = (force = false, onRequest = false) => {
   if ((!currentNeedsCatalogue.value && !onRequest) || refreshing) return
   if (!force && Date.now() - lastRefreshAt < REFRESH_MIN_GAP_MS) return
@@ -190,7 +195,7 @@ const refreshCatalogue = (force = false, onRequest = false) => {
     .catch(() => {})
     .finally(() => {
       refreshing = items.requested = false
-      items.failed = !items.allItems.length
+      items.failed = incomplete()
     })
 }
 // A dialog on a catalogue-free page asked for live prices. Pages that carry the
@@ -199,8 +204,8 @@ watch(
   () => items.requested,
   (requested) => {
     if (!requested) return
-    const empty = !items.allItems.length
-    if (empty || !currentNeedsCatalogue.value) refreshCatalogue(empty, true)
+    const missing = incomplete()
+    if (missing || !currentNeedsCatalogue.value) refreshCatalogue(missing, true)
     if (!refreshing) items.requested = false
   }
 )
@@ -217,7 +222,7 @@ watch(
   ([name, needed], [, neededBefore]) => {
     if (routeNeedsItemNames(name)) translations.ensureScope('items', locale.value)
     if (!needed) return
-    if (!items.allItems.length) refreshCatalogue(true)
+    if (incomplete()) refreshCatalogue(true)
     else if (!neededBefore) refreshCatalogue()
   }
 )
@@ -249,6 +254,12 @@ onMounted(() => {
     // blank-render rate is visible instead of only showing up as bounces.
     trackAction('catalogue_empty')
     refreshCatalogue(true)
+  } else if (items.partial) {
+    // The rest of the market, and of its names, once the page answers.
+    onNuxtReady(() => {
+      if (routeNeedsItemNames(route.name)) translations.ensureScope('items', locale.value, true)
+      refreshCatalogue(true)
+    })
   } else if (needsCatalogue && Date.now() - newestPriceAt(items.allItems) > MOUNT_REFRESH_AFTER_MS) {
     refreshCatalogue(true)
   }

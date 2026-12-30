@@ -36,12 +36,13 @@ export const useTranslationsStore = defineStore('translations', {
     /**
      * Ensures the dictionary for `scope`+`locale` is loaded (once). No-op for
      * English or an already-loaded pair. Safe to call repeatedly and from both
-     * SSR and client (e.g. a locale switch).
+     * SSR and client (e.g. a locale switch). `again` brings it once more: a page that
+     * opens with its first rows carries only their names.
      */
-    async ensureScope(scope: string, locale: string): Promise<void> {
+    async ensureScope(scope: string, locale: string, again = false): Promise<void> {
       if (!locale || locale === 'en') return
       const key = `${scope}:${locale}`
-      if (this.loaded[key]) return
+      if (this.loaded[key] && !again) return
       this.loaded[key] = true // optimistic guard against duplicate concurrent fetches
       try {
         const base = useApiBase()
@@ -51,8 +52,8 @@ export const useTranslationsStore = defineStore('translations', {
         )
         this.maps[key] = res?.map || {}
       } catch {
-        // Leave the map empty (English fallback) and allow a later retry.
-        this.maps[key] = {}
+        // Keep what there is (English fallback for the rest) and allow a later retry.
+        this.maps[key] ??= {}
         this.loaded[key] = false
       }
     },

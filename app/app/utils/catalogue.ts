@@ -26,6 +26,7 @@
  * otherwise it will be `undefined` after unpacking even though the API sends it.
  */
 import type { WarframeItem } from '~/stores/items'
+import type { CatalogueFreshness } from '~/utils/market-freshness'
 
 /** Constant wrapper around every warframe.market thumbnail path. */
 const THUMB_PREFIX = 'items/images/en/thumbs/'
@@ -74,7 +75,15 @@ type PackedRow = [
   number?, // 17 maxRank (v2, omitted for unranked items)
 ]
 
+/** What a page that ships only its first rows says about the catalogue it left out. */
+export interface PartialCatalogue {
+  total: number
+  freshness: CatalogueFreshness
+}
+
 export interface PackedCatalogue {
+  /** Set when `rows` is only what the page opens with (see opensWithFirstRows). */
+  partial?: PartialCatalogue
   /** Format version — bump if the tuple layout ever changes. */
   v: 1 | 2
   /** Tag dictionary; rows reference tags by index. */
@@ -244,6 +253,11 @@ const baseRouteName = (routeName: string): string => routeName.split('___')[0] ?
 export function routeNeedsItemNames(routeName: unknown): boolean {
   if (routeNeedsCatalogue(routeName)) return true
   return ITEM_NAME_ROUTES.has(baseRouteName(String(routeName)))
+}
+
+/** The home without a search: it opens with 50 rows, and the browser brings the rest once the page is up. */
+export function opensWithFirstRows(routeName: unknown, query: Record<string, unknown> = {}): boolean {
+  return baseRouteName(String(routeName)) === 'index' && !query.q
 }
 
 export function routeNeedsCatalogue(routeName: unknown, params: Record<string, unknown> = {}): boolean {

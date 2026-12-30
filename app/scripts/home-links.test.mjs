@@ -10,7 +10,7 @@ import { RouterLink } from 'vue-router'
 import * as vuetify from 'vuetify/dist/vuetify.js'
 import * as relativeTime from '../app/utils/relative-time.ts'
 import { compareSpread, spreadOf } from '../app/utils/marketLookup.ts'
-import { mostTraded } from '../app/utils/first-rows.ts'
+import { FIRST_ROWS, mostTraded, openingItems, popularPrimeSets } from '../app/utils/first-rows.ts'
 import { loadSsrComponent } from './helpers/ssr-component.mjs'
 import { compile, declarations, locales, createLocalizedRouting } from './helpers/locale-routing.mjs'
 
@@ -72,10 +72,10 @@ let rendered = []
 let given = []
 const storeOf = state => () => ({ allItems: [], failed: false, requested: false, requestCatalogue() {}, ...state })
 const emptyList = state => loadSsrComponent(new URL('../app/components/CatalogueEmpty.vue', import.meta.url), {
-  useItemsStore: storeOf(state), useI18n: () => ({ t: key => key }),
+  computed: vue.computed, useItemsStore: storeOf(state), useI18n: () => ({ t: key => key }),
 })
 
-async function renderHome(q = '') {
+async function renderHome(q = '', store = { allItems: catalogue }) {
   const { router, localePath, localeRef } = await createLocalizedRouting('es', [
     '/', '/set/:set?', '/relic/:relic?', '/comparison', '/relics-value', '/guides', '/portfolio',
   ])
@@ -86,15 +86,15 @@ async function renderHome(q = '') {
   }
   const scope = {
     exports: {}, require: name => { assert.ok(imports[name], name); return imports[name] },
-    compareSpread, spreadOf, mostTraded: (items, count) => rendered = mostTraded(given = items, count), shallowRef: vue.shallowRef, onNuxtReady: () => {}, useReturnFocus: () => {}, useApiBase: () => '', useAnalytics: () => ({}), useState: (_, init) => vue.ref(init()),
+    FIRST_ROWS, popularPrimeSets, compareSpread, spreadOf, mostTraded: (items, count) => rendered = mostTraded(given = items, count), shallowRef: vue.shallowRef, onNuxtReady: () => {}, useReturnFocus: () => {}, useApiBase: () => '', useAnalytics: () => ({}), useState: (_, init) => vue.ref(init()),
     useRoute: () => router.currentRoute.value, useLocalePath: () => localePath,
     useI18n: () => ({ t: key => key, locale: localeRef }),
     useLocalizedName: () => ({ localItemName: item => item.item_name.replace('Lith C7 Relic', 'Reliquia Lith C7') }),
-    useItemsStore: () => ({ allItems: catalogue }), useUserData: () => ({ watchlist: vue.ref({}) }),
+    useItemsStore: () => store, useUserData: () => ({ watchlist: vue.ref({}) }),
   }
   runInNewContext(home, scope)
   const app = vue.createSSRApp(scope.exports.default)
-  app.config.globalProperties.spreadOf = spreadOf
+  Object.assign(app.config.globalProperties, { spreadOf, FIRST_ROWS })
   app.use(router)
   app.use(vuetify.createVuetify({ ssr: true, components: vuetify.components, directives: vuetify.directives }))
   app.component('NuxtLink', RouterLink)
@@ -151,6 +151,15 @@ test('the first render explains the market, offers a real popular set and keeps 
   assert.equal(attribute(filters, 'aria-expanded'), 'false')
 })
 
+test('with only its first rows the home shows the same page, and counts the whole market', async () => {
+  const whole = await renderHome()
+  const first = await renderHome('', { allItems: openingItems(catalogue), partial: { total: 4005 } })
+  assert.deepEqual(first.hrefs, whole.hrefs)
+  const buttons = page => page.tags('button').map(node => text(node).trim())
+  assert.deepEqual(buttons(first), buttons(whole))
+  assert.ok(first.tags('div').some(node => text(node).trim() === '1-50 of 4005'))
+})
+
 test('initial homepage searches filter SSR rows by localized or English names, including no matches', async () => {
   assert.deepEqual((await renderHome('reliquia')).hrefs, [marketHref(fixtures[1])])
   assert.deepEqual((await renderHome('Relic')).hrefs, [marketHref(fixtures[1])])
@@ -169,6 +178,9 @@ test('an empty list says why: prices on their way, prices that did not arrive, o
     return renderer.renderToString(app)
   }
   assert.match(await say({ allItems: catalogue }), /nothing matches/)
+  // The first rows are not the market: nothing among them is not nothing.
+  assert.match(await say({ allItems: catalogue, partial: { total: 4005 } }), /marketFreshness\.loading/)
+  assert.match(await say({ allItems: catalogue, partial: { total: 4005 }, failed: true }), /marketFreshness\.loadError/)
   assert.match(await say({}), /role="status"[^>]*>marketFreshness\.loading/)
   const failed = await say({ failed: true })
   assert.match(failed, /role="alert"[^>]*>marketFreshness\.loadError/)

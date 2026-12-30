@@ -6,7 +6,8 @@ import { ofetch } from 'ofetch'
 import ts from 'typescript'
 import { parse } from '@vue/compiler-sfc'
 import { computed, reactive, shallowRef, ref, watch } from 'vue'
-import { catalogueAddress, packCatalogue, unpackCatalogue, routeNeedsCatalogue, routeNeedsItemNames } from '../app/utils/catalogue.ts'
+import { catalogueAddress, opensWithFirstRows, packCatalogue, unpackCatalogue, routeNeedsCatalogue, routeNeedsItemNames } from '../app/utils/catalogue.ts'
+import { mostTraded, openingItems, popularPrimeSets } from '../app/utils/first-rows.ts'
 import { fetchMarketData } from '../app/utils/market-fetch.ts'
 
 afterEach(() => { delete globalThis.window; delete globalThis.$fetch })
@@ -75,7 +76,7 @@ test('explicit stronger caller cache policies remain intact', async () => {
   assert.deepEqual(requests.map((request) => request.cache), ['no-store', 'reload'])
 })
 
-async function loadAsyncDataHandler(relativePath, key) {
+async function loadAsyncDataHandler(relativePath, key, extra) {
   const source = await readFile(new URL(relativePath, import.meta.url), 'utf8')
   const script = relativePath.endsWith('.vue') ? parse(source).descriptor.scriptSetup.content : source
   const file = ts.createSourceFile(relativePath, script, ts.ScriptTarget.Latest, true)
@@ -95,7 +96,7 @@ async function loadAsyncDataHandler(relativePath, key) {
     base: 'https://warframe.digitalshopuy.com',
     catalogueUrl: 'https://warframe.digitalshopuy.com/?schema=rank-prices-v1',
     needsCatalogue: true, CATALOGUE_FETCH: { retry: 2, retryDelay: 400, timeout: 25000 },
-    packCatalogue: (rows) => rows, packAnalytics: (rows) => rows, fields: [], keep: undefined,
+    packCatalogue: (rows) => rows, packAnalytics: (rows) => rows, fields: [], keep: undefined, firstRowsOnly: false, ...extra,
   }
   runInNewContext(compiled, context)
   return context.exports.load
@@ -135,7 +136,7 @@ test('the initial market table receives maxRank, including zero, without padding
 
 // Run the app's actual setup with Vue's reactive route and controllable browser
 // events. A click and Back/Forward both change the route through the router.
-async function mountCatalogue(name, initial = []) {
+async function mountCatalogue(name, initial = [], partial) {
   const source = await readFile(new URL('../app/app.vue', import.meta.url), 'utf8')
   const script = parse(source).descriptor.scriptSetup.content.replaceAll('import.meta.server', 'false')
   const compiled = ts.transpileModule(script, {
@@ -144,7 +145,7 @@ async function mountCatalogue(name, initial = []) {
   // As in Nuxt: every field reads one ref, replaced on each move.
   const current = shallowRef({ name, params: {}, query: {} })
   const route = Object.defineProperties({}, Object.fromEntries(['name', 'params', 'query'].map(key => [key, { get: () => current.value[key] }])))
-  const store = reactive({ allItems: [], requested: false, setItems(rows) { this.allItems = rows } })
+  const store = reactive({ allItems: [], requested: false, setItems(rows, part = null) { this.allItems = rows; this.partial = part } })
   const pending = []
   const actions = []
   const scopes = []
@@ -165,7 +166,7 @@ async function mountCatalogue(name, initial = []) {
     useItemsStore: () => store, useRoute: () => route, useI18n: () => ({ locale: ref('es') }),
     useAnalytics: () => ({ trackAction: action => actions.push(action) }), useHead: () => {},
     useTranslationsStore: () => ({ ensureScope: (...args) => scopes.push(args) }),
-    useAsyncData: () => ({ data: ref(packCatalogue(initial)) }),
+    useAsyncData: () => ({ data: ref({ ...packCatalogue(initial), partial }) }), opensWithFirstRows, onNuxtReady: fn => fn(),
     Date: class extends Date { static now() { return now } },
     useMarketClock: () => { events.clock = true },
     setInterval: fn => { events.poll = fn }, onMounted: fn => fn(), onBeforeUnmount: () => {},
@@ -212,6 +213,53 @@ test('reading a guide or tool never polls the market, and returning to prices re
   f.events.visibilitychange()
   assert.equal(f.pending.length, 1)
   await f.answer([])
+})
+
+const market = Array.from({ length: 300 }, (_, i) => ({ item_name: `Part ${i}`, url_name: `part_${i}`, tags: [], market: { volume: i, sell: 5 } }))
+for (const [at, name] of [[3, 'Ash Prime Set'], [1, 'Loki Prime Set'], [2, 'Nova Prime Set'], [0, 'Dead Prime Set']]) market[at].item_name = name
+
+test('the home carries only what it opens with, in the order of the catalogue', async () => {
+  const opening = openingItems(market)
+  assert.equal(opening.length, 53)
+  assert.deepEqual(mostTraded(opening, 50), mostTraded(market, 50))
+  assert.deepEqual(popularPrimeSets(opening), popularPrimeSets(market))
+  assert.deepEqual(popularPrimeSets(market).map(item => item.item_name), ['Ash Prime Set', 'Nova Prime Set', 'Loki Prime Set'])
+  assert.deepEqual(opening, market.filter(item => opening.includes(item)))
+  // A search has to look at the whole market on the server.
+  assert.deepEqual([['index___es'], ['index___es', { q: 'ash' }], ['live___es'], [undefined]].map(args => opensWithFirstRows(...args)), [true, false, false, false])
+  globalThis.window = {}
+  useFetchAdapter(() => market)
+  const load = await loadAsyncDataHandler('../app/app.vue', 'app-items', { firstRowsOnly: true, openingItems, packCatalogue, catalogueFreshness: list => ({ status: 'seen ' + list.length }) })
+  const sent = await load()
+  assert.deepEqual([sent.rows.length, sent.partial.total, sent.partial.freshness.status], [53, 300, 'seen 300'])
+})
+
+test('the document of the home has the names of its rows, not the whole dictionary', async () => {
+  const source = await readFile(new URL('../app/plugins/pinia-payload-trim.server.ts', import.meta.url), 'utf8')
+  const code = ts.transpileModule(source, { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS } }).outputText
+  const trim = pinia => {
+    const nuxtApp = { payload: { pinia } }
+    runInNewContext(code, { exports: {}, defineNuxtPlugin: plugin => plugin.hooks['app:rendered'](), useNuxtApp: () => nuxtApp })
+    return JSON.parse(JSON.stringify(nuxtApp.payload.pinia))
+  }
+  const maps = { 'items:es': { ash: 'Ceniza', loki: 'Loqui' }, 'weapons:es': { braton: 'Fusil' } }
+  const store = partial => ({ items: { items: [{ url_name: 'ash' }, { url_name: 'new' }], partial }, translations: { maps, loaded: { 'items:es': true } } })
+  const first = trim(store({ total: 300 }))
+  assert.deepEqual(first.items, { items: [], partial: { total: 300 } })
+  assert.deepEqual(first.translations, { maps: { 'items:es': { ash: 'Ceniza' }, 'weapons:es': { braton: 'Fusil' } }, loaded: { 'items:es': true } })
+  assert.deepEqual(trim(store(null)).translations.maps, maps)
+})
+
+test('the home brings the rest of the market and of its names by itself, and says when it could not', async () => {
+  const f = await mountCatalogue('index___es', market.slice(0, 53), { total: 300 })
+  assert.equal(f.store.partial.total, 300)
+  assert.deepEqual([f.pending.length, f.actions, f.scopes.at(-1)], [1, [], ['items', 'es', true]])
+  await f.answer([])
+  assert.deepEqual([f.store.allItems.length, f.store.failed], [53, true])
+  await f.navigate('live___es')
+  assert.deepEqual([f.pending.length, f.store.failed], [1, false], 'another page does not settle for the first rows')
+  await f.answer(market)
+  assert.deepEqual([f.store.allItems.length, f.store.partial, f.store.failed], [300, null, false])
 })
 
 test('without prices, the notice stays still during the poll and starts over on another page', async () => {
