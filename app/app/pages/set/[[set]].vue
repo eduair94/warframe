@@ -101,9 +101,19 @@
             />
           </div>
 
-          <div class="st-verdict" :class="'is-' + active.verdict">
+          <!-- "Buy the set" reads as a button, so it takes you there: to the orders of the set, or to its parts below. -->
+          <component
+            :is="verdictLink ? 'a' : 'div'"
+            v-bind="verdictLink"
+            class="st-verdict"
+            :class="'is-' + active.verdict"
+            @click="active.verdict === 'set' && trackMarketOpen(payload.set.url_name, { source: 'verdict', is_set: true })"
+          >
             <div class="st-verdict__lbl">{{ t('setDetail.deal') }}</div>
-            <div class="st-verdict__head">{{ t('setDetail.verdict.' + active.verdict) }}</div>
+            <div class="st-verdict__head">
+              {{ t('setDetail.verdict.' + active.verdict) }}
+              <v-icon v-if="verdictLink" size="16" aria-hidden="true">{{ active.verdict === 'set' ? 'mdi-open-in-new' : 'mdi-chevron-down' }}</v-icon>
+            </div>
             <div class="st-verdict__plat">
               {{ fmtSigned(Math.abs(active.save)) }}<span>p</span>
             </div>
@@ -117,7 +127,7 @@
                     })
               }}
             </div>
-          </div>
+          </component>
         </div>
 
         <!-- Pricing basis toggle -->
@@ -171,7 +181,7 @@
         </div>
 
         <!-- Ledger: the assembled set, then every part -->
-        <div v-if="!isMobile" class="an-tablewrap st-tablewrap">
+        <div v-if="!isMobile" id="set-parts" class="an-tablewrap st-tablewrap">
           <table class="an-table st-table">
             <thead>
               <tr>
@@ -264,7 +274,7 @@
         </div>
 
         <!-- Mobile: one card per ledger row -->
-        <div v-else class="an-cards st-cards">
+        <div v-else id="set-parts" class="an-cards st-cards">
           <div v-for="row in ledger" :key="row.node.url_name" class="an-card" :class="{ 'is-top': row.isSet }">
             <div class="an-card__head">
               <img
@@ -751,6 +761,10 @@ function nameOf(node: SetNode): string {
 function mkt(urlName: string): string {
   return 'https://warframe.market/items/' + urlName
 }
+const verdictLink = computed(() => {
+  if (active.value.verdict === 'set') return { href: mkt(payload.value!.set.url_name), target: '_blank', rel: 'noopener' }
+  return active.value.verdict === 'parts' ? { href: '#set-parts' } : undefined
+})
 function onImgError(e: any) {
   const img = e.target
   if (!img || img.dataset.fallback) return
@@ -998,6 +1012,15 @@ onMounted(() => {
   border-left: 3px solid var(--orokin);
   background: rgba(200, 168, 92, 0.05);
   padding: 16px 20px;
+}
+#set-parts { scroll-margin-top: 80px; }
+a.st-verdict {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+a.st-verdict:hover .st-verdict__head {
+  text-decoration: underline;
 }
 .st-verdict.is-parts {
   border-left-color: var(--energy);
