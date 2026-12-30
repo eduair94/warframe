@@ -294,6 +294,7 @@ const emit = defineEmits<{
   (e: 'update:modelValue', value: boolean): void
   (e: 'open-item', itemName: string, thumb: string): void
 }>()
+useReturnFocus(() => props.modelValue)
 
 const { t } = useI18n()
 const { localName, localItemName } = useLocalizedName()

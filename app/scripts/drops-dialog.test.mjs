@@ -14,7 +14,7 @@ const row = { item_name: 'Continuity', url_name: 'continuity', tags: [], market:
 
 async function loadDialog(store) {
   const dialog = await loadSsrComponent(new URL('../app/components/DropLocationsDialog.vue', import.meta.url), {
-    ref: vue.ref, computed: vue.computed, watch: vue.watch, encodeURIComponent,
+    ref: vue.ref, computed: vue.computed, watch: vue.watch, encodeURIComponent, useReturnFocus: () => {},
     buildItemIndex, resolveMarketItem, marketSignal, itemWikiUrl: () => '',
     useI18n: () => ({ t: key => key.split('.').reduce((node, part) => node?.[part], dropDialog.es) ?? key }),
     useLocalePath: () => path => path, useApiBase: () => '', useItemsStore: () => store,

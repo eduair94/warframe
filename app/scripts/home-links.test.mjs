@@ -77,7 +77,7 @@ async function renderHome(q = '') {
   }
   const scope = {
     exports: {}, require: name => { assert.ok(imports[name], name); return imports[name] },
-    compareSpread, spreadOf, useApiBase: () => '', useAnalytics: () => ({}), useState: (_, init) => vue.ref(init()),
+    compareSpread, spreadOf, useReturnFocus: () => {}, useApiBase: () => '', useAnalytics: () => ({}), useState: (_, init) => vue.ref(init()),
     useRoute: () => router.currentRoute.value, useLocalePath: () => localePath,
     useI18n: () => ({ t: key => key, locale: localeRef }),
     useLocalizedName: () => ({ localItemName: item => item.item_name.replace('Lith C7 Relic', 'Reliquia Lith C7') }),

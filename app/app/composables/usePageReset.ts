@@ -7,10 +7,11 @@ import { useItemsStore } from '~/stores/items'
  */
 export function usePageReset(list: WatchSource | WatchSource[], page: Ref<number>, pageCount: Readonly<Ref<number>>) {
   const store = useItemsStore()
-  let catalogue = store.allItems
+  // True only while Vue works through one refresh: a list that does not depend on the catalogue never sees it.
+  let refreshed = false
+  watch(() => store.allItems, () => { refreshed = true }, { flush: 'sync' })
+  watch(() => store.allItems, () => { refreshed = false }, { flush: 'post' })
   watch(list, () => {
-    const refreshed = store.allItems !== catalogue
-    catalogue = store.allItems
     page.value = refreshed ? Math.min(page.value, pageCount.value) : 1
   })
 }

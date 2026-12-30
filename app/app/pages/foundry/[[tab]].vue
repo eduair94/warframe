@@ -1028,6 +1028,7 @@ function flushCounters() {
 
 // ---------------------------------------------------- import / export
 const importOpen = ref(false)
+useReturnFocus(importOpen)
 const importMsg = ref('')
 const importBad = ref(false)
 const pasteText = ref('')

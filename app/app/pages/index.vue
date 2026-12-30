@@ -723,6 +723,7 @@ const activeFilters = computed(() =>
 )
 const detailedItems = ref(new Set<string>())
 const transactionDialog = ref(false)
+useReturnFocus(transactionDialog)
 const selectedTransactionItem = ref<any>(null)
 const priceHistoryPoints = ref<any[]>([])
 const priceHistoryTrend = ref<any>(null)

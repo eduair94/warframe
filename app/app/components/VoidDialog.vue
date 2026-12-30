@@ -43,6 +43,7 @@ withDefaults(defineProps<{
 }>(), { eyebrow: undefined, tone: 'gold', maxWidth: 460 })
 const emit = defineEmits<{ submit: [] }>()
 const open = defineModel<boolean>({ default: false })
+useReturnFocus(open)
 </script>
 
 <style scoped>

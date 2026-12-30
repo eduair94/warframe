@@ -409,12 +409,15 @@ const filtered = computed<any[]>(() => {
   })
   const val = SORTERS[sortKey.value] || volP
   const dir = sortDir.value === 'asc' ? 1 : -1
+  const againstFair = sortKey.value === 'signal' || sortKey.value === 'overprice'
+  const isMissing = (r: any) => (againstFair ? !(avgP(r) > 0 && sellP(r) > 0) : typeof val(r) === 'number' && !(Number(val(r)) > 0))
   return base.slice().sort((a, b) => {
     const va = val(a)
     const vb = val(b)
     if (typeof va === 'string' || typeof vb === 'string') return dir * String(va).localeCompare(String(vb))
-    // A row without that price shows a dash: last in both directions.
-    if (!va || !vb) return Number(!va) - Number(!vb)
+    // A row that shows a dash in that column goes last in both directions.
+    const missing = Number(isMissing(a)) - Number(isMissing(b))
+    if (missing) return missing
     return dir * ((va as number) - (vb as number))
   })
 })
@@ -599,6 +602,7 @@ function agoOf(url: string): string {
 // --- order-book detail (click a row to see the real offers + a worth-it call) ---
 const detailRow = ref<any | null>(null)
 const showDetail = ref(false)
+useReturnFocus(showDetail)
 const detail = computed<LiveUpdate | null>(() =>
   detailRow.value ? live.value[detailRow.value.url_name] || null : null,
 )

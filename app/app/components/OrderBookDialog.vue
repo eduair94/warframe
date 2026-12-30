@@ -177,6 +177,7 @@ const props = withDefaults(
   { modelValue: false, item: null },
 )
 const emit = defineEmits<{ (e: 'update:modelValue', value: boolean): void }>()
+useReturnFocus(() => props.modelValue)
 
 const { t } = useI18n()
 const { localItemName } = useLocalizedName()

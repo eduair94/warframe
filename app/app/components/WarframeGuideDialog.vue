@@ -189,6 +189,7 @@ const emit = defineEmits<{
   (e: 'update:modelValue', v: boolean): void
   (e: 'locate', payload: GuideLocate): void
 }>()
+useReturnFocus(() => props.modelValue)
 
 // fullscreen below 960px — matches this component's own CSS breakpoint
 // (Vuetify's default `mobile` flips at 1280, which would fullscreen desktops)

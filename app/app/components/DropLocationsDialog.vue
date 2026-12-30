@@ -243,6 +243,7 @@ const props = withDefaults(
   { modelValue: false, itemName: '', urlName: '', thumb: '' },
 )
 const emit = defineEmits<{ (e: 'update:modelValue', value: boolean): void }>()
+useReturnFocus(() => props.modelValue)
 
 const { t } = useI18n()
 const localePath = useLocalePath()

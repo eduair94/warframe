@@ -45,6 +45,7 @@ const props = defineProps<{
   activeUntilMs?: number
 }>()
 defineEmits<{ 'update:modelValue': [open: boolean] }>()
+useReturnFocus(() => props.modelValue)
 
 const { t, locale } = useI18n()
 const localePath = useLocalePath()

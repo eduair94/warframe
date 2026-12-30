@@ -62,6 +62,7 @@ const { localItemName } = useLocalizedName();
 const { trackMarketOpen } = useAnalytics();
 
 const dialog = defineModel<boolean>({ required: true });
+useReturnFocus(dialog);
 
 const props = defineProps<{
   items?: any[];

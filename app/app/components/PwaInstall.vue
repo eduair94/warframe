@@ -8,6 +8,7 @@ const { canInstall, installed, isIos, isStandalone, promptInstall } = usePwaInst
 const { trackPwa } = useAnalytics()
 
 const iosDialog = ref(false)
+useReturnFocus(iosDialog)
 
 const showButton = computed(
   () => !installed.value && (canInstall.value || (isIos.value && !isStandalone.value)),

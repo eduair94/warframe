@@ -30,6 +30,19 @@ test('a filter goes back to the first page; a refresh of the catalogue keeps the
   assert.equal(page.value, 1)
 })
 
+test('a list that does not come from the catalogue still goes back after a refresh', async () => {
+  const store = globalThis.testItems = shallowReactive({ allItems: [1] })
+  const min = ref(0), page = ref(5)
+  usePageReset(computed(() => Array.from({ length: 90 }, (_, i) => i).filter(i => i >= min.value)), page, ref(9))
+  store.allItems = [2]
+  await nextTick()
+  await nextTick()
+  assert.equal(page.value, 5)
+  min.value = 1
+  await nextTick()
+  assert.equal(page.value, 1)
+})
+
 test('no table resets its page each time its rows are computed', async () => {
   const dir = new URL('../app/pages/', import.meta.url)
   for (const file of (await readdir(dir)).filter(name => name.endsWith('.vue'))) {

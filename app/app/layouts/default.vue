@@ -64,6 +64,7 @@
       id="site-navigation"
       v-model="drawer"
       :temporary="!tourActive"
+      :retain-focus="!tourActive"
       color="#0a0b14"
       width="278"
       class="nav-drawer"
@@ -229,6 +230,19 @@ const drawerSections = computed(() => {
 function scrollTop() {
   window.scrollTo(0, 0)
 }
+
+// The open menu covers the page, so the keyboard goes into it, stays there, and Escape closes it.
+useReturnFocus(drawer)
+function closeOnEscape(event: KeyboardEvent) {
+  if (event.key === 'Escape') drawer.value = false
+}
+watch(() => drawer.value && !tourActive.value, async (open) => {
+  if (!open) return document.removeEventListener('keydown', closeOnEscape)
+  document.addEventListener('keydown', closeOnEscape)
+  await nextTick()
+  document.querySelector<HTMLElement>('#site-navigation a')?.focus({ preventScroll: true })
+})
+onBeforeUnmount(() => document.removeEventListener('keydown', closeOnEscape))
 
 function toggleDrawer() {
   drawer.value = !drawer.value
