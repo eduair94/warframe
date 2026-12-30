@@ -1085,11 +1085,11 @@ function finishLoading(attempt = 0) {
 .sc-reward.is-dud { opacity: 0.75; }
 .sc-reward.is-focus {
   background: rgba(53, 214, 208, 0.1);
-  box-shadow: inset 2px 0 0 #35d6d0;
+  box-shadow: inset 0 0 0 1px rgba(53, 214, 208, 0.45);
   border-radius: 2px;
 }
 .sc-reward.is-focus .sc-reward__name { color: #7ff0eb; }
-.sc-reward.is-forma { background: rgba(231, 207, 149, 0.08); box-shadow: inset 2px 0 0 #e7cf95; }
+.sc-reward.is-forma { background: rgba(231, 207, 149, 0.08); box-shadow: inset 0 0 0 1px rgba(231, 207, 149, 0.35); }
 .sc-reward.is-forma .sc-reward__name { color: #e7cf95; }
 .sc-node__forma { vertical-align: -2px; margin-left: 5px; }
 .sc-reward__thumb { width: 30px; height: 30px; object-fit: contain; }

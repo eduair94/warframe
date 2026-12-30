@@ -9,11 +9,10 @@
           class="scw__btn"
           :class="{ 'is-on': w.planet === selected }"
           :aria-pressed="w.planet === selected ? 'true' : 'false'"
-          :aria-label="t('starChart.a11y.planet', { planet: w.planet, value: format(w.value), count: w.nodeCount })"
           @click="emit('select', w.planet)"
         >
           <span class="scw__name">{{ w.planet }}</span>
-          <span class="scw__val" aria-hidden="true">{{ format(w.value) }}<small>p</small></span>
+          <span class="scw__val">{{ format(w.value) }}<small>p</small></span>
         </button>
       </li>
     </ul>
@@ -22,7 +21,7 @@
 
 <script setup lang="ts">
 defineProps<{
-  worlds: { planet: string; value: number; nodeCount: number }[]
+  worlds: { planet: string; value: number }[]
   selected: string
   format: (n: number) => string
 }>()

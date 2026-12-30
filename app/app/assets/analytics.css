@@ -483,7 +483,7 @@
   background: rgba(200, 168, 92, 0.08);
 }
 .an-table tbody tr.is-top td.col-name {
-  box-shadow: inset 3px 0 0 var(--orokin);
+  color: var(--gold-ink);
 }
 .an-table td.grp-a {
   background: rgba(53, 214, 208, 0.05);
@@ -570,7 +570,7 @@
     display: none;
   }
   .an-table.is-cards tr.is-top td.col-name {
-    box-shadow: inset 3px 0 0 var(--orokin);
+    background: rgba(200, 168, 92, 0.18);
   }
 }
 

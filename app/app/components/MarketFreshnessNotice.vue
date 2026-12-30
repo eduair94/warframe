@@ -42,7 +42,6 @@ onBeforeUnmount(() => {
   margin: 0 0 1rem;
   padding: 0.85rem 1rem;
   border: 1px solid rgba(212, 175, 90, 0.35);
-  border-left: 3px solid #d4af5a;
   border-radius: 6px;
   background: rgba(212, 175, 90, 0.06);
   color: #d2d6e0;
