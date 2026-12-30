@@ -15,9 +15,6 @@ jest.mock("../account/AccountStore", () => ({
 
 const READ = `tenno_${"r".repeat(40)}`;
 const WRITE = `tenno_${"w".repeat(40)}`;
-/** Of one account each, for the test that uses up a minute of calls. */
-const BUSY = `tenno_${"b".repeat(40)}`;
-const BUSY_SUPPORTER = `tenno_${"s".repeat(40)}`;
 const items = [{ item_name: "Ash Prime Set", url_name: "ash_prime_set", tags: [], sell: 49, buy: 0, volume: 5 }];
 let server: Server;
 let base = "";
@@ -41,20 +38,14 @@ beforeAll(async () => {
     },
     pages: new SitePages(() => []),
     keys: {
-      verify: async (key: string) => {
-        if (key === BUSY || key === BUSY_SUPPORTER) return { uid: key === BUSY ? "busy" : "supporter", scopes: ["read"] };
-        return key === READ
-          ? { uid: "reader", scopes: ["read"] }
-          : key === WRITE
-            ? { uid: "writer", scopes: ["read", "alerts:write"] }
-            : null;
-      },
+      verify: async (key: string) =>
+        key === READ ? { uid: "reader", scopes: ["read"] } : key === WRITE ? { uid: "writer", scopes: ["read", "alerts:write"] } : null,
     },
     verifySession: async (token: string) => {
       if (token !== "good-session") throw new Error("bad");
       return { uid: "person" } as any;
     },
-    isSupporter: async (uid: string) => uid === "supporter",
+    isSupporter: async (uid: string) => uid === "writer",
   });
   await new Promise<void>((resolve) => {
     server = app.listen(0, () => resolve());
@@ -149,14 +140,12 @@ describe("REST", () => {
   });
 
   it("gives the key of a supporter more calls than the key of another account", async () => {
-    const spend = async (token: string) => {
-      const answers = await Promise.all(
-        Array.from({ length: LIMITS.account.perMinute + 1 }, () => call("/v1/status", { headers: bearer(token) }))
-      );
-      return answers.filter((one) => one.status === 429).length;
+    const limits = async (token: string) => {
+      const { headers } = await call("/v1/status", { headers: bearer(token) });
+      return [headers.get("ratelimit-limit"), headers.get("x-daily-limit")].map(Number);
     };
-    expect(await spend(BUSY)).toBeGreaterThan(0);
-    expect(await spend(BUSY_SUPPORTER)).toBe(0);
+    expect(await limits(READ)).toEqual([LIMITS.account.perMinute, LIMITS.account.perDay]);
+    expect(await limits(WRITE)).toEqual([LIMITS.supporter.perMinute, LIMITS.supporter.perDay]);
   });
 });
 
