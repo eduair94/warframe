@@ -5,7 +5,7 @@
     <article class="an-console">
       <header class="an-hero">
         <div class="an-hero__text">
-          <h1 class="an-title">{{ t(`${texts}.title`) }}</h1>
+          <h1 class="an-title tp-name">{{ t(`${texts}.title`) }}</h1>
           <p class="an-lede">{{ t(`${texts}.lede`) }}</p>
           <slot name="lede" />
         </div>
@@ -38,6 +38,8 @@ onMounted(() => {
 </script>
 
 <style scoped>
+/* German has titles of one long word. */
+.tp-name { overflow-wrap: anywhere; hyphens: auto; }
 .tp-row { padding: 16px 18px 8px; margin: 0; }
 .tp-box { height: 100%; padding: 20px; }
 .tp-title { font-family: var(--font-display); font-size: 1.15rem; color: var(--gold-ink); margin: 0 0 8px; }
