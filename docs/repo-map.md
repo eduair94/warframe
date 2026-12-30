@@ -60,6 +60,10 @@ registration method (`getJsonCache` = cached, `*Auth` = Firebase-authed, `*Prote
 | `/me/channels/:name` | DELETE · auth |  |
 | `/me/channels/:name/test` | POST · auth |  |
 | `/me/channels/telegram/link` | POST · auth | One-tap link to connect the Telegram bot. |
+| `/me/discord` | GET · auth |  |
+| `/me/discord/check` | POST · auth | Whose token this is, to show before the person says yes: somebody else could have sent the link. |
+| `/me/discord` | PUT · auth |  |
+| `/me/discord` | DELETE · auth |  |
 | `/me/alerts/events` | GET · auth | Alerts that fired in the last 30 days, and what happened with each delivery. |
 | `/me/chats` | GET · auth | AI conversations that the person chose to keep in the account. |
 | `/me/chats` | DELETE · auth |  |
@@ -72,6 +76,7 @@ registration method (`getJsonCache` = cached, `*Auth` = Firebase-authed, `*Prote
 | `/alerts/feed/:secret.xml` | GET | The private RSS feed of an account. The secret is in the address. |
 | `/alerts/stop/:token` | GET | The unsubscribe link of a mail. Opening it only asks: mail scanners open every link. |
 | `/alerts/stop/:token` | POST |  |
+| `/discord/interactions` | POST | Commands that people write to the Discord bot. Discord sends wrong signatures on purpose and wants a 401. |
 | `/telegram/webhook` | POST | Messages that people send to the Telegram bot: /start <token> connects, /stop disconnects. |
 
 ## Public API and MCP tools
@@ -184,10 +189,11 @@ Nuxt 4 file-based routing under `app/app/pages/`. `:x?` = optional param.
 
 Business logic + external clients. Each `*.ts` usually has a sibling `*.test.ts`.
 
-`AdFreeService` · `AdFreeStore` · `AyatanPriceCalculator` · `BaseWarframeClient` · `CacheService` · `CacheWarmer` · `DropService` · `DucatMetadata` · `EndoCost` · `ErrorReporting` · `FoundryService` · `HeaderService` · `HttpService` · `ItemProcessor` · `ItemService` · `MarketAnalyticsService` · `MarketService` · `MissionService` · `ModFlipCalculator` · `OrderCalculator` · `PaypalClient` · `PriceFreshness` · `PriceHistoryService` · `PriceRefreshScheduler` · `ProxyManagerAdapter` · `PushAlertService` · `PushSubscriptionService` · `RelicService` · `RivenService` · `SetService` · `SocksConnector` · `SocksFailover` · `StatisticsCalculator` · `SyncStatus` · `TranslationService` · `UndiciHttpService` · `UserDataService` · `WfmIdentity` · `WfmProxy` · `WfmRateLimiter` · `WfmSyncGuard` · `adFreeRules` · `collection` · `dailyCounter` · `firebaseToken` · `index` · `mailer` · `missionSlug` · `publicOrigin` · `pushEval` · `pushMessages` · `pushValidate` · `siteFeedback` · `userMerge` · `userTypes` · `userValidate`
+`AdFreeService` · `AdFreeStore` · `AyatanPriceCalculator` · `BaseWarframeClient` · `CacheService` · `CacheWarmer` · `DropService` · `DucatMetadata` · `EndoCost` · `ErrorReporting` · `FoundryService` · `HeaderService` · `HttpService` · `ItemProcessor` · `ItemService` · `MarketAnalyticsService` · `MarketService` · `MissionService` · `ModFlipCalculator` · `OrderCalculator` · `PaypalClient` · `PriceFreshness` · `PriceHistoryService` · `PriceRefreshScheduler` · `ProxyManagerAdapter` · `PushAlertService` · `PushSubscriptionService` · `RelicService` · `RivenService` · `SetService` · `SocksConnector` · `SocksFailover` · `StatisticsCalculator` · `SyncStatus` · `TranslationService` · `UndiciHttpService` · `UserDataService` · `WfmIdentity` · `WfmProxy` · `WfmRateLimiter` · `WfmSyncGuard` · `adFreeRules` · `botSecret` · `collection` · `dailyCounter` · `firebaseToken` · `index` · `mailer` · `missionSlug` · `publicOrigin` · `pushEval` · `pushMessages` · `pushValidate` · `siteFeedback` · `userMerge` · `userTypes` · `userValidate`
 
 - `services/account/`: `AccountStore` · `ApiKeys` · `Chats` · `indexes` · `routes`
 - `services/alerts/`: `channels` · `dispatcher` · `events` · `feed` · `messages` · `senders` · `telegram`
+- `services/discord/`: `api` · `bot` · `commands` · `links` · `words`
 - `services/live/`: `FairValueService` · `HotPoller` · `LiveConfig` · `LiveGateway` · `LiveStore` · `LiveTypes` · `SubscriptionManager` · `VerdictEngine` · `WfmFeed` · `WfmNewOrders`
 - `services/net/`: `publicHost`
 - `services/publicApi/`: `endoFlips` · `limits` · `market` · `mcp` · `openapi` · `params` · `registry` · `relicValue` · `routes` · `shape` · `sitePages` · `siteReads` · `text`
@@ -211,10 +217,10 @@ One-shot data importers run via `npm run <name>` / cron. They populate Mongo.
 | `app/i18n/messages/foundry.ts` | 91 KB |
 | `app/i18n/messages/guidesChrome.ts` | 90 KB |
 | `app/i18n/messages/relicsValue.ts` | 86 KB |
+| `app/i18n/messages/access.ts` | 72 KB |
+| `app/i18n/messages/privacy.ts` | 64 KB |
 | `app/i18n/messages/setDetail.ts` | 60 KB |
 | `app/i18n/messages/live.ts` | 60 KB |
-| `app/i18n/messages/privacy.ts` | 59 KB |
-| `app/i18n/messages/access.ts` | 57 KB |
 | `app/i18n/messages/starChart3d.ts` | 54 KB |
 | `app/i18n/messages/vault.ts` | 51 KB |
 | `app/i18n/messages/flip.ts` | 51 KB |

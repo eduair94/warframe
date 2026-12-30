@@ -23,6 +23,7 @@ import { ensureAccountIndexes } from './services/account/indexes';
 import { mountAccountRoutes } from './services/account/routes';
 import { AlertDispatcher } from './services/alerts/dispatcher';
 import { telegram } from './services/alerts/telegram';
+import { DiscordBot } from './services/discord/bot';
 import { mountPublicApi } from './services/publicApi/routes';
 import { SitePages } from './services/publicApi/sitePages';
 import { LoopbackReads } from './services/publicApi/siteReads';
@@ -273,21 +274,22 @@ async function main() {
     const apiKeys = new ApiKeys();
     const alerts = new AlertDispatcher(() => pushAlerts.fetchPriceMap());
     const feedback = new SiteFeedback();
+    const reads = { reads: new LoopbackReads(`http://127.0.0.1:${serverConfig.port}`), pages: new SitePages() };
+    const discord = new DiscordBot(reads);
     // Data-deletion request: drops everything stored for the account.
     server.postJsonAuth('me/delete', async (req: AuthedRequest): Promise<any> => {
         const { uid } = req.user;
-        await Promise.all([apiKeys.removeAll(uid), alerts.removeAccount(uid), removeAllChats(uid), feedback.removeAccount(uid)]);
+        await Promise.all([apiKeys.removeAll(uid), alerts.removeAccount(uid), removeAllChats(uid), feedback.removeAccount(uid), discord.roles.unlink({ uid })]);
         await users.remove(uid);
         return { ok: true };
     });
 
     void ensureAccountIndexes();
-    mountAccountRoutes(server, { users, keys: apiKeys, alerts, feedback });
+    mountAccountRoutes(server, { users, keys: apiKeys, alerts, feedback, discord });
     // `/v1` (REST), `/v1/openapi.json` and `/mcp`: what the site computes, for
     // programs and AI clients. Everything they offer is in services/publicApi/registry.ts.
     mountPublicApi(server.getApp(), {
-        reads: new LoopbackReads(`http://127.0.0.1:${serverConfig.port}`),
-        pages: new SitePages(),
+        ...reads,
         keys: apiKeys,
         verifySession: (token) => firebaseAuth.verify(token),
     });
@@ -318,6 +320,7 @@ async function main() {
     pushAlerts.startInterval(everyMs);
     // The channels of the accounts: email, webhook, Discord, Telegram and RSS.
     void telegram.start();
+    void discord.start();
     alerts.start(everyMs);
 }
 

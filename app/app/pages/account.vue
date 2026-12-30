@@ -83,6 +83,7 @@
           </div>
         </div>
 
+        <p v-if="discordToken" class="ac-note">{{ t('access.discord.signIn') }}</p>
         <!-- No Firebase config on this deployment: say so calmly and leave the
              rest of the page (export / import / delete) fully usable. -->
         <div v-if="!auth.configured" class="ac-note">
@@ -167,6 +168,7 @@
         </section>
         <!-- `key`: another account starts with its own empty panels. -->
         <AccountChannels v-if="signedIn" :key="`channels-${auth.profile?.uid}`" />
+        <AccountDiscord v-if="signedIn" :key="`discord-${auth.profile?.uid}`" :token="discordToken" />
         <AccountKeys v-if="signedIn" :key="`keys-${auth.profile?.uid}`" />
       </client-only>
 
@@ -296,6 +298,7 @@ import relativeTime from 'dayjs/plugin/relativeTime'
 import { computed, nextTick, onMounted, ref, watch } from 'vue'
 import { useDisplay } from 'vuetify'
 import type { AccountUser } from '~/composables/useUserApi'
+import { DISCORD_LINK_HASH } from '~/utils/discord'
 import type { UserData, UserSettings } from '~/utils/userStorage'
 
 /**
@@ -324,6 +327,16 @@ const { trackAction, trackDialog } = useAnalytics()
 const auth = useAuthStore()
 const ud = useUserData()
 const userApi = useUserApi()
+
+// `/link` of the Discord bot opens this page with a token. Kept here, so that it is still there after the sign-in.
+const route = useRoute()
+const router = useRouter()
+const discordToken = ref('')
+onMounted(() => {
+  if (!route.hash.startsWith(`#${DISCORD_LINK_HASH}`)) return
+  discordToken.value = route.hash.slice(DISCORD_LINK_HASH.length + 1)
+  void router.replace({ query: route.query, hash: '' })
+})
 
 // Resolved on the SERVER as well as the client: it only reads runtime config,
 // and knowing it during SSR is what keeps the "sign in" / "accounts are off"

@@ -19,6 +19,10 @@ export async function ensureAccountIndexes(): Promise<void> {
       [{ "deliveries.state": 1, "deliveries.nextAt": 1 }],
       [{ at: 1 }, { expireAfterSeconds: 30 * 24 * 60 * 60 }],
     ]),
+    ensureIndexes(COLLECTIONS.DISCORD_LINKS, [
+      [{ uid: 1 }, { unique: true }],
+      [{ discordId: 1 }, { unique: true }],
+    ]),
     ensureIndexes(COLLECTIONS.COUNTERS, [[{ expiresAt: 1 }, goesAt]]),
     ensureIndexes(COLLECTIONS.CHATS, [[{ uid: 1, chatId: 1 }, { unique: true }], [{ uid: 1, activityAt: -1 }], [{ expiresAt: 1 }, goesAt]]),
     ensureIndexes(COLLECTIONS.CHAT_IMAGES, [

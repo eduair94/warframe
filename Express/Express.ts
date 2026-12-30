@@ -55,9 +55,9 @@ class Express {
     this.app.use(
       bodyParser.json({
         limit: "50mb",
-        // PayPal signs the bytes it sends: keep them as they came (postWebhook).
+        // PayPal and Discord sign the bytes they send: keep them as they came.
         verify: (req: any, _res, buffer) => {
-          if (req.url?.startsWith("/payments/")) req.rawBody = buffer.toString("utf8");
+          if (/^\/(?:payments|discord)\//.test(req.url ?? "")) req.rawBody = buffer.toString("utf8");
         },
       })
     );
@@ -76,8 +76,9 @@ class Express {
         message: { error: "Too many requests, please try again later." },
         // The public API and the MCP server count by account or by the address
         // Cloudflare saw (services/publicApi/routes.ts): hosted AI clients share
-        // a few addresses, so this limit would make them pay for each other.
-        skip: (req) => isDirectInternalRead(req) || /^\/(?:v1|mcp)(?:\/|$)/.test(req.path),
+        // a few addresses, so this limit would make them pay for each other. The
+        // same goes for Discord, whose bot counts by person (services/discord).
+        skip: (req) => isDirectInternalRead(req) || /^\/(?:v1|mcp|discord)(?:\/|$)/.test(req.path),
       })
     );
     this.start();

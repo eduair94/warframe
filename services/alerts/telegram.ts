@@ -1,21 +1,11 @@
-import { createHash, createHmac, timingSafeEqual } from "crypto";
 import axios from "axios";
+import { derivedSecret, LINK_SECONDS, sameText, shortSignature, SIGNATURE_CHARS } from "../botSecret";
 import { apiOrigin } from "../publicOrigin";
 
-/**
- * The Telegram bot. Off until its token is in the environment. The other secrets it needs come from the token, so there
- * is one value to keep and nothing to agree by hand.
- */
+/** The Telegram bot. Off until its token is in the environment. The other secrets it needs come from the token. */
 const token = (): string => process.env.TELEGRAM_BOT_TOKEN || "";
-const derived = (use: string): string => createHash("sha256").update(`${token()}:${use}`).digest("hex");
-
-const LINK_SECONDS = 15 * 60;
-const sign = (data: string): string => createHmac("sha256", derived("link")).update(data).digest("base64url").slice(0, 22);
-/** Bytes, not characters: a letter outside ASCII has the same length as text and not as a buffer. */
-const same = (a: string, b: string): boolean => {
-  const [left, right] = [Buffer.from(a), Buffer.from(b)];
-  return left.length === right.length && timingSafeEqual(left, right);
-};
+const derived = (use: string): string => derivedSecret(token(), use);
+const sign = (data: string): string => shortSignature(derived("link"), data);
 
 /** Telegram takes up to 64 characters after `start=`, only letters, digits, `_` and `-`. */
 export function linkToken(uid: string, now = Date.now()): string {
@@ -25,9 +15,9 @@ export function linkToken(uid: string, now = Date.now()): string {
 
 /** The account in a link token, or null when it is old or was changed. */
 export function readLinkToken(text: string, now = Date.now()): string | null {
-  const body = text.slice(22);
+  const body = text.slice(SIGNATURE_CHARS);
   const match = /^([0-9a-z]{6,8})_([A-Za-z0-9]{1,36})$/.exec(body);
-  if (!match || !same(text.slice(0, 22), sign(body))) return null;
+  if (!match || !sameText(text.slice(0, SIGNATURE_CHARS), sign(body))) return null;
   return parseInt(match[1], 36) * 1000 >= now ? match[2] : null;
 }
 
@@ -70,7 +60,7 @@ class TelegramBot {
   }
 
   fromTelegram(header: unknown): boolean {
-    return !!token() && typeof header === "string" && same(header, derived("webhook"));
+    return !!token() && typeof header === "string" && sameText(header, derived("webhook"));
   }
 
   send(chatId: number, text: string): Promise<void> {

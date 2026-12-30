@@ -157,6 +157,16 @@
         <span>{{ t('siteReviews.contact') }}: <span v-html="contactLink" /></span>
         <nuxt-link class="footer_star" :to="localePath('/privacy')">{{ t('privacyPage.link') }}</nuxt-link>
         <nuxt-link class="footer_star" :to="localePath('/developers')">{{ t('nav.items.developers') }}</nuxt-link>
+        <a
+          v-if="DISCORD.invite"
+          class="footer_star"
+          :href="DISCORD.invite"
+          target="_blank"
+          rel="noopener noreferrer"
+          @click="trackAction('discord_open', { source: 'footer' })"
+        >
+          Discord
+        </a>
         <FeedbackLinks source="footer" />
         <v-spacer />
         <span
@@ -184,6 +194,7 @@
 
 <script setup lang="ts">
 // LanguageMenu / GitHubButton auto-import from app/components — no manual import
+import { DISCORD } from '~/utils/discord'
 import { FEEDBACK_KINDS, kindFromHash, type FeedbackKind } from '~/utils/siteFeedback'
 
 const { t, locale } = useI18n()

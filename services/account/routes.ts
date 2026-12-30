@@ -9,6 +9,8 @@ import { wordsFor } from "../alerts/messages";
 import { readLinkToken, telegram } from "../alerts/telegram";
 import { collection } from "../collection";
 import { COLLECTIONS } from "../../constants";
+import { readDiscordToken } from "../discord/api";
+import type { DiscordBot } from "../discord/bot";
 import { firebaseAuth } from "../firebaseToken";
 import { escapeHtml } from "../mailer";
 import { callerAddress } from "../publicApi/limits";
@@ -26,6 +28,7 @@ export interface AccountRouteDeps {
   keys: ApiKeys;
   alerts: AlertDispatcher;
   feedback: SiteFeedback;
+  discord: DiscordBot;
 }
 
 const body = (req: Request): Record<string, unknown> =>
@@ -51,7 +54,7 @@ async function maybeUser(req: Request): Promise<string | null> {
   );
 }
 
-export function mountAccountRoutes(server: Express, { users, keys, alerts, feedback }: AccountRouteDeps): void {
+export function mountAccountRoutes(server: Express, { users, keys, alerts, feedback, discord }: AccountRouteDeps): void {
   // API keys of the account: name, permissions, last use. Never the key itself.
   server.accountRoute("get", "me/keys", async (req) => ({ keys: await keys.list(req.user.uid) }));
   // Makes a key. The answer is the only time it is shown.
@@ -84,6 +87,23 @@ export function mountAccountRoutes(server: Express, { users, keys, alerts, feedb
   server.accountRoute("post", "me/channels/telegram/link", async (req) => {
     if (!telegram.enabled()) throw new ApiError(503, "unavailable", "Telegram alerts are off right now.");
     return { url: telegram.linkUrl(req.user.uid) };
+  });
+  // The Discord account of the person, for the roles of our server. `/link` of the bot gives the token.
+  const discordState = async (uid: string) => ({ available: discord.enabled(), ...(await discord.roles.read(uid)) });
+  server.accountRoute("get", "me/discord", (req) => discordState(req.user.uid));
+  // Whose token this is, to show before the person says yes: somebody else could have sent the link.
+  server.accountRoute("post", "me/discord/check", async (req) => {
+    const person = readDiscordToken(body(req).token);
+    if (!person) throw new ApiError(400, "expired_link", "This link is no longer valid. Write /link to the bot again.");
+    return { name: person.name };
+  });
+  server.accountRoute("put", "me/discord", async (req) => {
+    await discord.roles.link(req.user.uid, body(req).token);
+    return discordState(req.user.uid);
+  });
+  server.accountRoute("delete", "me/discord", async (req) => {
+    await discord.roles.unlink({ uid: req.user.uid });
+    return discordState(req.user.uid);
   });
   // Alerts that fired in the last 30 days, and what happened with each delivery.
   server.accountRoute("get", "me/alerts/events", async (req) => ({
@@ -145,6 +165,11 @@ export function mountAccountRoutes(server: Express, { users, keys, alerts, feedb
     await stopEmail(req.params.token);
     stopPage(res, true);
   });
+
+  // Commands that people write to the Discord bot. Discord sends wrong signatures on purpose and wants a 401.
+  server.openRoute("post", "discord/interactions", async (req) =>
+    discord.receive(req.headers, (req as Request & { rawBody?: string }).rawBody ?? "")
+  );
 
   // Messages that people send to the Telegram bot: /start <token> connects, /stop disconnects.
   server.openRoute("post", "telegram/webhook", async (req) => {

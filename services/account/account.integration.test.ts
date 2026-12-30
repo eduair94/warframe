@@ -14,6 +14,8 @@ import type { Sent } from "../alerts/senders";
 import { collection } from "../collection";
 import { takeDaily } from "../dailyCounter";
 import type { PriceMap } from "../pushEval";
+import { discordToken, DiscordError } from "../discord/api";
+import { discordLinks, DiscordRoles } from "../discord/links";
 import { SiteFeedback } from "../siteFeedback";
 import { UserDataService } from "../UserDataService";
 import { AccountStore } from "./AccountStore";
@@ -33,6 +35,30 @@ jest.mock("../alerts/senders", () => ({
   sendDiscord: (_to: unknown, event: { name: string }) => record("discord", event.name),
   sendTelegram: (_to: unknown, event: { name: string }) => record("telegram", event.name),
 }));
+
+jest.mock("../../app/app/utils/discord", () => ({
+  DISCORD: { guild: "G", invite: "", roles: { linked: "L", supporters: { 5: "meso", 10: "neo", 20: "axi" } }, channels: {} },
+  DISCORD_LINK_HASH: "discord=",
+}));
+/** What the server of Discord would hold, and how it answers. */
+const held = new Map<string, Set<string>>();
+let discordFails: { status: number; code: number } | null = null;
+let discordCalls = 0;
+jest.mock("../discord/api", () => {
+  const real = jest.requireActual<typeof import("../discord/api")>("../discord/api");
+  return {
+    ...real,
+    discordCall: async (method: string, path: string) => {
+      discordCalls++;
+      if (discordFails) throw new real.DiscordError(discordFails.status, discordFails.code, 0, "test");
+      const [, person, role] = /members\/(\d+)\/roles\/(\w+)$/.exec(path)!;
+      const roles = held.get(person) ?? new Set<string>();
+      if (method === "PUT") roles.add(role);
+      else roles.delete(role);
+      held.set(person, roles);
+    },
+  };
+});
 
 const uri = process.env.MONGODB_TEST_URI;
 const database = `tenno_test_${randomBytes(4).toString("hex")}`;
@@ -70,8 +96,103 @@ withMongo("with MongoDB", () => {
       COLLECTIONS.CHAT_IMAGES,
       COLLECTIONS.COUNTERS,
       COLLECTIONS.FEEDBACK,
+      COLLECTIONS.DISCORD_LINKS,
+      COLLECTIONS.AD_FREE_PAYMENTS,
     ])
       await collection(name).deleteMany({});
+  });
+
+  describe("Discord roles", () => {
+    const ORDIS = "123456";
+    const token = (id = ORDIS) => discordToken({ id, name: "ordis" });
+    const rolesOf = (id = ORDIS) => [...(held.get(id) ?? [])].sort();
+    const roles = new DiscordRoles("2026-01-01");
+    const pay = (uid: string, amount: number, approvedAt: string) =>
+      collection<any>(COLLECTIONS.AD_FREE_PAYMENTS).insertOne({
+        _id: `${uid}-${approvedAt}`,
+        uid,
+        amount,
+        months: 12,
+        status: "approved",
+        approvedAt: new Date(approvedAt),
+      });
+    beforeEach(() => {
+      process.env.DISCORD_BOT_TOKEN = "test-token";
+      held.clear();
+      discordFails = null;
+      discordCalls = 0;
+    });
+
+    it("gives the role of the payment, and takes it back when the year ends or the money goes back", async () => {
+      const now = new Date("2026-06-01");
+      await pay("tenno", 10, "2026-02-01");
+      expect(await roles.link("tenno", token(), now)).toEqual({ linked: { name: "ordis", inServer: true } });
+      expect(rolesOf()).toEqual(["L", "neo"]);
+      discordCalls = 0;
+      await roles.syncAll(now);
+      expect(discordCalls).toBe(0);
+      await pay("tenno", 20, "2026-03-01");
+      await roles.syncAll(now);
+      expect(rolesOf()).toEqual(["L", "axi"]);
+      await roles.syncAll(new Date("2028-03-01"));
+      expect(rolesOf()).toEqual(["L"]);
+      await collection<any>(COLLECTIONS.AD_FREE_PAYMENTS).updateMany({}, { $set: { status: "refunded" } });
+      await roles.syncAll(now);
+      expect(rolesOf()).toEqual(["L"]);
+    });
+
+    it("refuses a token that was changed", async () => {
+      await expect(roles.link("tenno", `${token()}x`)).rejects.toMatchObject({ code: "expired_link" });
+      expect(await discordLinks().countDocuments({})).toBe(0);
+    });
+
+    it("keeps one Discord account per account and one account per Discord account", async () => {
+      await pay("tenno", 20, "2026-02-01");
+      const now = new Date("2026-06-01");
+      await roles.link("tenno", token(), now);
+      await roles.link("tenno", token("777777"), now);
+      expect(rolesOf()).toEqual([]);
+      expect(rolesOf("777777")).toEqual(["L", "axi"]);
+      // The same Discord account in an account that did not pay.
+      await roles.link("other", token("777777"), now);
+      expect(rolesOf("777777")).toEqual(["L"]);
+      expect(await roles.read("tenno")).toEqual({ linked: null });
+      expect(await roles.accountOf("777777")).toBe("other");
+    });
+
+    it("knows who is not in the server, and gives the roles when they join and ask", async () => {
+      discordFails = { status: 404, code: 10007 };
+      expect(await roles.link("tenno", token())).toEqual({ linked: { name: "ordis", inServer: false } });
+      const before = discordCalls;
+      await roles.syncAll();
+      expect(discordCalls).toBe(before);
+      discordFails = null;
+      expect(await roles.refresh("tenno")).toMatchObject({ inServer: true });
+      expect(rolesOf()).toEqual(["L"]);
+    });
+
+    it("lets an account go while Discord is down, and takes the roles back later", async () => {
+      await roles.link("tenno", token());
+      discordFails = { status: 500, code: 0 };
+      expect(await roles.unlink({ uid: "tenno" })).toBe(true);
+      expect(await roles.read("tenno")).toEqual({ linked: null });
+      expect(await roles.accountOf(ORDIS)).toBeNull();
+      expect(rolesOf()).toEqual(["L"]);
+      discordFails = null;
+      await roles.syncAll();
+      expect(rolesOf()).toEqual([]);
+      expect(await discordLinks().countDocuments({})).toBe(0);
+    });
+
+    it("goes on with the others when one fails, but stops when Discord asks to slow down", async () => {
+      discordFails = { status: 500, code: 0 };
+      for (const uid of ["a", "b"]) await roles.link(uid, token(uid === "a" ? "111111" : "222222"));
+      discordCalls = 0;
+      await roles.syncAll();
+      expect(discordCalls).toBe(2);
+      discordFails = { status: 429, code: 0 };
+      await expect(roles.syncAll()).rejects.toBeInstanceOf(DiscordError);
+    });
   });
 
   describe("API keys", () => {

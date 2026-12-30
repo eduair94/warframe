@@ -100,7 +100,8 @@ export default defineNuxtPlugin((nuxtApp) => {
     lastPath = path
     trackEvent('page_view', {
       page_path: path,
-      page_location: window.location.href,
+      // Without the token that joins a Discord account (utils/discord).
+      page_location: window.location.href.replace(/#discord=.*$/, ''),
       page_title: document.title,
       page_referrer: document.referrer || undefined,
       tool: toolFromPath(path),

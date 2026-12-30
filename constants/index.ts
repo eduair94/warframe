@@ -212,6 +212,9 @@ export const COLLECTIONS = {
   /** Where an account wants its alerts, and which ones it was already told about: one document per uid */
   ALERT_CHANNELS: 'warframe-alert-channels',
 
+  /** Discord accounts joined with accounts of the site, and the roles each one was given */
+  DISCORD_LINKS: 'warframe-discord-links',
+
   /** One row per alert that fired: history, RSS feed and delivery queue. Removed after 30 days */
   ALERT_EVENTS: 'warframe-alert-events',
 

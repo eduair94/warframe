@@ -162,8 +162,9 @@ jobs:
           PAYPAL_WEBHOOK_ID: ${{ secrets.PAYPAL_WEBHOOK_ID }}
           CLOUDFLARE_EMAIL_SENDING_TOKEN: ${{ secrets.CLOUDFLARE_EMAIL_SENDING_TOKEN }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
         with:
-          envs: PAYPAL_CLIENT_ID,PAYPAL_CLIENT_SECRET,PAYPAL_WEBHOOK_ID,CLOUDFLARE_EMAIL_SENDING_TOKEN,TELEGRAM_BOT_TOKEN
+          envs: PAYPAL_CLIENT_ID,PAYPAL_CLIENT_SECRET,PAYPAL_WEBHOOK_ID,CLOUDFLARE_EMAIL_SENDING_TOKEN,TELEGRAM_BOT_TOKEN,DISCORD_BOT_TOKEN
           host: ${{ secrets.SSH_HOST }}
           username: ${{ secrets.SSH_USER }}
           key: ${{ secrets.SSH_KEY }}
@@ -217,13 +218,13 @@ jobs:
                   "$PAYPAL_CLIENT_ID" "$PAYPAL_CLIENT_SECRET" "$PAYPAL_WEBHOOK_ID" > .env.payments
               )
             fi
-            # Mail and Telegram alerts (env.ts reads this file). A value that is missing
+            # Mail and Telegram alerts, Discord bot (env.ts reads this file). A value that is missing
             # turns only its own channel off.
             rm -f .env.channels
             (
               umask 077
-              printf 'CLOUDFLARE_EMAIL_SENDING_TOKEN=%s\nTELEGRAM_BOT_TOKEN=%s\n' \
-                "$CLOUDFLARE_EMAIL_SENDING_TOKEN" "$TELEGRAM_BOT_TOKEN" > .env.channels
+              printf 'CLOUDFLARE_EMAIL_SENDING_TOKEN=%s\nTELEGRAM_BOT_TOKEN=%s\nDISCORD_BOT_TOKEN=%s\n' \
+                "$CLOUDFLARE_EMAIL_SENDING_TOKEN" "$TELEGRAM_BOT_TOKEN" "$DISCORD_BOT_TOKEN" > .env.channels
             )
             bash app/scripts/swap-build.sh
             pm2 reload ecosystem.config.js --update-env
