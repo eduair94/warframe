@@ -1,5 +1,5 @@
 <template>
-  <div class="an-empty">
+  <div class="an-empty" :class="{ 'an-empty--waiting': !items.allItems.length && !items.failed }">
     <slot v-if="items.allItems.length" />
     <template v-else-if="items.failed">
       <p role="alert">{{ t('marketFreshness.loadError') }}</p>
@@ -19,6 +19,8 @@ const { t } = useI18n()
 </script>
 
 <style scoped>
+/* What follows the list starts off the screen, so the rows do not push it when they arrive. */
+.an-empty--waiting { min-height: 80vh; }
 p { margin: 0; }
 p + .v-btn { margin-top: 12px; }
 </style>
