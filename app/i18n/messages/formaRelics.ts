@@ -26,6 +26,7 @@ export default {
         name: "Name",
       },
       count: "{n} relic | {n} relics",
+      hidden: "· {n} vaulted hidden",
       error: "Couldn't load relic data. Try again in a moment.",
       empty: "No Forma relics match those filters.",
       table: {
@@ -84,6 +85,7 @@ export default {
         name: "Nombre",
       },
       count: "{n} reliquia | {n} reliquias",
+      hidden: "· {n} vedadas ocultas",
       error: "No se pudieron cargar los datos de reliquias. Inténtalo de nuevo en un momento.",
       empty: "Ninguna reliquia de Forma coincide con esos filtros.",
       table: {
@@ -142,6 +144,7 @@ export default {
         name: "Nome",
       },
       count: "{n} relíquia | {n} relíquias",
+      hidden: "· {n} vedadas ocultas",
       error: "Não foi possível carregar as relíquias. Tente de novo em instantes.",
       empty: "Nenhuma relíquia de Forma corresponde a esses filtros.",
       table: {
@@ -200,6 +203,7 @@ export default {
         name: "Name",
       },
       count: "{n} Relikt | {n} Relikte",
+      hidden: "· {n} im Tresor ausgeblendet",
       error: "Reliktdaten konnten nicht geladen werden. Versuch es gleich noch einmal.",
       empty: "Keine Forma-Relikte passen zu diesen Filtern.",
       table: {
@@ -258,6 +262,7 @@ export default {
         name: "Nom",
       },
       count: "{n} relique | {n} reliques",
+      hidden: "· {n} au coffre masquées",
       error: "Impossible de charger les reliques. Réessayez dans un instant.",
       empty: "Aucune relique Forma ne correspond à ces filtres.",
       table: {
@@ -316,6 +321,7 @@ export default {
         name: "Название",
       },
       count: "{n} реликвия | {n} реликвии | {n} реликвий",
+      hidden: "· скрыто в хранилище: {n}",
       error: "Не удалось загрузить данные реликвий. Повторите попытку чуть позже.",
       empty: "Нет реликвий с Формой по этим фильтрам.",
       table: {
@@ -374,6 +380,7 @@ export default {
         name: "이름",
       },
       count: "성유물 {n}개 | 성유물 {n}개",
+      hidden: "· 볼트 {n}개 숨김",
       error: "성유물 데이터를 불러오지 못했습니다. 잠시 후 다시 시도하세요.",
       empty: "필터에 맞는 Forma 성유물이 없습니다.",
       table: {
@@ -432,6 +439,7 @@ export default {
         name: "名前",
       },
       count: "レリック{n}個 | レリック{n}個",
+      hidden: "· ヴォルト入り {n} 件を非表示",
       error: "レリックのデータを読み込めませんでした。少し待ってから再試行してください。",
       empty: "条件に一致するFormaレリックはありません。",
       table: {
@@ -490,6 +498,7 @@ export default {
         name: "名称",
       },
       count: "{n} 个遗物 | {n} 个遗物",
+      hidden: "· 已隐藏 {n} 个绝版遗物",
       error: "无法加载遗物数据。请稍后重试。",
       empty: "没有符合筛选条件的 Forma 遗物。",
       table: {
@@ -548,6 +557,7 @@ export default {
         name: "名稱",
       },
       count: "{n} 個遺物 | {n} 個遺物",
+      hidden: "· 已隱藏 {n} 個絕版遺物",
       error: "無法載入遺物資料。請稍後再試。",
       empty: "沒有符合篩選條件的 Forma 遺物。",
       table: {
@@ -606,6 +616,7 @@ export default {
         name: "Nazwa",
       },
       count: "{n} relikt | {n} relikty | {n} reliktów",
+      hidden: "· ukryte w skarbcu: {n}",
       error: "Nie udało się wczytać danych o reliktach. Spróbuj ponownie za chwilę.",
       empty: "Żaden relikt z Formą nie pasuje do tych filtrów.",
       table: {
@@ -664,6 +675,7 @@ export default {
         name: "Nome",
       },
       count: "{n} reliquia | {n} reliquie",
+      hidden: "· {n} in caveau nascoste",
       error: "Impossibile caricare i dati delle reliquie. Riprova tra poco.",
       empty: "Nessuna reliquia Forma corrisponde a questi filtri.",
       table: {
@@ -722,6 +734,7 @@ export default {
         name: "Назва",
       },
       count: "{n} реліквія | {n} реліквії | {n} реліквій",
+      hidden: "· приховано у сховищі: {n}",
       error: "Не вдалося завантажити дані реліквій. Спробуйте за мить.",
       empty: "Немає реліквій із Forma за цими фільтрами.",
       table: {

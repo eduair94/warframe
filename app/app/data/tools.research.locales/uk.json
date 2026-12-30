@@ -66,23 +66,23 @@
         "source": "Chrome Web Store — 'WFM Price History' extension (augments warframe.market item pages)",
         "url": "https://chromewebstore.google.com/detail/wfm-price-history/aejobloolfcoipjfbhflgnamhlnmhnlb",
         "rating": "3.4/5",
-        "snippet": "Third-party extension that embeds a full price-analysis widget into every warframe.market item page; evidence of an active tooling ecosystem built around the site."
+        "snippet": "Стороннє розширення, яке вбудовує повноцінний віджет аналізу цін у кожну сторінку предмета warframe.market; свідчення активної екосистеми інструментів, побудованої навколо сайту."
       },
       {
         "source": "Chrome Web Store — 'Warframe (Build to Market)' extension",
         "url": "https://chromewebstore.google.com/detail/warframe-build-to-market/plbngeoedhogdbghamflgcackmfabcjh",
         "rating": null,
-        "snippet": "Extension embedding price history, forecasts, liquidity scores and trade alerts into warframe.market item pages (reported ~5/5)."
+        "snippet": "Розширення, яке додає на сторінки предметів warframe.market історію цін, прогнози, оцінки ліквідності та торгові сповіщення (за повідомленнями, ~5/5)."
       },
       {
         "source": "Warframe Official Forums — 3rd Party Trade Sites discussion",
         "url": "https://forums.warframe.com/topic/908034-3rd-party-trade-sites/",
-        "snippet": "Community forum thread discussing third-party trade sites including warframe.market (page returned 403 to automated fetch; listed as a real discussion source)."
+        "snippet": "Тема на форумі спільноти, де обговорюють сторонні торгові сайти, зокрема warframe.market (сторінка повернула 403 на автоматичний запит; наведено як реальне джерело обговорення)."
       },
       {
         "source": "GitHub — pywmapi (Python API wrapper for warframe.market)",
         "url": "https://github.com/leonardodalinky/pywmapi",
-        "snippet": "One of many open-source projects built on the warframe.market API, indicating broad developer adoption of the platform's data."
+        "snippet": "Один із багатьох проєктів з відкритим кодом, побудованих на API warframe.market, що свідчить про широке використання даних платформи розробниками."
       }
     ],
     "reddit": [
@@ -166,22 +166,22 @@
       {
         "source": "WARFRAME Wiki official migration announcement (Twilight053 blog)",
         "url": "https://warframe.fandom.com/wiki/User_blog:Twilight053/WARFRAME_Wiki_has_moved_home_from_Fandom_to_wiki.warframe.com!",
-        "snippet": "Details the October 2024 decision to self-host: no excessive ads, no scrolling videos, no intrusive pop-ups, and much better desktop/mobile performance; DE covers hosting and Weird Gloop assists backend."
+        "snippet": "Докладно описує рішення від жовтня 2024 року перейти на власний хостинг: без надмірної реклами, без відео, що прокручуються, без нав'язливих спливних вікон і зі значно кращою швидкодією на комп'ютерах та мобільних; DE оплачує хостинг, а Weird Gloop допомагає з бекендом."
       },
       {
         "source": "Warframe Forums - There's a new Warframe Wiki? (Weird Gloop)",
         "url": "https://forums.warframe.com/topic/1439871-theres-a-new-warframe-wiki-weird-gloop/",
-        "snippet": "Community thread confirming and discussing the new official wiki backed by Weird Gloop, the group behind the RuneScape/OSRS/Minecraft wikis."
+        "snippet": "Тема спільноти, де підтверджують і обговорюють нову офіційну вікі за підтримки Weird Gloop — команди, що стоїть за вікі RuneScape/OSRS/Minecraft."
       },
       {
         "source": "Warframe Forums - Dedicated Wiki: Move out of Fandom",
         "url": "https://forums.warframe.com/topic/1356478-dedicated-wiki-move-out-of-fandom/",
-        "snippet": "Long-running community request to leave Fandom over excessive ads and poor performance, preceding the official migration."
+        "snippet": "Давнє прохання спільноти піти з Fandom через надмірну рекламу та погану швидкодію, яке передувало офіційному переїзду."
       },
       {
         "source": "Warframe Forums - How would the community feel about the wiki migrating away from Fandom?",
         "url": "https://forums.warframe.com/topic/1370989-how-would-the-warframe-community-feel-about-the-wiki-migrating-away-from-fandom/",
-        "snippet": "Discussion showing broad community support for moving off Fandom due to ad load and interface issues."
+        "snippet": "Обговорення, яке показує широку підтримку спільнотою відмови від Fandom через кількість реклами та проблеми з інтерфейсом."
       }
     ],
     "pros": [
@@ -288,13 +288,13 @@
     ],
     "otherReviews": [
       {
-        "source": "Форуми Warframe (тема в розділі General Discussion: \"why is overframe bad\")",
+        "source": "Warframe Forums (General Discussion thread: \"why is overframe bad\")",
         "url": "https://forums.warframe.com/topic/1420231-why-is-overframe-bad/",
         "snippet": "Обговорення спільноти 2024 року про якість білдів і надійність рейтингів. Окремі думки можуть стосуватися старіших версій гри.",
         "rating": null
       },
       {
-        "source": "Overwolf App Store (застосунок Overframe для комп’ютера)",
+        "source": "Overwolf App Store (Overframe desktop app)",
         "url": "https://www.overwolf.com/app/overframe",
         "snippet": "Сторінка видавця з описом допоміжного застосунку для комп’ютера: безплатний, містить рекламу та пропонує редагування білдів і Player Sync.",
         "rating": null
@@ -306,13 +306,13 @@
         "rating": null
       },
       {
-        "source": "Overframe — актуальні інструкції Player Sync",
+        "source": "Overframe — current Player Sync instructions",
         "url": "https://overframe.gg/players/",
         "snippet": "Потребує допоміжного застосунку Overwolf, що працює під час гри, і входу в Overframe; імпортує набори спорядження й установлені в них моди. Пошук інших гравців за ім’ям більше недоступний.",
         "rating": null
       },
       {
-        "source": "Digital Extremes — правила використання стороннього програмного забезпечення",
+        "source": "Digital Extremes — third-party software policy",
         "url": "https://forums.warframe.com/topic/1383123-third-party-software-usage/",
         "snippet": "Офіційні правила поширюються також на Overwolf і пов’язані застосунки. Вони не гарантують користування без ризику.",
         "rating": null
@@ -397,19 +397,19 @@
         "source": "GitHub (WFCD/warframe-status repository)",
         "url": "https://github.com/WFCD/warframe-status",
         "rating": "61 stars / 13 forks",
-        "snippet": "Open-source NestJS app that parses worldState.php; Apache-2.0 licensed, 400+ releases, ~357 unit tests with 80%+ coverage, actively maintained by the Warframe Community Developers."
+        "snippet": "Застосунок NestJS з відкритим кодом, що розбирає worldState.php; ліцензія Apache-2.0, понад 400 релізів, ~357 модульних тестів із покриттям 80%+, активно підтримується Warframe Community Developers."
       },
       {
         "source": "Warframe Forums (General Discussion)",
         "url": "https://forums.warframe.com/topic/913537-trackers-data-and-all-the-worldstate-things/",
         "rating": null,
-        "snippet": "Community thread referencing warframestat.us and WFCD tooling as the go-to worldstate data resource for building trackers and bots."
+        "snippet": "Тема спільноти, де warframestat.us та інструменти WFCD згадують як основне джерело даних worldstate для створення трекерів і ботів."
       },
       {
         "source": "Warframe Community Developers (WFCD) GitHub org",
         "url": "https://github.com/WFCD",
         "rating": null,
-        "snippet": "The API is open source and feeds data for Cephalon Genesis, Warframe Hub, and numerous other community-maintained tools; supported by a public Discord and a Patreon covering hosting costs."
+        "snippet": "API має відкритий код і постачає дані для Cephalon Genesis, Warframe Hub та багатьох інших інструментів, які підтримує спільнота; є публічний Discord і Patreon, що покриває витрати на хостинг."
       }
     ],
     "reddit": [
@@ -482,19 +482,19 @@
         "source": "GitHub (WFCD/WFinfo)",
         "url": "https://github.com/WFCD/WFinfo",
         "rating": "~300 stars, 49 releases, ~21 open issues",
-        "snippet": "Official repo: 'A fissure Companion App for Warframe.' Works by screenshotting the game window and passing cropped text to Tesseract OCR; Apache-2.0 licensed."
+        "snippet": "Офіційний репозиторій: 'A fissure Companion App for Warframe.' Працює так: робить знімок вікна гри та передає вирізаний текст у Tesseract OCR; ліцензія Apache-2.0."
       },
       {
         "source": "Warframe Forums",
         "url": "https://forums.warframe.com/topic/1370493-is-wfinfo-safe-to-use-if-not-any-alternative-appwebsites/",
         "rating": null,
-        "snippet": "Community thread 'Is WFinfo safe to use?' discussing legality of the overlay; consensus that its screenshot-only approach is permitted."
+        "snippet": "Тема спільноти 'Is WFinfo safe to use?' про законність оверлею; загальна думка — такий підхід, лише зі знімками екрана, дозволений."
       },
       {
         "source": "Nexus Mods",
         "url": "https://www.nexusmods.com/warframe/mods/8",
         "rating": null,
-        "snippet": "'WFInfo - Warframe Relic Reward OCR Companion' listed on Nexus Mods as an established community download."
+        "snippet": "'WFInfo - Warframe Relic Reward OCR Companion' розміщено на Nexus Mods як усталене завантаження від спільноти."
       }
     ],
     "reddit": [
@@ -564,13 +564,13 @@
         "source": "GitHub (WFCD/warframe-hub)",
         "url": "https://github.com/WFCD/warframe-hub",
         "rating": "98 stars, 30 forks, ~1 open issue; Apache-2.0; active (latest release v2.6.2, 2026)",
-        "snippet": "Warframe hub strives to be the community center of the Warframe game. Maintained by the Warframe Community Developers as a volunteer passion project: 'This is not our fulltime job, and probably will never be.'"
+        "snippet": "Warframe hub прагне бути центром спільноти гри Warframe. Його підтримують Warframe Community Developers як волонтерський проєкт для душі: 'Це не наша основна робота і, мабуть, ніколи нею не стане.'"
       },
       {
         "source": "Warframe Forums",
         "url": "https://forums.warframe.com/topic/1332606-hubwarframestatus-alternative/",
         "rating": null,
-        "snippet": "A forum thread titled 'hub.warframestat.us alternative?' indicates some users have at times looked for alternatives (e.g. during downtime), reflecting occasional reliability concerns with the front-end."
+        "snippet": "Тема на форумі з назвою 'hub.warframestat.us alternative?' вказує на те, що деякі користувачі часом шукали альтернативи (наприклад, під час простоїв), що відображає періодичні сумніви щодо надійності фронтенду."
       }
     ],
     "trustpilot": null,
@@ -644,25 +644,25 @@
       {
         "source": "Warframe Forums — Developer Workshop: Warframe Drop Rates Data",
         "url": "https://forums.warframe.com/topic/809777-warframe-drop-rates-data/",
-        "snippet": "DE's official announcement thread introducing the public drop rates data, stating the list is maintained by an automated process combined with manual publishing with Updates (not all Hotfixes) and comes with no guarantees of comprehensiveness.",
+        "snippet": "Офіційна тема-оголошення DE, що представляє публічні дані про шанси випадіння: зазначено, що список підтримується автоматизованим процесом у поєднанні з ручною публікацією разом з оновленнями (не з усіма хотфіксами) і не гарантує повноти.",
         "rating": null
       },
       {
         "source": "Warframe Forums — 'How accurate is the Warframe Drop Table sheet?'",
         "url": "https://forums.warframe.com/topic/1259613-how-accurate-is-the-warframe-drop-table-sheet/",
-        "snippet": "Community thread raising questions about how accurate and current the official/datamined drop table data is.",
+        "snippet": "Тема спільноти з питаннями про те, наскільки точними й актуальними є офіційні/датамайнені дані таблиць випадіння.",
         "rating": null
       },
       {
         "source": "WARFRAME Wiki — Drop Tables",
         "url": "https://wiki.warframe.com/w/Drop_Tables",
-        "snippet": "Notes the official repo is not one-to-one with in-game drop tables and that the wiki re-parses and audits DE's data for readability; DE does not publicly name its drop tables.",
+        "snippet": "Зазначає, що офіційний репозиторій не повністю відповідає ігровим таблицям випадіння і що вікі заново розбирає та перевіряє дані DE для зручності читання; DE публічно не називає свої таблиці випадіння.",
         "rating": null
       },
       {
         "source": "drops.warframestat.us",
         "url": "https://drops.warframestat.us/",
-        "snippet": "Popular community tool that parses DE's official drop data into a searchable interface — widely recommended as the practical way to consume the official tables.",
+        "snippet": "Популярний інструмент спільноти, що перетворює офіційні дані DE про випадіння на інтерфейс із пошуком — його широко радять як практичний спосіб користуватися офіційними таблицями.",
         "rating": null
       }
     ],
@@ -772,25 +772,25 @@
         "source": "Overwolf App Store (official listing)",
         "url": "https://www.overwolf.com/app/alejandro_cabrerizo-alecaframe",
         "rating": "4.4/5 (75 ratings)",
-        "snippet": "Consistently praised as a must-have; users highlight automatic trade-closing and relic market pricing as game-changing QoL, with reviewers saying they 'couldn't imagine playing without it anymore.'"
+        "snippet": "Його постійно хвалять як обов'язковий інструмент; користувачі відзначають автоматичне закриття угод і ринкові ціни реліквій як покращення зручності, що змінює все, а рецензенти кажуть, що 'вже не уявляють гру без нього.'"
       },
       {
         "source": "Warframe Forums - General Discussion (official AlecaFrame thread)",
         "url": "https://forums.warframe.com/topic/1367872-alecaframe/",
         "rating": null,
-        "snippet": "Official developer discussion thread for the app on DE's forums."
+        "snippet": "Офіційна тема обговорення застосунку з розробником на форумах DE."
       },
       {
         "source": "Warframe Forums - 'Is alecaframe safe?'",
         "url": "https://forums.warframe.com/topic/1384482-is-alecaframe-safe/",
         "rating": null,
-        "snippet": "Representative of recurring community safety/ban-risk questions; consensus leans that it is allowed because Overwolf handles account data under DE's Third Party Policy."
+        "snippet": "Типовий приклад регулярних питань спільноти про безпеку та ризик бану; загалом схиляються до того, що це дозволено, оскільки Overwolf обробляє дані облікових записів згідно з Third Party Policy від DE."
       },
       {
         "source": "AlecaFrame Docs / FAQ",
         "url": "https://docs.alecaframe.com/faq",
         "rating": null,
-        "snippet": "Developer FAQ: does not modify game files or perform in-game actions, data stored locally, code is inspectable (unobfuscated), account access handled via Overwolf per DE policy."
+        "snippet": "FAQ розробника: не змінює файли гри та не виконує дій у грі, дані зберігаються локально, код можна перевірити (не обфускований), доступ до облікового запису здійснюється через Overwolf згідно з політикою DE."
       }
     ],
     "pros": [
@@ -886,11 +886,11 @@
       {
         "source": "Warframe Forums - General Discussion thread referencing Semlar's riven calculator",
         "url": "https://forums.warframe.com/topic/1363335-riven-stat-range-alternatives-and-about-semlar/",
-        "snippet": "Community thread discussing riven stat ranges and Semlar's calculator, including the +/-10% roll model the tool uses.",
+        "snippet": "Тема спільноти про діапазони характеристик Riven і калькулятор Semlar, зокрема про модель розкиду +/-10%, яку використовує інструмент.",
         "rating": null
       },
       {
-        "source": "Digital Extremes — Хотфікс 44.1.3",
+        "source": "Digital Extremes — Hotfix 44.1.3",
         "url": "https://www.warframe.com/en/patch-notes/pc/44-1-3",
         "snippet": "Офіційні примітки до патчу: індивідуальну схильність зброї вилучено; усі Riven тепер використовують спільний множник 1.2."
       },
@@ -968,19 +968,19 @@
         "source": "Warframe Forums (General Discussion) — community thread on migrating away from Fandom",
         "url": "https://forums.warframe.com/topic/1370989-how-would-the-warframe-community-feel-about-the-wiki-migrating-away-from-fandom/",
         "rating": null,
-        "snippet": "Community discussion overwhelmingly supporting a move off Fandom, citing excessive ads, poor performance, and Fandom implementing unwanted changes."
+        "snippet": "Обговорення, у якому спільнота переважною більшістю підтримує відмову від Fandom, посилаючись на надмірну рекламу, погану швидкодію та небажані зміни, які впроваджує Fandom."
       },
       {
         "source": "User blog: 'WARFRAME Wiki has moved home from Fandom to wiki.warframe.com!' (Twilight053, on the Fandom wiki itself)",
         "url": "https://warframe.fandom.com/wiki/User_blog:Twilight053/WARFRAME_Wiki_has_moved_home_from_Fandom_to_wiki.warframe.com!",
         "rating": null,
-        "snippet": "Announcement that the wiki relocated to DE-hosted wiki.warframe.com with Weird Gloop backend support, ending years of frustration with Fandom's ads and performance."
+        "snippet": "Оголошення про те, що вікі переїхала на wiki.warframe.com, яку хостить DE, за бекенд-підтримки Weird Gloop, що поклало край рокам невдоволення рекламою та швидкодією Fandom."
       },
       {
         "source": "WARFRAME Wiki:Official Wiki (wiki.warframe.com)",
         "url": "https://wiki.warframe.com/w/WARFRAME_Wiki:Official_Wiki",
         "rating": null,
-        "snippet": "Since January 31, 2025, wiki.warframe.com is the official English wiki; Digital Extremes no longer endorses Fandom as the official wiki."
+        "snippet": "З 31 січня 2025 року wiki.warframe.com є офіційною англомовною вікі; Digital Extremes більше не визнає Fandom офіційною вікі."
       }
     ],
     "pros": [
@@ -1078,19 +1078,19 @@
       {
         "source": "GitHub (WFCD/warframe-drop-data repository)",
         "url": "https://github.com/WFCD/warframe-drop-data",
-        "snippet": "Official repo, MIT-licensed, roughly 150+ stars and 25+ forks; described as 'Warframe Drop Data in an easier to parse format,' parsed from DE's official drop data with no data mining.",
+        "snippet": "Офіційний репозиторій, ліцензія MIT, приблизно 150+ зірок і 25+ форків; описаний як 'Warframe Drop Data in an easier to parse format,' дані взято з офіційних даних DE про випадіння без датамайнінгу.",
         "rating": null
       },
       {
         "source": "Warframe Developers Forum (DE official drop rates data thread)",
         "url": "https://forums.warframe.com/topic/809777-warframe-drop-rates-data/",
-        "snippet": "Digital Extremes' official Developer Workshop thread announcing the published drop-rate data that WFCD/warframe-drop-data reformats.",
+        "snippet": "Офіційна тема Developer Workshop від Digital Extremes з оголошенням про публікацію даних про шанси випадіння, які переформатовує WFCD/warframe-drop-data.",
         "rating": null
       },
       {
         "source": "drops.warframestat.us (searchable web UI)",
         "url": "https://drops.warframestat.us/",
-        "snippet": "Experimental searchable front-end for the dataset, with a version compare/diff view at drops.warframestat.us/diff.html.",
+        "snippet": "Експериментальний фронтенд із пошуком для цього набору даних, з порівнянням версій/переглядом відмінностей на drops.warframestat.us/diff.html.",
         "rating": null
       }
     ]
@@ -1137,13 +1137,13 @@
         "source": "GitHub (WFCD/warframe-drop-data)",
         "url": "https://github.com/WFCD/warframe-drop-data",
         "rating": "154 stars / 26 forks",
-        "snippet": "Official repo: 'Warframe Drop Data in an easier to parse format.' MIT-licensed, maintained by Warframe Community Developers; sourced from DE's official drop data (not data-mined) and auto-updated on new builds."
+        "snippet": "Офіційний репозиторій: 'Warframe Drop Data in an easier to parse format.' Ліцензія MIT, підтримується Warframe Community Developers; дані взято з офіційних даних DE про випадіння (не датамайнінг) і автоматично оновлюються з новими білдами."
       },
       {
         "source": "Warframe Forums (Developer Workshops)",
         "url": "https://forums.warframe.com/topic/809777-warframe-drop-rates-data/",
         "rating": null,
-        "snippet": "DE's official developer thread announcing that Warframe drop tables are published and auto-generated from the game's internal data; drops.warframestat.us is the community's more accessible mirror of this same official data."
+        "snippet": "Офіційна тема розробників DE з оголошенням, що таблиці випадіння Warframe публікуються та автоматично генеруються з внутрішніх даних гри; drops.warframestat.us — це доступніше дзеркало тих самих офіційних даних від спільноти."
       }
     ],
     "reddit": [
@@ -1210,13 +1210,13 @@
         "source": "GitHub (WFCD/warframe-items)",
         "url": "https://github.com/WFCD/warframe-items",
         "rating": "397 stars / 72 forks / 6 open issues",
-        "snippet": "Get all Warframe items directly from Warframe's API. No more messy wikia scraping. Official WFCD project, MIT licensed, updated with each game release."
+        "snippet": "Отримуйте всі предмети Warframe безпосередньо з API Warframe. Більше жодного безладного скрапінгу wikia. Офіційний проєкт WFCD, ліцензія MIT, оновлюється з кожним релізом гри."
       },
       {
         "source": "npm (@wfcd/items)",
         "url": "https://www.npmjs.com/package/@wfcd/items",
         "rating": "~2,427 downloads/week; ~13,776 downloads/month",
-        "snippet": "Distributed on npm; supports CommonJS and ESM, includes findItem() lookup utility and TypeScript definitions."
+        "snippet": "Поширюється через npm; підтримує CommonJS та ESM, містить функцію пошуку findItem() і визначення типів TypeScript."
       }
     ],
     "trustpilot": null
@@ -1258,19 +1258,19 @@
         "source": "Apple App Store",
         "url": "https://apps.apple.com/us/app/warframe-companion/id698910075",
         "rating": "4.8/5 (~15,000 ratings)",
-        "snippet": "This app is awesome and borderline essential for anyone who really likes Warframe. Praise for Foundry, extractor drones, news and offline item management; requests for loadout changes and clan tools."
+        "snippet": "Цей застосунок чудовий і майже незамінний для всіх, кому справді подобається Warframe. Хвалять Foundry, дронів-екстракторів, новини та керування предметами офлайн; просять зміну спорядження та інструменти для кланів."
       },
       {
         "source": "Google Play Store",
         "url": "https://play.google.com/store/apps/details?id=com.digitalextremes.warframenexus",
         "rating": "~3.8/5 (1,000,000+ downloads)",
-        "snippet": "Mixed reviews: useful for Foundry and extractors, but complaints about needing to log in every time, slow Foundry pages, and occasional crashes."
+        "snippet": "Неоднозначні відгуки: корисний для Foundry та екстракторів, але є скарги на потребу щоразу входити в обліковий запис, повільні сторінки Foundry та періодичні вильоти."
       },
       {
         "source": "Warframe Forums (official app subforum / status threads)",
         "url": "https://forums.warframe.com/forum/1432-warframe-companion-app/",
         "rating": null,
-        "snippet": "Dedicated official subforum with ongoing bug reports (e.g., Foundry bugs, app-down reports) and a PSA about the app's temporary iOS delisting, relisted 04/15/24."
+        "snippet": "Окремий офіційний підфорум з постійними повідомленнями про помилки (наприклад, баги Foundry, повідомлення, що застосунок не працює) та важливим оголошенням про тимчасове видалення застосунку з iOS, повернутого 04/15/24."
       }
     ],
     "safety": {
@@ -1326,31 +1326,31 @@
         "source": "Warframe Forums (General) - \"Please make the Public Export JSON files less painful to deal with\"",
         "url": "https://forums.warframe.com/topic/1385291-please-make-the-public-export-json-files-less-painful-to-deal-with/",
         "rating": null,
-        "snippet": "Developer-facing thread requesting DE improve the Public Export format, reflecting the common complaint that the raw JSON manifests are non-standard and awkward to parse and clean."
+        "snippet": "Тема для розробників із проханням до DE покращити формат Public Export, що відображає поширену скаргу: сирі JSON-маніфести нестандартні, а розбирати й очищати їх незручно."
       },
       {
         "source": "Warframe Forums (Players helping Players) - \"I Just want my data\"",
         "url": "https://forums.warframe.com/topic/1394594-i-just-want-my-data/",
         "rating": null,
-        "snippet": "Forum thread on accessing Warframe data, part of ongoing community discussion around obtaining game data via the Public Export."
+        "snippet": "Тема на форумі про доступ до даних Warframe, частина тривалого обговорення спільнотою того, як отримувати дані гри через Public Export."
       },
       {
         "source": "GitHub - calamity-inc/warframe-public-export (cleaned mirror of the official export)",
         "url": "https://github.com/calamity-inc/warframe-public-export",
         "rating": "14 stars, 0 forks",
-        "snippet": "\"All JSON files from Warframe's Public Export in a clean format. Updated automatically.\" Notes that corrections are needed to make the official JSON usable, evidencing the raw export's rough edges."
+        "snippet": "\"Усі JSON-файли з Public Export гри Warframe у чистому форматі. Оновлюється автоматично.\" Зазначає, що офіційний JSON потребує виправлень, щоб ним можна було користуватися, а це свідчить про недоопрацьованість сирого експорту."
       },
       {
         "source": "GitHub - calamity-inc/warframe-public-export-plus (enhanced superset)",
         "url": "https://github.com/calamity-inc/warframe-public-export-plus",
         "rating": "58 stars, 12 forks",
-        "snippet": "\"The most complete data source for all your Warframe needs and interests. Contains everything missing in Public Export and more\" - highlights coverage gaps in the official export."
+        "snippet": "\"Найповніше джерело даних для всіх ваших потреб та інтересів у Warframe. Містить усе, чого бракує в Public Export, і навіть більше\" - підкреслює прогалини в офіційному експорті."
       },
       {
         "source": "WARFRAME Wiki - Public Export (official documentation)",
         "url": "https://wiki.warframe.com/w/Public_Export",
         "rating": null,
-        "snippet": "Community/wiki documentation of the endpoints, index/manifest structure, content-hash caching behavior, and localization support, used as the de-facto reference for developers."
+        "snippet": "Документація спільноти/вікі про ендпоінти, структуру індексу/маніфесту, кешування за хешем вмісту та підтримку локалізації, яку розробники використовують як фактичний довідник."
       }
     ],
     "pros": [
@@ -1412,19 +1412,19 @@
         "source": "GitHub (WFCD/warframe-worldstate-parser)",
         "url": "https://github.com/WFCD/warframe-worldstate-parser",
         "rating": null,
-        "snippet": "Official repo: 'An Open parser for Warframe's Worldstate in Javascript.' ~64 stars, 22 forks, MIT license, 171 releases (latest v5.4.3, July 2026), actively maintained by the Warframe Community Developers."
+        "snippet": "Офіційний репозиторій: 'An Open parser for Warframe's Worldstate in Javascript.' ~64 зірки, 22 форки, ліцензія MIT, 171 реліз (остання v5.4.3, липень 2026), активно підтримується Warframe Community Developers."
       },
       {
         "source": "npm (warframe-worldstate-parser)",
         "url": "https://www.npmjs.com/package/warframe-worldstate-parser",
         "rating": null,
-        "snippet": "Published npm package: 'Parses the Warframe worldstate into useable javascript objects.' Install via npm i -S warframe-worldstate-parser."
+        "snippet": "Опублікований пакет npm: 'Parses the Warframe worldstate into useable javascript objects.' Встановлення: npm i -S warframe-worldstate-parser."
       },
       {
         "source": "Warframe Forums",
         "url": "https://forums.warframe.com/topic/913537-trackers-data-and-all-the-worldstate-things/",
         "rating": null,
-        "snippet": "Community 'Trackers, Data, And All the Worldstate Things' thread referencing WFCD worldstate tooling used by third-party developers."
+        "snippet": "Тема спільноти 'Trackers, Data, And All the Worldstate Things', де згадують інструменти WFCD для worldstate, якими користуються сторонні розробники."
       }
     ],
     "trustpilot": null
@@ -1474,19 +1474,19 @@
         "source": "GitHub repository (calamity-inc/warframe-public-export-plus)",
         "url": "https://github.com/calamity-inc/warframe-public-export-plus",
         "rating": null,
-        "snippet": "\"The most complete data source for all your Warframe needs and interests. Contains everything missing in Public Export and more.\" ~58 stars, 12 forks, 800+ commits at time of research."
+        "snippet": "\"Найповніше джерело даних для всіх ваших потреб та інтересів у Warframe. Містить усе, чого бракує в Public Export, і навіть більше.\" ~58 зірок, 12 форків, 800+ комітів на момент дослідження."
       },
       {
         "source": "npm (warframe-public-export-plus)",
         "url": "https://www.npmjs.com/package/warframe-public-export-plus",
         "rating": null,
-        "snippet": "Published as an npm package for programmatic consumption of the data with TypeScript definitions."
+        "snippet": "Опубліковано як пакет npm для програмного використання даних, з визначеннями типів TypeScript."
       },
       {
         "source": "browse.wf data browser",
         "url": "https://browse.wf/warframe-public-export-plus/",
         "rating": null,
-        "snippet": "Open-source web browser for the exported data; lets developers search/inspect the JSON exports directly."
+        "snippet": "Вебпереглядач експортованих даних з відкритим кодом; дає розробникам змогу напряму шукати та переглядати JSON-експорти."
       }
     ]
   },
@@ -1627,31 +1627,31 @@
         "source": "GitHub - Kenya-DK/quantframe-react (main maintained repo)",
         "url": "https://github.com/Kenya-DK/quantframe-react",
         "rating": "146 stars, 54 forks, 8 open issues, latest release v1.6.25 (2026-07-15)",
-        "snippet": "Actively maintained Tauri/Rust + React re-implementation; GPL-3.0. Warframe.market API integration, SQLite storage."
+        "snippet": "Повторна реалізація на Tauri/Rust + React, яку активно підтримують; GPL-3.0. Інтеграція з API Warframe.market, сховище SQLite."
       },
       {
         "source": "GitHub - Shaaddz/quantframe (earlier/related repo)",
         "url": "https://github.com/Shaaddz/quantframe",
         "rating": null,
-        "snippet": "Solid.js/Tauri implementation described as a re-implementation inspired by Akmayer's Warframe-Algo-Trader; LGPL-3.0, low activity."
+        "snippet": "Реалізація на Solid.js/Tauri, описана як повторна реалізація, натхненна Warframe-Algo-Trader від Akmayer; LGPL-3.0, низька активність."
       },
       {
         "source": "Patreon - Quantframe",
         "url": "https://www.patreon.com/quantframe",
         "rating": "Paid membership from ~$5/month",
-        "snippet": "Official Patreon: 'Automate Warframe Market trades, track profits.' Optional paid support tiers for the project."
+        "snippet": "Офіційний Patreon: 'Automate Warframe Market trades, track profits.' Необов'язкові платні рівні підтримки проєкту."
       },
       {
         "source": "Gridinsoft URL trust scanner",
         "url": "https://gridinsoft.com/online-virus-scanner/url/quantframe-app",
         "rating": "67/100 trust score",
-        "snippet": "Automated URL reputation check of quantframe.app returned a middling trust score (not a human review)."
+        "snippet": "Автоматизована перевірка репутації URL quantframe.app дала посередню оцінку довіри (це не відгук людини)."
       },
       {
         "source": "GitHub - akmayer/Warframe-Algo-Trader (the project Quantframe is based on)",
         "url": "https://github.com/akmayer/Warframe-Algo-Trader",
         "rating": null,
-        "snippet": "Original algorithmic trader that posts buy/sell orders on warframe.market; Quantframe is a Tauri re-implementation of this concept."
+        "snippet": "Оригінальний алгоритмічний трейдер, що виставляє замовлення на купівлю та продаж на warframe.market; Quantframe — це повторна реалізація цієї концепції на Tauri."
       }
     ],
     "trustpilot": null,
@@ -1791,19 +1791,19 @@
         "source": "Warframe.com (official Digital Extremes article)",
         "url": "https://www.warframe.com/en/news/warframe-tools-and-resources-every-player-should-know-about",
         "rating": null,
-        "snippet": "This website is a one-stop hub for tracking Alerts, events, and everything else that is happening in Warframe at any given moment. It's a fantastic tool for getting a quick snapshot of the Origin System without having to necessarily log in."
+        "snippet": "Цей вебсайт — єдиний центр для відстеження Alerts, подій і всього іншого, що відбувається у Warframe в будь-яку мить. Це чудовий інструмент, щоб швидко побачити, що діється в Origin System, навіть не заходячи в гру."
       },
       {
         "source": "GitHub (makelon/tennotools-syndicate — syndicate planner source)",
         "url": "https://github.com/makelon/tennotools-syndicate",
         "rating": null,
-        "snippet": "Open-source Warframe syndicate planner (MIT license) powering tenno.tools/syndicate; ~0 stars, small JS/SCSS/HTML project built with webpack."
+        "snippet": "Планувальник синдикатів Warframe з відкритим кодом (ліцензія MIT), на якому працює tenno.tools/syndicate; ~0 зірок, невеликий проєкт JS/SCSS/HTML, зібраний за допомогою webpack."
       },
       {
         "source": "Warframe Forums (Players helping Players thread)",
         "url": "https://forums.warframe.com/topic/1226873-tenno-tools-question/",
         "rating": null,
-        "snippet": "A user Q&A thread referencing Tenno Tools in the official forums (content not fully retrievable)."
+        "snippet": "Тема із запитаннями та відповідями користувачів на офіційних форумах, де згадують Tenno Tools (вміст неможливо отримати повністю)."
       }
     ],
     "reddit": [
@@ -1859,19 +1859,19 @@
         "source": "Warframe Forums (Fan Zone) — official announcement/discussion thread",
         "url": "https://forums.warframe.com/topic/1468845-tool-tenno-tracker-cross-platform-mastery-tracker-with-profile-sync/",
         "rating": null,
-        "snippet": "[Tool] Tenno Tracker - Cross-platform mastery tracker with profile sync. Developer-posted thread in the official Warframe Forums Fan Zone (thread confirmed to exist; content could not be retrieved due to a forum access block)."
+        "snippet": "[Tool] Tenno Tracker - кросплатформний трекер майстерності із синхронізацією профілю. Тема, яку розробник опублікував у розділі Fan Zone офіційних Warframe Forums (існування теми підтверджено; вміст не вдалося отримати через блокування доступу до форуму)."
       },
       {
         "source": "Firefox Add-ons — Tenno Tracker GID Fetcher (companion extension)",
         "url": "https://addons.mozilla.org/en-US/firefox/addon/tenno-tracker-gid-fetcher/",
         "rating": "Not yet rated (0 reviews, ~174 users)",
-        "snippet": "Official companion extension that 'safely retrieves your Warframe GID cookie' to enable auto-sync; MIT-licensed, optional access scoped to warframe.com, states no sensitive data is stored or transmitted."
+        "snippet": "Офіційне допоміжне розширення, яке 'безпечно отримує ваш cookie-файл Warframe GID', щоб увімкнути автосинхронізацію; ліцензія MIT, необов'язковий доступ обмежений warframe.com, заявлено, що конфіденційні дані не зберігаються й не передаються."
       },
       {
         "source": "Patreon — Tenno Tracker",
         "url": "https://www.patreon.com/tennotracker",
         "rating": null,
-        "snippet": "Independent support page for the tool with about 230 members; used for funding and posting update notes (e.g., a v1.2.0 minor-update post)."
+        "snippet": "Незалежна сторінка підтримки інструмента приблизно з 230 учасниками; використовується для збору коштів і публікації нотаток про оновлення (наприклад, допис про мінорне оновлення v1.2.0)."
       }
     ],
     "reddit": [
@@ -1935,19 +1935,19 @@
         "source": "GitHub (WFCD/navis, official repo)",
         "url": "https://github.com/WFCD/navis",
         "rating": "41 stars / 8 forks",
-        "snippet": "Official open-source repo: 'Cephalon Navis is an app inspired by Warframe Hub.' MIT-licensed, ~3,257 commits, latest release v2.37.16 (June 2026); actively maintained."
+        "snippet": "Офіційний репозиторій з відкритим кодом: 'Cephalon Navis is an app inspired by Warframe Hub.' Ліцензія MIT, ~3,257 комітів, останній реліз v2.37.16 (червень 2026); активно підтримується."
       },
       {
         "source": "Softonic (download mirror)",
         "url": "https://cephalon-navis-warframe-hub.en.softonic.com/android",
         "rating": "4.9/5 (mirror-reported, unverified)",
-        "snippet": "Listed as a 'Trusted Program'; described as polished with an intuitive, easy-to-navigate interface. Aggregator rating; treat as unverified."
+        "snippet": "Зазначений як 'Trusted Program'; описаний як відшліфований, з інтуїтивним і зручним для навігації інтерфейсом. Оцінка агрегатора; вважати неперевіреною."
       },
       {
         "source": "Apple App Store",
         "url": "https://apps.apple.com/us/app/cephalon-navis/id1516388397",
         "rating": null,
-        "snippet": "iOS listing exists for Cephalon Navis - Warframe Hub; rating/review count could not be verified (page did not return data at fetch time)."
+        "snippet": "Для Cephalon Navis - Warframe Hub є сторінка в iOS; оцінку та кількість відгуків перевірити не вдалося (під час запиту сторінка не повернула даних)."
       }
     ],
     "trustpilot": null,
@@ -2042,25 +2042,25 @@
         "source": "top.gg (Discord bot list)",
         "url": "https://top.gg/bot/123591822579597315",
         "rating": "4.25/5 (4 reviews)",
-        "snippet": "Listed on ~25,960 servers. Reviewer onyxtube gave 5 stars, calling it 'really good' but wished for options letting all members view commands and automated channel updates for Baro inventory."
+        "snippet": "Присутній приблизно на 25,960 серверах. Рецензент onyxtube поставив 5 зірок і назвав бота 'справді хорошим', але хотів би мати налаштування, щоб усі учасники могли переглядати команди, та автоматичні оновлення в каналі про асортимент Baro."
       },
       {
         "source": "GitHub (WFCD/genesis)",
         "url": "https://github.com/WFCD/genesis",
         "rating": "103 stars / 41 forks",
-        "snippet": "Open-source TypeScript monorepo (bot/worker/web), Node.js 24, Discord.js, MariaDB, Apache 2.0 license; 137 releases, latest v3.1.1 (July 2026) — actively maintained."
+        "snippet": "Монорепозиторій на TypeScript з відкритим кодом (bot/worker/web), Node.js 24, Discord.js, MariaDB, ліцензія Apache 2.0; 137 релізів, остання версія v3.1.1 (липень 2026) — активно підтримується."
       },
       {
         "source": "Warframe Forums (Fan Zone)",
         "url": "https://forums.warframe.com/topic/746231-the-genesis-project-is-creating-an-amazing-bot-for-warframe-on-discord/",
         "rating": null,
-        "snippet": "Community thread introducing 'The Genesis Project' bot for Warframe on Discord."
+        "snippet": "Тема спільноти, що представляє бота 'The Genesis Project' для Warframe у Discord."
       },
       {
         "source": "discord.bots.gg",
         "url": "https://discord.bots.gg/bots/123591822579597315",
         "rating": null,
-        "snippet": "Alternate bot-list entry for Genesis with the same bot ID (123591822579597315)."
+        "snippet": "Альтернативний запис Genesis у списку ботів із тим самим ID бота (123591822579597315)."
       }
     ],
     "trustpilot": null,
@@ -2179,19 +2179,19 @@
         "source": "Warframe Official Forums (Fan Zone thread)",
         "url": "https://forums.warframe.com/topic/838003-warframe-reliquary-wishlist-and-relic-planner/",
         "rating": null,
-        "snippet": "Official fan-zone thread titled 'Warframe Reliquary wishlist and relic planner' where the tool is presented/supported by its creator (thread returned HTTP 403 to automated fetch but is indexed and publicly listed)."
+        "snippet": "Офіційна тема в розділі fan-zone під назвою 'Warframe Reliquary wishlist and relic planner', де автор представляє та підтримує інструмент (тема повернула HTTP 403 на автоматичний запит, але проіндексована й є в публічному списку)."
       },
       {
         "source": "Steam Community Guide 'Useful Website'",
         "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3014048283",
         "rating": null,
-        "snippet": "Lists Reliquary under 'Relic Drop Farm and Planner' as one of two currently up-to-date Warframe relic planners: 'Start by wishlisting some relic to start planning... Data are based on DE official drop data.'"
+        "snippet": "Наводить Reliquary в розділі 'Relic Drop Farm and Planner' як один із двох актуальних на цей час планувальників реліквій Warframe: 'Почніть з додавання якоїсь реліквії до списку бажань, щоб розпочати планування... Дані ґрунтуються на офіційних даних DE про випадіння.'"
       },
       {
         "source": "Warframe Forums 'Good relic planners / resources?' thread",
         "url": "https://forums.warframe.com/topic/1315992-good-relic-planners-resources/",
         "rating": null,
-        "snippet": "Community discussion of relic-planning resources in which xuerian.net is referenced as a still-current option while some older planners (e.g. Tenno Zone) are noted as outdated."
+        "snippet": "Обговорення спільнотою ресурсів для планування реліквій, де xuerian.net згадують як досі актуальний варіант, а деякі старіші планувальники (наприклад, Tenno Zone) позначають як застарілі."
       }
     ],
     "pros": [
@@ -2293,19 +2293,19 @@
         "source": "Warframe Forums (creator announcement, General Discussion)",
         "url": "https://forums.warframe.com/topic/1496016-i-made-a-new-warframe-tool/",
         "rating": null,
-        "snippet": "Creator's announcement thread for the Warframe Appraiser inventory tool in the official Warframe Forums."
+        "snippet": "Тема автора з оголошенням про інструмент інвентаря Warframe Appraiser на офіційних Warframe Forums."
       },
       {
         "source": "Warframe Forums (creator announcement, Fan Zone)",
         "url": "https://forums.warframe.com/topic/1495918-i-made-a-warframe-trading-tool/",
         "rating": null,
-        "snippet": "Earlier creator announcement thread introducing the Warframe trading/appraisal tool."
+        "snippet": "Раніша тема-оголошення автора, що представляє інструмент для торгівлі та оцінювання у Warframe."
       },
       {
         "source": "Streamable (demo clip)",
         "url": "https://streamable.com/uqwfj8",
         "rating": null,
-        "snippet": "Short demo clip showing the Warframe Appraiser in use."
+        "snippet": "Короткий демонстраційний ролик, що показує Warframe Appraiser у дії."
       }
     ],
     "reddit": [
@@ -2418,19 +2418,19 @@
         "source": "top.gg listing",
         "url": "https://top.gg/bot/522879744786563075",
         "rating": "5/5 (3 reviews)",
-        "snippet": "Rated 5 out of 5 stars from 3 reviews. One reviewer: \"best bot, not bias\". Described as \"an expansive Warframe bot. From world state alerts, riven grading, to price checking drops, Altair can do it all.\""
+        "snippet": "Оцінка 5 з 5 зірок за 3 відгуками. Один рецензент: \"найкращий бот, без упереджень\". Описаний як \"багатофункціональний Warframe-бот. Від сповіщень про стан світу й оцінювання Riven до перевірки цін на дропи — Altair вміє все.\""
       },
       {
         "source": "Discord Bot List (discordbotlist.com)",
         "url": "https://discordbotlist.com/bots/altair",
         "rating": null,
-        "snippet": "Listed at approximately 16,200 servers. Tags: Games, Fun, Multipurpose, Multiple Languages. Described as a Warframe bot for world-state alerts, riven grading, and price checking."
+        "snippet": "Зазначено приблизно 16,200 серверів. Теги: Games, Fun, Multipurpose, Multiple Languages. Описаний як Warframe-бот для сповіщень про стан світу, оцінювання Riven і перевірки цін."
       },
       {
         "source": "GitHub (empdarkness/altair)",
         "url": "https://github.com/empdarkness/altair",
         "rating": null,
-        "snippet": "Command-list/reference repo (not the bot source): 7 stars, 3 forks. README notes it is now defunct and points to docs.empx.cc for current documentation."
+        "snippet": "Репозиторій зі списком команд/довідкою (не вихідний код бота): 7 зірок, 3 форки. У README зазначено, що він уже не підтримується, і наведено посилання на docs.empx.cc з актуальною документацією."
       }
     ],
     "pros": [
@@ -2507,22 +2507,22 @@
         "source": "top.gg listing (rating and review)",
         "url": "https://top.gg/bot/333058936859000832",
         "rating": "5/5 (1 review, 0 votes)",
-        "snippet": "Single user review reads 'Great bot!' with a 5-star rating; listing reports roughly 7,549 servers. Low review/vote volume means the rating is not statistically meaningful."
+        "snippet": "Єдиний відгук користувача: 'Чудовий бот!' з оцінкою 5 зірок; у списку зазначено приблизно 7,549 серверів. Через малу кількість відгуків і голосів оцінка не є статистично значущою."
       },
       {
         "source": "discord.bots.gg listing",
         "url": "https://discord.bots.gg/bots/333058936859000832",
         "rating": null,
-        "snippet": "Describes it as 'a Warframe companion app mainly for analyzing riven mods from provided screenshots,' owned by Theroxenes, built with discord.py, customizable '$' prefix."
+        "snippet": "Описує його як 'допоміжний застосунок для Warframe, головним чином для аналізу модів Riven за наданими знімками екрана'; власник — Theroxenes, створений на discord.py, префікс '$' можна налаштувати."
       },
       {
         "source": "alternative.me bot commands page",
         "url": "https://alternative.me/discord/bots/samodeus-theroxbot/commands",
         "rating": null,
-        "snippet": "Lists command set (auction, dispo, dps, endo, g, randomriven, scale, translate, feeds, utility) and references a support server at discord.gg/9xyAMRq."
+        "snippet": "Наводить набір команд (auction, dispo, dps, endo, g, randomriven, scale, translate, feeds, utility) і посилається на сервер підтримки discord.gg/9xyAMRq."
       },
       {
-        "source": "Digital Extremes — Хотфікс 44.1.3",
+        "source": "Digital Extremes — Hotfix 44.1.3",
         "url": "https://www.warframe.com/en/patch-notes/pc/44-1-3",
         "snippet": "Офіційні примітки до патчу: індивідуальну схильність зброї вилучено; усі Riven тепер використовують спільний множник 1.2."
       }
@@ -2605,7 +2605,7 @@
     "youtube": [],
     "otherReviews": [
       {
-        "source": "Digital Extremes — Хотфікс 44.1.3",
+        "source": "Digital Extremes — Hotfix 44.1.3",
         "url": "https://www.warframe.com/en/patch-notes/pc/44-1-3",
         "snippet": "Офіційні примітки до патчу: індивідуальну схильність зброї вилучено; усі Riven тепер використовують спільний множник 1.2."
       },
@@ -2759,19 +2759,19 @@
         "source": "Chrome Web Store",
         "url": "https://chromewebstore.google.com/detail/wfm-price-history/aejobloolfcoipjfbhflgnamhlnmhnlb",
         "rating": "3.9/5 (11 ratings, 882 users)",
-        "snippet": "Official Chrome listing by FireZenk/OptimusRex; v1.7.0, updated July 6 2026. Embeds price charts, forecasts, liquidity scores and trade alerts into warframe.market."
+        "snippet": "Офіційна сторінка в Chrome від FireZenk/OptimusRex; v1.7.0, оновлено 6 липня 2026. Вбудовує у warframe.market графіки цін, прогнози, оцінки ліквідності та торгові сповіщення."
       },
       {
         "source": "Firefox Add-ons (Mozilla)",
         "url": "https://addons.mozilla.org/en-US/firefox/addon/wfm-price-history/",
         "rating": "No rating (0 reviews, ~29 users)",
-        "snippet": "Firefox port of the same extension by OptimusRex, v1.7.0, MIT-licensed. No user reviews yet."
+        "snippet": "Порт того самого розширення для Firefox від OptimusRex, v1.7.0, ліцензія MIT. Відгуків користувачів поки немає."
       },
       {
         "source": "GitHub (FireZenk/WFMTacker)",
         "url": "https://github.com/FireZenk/WFMTacker",
         "rating": "7 stars",
-        "snippet": "MIT-licensed open-source repo, Manifest V3, latest release v1.7.0 (June 30 2026). 6 open issues, all feature enhancements (portfolio tracker, trade log, item comparison, extended time ranges) targeting v2.0.0 - no visible bug reports."
+        "snippet": "Репозиторій з відкритим кодом під ліцензією MIT, Manifest V3, останній реліз v1.7.0 (30 червня 2026). 6 відкритих issues, усі — покращення функціональності (трекер портфеля, журнал угод, порівняння предметів, розширені часові діапазони), заплановані на v2.0.0; повідомлень про помилки не видно."
       }
     ]
   },
@@ -2818,7 +2818,7 @@
         "source": "GitHub - WFCD/warframe-worldstate-parser",
         "url": "https://github.com/WFCD/warframe-worldstate-parser",
         "rating": "64 stars / 22 forks",
-        "snippet": "Community (Warframe Community Developers) open-source parser that fetches https://api.warframe.com/cdn/worldState.php and converts the raw response into usable JavaScript objects; used in production by warframestat.us APIs across PC/PS/Xbox/Switch."
+        "snippet": "Парсер з відкритим кодом від спільноти (Warframe Community Developers), який отримує https://api.warframe.com/cdn/worldState.php і перетворює необроблену відповідь на зручні для використання об'єкти JavaScript; використовується в продакшені API warframestat.us для PC/PS/Xbox/Switch."
       }
     ],
     "trustpilot": null
@@ -2852,7 +2852,7 @@
         "source": "GitHub repository (stars/forks/issues)",
         "url": "https://github.com/JonathanSourdough/Warframe-Market-Overlay",
         "rating": "37 stars, 2 forks, 4 open issues; last push Dec 8, 2022",
-        "snippet": "Repository description: 'This is an overlay written in Python for the purpose of reading the screen in Warframe, and reporting the values from warframe.market associated with that item.' Created April 8, 2020; GPL-3.0; not archived but no commits since Dec 2022."
+        "snippet": "Опис репозиторію: «Це оверлей, написаний на Python, щоб зчитувати екран у Warframe і показувати значення з warframe.market, пов'язані з цим предметом». Створено 8 квітня 2020; GPL-3.0; не заархівований, але комітів не було з грудня 2022."
       }
     ],
     "pros": [
@@ -3163,7 +3163,7 @@
         "source": "Warframe Official Forums (creator announcement thread)",
         "url": "https://forums.warframe.com/topic/1350903-introducing-relicarium-your-ultimate-tool-for-quick-and-easy-prime-item-lookup-in-warframe/",
         "rating": null,
-        "snippet": "Official-forums launch/announcement thread for Relicarium describing it as a tool for quick and easy prime item lookup. Full discussion could not be retrieved (access blocked)."
+        "snippet": "Тема на офіційному форумі про запуск/анонс Relicarium, яка описує його як інструмент для швидкого й простого пошуку предметів Prime. Повне обговорення отримати не вдалося (доступ заблоковано)."
       }
     ],
     "pros": [
@@ -3301,7 +3301,7 @@
         "source": "GitHub (farhadrezvani/warframe-drops-pwa)",
         "url": "https://github.com/farhadrezvani/warframe-drops-pwa",
         "rating": "~4 stars",
-        "snippet": "Official repository: 'a warframe app that finds the best place to farm any in-game item by looking through the official drop tables published by Digital Extremes in a simple UI, installable on supported browsers for offline usage.' MIT license, ~4 stars, 0 forks, 0 open issues, TypeScript/Preact."
+        "snippet": "Офіційний репозиторій: «застосунок для Warframe, який знаходить найкраще місце для фарму будь-якого внутрішньоігрового предмета, переглядаючи офіційні таблиці дропу, опубліковані Digital Extremes, у простому інтерфейсі; його можна встановити в підтримуваних браузерах для використання офлайн». Ліцензія MIT, ~4 зірки, 0 форків, 0 відкритих issues, TypeScript/Preact."
       }
     ]
   },
@@ -3384,7 +3384,7 @@
         "source": "Overwolf app store (rating and downloads)",
         "url": "https://www.overwolf.com/app/azerpug-warframe_helper",
         "rating": "4.3/5 (7 reviews, ~21.9K downloads)",
-        "snippet": "Sample reviews: one user says it 'works really good' and likes the timer lookup; another notes it 'doesn't auto read your ingame stuff,' the interface is 'blinding white,' and it functions essentially as 'a checklist.'"
+        "snippet": "Приклади відгуків: один користувач каже, що він «працює дуже добре», і йому подобається перегляд таймерів; інший зазначає, що він «не зчитує автоматично ваші внутрішньоігрові дані», інтерфейс «сліпучо-білий», а по суті це «чекліст»."
       }
     ],
     "youtube": [],
@@ -3546,19 +3546,19 @@
         "source": "Sitejabber",
         "url": "https://www.sitejabber.com/reviews/odealo.com",
         "rating": "4.3/5 (13 reviews)",
-        "snippet": "Third-party review aggregator rating for odealo.com as a marketplace/storefront."
+        "snippet": "Оцінка odealo.com як маркетплейсу/вітрини від стороннього агрегатора відгуків."
       },
       {
         "source": "Reviews.io",
         "url": "https://www.reviews.io/company-reviews/store/odealo-com",
         "rating": "2.60/5 (5 reviews)",
-        "snippet": "Lower-rated but very small sample of reviews for odealo.com."
+        "snippet": "Нижча оцінка odealo.com, але на основі дуже малої вибірки відгуків."
       },
       {
         "source": "Scam-Detector",
         "url": "https://www.scam-detector.com/validator/odealo-com-review/",
         "rating": null,
-        "snippet": "Legitimacy/validator review page assessing whether odealo.com is a scam or legitimate site."
+        "snippet": "Сторінка перевірки надійності, яка оцінює, чи є odealo.com шахрайським чи легітимним сайтом."
       }
     ],
     "pros": [
@@ -3574,46 +3574,6 @@
       "Сприймається негативно більшістю спільноти Warframe як таке, що шкодить торговельній економіці",
       "Ризики оплати реальними грошима та взаємодії з акаунтом, що виходять за межі внутрішньоігрових наслідків"
     ]
-  },
-  "warframe-market-analytics": {
-    "slug": "warframe-market-analytics",
-    "oneLiner": "Безкоштовний аналітичний інструмент поверх Warframe.market — поточні ціни на prime, порівняння наборів та окремих частин, цінність ducat та relic, оцінка riven, сигнали для flip та відстеження vaulted предметів 13 мовами.",
-    "overview": "Tenno Ledger (цей сайт) — це безкоштовний веб-додаток із відкритим вихідним кодом, який перетворює поточні дані замовлень Warframe.market на рішення. Замість того, щоб оцінювати кожне оголошення «на око», він ранжує та розраховує: чи дешевший prime-набір у зборі чи по частинах, очікувану виплату в platinum для кожного relic, найкращі частини за співвідношенням ducats-до-platinum, справедливу вартість riven, найширші ліквідні flip-спреди, тренди цін на vaulted предмети, а також надає стрічку замовлень у реальному часі з вердиктами щодо вигідності. Назви предметів та весь інтерфейс локалізовані 13 мовами.",
-    "keyFeatures": [
-      "Поточні ціни на prime/частини з порівнянням набору та окремих частин",
-      "Цінність relic (відкрити чи продати) + рейтинги математичного очікування (EV) для relic-farming",
-      "Рейтинги ефективності ducat для Baro Ki'Teer",
-      "Інструмент оцінки справедливої вартості riven",
-      "Пошук flip-угод — найширші ліквідні спреди з упевненістю у виконанні",
-      "Відстеження цін на vaulted предмети, лідери змін, волатильність, найкращий час для купівлі/продажу",
-      "Інтерактивна карта випадіння предметів на Star Chart + місця випадіння для кожного предмета",
-      "Поточна стрічка ринкових сигналів із вердиктами щодо вигідності",
-      "Трекер портфоліо зі списком спостереження та сповіщеннями про ціни",
-      "Локалізовані 13 мовами назви предметів + інтерфейс користувача"
-    ],
-    "bestFor": "Торговці, які хочуть отримувати аналітику та готові рішення, а не просто необроблені оголошення, на основі даних Warframe.market.",
-    "pros": [
-      "Безкоштовно та з відкритим вихідним кодом; для більшості інструментів реєстрація не потрібна",
-      "Перетворює необроблені ринкові дані на рейтинги та калькулятори",
-      "Широке охоплення: набори, relics, ducats, rivens, flips, vaulted предмети, місця випадіння",
-      "Локалізовано 13 мовами",
-      "Швидкі сторінки з SSR, можливість встановлення як PWA"
-    ],
-    "cons": [
-      "Новіший за давно існуючі інструменти, тому наразі має меншу історію використання спільнотою",
-      "Свіжість цін залежить від частоти синхронізації (майже в реальному часі, не миттєво)",
-      "Залежить від доступності даних Warframe.market"
-    ],
-    "sentimentSummary": "Це наш власний інструмент, представлений тут відкрито. Він є аналітичною надбудовою над Warframe.market, а не його заміною — він повторно використовує ті самі публічні дані, на які покладається більшість торгових інструментів, і додає калькулятори, рейтинги та сигнали. Оскільки він новіший, він має меншу історію використання, ніж такі відомі платформи, як Warframe.market або Overframe, тому ми розмістили його поруч із альтернативами, на які він посилається.",
-    "safety": {
-      "rating": "safe",
-      "notes": "Працює у веб-браузері та лише для читання: немає доступу до пам'яті гри, облікових даних акаунту чи транзакцій за реальні гроші. Відкритий вихідний код (github.com/eduair94/warframe). Ціни є орієнтовними, а не гарантованими."
-    },
-    "tier": "recommended",
-    "tierReason": "Широкий безкоштовний набір аналітичних інструментів, створений на основі даних Warframe.market. Розміщений відкрито як наш власний сайт — порівняйте його з альтернативами, на які він посилається.",
-    "dataConfidence": "high",
-    "youtube": [],
-    "otherReviews": []
   },
   "tenno-market": {
     "slug": "tenno-market",
@@ -3695,6 +3655,46 @@
     "reddit": [],
     "youtube": [],
     "trustpilot": null,
+    "otherReviews": []
+  },
+  "warframe-market-analytics": {
+    "slug": "warframe-market-analytics",
+    "oneLiner": "Безкоштовний аналітичний інструмент поверх Warframe.market — поточні ціни на prime, порівняння наборів та окремих частин, цінність ducat та relic, оцінка riven, сигнали для flip та відстеження vaulted предметів 13 мовами.",
+    "overview": "Tenno Ledger (цей сайт) — це безкоштовний веб-додаток із відкритим вихідним кодом, який перетворює поточні дані замовлень Warframe.market на рішення. Замість того, щоб оцінювати кожне оголошення «на око», він ранжує та розраховує: чи дешевший prime-набір у зборі чи по частинах, очікувану виплату в platinum для кожного relic, найкращі частини за співвідношенням ducats-до-platinum, справедливу вартість riven, найширші ліквідні flip-спреди, тренди цін на vaulted предмети, а також надає стрічку замовлень у реальному часі з вердиктами щодо вигідності. Назви предметів та весь інтерфейс локалізовані 13 мовами.",
+    "keyFeatures": [
+      "Поточні ціни на prime/частини з порівнянням набору та окремих частин",
+      "Цінність relic (відкрити чи продати) + рейтинги математичного очікування (EV) для relic-farming",
+      "Рейтинги ефективності ducat для Baro Ki'Teer",
+      "Інструмент оцінки справедливої вартості riven",
+      "Пошук flip-угод — найширші ліквідні спреди з упевненістю у виконанні",
+      "Відстеження цін на vaulted предмети, лідери змін, волатильність, найкращий час для купівлі/продажу",
+      "Інтерактивна карта випадіння предметів на Star Chart + місця випадіння для кожного предмета",
+      "Поточна стрічка ринкових сигналів із вердиктами щодо вигідності",
+      "Трекер портфоліо зі списком спостереження та сповіщеннями про ціни",
+      "Локалізовані 13 мовами назви предметів + інтерфейс користувача"
+    ],
+    "bestFor": "Торговці, які хочуть отримувати аналітику та готові рішення, а не просто необроблені оголошення, на основі даних Warframe.market.",
+    "pros": [
+      "Безкоштовно та з відкритим вихідним кодом; для більшості інструментів реєстрація не потрібна",
+      "Перетворює необроблені ринкові дані на рейтинги та калькулятори",
+      "Широке охоплення: набори, relics, ducats, rivens, flips, vaulted предмети, місця випадіння",
+      "Локалізовано 13 мовами",
+      "Швидкі сторінки з SSR, можливість встановлення як PWA"
+    ],
+    "cons": [
+      "Новіший за давно існуючі інструменти, тому наразі має меншу історію використання спільнотою",
+      "Свіжість цін залежить від частоти синхронізації (майже в реальному часі, не миттєво)",
+      "Залежить від доступності даних Warframe.market"
+    ],
+    "sentimentSummary": "Це наш власний інструмент, представлений тут відкрито. Він є аналітичною надбудовою над Warframe.market, а не його заміною — він повторно використовує ті самі публічні дані, на які покладається більшість торгових інструментів, і додає калькулятори, рейтинги та сигнали. Оскільки він новіший, він має меншу історію використання, ніж такі відомі платформи, як Warframe.market або Overframe, тому ми розмістили його поруч із альтернативами, на які він посилається.",
+    "safety": {
+      "rating": "safe",
+      "notes": "Працює у веб-браузері та лише для читання: немає доступу до пам'яті гри, облікових даних акаунту чи транзакцій за реальні гроші. Відкритий вихідний код (github.com/eduair94/warframe). Ціни є орієнтовними, а не гарантованими."
+    },
+    "tier": "recommended",
+    "tierReason": "Широкий безкоштовний набір аналітичних інструментів, створений на основі даних Warframe.market. Розміщений відкрито як наш власний сайт — порівняйте його з альтернативами, на які він посилається.",
+    "dataConfidence": "high",
+    "youtube": [],
     "otherReviews": []
   }
 }

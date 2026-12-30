@@ -7,6 +7,10 @@ import { createI18n } from 'vue-i18n'
 import { compile, declarations, locales } from './helpers/locale-routing.mjs'
 import itemTags from '../i18n/messages/itemTags.ts'
 import formaRelics from '../i18n/messages/formaRelics.ts'
+import guidesChrome from '../i18n/messages/guidesChrome.ts'
+import { hasEveryWord } from '../app/utils/text-search.ts'
+import { FAQS } from '../app/data/faq.ts'
+import { CREATORS } from '../app/data/creators.ts'
 import { FARM_KIND_LABEL, FARM_TARGETS } from '../app/data/guides/farmIndex.ts'
 import { translateNumbered } from '../../scripts/lib/claude-engine.mjs'
 
@@ -62,26 +66,70 @@ test('every count of the site has the plural forms of its language', async () =>
   assert.deepEqual(wrong, [])
 })
 
-test('the farm search keeps its links and aliases in every language, and all its hints are translated', async () => {
-  const en = { targets: FARM_TARGETS, kinds: FARM_KIND_LABEL }
-  const source = compile(declarations(read('app/composables/useLocalizedContent.ts'), ['useLocalizedFarmIndex']))
-  const hasOther = text => text.length > 15 // a short label such as "Mods" is the same word in some languages
-  for (const locale of locales.filter(locale => locale !== 'en')) {
-    const stored = JSON.parse(read(`app/data/farmIndex.locales/${locale}.json`))
-    const context = { exports: {}, farmOverrides: {}, pick: async () => stored }
-    runInNewContext(source, context)
-    const index = JSON.parse(JSON.stringify(await context.exports.useLocalizedFarmIndex(en)))
-    assert.deepEqual(index.targets.map(({ hint, ...target }) => target), FARM_TARGETS.map(({ hint, ...target }) => target))
-    for (const [i, { hint }] of index.targets.entries()) if (hasOther(hint)) assert.notEqual(hint, FARM_TARGETS[i].hint, `${locale}: ${hint}`)
+const FOREIGN = locales.filter(locale => locale !== 'en')
+
+async function farmIndexIn(locale) {
+  const context = { exports: {}, farmOverrides: {}, pick: async () => JSON.parse(read(`app/data/farmIndex.locales/${locale}.json`)) }
+  runInNewContext(compile(declarations(read('app/composables/useLocalizedContent.ts'), ['useLocalizedFarmIndex'])), context)
+  return JSON.parse(JSON.stringify(await context.exports.useLocalizedFarmIndex({ targets: FARM_TARGETS, kinds: FARM_KIND_LABEL })))
+}
+
+test('the farm search keeps the links of the English index, and shows its own names and hints', async () => {
+  for (const locale of FOREIGN) {
+    const { targets } = await farmIndexIn(locale)
+    const stored = JSON.parse(read(`app/data/farmIndex.locales/${locale}.json`)).texts
+    for (const [i, target] of targets.entries()) {
+      const source = FARM_TARGETS[i]
+      assert.deepEqual([target.route, target.guide, target.kind], [source.route, source.guide, source.kind])
+      assert.equal(target.name, stored[source.name], `${locale}: ${source.name}`)
+      assert.notEqual(target.hint, source.hint, `${locale}: ${source.hint}`)
+    }
+  }
+})
+
+// The same text the page searches in.
+const searchFarmTargets = (targets, query) => targets.filter(target => hasEveryWord([target.name, ...(target.aliases ?? []), target.hint].join(' ').toLowerCase(), query))
+
+test('the examples the FAQ suggests to search do find answers', () => {
+  for (const locale of FOREIGN) {
+    const { faqs } = JSON.parse(read(`app/data/faq.locales/${locale}.json`))
+    assert.equal(faqs.length, FAQS.length)
+    const examples = [...guidesChrome[locale].faq.searchPlaceholder.matchAll(/[«„“"「『](.+?)[»“”"」』]/g)].map(match => match[1].trim())
+    assert.equal(examples.length, 3, locale)
+    for (const example of examples) {
+      assert.ok(faqs.some(({ q, a }, i) => hasEveryWord([q, a, FAQS[i].q, FAQS[i].a].join(' ').toLowerCase(), example)), `${locale}: ${example}`)
+    }
+  }
+})
+
+test('the farm search finds a resource by its own name and by the English one', async () => {
+  const found = async (locale, query) => searchFarmTargets((await farmIndexIn(locale)).targets, query).map(target => target.guide)
+  assert.ok((await found('es', 'platino')).includes('platinum'))
+  assert.ok((await found('es', 'argón')).length)
+  assert.ok((await found('es', 'prime partes')).length, 'the words in any order')
+  assert.ok((await found('uk', 'репутація')).length)
+  assert.ok((await found('zh-hans', '赋能')).includes('arcanes'))
+  for (const locale of FOREIGN) {
+    const { targets } = await farmIndexIn(locale)
+    for (const { name, route } of FARM_TARGETS) assert.ok(searchFarmTargets(targets, name).some(target => target.route === route), `${locale}: ${name}`)
   }
 })
 
 test('every tool of the directory is described in every language', () => {
-  const slugs = Object.keys(JSON.parse(read('app/data/tools.research.json')))
-  for (const locale of locales.filter(locale => locale !== 'en')) {
+  const en = JSON.parse(read('app/data/tools.research.json'))
+  const sentences = tool => [tool.oneLiner, tool.overview, tool.bestFor, tool.sentimentSummary, tool.tierReason, tool.safety?.notes,
+    ...(tool.keyFeatures ?? []), ...(tool.pros ?? []), ...(tool.cons ?? []), ...(tool.otherReviews ?? []).map(review => review.snippet)]
+  for (const locale of FOREIGN) {
     const own = JSON.parse(read(`app/data/tools.research.locales/${locale}.json`))
-    assert.deepEqual(slugs.filter(slug => !own[slug]), [], locale)
+    assert.deepEqual(Object.keys(en).filter(slug => !own[slug]), [], locale)
+    const english = Object.keys(en).flatMap(slug => sentences(en[slug]).filter((text, i) => text?.split(' ').length > 6 && sentences(own[slug])[i] === text).map(text => `${slug}: ${text}`))
+    assert.deepEqual(english, [], locale)
   }
+})
+
+test('every tag of a creator has a name in every language', () => {
+  const tags = new Set(CREATORS.flatMap(creator => creator.tags))
+  for (const locale of locales) for (const tag of tags) assert.ok(guidesChrome[locale].creatorTags[tag.replace(' ', '')], `${locale}: ${tag}`)
 })
 
 // Text written in the template reaches every visitor in English. Names and examples may stay.

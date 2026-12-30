@@ -45,7 +45,7 @@
           class="cr-chip"
           :class="{ 'is-on': activeTag === tag }" :aria-pressed="activeTag === tag"
           @click="pickTag(activeTag === tag ? null : tag)"
-        >{{ tag }}</button>
+        >{{ tagName(tag) }}</button>
       </div>
 
       <!-- Featured (with embedded video) -->
@@ -61,7 +61,7 @@
               </div>
               <p class="cr-blurb">{{ c.blurb }}</p>
               <div class="cr-tags">
-                <span v-for="tg in c.tags" :key="tg" class="cr-tag">{{ tg }}</span>
+                <span v-for="tg in c.tags" :key="tg" class="cr-tag">{{ tagName(tg) }}</span>
               </div>
               <a class="cr-visit" :href="c.url" target="_blank" rel="noopener nofollow" @click="onCreatorClick(c, 'featured')">{{ t('creators.visit') }}</a>
             </div>
@@ -88,7 +88,7 @@
             </div>
             <p class="cr-blurb">{{ c.blurb }}</p>
             <div class="cr-tags">
-              <span v-for="tg in c.tags" :key="tg" class="cr-tag">{{ tg }}</span>
+              <span v-for="tg in c.tags" :key="tg" class="cr-tag">{{ tagName(tg) }}</span>
             </div>
           </a>
         </div>
@@ -136,6 +136,7 @@ useHead({
 })
 
 const activeTag = ref<string | null>(null)
+const tagName = (tag: string) => t(`creatorTags.${tag.replace(' ', '')}`)
 const tags = computed(() => [...new Set(CREATORS.flatMap((c) => c.tags))].sort())
 const featured = computed(() => CREATORS.filter((c) => c.featured))
 

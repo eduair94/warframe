@@ -6,7 +6,8 @@
 // untouched, so identifiers and proper nouns never drift.
 //
 //   node scripts/translate-json.mjs <input.json> <outDir> --keys blurb,oneLiner,pros [--locales es,fr] [--force]
-// Writes <outDir>/<locale>.json for every locale.
+// Writes <outDir>/<locale>.json for every locale: only what is missing or still in English is translated, the rest is
+// kept. A sentence rewritten in English keeps its old translation: use --force for that.
 
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs'
 import { translateNumbered } from './lib/claude-engine.mjs'
@@ -27,20 +28,22 @@ const KEYS = new Set((arg('--keys') || '').split(',').map((s) => s.trim()).filte
 const ONLY = (arg('--locales') || '').split(',').map((s) => s.trim()).filter(Boolean)
 const LOCALES = ONLY.length ? ONLY : Object.keys(LANGS)
 
-function collect(node, strings, setters) {
-  if (Array.isArray(node)) {
-    for (const item of node) collect(item, strings, setters)
-  } else if (node && typeof node === 'object') {
-    for (const key of Object.keys(node)) {
-      const v = node[key]
-      if (KEYS.has(key)) {
-        if (typeof v === 'string' && v.trim()) { strings.push(v); setters.push((s) => { node[key] = s }) }
-        else if (Array.isArray(v)) v.forEach((el, i) => { if (typeof el === 'string' && el.trim()) { strings.push(el); setters.push((s) => { v[i] = s }) } })
-      }
-      if (v && typeof v === 'object') collect(v, strings, setters)
-    }
+// Every text under a key of the allowlist, with the translation the previous run left in the same place. A key may
+// name its parent list ("otherReviews.snippet"), so the quotes of another list keep their language.
+function collect(node, before, parent, found) {
+  if (Array.isArray(node)) return node.forEach((item, i) => collect(item, before?.[i], parent, found))
+  if (!node || typeof node !== 'object') return
+  for (const [key, value] of Object.entries(node)) {
+    const listed = KEYS.has(key) || KEYS.has(`${parent}.${key}`)
+    const add = (text, known, set) => { if (typeof text === 'string' && text.trim()) found.push({ text, known, set }) }
+    if (listed && Array.isArray(value)) value.forEach((text, i) => add(text, before?.[key]?.[i], (translated) => { value[i] = translated }))
+    else if (listed) add(value, before?.[key], (translated) => { node[key] = translated })
+    if (value && typeof value === 'object') collect(value, before?.[key], key, found)
   }
 }
+
+// A sentence that is still the English one was never translated. A short text (a name) can be the same word.
+const isTranslated = ({ text, known }) => typeof known === 'string' && (known !== text || text.split(' ').length < 5)
 
 // Chunk large string sets so one call stays reasonable.
 function chunk(arr, n) { const out = []; for (let i = 0; i < arr.length; i += n) out.push(arr.slice(i, i + n)); return out }
@@ -72,15 +75,16 @@ async function main() {
     while (idx < LOCALES.length) {
       const loc = LOCALES[idx++]
       const outPath = `${OUT_DIR}/${loc}.json`
-      if (!FORCE && existsSync(outPath)) { console.log(`  skip ${loc}`); continue }
       try {
         const clone = JSON.parse(JSON.stringify(en))
-        const strings = [], setters = []
-        collect(clone, strings, setters)
-        const out = await translateAll(strings, loc)
-        setters.forEach((set, i) => set(typeof out[i] === 'string' ? out[i] : strings[i]))
+        const found = []
+        collect(clone, !FORCE && existsSync(outPath) ? JSON.parse(readFileSync(outPath, 'utf8')) : undefined, '', found)
+        const missing = found.filter((entry) => !isTranslated(entry))
+        const out = await translateAll(missing.map(({ text }) => text), loc)
+        for (const entry of found) entry.set(entry.known ?? entry.text)
+        missing.forEach((entry, i) => entry.set(out[i]))
         writeFileSync(outPath, JSON.stringify(clone, null, 2), 'utf8')
-        ok++; console.log(`  ✓ ${loc} (${strings.length} strings)`)
+        ok++; console.log(`  ✓ ${loc} (${missing.length} of ${found.length} texts)`)
       } catch (e) { fail++; console.error(`  ✗ ${loc}: ${e?.message || e}`) }
     }
   }

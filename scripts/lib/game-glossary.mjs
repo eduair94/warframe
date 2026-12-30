@@ -24,6 +24,7 @@ export function glossaryRules(locale) {
   return [
     `GLOSSARY, use these words and no other for the concept (inflect them as the sentence needs): relic = "${words.relic}"; vaulted (a relic or item that no longer drops) = "${words.vaulted}"; the refinements Intact, Exceptional, Flawless, Radiant = ${words.refinements}; ask (the price a seller asks; "low ask" = the cheapest seller) = "${words.ask}"; bid (the price a buyer offers) = "${words.bid}".`,
     ...(translated.length ? [`These names have a word the players of this language use: ${translated.map(([name, word]) => `${name} = "${word}"`).join('; ')}.`] : []),
+    'Currencies and common resources (platinum, credits, ducats, resources) take the word players of this language say and type.',
     `Stay in English: ${ENGLISH_NAMES.filter((name) => !words.names?.[name]).join(', ')}, and the names of weapons, missions, sites and tools.`,
   ]
 }

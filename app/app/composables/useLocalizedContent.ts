@@ -33,14 +33,17 @@ export function useLocalizedCreators(en: Creator[]) {
 
 /**
  * Localized farm index ({ targets, kinds }). Only the texts are translated, each stored under its English text:
- * names, aliases and links always come from the English index, so a translation cannot send a visitor to an old
+ * aliases and links always come from the English index, so a translation cannot send a visitor to an old
  * guide, and a text that changed is shown in English until scripts/translate-farm-index.mjs runs again.
  */
 export async function useLocalizedFarmIndex(en: { targets: FarmTarget[]; kinds: Record<FarmKind, string> }) {
   const { texts } = await pick<{ texts: Record<string, string> }>(farmOverrides, '../data/farmIndex.locales/<loc>.json', { texts: {} })
   const translated = (text: string) => texts[text] ?? text
   return {
-    targets: en.targets.map((target) => ({ ...target, hint: translated(target.hint) })),
+    // The English name stays searchable next to the translated one.
+    targets: en.targets.map((target) => ({
+      ...target, name: translated(target.name), hint: translated(target.hint), aliases: [...(target.aliases ?? []), target.name],
+    })),
     kinds: Object.fromEntries(Object.entries(en.kinds).map(([kind, label]) => [kind, translated(label)])) as Record<FarmKind, string>,
   }
 }

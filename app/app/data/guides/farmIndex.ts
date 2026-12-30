@@ -75,16 +75,6 @@ export const FARM_TARGETS: FarmTarget[] = [
   { name: 'Incarnon Genesis', aliases: ['incarnon', 'duviri rewards', 'circuit'], kind: 'gear', guide: 'duviri', route: '/guides/duviri', hint: 'The weekly Duviri Circuit rotates Incarnon Adapters and frames.', icon: 'mdi-horse-variant' },
 ]
 
-/** Case-insensitive substring match over name + aliases. */
-export function searchFarmTargets(query: string): FarmTarget[] {
-  const q = query.trim().toLowerCase()
-  if (!q) return FARM_TARGETS
-  return FARM_TARGETS.filter((t) => {
-    const hay = (t.name + ' ' + (t.aliases ?? []).join(' ') + ' ' + t.hint).toLowerCase()
-    return hay.includes(q)
-  })
-}
-
 // FARM_DATASET_TODO — Phase 2 (approved as a follow-up):
 // Replace/augment this curated list with a generated item-level index built from
 // the WFCD drop tables (see [[relic-dropping-source]] for the getDroppingRelic

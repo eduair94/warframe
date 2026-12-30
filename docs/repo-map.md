@@ -219,7 +219,7 @@ One-shot data importers run via `npm run <name>` / cron. They populate Mongo.
 | `app/i18n/messages/endo.ts` | 115 KB |
 | `app/i18n/messages/relicsValue.ts` | 98 KB |
 | `app/i18n/messages/foundry.ts` | 91 KB |
-| `app/i18n/messages/guidesChrome.ts` | 86 KB |
+| `app/i18n/messages/guidesChrome.ts` | 91 KB |
 | `app/i18n/messages/live.ts` | 62 KB |
 | `app/i18n/messages/setDetail.ts` | 60 KB |
 | `app/i18n/messages/privacy.ts` | 60 KB |

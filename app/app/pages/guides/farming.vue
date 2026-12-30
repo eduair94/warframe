@@ -140,6 +140,7 @@ import { computed, ref, watch, nextTick, onBeforeUnmount, onMounted } from 'vue'
 import { GUIDES_INDEX } from '~/data/guides/registry'
 import { resolveSeo } from '~/utils/seo'
 import { buildGuideCards } from '~/utils/guide-search'
+import { hasEveryWord } from '~/utils/text-search'
 import { FARM_TARGETS as EN_TARGETS, FARM_KIND_LABEL as EN_KINDS, type FarmKind, type FarmTarget } from '~/data/guides/farmIndex'
 
 // Localized farm targets (translated hints) + kind labels for the active locale.
@@ -154,11 +155,9 @@ const kindFilter = ref<FarmKind | null>(null)
 
 const farmingGuides = computed(() => cards.value.filter((g) => g.category === 'farming'))
 
-const baseResults = computed(() => {
-  const q = query.value.trim().toLowerCase()
-  if (!q) return FARM_TARGETS
-  return FARM_TARGETS.filter((t) => (t.name + ' ' + (t.aliases ?? []).join(' ') + ' ' + t.hint).toLowerCase().includes(q))
-})
+const baseResults = computed(() =>
+  FARM_TARGETS.filter((target) => hasEveryWord([target.name, ...(target.aliases ?? []), target.hint].join(' ').toLowerCase(), query.value)),
+)
 const results = computed(() =>
   kindFilter.value ? baseResults.value.filter((t) => t.kind === kindFilter.value) : baseResults.value
 )

@@ -293,7 +293,7 @@
             <div class="le-sechead le-sechead--row">
               <h2 class="le-sechead__title">{{ t('ledger.log.title') }}</h2>
               <div class="le-sechead__acts">
-                <span class="le-count">{{ logRows.length === 1 ? t('ledger.log.countOne') : t('ledger.log.count', { n: logRows.length }) }}</span>
+                <span class="le-count">{{ t('ledger.log.count', { n: logRows.length }, logRows.length) }}</span>
                 <button class="le-ghost" type="button" @click="exportCsv">
                   <v-icon size="15">mdi-download-outline</v-icon> {{ t('ledger.log.export') }}
                 </button>

@@ -66,23 +66,23 @@
         "source": "Chrome Web Store — 'WFM Price History' extension (augments warframe.market item pages)",
         "url": "https://chromewebstore.google.com/detail/wfm-price-history/aejobloolfcoipjfbhflgnamhlnmhnlb",
         "rating": "3.4/5",
-        "snippet": "Third-party extension that embeds a full price-analysis widget into every warframe.market item page; evidence of an active tooling ecosystem built around the site."
+        "snippet": "第三方扩展，将完整的价格分析组件嵌入 warframe.market 的每个物品页面；证明围绕该网站已形成活跃的工具生态。"
       },
       {
         "source": "Chrome Web Store — 'Warframe (Build to Market)' extension",
         "url": "https://chromewebstore.google.com/detail/warframe-build-to-market/plbngeoedhogdbghamflgcackmfabcjh",
         "rating": null,
-        "snippet": "Extension embedding price history, forecasts, liquidity scores and trade alerts into warframe.market item pages (reported ~5/5)."
+        "snippet": "扩展程序，将价格历史、预测、流动性评分和交易提醒嵌入 warframe.market 物品页面（据称评分约 5/5）。"
       },
       {
         "source": "Warframe Official Forums — 3rd Party Trade Sites discussion",
         "url": "https://forums.warframe.com/topic/908034-3rd-party-trade-sites/",
-        "snippet": "Community forum thread discussing third-party trade sites including warframe.market (page returned 403 to automated fetch; listed as a real discussion source)."
+        "snippet": "社区论坛帖子，讨论包括 warframe.market 在内的第三方交易网站（自动抓取时页面返回 403；作为真实的讨论来源列出）。"
       },
       {
         "source": "GitHub — pywmapi (Python API wrapper for warframe.market)",
         "url": "https://github.com/leonardodalinky/pywmapi",
-        "snippet": "One of many open-source projects built on the warframe.market API, indicating broad developer adoption of the platform's data."
+        "snippet": "基于 warframe.market API 构建的众多开源项目之一，表明该平台的数据已被开发者广泛采用。"
       }
     ],
     "reddit": [
@@ -166,22 +166,22 @@
       {
         "source": "WARFRAME Wiki official migration announcement (Twilight053 blog)",
         "url": "https://warframe.fandom.com/wiki/User_blog:Twilight053/WARFRAME_Wiki_has_moved_home_from_Fandom_to_wiki.warframe.com!",
-        "snippet": "Details the October 2024 decision to self-host: no excessive ads, no scrolling videos, no intrusive pop-ups, and much better desktop/mobile performance; DE covers hosting and Weird Gloop assists backend."
+        "snippet": "详细说明了 2024 年 10 月做出的自行托管决定：没有过量广告、没有滚动视频、没有侵入式弹窗，桌面端和移动端性能大幅提升；DE 承担托管费用，Weird Gloop 协助后端。"
       },
       {
         "source": "Warframe Forums - There's a new Warframe Wiki? (Weird Gloop)",
         "url": "https://forums.warframe.com/topic/1439871-theres-a-new-warframe-wiki-weird-gloop/",
-        "snippet": "Community thread confirming and discussing the new official wiki backed by Weird Gloop, the group behind the RuneScape/OSRS/Minecraft wikis."
+        "snippet": "社区帖子，确认并讨论由 Weird Gloop 支持的新官方 wiki，该团队也是 RuneScape/OSRS/Minecraft wiki 的幕后支持者。"
       },
       {
         "source": "Warframe Forums - Dedicated Wiki: Move out of Fandom",
         "url": "https://forums.warframe.com/topic/1356478-dedicated-wiki-move-out-of-fandom/",
-        "snippet": "Long-running community request to leave Fandom over excessive ads and poor performance, preceding the official migration."
+        "snippet": "社区长期以来因广告过多和性能低下而要求离开 Fandom 的请求，早于官方迁移。"
       },
       {
         "source": "Warframe Forums - How would the community feel about the wiki migrating away from Fandom?",
         "url": "https://forums.warframe.com/topic/1370989-how-would-the-warframe-community-feel-about-the-wiki-migrating-away-from-fandom/",
-        "snippet": "Discussion showing broad community support for moving off Fandom due to ad load and interface issues."
+        "snippet": "讨论显示，由于广告负担和界面问题，社区广泛支持搬离 Fandom。"
       }
     ],
     "pros": [
@@ -288,13 +288,13 @@
     ],
     "otherReviews": [
       {
-        "source": "Warframe Forums（General Discussion 讨论帖：“why is overframe bad”）",
+        "source": "Warframe Forums (General Discussion thread: \"why is overframe bad\")",
         "url": "https://forums.warframe.com/topic/1420231-why-is-overframe-bad/",
         "snippet": "2024 年关于配装质量与排名可靠性的社区讨论。个别观点可能针对较早的游戏版本。",
         "rating": null
       },
       {
-        "source": "Overwolf App Store（Overframe 桌面应用）",
+        "source": "Overwolf App Store (Overframe desktop app)",
         "url": "https://www.overwolf.com/app/overframe",
         "snippet": "发布者提供的桌面配套应用商店介绍：免费、含广告，并提供配装编辑和 Player Sync。",
         "rating": null
@@ -306,13 +306,13 @@
         "rating": null
       },
       {
-        "source": "Overframe — 当前 Player Sync 使用说明",
+        "source": "Overframe — current Player Sync instructions",
         "url": "https://overframe.gg/players/",
         "snippet": "需要在游戏期间运行 Overwolf 配套应用并登录 Overframe，可导入配置及其中已装备的振幅晶体。按名称查询其他玩家的功能已不再提供。",
         "rating": null
       },
       {
-        "source": "Digital Extremes — 第三方软件政策",
+        "source": "Digital Extremes — third-party software policy",
         "url": "https://forums.warframe.com/topic/1383123-third-party-software-usage/",
         "snippet": "官方政策同样涵盖 Overwolf 及相关应用，并不保证使用时没有风险。",
         "rating": null
@@ -397,19 +397,19 @@
         "source": "GitHub (WFCD/warframe-status repository)",
         "url": "https://github.com/WFCD/warframe-status",
         "rating": "61 stars / 13 forks",
-        "snippet": "Open-source NestJS app that parses worldState.php; Apache-2.0 licensed, 400+ releases, ~357 unit tests with 80%+ coverage, actively maintained by the Warframe Community Developers."
+        "snippet": "解析 worldState.php 的开源 NestJS 应用；采用 Apache-2.0 许可证，发布超过 400 个版本，约 357 个单元测试，覆盖率 80% 以上，由 Warframe Community Developers 积极维护。"
       },
       {
         "source": "Warframe Forums (General Discussion)",
         "url": "https://forums.warframe.com/topic/913537-trackers-data-and-all-the-worldstate-things/",
         "rating": null,
-        "snippet": "Community thread referencing warframestat.us and WFCD tooling as the go-to worldstate data resource for building trackers and bots."
+        "snippet": "社区帖子，提到 warframestat.us 和 WFCD 工具是构建追踪器和机器人时首选的世界状态数据资源。"
       },
       {
         "source": "Warframe Community Developers (WFCD) GitHub org",
         "url": "https://github.com/WFCD",
         "rating": null,
-        "snippet": "The API is open source and feeds data for Cephalon Genesis, Warframe Hub, and numerous other community-maintained tools; supported by a public Discord and a Patreon covering hosting costs."
+        "snippet": "该 API 是开源的，为 Cephalon Genesis、Warframe Hub 以及众多其他社区维护的工具提供数据；由公开的 Discord 和用于支付托管费用的 Patreon 提供支持。"
       }
     ],
     "reddit": [
@@ -482,19 +482,19 @@
         "source": "GitHub (WFCD/WFinfo)",
         "url": "https://github.com/WFCD/WFinfo",
         "rating": "~300 stars, 49 releases, ~21 open issues",
-        "snippet": "Official repo: 'A fissure Companion App for Warframe.' Works by screenshotting the game window and passing cropped text to Tesseract OCR; Apache-2.0 licensed."
+        "snippet": "官方仓库：“A fissure Companion App for Warframe.”（一款 Warframe 虚空裂缝辅助应用）。其工作方式是截取游戏窗口，并将裁剪出的文字交给 Tesseract OCR 识别；采用 Apache-2.0 许可证。"
       },
       {
         "source": "Warframe Forums",
         "url": "https://forums.warframe.com/topic/1370493-is-wfinfo-safe-to-use-if-not-any-alternative-appwebsites/",
         "rating": null,
-        "snippet": "Community thread 'Is WFinfo safe to use?' discussing legality of the overlay; consensus that its screenshot-only approach is permitted."
+        "snippet": "社区帖子“Is WFinfo safe to use?”（WFinfo 用起来安全吗？），讨论这款叠加层工具是否合规；共识是其仅截图的方式是被允许的。"
       },
       {
         "source": "Nexus Mods",
         "url": "https://www.nexusmods.com/warframe/mods/8",
         "rating": null,
-        "snippet": "'WFInfo - Warframe Relic Reward OCR Companion' listed on Nexus Mods as an established community download."
+        "snippet": "“WFInfo - Warframe Relic Reward OCR Companion”在 Nexus Mods 上架，是一款成熟的社区下载工具。"
       }
     ],
     "reddit": [
@@ -564,13 +564,13 @@
         "source": "GitHub (WFCD/warframe-hub)",
         "url": "https://github.com/WFCD/warframe-hub",
         "rating": "98 stars, 30 forks, ~1 open issue; Apache-2.0; active (latest release v2.6.2, 2026)",
-        "snippet": "Warframe hub strives to be the community center of the Warframe game. Maintained by the Warframe Community Developers as a volunteer passion project: 'This is not our fulltime job, and probably will never be.'"
+        "snippet": "Warframe hub 致力于成为 Warframe 游戏的社区中心。它由 Warframe Community Developers 作为志愿性质的热情项目维护：“这不是我们的全职工作，以后大概也不会是。”"
       },
       {
         "source": "Warframe Forums",
         "url": "https://forums.warframe.com/topic/1332606-hubwarframestatus-alternative/",
         "rating": null,
-        "snippet": "A forum thread titled 'hub.warframestat.us alternative?' indicates some users have at times looked for alternatives (e.g. during downtime), reflecting occasional reliability concerns with the front-end."
+        "snippet": "一个标题为“hub.warframestat.us alternative?”（hub.warframestat.us 有替代品吗？）的论坛帖子表明，一些用户有时会寻找替代品（例如在停机期间），反映出对该前端可靠性的偶发担忧。"
       }
     ],
     "trustpilot": null,
@@ -644,25 +644,25 @@
       {
         "source": "Warframe Forums — Developer Workshop: Warframe Drop Rates Data",
         "url": "https://forums.warframe.com/topic/809777-warframe-drop-rates-data/",
-        "snippet": "DE's official announcement thread introducing the public drop rates data, stating the list is maintained by an automated process combined with manual publishing with Updates (not all Hotfixes) and comes with no guarantees of comprehensiveness.",
+        "snippet": "DE 介绍公开掉落率数据的官方公告帖，声明该列表通过自动化流程结合随 Update（并非所有 Hotfix）的手动发布来维护，且不保证内容完整。",
         "rating": null
       },
       {
         "source": "Warframe Forums — 'How accurate is the Warframe Drop Table sheet?'",
         "url": "https://forums.warframe.com/topic/1259613-how-accurate-is-the-warframe-drop-table-sheet/",
-        "snippet": "Community thread raising questions about how accurate and current the official/datamined drop table data is.",
+        "snippet": "社区帖子，质疑官方/数据挖掘的掉落表数据有多准确、多新。",
         "rating": null
       },
       {
         "source": "WARFRAME Wiki — Drop Tables",
         "url": "https://wiki.warframe.com/w/Drop_Tables",
-        "snippet": "Notes the official repo is not one-to-one with in-game drop tables and that the wiki re-parses and audits DE's data for readability; DE does not publicly name its drop tables.",
+        "snippet": "指出官方仓库与游戏内掉落表并非一一对应，wiki 会对 DE 的数据重新解析和审核以提高可读性；DE 没有公开其掉落表的命名。",
         "rating": null
       },
       {
         "source": "drops.warframestat.us",
         "url": "https://drops.warframestat.us/",
-        "snippet": "Popular community tool that parses DE's official drop data into a searchable interface — widely recommended as the practical way to consume the official tables.",
+        "snippet": "广受欢迎的社区工具，将 DE 的官方掉落数据解析为可搜索的界面——被普遍推荐为查阅官方掉落表的实用方式。",
         "rating": null
       }
     ],
@@ -772,25 +772,25 @@
         "source": "Overwolf App Store (official listing)",
         "url": "https://www.overwolf.com/app/alejandro_cabrerizo-alecaframe",
         "rating": "4.4/5 (75 ratings)",
-        "snippet": "Consistently praised as a must-have; users highlight automatic trade-closing and relic market pricing as game-changing QoL, with reviewers saying they 'couldn't imagine playing without it anymore.'"
+        "snippet": "一直被赞为必备工具；用户特别指出自动关闭交易和遗物市场定价是改变游戏体验的便利功能，有评测者称自己“再也无法想象没有它怎么玩了。”"
       },
       {
         "source": "Warframe Forums - General Discussion (official AlecaFrame thread)",
         "url": "https://forums.warframe.com/topic/1367872-alecaframe/",
         "rating": null,
-        "snippet": "Official developer discussion thread for the app on DE's forums."
+        "snippet": "DE 论坛上该应用的官方开发者讨论帖。"
       },
       {
         "source": "Warframe Forums - 'Is alecaframe safe?'",
         "url": "https://forums.warframe.com/topic/1384482-is-alecaframe-safe/",
         "rating": null,
-        "snippet": "Representative of recurring community safety/ban-risk questions; consensus leans that it is allowed because Overwolf handles account data under DE's Third Party Policy."
+        "snippet": "社区中反复出现的安全性/封号风险问题的代表；共识倾向于认为它是被允许的，因为 Overwolf 依照 DE 的 Third Party Policy 处理账号数据。"
       },
       {
         "source": "AlecaFrame Docs / FAQ",
         "url": "https://docs.alecaframe.com/faq",
         "rating": null,
-        "snippet": "Developer FAQ: does not modify game files or perform in-game actions, data stored locally, code is inspectable (unobfuscated), account access handled via Overwolf per DE policy."
+        "snippet": "开发者 FAQ：不修改游戏文件，不执行游戏内操作，数据存储在本地，代码可供检查（未混淆），账号访问按照 DE 政策由 Overwolf 处理。"
       }
     ],
     "pros": [
@@ -886,16 +886,16 @@
       {
         "source": "Warframe Forums - General Discussion thread referencing Semlar's riven calculator",
         "url": "https://forums.warframe.com/topic/1363335-riven-stat-range-alternatives-and-about-semlar/",
-        "snippet": "Community thread discussing riven stat ranges and Semlar's calculator, including the +/-10% roll model the tool uses.",
+        "snippet": "社区帖子，讨论紫卡属性范围和 Semlar 的计算器，包括该工具采用的 +/-10% 浮动模型。",
         "rating": null
       },
       {
-        "source": "Digital Extremes — 热修 44.1.3",
+        "source": "Digital Extremes — Hotfix 44.1.3",
         "url": "https://www.warframe.com/en/patch-notes/pc/44-1-3",
         "snippet": "官方更新说明：武器专用倾向性已移除；所有裂罅现均采用通用的 1.2 倍率。"
       },
       {
-        "source": "Semlar — 裂罅计算器",
+        "source": "Semlar — Riven Calculator",
         "url": "https://semlar.com/rivencalc",
         "snippet": "该计算器提供了正负词条及等级调节，且仍显示倾向性板块。此页面尚未确认支持热修 44.1.3。"
       }
@@ -968,19 +968,19 @@
         "source": "Warframe Forums (General Discussion) — community thread on migrating away from Fandom",
         "url": "https://forums.warframe.com/topic/1370989-how-would-the-warframe-community-feel-about-the-wiki-migrating-away-from-fandom/",
         "rating": null,
-        "snippet": "Community discussion overwhelmingly supporting a move off Fandom, citing excessive ads, poor performance, and Fandom implementing unwanted changes."
+        "snippet": "社区讨论压倒性地支持搬离 Fandom，理由是广告过多、性能低下，以及 Fandom 实施不受欢迎的改动。"
       },
       {
         "source": "User blog: 'WARFRAME Wiki has moved home from Fandom to wiki.warframe.com!' (Twilight053, on the Fandom wiki itself)",
         "url": "https://warframe.fandom.com/wiki/User_blog:Twilight053/WARFRAME_Wiki_has_moved_home_from_Fandom_to_wiki.warframe.com!",
         "rating": null,
-        "snippet": "Announcement that the wiki relocated to DE-hosted wiki.warframe.com with Weird Gloop backend support, ending years of frustration with Fandom's ads and performance."
+        "snippet": "公告宣布 wiki 已迁至由 DE 托管的 wiki.warframe.com，并由 Weird Gloop 提供后端支持，结束了多年来对 Fandom 广告和性能的不满。"
       },
       {
         "source": "WARFRAME Wiki:Official Wiki (wiki.warframe.com)",
         "url": "https://wiki.warframe.com/w/WARFRAME_Wiki:Official_Wiki",
         "rating": null,
-        "snippet": "Since January 31, 2025, wiki.warframe.com is the official English wiki; Digital Extremes no longer endorses Fandom as the official wiki."
+        "snippet": "自 2025 年 1 月 31 日起，wiki.warframe.com 成为官方英文 wiki；Digital Extremes 不再认可 Fandom 为官方 wiki。"
       }
     ],
     "pros": [
@@ -1078,19 +1078,19 @@
       {
         "source": "GitHub (WFCD/warframe-drop-data repository)",
         "url": "https://github.com/WFCD/warframe-drop-data",
-        "snippet": "Official repo, MIT-licensed, roughly 150+ stars and 25+ forks; described as 'Warframe Drop Data in an easier to parse format,' parsed from DE's official drop data with no data mining.",
+        "snippet": "官方仓库，MIT 许可证，约 150 多个 star 和 25 个以上 fork；描述为“以更易解析的格式呈现的 Warframe 掉落数据”，解析自 DE 的官方掉落数据，不涉及数据挖掘。",
         "rating": null
       },
       {
         "source": "Warframe Developers Forum (DE official drop rates data thread)",
         "url": "https://forums.warframe.com/topic/809777-warframe-drop-rates-data/",
-        "snippet": "Digital Extremes' official Developer Workshop thread announcing the published drop-rate data that WFCD/warframe-drop-data reformats.",
+        "snippet": "Digital Extremes 的官方 Developer Workshop 帖子，宣布发布掉落率数据，即 WFCD/warframe-drop-data 重新整理格式的那份数据。",
         "rating": null
       },
       {
         "source": "drops.warframestat.us (searchable web UI)",
         "url": "https://drops.warframestat.us/",
-        "snippet": "Experimental searchable front-end for the dataset, with a version compare/diff view at drops.warframestat.us/diff.html.",
+        "snippet": "该数据集的实验性可搜索前端，在 drops.warframestat.us/diff.html 提供版本比较/差异视图。",
         "rating": null
       }
     ]
@@ -1137,13 +1137,13 @@
         "source": "GitHub (WFCD/warframe-drop-data)",
         "url": "https://github.com/WFCD/warframe-drop-data",
         "rating": "154 stars / 26 forks",
-        "snippet": "Official repo: 'Warframe Drop Data in an easier to parse format.' MIT-licensed, maintained by Warframe Community Developers; sourced from DE's official drop data (not data-mined) and auto-updated on new builds."
+        "snippet": "官方仓库：“以更易解析的格式呈现的 Warframe 掉落数据。”MIT 许可证，由 Warframe Community Developers 维护；来源于 DE 的官方掉落数据（非数据挖掘），并在新版本发布时自动更新。"
       },
       {
         "source": "Warframe Forums (Developer Workshops)",
         "url": "https://forums.warframe.com/topic/809777-warframe-drop-rates-data/",
         "rating": null,
-        "snippet": "DE's official developer thread announcing that Warframe drop tables are published and auto-generated from the game's internal data; drops.warframestat.us is the community's more accessible mirror of this same official data."
+        "snippet": "DE 的官方开发者帖子，宣布 Warframe 掉落表已发布，并由游戏内部数据自动生成；drops.warframestat.us 是社区对这同一份官方数据所做的更易访问的镜像。"
       }
     ],
     "reddit": [
@@ -1210,13 +1210,13 @@
         "source": "GitHub (WFCD/warframe-items)",
         "url": "https://github.com/WFCD/warframe-items",
         "rating": "397 stars / 72 forks / 6 open issues",
-        "snippet": "Get all Warframe items directly from Warframe's API. No more messy wikia scraping. Official WFCD project, MIT licensed, updated with each game release."
+        "snippet": "直接从 Warframe 的 API 获取所有 Warframe 物品。不再需要麻烦的 wikia 抓取。WFCD 官方项目，MIT 许可证，随每次游戏版本发布更新。"
       },
       {
         "source": "npm (@wfcd/items)",
         "url": "https://www.npmjs.com/package/@wfcd/items",
         "rating": "~2,427 downloads/week; ~13,776 downloads/month",
-        "snippet": "Distributed on npm; supports CommonJS and ESM, includes findItem() lookup utility and TypeScript definitions."
+        "snippet": "通过 npm 分发；支持 CommonJS 和 ESM，包含 findItem() 查找工具函数和 TypeScript 类型定义。"
       }
     ],
     "trustpilot": null
@@ -1258,19 +1258,19 @@
         "source": "Apple App Store",
         "url": "https://apps.apple.com/us/app/warframe-companion/id698910075",
         "rating": "4.8/5 (~15,000 ratings)",
-        "snippet": "This app is awesome and borderline essential for anyone who really likes Warframe. Praise for Foundry, extractor drones, news and offline item management; requests for loadout changes and clan tools."
+        "snippet": "这款应用很棒，对任何真正喜欢 Warframe 的人来说几乎是必备的。称赞铸造厂、资源提取器、新闻和离线物品管理功能；希望增加配置更改和氏族工具。"
       },
       {
         "source": "Google Play Store",
         "url": "https://play.google.com/store/apps/details?id=com.digitalextremes.warframenexus",
         "rating": "~3.8/5 (1,000,000+ downloads)",
-        "snippet": "Mixed reviews: useful for Foundry and extractors, but complaints about needing to log in every time, slow Foundry pages, and occasional crashes."
+        "snippet": "评价褒贬不一：对铸造厂和资源提取器很有用，但有人抱怨每次都需要登录、铸造厂页面加载慢以及偶尔崩溃。"
       },
       {
         "source": "Warframe Forums (official app subforum / status threads)",
         "url": "https://forums.warframe.com/forum/1432-warframe-companion-app/",
         "rating": null,
-        "snippet": "Dedicated official subforum with ongoing bug reports (e.g., Foundry bugs, app-down reports) and a PSA about the app's temporary iOS delisting, relisted 04/15/24."
+        "snippet": "专门的官方子论坛，持续有错误报告（例如铸造厂错误、应用宕机报告），还有一则关于该应用在 iOS 上暂时下架、并于 2024/04/15 重新上架的公告。"
       }
     ],
     "safety": {
@@ -1326,31 +1326,31 @@
         "source": "Warframe Forums (General) - \"Please make the Public Export JSON files less painful to deal with\"",
         "url": "https://forums.warframe.com/topic/1385291-please-make-the-public-export-json-files-less-painful-to-deal-with/",
         "rating": null,
-        "snippet": "Developer-facing thread requesting DE improve the Public Export format, reflecting the common complaint that the raw JSON manifests are non-standard and awkward to parse and clean."
+        "snippet": "面向开发者的帖子，请求 DE 改进 Public Export 格式，反映了一个常见抱怨：原始 JSON 清单不标准，解析和清理起来很别扭。"
       },
       {
         "source": "Warframe Forums (Players helping Players) - \"I Just want my data\"",
         "url": "https://forums.warframe.com/topic/1394594-i-just-want-my-data/",
         "rating": null,
-        "snippet": "Forum thread on accessing Warframe data, part of ongoing community discussion around obtaining game data via the Public Export."
+        "snippet": "关于访问 Warframe 数据的论坛帖子，是社区持续讨论如何通过 Public Export 获取游戏数据的一部分。"
       },
       {
         "source": "GitHub - calamity-inc/warframe-public-export (cleaned mirror of the official export)",
         "url": "https://github.com/calamity-inc/warframe-public-export",
         "rating": "14 stars, 0 forks",
-        "snippet": "\"All JSON files from Warframe's Public Export in a clean format. Updated automatically.\" Notes that corrections are needed to make the official JSON usable, evidencing the raw export's rough edges."
+        "snippet": "“来自 Warframe Public Export 的所有 JSON 文件，格式整洁。自动更新。”并指出需要修正才能让官方 JSON 可用，证明原始导出存在不少粗糙之处。"
       },
       {
         "source": "GitHub - calamity-inc/warframe-public-export-plus (enhanced superset)",
         "url": "https://github.com/calamity-inc/warframe-public-export-plus",
         "rating": "58 stars, 12 forks",
-        "snippet": "\"The most complete data source for all your Warframe needs and interests. Contains everything missing in Public Export and more\" - highlights coverage gaps in the official export."
+        "snippet": "“满足你所有 Warframe 需求和兴趣的最完整数据源。包含 Public Export 中缺失的一切以及更多内容”——突显了官方导出的覆盖缺口。"
       },
       {
         "source": "WARFRAME Wiki - Public Export (official documentation)",
         "url": "https://wiki.warframe.com/w/Public_Export",
         "rating": null,
-        "snippet": "Community/wiki documentation of the endpoints, index/manifest structure, content-hash caching behavior, and localization support, used as the de-facto reference for developers."
+        "snippet": "社区/wiki 文档，记录了端点、索引/清单结构、基于内容哈希的缓存行为和本地化支持，被开发者用作事实上的参考资料。"
       }
     ],
     "pros": [
@@ -1412,19 +1412,19 @@
         "source": "GitHub (WFCD/warframe-worldstate-parser)",
         "url": "https://github.com/WFCD/warframe-worldstate-parser",
         "rating": null,
-        "snippet": "Official repo: 'An Open parser for Warframe's Worldstate in Javascript.' ~64 stars, 22 forks, MIT license, 171 releases (latest v5.4.3, July 2026), actively maintained by the Warframe Community Developers."
+        "snippet": "官方仓库：“一个用 Javascript 编写的 Warframe 世界状态开源解析器。”约 64 个 star、22 个 fork，MIT 许可证，171 个版本（最新为 v5.4.3，2026 年 7 月），由 Warframe Community Developers 积极维护。"
       },
       {
         "source": "npm (warframe-worldstate-parser)",
         "url": "https://www.npmjs.com/package/warframe-worldstate-parser",
         "rating": null,
-        "snippet": "Published npm package: 'Parses the Warframe worldstate into useable javascript objects.' Install via npm i -S warframe-worldstate-parser."
+        "snippet": "已发布的 npm 包：“将 Warframe 世界状态解析为可用的 javascript 对象。”通过 npm i -S warframe-worldstate-parser 安装。"
       },
       {
         "source": "Warframe Forums",
         "url": "https://forums.warframe.com/topic/913537-trackers-data-and-all-the-worldstate-things/",
         "rating": null,
-        "snippet": "Community 'Trackers, Data, And All the Worldstate Things' thread referencing WFCD worldstate tooling used by third-party developers."
+        "snippet": "社区帖子“Trackers, Data, And All the Worldstate Things”，提到第三方开发者使用的 WFCD 世界状态工具。"
       }
     ],
     "trustpilot": null
@@ -1474,19 +1474,19 @@
         "source": "GitHub repository (calamity-inc/warframe-public-export-plus)",
         "url": "https://github.com/calamity-inc/warframe-public-export-plus",
         "rating": null,
-        "snippet": "\"The most complete data source for all your Warframe needs and interests. Contains everything missing in Public Export and more.\" ~58 stars, 12 forks, 800+ commits at time of research."
+        "snippet": "“满足你所有 Warframe 需求和兴趣的最完整数据源。包含 Public Export 中缺失的一切以及更多内容。”调研时约有 58 个 star、12 个 fork、800 多次提交。"
       },
       {
         "source": "npm (warframe-public-export-plus)",
         "url": "https://www.npmjs.com/package/warframe-public-export-plus",
         "rating": null,
-        "snippet": "Published as an npm package for programmatic consumption of the data with TypeScript definitions."
+        "snippet": "以 npm 包形式发布，便于以编程方式使用数据，并附带 TypeScript 类型定义。"
       },
       {
         "source": "browse.wf data browser",
         "url": "https://browse.wf/warframe-public-export-plus/",
         "rating": null,
-        "snippet": "Open-source web browser for the exported data; lets developers search/inspect the JSON exports directly."
+        "snippet": "用于浏览导出数据的开源网页浏览器；让开发者可以直接搜索/查看 JSON 导出文件。"
       }
     ]
   },
@@ -1627,31 +1627,31 @@
         "source": "GitHub - Kenya-DK/quantframe-react (main maintained repo)",
         "url": "https://github.com/Kenya-DK/quantframe-react",
         "rating": "146 stars, 54 forks, 8 open issues, latest release v1.6.25 (2026-07-15)",
-        "snippet": "Actively maintained Tauri/Rust + React re-implementation; GPL-3.0. Warframe.market API integration, SQLite storage."
+        "snippet": "积极维护中的 Tauri/Rust + React 重新实现版本；GPL-3.0。集成 Warframe.market API，使用 SQLite 存储。"
       },
       {
         "source": "GitHub - Shaaddz/quantframe (earlier/related repo)",
         "url": "https://github.com/Shaaddz/quantframe",
         "rating": null,
-        "snippet": "Solid.js/Tauri implementation described as a re-implementation inspired by Akmayer's Warframe-Algo-Trader; LGPL-3.0, low activity."
+        "snippet": "Solid.js/Tauri 实现，自述为受 Akmayer 的 Warframe-Algo-Trader 启发的重新实现；LGPL-3.0，活跃度低。"
       },
       {
         "source": "Patreon - Quantframe",
         "url": "https://www.patreon.com/quantframe",
         "rating": "Paid membership from ~$5/month",
-        "snippet": "Official Patreon: 'Automate Warframe Market trades, track profits.' Optional paid support tiers for the project."
+        "snippet": "官方 Patreon：“自动化 Warframe Market 交易，追踪利润。”为该项目提供可选的付费支持档位。"
       },
       {
         "source": "Gridinsoft URL trust scanner",
         "url": "https://gridinsoft.com/online-virus-scanner/url/quantframe-app",
         "rating": "67/100 trust score",
-        "snippet": "Automated URL reputation check of quantframe.app returned a middling trust score (not a human review)."
+        "snippet": "对 quantframe.app 的自动化 URL 信誉检查给出了中等的信任评分（并非人工评测）。"
       },
       {
         "source": "GitHub - akmayer/Warframe-Algo-Trader (the project Quantframe is based on)",
         "url": "https://github.com/akmayer/Warframe-Algo-Trader",
         "rating": null,
-        "snippet": "Original algorithmic trader that posts buy/sell orders on warframe.market; Quantframe is a Tauri re-implementation of this concept."
+        "snippet": "最初的算法交易程序，在 warframe.market 上发布买入/卖出订单；Quantframe 是这一概念的 Tauri 重新实现版本。"
       }
     ],
     "trustpilot": null,
@@ -1791,19 +1791,19 @@
         "source": "Warframe.com (official Digital Extremes article)",
         "url": "https://www.warframe.com/en/news/warframe-tools-and-resources-every-player-should-know-about",
         "rating": null,
-        "snippet": "This website is a one-stop hub for tracking Alerts, events, and everything else that is happening in Warframe at any given moment. It's a fantastic tool for getting a quick snapshot of the Origin System without having to necessarily log in."
+        "snippet": "本网站是一站式中心，用于追踪警报、活动以及 Warframe 中任意时刻正在发生的其他一切。它是一个很棒的工具，无需登录即可快速了解起源星系的概况。"
       },
       {
         "source": "GitHub (makelon/tennotools-syndicate — syndicate planner source)",
         "url": "https://github.com/makelon/tennotools-syndicate",
         "rating": null,
-        "snippet": "Open-source Warframe syndicate planner (MIT license) powering tenno.tools/syndicate; ~0 stars, small JS/SCSS/HTML project built with webpack."
+        "snippet": "开源的 Warframe 集团规划器（MIT 许可证），为 tenno.tools/syndicate 提供支持；约 0 个 star，是一个用 webpack 构建的小型 JS/SCSS/HTML 项目。"
       },
       {
         "source": "Warframe Forums (Players helping Players thread)",
         "url": "https://forums.warframe.com/topic/1226873-tenno-tools-question/",
         "rating": null,
-        "snippet": "A user Q&A thread referencing Tenno Tools in the official forums (content not fully retrievable)."
+        "snippet": "官方论坛中一个提及 Tenno Tools 的用户问答帖（内容无法完整获取）。"
       }
     ],
     "reddit": [
@@ -1859,19 +1859,19 @@
         "source": "Warframe Forums (Fan Zone) — official announcement/discussion thread",
         "url": "https://forums.warframe.com/topic/1468845-tool-tenno-tracker-cross-platform-mastery-tracker-with-profile-sync/",
         "rating": null,
-        "snippet": "[Tool] Tenno Tracker - Cross-platform mastery tracker with profile sync. Developer-posted thread in the official Warframe Forums Fan Zone (thread confirmed to exist; content could not be retrieved due to a forum access block)."
+        "snippet": "[Tool] Tenno Tracker - 支持账号资料同步的跨平台精通追踪器。开发者在官方 Warframe Forums 的 Fan Zone 发布的帖子（已确认帖子存在；因论坛访问限制无法获取内容）。"
       },
       {
         "source": "Firefox Add-ons — Tenno Tracker GID Fetcher (companion extension)",
         "url": "https://addons.mozilla.org/en-US/firefox/addon/tenno-tracker-gid-fetcher/",
         "rating": "Not yet rated (0 reviews, ~174 users)",
-        "snippet": "Official companion extension that 'safely retrieves your Warframe GID cookie' to enable auto-sync; MIT-licensed, optional access scoped to warframe.com, states no sensitive data is stored or transmitted."
+        "snippet": "官方配套扩展，可“安全地获取你的 Warframe GID cookie”以启用自动同步；MIT 许可证，可选访问权限仅限 warframe.com，声明不存储或传输任何敏感数据。"
       },
       {
         "source": "Patreon — Tenno Tracker",
         "url": "https://www.patreon.com/tennotracker",
         "rating": null,
-        "snippet": "Independent support page for the tool with about 230 members; used for funding and posting update notes (e.g., a v1.2.0 minor-update post)."
+        "snippet": "该工具的独立支持页面，约有 230 名成员；用于募集资金和发布更新说明（例如一篇 v1.2.0 小版本更新的帖子）。"
       }
     ],
     "reddit": [
@@ -1935,19 +1935,19 @@
         "source": "GitHub (WFCD/navis, official repo)",
         "url": "https://github.com/WFCD/navis",
         "rating": "41 stars / 8 forks",
-        "snippet": "Official open-source repo: 'Cephalon Navis is an app inspired by Warframe Hub.' MIT-licensed, ~3,257 commits, latest release v2.37.16 (June 2026); actively maintained."
+        "snippet": "官方开源仓库：“Cephalon Navis 是一款受 Warframe Hub 启发的应用。”MIT 许可证，约 3,257 次提交，最新版本 v2.37.16（2026 年 6 月）；积极维护中。"
       },
       {
         "source": "Softonic (download mirror)",
         "url": "https://cephalon-navis-warframe-hub.en.softonic.com/android",
         "rating": "4.9/5 (mirror-reported, unverified)",
-        "snippet": "Listed as a 'Trusted Program'; described as polished with an intuitive, easy-to-navigate interface. Aggregator rating; treat as unverified."
+        "snippet": "被列为“Trusted Program”；描述称其做工精良，界面直观、易于浏览。此为聚合网站评分；应视为未经核实。"
       },
       {
         "source": "Apple App Store",
         "url": "https://apps.apple.com/us/app/cephalon-navis/id1516388397",
         "rating": null,
-        "snippet": "iOS listing exists for Cephalon Navis - Warframe Hub; rating/review count could not be verified (page did not return data at fetch time)."
+        "snippet": "Cephalon Navis - Warframe Hub 有 iOS 上架页面；评分/评论数量无法核实（抓取时页面未返回数据）。"
       }
     ],
     "trustpilot": null,
@@ -2042,25 +2042,25 @@
         "source": "top.gg (Discord bot list)",
         "url": "https://top.gg/bot/123591822579597315",
         "rating": "4.25/5 (4 reviews)",
-        "snippet": "Listed on ~25,960 servers. Reviewer onyxtube gave 5 stars, calling it 'really good' but wished for options letting all members view commands and automated channel updates for Baro inventory."
+        "snippet": "收录于约 25,960 个服务器。评测者 onyxtube 给出 5 星，称其“非常好”，但希望能有选项让所有成员查看命令，并自动向频道推送 Baro 库存更新。"
       },
       {
         "source": "GitHub (WFCD/genesis)",
         "url": "https://github.com/WFCD/genesis",
         "rating": "103 stars / 41 forks",
-        "snippet": "Open-source TypeScript monorepo (bot/worker/web), Node.js 24, Discord.js, MariaDB, Apache 2.0 license; 137 releases, latest v3.1.1 (July 2026) — actively maintained."
+        "snippet": "开源 TypeScript monorepo（bot/worker/web），Node.js 24、Discord.js、MariaDB，Apache 2.0 许可证；137 个版本，最新为 v3.1.1（2026 年 7 月）——积极维护中。"
       },
       {
         "source": "Warframe Forums (Fan Zone)",
         "url": "https://forums.warframe.com/topic/746231-the-genesis-project-is-creating-an-amazing-bot-for-warframe-on-discord/",
         "rating": null,
-        "snippet": "Community thread introducing 'The Genesis Project' bot for Warframe on Discord."
+        "snippet": "介绍 Discord 上的 Warframe 机器人“The Genesis Project”的社区帖子。"
       },
       {
         "source": "discord.bots.gg",
         "url": "https://discord.bots.gg/bots/123591822579597315",
         "rating": null,
-        "snippet": "Alternate bot-list entry for Genesis with the same bot ID (123591822579597315)."
+        "snippet": "Genesis 在另一机器人列表上的条目，机器人 ID 相同（123591822579597315）。"
       }
     ],
     "trustpilot": null,
@@ -2179,19 +2179,19 @@
         "source": "Warframe Official Forums (Fan Zone thread)",
         "url": "https://forums.warframe.com/topic/838003-warframe-reliquary-wishlist-and-relic-planner/",
         "rating": null,
-        "snippet": "Official fan-zone thread titled 'Warframe Reliquary wishlist and relic planner' where the tool is presented/supported by its creator (thread returned HTTP 403 to automated fetch but is indexed and publicly listed)."
+        "snippet": "官方 Fan Zone 帖子，标题为“Warframe Reliquary wishlist and relic planner”，该工具的作者在帖中介绍/提供支持（自动抓取时帖子返回 HTTP 403，但已被索引并公开列出）。"
       },
       {
         "source": "Steam Community Guide 'Useful Website'",
         "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3014048283",
         "rating": null,
-        "snippet": "Lists Reliquary under 'Relic Drop Farm and Planner' as one of two currently up-to-date Warframe relic planners: 'Start by wishlisting some relic to start planning... Data are based on DE official drop data.'"
+        "snippet": "在“Relic Drop Farm and Planner”下将 Reliquary 列为目前两个保持更新的 Warframe 遗物规划器之一：“先将一些遗物加入愿望单即可开始规划……数据基于 DE 官方掉落数据。”"
       },
       {
         "source": "Warframe Forums 'Good relic planners / resources?' thread",
         "url": "https://forums.warframe.com/topic/1315992-good-relic-planners-resources/",
         "rating": null,
-        "snippet": "Community discussion of relic-planning resources in which xuerian.net is referenced as a still-current option while some older planners (e.g. Tenno Zone) are noted as outdated."
+        "snippet": "社区关于遗物规划资源的讨论，其中提到 xuerian.net 是仍在更新的选择，而一些较老的规划器（如 Tenno Zone）则被指已过时。"
       }
     ],
     "pros": [
@@ -2293,19 +2293,19 @@
         "source": "Warframe Forums (creator announcement, General Discussion)",
         "url": "https://forums.warframe.com/topic/1496016-i-made-a-new-warframe-tool/",
         "rating": null,
-        "snippet": "Creator's announcement thread for the Warframe Appraiser inventory tool in the official Warframe Forums."
+        "snippet": "作者在官方 Warframe Forums 发布的 Warframe Appraiser 库存工具公告帖。"
       },
       {
         "source": "Warframe Forums (creator announcement, Fan Zone)",
         "url": "https://forums.warframe.com/topic/1495918-i-made-a-warframe-trading-tool/",
         "rating": null,
-        "snippet": "Earlier creator announcement thread introducing the Warframe trading/appraisal tool."
+        "snippet": "作者较早发布的公告帖，介绍这款 Warframe 交易/估价工具。"
       },
       {
         "source": "Streamable (demo clip)",
         "url": "https://streamable.com/uqwfj8",
         "rating": null,
-        "snippet": "Short demo clip showing the Warframe Appraiser in use."
+        "snippet": "展示 Warframe Appraiser 使用过程的简短演示片段。"
       }
     ],
     "reddit": [
@@ -2418,19 +2418,19 @@
         "source": "top.gg listing",
         "url": "https://top.gg/bot/522879744786563075",
         "rating": "5/5 (3 reviews)",
-        "snippet": "Rated 5 out of 5 stars from 3 reviews. One reviewer: \"best bot, not bias\". Described as \"an expansive Warframe bot. From world state alerts, riven grading, to price checking drops, Altair can do it all.\""
+        "snippet": "基于 3 条评价，评分为 5 星（满分 5 星）。一位评价者写道：“best bot, not bias”（最好的机器人，不带偏见）。它被描述为“一款功能丰富的 Warframe 机器人。从世界状态提醒、紫卡评级到掉落物查价，Altair 无所不能。”"
       },
       {
         "source": "Discord Bot List (discordbotlist.com)",
         "url": "https://discordbotlist.com/bots/altair",
         "rating": null,
-        "snippet": "Listed at approximately 16,200 servers. Tags: Games, Fun, Multipurpose, Multiple Languages. Described as a Warframe bot for world-state alerts, riven grading, and price checking."
+        "snippet": "收录于约 16,200 个服务器。标签：游戏、娱乐、多用途、多语言。描述为一款用于世界状态提醒、紫卡评级和查价的 Warframe 机器人。"
       },
       {
         "source": "GitHub (empdarkness/altair)",
         "url": "https://github.com/empdarkness/altair",
         "rating": null,
-        "snippet": "Command-list/reference repo (not the bot source): 7 stars, 3 forks. README notes it is now defunct and points to docs.empx.cc for current documentation."
+        "snippet": "命令列表/参考仓库（并非机器人源代码）：7 个 star、3 个 fork。README 说明该仓库现已废弃，并指向 docs.empx.cc 查看当前文档。"
       }
     ],
     "pros": [
@@ -2507,22 +2507,22 @@
         "source": "top.gg listing (rating and review)",
         "url": "https://top.gg/bot/333058936859000832",
         "rating": "5/5 (1 review, 0 votes)",
-        "snippet": "Single user review reads 'Great bot!' with a 5-star rating; listing reports roughly 7,549 servers. Low review/vote volume means the rating is not statistically meaningful."
+        "snippet": "仅有的一条用户评价写着“Great bot!”（很棒的机器人！），评分 5 星；列表页显示约 7,549 个服务器。评价/投票数量少，因此该评分不具统计意义。"
       },
       {
         "source": "discord.bots.gg listing",
         "url": "https://discord.bots.gg/bots/333058936859000832",
         "rating": null,
-        "snippet": "Describes it as 'a Warframe companion app mainly for analyzing riven mods from provided screenshots,' owned by Theroxenes, built with discord.py, customizable '$' prefix."
+        "snippet": "将其描述为“一款主要用于根据所提供截图分析紫卡 Mod 的 Warframe 辅助应用”，所有者为 Theroxenes，使用 discord.py 构建，前缀“$”可自定义。"
       },
       {
         "source": "alternative.me bot commands page",
         "url": "https://alternative.me/discord/bots/samodeus-theroxbot/commands",
         "rating": null,
-        "snippet": "Lists command set (auction, dispo, dps, endo, g, randomriven, scale, translate, feeds, utility) and references a support server at discord.gg/9xyAMRq."
+        "snippet": "列出了命令集（auction、dispo、dps、endo、g、randomriven、scale、translate、feeds、utility），并提及位于 discord.gg/9xyAMRq 的支持服务器。"
       },
       {
-        "source": "Digital Extremes — 热修 44.1.3",
+        "source": "Digital Extremes — Hotfix 44.1.3",
         "url": "https://www.warframe.com/en/patch-notes/pc/44-1-3",
         "snippet": "官方更新说明：武器专用倾向性已移除；所有裂罅现均采用通用的 1.2 倍率。"
       }
@@ -2605,12 +2605,12 @@
     "youtube": [],
     "otherReviews": [
       {
-        "source": "Digital Extremes — 热修 44.1.3",
+        "source": "Digital Extremes — Hotfix 44.1.3",
         "url": "https://www.warframe.com/en/patch-notes/pc/44-1-3",
         "snippet": "官方更新说明：武器专用倾向性已移除；所有裂罅现均采用通用的 1.2 倍率。"
       },
       {
-        "source": "Voidforge — 裂罅评分工具",
+        "source": "Voidforge — Riven Grader",
         "url": "https://void-forge.org/riven-calculator",
         "snippet": "当前评分工具注明了标准化的 1.2x 范围。本次评测未对其计算进行独立测试。"
       }
@@ -2759,19 +2759,19 @@
         "source": "Chrome Web Store",
         "url": "https://chromewebstore.google.com/detail/wfm-price-history/aejobloolfcoipjfbhflgnamhlnmhnlb",
         "rating": "3.9/5 (11 ratings, 882 users)",
-        "snippet": "Official Chrome listing by FireZenk/OptimusRex; v1.7.0, updated July 6 2026. Embeds price charts, forecasts, liquidity scores and trade alerts into warframe.market."
+        "snippet": "FireZenk/OptimusRex 在 Chrome 上的官方上架页面；v1.7.0，更新于 2026 年 7 月 6 日。将价格图表、预测、流动性评分和交易提醒嵌入 warframe.market。"
       },
       {
         "source": "Firefox Add-ons (Mozilla)",
         "url": "https://addons.mozilla.org/en-US/firefox/addon/wfm-price-history/",
         "rating": "No rating (0 reviews, ~29 users)",
-        "snippet": "Firefox port of the same extension by OptimusRex, v1.7.0, MIT-licensed. No user reviews yet."
+        "snippet": "OptimusRex 同款扩展的 Firefox 移植版，v1.7.0，采用 MIT 许可证。暂无用户评价。"
       },
       {
         "source": "GitHub (FireZenk/WFMTacker)",
         "url": "https://github.com/FireZenk/WFMTacker",
         "rating": "7 stars",
-        "snippet": "MIT-licensed open-source repo, Manifest V3, latest release v1.7.0 (June 30 2026). 6 open issues, all feature enhancements (portfolio tracker, trade log, item comparison, extended time ranges) targeting v2.0.0 - no visible bug reports."
+        "snippet": "采用 MIT 许可证的开源仓库，Manifest V3，最新版本为 v1.7.0（June 30 2026）。6 个未关闭的 issue，全部是面向 v2.0.0 的功能增强（投资组合追踪器、交易记录、物品对比、扩展时间范围），没有可见的错误报告。"
       }
     ]
   },
@@ -2818,7 +2818,7 @@
         "source": "GitHub - WFCD/warframe-worldstate-parser",
         "url": "https://github.com/WFCD/warframe-worldstate-parser",
         "rating": "64 stars / 22 forks",
-        "snippet": "Community (Warframe Community Developers) open-source parser that fetches https://api.warframe.com/cdn/worldState.php and converts the raw response into usable JavaScript objects; used in production by warframestat.us APIs across PC/PS/Xbox/Switch."
+        "snippet": "社区（Warframe Community Developers）开源解析器，从 https://api.warframe.com/cdn/worldState.php 获取数据，并将原始响应转换为可用的 JavaScript 对象；已在 PC/PS/Xbox/Switch 平台的 warframestat.us API 中用于生产环境。"
       }
     ],
     "trustpilot": null
@@ -2852,7 +2852,7 @@
         "source": "GitHub repository (stars/forks/issues)",
         "url": "https://github.com/JonathanSourdough/Warframe-Market-Overlay",
         "rating": "37 stars, 2 forks, 4 open issues; last push Dec 8, 2022",
-        "snippet": "Repository description: 'This is an overlay written in Python for the purpose of reading the screen in Warframe, and reporting the values from warframe.market associated with that item.' Created April 8, 2020; GPL-3.0; not archived but no commits since Dec 2022."
+        "snippet": "仓库描述：'This is an overlay written in Python for the purpose of reading the screen in Warframe, and reporting the values from warframe.market associated with that item.'（这是一个用 Python 编写的叠加层，用于读取 Warframe 中的屏幕画面，并显示该物品在 warframe.market 上的相应价格数据。）创建于 April 8, 2020；GPL-3.0；未归档，但自 Dec 2022 起没有任何提交。"
       }
     ],
     "pros": [
@@ -3163,7 +3163,7 @@
         "source": "Warframe Official Forums (creator announcement thread)",
         "url": "https://forums.warframe.com/topic/1350903-introducing-relicarium-your-ultimate-tool-for-quick-and-easy-prime-item-lookup-in-warframe/",
         "rating": null,
-        "snippet": "Official-forums launch/announcement thread for Relicarium describing it as a tool for quick and easy prime item lookup. Full discussion could not be retrieved (access blocked)."
+        "snippet": "Relicarium 在官方论坛的发布/公告帖，称其为一款可快速轻松查询 Prime 物品的工具。无法获取完整讨论内容（访问被阻止）。"
       }
     ],
     "pros": [
@@ -3301,7 +3301,7 @@
         "source": "GitHub (farhadrezvani/warframe-drops-pwa)",
         "url": "https://github.com/farhadrezvani/warframe-drops-pwa",
         "rating": "~4 stars",
-        "snippet": "Official repository: 'a warframe app that finds the best place to farm any in-game item by looking through the official drop tables published by Digital Extremes in a simple UI, installable on supported browsers for offline usage.' MIT license, ~4 stars, 0 forks, 0 open issues, TypeScript/Preact."
+        "snippet": "官方仓库：'a warframe app that finds the best place to farm any in-game item by looking through the official drop tables published by Digital Extremes in a simple UI, installable on supported browsers for offline usage.'（一款 Warframe 应用，通过简洁的界面查阅 Digital Extremes 公布的官方掉落表，找出刷取任意游戏内物品的最佳地点，可在受支持的浏览器上安装以供离线使用。）MIT 许可证，约 4 个星标，0 个复刻，0 个未关闭的 issue，TypeScript/Preact。"
       }
     ]
   },
@@ -3384,7 +3384,7 @@
         "source": "Overwolf app store (rating and downloads)",
         "url": "https://www.overwolf.com/app/azerpug-warframe_helper",
         "rating": "4.3/5 (7 reviews, ~21.9K downloads)",
-        "snippet": "Sample reviews: one user says it 'works really good' and likes the timer lookup; another notes it 'doesn't auto read your ingame stuff,' the interface is 'blinding white,' and it functions essentially as 'a checklist.'"
+        "snippet": "评价摘录：一位用户称它“非常好用”，并喜欢其计时器查询功能；另一位则指出它“不会自动读取你的游戏内数据”，界面“白得刺眼”，本质上只是“一份清单”。"
       }
     ],
     "youtube": [],
@@ -3546,19 +3546,19 @@
         "source": "Sitejabber",
         "url": "https://www.sitejabber.com/reviews/odealo.com",
         "rating": "4.3/5 (13 reviews)",
-        "snippet": "Third-party review aggregator rating for odealo.com as a marketplace/storefront."
+        "snippet": "第三方评价聚合网站对 odealo.com 作为交易市场/网店的评分。"
       },
       {
         "source": "Reviews.io",
         "url": "https://www.reviews.io/company-reviews/store/odealo-com",
         "rating": "2.60/5 (5 reviews)",
-        "snippet": "Lower-rated but very small sample of reviews for odealo.com."
+        "snippet": "odealo.com 的评分较低，但评价样本量非常小。"
       },
       {
         "source": "Scam-Detector",
         "url": "https://www.scam-detector.com/validator/odealo-com-review/",
         "rating": null,
-        "snippet": "Legitimacy/validator review page assessing whether odealo.com is a scam or legitimate site."
+        "snippet": "合法性/验证评测页面，评估 odealo.com 是诈骗网站还是正规网站。"
       }
     ],
     "pros": [
@@ -3574,46 +3574,6 @@
       "被大部分 Warframe 社区视为对交易经济有害，因而受到负面看待",
       "除了游戏内的后果之外，还存在现金支付和账号交互的风险"
     ]
-  },
-  "warframe-market-analytics": {
-    "slug": "warframe-market-analytics",
-    "oneLiner": "基于 Warframe.market 的免费分析层 —— 提供实时 prime 价格、成套与单件对比、ducat 和 relic 价值、riven 定价、差价套利信号以及入库追踪，支持 13 种语言。",
-    "overview": "Tenno Ledger（本站）是一款免费、开源的网页应用，可将实时的 Warframe.market 订单数据转化为决策。无需逐个观察单个列表，它就能进行排序和计算：prime 套装是整套买更便宜还是拆开买更便宜、每个 relic 的预期 platinum 收益、性价比最高的 ducat/platinum 物品、riven 的公允价值、最宽的高流动性差价套利空间、入库价格趋势，以及带有“是否划算”判定的实时订单流。物品名称和整个界面均已本地化为 13 种语言。",
-    "keyFeatures": [
-      "实时 prime/单件价格及成套与单件对比",
-      "relic 价值（开启 vs 出售）+ relic 刷取期望值（EV）排行",
-      "针对 Baro Ki'Teer 的 Ducat 效率排行",
-      "Riven 公允价值估算器",
-      "差价套利寻找器 —— 具有成交置信度的最宽流动性差价",
-      "入库价格追踪、热门波动、波动率、买入/卖出时机",
-      "交互式星图掉落图 + 单个物品掉落位置",
-      "带有“是否划算”判定的实时市场信号流",
-      "带有自选清单和价格预警的投资组合追踪器",
-      "支持 13 种语言的本地化物品名称 + 界面"
-    ],
-    "bestFor": "希望在 Warframe.market 数据之上获得分析和决策（而不仅仅是原始列表）的交易者。",
-    "pros": [
-      "免费且开源；大多数工具无需登录",
-      "将原始市场数据转化为排行榜和计算器",
-      "广泛的覆盖范围：套装、relic、ducat、riven、差价套利、入库、掉落",
-      "已本地化为 13 种语言",
-      "快速的 SSR 页面，支持 PWA 安装"
-    ],
-    "cons": [
-      "比起那些早已确立地位的工具较新，因此目前社区积累的使用记录较少",
-      "价格新鲜度取决于其同步频率（近乎实时，而非瞬时）",
-      "依赖于 Warframe.market 的数据可用性"
-    ],
-    "sentimentSummary": "这是我们自己的工具，在此透明地列出。它是基于 Warframe.market 的分析/决策层，而不是替代品 —— 它复用了大多数交易工具所依赖的相同公开数据，并增加了计算器、排行榜和信号。由于它较新，与 Warframe.market 或 Overframe 等主流工具相比，其积累的使用记录较少，因此我们将其与它所链接的其他替代工具并列展示。",
-    "safety": {
-      "rating": "safe",
-      "notes": "基于网页且只读：无游戏内存访问，无账号凭证，无真实货币交易。开源 (github.com/eduair94/warframe)。价格仅供参考，不作保证。"
-    },
-    "tier": "recommended",
-    "tierReason": "一个基于 Warframe.market 数据构建的广泛、免费的分析套件。作为我们自己的网站透明地列出 —— 您可以将其与它所链接的其他替代网站进行对比评估。",
-    "dataConfidence": "high",
-    "youtube": [],
-    "otherReviews": []
   },
   "tenno-market": {
     "slug": "tenno-market",
@@ -3695,6 +3655,46 @@
     "reddit": [],
     "youtube": [],
     "trustpilot": null,
+    "otherReviews": []
+  },
+  "warframe-market-analytics": {
+    "slug": "warframe-market-analytics",
+    "oneLiner": "基于 Warframe.market 的免费分析层 —— 提供实时 prime 价格、成套与单件对比、ducat 和 relic 价值、riven 定价、差价套利信号以及入库追踪，支持 13 种语言。",
+    "overview": "Tenno Ledger（本站）是一款免费、开源的网页应用，可将实时的 Warframe.market 订单数据转化为决策。无需逐个观察单个列表，它就能进行排序和计算：prime 套装是整套买更便宜还是拆开买更便宜、每个 relic 的预期 platinum 收益、性价比最高的 ducat/platinum 物品、riven 的公允价值、最宽的高流动性差价套利空间、入库价格趋势，以及带有“是否划算”判定的实时订单流。物品名称和整个界面均已本地化为 13 种语言。",
+    "keyFeatures": [
+      "实时 prime/单件价格及成套与单件对比",
+      "relic 价值（开启 vs 出售）+ relic 刷取期望值（EV）排行",
+      "针对 Baro Ki'Teer 的 Ducat 效率排行",
+      "Riven 公允价值估算器",
+      "差价套利寻找器 —— 具有成交置信度的最宽流动性差价",
+      "入库价格追踪、热门波动、波动率、买入/卖出时机",
+      "交互式星图掉落图 + 单个物品掉落位置",
+      "带有“是否划算”判定的实时市场信号流",
+      "带有自选清单和价格预警的投资组合追踪器",
+      "支持 13 种语言的本地化物品名称 + 界面"
+    ],
+    "bestFor": "希望在 Warframe.market 数据之上获得分析和决策（而不仅仅是原始列表）的交易者。",
+    "pros": [
+      "免费且开源；大多数工具无需登录",
+      "将原始市场数据转化为排行榜和计算器",
+      "广泛的覆盖范围：套装、relic、ducat、riven、差价套利、入库、掉落",
+      "已本地化为 13 种语言",
+      "快速的 SSR 页面，支持 PWA 安装"
+    ],
+    "cons": [
+      "比起那些早已确立地位的工具较新，因此目前社区积累的使用记录较少",
+      "价格新鲜度取决于其同步频率（近乎实时，而非瞬时）",
+      "依赖于 Warframe.market 的数据可用性"
+    ],
+    "sentimentSummary": "这是我们自己的工具，在此透明地列出。它是基于 Warframe.market 的分析/决策层，而不是替代品 —— 它复用了大多数交易工具所依赖的相同公开数据，并增加了计算器、排行榜和信号。由于它较新，与 Warframe.market 或 Overframe 等主流工具相比，其积累的使用记录较少，因此我们将其与它所链接的其他替代工具并列展示。",
+    "safety": {
+      "rating": "safe",
+      "notes": "基于网页且只读：无游戏内存访问，无账号凭证，无真实货币交易。开源 (github.com/eduair94/warframe)。价格仅供参考，不作保证。"
+    },
+    "tier": "recommended",
+    "tierReason": "一个基于 Warframe.market 数据构建的广泛、免费的分析套件。作为我们自己的网站透明地列出 —— 您可以将其与它所链接的其他替代网站进行对比评估。",
+    "dataConfidence": "high",
+    "youtube": [],
     "otherReviews": []
   }
 }

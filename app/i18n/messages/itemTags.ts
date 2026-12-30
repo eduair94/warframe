@@ -577,7 +577,7 @@ export default {
       tome: "Том",
       riven_mod: "Мод Разлома",
       veiled_riven: "Закрытый мод Разлома",
-      riven: "Мод Разлома",
+      riven: "Разлом",
       bow: "Лук",
       daggers: "Кинжалы",
       consumable: "Расходник",

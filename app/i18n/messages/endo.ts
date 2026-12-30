@@ -182,7 +182,7 @@ export default {
       },
       sub: {
         fullyStarred: 'fully starred',
-        rerolls: '{n} rerolls',
+        rerolls: "{n} reroll | {n} rerolls",
       },
       rank: {
         unranked: 'Unranked',
@@ -372,7 +372,7 @@ export default {
       },
       sub: {
         fullyStarred: 'con todas las estrellas',
-        rerolls: '{n} rerolls',
+        rerolls: "{n} reroll | {n} rerolls",
       },
       rank: {
         unranked: 'Sin rango',
@@ -562,7 +562,7 @@ export default {
       },
       sub: {
         fullyStarred: 'com todas as estrelas',
-        rerolls: '{n} rerolls',
+        rerolls: "{n} reroll | {n} rerolls",
       },
       rank: {
         unranked: 'Sem rank',
@@ -752,7 +752,7 @@ export default {
       },
       sub: {
         fullyStarred: 'mit allen Sternen',
-        rerolls: '{n} Rerolls',
+        rerolls: "{n} Reroll | {n} Rerolls",
       },
       rank: {
         unranked: 'Ohne Rang',
@@ -942,7 +942,7 @@ export default {
       },
       sub: {
         fullyStarred: 'entièrement étoilé',
-        rerolls: '{n} rerolls',
+        rerolls: "{n} reroll | {n} rerolls",
       },
       rank: {
         unranked: 'Sans rang',
@@ -1132,7 +1132,7 @@ export default {
       },
       sub: {
         fullyStarred: 'все звёзды вставлены',
-        rerolls: '{n} рероллов',
+        rerolls: "{n} реролл | {n} реролла | {n} рероллов",
       },
       rank: {
         unranked: 'Без ранга',
@@ -1322,7 +1322,7 @@ export default {
       },
       sub: {
         fullyStarred: '별 모두 장착',
-        rerolls: '리롤 {n}회',
+        rerolls: "리롤 {n}회 | 리롤 {n}회",
       },
       rank: {
         unranked: '랭크 없음',
@@ -1512,7 +1512,7 @@ export default {
       },
       sub: {
         fullyStarred: '星をすべて装着',
-        rerolls: '{n} 回リロール',
+        rerolls: "{n} 回リロール | {n} 回リロール",
       },
       rank: {
         unranked: '未ランク',
@@ -1702,7 +1702,7 @@ export default {
       },
       sub: {
         fullyStarred: '镶满星',
-        rerolls: '{n} 次重铸',
+        rerolls: "{n} 次重铸 | {n} 次重铸",
       },
       rank: {
         unranked: '未升级',
@@ -1892,7 +1892,7 @@ export default {
       },
       sub: {
         fullyStarred: '鑲滿星',
-        rerolls: '{n} 次重鑄',
+        rerolls: "{n} 次重鑄 | {n} 次重鑄",
       },
       rank: {
         unranked: '未升級',
@@ -2082,7 +2082,7 @@ export default {
       },
       sub: {
         fullyStarred: 'ze wszystkimi gwiazdami',
-        rerolls: '{n} przerzutów',
+        rerolls: "{n} przerzut | {n} przerzuty | {n} przerzutów",
       },
       rank: {
         unranked: 'Bez rangi',
@@ -2272,7 +2272,7 @@ export default {
       },
       sub: {
         fullyStarred: 'con tutte le stelle',
-        rerolls: '{n} rilanci',
+        rerolls: "{n} rilancio | {n} rilanci",
       },
       rank: {
         unranked: 'Senza rango',
@@ -2462,7 +2462,7 @@ export default {
       },
       sub: {
         fullyStarred: 'з усіма зірками',
-        rerolls: '{n} реролів',
+        rerolls: "{n} рерол | {n} рероли | {n} реролів",
       },
       rank: {
         unranked: 'Без рангу',

@@ -17,7 +17,7 @@
     "sentimentSummary": "Warframe Market es considerado abrumadoramente por la comunidad y los creadores de contenido como la herramienta de comercio predeterminada y esencial, recomendada habitualmente como la forma más precisa y práctica de comerciar por platinum fuera del chat del juego. Las críticas comunes son estructurales más que sobre la confiabilidad del sitio: los precios \"promedio\" mostrados pueden estar desactualizados o sesgados, los compradores con frecuencia ofrecen ofertas muy bajas basándose en esos números, y el sitio solo enumera órdenes en lugar de ejecutar intercambios, por lo que aún tienes que lidiar con comerciantes que no responden o están AFK. La solidez de su API también ha dado origen a muchas herramientas complementarias que añaden capas de análisis.",
     "safety": {
       "rating": "safe",
-      "notes": "Web-based, read-only order board. It does not read or inject into game memory and does not require your Warframe/DE account credentials (it uses its own site account), so it falls outside DE's concerns about intrusive overlays. Actual trades occur in-game via manual whisper, and no real-money transactions are involved (distinguishing it sharply from RMT sites like Odealo). Widely tolerated and de-facto endorsed across the community. Only general trading caution applies: verify prices and be wary of the usual scam patterns during the in-game trade itself."
+      "notes": "Tablón de órdenes web de solo lectura. No lee ni inyecta nada en la memoria del juego ni requiere las credenciales de tu cuenta de Warframe/DE (usa su propia cuenta del sitio), así que queda fuera de las preocupaciones de DE sobre overlays intrusivos. Los intercambios reales se hacen dentro del juego por susurro manual y no hay transacciones con dinero real (lo que lo distingue claramente de sitios de RMT como Odealo). Ampliamente tolerado y respaldado de facto en toda la comunidad. Solo aplica la precaución general al comerciar: verifica los precios y desconfía de los patrones habituales de estafa durante el intercambio en el juego."
     },
     "tier": "essential",
     "tierReason": "Es el recurso de comercio de Warframe más utilizado y recomendado, constituye la columna vertebral del ecosistema de herramientas de terceros a través de su API y es considerado imprescindible tanto por jugadores nuevos como veteranos.",
@@ -66,23 +66,23 @@
         "source": "Chrome Web Store — 'WFM Price History' extension (augments warframe.market item pages)",
         "url": "https://chromewebstore.google.com/detail/wfm-price-history/aejobloolfcoipjfbhflgnamhlnmhnlb",
         "rating": "3.4/5",
-        "snippet": "Third-party extension that embeds a full price-analysis widget into every warframe.market item page; evidence of an active tooling ecosystem built around the site."
+        "snippet": "Extensión de terceros que integra un widget completo de análisis de precios en cada página de objeto de warframe.market; prueba de un ecosistema activo de herramientas construido alrededor del sitio."
       },
       {
         "source": "Chrome Web Store — 'Warframe (Build to Market)' extension",
         "url": "https://chromewebstore.google.com/detail/warframe-build-to-market/plbngeoedhogdbghamflgcackmfabcjh",
         "rating": null,
-        "snippet": "Extension embedding price history, forecasts, liquidity scores and trade alerts into warframe.market item pages (reported ~5/5)."
+        "snippet": "Extensión que integra historial de precios, pronósticos, puntuaciones de liquidez y alertas de intercambio en las páginas de objetos de warframe.market (calificada con ~5/5)."
       },
       {
         "source": "Warframe Official Forums — 3rd Party Trade Sites discussion",
         "url": "https://forums.warframe.com/topic/908034-3rd-party-trade-sites/",
-        "snippet": "Community forum thread discussing third-party trade sites including warframe.market (page returned 403 to automated fetch; listed as a real discussion source)."
+        "snippet": "Hilo del foro de la comunidad que debate sobre sitios de intercambio de terceros, incluido warframe.market (la página devolvió 403 a la consulta automatizada; se incluye como fuente real de debate)."
       },
       {
         "source": "GitHub — pywmapi (Python API wrapper for warframe.market)",
         "url": "https://github.com/leonardodalinky/pywmapi",
-        "snippet": "One of many open-source projects built on the warframe.market API, indicating broad developer adoption of the platform's data."
+        "snippet": "Uno de muchos proyectos de código abierto creados sobre la API de warframe.market, lo que indica una amplia adopción de los datos de la plataforma entre los desarrolladores."
       }
     ],
     "reddit": [
@@ -141,7 +141,7 @@
     "sentimentSummary": "El sentimiento de la comunidad hacia la migración es muy positivo: los jugadores se habían quejado durante años de los anuncios intrusivos de Fandom y de sus páginas lentas y a veces ilegibles, y el traslado a un sitio rápido, sin anuncios y respaldado por DE fue ampliamente bienvenido. La wiki en sí es considerada la referencia más esencial para el juego. Los principales puntos pendientes son la confusión de la transición (las páginas desactualizadas de Fandom siguen apareciendo en las búsquedas) y la advertencia habitual de que los datos editados por la comunidad a veces pueden tardar en actualizarse tras los parches.",
     "safety": {
       "rating": "safe",
-      "notes": "Read-only web resource with no game-memory access, no login to your Warframe account, and no client-side software. Officially endorsed by Digital Extremes, who fund the hosting. No ToS, overlay, or RMT concerns. Note the legacy Fandom wiki (warframe.fandom.com) is no longer the official/maintained version and may show stale info."
+      "notes": "Recurso web de solo lectura sin acceso a la memoria del juego, sin inicio de sesión en tu cuenta de Warframe y sin software del lado del cliente. Respaldado oficialmente por Digital Extremes, que financia el alojamiento. Sin preocupaciones sobre ToS, overlays ni RMT. Ten en cuenta que la antigua wiki de Fandom (warframe.fandom.com) ya no es la versión oficial ni mantenida y puede mostrar información desactualizada."
     },
     "tier": "essential",
     "tierReason": "La referencia definitiva y oficialmente respaldada de Warframe, utilizada ampliamente por toda la base de jugadores; el autoalojamiento sin anuncios y el respaldo de DE la convierten en la primera parada predeterminada para obtener información del juego.",
@@ -166,22 +166,22 @@
       {
         "source": "WARFRAME Wiki official migration announcement (Twilight053 blog)",
         "url": "https://warframe.fandom.com/wiki/User_blog:Twilight053/WARFRAME_Wiki_has_moved_home_from_Fandom_to_wiki.warframe.com!",
-        "snippet": "Details the October 2024 decision to self-host: no excessive ads, no scrolling videos, no intrusive pop-ups, and much better desktop/mobile performance; DE covers hosting and Weird Gloop assists backend."
+        "snippet": "Detalla la decisión de octubre de 2024 de alojarla por cuenta propia: sin anuncios excesivos, sin videos que se desplazan, sin ventanas emergentes intrusivas y con un rendimiento mucho mejor en escritorio y móvil; DE cubre el alojamiento y Weird Gloop ayuda con el backend."
       },
       {
         "source": "Warframe Forums - There's a new Warframe Wiki? (Weird Gloop)",
         "url": "https://forums.warframe.com/topic/1439871-theres-a-new-warframe-wiki-weird-gloop/",
-        "snippet": "Community thread confirming and discussing the new official wiki backed by Weird Gloop, the group behind the RuneScape/OSRS/Minecraft wikis."
+        "snippet": "Hilo de la comunidad que confirma y comenta la nueva wiki oficial respaldada por Weird Gloop, el grupo detrás de las wikis de RuneScape/OSRS/Minecraft."
       },
       {
         "source": "Warframe Forums - Dedicated Wiki: Move out of Fandom",
         "url": "https://forums.warframe.com/topic/1356478-dedicated-wiki-move-out-of-fandom/",
-        "snippet": "Long-running community request to leave Fandom over excessive ads and poor performance, preceding the official migration."
+        "snippet": "Petición de la comunidad de larga data para abandonar Fandom por el exceso de anuncios y el mal rendimiento, anterior a la migración oficial."
       },
       {
         "source": "Warframe Forums - How would the community feel about the wiki migrating away from Fandom?",
         "url": "https://forums.warframe.com/topic/1370989-how-would-the-warframe-community-feel-about-the-wiki-migrating-away-from-fandom/",
-        "snippet": "Discussion showing broad community support for moving off Fandom due to ad load and interface issues."
+        "snippet": "Debate que muestra un amplio apoyo de la comunidad a dejar Fandom debido a la carga de anuncios y los problemas de interfaz."
       }
     ],
     "pros": [
@@ -288,13 +288,13 @@
     ],
     "otherReviews": [
       {
-        "source": "Foros de Warframe (hilo de discusión general: «why is overframe bad»)",
+        "source": "Warframe Forums (General Discussion thread: \"why is overframe bad\")",
         "url": "https://forums.warframe.com/topic/1420231-why-is-overframe-bad/",
         "snippet": "Discusión de la comunidad de 2024 sobre la calidad de las builds y la fiabilidad de las clasificaciones. Las opiniones individuales pueden referirse a versiones anteriores del juego.",
         "rating": null
       },
       {
-        "source": "Tienda de aplicaciones de Overwolf (aplicación de escritorio de Overframe)",
+        "source": "Overwolf App Store (Overframe desktop app)",
         "url": "https://www.overwolf.com/app/overframe",
         "snippet": "Ficha del editor para la aplicación de escritorio: gratuita, contiene anuncios y ofrece edición de builds y Player Sync.",
         "rating": null
@@ -306,13 +306,13 @@
         "rating": null
       },
       {
-        "source": "Overframe — instrucciones actuales de Player Sync",
+        "source": "Overframe — current Player Sync instructions",
         "url": "https://overframe.gg/players/",
         "snippet": "Requiere la aplicación de Overwolf durante la partida e iniciar sesión en Overframe; importa equipamientos y sus Mods equipados. Ya no permite buscar a otros jugadores por nombre.",
         "rating": null
       },
       {
-        "source": "Digital Extremes — política sobre software de terceros",
+        "source": "Digital Extremes — third-party software policy",
         "url": "https://forums.warframe.com/topic/1383123-third-party-software-usage/",
         "snippet": "La política oficial también abarca Overwolf y sus aplicaciones asociadas. No ofrece una garantía de uso sin riesgos.",
         "rating": null
@@ -370,7 +370,7 @@
     "sentimentSummary": "Entre los desarrolladores de Warframe, la API se considera la fuente de datos estándar y confiable, citada en los foros oficiales y reutilizada por muchos proyectos de la comunidad, bots y sitios como Warframe Hub. Es de código abierto, se mantiene activamente (más de 400 lanzamientos, el último en la línea 3.2.x) y se financia a través de un Patreon de la comunidad para el alojamiento. Las reseñas directas de los usuarios finales son escasas porque se trata de infraestructura en lugar de una aplicación de consumo; las principales advertencias prácticas que señalan los desarrolladores son retrasos ocasionales en los datos o vacíos cuando DE cambia el formato worldState subyacente.",
     "safety": {
       "rating": "safe",
-      "notes": "Read-only public web API with no login, no account, and no game-memory access, so it carries no ToS or account risk. Fully open source under Apache-2.0, maintained by the well-established Warframe Community Developers (WFCD). Reputation-check sites flag the domain as clean (no malware/phishing). It does not read game memory or overlay the client, so DE's overlay/anti-cheat concerns do not apply."
+      "notes": "API web pública de solo lectura sin inicio de sesión, sin cuenta y sin acceso a la memoria del juego, por lo que no conlleva riesgo de ToS ni para tu cuenta. Completamente de código abierto bajo Apache-2.0 y mantenida por los consolidados Warframe Community Developers (WFCD). Los sitios de verificación de reputación marcan el dominio como limpio (sin malware ni phishing). No lee la memoria del juego ni se superpone al cliente, así que no aplican las preocupaciones de DE sobre overlays y anti-cheat."
     },
     "tier": "recommended",
     "tierReason": "Para los desarrolladores, es efectivamente la API de worldstate estándar de facto y sustenta gran parte del ecosistema de herramientas de la comunidad, pero su público objetivo son los creadores en lugar de los jugadores cotidianos, por lo que se clasifica como \"recomendada\" en lugar de \"esencial\" en un baúl de herramientas general.",
@@ -397,19 +397,19 @@
         "source": "GitHub (WFCD/warframe-status repository)",
         "url": "https://github.com/WFCD/warframe-status",
         "rating": "61 stars / 13 forks",
-        "snippet": "Open-source NestJS app that parses worldState.php; Apache-2.0 licensed, 400+ releases, ~357 unit tests with 80%+ coverage, actively maintained by the Warframe Community Developers."
+        "snippet": "Aplicación NestJS de código abierto que analiza worldState.php; con licencia Apache-2.0, más de 400 versiones publicadas, ~357 pruebas unitarias con una cobertura superior al 80%, mantenida activamente por los Warframe Community Developers."
       },
       {
         "source": "Warframe Forums (General Discussion)",
         "url": "https://forums.warframe.com/topic/913537-trackers-data-and-all-the-worldstate-things/",
         "rating": null,
-        "snippet": "Community thread referencing warframestat.us and WFCD tooling as the go-to worldstate data resource for building trackers and bots."
+        "snippet": "Hilo de la comunidad que menciona warframestat.us y las herramientas de WFCD como el recurso de referencia de datos de worldstate para crear rastreadores y bots."
       },
       {
         "source": "Warframe Community Developers (WFCD) GitHub org",
         "url": "https://github.com/WFCD",
         "rating": null,
-        "snippet": "The API is open source and feeds data for Cephalon Genesis, Warframe Hub, and numerous other community-maintained tools; supported by a public Discord and a Patreon covering hosting costs."
+        "snippet": "La API es de código abierto y suministra datos a Cephalon Genesis, Warframe Hub y muchas otras herramientas mantenidas por la comunidad; cuenta con un Discord público y un Patreon que cubre los costos de alojamiento."
       }
     ],
     "reddit": [
@@ -446,7 +446,7 @@
     "sentimentSummary": "WFInfo es una de las utilidades de farmeo de Warframe más antiguas y recomendadas, ampliamente citada como el verificador de precios de recompensas de reliquias de referencia y frecuentemente combinada con herramientas como AlecaFrame en las guías de la comunidad. Su punto más debatido es la seguridad, pero el consenso de la comunidad (respaldado por una declaración pasada del personal de DE en los foros) es que se permite su enfoque basado únicamente en capturas de pantalla. Las quejas comunes son de carácter práctico: el OCR ocasionalmente lee mal los objetos y requiere configuraciones específicas de pantalla/interfaz de usuario (pantalla completa sin bordes, etiquetas de objetos activadas) para funcionar de manera confiable.",
     "safety": {
       "rating": "caution",
-      "notes": "Open-source (Apache-2.0) and screenshot/OCR-based only — it does not read or modify game memory, which is the key distinction DE draws for overlay legality. A DE developer (Aidan, now retired) stated on the official forums that using WFInfo would not result in a ban, and it is broadly treated as safe by the community. Rated 'caution' rather than 'safe' only because it is an external overlay that hooks the game window and reads the debug log; it is not endorsed/official and could in principle change status, so use the official WFCD source (GitHub/Nexus) and avoid unofficial re-uploads."
+      "notes": "De código abierto (Apache-2.0) y basado solo en capturas de pantalla/OCR: no lee ni modifica la memoria del juego, que es la distinción clave que DE aplica para la legalidad de los overlays. Un desarrollador de DE (Aidan, ya retirado) afirmó en los foros oficiales que usar WFInfo no resultaría en un baneo, y la comunidad en general lo considera seguro. Se califica como 'precaución' en lugar de 'seguro' solo porque es un overlay externo que se engancha a la ventana del juego y lee el registro de depuración; no está respaldado ni es oficial y en principio su estatus podría cambiar, así que usa la fuente oficial de WFCD (GitHub/Nexus) y evita las resubidas no oficiales."
     },
     "tier": "recommended",
     "tierReason": "De larga trayectoria, mantenida activamente (más de 49 lanzamientos, última versión v9.x), desarrollada por el respetado grupo WFCD y recomendada constantemente como el verificador de precios estándar para recompensas de reliquias. No está en el nivel \"esencial\" únicamente porque sirve a un público específico de apertura de reliquias y comercio, en lugar de a todos los jugadores.",
@@ -482,19 +482,19 @@
         "source": "GitHub (WFCD/WFinfo)",
         "url": "https://github.com/WFCD/WFinfo",
         "rating": "~300 stars, 49 releases, ~21 open issues",
-        "snippet": "Official repo: 'A fissure Companion App for Warframe.' Works by screenshotting the game window and passing cropped text to Tesseract OCR; Apache-2.0 licensed."
+        "snippet": "Repositorio oficial: 'Una aplicación complementaria de fisuras para Warframe.' Funciona capturando la ventana del juego y pasando el texto recortado al OCR Tesseract; con licencia Apache-2.0."
       },
       {
         "source": "Warframe Forums",
         "url": "https://forums.warframe.com/topic/1370493-is-wfinfo-safe-to-use-if-not-any-alternative-appwebsites/",
         "rating": null,
-        "snippet": "Community thread 'Is WFinfo safe to use?' discussing legality of the overlay; consensus that its screenshot-only approach is permitted."
+        "snippet": "Hilo de la comunidad '¿Es seguro usar WFinfo?' que debate la legalidad del overlay; el consenso es que su método basado solo en capturas de pantalla está permitido."
       },
       {
         "source": "Nexus Mods",
         "url": "https://www.nexusmods.com/warframe/mods/8",
         "rating": null,
-        "snippet": "'WFInfo - Warframe Relic Reward OCR Companion' listed on Nexus Mods as an established community download."
+        "snippet": "'WFInfo - Warframe Relic Reward OCR Companion' publicado en Nexus Mods como una descarga consolidada de la comunidad."
       }
     ],
     "reddit": [
@@ -553,7 +553,7 @@
     "sentimentSummary": "Como parte del prestigioso ecosistema de WFCD, la API subyacente warframestat.us es ampliamente confiable y utilizada por muchas herramientas derivadas de Warframe. Las discusiones directas y citables de la comunidad sobre la interfaz del Hub específicamente son escasas, y ha habido informes intermitentes a lo largo de los años de que el sitio no estaba disponible o de usuarios que buscaban alternativas. La reputación general es positiva y confiable, pero la interfaz tiene un seguimiento directo relativamente modesto y de nicho en comparación con la API que la impulsa.",
     "safety": {
       "rating": "safe",
-      "notes": "Read-only web dashboard that only consumes public worldstate data via the WFCD API. No game-memory reading, no overlay, no account login or credentials, and no real-money trading. Open-source under Apache-2.0, so it does not violate DE's rules and carries no account risk."
+      "notes": "Panel web de solo lectura que solo consume datos públicos de worldstate mediante la API de WFCD. Sin lectura de la memoria del juego, sin overlay, sin inicio de sesión ni credenciales de cuenta y sin intercambios con dinero real. De código abierto bajo Apache-2.0, así que no infringe las reglas de DE ni conlleva riesgo para la cuenta."
     },
     "tier": "recommended",
     "tierReason": "Un panel de control de Worldstate/temporizadores pulido, seguro y de código abierto del respetado equipo de WFCD, útil para una amplia gama de jugadores; no es 'esencial' porque gran parte de sus datos también están disponibles en el juego o a través de muchas otras herramientas creadas sobre la misma API, lo que le otorga una base de usuarios directos sólida pero no universal.",
@@ -564,13 +564,13 @@
         "source": "GitHub (WFCD/warframe-hub)",
         "url": "https://github.com/WFCD/warframe-hub",
         "rating": "98 stars, 30 forks, ~1 open issue; Apache-2.0; active (latest release v2.6.2, 2026)",
-        "snippet": "Warframe hub strives to be the community center of the Warframe game. Maintained by the Warframe Community Developers as a volunteer passion project: 'This is not our fulltime job, and probably will never be.'"
+        "snippet": "Warframe hub aspira a ser el centro comunitario del juego Warframe. Mantenido por los Warframe Community Developers como un proyecto voluntario por pasión: 'Este no es nuestro trabajo a tiempo completo, y probablemente nunca lo será.'"
       },
       {
         "source": "Warframe Forums",
         "url": "https://forums.warframe.com/topic/1332606-hubwarframestatus-alternative/",
         "rating": null,
-        "snippet": "A forum thread titled 'hub.warframestat.us alternative?' indicates some users have at times looked for alternatives (e.g. during downtime), reflecting occasional reliability concerns with the front-end."
+        "snippet": "Un hilo del foro titulado '¿Alternativa a hub.warframestat.us?' indica que algunos usuarios han buscado alternativas en ocasiones (p. ej., durante caídas), lo que refleja dudas puntuales sobre la fiabilidad del front-end."
       }
     ],
     "trustpilot": null,
@@ -622,7 +622,7 @@
     "sentimentSummary": "La comunidad lo trata como la fuente de verdad absoluta y confiable para las tasas de obtención (todas las herramientas principales de terceros se derivan de él), pero casi nadie usa la página directamente porque es un documento HTML enorme y sin opción de búsqueda integrada que requiere Ctrl+F. La mayoría de los jugadores prefieren la Wiki o drops.warframestat.us, que analizan los mismos datos oficiales en interfaces con capacidad de búsqueda. La principal crítica sincera es que el propio descargo de responsabilidad de DE admite que los datos pueden retrasarse con respecto a las revisiones y pueden no cubrir sistemas completamente nuevos, por lo que es autoritativo pero no siempre está perfectamente actualizado.",
     "safety": {
       "rating": "safe",
-      "notes": "Read-only, first-party web page hosted by Digital Extremes. No login, no download, no game-memory access, no overlay — zero account or ToS risk. It is DE's own official resource."
+      "notes": "Página web propia de solo lectura alojada por Digital Extremes. Sin inicio de sesión, sin descargas, sin acceso a la memoria del juego, sin overlay: cero riesgo para la cuenta o de ToS. Es un recurso oficial de la propia DE."
     },
     "tier": "essential",
     "tierReason": "Es la única fuente oficial y autorizada de todos los datos de obtención de Warframe; todo el ecosistema de herramientas de tasas de obtención (Wiki, warframestat.us) deriva de ella. Es fundamental, aunque la mayoría de los jugadores la consumen indirectamente a través de interfaces más amigables.",
@@ -644,25 +644,25 @@
       {
         "source": "Warframe Forums — Developer Workshop: Warframe Drop Rates Data",
         "url": "https://forums.warframe.com/topic/809777-warframe-drop-rates-data/",
-        "snippet": "DE's official announcement thread introducing the public drop rates data, stating the list is maintained by an automated process combined with manual publishing with Updates (not all Hotfixes) and comes with no guarantees of comprehensiveness.",
+        "snippet": "Hilo de anuncio oficial de DE que presenta los datos públicos de tasas de drop, donde se indica que la lista se mantiene mediante un proceso automatizado combinado con publicación manual con las Updates (no con todos los Hotfixes) y no ofrece garantías de ser exhaustiva.",
         "rating": null
       },
       {
         "source": "Warframe Forums — 'How accurate is the Warframe Drop Table sheet?'",
         "url": "https://forums.warframe.com/topic/1259613-how-accurate-is-the-warframe-drop-table-sheet/",
-        "snippet": "Community thread raising questions about how accurate and current the official/datamined drop table data is.",
+        "snippet": "Hilo de la comunidad que plantea dudas sobre lo precisos y actualizados que están los datos de las tablas de drop oficiales o extraídos por datamining.",
         "rating": null
       },
       {
         "source": "WARFRAME Wiki — Drop Tables",
         "url": "https://wiki.warframe.com/w/Drop_Tables",
-        "snippet": "Notes the official repo is not one-to-one with in-game drop tables and that the wiki re-parses and audits DE's data for readability; DE does not publicly name its drop tables.",
+        "snippet": "Señala que el repositorio oficial no coincide una a una con las tablas de drop del juego y que la wiki vuelve a analizar y auditar los datos de DE para mejorar la legibilidad; DE no da nombre público a sus tablas de drop.",
         "rating": null
       },
       {
         "source": "drops.warframestat.us",
         "url": "https://drops.warframestat.us/",
-        "snippet": "Popular community tool that parses DE's official drop data into a searchable interface — widely recommended as the practical way to consume the official tables.",
+        "snippet": "Herramienta popular de la comunidad que convierte los datos oficiales de drop de DE en una interfaz con búsqueda; muy recomendada como la forma práctica de consultar las tablas oficiales.",
         "rating": null
       }
     ],
@@ -734,7 +734,7 @@
     "sentimentSummary": "El sentimiento de la comunidad es ampliamente positivo: tiene una calificación de 4.4/5 en 75 valoraciones en la tienda de Overwolf, y varios YouTubers lo consideran un \"imprescindible\" para los jugadores de PC, elogiando especialmente la calidad de vida del comercio automático y la valoración de reliquias. La contracorriente recurrente es un flujo constante de preguntas sobre \"¿es seguro? / ¿me banearán?\" en los foros de Warframe y YouTube, ya que es una superposición que accede a los datos de la cuenta/inventario. El desarrollador y la comunidad generalmente concluyen que está permitido porque Overwolf maneja el acceso a los datos bajo la Política de Terceros de DE, aunque algunos jugadores siguen siendo cautelosos por principio.",
     "safety": {
       "rating": "caution",
-      "notes": "Runs as an Overwolf overlay that reads your local Warframe inventory/log data and connects to your Warframe.market account (not your DE login) to post listings. It does not modify game files, inject into game memory, or automate in-game actions. The developer states data is stored locally (only anonymous analytics/optional stats leave the machine) and that account/inventory access via Overwolf is explicitly permitted under DE's Third-Party Application policy; Overwolf apps are reviewed before publication. It is not open source but is distributed unobfuscated so the code can be inspected. Rated caution rather than safe purely because it is a memory/overlay-class tool touching account data — the community repeatedly asks about ban risk, and no such tool is 100% risk-free — but there is no evidence of bans and DE's stance on Overwolf apps is permissive."
+      "notes": "Se ejecuta como un overlay de Overwolf que lee los datos locales de inventario y registro de tu Warframe y se conecta a tu cuenta de Warframe.market (no a tu inicio de sesión de DE) para publicar anuncios. No modifica archivos del juego, no inyecta nada en la memoria del juego ni automatiza acciones dentro del juego. El desarrollador afirma que los datos se almacenan localmente (solo salen del equipo analíticas anónimas y estadísticas opcionales) y que el acceso a la cuenta y al inventario mediante Overwolf está permitido expresamente por la política de Third-Party Application de DE; las aplicaciones de Overwolf se revisan antes de publicarse. No es de código abierto, pero se distribuye sin ofuscar para que se pueda inspeccionar el código. Se califica como precaución en lugar de seguro únicamente porque es una herramienta de tipo memoria/overlay que toca datos de la cuenta (la comunidad pregunta repetidamente por el riesgo de baneo, y ninguna herramienta así está 100% libre de riesgo), pero no hay pruebas de baneos y la postura de DE sobre las aplicaciones de Overwolf es permisiva."
     },
     "tier": "recommended",
     "tierReason": "Ampliamente adoptado entre los comerciantes de PC, sólida calificación de 4.4/5 en Overwolf y calificado repetidamente como imprescindible por los creadores; no llega a ser considerado 'esencial' por ser exclusivo de PC/Overwolf, no ser de código abierto y conllevar la precaución habitual de las herramientas de superposición.",
@@ -772,25 +772,25 @@
         "source": "Overwolf App Store (official listing)",
         "url": "https://www.overwolf.com/app/alejandro_cabrerizo-alecaframe",
         "rating": "4.4/5 (75 ratings)",
-        "snippet": "Consistently praised as a must-have; users highlight automatic trade-closing and relic market pricing as game-changing QoL, with reviewers saying they 'couldn't imagine playing without it anymore.'"
+        "snippet": "Elogiada constantemente como imprescindible; los usuarios destacan el cierre automático de intercambios y los precios de mercado de las reliquias como mejoras de QoL que cambian el juego, y en las reseñas dicen que 'ya no podrían imaginar jugar sin ella'."
       },
       {
         "source": "Warframe Forums - General Discussion (official AlecaFrame thread)",
         "url": "https://forums.warframe.com/topic/1367872-alecaframe/",
         "rating": null,
-        "snippet": "Official developer discussion thread for the app on DE's forums."
+        "snippet": "Hilo oficial de debate del desarrollador sobre la aplicación en los foros de DE."
       },
       {
         "source": "Warframe Forums - 'Is alecaframe safe?'",
         "url": "https://forums.warframe.com/topic/1384482-is-alecaframe-safe/",
         "rating": null,
-        "snippet": "Representative of recurring community safety/ban-risk questions; consensus leans that it is allowed because Overwolf handles account data under DE's Third Party Policy."
+        "snippet": "Ejemplo representativo de las preguntas recurrentes de la comunidad sobre seguridad y riesgo de baneo; el consenso se inclina a que está permitida porque Overwolf gestiona los datos de la cuenta bajo la Third Party Policy de DE."
       },
       {
         "source": "AlecaFrame Docs / FAQ",
         "url": "https://docs.alecaframe.com/faq",
         "rating": null,
-        "snippet": "Developer FAQ: does not modify game files or perform in-game actions, data stored locally, code is inspectable (unobfuscated), account access handled via Overwolf per DE policy."
+        "snippet": "FAQ del desarrollador: no modifica archivos del juego ni realiza acciones dentro del juego, los datos se almacenan localmente, el código se puede inspeccionar (sin ofuscar) y el acceso a la cuenta se gestiona mediante Overwolf según la política de DE."
       }
     ],
     "pros": [
@@ -886,7 +886,7 @@
       {
         "source": "Warframe Forums - General Discussion thread referencing Semlar's riven calculator",
         "url": "https://forums.warframe.com/topic/1363335-riven-stat-range-alternatives-and-about-semlar/",
-        "snippet": "Community thread discussing riven stat ranges and Semlar's calculator, including the +/-10% roll model the tool uses.",
+        "snippet": "Hilo de la comunidad sobre los rangos de estadísticas de Riven y la calculadora de Semlar, incluido el modelo de variación de +/-10% que usa la herramienta.",
         "rating": null
       },
       {
@@ -956,7 +956,7 @@
     "sentimentSummary": "El contenido de la wiki en sí era considerado universalmente como esencial y una de las mejores wikis de videojuegos existentes. Sin embargo, el sentimiento de la comunidad hacia la plataforma Fandom específicamente era muy negativo: años de frustración por anuncios intrusivos que ocupan la mitad de la pantalla, videos de reproducción automática, ventanas emergentes y un rendimiento deficiente en computadoras y dispositivos móviles, además de que Fandom imponía cambios que no gustaban a los editores ni a DE. Esa frustración acumulada llevó a todo el equipo de editores a migrar de Fandom a wiki.warframe.com a principios de 2025. El consenso ahora es: el conocimiento es excelente, pero usa la wiki oficial, no el espejo de Fandom.",
     "safety": {
       "rating": "safe",
-      "notes": "Read-only web-based encyclopedia; no account, login, game-memory access, or overlay involved, so there is no account or ToS risk. The main downside is Fandom's heavy ad load and tracking, which degrade performance and privacy but are not a game-safety concern. No RMT or credential handling."
+      "notes": "Enciclopedia web de solo lectura; no implica cuenta, inicio de sesión, acceso a la memoria del juego ni overlay, así que no hay riesgo para la cuenta ni de ToS. El principal inconveniente es la gran carga de anuncios y rastreo de Fandom, que empeoran el rendimiento y la privacidad pero no son un problema de seguridad del juego. Sin RMT ni manejo de credenciales."
     },
     "tier": "avoid",
     "tierReason": "El contenido subyacente era de nivel 'esencial', pero esta instancia específica de Fandom está obsoleta y ya no se mantiene; toda la comunidad de editores y el respaldo de Digital Extremes se trasladaron a wiki.warframe.com el 31 de enero de 2025. La página de Fandom ahora es una instantánea desactualizada detrás de anuncios pesados, por lo que debe evitarse en favor de la wiki oficial.",
@@ -968,19 +968,19 @@
         "source": "Warframe Forums (General Discussion) — community thread on migrating away from Fandom",
         "url": "https://forums.warframe.com/topic/1370989-how-would-the-warframe-community-feel-about-the-wiki-migrating-away-from-fandom/",
         "rating": null,
-        "snippet": "Community discussion overwhelmingly supporting a move off Fandom, citing excessive ads, poor performance, and Fandom implementing unwanted changes."
+        "snippet": "Debate de la comunidad que apoya de forma abrumadora abandonar Fandom, citando el exceso de anuncios, el mal rendimiento y que Fandom implementa cambios no deseados."
       },
       {
         "source": "User blog: 'WARFRAME Wiki has moved home from Fandom to wiki.warframe.com!' (Twilight053, on the Fandom wiki itself)",
         "url": "https://warframe.fandom.com/wiki/User_blog:Twilight053/WARFRAME_Wiki_has_moved_home_from_Fandom_to_wiki.warframe.com!",
         "rating": null,
-        "snippet": "Announcement that the wiki relocated to DE-hosted wiki.warframe.com with Weird Gloop backend support, ending years of frustration with Fandom's ads and performance."
+        "snippet": "Anuncio de que la wiki se trasladó a wiki.warframe.com, alojada por DE y con soporte de backend de Weird Gloop, poniendo fin a años de frustración con los anuncios y el rendimiento de Fandom."
       },
       {
         "source": "WARFRAME Wiki:Official Wiki (wiki.warframe.com)",
         "url": "https://wiki.warframe.com/w/WARFRAME_Wiki:Official_Wiki",
         "rating": null,
-        "snippet": "Since January 31, 2025, wiki.warframe.com is the official English wiki; Digital Extremes no longer endorses Fandom as the official wiki."
+        "snippet": "Desde el 31 de enero de 2025, wiki.warframe.com es la wiki oficial en inglés; Digital Extremes ya no respalda Fandom como wiki oficial."
       }
     ],
     "pros": [
@@ -1051,7 +1051,7 @@
     "sentimentSummary": "Básicamente no hay comentarios directos de los consumidores (no hay hilos de Reddit, reseñas de YouTube ni páginas de Trustpilot) porque se trata de una infraestructura de backend en lugar de una aplicación para el usuario final. Dentro de la comunidad de desarrolladores, los recursos de datos de WFCD se consideran el estándar de confianza de facto, alimentando la API de WarframeStatus y numerosos bots y sitios derivados. Su reputación se basa en ser un reformateo preciso y actualizado automáticamente de los propios datos oficiales de DE, en lugar de en la publicidad o los testimonios de los usuarios.",
     "safety": {
       "rating": "safe",
-      "notes": "Read-only, web/data-only resource. It scrapes and reformats Digital Extremes' officially published drop tables (no data mining, no game-memory reading, no overlay, no account credentials or login). MIT-licensed and open source. Data carries the standard caveat that it is auto-generated and offered with no guarantees, and can lag until DE republishes after an update. No account-safety or ToS concerns."
+      "notes": "Recurso de solo lectura, únicamente web/datos. Extrae y reformatea las tablas de drop publicadas oficialmente por Digital Extremes (sin datamining, sin lectura de la memoria del juego, sin overlay, sin credenciales de cuenta ni inicio de sesión). Con licencia MIT y de código abierto. Los datos llevan la advertencia habitual de que se generan automáticamente, se ofrecen sin garantías y pueden retrasarse hasta que DE los vuelva a publicar tras una actualización. Sin preocupaciones de seguridad de la cuenta ni de ToS."
     },
     "tier": "recommended",
     "tierReason": "Ampliamente utilizado como la fuente canónica legible por máquina de datos de drop de Warframe en todo el ecosistema de terceros, pero es un recurso de datos/desarrolladores en lugar de una aplicación convencional orientada al jugador, por lo que se ubica en recomendado en lugar de esencial.",
@@ -1078,19 +1078,19 @@
       {
         "source": "GitHub (WFCD/warframe-drop-data repository)",
         "url": "https://github.com/WFCD/warframe-drop-data",
-        "snippet": "Official repo, MIT-licensed, roughly 150+ stars and 25+ forks; described as 'Warframe Drop Data in an easier to parse format,' parsed from DE's official drop data with no data mining.",
+        "snippet": "Repositorio oficial, con licencia MIT, aproximadamente más de 150 estrellas y más de 25 forks; descrito como 'Datos de drop de Warframe en un formato más fácil de analizar', obtenidos de los datos oficiales de drop de DE sin datamining.",
         "rating": null
       },
       {
         "source": "Warframe Developers Forum (DE official drop rates data thread)",
         "url": "https://forums.warframe.com/topic/809777-warframe-drop-rates-data/",
-        "snippet": "Digital Extremes' official Developer Workshop thread announcing the published drop-rate data that WFCD/warframe-drop-data reformats.",
+        "snippet": "Hilo oficial de Developer Workshop de Digital Extremes que anuncia la publicación de los datos de tasas de drop que WFCD/warframe-drop-data reformatea.",
         "rating": null
       },
       {
         "source": "drops.warframestat.us (searchable web UI)",
         "url": "https://drops.warframestat.us/",
-        "snippet": "Experimental searchable front-end for the dataset, with a version compare/diff view at drops.warframestat.us/diff.html.",
+        "snippet": "Front-end experimental con búsqueda para el conjunto de datos, con una vista de comparación de versiones (diff) en drops.warframestat.us/diff.html.",
         "rating": null
       }
     ]
@@ -1125,7 +1125,7 @@
     ],
     "safety": {
       "rating": "safe",
-      "notes": "Read-only web/data resource: no game-memory access, no overlay, no account credentials, and no real-money trading. It only republishes DE's own public drop data, so it does not run afoul of Digital Extremes' third-party tool policy or introduce account-ban risk."
+      "notes": "Recurso web/de datos de solo lectura: sin acceso a la memoria del juego, sin overlay, sin credenciales de cuenta y sin intercambios con dinero real. Solo republica los datos públicos de drop de la propia DE, así que no infringe la política de herramientas de terceros de Digital Extremes ni introduce riesgo de baneo de la cuenta."
     },
     "tier": "situational",
     "tierReason": "Una fuente de datos fundamental y confiable que es invaluable para los desarrolladores y los jugadores orientados a los datos, pero como herramienta directa para el usuario final es muy básica y la mayoría de los jugadores consumen sus datos a través de otras aplicaciones en lugar de visitarla, por lo que se adapta a un público con necesidades específicas en lugar de ser una interfaz de usuario imprescindible y ampliamente adoptada.",
@@ -1137,13 +1137,13 @@
         "source": "GitHub (WFCD/warframe-drop-data)",
         "url": "https://github.com/WFCD/warframe-drop-data",
         "rating": "154 stars / 26 forks",
-        "snippet": "Official repo: 'Warframe Drop Data in an easier to parse format.' MIT-licensed, maintained by Warframe Community Developers; sourced from DE's official drop data (not data-mined) and auto-updated on new builds."
+        "snippet": "Repositorio oficial: 'Datos de drop de Warframe en un formato más fácil de analizar.' Con licencia MIT y mantenido por los Warframe Community Developers; se obtiene de los datos oficiales de drop de DE (no por datamining) y se actualiza automáticamente con cada nueva build."
       },
       {
         "source": "Warframe Forums (Developer Workshops)",
         "url": "https://forums.warframe.com/topic/809777-warframe-drop-rates-data/",
         "rating": null,
-        "snippet": "DE's official developer thread announcing that Warframe drop tables are published and auto-generated from the game's internal data; drops.warframestat.us is the community's more accessible mirror of this same official data."
+        "snippet": "Hilo oficial de desarrolladores de DE que anuncia que las tablas de drop de Warframe se publican y se generan automáticamente a partir de los datos internos del juego; drops.warframestat.us es el espejo más accesible de la comunidad de estos mismos datos oficiales."
       }
     ],
     "reddit": [
@@ -1183,7 +1183,7 @@
     "sentimentSummary": "Hay poca discusión pública de estilo consumidor porque esta es una biblioteca para desarrolladores, no una aplicación orientada al jugador. Su reputación se basa en la adopción real: es un proyecto oficial de WFCD que sustenta la API más amplia de warframestat.us y numerosas herramientas de la comunidad (por ejemplo, Genesis, Warframe Hub). Las métricas de GitHub (397 estrellas, 72 forks, solo 6 problemas abiertos) y el uso constante de npm (~2.4k descargas semanales / ~13.8k mensuales) indican una fuente de datos confiable y mantenida activamente dentro de la comunidad de desarrolladores de Warframe.",
     "safety": {
       "rating": "safe",
-      "notes": "Read-only open-source (MIT) data library that only fetches/packages publicly available item data from Warframe's API. It does not read game memory, does not overlay the game, and requires no account credentials or login, so it poses no ToS or account-security risk to players. Not related to RMT."
+      "notes": "Biblioteca de datos de solo lectura y código abierto (MIT) que solo obtiene y empaqueta datos de objetos disponibles públicamente desde la API de Warframe. No lee la memoria del juego, no se superpone al juego y no requiere credenciales ni inicio de sesión, por lo que no supone ningún riesgo de ToS ni de seguridad de la cuenta para los jugadores. Sin relación con RMT."
     },
     "tier": "recommended",
     "tierReason": "Dentro de su audiencia (desarrolladores) es un estándar de facto, una fuente de datos de la que se depende ampliamente y un proyecto oficial de WFCD que se mantiene activamente y se actualiza a diario. No es de nivel 'esencial' solo porque sirve a desarrolladores en lugar de a jugadores generales, y 'nicho' subestima su amplia adopción como columna vertebral de datos para muchas herramientas de la comunidad.",
@@ -1210,13 +1210,13 @@
         "source": "GitHub (WFCD/warframe-items)",
         "url": "https://github.com/WFCD/warframe-items",
         "rating": "397 stars / 72 forks / 6 open issues",
-        "snippet": "Get all Warframe items directly from Warframe's API. No more messy wikia scraping. Official WFCD project, MIT licensed, updated with each game release."
+        "snippet": "Obtén todos los objetos de Warframe directamente desde la API de Warframe. Se acabó el engorroso scraping de wikia. Proyecto oficial de WFCD, con licencia MIT y actualizado con cada versión del juego."
       },
       {
         "source": "npm (@wfcd/items)",
         "url": "https://www.npmjs.com/package/@wfcd/items",
         "rating": "~2,427 downloads/week; ~13,776 downloads/month",
-        "snippet": "Distributed on npm; supports CommonJS and ESM, includes findItem() lookup utility and TypeScript definitions."
+        "snippet": "Distribuida en npm; compatible con CommonJS y ESM, incluye la utilidad de búsqueda findItem() y definiciones de TypeScript."
       }
     ],
     "trustpilot": null
@@ -1258,24 +1258,24 @@
         "source": "Apple App Store",
         "url": "https://apps.apple.com/us/app/warframe-companion/id698910075",
         "rating": "4.8/5 (~15,000 ratings)",
-        "snippet": "This app is awesome and borderline essential for anyone who really likes Warframe. Praise for Foundry, extractor drones, news and offline item management; requests for loadout changes and clan tools."
+        "snippet": "Esta aplicación es genial y casi esencial para cualquiera a quien de verdad le guste Warframe. Elogios para la Foundry, los drones extractores, las noticias y la gestión de objetos sin conexión; peticiones de cambios de equipamiento y herramientas de clan."
       },
       {
         "source": "Google Play Store",
         "url": "https://play.google.com/store/apps/details?id=com.digitalextremes.warframenexus",
         "rating": "~3.8/5 (1,000,000+ downloads)",
-        "snippet": "Mixed reviews: useful for Foundry and extractors, but complaints about needing to log in every time, slow Foundry pages, and occasional crashes."
+        "snippet": "Reseñas mixtas: útil para la Foundry y los extractores, pero con quejas por tener que iniciar sesión cada vez, páginas de la Foundry lentas y cierres ocasionales."
       },
       {
         "source": "Warframe Forums (official app subforum / status threads)",
         "url": "https://forums.warframe.com/forum/1432-warframe-companion-app/",
         "rating": null,
-        "snippet": "Dedicated official subforum with ongoing bug reports (e.g., Foundry bugs, app-down reports) and a PSA about the app's temporary iOS delisting, relisted 04/15/24."
+        "snippet": "Subforo oficial dedicado, con reportes de errores continuos (p. ej., errores de la Foundry, reportes de caídas de la aplicación) y un PSA sobre la retirada temporal de la aplicación en iOS, restablecida el 04/15/24."
       }
     ],
     "safety": {
       "rating": "safe",
-      "notes": "Official first-party app published by Digital Extremes, the game's developer. It logs in through legitimate platform accounts (PC/PSN/Xbox/Nintendo) and does not read game memory, overlay the client, or facilitate real-money trading. Standard account-login caution applies (only download from the official Play/App Store listing), but there is no third-party account or ToS risk."
+      "notes": "Aplicación oficial propia publicada por Digital Extremes, el desarrollador del juego. Inicia sesión con cuentas legítimas de las plataformas (PC/PSN/Xbox/Nintendo) y no lee la memoria del juego, no se superpone al cliente ni facilita intercambios con dinero real. Aplica la precaución habitual al iniciar sesión (descárgala solo desde la ficha oficial de Play/App Store), pero no hay riesgo de cuentas de terceros ni de ToS."
     },
     "tier": "recommended",
     "tierReason": "Oficial, gratuita y muy utilizada (más de 1M de descargas en Android; ~15k valoraciones en iOS con un 4.8) con un caso de uso real y valioso: mantener en funcionamiento las fabricaciones de la Foundry y los drones extractores mientras se está fuera del juego. No llega a ser 'esencial' porque duplica funciones del juego, tiene una valoración media en Android y sufre de fricción al iniciar sesión y problemas ocasionales de fiabilidad.",
@@ -1314,7 +1314,7 @@
     "sentimentSummary": "Entre los desarrolladores de Warframe, Public Export es respetado como la fuente de verdad autoritativa y es la base ascendente sobre la que se construyen las API de la comunidad (warframestat.us, WFCD, limpiezas de warframe-public-export). Sin embargo, el formato sin procesar recibe críticas constantes por ser incómodo de consumir: el índice LZMA, los hashes de contenido que cambian con frecuencia, el JSON malformado o no estándar que necesita corrección, la documentación escasa y los vacíos en la cobertura. Esos vacíos son precisamente la razón por la que existen y se usan constantemente réplicas de la comunidad y proyectos mejorados como warframe-public-export de calamity-inc (JSON limpio) y warframe-public-export-plus (\"todo lo que falta en Public Export y más\").",
     "safety": {
       "rating": "safe",
-      "notes": "Read-only, unauthenticated, first-party HTTP data endpoint hosted by Digital Extremes. No game-memory reading, no overlay, no account credentials, and no real-money trading involved - it is the official data feed DE itself uses for the Companion app and Twitch extension, so it carries no ToS or account risk. The only practical caution is technical: consumers should poll the index and handle the frequently changing content hashes and non-standard JSON rather than hardcoding URLs."
+      "notes": "Endpoint de datos HTTP propio, de solo lectura y sin autenticación, alojado por Digital Extremes. No implica lectura de la memoria del juego, overlay, credenciales de cuenta ni intercambios con dinero real: es la fuente de datos oficial que la propia DE usa para la aplicación Companion y la extensión de Twitch, así que no conlleva riesgo de ToS ni para la cuenta. La única precaución práctica es técnica: quienes lo consumen deben consultar el índice y gestionar los hashes de contenido, que cambian con frecuencia, y el JSON no estándar, en lugar de escribir las URL fijas en el código."
     },
     "tier": "recommended",
     "tierReason": "Es la fuente de datos ascendente oficial y autoritativa de la que depende prácticamente cualquier herramienta de datos de Warframe, lo que la hace fundamental para los desarrolladores. No llega a ser 'esencial' como herramienta listada porque es solo para desarrolladores (no está orientada al jugador) y su formato sin procesar es lo suficientemente complejo como para que la mayoría de los creadores lo consuman a través de wrappers/réplicas limpias de la comunidad en lugar de hacerlo directamente.",
@@ -1326,31 +1326,31 @@
         "source": "Warframe Forums (General) - \"Please make the Public Export JSON files less painful to deal with\"",
         "url": "https://forums.warframe.com/topic/1385291-please-make-the-public-export-json-files-less-painful-to-deal-with/",
         "rating": null,
-        "snippet": "Developer-facing thread requesting DE improve the Public Export format, reflecting the common complaint that the raw JSON manifests are non-standard and awkward to parse and clean."
+        "snippet": "Hilo orientado a desarrolladores que pide a DE mejorar el formato de Public Export, reflejo de la queja habitual de que los manifiestos JSON sin procesar no son estándar y resultan engorrosos de analizar y limpiar."
       },
       {
         "source": "Warframe Forums (Players helping Players) - \"I Just want my data\"",
         "url": "https://forums.warframe.com/topic/1394594-i-just-want-my-data/",
         "rating": null,
-        "snippet": "Forum thread on accessing Warframe data, part of ongoing community discussion around obtaining game data via the Public Export."
+        "snippet": "Hilo del foro sobre el acceso a los datos de Warframe, parte del debate continuo de la comunidad sobre cómo obtener datos del juego mediante Public Export."
       },
       {
         "source": "GitHub - calamity-inc/warframe-public-export (cleaned mirror of the official export)",
         "url": "https://github.com/calamity-inc/warframe-public-export",
         "rating": "14 stars, 0 forks",
-        "snippet": "\"All JSON files from Warframe's Public Export in a clean format. Updated automatically.\" Notes that corrections are needed to make the official JSON usable, evidencing the raw export's rough edges."
+        "snippet": "\"Todos los archivos JSON de Public Export de Warframe en un formato limpio. Actualizado automáticamente.\" Señala que hacen falta correcciones para que el JSON oficial sea utilizable, lo que evidencia las asperezas de la exportación sin procesar."
       },
       {
         "source": "GitHub - calamity-inc/warframe-public-export-plus (enhanced superset)",
         "url": "https://github.com/calamity-inc/warframe-public-export-plus",
         "rating": "58 stars, 12 forks",
-        "snippet": "\"The most complete data source for all your Warframe needs and interests. Contains everything missing in Public Export and more\" - highlights coverage gaps in the official export."
+        "snippet": "\"La fuente de datos más completa para todas tus necesidades e intereses de Warframe. Contiene todo lo que falta en Public Export y más\": destaca las lagunas de cobertura de la exportación oficial."
       },
       {
         "source": "WARFRAME Wiki - Public Export (official documentation)",
         "url": "https://wiki.warframe.com/w/Public_Export",
         "rating": null,
-        "snippet": "Community/wiki documentation of the endpoints, index/manifest structure, content-hash caching behavior, and localization support, used as the de-facto reference for developers."
+        "snippet": "Documentación de la comunidad/wiki sobre los endpoints, la estructura de índice/manifiesto, el comportamiento de caché por hash de contenido y la compatibilidad con localización, usada como referencia de facto por los desarrolladores."
       }
     ],
     "pros": [
@@ -1387,7 +1387,7 @@
     "sentimentSummary": "Al ser una biblioteca para desarrolladores en lugar de una aplicación de consumo, no tiene presencia propia en Reddit, YouTube o sitios de reseñas. Dentro de la comunidad de desarrolladores de Warframe, se considera una infraestructura fundamental: la columna vertebral de análisis del ecosistema de WFCD (API warframe-status, Genesis, Warframe Hub) y de muchas herramientas de terceros. Las señales de adopción (presencia en GitHub, largo historial de lanzamientos, dependientes descendentes) apuntan a una confianza constante; la mayoría de los usuarios finales se benefician de ella indirectamente sin saber que existe.",
     "safety": {
       "rating": "safe",
-      "notes": "Open-source (MIT), read-only data-parsing library. It processes publicly available worldstate JSON and does not read game memory, overlay the client, or handle account credentials, so it raises no DE ToS or account-security concerns. Standard supply-chain caution applies to any npm dependency, but the package is community-maintained under the well-established WFCD org."
+      "notes": "Biblioteca de análisis de datos de solo lectura y código abierto (MIT). Procesa el JSON de worldstate disponible públicamente y no lee la memoria del juego, no se superpone al cliente ni maneja credenciales de cuenta, así que no plantea preocupaciones de ToS de DE ni de seguridad de la cuenta. La precaución habitual sobre la cadena de suministro aplica a cualquier dependencia de npm, pero el paquete está mantenido por la comunidad bajo la consolidada organización WFCD."
     },
     "tier": "recommended",
     "tierReason": "No es una aplicación para los jugadores del día a día, pero para su público real (desarrolladores de herramientas/bots de Warframe) es un estándar de facto ampliamente utilizado y bien mantenido que sustenta gran parte del ecosistema de herramientas de la comunidad. Un público de nicho pero con una alta adopción y confianza dentro del mismo.",
@@ -1412,19 +1412,19 @@
         "source": "GitHub (WFCD/warframe-worldstate-parser)",
         "url": "https://github.com/WFCD/warframe-worldstate-parser",
         "rating": null,
-        "snippet": "Official repo: 'An Open parser for Warframe's Worldstate in Javascript.' ~64 stars, 22 forks, MIT license, 171 releases (latest v5.4.3, July 2026), actively maintained by the Warframe Community Developers."
+        "snippet": "Repositorio oficial: 'Un analizador abierto del Worldstate de Warframe en Javascript.' ~64 estrellas, 22 forks, licencia MIT, 171 versiones publicadas (la última es v5.4.3, julio de 2026), mantenido activamente por los Warframe Community Developers."
       },
       {
         "source": "npm (warframe-worldstate-parser)",
         "url": "https://www.npmjs.com/package/warframe-worldstate-parser",
         "rating": null,
-        "snippet": "Published npm package: 'Parses the Warframe worldstate into useable javascript objects.' Install via npm i -S warframe-worldstate-parser."
+        "snippet": "Paquete npm publicado: 'Convierte el worldstate de Warframe en objetos de javascript utilizables.' Se instala con npm i -S warframe-worldstate-parser."
       },
       {
         "source": "Warframe Forums",
         "url": "https://forums.warframe.com/topic/913537-trackers-data-and-all-the-worldstate-things/",
         "rating": null,
-        "snippet": "Community 'Trackers, Data, And All the Worldstate Things' thread referencing WFCD worldstate tooling used by third-party developers."
+        "snippet": "Hilo de la comunidad 'Trackers, Data, And all the Worldstate Things' que menciona las herramientas de worldstate de WFCD usadas por desarrolladores externos."
       }
     ],
     "trustpilot": null
@@ -1447,7 +1447,7 @@
     "sentimentSummary": "Casi no hay comentarios de la comunidad orientados al consumidor (Reddit/YouTube/Trustpilot) porque se trata de una fuente de datos para desarrolladores en lugar de una aplicación que los jugadores finales utilicen directamente. Dentro del nicho de desarrolladores de herramientas de Warframe, está muy bien valorado y se considera el conjunto de datos de referencia de facto: sirve de base para browse.wf y se menciona como más completo que el Public Export original de DE. No han surgido críticas notables más allá de ser un recurso técnico que requiere conocimientos de programación para su uso.",
     "safety": {
       "rating": "safe",
-      "notes": "Read-only static JSON data hosted on GitHub/npm. It does not interact with the game client, read memory, overlay the game, or require Warframe account credentials, so it carries no ToS or account-risk concerns. Data ultimately derives from DE's own public data endpoint."
+      "notes": "Datos JSON estáticos de solo lectura alojados en GitHub/npm. No interactúa con el cliente del juego, no lee la memoria, no se superpone al juego ni requiere las credenciales de la cuenta de Warframe, así que no conlleva preocupaciones de ToS ni riesgo para la cuenta. En última instancia, los datos provienen del endpoint de datos público de la propia DE."
     },
     "tier": "niche",
     "tierReason": "Muy valorado pero por un público reducido: es esencialmente el conjunto de datos de referencia para las personas que crean herramientas/sitios de Warframe, aunque no tiene un uso directo para los jugadores comunes. Sólida reputación dentro del nicho de desarrolladores, mínima presencia en la comunidad general.",
@@ -1474,19 +1474,19 @@
         "source": "GitHub repository (calamity-inc/warframe-public-export-plus)",
         "url": "https://github.com/calamity-inc/warframe-public-export-plus",
         "rating": null,
-        "snippet": "\"The most complete data source for all your Warframe needs and interests. Contains everything missing in Public Export and more.\" ~58 stars, 12 forks, 800+ commits at time of research."
+        "snippet": "\"La fuente de datos más completa para todas tus necesidades e intereses de Warframe. Contiene todo lo que falta en Public Export y más.\" ~58 estrellas, 12 forks y más de 800 commits en el momento de la investigación."
       },
       {
         "source": "npm (warframe-public-export-plus)",
         "url": "https://www.npmjs.com/package/warframe-public-export-plus",
         "rating": null,
-        "snippet": "Published as an npm package for programmatic consumption of the data with TypeScript definitions."
+        "snippet": "Publicado como paquete npm para consumir los datos desde código, con definiciones de TypeScript."
       },
       {
         "source": "browse.wf data browser",
         "url": "https://browse.wf/warframe-public-export-plus/",
         "rating": null,
-        "snippet": "Open-source web browser for the exported data; lets developers search/inspect the JSON exports directly."
+        "snippet": "Explorador web de código abierto para los datos exportados; permite a los desarrolladores buscar e inspeccionar directamente los archivos JSON exportados."
       }
     ]
   },
@@ -1508,7 +1508,7 @@
     "sentimentSummary": "browse.wf goza de una buena reputación discreta dentro de la comunidad de datos/theorycrafting de Warframe y es mantenido por un equipo de renombre (calamity-inc / AlecaFrame), pero tiene una audiencia pequeña y especializada en lugar de una adopción masiva. Las pruebas de reseñas externas son escasas: no surgieron hilos dedicados en Reddit, reseñas en YouTube ni páginas de Trustpilot en la investigación, lo cual es típico para una herramienta de nicho de exploración de datos en lugar de una señal de recepción negativa.",
     "safety": {
       "rating": "safe",
-      "notes": "Primarily a read-only web tool; explored data stays client-side. The optional inventory sync never asks for account passwords or credentials — it reads a local lastData.dat file produced by AlecaFrame or the warframe-api-helper (PC only) and the page states the data stays in your browser. Profile viewing uses DE's own public API/account id. The only mild consideration is that the inventory feature ties into AlecaFrame (a third-party companion tool that reads game network data); browse.wf itself is a website and does not read game memory or inject into the client."
+      "notes": "Principalmente una herramienta web de solo lectura; los datos explorados permanecen en el lado del cliente. La sincronización opcional del inventario nunca pide contraseñas ni credenciales de la cuenta: lee un archivo local lastData.dat generado por AlecaFrame o por warframe-api-helper (solo PC) y la página indica que los datos permanecen en tu navegador. La visualización de perfiles usa la API pública de DE y el id de cuenta. La única consideración leve es que la función de inventario se vincula con AlecaFrame (una herramienta complementaria de terceros que lee datos de red del juego); browse.wf en sí es un sitio web y no lee la memoria del juego ni inyecta nada en el cliente."
     },
     "tier": "situational",
     "tierReason": "Extremadamente útil para una audiencia específica (exploración de datos, estado del mundo en tiempo real, cálculos de Rivens) y respaldado por un equipo de desarrollo de confianza, pero es una utilidad para especialistas/entusiastas de los datos con una presencia modesta (~40 estrellas en GitHub, sin cobertura de reseñas principales) en lugar de una herramienta diaria ampliamente esencial.",
@@ -1584,7 +1584,7 @@
     "sentimentSummary": "La discusión concreta en la comunidad es escasa: no surgieron hilos genuinos de Reddit en las búsquedas, y la cobertura proviene principalmente de un puñado de videos de YouTube sobre \"market flipping / auto-trader\" más un Patreon dedicado, presentándolo como una forma de ganar platino pasivo. El proyecto en sí muestra una adopción saludable para una herramienta de nicho (146 estrellas en el repositorio principal, 44 lanzamientos, mantenido activamente hasta mediados de 2026). El sentimiento, donde está presente, es cautelosamente positivo en torno a la conveniencia, aunque algunos videos de creadores muestran abiertamente resultados mixtos/negativos a corto plazo (\"Big Loss or Future Profit?\", \"I Lost 186 Platinum?!\"), lo que refleja que la reventa automatizada no garantiza ganancias.",
     "safety": {
       "rating": "caution",
-      "notes": "Quantframe does NOT read game memory or inject into the Warframe client, so DE's stance on overlays/memory-readers is not the relevant risk axis. Instead it logs into your Warframe.market account (a community-run third-party site, not operated by DE) and automates order posting via that site's API. Automated/bot-style activity and credential/session use put your Warframe.market account (not your game account) at potential risk if it conflicts with Warframe.market's rules or rate limits. The app is open source (GPL-3.0), so the code is auditable, which mitigates malware concern; a third-party URL scanner rated quantframe.app a middling ~67/100 trust score. Use with awareness of Warframe.market's automation policies."
+      "notes": "Quantframe NO lee la memoria del juego ni inyecta nada en el cliente de Warframe, así que la postura de DE sobre overlays y lectores de memoria no es el eje de riesgo relevante. En su lugar, inicia sesión en tu cuenta de Warframe.market (un sitio de terceros gestionado por la comunidad, no operado por DE) y automatiza la publicación de órdenes mediante la API de ese sitio. La actividad automatizada o de tipo bot y el uso de credenciales o sesión ponen en riesgo potencial tu cuenta de Warframe.market (no tu cuenta del juego) si entran en conflicto con las reglas o los límites de peticiones de Warframe.market. La aplicación es de código abierto (GPL-3.0), así que el código es auditable, lo que mitiga la preocupación por malware; un escáner de URL de terceros dio a quantframe.app una puntuación de confianza intermedia de ~67/100. Úsala teniendo presentes las políticas de automatización de Warframe.market."
     },
     "tier": "situational",
     "tierReason": "Desarrollado activamente, de código abierto y genuinamente útil para revendedores serios del mercado, pero el comercio automatizado es un caso de uso especializado que la mayoría de los jugadores no necesitan, y conlleva riesgos para la cuenta de Warframe.market. La adopción es sólida pero de nicho (unos pocos cientos de estrellas en GitHub), no ampliamente esencial.",
@@ -1627,31 +1627,31 @@
         "source": "GitHub - Kenya-DK/quantframe-react (main maintained repo)",
         "url": "https://github.com/Kenya-DK/quantframe-react",
         "rating": "146 stars, 54 forks, 8 open issues, latest release v1.6.25 (2026-07-15)",
-        "snippet": "Actively maintained Tauri/Rust + React re-implementation; GPL-3.0. Warframe.market API integration, SQLite storage."
+        "snippet": "Reimplementación en Tauri/Rust + React mantenida activamente; GPL-3.0. Integración con la API de Warframe.market y almacenamiento en SQLite."
       },
       {
         "source": "GitHub - Shaaddz/quantframe (earlier/related repo)",
         "url": "https://github.com/Shaaddz/quantframe",
         "rating": null,
-        "snippet": "Solid.js/Tauri implementation described as a re-implementation inspired by Akmayer's Warframe-Algo-Trader; LGPL-3.0, low activity."
+        "snippet": "Implementación en Solid.js/Tauri descrita como una reimplementación inspirada en Warframe-Algo-Trader de Akmayer; LGPL-3.0, poca actividad."
       },
       {
         "source": "Patreon - Quantframe",
         "url": "https://www.patreon.com/quantframe",
         "rating": "Paid membership from ~$5/month",
-        "snippet": "Official Patreon: 'Automate Warframe Market trades, track profits.' Optional paid support tiers for the project."
+        "snippet": "Patreon oficial: 'Automatiza los intercambios en Warframe Market y controla tus ganancias.' Niveles opcionales de apoyo de pago para el proyecto."
       },
       {
         "source": "Gridinsoft URL trust scanner",
         "url": "https://gridinsoft.com/online-virus-scanner/url/quantframe-app",
         "rating": "67/100 trust score",
-        "snippet": "Automated URL reputation check of quantframe.app returned a middling trust score (not a human review)."
+        "snippet": "La comprobación automática de reputación de URL de quantframe.app devolvió una puntuación de confianza intermedia (no es una revisión humana)."
       },
       {
         "source": "GitHub - akmayer/Warframe-Algo-Trader (the project Quantframe is based on)",
         "url": "https://github.com/akmayer/Warframe-Algo-Trader",
         "rating": null,
-        "snippet": "Original algorithmic trader that posts buy/sell orders on warframe.market; Quantframe is a Tauri re-implementation of this concept."
+        "snippet": "Comerciante algorítmico original que publica órdenes de compra y venta en warframe.market; Quantframe es una reimplementación en Tauri de este concepto."
       }
     ],
     "trustpilot": null,
@@ -1683,7 +1683,7 @@
     "sentimentSummary": "Hay muy poca discusión pública de terceros sobre Underframe. La herramienta en sí es real, funcional y notablemente profunda en características (su simulación de combate y auto-build van más allá de los simples creadores de hojas de estadísticas como Overframe), pero tiene una presencia pequeña en comparación con sitios establecidos. No surgieron hilos de Reddit, calificaciones de tiendas ni páginas de reseñas; el único contenido externo encontrado fue una única presentación de un creador en YouTube, con la actividad de la comunidad centrada en su Discord.",
     "safety": {
       "rating": "safe",
-      "notes": "Web-based, read-only theorycrafting tool. No game login, no account required, no memory reading or overlay, and no RMT. Build data is stored locally in the browser and a privacy policy is provided. No DE ToS concerns."
+      "notes": "Herramienta web de theorycrafting de solo lectura. Sin inicio de sesión en el juego, sin necesidad de cuenta, sin lectura de memoria ni overlay y sin RMT. Los datos de las builds se almacenan localmente en el navegador y se ofrece una política de privacidad. Sin preocupaciones respecto a los ToS de DE."
     },
     "tier": "niche",
     "tierReason": "Una calculadora de builds/DPS legítimamente capaz y basada en simulaciones, pero con una adopción visible mínima por parte de la comunidad o cobertura de terceros en comparación con sitios dominantes como Overframe y Reframed. Excelente para theorycrafters dedicados; audiencia pequeña en general.",
@@ -1765,7 +1765,7 @@
     "sentimentSummary": "La discusión directa de la comunidad es escasa: no hay hilos destacados en Reddit, reseñas en YouTube ni páginas de Trustpilot dedicadas a ello. La señal más fuerte de legitimidad es que Digital Extremes lo incluyó en su lista oficial de herramientas de Warframe \"que todo jugador debería conocer\", describiéndolo como \"una herramienta fantástica para obtener una captura rápida del Origin System\". Parece bien valorado pero de nicho, eclipsado en popularidad por recursos de estado del mundo más grandes.",
     "safety": {
       "rating": "safe",
-      "notes": "Read-only web dashboard. Requires no Warframe account login, reads no game memory, and uses no overlay — it consumes public worldstate data. No RMT or credential-collection concerns. Third-party security scanners flag the domain as clean/legitimate."
+      "notes": "Panel web de solo lectura. No requiere iniciar sesión con la cuenta de Warframe, no lee la memoria del juego y no usa overlay: consume datos públicos de worldstate. Sin preocupaciones de RMT ni de recopilación de credenciales. Los escáneres de seguridad de terceros marcan el dominio como limpio y legítimo."
     },
     "tier": "situational",
     "tierReason": "Respaldado oficialmente por Digital Extremes y seguro, pero su conjunto de características es limitado (estado del mundo + calculadora de sindicatos) y la adopción/discusión de la comunidad es escasa en comparación con rastreadores de estado del mundo más grandes. Útil para necesidades específicas en lugar de ser un elemento imprescindible universal.",
@@ -1791,19 +1791,19 @@
         "source": "Warframe.com (official Digital Extremes article)",
         "url": "https://www.warframe.com/en/news/warframe-tools-and-resources-every-player-should-know-about",
         "rating": null,
-        "snippet": "This website is a one-stop hub for tracking Alerts, events, and everything else that is happening in Warframe at any given moment. It's a fantastic tool for getting a quick snapshot of the Origin System without having to necessarily log in."
+        "snippet": "Este sitio web es un centro único para seguir las Alerts, los eventos y todo lo demás que ocurre en Warframe en cualquier momento. Es una herramienta fantástica para obtener una visión rápida del Origin System sin necesidad de iniciar sesión."
       },
       {
         "source": "GitHub (makelon/tennotools-syndicate — syndicate planner source)",
         "url": "https://github.com/makelon/tennotools-syndicate",
         "rating": null,
-        "snippet": "Open-source Warframe syndicate planner (MIT license) powering tenno.tools/syndicate; ~0 stars, small JS/SCSS/HTML project built with webpack."
+        "snippet": "Planificador de sindicatos de Warframe de código abierto (licencia MIT) que impulsa tenno.tools/syndicate; ~0 estrellas, pequeño proyecto en JS/SCSS/HTML creado con webpack."
       },
       {
         "source": "Warframe Forums (Players helping Players thread)",
         "url": "https://forums.warframe.com/topic/1226873-tenno-tools-question/",
         "rating": null,
-        "snippet": "A user Q&A thread referencing Tenno Tools in the official forums (content not fully retrievable)."
+        "snippet": "Un hilo de preguntas y respuestas de un usuario que menciona Tenno Tools en los foros oficiales (no se pudo recuperar todo el contenido)."
       }
     ],
     "reddit": [
@@ -1834,7 +1834,7 @@
     "sentimentSummary": "Los comentarios de la comunidad independiente son escasos actualmente: hay un hilo en la Fan Zone de los Warframe Forums que anuncia la herramienta y una base de apoyo modesta pero real (unos 230 miembros de Patreon; la extensión complementaria de Firefox GID-fetcher tiene aproximadamente 174 usuarios y aún no tiene valoraciones). No se encontraron hilos de Reddit, reseñas de YouTube ni páginas de Trustpilot que hablen de ella, por lo que hay poca opinión independiente que sintetizar. La herramienta se posiciona en torno a la seguridad y la cobertura multiplataforma, y su enfoque documentado (API oficial de DE, sin lectura de memoria) es coherente con esa afirmación, pero la adopción generalizada parece pequeña y compite con rastreadores de maestría más establecidos.",
     "safety": {
       "rating": "safe",
-      "notes": "Web-based and read-only: it pulls profile data through the official Digital Extremes API and community resources, with no game-memory reading and no client hooks, which is the category of tool DE permits. Auto-sync relies on an optional Firefox 'GID Fetcher' extension (MIT-licensed, ~174 users, optional access scoped to warframe.com) that retrieves your Warframe GID session cookie to link your account; this is a session-cookie/account-linking mechanism, so users should install only the official extension, though it is not a game-credential harvester or overlay. No RMT. It is explicitly not affiliated with Digital Extremes. Paid tiers exist but are optional supporter subscriptions."
+      "notes": "Basado en la web y de solo lectura: obtiene los datos del perfil mediante la API oficial de Digital Extremes y recursos de la comunidad, sin lectura de la memoria del juego ni ganchos en el cliente, que es la categoría de herramientas que DE permite. La sincronización automática depende de una extensión opcional de Firefox, 'GID Fetcher' (con licencia MIT, ~174 usuarios, acceso opcional limitado a warframe.com), que recupera tu cookie de sesión GID de Warframe para vincular tu cuenta; es un mecanismo de cookie de sesión y vinculación de cuenta, así que los usuarios deben instalar solo la extensión oficial, aunque no es un recolector de credenciales del juego ni un overlay. Sin RMT. Declara expresamente que no está afiliado a Digital Extremes. Hay niveles de pago, pero son suscripciones de apoyo opcionales."
     },
     "tier": "niche",
     "tierReason": "Un rastreador de maestría/hojas de ruta multiplataforma genuinamente útil y seguro, pero las señales de adopción son pequeñas (~230 miembros de Patreon, ~174 usuarios de la extensión) y hay poca discusión independiente en la comunidad, en un espacio con alternativas bien establecidas.",
@@ -1859,19 +1859,19 @@
         "source": "Warframe Forums (Fan Zone) — official announcement/discussion thread",
         "url": "https://forums.warframe.com/topic/1468845-tool-tenno-tracker-cross-platform-mastery-tracker-with-profile-sync/",
         "rating": null,
-        "snippet": "[Tool] Tenno Tracker - Cross-platform mastery tracker with profile sync. Developer-posted thread in the official Warframe Forums Fan Zone (thread confirmed to exist; content could not be retrieved due to a forum access block)."
+        "snippet": "[Tool] Tenno Tracker - Rastreador de maestría multiplataforma con sincronización de perfil. Hilo publicado por el desarrollador en la Fan Zone de los Warframe Forums oficiales (se confirmó que el hilo existe; no se pudo recuperar el contenido por un bloqueo de acceso del foro)."
       },
       {
         "source": "Firefox Add-ons — Tenno Tracker GID Fetcher (companion extension)",
         "url": "https://addons.mozilla.org/en-US/firefox/addon/tenno-tracker-gid-fetcher/",
         "rating": "Not yet rated (0 reviews, ~174 users)",
-        "snippet": "Official companion extension that 'safely retrieves your Warframe GID cookie' to enable auto-sync; MIT-licensed, optional access scoped to warframe.com, states no sensitive data is stored or transmitted."
+        "snippet": "Extensión complementaria oficial que 'recupera de forma segura tu cookie GID de Warframe' para activar la sincronización automática; con licencia MIT, acceso opcional limitado a warframe.com, declara que no se almacenan ni transmiten datos sensibles."
       },
       {
         "source": "Patreon — Tenno Tracker",
         "url": "https://www.patreon.com/tennotracker",
         "rating": null,
-        "snippet": "Independent support page for the tool with about 230 members; used for funding and posting update notes (e.g., a v1.2.0 minor-update post)."
+        "snippet": "Página de apoyo independiente de la herramienta con unos 230 miembros; se usa para la financiación y para publicar notas de actualización (p. ej., una publicación sobre la actualización menor v1.2.0)."
       }
     ],
     "reddit": [
@@ -1909,7 +1909,7 @@
     "sentimentSummary": "Las señales de opinión externas son escasas y no he podido verificar directamente los debates en Reddit o YouTube (Reddit es inaccesible para mis herramientas). Lo que encontré es generalmente positivo: los fragmentos de agregadores/tiendas lo describen como pulido y fácil de navegar, y cuenta con la credibilidad comunitaria de WFCD como una herramienta mantenida oficialmente por la comunidad. Las valoraciones reportadas en las tiendas varían según la fuente y las páginas de agregadores de descargas no son fiables, por lo que se deben tratar las cifras específicas con precaución. Un inconveniente señalado habitualmente es que el soporte al usuario solo se ofrece a través del Discord del desarrollador.",
     "safety": {
       "rating": "safe",
-      "notes": "Read-only companion app that consumes the public WarframeStat.us worldstate API; it does not read game memory, does not overlay the game, and does not require Warframe account credentials or login. Open source under the MIT license (WFCD/navis), so the code is auditable. No RMT or account-risk concerns. Not affiliated with or endorsed by Digital Extremes, but sits well within DE's tolerance for out-of-game information tools."
+      "notes": "App complementaria de solo lectura que consume la API pública de worldstate de WarframeStat.us; no lee la memoria del juego, no superpone nada sobre el juego y no requiere credenciales ni inicio de sesión de la cuenta de Warframe. Es de código abierto bajo licencia MIT (WFCD/navis), por lo que el código se puede auditar. No hay preocupaciones por RMT ni riesgos para la cuenta. No está afiliada a Digital Extremes ni respaldada por DE, pero entra holgadamente en la tolerancia de DE hacia las herramientas de información externas al juego."
     },
     "tier": "recommended",
     "tierReason": "Un complemento móvil de código abierto y mantenido desde hace mucho tiempo por una organización comunitaria de renombre (WFCD), que cubre los datos esenciales que los jugadores consultan a diario. Es una excelente opción para usuarios móviles, aunque no es universalmente esencial ya que gran parte de los mismos datos están disponibles a través de superposiciones de escritorio y sitios web.",
@@ -1935,19 +1935,19 @@
         "source": "GitHub (WFCD/navis, official repo)",
         "url": "https://github.com/WFCD/navis",
         "rating": "41 stars / 8 forks",
-        "snippet": "Official open-source repo: 'Cephalon Navis is an app inspired by Warframe Hub.' MIT-licensed, ~3,257 commits, latest release v2.37.16 (June 2026); actively maintained."
+        "snippet": "Repositorio oficial de código abierto: \"Cephalon Navis es una app inspirada en Warframe Hub.\" Licencia MIT, ~3,257 commits, última versión v2.37.16 (junio de 2026); con mantenimiento activo."
       },
       {
         "source": "Softonic (download mirror)",
         "url": "https://cephalon-navis-warframe-hub.en.softonic.com/android",
         "rating": "4.9/5 (mirror-reported, unverified)",
-        "snippet": "Listed as a 'Trusted Program'; described as polished with an intuitive, easy-to-navigate interface. Aggregator rating; treat as unverified."
+        "snippet": "Figura como \"Trusted Program\"; se describe como pulida, con una interfaz intuitiva y fácil de navegar. Calificación de un agregador; tómala como no verificada."
       },
       {
         "source": "Apple App Store",
         "url": "https://apps.apple.com/us/app/cephalon-navis/id1516388397",
         "rating": null,
-        "snippet": "iOS listing exists for Cephalon Navis - Warframe Hub; rating/review count could not be verified (page did not return data at fetch time)."
+        "snippet": "Existe una ficha de iOS para Cephalon Navis - Warframe Hub; no se pudo verificar la calificación ni la cantidad de reseñas (la página no devolvió datos al momento de la consulta)."
       }
     ],
     "trustpilot": null,
@@ -2007,7 +2007,7 @@
     "sentimentSummary": "El debate directo en la comunidad es escaso pero positivo donde existe. Genesis es un proyecto de WFCD de larga trayectoria y confianza (el mismo equipo detrás de la ampliamente utilizada API de warframestat.us), implementado en aproximadamente 26,000 servidores, lo que indica una amplia adopción real. Su perfil en top.gg muestra un promedio de 4.25/5 de un pequeño número de reseñas, donde los usuarios lo califican como \"realmente bueno\" al tiempo que desean opciones de permisos más granulares y de actualización automática. No surgieron críticas significativas ni quejas de seguridad.",
     "safety": {
       "rating": "safe",
-      "notes": "Web/Discord-based bot that reads public Warframe worldstate and market data; it does not read game memory, use overlays, or require Warframe/DE account credentials, so it does not conflict with DE's stance on third-party tools. Open-source under Apache 2.0 by the reputable WFCD group. Standard Discord bot permission caution applies (grant only needed server permissions), but no RMT or account-risk concerns."
+      "notes": "Bot web/de Discord que lee datos públicos del worldstate y del mercado de Warframe; no lee la memoria del juego, no usa superposiciones ni requiere credenciales de la cuenta de Warframe/DE, así que no entra en conflicto con la postura de DE sobre las herramientas de terceros. Es de código abierto bajo Apache 2.0, del reconocido grupo WFCD. Se aplica la precaución habitual con los permisos de los bots de Discord (otorga solo los permisos necesarios del servidor), pero no hay preocupaciones por RMT ni riesgos para la cuenta."
     },
     "tier": "recommended",
     "tierReason": "Ampliamente adoptado (~26k servidores), mantenido por el confiable equipo de WFCD, desarrollado activamente (v3.1.1 lanzado en julio de 2026) y gratuito/de código abierto. Es el bot de Discord de Warframe de facto, aunque atiende a la necesidad específica de las comunidades de Discord en lugar de a cada jugador individual, por lo que es 'recomendado' en lugar de 'esencial'.",
@@ -2042,25 +2042,25 @@
         "source": "top.gg (Discord bot list)",
         "url": "https://top.gg/bot/123591822579597315",
         "rating": "4.25/5 (4 reviews)",
-        "snippet": "Listed on ~25,960 servers. Reviewer onyxtube gave 5 stars, calling it 'really good' but wished for options letting all members view commands and automated channel updates for Baro inventory."
+        "snippet": "Figura en ~25,960 servidores. El usuario onyxtube, en su reseña, le dio 5 estrellas y lo calificó de \"really good\", aunque deseaba opciones para que todos los miembros pudieran ver los comandos y actualizaciones automáticas en un canal del inventario de Baro."
       },
       {
         "source": "GitHub (WFCD/genesis)",
         "url": "https://github.com/WFCD/genesis",
         "rating": "103 stars / 41 forks",
-        "snippet": "Open-source TypeScript monorepo (bot/worker/web), Node.js 24, Discord.js, MariaDB, Apache 2.0 license; 137 releases, latest v3.1.1 (July 2026) — actively maintained."
+        "snippet": "Monorepo de TypeScript de código abierto (bot/worker/web), Node.js 24, Discord.js, MariaDB, licencia Apache 2.0; 137 versiones publicadas, la última v3.1.1 (julio de 2026) — con mantenimiento activo."
       },
       {
         "source": "Warframe Forums (Fan Zone)",
         "url": "https://forums.warframe.com/topic/746231-the-genesis-project-is-creating-an-amazing-bot-for-warframe-on-discord/",
         "rating": null,
-        "snippet": "Community thread introducing 'The Genesis Project' bot for Warframe on Discord."
+        "snippet": "Hilo de la comunidad que presenta el bot \"The Genesis Project\" para Warframe en Discord."
       },
       {
         "source": "discord.bots.gg",
         "url": "https://discord.bots.gg/bots/123591822579597315",
         "rating": null,
-        "snippet": "Alternate bot-list entry for Genesis with the same bot ID (123591822579597315)."
+        "snippet": "Entrada alternativa de Genesis en una lista de bots, con el mismo ID de bot (123591822579597315)."
       }
     ],
     "trustpilot": null,
@@ -2119,7 +2119,7 @@
     "sentimentSummary": "No se pudo encontrar ningún debate externo en la comunidad sobre RivenRadar: no aparecieron hilos de Reddit, reseñas de YouTube, páginas de Trustpilot, listados de Product Hunt ni repositorios públicos de GitHub en las búsquedas, y todos los resultados redirigían al propio sitio de la herramienta. Esto sugiere que se trata de una herramienta nueva o de muy bajo perfil, por lo que aún no hay una opinión independiente (positiva o negativa) que reportar. Su metodología de valoración declarada es transparente y razonable, pero la adopción y la precisión siguen sin estar verificadas por terceros.",
     "safety": {
       "rating": "safe",
-      "notes": "Read-only web app that works in the browser with no game account, login, or credentials required and no client/overlay that reads game memory, so it poses no account or ToS risk. It relies on public warframe.market data. Note only that it is an independent fan project (not affiliated with warframe.market or DE) and charges a one-time $14.99 for its optional Premium tier."
+      "notes": "App web de solo lectura que funciona en el navegador, sin necesidad de cuenta del juego, inicio de sesión ni credenciales, y sin ningún cliente u overlay que lea la memoria del juego, por lo que no supone ningún riesgo para la cuenta ni respecto a los Términos de Servicio. Se basa en datos públicos de warframe.market. Solo cabe señalar que es un proyecto independiente de fans (no afiliado a warframe.market ni a DE) y que cobra un pago único de $14.99 por su nivel Premium opcional."
     },
     "tier": "niche",
     "tierReason": "Funcionalmente sólido y seguro, pero no se encontraron pruebas de adopción por parte de la comunidad ni reseñas de terceros, y compite en un espacio con herramientas gratuitas de fijación de precios de riven ya establecidas. Clasificado como de nicho a la espera de señales de uso real en lugar de recomendado.",
@@ -2167,7 +2167,7 @@
     "sentimentSummary": "La discusión directa en la comunidad es escasa: hay un hilo oficial de anuncio/soporte en los Warframe Forums y se cita en una guía de la comunidad de Steam y en discusiones de foros sobre \"buenos planificadores de reliquias\" como uno de los pocos planificadores de reliquias que se mantienen actualizados con los datos de hallazgos de DE. No se encontraron hilos de Reddit, reseñas de YouTube ni calificaciones en tiendas o Trustpilot. Las referencias disponibles son de neutrales a positivas, presentándolo como una utilidad de planificación confiable y actualizada, con la advertencia principal de que muchos planificadores de reliquias de la competencia más antiguos han quedado obsoletos.",
     "safety": {
       "rating": "safe",
-      "notes": "Web-based, read-only planning tool. It does not read game memory, overlay the client, or require Warframe/DE account credentials — it only uses publicly published drop-table data, so it falls outside DE's overlay/memory-reading concerns and carries no account or RMT risk. Optional saved wishlists use generated keys rather than logins."
+      "notes": "Herramienta de planificación web de solo lectura. No lee la memoria del juego, no se superpone al cliente ni requiere credenciales de la cuenta de Warframe/DE; solo usa datos de tablas de drops publicados abiertamente, así que queda fuera de las preocupaciones de DE sobre superposiciones y lectura de memoria, y no conlleva riesgo para la cuenta ni de RMT. Las listas de deseos guardadas, que son opcionales, usan claves generadas en lugar de inicios de sesión."
     },
     "tier": "situational",
     "tierReason": "Un planificador de reliquias capaz y actualizado recomendado en guías como uno de los pocos que aún se mantienen, pero cubre una necesidad específica (planificación de farmeo de Prime) y tiene una presencia en la comunidad pequeña y discreta en lugar de una adopción masiva e indispensable.",
@@ -2179,19 +2179,19 @@
         "source": "Warframe Official Forums (Fan Zone thread)",
         "url": "https://forums.warframe.com/topic/838003-warframe-reliquary-wishlist-and-relic-planner/",
         "rating": null,
-        "snippet": "Official fan-zone thread titled 'Warframe Reliquary wishlist and relic planner' where the tool is presented/supported by its creator (thread returned HTTP 403 to automated fetch but is indexed and publicly listed)."
+        "snippet": "Hilo en la zona oficial de fans titulado \"Warframe Reliquary wishlist and relic planner\", donde el creador presenta y da soporte a la herramienta (el hilo devolvió HTTP 403 a la consulta automatizada, pero está indexado y figura públicamente)."
       },
       {
         "source": "Steam Community Guide 'Useful Website'",
         "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3014048283",
         "rating": null,
-        "snippet": "Lists Reliquary under 'Relic Drop Farm and Planner' as one of two currently up-to-date Warframe relic planners: 'Start by wishlisting some relic to start planning... Data are based on DE official drop data.'"
+        "snippet": "Incluye Reliquary en \"Relic Drop Farm and Planner\" como uno de los dos planificadores de reliquias de Warframe actualmente al día: \"Start by wishlisting some relic to start planning... Data are based on DE official drop data.\""
       },
       {
         "source": "Warframe Forums 'Good relic planners / resources?' thread",
         "url": "https://forums.warframe.com/topic/1315992-good-relic-planners-resources/",
         "rating": null,
-        "snippet": "Community discussion of relic-planning resources in which xuerian.net is referenced as a still-current option while some older planners (e.g. Tenno Zone) are noted as outdated."
+        "snippet": "Debate de la comunidad sobre recursos para planificar reliquias en el que se menciona xuerian.net como una opción todavía vigente, mientras que algunos planificadores más antiguos (p. ej., Tenno Zone) se señalan como desactualizados."
       }
     ],
     "pros": [
@@ -2266,7 +2266,7 @@
     "sentimentSummary": "La evidencia externa de la comunidad es muy escasa: la herramienta parece nueva y de nicho, promocionada principalmente a través de los hilos de anuncios del propio creador en los Warframe Forums. No se encontraron discusiones en Reddit, reseñas dedicadas en YouTube ni páginas de Trustpilot. El creador señala abiertamente que el OCR ligero no siempre es preciso y que los resultados deben verificarse dos veces, y que la herramienta está disponible únicamente en inglés tanto para la interfaz como para el escaneo.",
     "safety": {
       "rating": "safe",
-      "notes": "Read-only web tool: it processes an uploaded screenshot and reads public warframe.market prices. It does not read game memory, inject overlays, or require Warframe/DE account credentials, so it does not run afoul of DE's stance on tools that read game memory. Optional sign-in is for saving a stash only. Not affiliated with Digital Extremes. No RMT involvement. Main caveat is accuracy, not safety: the creator warns OCR can misidentify items, so verify before acting."
+      "notes": "Herramienta web de solo lectura: procesa una captura de pantalla subida por el usuario y lee los precios públicos de warframe.market. No lee la memoria del juego, no inyecta superposiciones ni requiere credenciales de la cuenta de Warframe/DE, así que no contraviene la postura de DE sobre las herramientas que leen la memoria del juego. El inicio de sesión es opcional y solo sirve para guardar un stash. No está afiliada a Digital Extremes. No hay RMT de por medio. La principal salvedad es de precisión, no de seguridad: el creador advierte que el OCR puede identificar mal los objetos, así que verifica antes de actuar."
     },
     "tier": "niche",
     "tierReason": "Concepto genuinamente útil (valoración de captura de pantalla a Platinum más seguimiento de reserva), pero es una herramienta nueva con poca adopción visible o comentarios independientes de la comunidad, disponible solo en inglés y dependiente de un OCR imperfecto. Esto la sitúa como una opción de nicho en lugar de un elemento básico ampliamente adoptado.",
@@ -2293,19 +2293,19 @@
         "source": "Warframe Forums (creator announcement, General Discussion)",
         "url": "https://forums.warframe.com/topic/1496016-i-made-a-new-warframe-tool/",
         "rating": null,
-        "snippet": "Creator's announcement thread for the Warframe Appraiser inventory tool in the official Warframe Forums."
+        "snippet": "Hilo de anuncio del creador de la herramienta de inventario Warframe Appraiser en los Warframe Forums oficiales."
       },
       {
         "source": "Warframe Forums (creator announcement, Fan Zone)",
         "url": "https://forums.warframe.com/topic/1495918-i-made-a-warframe-trading-tool/",
         "rating": null,
-        "snippet": "Earlier creator announcement thread introducing the Warframe trading/appraisal tool."
+        "snippet": "Hilo de anuncio anterior del creador que presenta la herramienta de comercio y tasación de Warframe."
       },
       {
         "source": "Streamable (demo clip)",
         "url": "https://streamable.com/uqwfj8",
         "rating": null,
-        "snippet": "Short demo clip showing the Warframe Appraiser in use."
+        "snippet": "Breve clip de demostración que muestra Warframe Appraiser en uso."
       }
     ],
     "reddit": [
@@ -2364,7 +2364,7 @@
     "sentimentSummary": "La discusión directa de la comunidad sobre esta herramienta específica es escasa en las fuentes a las que pude acceder, por lo que el sentimiento es difícil de evaluar a partir de comentarios externos. Morrow Shore es un nombre reconocido para las guías de Warframe, y el conjunto de características descritas de la herramienta (privacidad de OCR local, codificación por colores del meta, estimación de plat) está bien alineado con lo que piden los comerciantes de Riven. La principal advertencia proviene del propio desarrollador: el OCR ligero del navegador no siempre es preciso, por lo que las estadísticas y los nombres de armas detectados deben verificarse antes de actuar en función de los resultados.",
     "safety": {
       "rating": "safe",
-      "notes": "Web-based, read-only tool. It does not read game memory, does not run as an overlay, and requires no Warframe/third-party login. OCR is described as running locally in the browser, so uploaded Riven images are not handled server-side. No RMT or account-credential exposure. No DE ToS concern."
+      "notes": "Herramienta web de solo lectura. No lee la memoria del juego, no funciona como superposición y no requiere inicio de sesión de Warframe ni de terceros. Según se describe, el OCR se ejecuta localmente en el navegador, por lo que las imágenes de Riven que se suben no se procesan en el servidor. No hay exposición a RMT ni de credenciales de la cuenta. No hay preocupaciones respecto a los Términos de Servicio de DE."
     },
     "tier": "situational",
     "tierReason": "Genuinamente útil para la tarea específica de valorar/calificar un Riven desvelado a partir de una captura de pantalla, pero sirve a un público reducido (comerciantes de Riven) y compite con calculadoras establecidas (Semlar rivencalc, browse.wf). La evidencia externa de una adopción amplia es limitada, y la imprecisión del OCR reconocida por el desarrollador significa que es una ayuda de conveniencia en lugar de un valorador autoritativo.",
@@ -2406,7 +2406,7 @@
     "sentimentSummary": "La evidencia de discusión directa en la comunidad es escasa (no aparecieron hilos de Reddit ni reseñas de YouTube en las búsquedas), pero las métricas de adopción son sólidas, con alrededor de 16,200 servidores de Discord que usan el bot según Discord Bot List. Su perfil en top.gg muestra una calificación de 5/5, aunque de solo 3 reseñas, por lo que la calificación de estrellas no es estadísticamente significativa. En general, se percibe como un bot de utilidad de Warframe genuinamente útil y mantenido activamente, en lugar de uno sobrevalorado.",
     "safety": {
       "rating": "safe",
-      "notes": "Read-only Discord bot that pulls from public Warframe/Warframe Market data via Discord slash commands. It does not read game memory, overlay the client, or require Warframe account credentials, so it carries no DE ToS or account-ban risk. Adding it only grants standard Discord bot permissions in a server."
+      "notes": "Bot de Discord de solo lectura que obtiene datos públicos de Warframe/Warframe Market mediante comandos de barra de Discord. No lee la memoria del juego, no se superpone al cliente ni requiere credenciales de la cuenta de Warframe, así que no conlleva riesgo respecto a los Términos de Servicio de DE ni de baneo de la cuenta. Añadirlo solo otorga los permisos estándar de un bot de Discord en un servidor."
     },
     "tier": "recommended",
     "tierReason": "La amplia adopción real (~16,200 servidores de Discord) y un conjunto de funciones completo y bien mantenido de riven/precios/estado del mundo lo convierten en una excelente opción para los servidores de Discord de Warframe; no es 'esencial' ya que está limitado a Discord y se superpone con herramientas web independientes, y la evidencia directa de opinión (Reddit/YouTube) fue escasa.",
@@ -2418,19 +2418,19 @@
         "source": "top.gg listing",
         "url": "https://top.gg/bot/522879744786563075",
         "rating": "5/5 (3 reviews)",
-        "snippet": "Rated 5 out of 5 stars from 3 reviews. One reviewer: \"best bot, not bias\". Described as \"an expansive Warframe bot. From world state alerts, riven grading, to price checking drops, Altair can do it all.\""
+        "snippet": "Calificado con 5 de 5 estrellas en 3 reseñas. Un usuario comentó: \"best bot, not bias\". Se describe como \"an expansive Warframe bot. From world state alerts, riven grading, to price checking drops, Altair can do it all.\""
       },
       {
         "source": "Discord Bot List (discordbotlist.com)",
         "url": "https://discordbotlist.com/bots/altair",
         "rating": null,
-        "snippet": "Listed at approximately 16,200 servers. Tags: Games, Fun, Multipurpose, Multiple Languages. Described as a Warframe bot for world-state alerts, riven grading, and price checking."
+        "snippet": "Figura en aproximadamente 16,200 servidores. Etiquetas: Games, Fun, Multipurpose, Multiple Languages. Se describe como un bot de Warframe para alertas del worldstate, evaluación de Riven y consulta de precios."
       },
       {
         "source": "GitHub (empdarkness/altair)",
         "url": "https://github.com/empdarkness/altair",
         "rating": null,
-        "snippet": "Command-list/reference repo (not the bot source): 7 stars, 3 forks. README notes it is now defunct and points to docs.empx.cc for current documentation."
+        "snippet": "Repositorio de lista de comandos y referencia (no es el código fuente del bot): 7 estrellas, 3 forks. El README indica que ya no está en uso y remite a docs.empx.cc para la documentación actual."
       }
     ],
     "pros": [
@@ -2495,7 +2495,7 @@
     "sentimentSummary": "La discusión de la comunidad externa sobre Samodeus es muy escasa. Su perfil en top.gg muestra una calificación perfecta de 5 estrellas, pero de una sola reseña de \"Great bot!\" y cero votos registrados, por lo que la calificación tiene poco peso. Su presencia en ~7,500 servidores sugiere una adopción real, aunque silenciosa, dentro de las comunidades de Discord de Warframe, pero no se encontraron hilos sustanciales en Reddit, reseñas en YouTube ni reseñas escritas para evaluar una opinión más amplia.",
     "safety": {
       "rating": "safe",
-      "notes": "Read-only Discord bot: it processes screenshots users voluntarily upload and returns text analysis. It does not read game memory, does not overlay the game client, and requires no Warframe account credentials or login, so it raises none of DE's concerns about memory-reading overlays or account-risk tools. Standard Discord bot permissions apply."
+      "notes": "Bot de Discord de solo lectura: procesa las capturas de pantalla que los usuarios suben voluntariamente y devuelve un análisis en texto. No lee la memoria del juego, no se superpone al cliente del juego y no requiere credenciales ni inicio de sesión de la cuenta de Warframe, así que no plantea ninguna de las preocupaciones de DE sobre superposiciones que leen la memoria o herramientas que ponen en riesgo la cuenta. Se aplican los permisos estándar de los bots de Discord."
     },
     "tier": "situational",
     "tierReason": "Resuelve una necesidad específica (evaluación de riven y DPS dentro de Discord) y tiene una base de instalación no trivial de ~7,500 servidores, pero la evidencia externa de uso activo o respaldo de la comunidad es mínima, lo que lo mantiene por debajo de 'recomendado'.",
@@ -2507,19 +2507,19 @@
         "source": "top.gg listing (rating and review)",
         "url": "https://top.gg/bot/333058936859000832",
         "rating": "5/5 (1 review, 0 votes)",
-        "snippet": "Single user review reads 'Great bot!' with a 5-star rating; listing reports roughly 7,549 servers. Low review/vote volume means the rating is not statistically meaningful."
+        "snippet": "La única reseña de usuario dice \"Great bot!\" con una calificación de 5 estrellas; la ficha reporta alrededor de 7,549 servidores. El bajo volumen de reseñas y votos hace que la calificación no sea estadísticamente significativa."
       },
       {
         "source": "discord.bots.gg listing",
         "url": "https://discord.bots.gg/bots/333058936859000832",
         "rating": null,
-        "snippet": "Describes it as 'a Warframe companion app mainly for analyzing riven mods from provided screenshots,' owned by Theroxenes, built with discord.py, customizable '$' prefix."
+        "snippet": "Lo describe como \"a Warframe companion app mainly for analyzing riven mods from provided screenshots\", propiedad de Theroxenes, creado con discord.py y con prefijo '$' personalizable."
       },
       {
         "source": "alternative.me bot commands page",
         "url": "https://alternative.me/discord/bots/samodeus-theroxbot/commands",
         "rating": null,
-        "snippet": "Lists command set (auction, dispo, dps, endo, g, randomriven, scale, translate, feeds, utility) and references a support server at discord.gg/9xyAMRq."
+        "snippet": "Enumera el conjunto de comandos (auction, dispo, dps, endo, g, randomriven, scale, translate, feeds, utility) y remite a un servidor de soporte en discord.gg/9xyAMRq."
       },
       {
         "source": "Digital Extremes — Hotfix 44.1.3",
@@ -2597,7 +2597,7 @@
     "sentimentSummary": "No se pudo verificar ninguna discusión sustancial de la comunidad externa (hilos de Reddit, reseñas de YouTube, Trustpilot, Product Hunt) sobre frame-hub.com específicamente durante la investigación, por lo que el sentimiento no se puede caracterizar de manera confiable. La herramienta se presenta como un proyecto capaz y activamente mantenido por un desarrollador independiente con una comunidad de Discord. Ten en cuenta que muchos resultados de búsqueda para \"Frame Hub\"/\"FrameHub\" se refieren a herramientas no relacionadas (una lista de verificación de maestría en framehub.paroxity.net, warframe-hub de WFCD y el reclutamiento de warframehub.com), lo que dificulta aislar los comentarios genuinos.",
     "safety": {
       "rating": "safe",
-      "notes": "Web-based, read-only build planner — it does not overlay the game, read game memory, or require Warframe/DE account credentials. Its optional 'player sync' pulls public Arsenal/profile data (the same public Warframe profile data other fan tools use) rather than logging into your account. Standard practice for this class of tool and within DE's fan-content norms."
+      "notes": "Planificador de builds web de solo lectura: no se superpone al juego, no lee la memoria del juego ni requiere credenciales de la cuenta de Warframe/DE. Su función opcional \"player sync\" obtiene datos públicos del Arsenal/perfil (los mismos datos públicos de perfil de Warframe que usan otras herramientas de fans) en lugar de iniciar sesión en tu cuenta. Es una práctica estándar en este tipo de herramientas y está dentro de las normas de DE sobre contenido de fans."
     },
     "tier": "situational",
     "tierReason": "Es un planificador de builds genuinamente completo (posiblemente de mayor alcance que muchos competidores, ya que cubre Railjack, Necramech y rivens), pero la adopción externa y la huella de la comunidad no se pudieron verificar y parecen pequeñas en comparación con herramientas establecidas como Overframe. Útil como alternativa o por sus creadores de builds especializados, por lo que es situacional en lugar de recomendado/esencial.",
@@ -2672,7 +2672,7 @@
     "trustpilot": null,
     "safety": {
       "rating": "safe",
-      "notes": "Read-only web tool hosted on semlar.com. It does not read game memory, does not overlay the client, and requires no Warframe login or credentials, so it carries no account or ToS risk. Not associated with RMT."
+      "notes": "Herramienta web de solo lectura alojada en semlar.com. No lee la memoria del juego, no se superpone al cliente y no requiere inicio de sesión ni credenciales de Warframe, así que no conlleva riesgo para la cuenta ni respecto a los Términos de Servicio. No está vinculada al RMT."
     },
     "tier": "niche",
     "tierReason": "Semlar.com es ampliamente confiable, pero el Comparator específicamente es una subherramienta pequeña y de un solo propósito con discusión independiente limitada, que sirve a una audiencia estrecha de rollers/comerciantes de rivens activos en lugar de a la base general de jugadores.",
@@ -2733,7 +2733,7 @@
     "sentimentSummary": "Hay muy poca discusión pública en la comunidad sobre esta extensión. El único comentario cuantificado es su calificación en la Chrome Web Store de 3.9/5 basada en 11 valoraciones; la lista de Firefox no tiene reseñas, y no se pudieron verificar hilos de Reddit, videos de YouTube ni publicaciones en foros sobre ella. La adopción es pequeña (aproximadamente 882 usuarios de Chrome más 29 usuarios de Firefox, y 7 estrellas en GitHub), y la puntuación de la tienda de 3.9 con tendencia mixta sugiere que funciona pero no ha logrado un consenso sólido.",
     "safety": {
       "rating": "safe",
-      "notes": "Read-only web tool: it only reads warframe.market's public API and injects UI into the site's pages in the browser. It does not read game memory, is not an in-game overlay, and requires no Warframe or warframe.market login credentials. Minimal permissions (storage, notifications, alarms), watchlists stored locally, and no personal-data collection per the listings. No RMT involvement. This is the kind of read-only external tool DE generally tolerates."
+      "notes": "Herramienta web de solo lectura: solo lee la API pública de warframe.market e inyecta elementos de interfaz en las páginas del sitio en el navegador. No lee la memoria del juego, no es una superposición dentro del juego y no requiere credenciales de inicio de sesión de Warframe ni de warframe.market. Permisos mínimos (almacenamiento, notificaciones, alarmas), listas de seguimiento guardadas localmente y sin recopilación de datos personales, según las fichas. No hay RMT de por medio. Es el tipo de herramienta externa de solo lectura que DE suele tolerar."
     },
     "tier": "niche",
     "tierReason": "Rica en funciones y funcional con un diseño limpio de solo lectura, pero la adopción es pequeña (~882 usuarios de Chrome + ~29 usuarios de Firefox, 7 estrellas en GitHub) y los comentarios de la comunidad son escasos con una calificación media en la tienda de 3.9/5, por lo que sirve a una audiencia pequeña en lugar de ser ampliamente confiable.",
@@ -2759,19 +2759,19 @@
         "source": "Chrome Web Store",
         "url": "https://chromewebstore.google.com/detail/wfm-price-history/aejobloolfcoipjfbhflgnamhlnmhnlb",
         "rating": "3.9/5 (11 ratings, 882 users)",
-        "snippet": "Official Chrome listing by FireZenk/OptimusRex; v1.7.0, updated July 6 2026. Embeds price charts, forecasts, liquidity scores and trade alerts into warframe.market."
+        "snippet": "Ficha oficial en Chrome de FireZenk/OptimusRex; v1.7.0, actualizada el 6 de julio de 2026. Integra en warframe.market gráficos de precios, pronósticos, puntuaciones de liquidez y alertas de comercio."
       },
       {
         "source": "Firefox Add-ons (Mozilla)",
         "url": "https://addons.mozilla.org/en-US/firefox/addon/wfm-price-history/",
         "rating": "No rating (0 reviews, ~29 users)",
-        "snippet": "Firefox port of the same extension by OptimusRex, v1.7.0, MIT-licensed. No user reviews yet."
+        "snippet": "Versión para Firefox de la misma extensión, de OptimusRex, v1.7.0, con licencia MIT. Todavía sin reseñas de usuarios."
       },
       {
         "source": "GitHub (FireZenk/WFMTacker)",
         "url": "https://github.com/FireZenk/WFMTacker",
         "rating": "7 stars",
-        "snippet": "MIT-licensed open-source repo, Manifest V3, latest release v1.7.0 (June 30 2026). 6 open issues, all feature enhancements (portfolio tracker, trade log, item comparison, extended time ranges) targeting v2.0.0 - no visible bug reports."
+        "snippet": "Repositorio de código abierto con licencia MIT, Manifest V3, última versión v1.7.0 (30 de junio de 2026). 6 issues abiertos, todos de mejoras de funciones (seguimiento de portafolio, registro de intercambios, comparación de objetos, rangos de tiempo ampliados) previstas para v2.0.0; no se ven reportes de errores."
       }
     ]
   },
@@ -2793,7 +2793,7 @@
     "sentimentSummary": "No se pudieron recopilar fuentes externas directas de opinión (Reddit/YouTube/Trustpilot) en esta sesión porque el presupuesto de búsqueda web se agotó antes del descubrimiento, por lo que no se informan citas de la comunidad aquí. Lo que es verificable es que este endpoint es el estándar de facto de origen para el ecosistema de desarrolladores de Warframe: el warframe-worldstate-parser de WFCD documenta abiertamente la obtención de datos desde él, y warframestat.us está construido a partir de su análisis. Su reputación práctica entre los desarrolladores es de confiable y canónico, siendo la principal fricción que el formato sin procesar es denso y no está documentado oficialmente, que es exactamente la razón por la que existen los analizadores de la comunidad.",
     "safety": {
       "rating": "safe",
-      "notes": "Read-only, unauthenticated public JSON endpoint served by Digital Extremes over HTTPS. It reads no game memory, requires no login or credentials, and is not an overlay, so it raises none of DE's overlay/memory-reading or account-security concerns. It is DE's own first-party data. Only practical caveats are polite rate-limiting/caching (the feed updates frequently) and that the raw schema is unofficial and can change without notice."
+      "notes": "Endpoint JSON público, de solo lectura y sin autenticación, que Digital Extremes sirve por HTTPS. No lee la memoria del juego, no requiere inicio de sesión ni credenciales y no es una superposición, así que no plantea ninguna de las preocupaciones de DE sobre superposiciones, lectura de memoria o seguridad de la cuenta. Son datos propios de DE, de primera mano. Las únicas salvedades prácticas son moderar la frecuencia de las solicitudes y usar caché (el feed se actualiza con frecuencia), y que el esquema sin procesar no es oficial y puede cambiar sin previo aviso."
     },
     "tier": "recommended",
     "tierReason": "Como la fuente original autoritativa de primera mano que impulsa esencialmente todo el ecosistema de herramientas de terceros de Warframe (warframestat.us, analizadores de worldstate, aplicaciones de alertas/temporizadores), los desarrolladores dependen en gran medida de ella. No es de nivel 'esencial' como producto independiente porque es un endpoint de desarrollo sin procesar, no una herramienta terminada para los jugadores, y la mayoría de la gente lo consume indirectamente a través de analizadores.",
@@ -2818,7 +2818,7 @@
         "source": "GitHub - WFCD/warframe-worldstate-parser",
         "url": "https://github.com/WFCD/warframe-worldstate-parser",
         "rating": "64 stars / 22 forks",
-        "snippet": "Community (Warframe Community Developers) open-source parser that fetches https://api.warframe.com/cdn/worldState.php and converts the raw response into usable JavaScript objects; used in production by warframestat.us APIs across PC/PS/Xbox/Switch."
+        "snippet": "Parser de código abierto de la comunidad (Warframe Community Developers) que obtiene https://api.warframe.com/cdn/worldState.php y convierte la respuesta sin procesar en objetos de JavaScript utilizables; lo usan en producción las API de warframestat.us en PC/PS/Xbox/Switch."
       }
     ],
     "trustpilot": null
@@ -2840,7 +2840,7 @@
     "sentimentSummary": "No se pudo localizar ninguna discusión de la comunidad externa (Reddit, YouTube, Trustpilot, Product Hunt) dentro de esta sesión de investigación, por lo que la opinión no se puede caracterizar honestamente a partir de los comentarios de los usuarios. La única señal medible es la adopción en GitHub, que es modesta: 37 estrellas, 2 bifurcaciones y 4 problemas abiertos, sin commits desde diciembre de 2022, lo que indica una pequeña audiencia de nicho y un proyecto efectivamente inactivo.",
     "safety": {
       "rating": "caution",
-      "notes": "This is a third-party in-game overlay. It reads the screen via OCR (Tesseract) rather than reading or injecting into game memory, which is the less risky category and closer to what DE has generally tolerated for community trading tools (similar in approach to widely used tools like WFInfo). It does not require warframe.market login or account credentials and only queries the public market API. Standard caution applies to any overlay running over the game, and users should confirm current Warframe ToS compliance. Not RMT. Requires manual install of Python 3.8.2+ and Tesseract OCR from source (GPL-3.0), so users should review the code themselves."
+      "notes": "Se trata de una superposición de terceros dentro del juego. Lee la pantalla mediante OCR (Tesseract) en lugar de leer la memoria del juego o inyectar código en ella, lo cual es la categoría menos riesgosa y la más cercana a lo que DE suele tolerar en las herramientas de comercio de la comunidad (con un enfoque similar al de herramientas muy usadas como WFInfo). No requiere inicio de sesión en warframe.market ni credenciales de cuenta, y solo consulta la API pública del mercado. Se aplica la precaución habitual con cualquier superposición que funcione sobre el juego, y los usuarios deben confirmar que cumple los Términos de Servicio actuales de Warframe. No es RMT. Requiere instalar manualmente Python 3.8.2+ y Tesseract OCR desde el código fuente (GPL-3.0), así que los usuarios deberían revisar el código por su cuenta."
     },
     "tier": "niche",
     "tierReason": "Pequeño proyecto personal en funcionamiento (37 estrellas en GitHub, 2 bifurcaciones) sin actualizaciones desde diciembre de 2022 y sin reseñas ni cobertura de la comunidad detectables. Su nicho de superposición OCR está dominado por herramientas más populares, por lo que atrae a una pequeña audiencia de comerciantes que prefieren el autoalojamiento.",
@@ -2852,7 +2852,7 @@
         "source": "GitHub repository (stars/forks/issues)",
         "url": "https://github.com/JonathanSourdough/Warframe-Market-Overlay",
         "rating": "37 stars, 2 forks, 4 open issues; last push Dec 8, 2022",
-        "snippet": "Repository description: 'This is an overlay written in Python for the purpose of reading the screen in Warframe, and reporting the values from warframe.market associated with that item.' Created April 8, 2020; GPL-3.0; not archived but no commits since Dec 2022."
+        "snippet": "Descripción del repositorio: \"This is an overlay written in Python for the purpose of reading the screen in Warframe, and reporting the values from warframe.market associated with that item.\" Creado el 8 de abril de 2020; GPL-3.0; no está archivado, pero no tiene commits desde diciembre de 2022."
       }
     ],
     "pros": [
@@ -2889,7 +2889,7 @@
     "sentimentSummary": "No se pudo verificar ninguna discusión de la comunidad externa sobre esta herramienta específica. No se pudieron recuperar fuentes de comentarios de Reddit, YouTube, Trustpilot u otras en esta sesión (presupuesto de búsqueda web agotado y acceso a Reddit/Trustpilot bloqueado), y no se confirmaron hilos, videos ni reseñas. La única información sustancial proviene de las propias páginas del sitio, por lo que la recepción de la comunidad es efectivamente desconocida.",
     "safety": {
       "rating": "safe",
-      "notes": "Web-based, read-only reference site. No account login, no credentials collected, and per its own pages it uses editorial/manual data rather than reading game memory, so it poses no overlay or account-risk concerns under DE's policies. It is a fan-made site not affiliated with Digital Extremes. No RMT involvement observed."
+      "notes": "Sitio de referencia web de solo lectura. No tiene inicio de sesión de cuenta ni recopila credenciales y, según sus propias páginas, usa datos editoriales o cargados manualmente en lugar de leer la memoria del juego, así que no plantea preocupaciones sobre superposiciones ni riesgos para la cuenta según las políticas de DE. Es un sitio hecho por fans, no afiliado a Digital Extremes. No se observa RMT."
     },
     "tier": "niche",
     "tierReason": "Sin evidencia verificable de adopción o discusión en la comunidad (no se confirmó presencia en Reddit, YouTube o reseñas). Duplica datos que ya están bien cubiertos por la Wiki oficial, las tablas de obtención de WFCD y las interfaces de reliquias dentro del juego, por lo que parece servir a una audiencia pequeña en lugar de ser una herramienta de uso generalizado.",
@@ -2943,7 +2943,7 @@
     "sentimentSummary": "No se pudo encontrar ninguna discusión de la comunidad sobre esta herramienta específica. Las búsquedas en Reddit, YouTube y motores de búsqueda web generales no mostraron hilos, videos, reseñas ni publicaciones en foros que hicieran referencia a wfrelictracker.com, y no aparece en Trustpilot ni en tiendas de aplicaciones. Parece ser una herramienta web pequeña y relativamente desconocida, con poca o ninguna huella de adopción medible al momento de la investigación.",
     "safety": {
       "rating": "safe",
-      "notes": "Purely web-based, read-only reference tool. It does not read game memory, run as an overlay, or require Warframe account credentials or third-party login, so it poses no ToS/EULA or account-security risk under DE's guidelines. No RMT involvement. Note: the site lists no author, GitHub, or data-source attribution, so the freshness and provenance of its vault/drop data cannot be independently verified."
+      "notes": "Herramienta de referencia de solo lectura, totalmente web. No lee la memoria del juego, no funciona como superposición ni requiere credenciales de la cuenta de Warframe o inicio de sesión de terceros, así que no supone ningún riesgo respecto a los Términos de Servicio/EULA ni para la seguridad de la cuenta según las directrices de DE. No hay RMT de por medio. Nota: el sitio no indica autor, GitHub ni la fuente de los datos, por lo que no se puede verificar de forma independiente la actualidad ni la procedencia de sus datos de vedado y drops."
     },
     "tier": "niche",
     "tierReason": "Funcionalmente es una referencia de reliquias/vault segura y gratuita, pero no se encontró evidencia de adopción, reseñas o discusiones en la comunidad, y las alternativas establecidas (herramientas basadas en WFCD, Warframe Wiki, wf.market) dominan este espacio. Se clasifica como de nicho en lugar de recomendada debido a la falta de presencia y a la procedencia de datos no verificable.",
@@ -2982,7 +2982,7 @@
     "sentimentSummary": "No se pudo localizar ninguna discusión de la comunidad externa. Las búsquedas no arrojaron hilos de Reddit, videos de YouTube, páginas de Trustpilot, listados de Product Hunt ni repositorios de GitHub que hagan referencia a RE:FRAMED. Toda la información disponible proviene del propio sitio oficial, por lo que el sentimiento de la comunidad es prácticamente desconocido en este momento.",
     "safety": {
       "rating": "safe",
-      "notes": "Purely a web-based build tool — no game overlay, no memory reading, and no Warframe account credentials required (accounts appear to be site-native only). It publishes Terms of Service and a Privacy Policy and clearly discloses it is unofficial and not affiliated with Digital Extremes. No RMT or account-risk elements observed. DE permits third-party companion/reference sites of this kind."
+      "notes": "Herramienta de builds totalmente web: sin superposición en el juego, sin lectura de memoria y sin necesidad de credenciales de la cuenta de Warframe (las cuentas parecen ser solo del propio sitio). Publica Términos de Servicio y una Política de Privacidad, y aclara de forma visible que no es oficial ni está afiliada a Digital Extremes. No se observan elementos de RMT ni de riesgo para la cuenta. DE permite este tipo de sitios complementarios y de referencia de terceros."
     },
     "tier": "niche",
     "tierReason": "Funcional, segura y con un alcance bien definido, pero no se pudo encontrar una adopción medible ni comentarios de la comunidad (sin presencia en Reddit/YouTube/Trustpilot/GitHub), y compite con Overframe, que está mucho más establecido. Clasificado como nicho a la espera de pruebas de un uso más amplio.",
@@ -3033,7 +3033,7 @@
     "sentimentSummary": "No se pudo verificar el sentimiento de la comunidad para Arsenyx. No se pudieron buscar fuentes de comentarios como Reddit, YouTube, Trustpilot y otras (presupuesto de búsqueda web agotado en esta sesión) y ninguna fue confirmada. La herramienta en sí se presenta como un planificador de builds legítimo, completo y mantenido activamente, pero su adopción y recepción en el mundo real son desconocidas a partir de la evidencia recopilada.",
     "safety": {
       "rating": "safe",
-      "notes": "Web-based build planner that operates in the browser; no evidence it reads game memory, runs an in-game overlay, or requires Warframe account credentials, so it does not raise DE overlay/ToS concerns. It is a build-planning/reference site, not an RMT or trading marketplace. Any account/login is presumably its own site account for saving builds, not Warframe credentials."
+      "notes": "Planificador de builds web que funciona en el navegador; no hay indicios de que lea la memoria del juego, ejecute una superposición dentro del juego ni requiera credenciales de la cuenta de Warframe, así que no plantea preocupaciones de DE sobre superposiciones o los Términos de Servicio. Es un sitio de planificación de builds y referencia, no un mercado de RMT ni de comercio. Cualquier cuenta o inicio de sesión es presumiblemente una cuenta propia del sitio para guardar builds, no las credenciales de Warframe."
     },
     "tier": "niche",
     "tierReason": "La herramienta parece bien construida, completa y mantenida activamente, pero no se pudo encontrar evidencia de adopción externa o sentimiento de la comunidad, y compite en un espacio dominado por planificadores establecidos (Overframe, Warframe Builder). Sin un alcance demostrado, se clasifica como nicho en lugar de recomendada.",
@@ -3073,7 +3073,7 @@
     "sentimentSummary": "No se pudo localizar ninguna discusión externa de la comunidad sobre KnightFrame. Es una herramienta muy nueva (sitio establecido en septiembre de 2025) y específica de un clan, sin hilos de Reddit, cobertura en YouTube, listados en tiendas o presencia en sitios de reseñas detectables al momento de la investigación. Toda la información disponible proviene del propio sitio web de la herramienta, por lo que la opinión de la comunidad es prácticamente desconocida.",
     "safety": {
       "rating": "safe",
-      "notes": "Web-based, read-only build planner that runs in the browser and does not read game memory or overlay the client, so it does not conflict with DE's stance on third-party tools. Build creation uses Discord OAuth login rather than Warframe/DE account credentials. No RMT or real-money-trading component observed."
+      "notes": "Planificador de builds web de solo lectura que funciona en el navegador y no lee la memoria del juego ni se superpone al cliente, así que no entra en conflicto con la postura de DE sobre las herramientas de terceros. La creación de builds usa inicio de sesión con Discord (OAuth) en lugar de las credenciales de la cuenta de Warframe/DE. No se observa ningún componente de RMT ni de comercio con dinero real."
     },
     "tier": "niche",
     "tierReason": "Es una herramienta comunitaria de un solo clan lanzada en septiembre de 2025 sin adopción, reseñas ni cobertura detectables de terceros. Sirve a la comunidad de Knights of Aeterna en lugar de a la base de jugadores de Warframe en general, y los planificadores de builds convencionales (Overframe, WarframeBuilder) dominan ese espacio, por lo que su audiencia es pequeña.",
@@ -3112,7 +3112,7 @@
     "sentimentSummary": "Prácticamente no existe ninguna discusión pública en inglés en la comunidad sobre esta herramienta específica. Obtuvo una tracción orgánica modesta (~1,550 visitantes únicos a finales de enero de 2026) después de que el compañero de cuarto del creador publicara un video promocional en la plataforma de juegos china Xiaoheihe, pero no se pudieron encontrar hilos de Reddit, reseñas de YouTube, páginas de Trustpilot o listados de Product Hunt al respecto. La opinión de la comunidad no se puede evaluar de manera significativa a partir de evidencia externa; parece ser una herramienta de nicho pequeña y funcional en lugar de una ampliamente adoptada.",
     "safety": {
       "rating": "safe",
-      "notes": "Web-based, read-only tool that only reads the public Warframe Market API. No game-memory access, no overlay, no login/credentials, and no real-money trading involved, so it poses no account risk under DE's rules."
+      "notes": "Herramienta web de solo lectura que únicamente lee la API pública de Warframe Market. No accede a la memoria del juego, no usa superposiciones, no requiere inicio de sesión ni credenciales y no implica comercio con dinero real, así que no supone ningún riesgo para la cuenta según las reglas de DE."
     },
     "tier": "niche",
     "tierReason": "Funcional y segura, pero con una audiencia diminuta (~1,550 visitantes), funciones congeladas, sin rastro en la comunidad de habla inglesa, y se superpone con herramientas de Riven mucho más establecidas (Warframe Market, Riven Mirror, RivenRadar). Útil para una necesidad específica de consulta rápida, pero no adoptada ampliamente.",
@@ -3151,7 +3151,7 @@
     "sentimentSummary": "La huella externa es muy pequeña. La herramienta fue anunciada por su creador en r/Warframe y en los foros oficiales de Warframe (2023), enmarcada en la frustración de pasar más tiempo investigando reliquias que jugando. No pude leer el contenido de los comentarios en ninguno de los hilos (Reddit y los foros bloquearon el acceso automatizado), por lo que el sentimiento verificado de la comunidad es limitado; no hay reseñas en YouTube, listados en Product Hunt, repositorios de GitHub ni páginas de Trustpilot que haya podido confirmar. Se percibe como un proyecto personal de nicho más que como un elemento básico de la comunidad ampliamente adoptado.",
     "safety": {
       "rating": "safe",
-      "notes": "Read-only web reference site with no login, no game overlay, and no memory reading, so it carries no account or Terms-of-Service risk under Digital Extremes' policies. The only outbound links are the creator's Steam profile and a Buy Me a Coffee donation page. Site explicitly disclaims any DE affiliation."
+      "notes": "Sitio web de referencia de solo lectura, sin inicio de sesión, sin superposición en el juego y sin lectura de memoria, así que no conlleva riesgo para la cuenta ni respecto a los Términos de Servicio según las políticas de Digital Extremes. Los únicos enlaces salientes son el perfil de Steam del creador y una página de donaciones de Buy Me a Coffee. El sitio niega explícitamente cualquier afiliación con DE."
     },
     "tier": "niche",
     "tierReason": "Una pequeña herramienta de referencia desarrollada en solitario con una huella pública muy limitada, que se solapa en gran medida con opciones mucho más consolidadas (Warframe Market, la Wiki oficial, Overframe, sitios basados en WFCD). Útil y segura, pero para una audiencia pequeña en lugar de ser un elemento imprescindible de adopción generalizada.",
@@ -3163,7 +3163,7 @@
         "source": "Warframe Official Forums (creator announcement thread)",
         "url": "https://forums.warframe.com/topic/1350903-introducing-relicarium-your-ultimate-tool-for-quick-and-easy-prime-item-lookup-in-warframe/",
         "rating": null,
-        "snippet": "Official-forums launch/announcement thread for Relicarium describing it as a tool for quick and easy prime item lookup. Full discussion could not be retrieved (access blocked)."
+        "snippet": "Hilo de lanzamiento y anuncio de Relicarium en los foros oficiales, donde se describe como una herramienta para consultar objetos Prime de forma rápida y sencilla. No se pudo obtener la discusión completa (acceso bloqueado)."
       }
     ],
     "pros": [
@@ -3205,7 +3205,7 @@
     "sentimentSummary": "No se pudo verificar ningún debate en la comunidad externa (Reddit, YouTube, Trustpilot, Product Hunt o foros) en esta ronda de investigación, ya que el presupuesto de búsqueda web se agotó antes de que se ejecutaran esas consultas. La herramienta en sí se presenta como una búsqueda directa de tablas de drops de solo lectura. Parece ser un competidor más pequeño o nuevo en un espacio que ya cuenta con recursos bien conocidos como las tablas de drops oficiales de DE, la Wiki de Warframe y las herramientas basadas en WFCD, por lo que la evidencia de adopción actualmente no está confirmada.",
     "safety": {
       "rating": "safe",
-      "notes": "Read-only informational website. No account login, no game-memory reading, no overlay, and no real-money trading. Does not interact with the game client, so it carries no ToS or account-security risk. Standard caution applies to any third-party site (verify drop data against DE's official droptables, which the site itself links to as the source of truth)."
+      "notes": "Sitio web informativo de solo lectura. Sin inicio de sesión de cuenta, sin lectura de la memoria del juego, sin superposición y sin comercio con dinero real. No interactúa con el cliente del juego, así que no conlleva riesgo respecto a los Términos de Servicio ni para la seguridad de la cuenta. Se aplica la precaución habitual con cualquier sitio de terceros (verifica los datos de drops con las tablas de drops oficiales de DE, que el propio sitio enlaza como fuente de referencia)."
     },
     "tier": "niche",
     "tierReason": "Un sitio de búsqueda de drops funcional y seguro, pero compite directamente con las afianzadas tablas de drops oficiales de DE, la Warframe Wiki y las herramientas impulsadas por WFCD. No se encontró una adopción verificable ni opiniones de la comunidad, por lo que se percibe como una alternativa para un público reducido en lugar de una herramienta esencial o de uso generalizado.",
@@ -3275,7 +3275,7 @@
     "sentimentSummary": "No se pudo encontrar ninguna discusión en la comunidad (Reddit, YouTube, foros), valoraciones en tiendas ni presencia en Trustpilot para esta herramienta, y su repositorio de GitHub tiene solo unas 4 estrellas, lo que indica una audiencia muy pequeña. Por lo tanto, no hay un conjunto significativo de opiniones de usuarios que reportar. Por sus méritos técnicos, parece ser una aplicación de referencia limpia, legítima y de solo lectura que obtiene datos oficiales, pero su adopción es mínima.",
     "safety": {
       "rating": "safe",
-      "notes": "Read-only web/PWA that only queries official Digital Extremes drop-table data. No account, credentials, login, or game-memory access; no overlay and no real-money trading. Open-source (MIT) so the code is auditable. Nothing here conflicts with DE's stance on third-party tools."
+      "notes": "App web/PWA de solo lectura que únicamente consulta los datos oficiales de las tablas de drops de Digital Extremes. No requiere cuenta, credenciales, inicio de sesión ni acceso a la memoria del juego; no usa superposiciones ni implica comercio con dinero real. Es de código abierto (MIT), por lo que el código se puede auditar. Nada en ella entra en conflicto con la postura de DE sobre las herramientas de terceros."
     },
     "tier": "niche",
     "tierReason": "Una herramienta legítima y segura, pero con una presencia minúscula (~4 estrellas en GitHub, sin discusiones ni reseñas de la comunidad detectables) y una funcionalidad que se solapa en gran medida con recursos de tablas de drops establecidos como la página oficial de droptables, drops.warframestat.us de WFCD y la Warframe wiki.",
@@ -3301,7 +3301,7 @@
         "source": "GitHub (farhadrezvani/warframe-drops-pwa)",
         "url": "https://github.com/farhadrezvani/warframe-drops-pwa",
         "rating": "~4 stars",
-        "snippet": "Official repository: 'a warframe app that finds the best place to farm any in-game item by looking through the official drop tables published by Digital Extremes in a simple UI, installable on supported browsers for offline usage.' MIT license, ~4 stars, 0 forks, 0 open issues, TypeScript/Preact."
+        "snippet": "Repositorio oficial: \"a warframe app that finds the best place to farm any in-game item by looking through the official drop tables published by Digital Extremes in a simple UI, installable on supported browsers for offline usage.\" Licencia MIT, ~4 estrellas, 0 forks, 0 issues abiertos, TypeScript/Preact."
       }
     ]
   },
@@ -3321,7 +3321,7 @@
     "sentimentSummary": "Básicamente no existe una opinión verificable de la comunidad para esta herramienta específica. Una búsqueda exhaustiva no reveló hilos de Reddit, reseñas de YouTube, páginas de Trustpilot, listados de Product Hunt o repositorios de GitHub que analicen claramente warframedrop.com. El nicho de datos de drop de Warframe ya está bien cubierto por opciones consolidadas (el sitio oficial warframe.com/droptables, la wiki de la comunidad y drops.warframestat.us), por lo que esta herramienta parece tener una audiencia pequeña o no probada.",
     "safety": {
       "rating": "safe",
-      "notes": "Appears to be a read-only informational website: no game-memory reading, no overlay, no account login or credentials, and no RMT/trading of real money. Using drop-rate lookup sites does not violate Digital Extremes' rules. As with any small third-party site, standard web caution applies, but there is no account-risk or ToS concern evident."
+      "notes": "Parece ser un sitio web informativo de solo lectura: sin lectura de la memoria del juego, sin superposición, sin inicio de sesión ni credenciales de cuenta y sin RMT ni comercio con dinero real. Usar sitios de consulta de probabilidades de drop no infringe las reglas de Digital Extremes. Como con cualquier sitio pequeño de terceros, conviene la precaución habitual en la web, pero no se aprecia ningún riesgo para la cuenta ni respecto a los Términos de Servicio."
     },
     "tier": "niche",
     "tierReason": "La herramienta existe y ofrece un conjunto de funciones legítimo y seguro, pero no se encontraron pruebas externas de una adopción significativa o del respaldo de la comunidad, y compite con fuentes de datos de drop bien consolidadas y de amplia confianza. Esto la sitúa en un nivel de audiencia pequeña/no probada en lugar de recomendada.",
@@ -3359,7 +3359,7 @@
     "sentimentSummary": "Los comentarios de la comunidad son limitados y variados. La calificación en la tienda de Overwolf es de 4.3/5 basada en solo 7 reseñas de aproximadamente 21.9 mil descargas, lo que indica una base de usuarios pequeña. Las reseñas positivas la califican de útil y dicen que \"funciona muy bien\", mientras que las críticas señalan que es esencialmente \"solo una lista de verificación\" que \"no lee automáticamente tus cosas del juego\" y tiene una interfaz de un \"blanco cegador\". No se encontraron hilos dedicados en Reddit, reseñas en YouTube ni páginas de Trustpilot que analicen esta herramienta específica.",
     "safety": {
       "rating": "safe",
-      "notes": "Distributed through Overwolf, which vets its apps. It is a manual tracker/overlay and does NOT read Warframe's game memory — the manual data entry is confirmed by a user complaint that it doesn't auto-read in-game data. DE tolerates overlays and companion tools that do not read game memory or automate gameplay; this falls in that acceptable category. No account credentials, no RMT. Only caveat is that it is ad-supported (in-app ads)."
+      "notes": "Se distribuye a través de Overwolf, que revisa sus apps. Es un rastreador/superposición manual y NO lee la memoria del juego de Warframe; la carga manual de datos queda confirmada por la queja de un usuario de que no lee automáticamente los datos del juego. DE tolera las superposiciones y herramientas complementarias que no leen la memoria del juego ni automatizan la jugabilidad; esta entra en esa categoría aceptable. No pide credenciales de cuenta y no hay RMT. La única salvedad es que se financia con publicidad (anuncios dentro de la app)."
     },
     "tier": "niche",
     "tierReason": "Baja adopción (~21.9 mil descargas, solo 7 reseñas) y un enfoque manual exclusivo de lista de verificación que compite con herramientas de seguimiento automático más populares (por ejemplo, AlecaFrame) y la aplicación complementaria oficial de Warframe. Útil para una audiencia específica, pero no muy comentada ni ampliamente apreciada.",
@@ -3384,7 +3384,7 @@
         "source": "Overwolf app store (rating and downloads)",
         "url": "https://www.overwolf.com/app/azerpug-warframe_helper",
         "rating": "4.3/5 (7 reviews, ~21.9K downloads)",
-        "snippet": "Sample reviews: one user says it 'works really good' and likes the timer lookup; another notes it 'doesn't auto read your ingame stuff,' the interface is 'blinding white,' and it functions essentially as 'a checklist.'"
+        "snippet": "Reseñas de muestra: un usuario dice que \"works really good\" y le gusta la consulta de temporizadores; otro señala que \"doesn't auto read your ingame stuff\", que la interfaz es \"blinding white\" y que funciona en esencia como \"a checklist\"."
       }
     ],
     "youtube": [],
@@ -3427,7 +3427,7 @@
     ],
     "safety": {
       "rating": "safe",
-      "notes": "Appears to be a read-only, web-based build calculator running in the browser with no game-memory access, no overlay, and no apparent login or credential collection. This is the low-risk category DE permits (no game memory reading, not an overlay injected into the client). No RMT elements observed. Rating is based on the tool being a standard web planner; specific data-handling claims could not be independently verified."
+      "notes": "Parece ser una calculadora de builds web de solo lectura que funciona en el navegador, sin acceso a la memoria del juego, sin superposición y sin inicio de sesión ni recopilación de credenciales aparentes. Es la categoría de bajo riesgo que DE permite (no lee la memoria del juego ni es una superposición inyectada en el cliente). No se observan elementos de RMT. La calificación se basa en que la herramienta es un planificador web estándar; no se pudieron verificar de forma independiente afirmaciones concretas sobre el manejo de datos."
     },
     "tier": "niche",
     "tierReason": "No se pudo encontrar evidencia de una adopción significativa, discusión en la comunidad o reseñas, y la herramienta se solapa con planificadores de builds bien establecidos (Overframe, Warframe Builder). A falta de pruebas de una audiencia más amplia, parece un proyecto pequeño/oscuro en lugar de uno ampliamente utilizado o esencial.",
@@ -3451,7 +3451,7 @@
     "sentimentSummary": "No se encontró discusión de la comunidad (Reddit, YouTube, foros) dentro de la investigación disponible, por lo que no hay una opinión pública medible. La única señal es su adopción en aproximadamente 495 servidores listados en Discord Bot List y un conjunto de características que se describe a sí mismo como minimalista. Parece ser un proyecto pequeño de un solo desarrollador en lugar de un elemento básico de la comunidad ampliamente discutido.",
     "safety": {
       "rating": "safe",
-      "notes": "Read-only Discord bot that surfaces public Warframe world-state/drop data as chat responses. It does not read game memory, overlay the client, require Warframe account credentials, or facilitate real-money trading, so it poses no account-risk or DE-ToS concerns. Standard Discord bot caution applies (grant only the permissions it needs)."
+      "notes": "Bot de Discord de solo lectura que muestra datos públicos del worldstate y de drops de Warframe como respuestas en el chat. No lee la memoria del juego, no se superpone al cliente, no requiere credenciales de la cuenta de Warframe ni facilita el comercio con dinero real, así que no supone riesgos para la cuenta ni preocupaciones respecto a los Términos de Servicio de DE. Se aplica la precaución habitual con los bots de Discord (otorga solo los permisos que necesite)."
     },
     "tier": "niche",
     "tierReason": "Adopción modesta (~495 servidores), proyecto de un solo desarrollador, solo para PC y sin reseñas ni discusiones de la comunidad detectables. Es una utilidad funcional pero para una audiencia pequeña, en lugar de un bot muy querido o ampliamente utilizado, y los competidores más grandes (por ejemplo, bots de Discord de Warframe establecidos) dominan el espacio.",
@@ -3491,7 +3491,7 @@
     "sentimentSummary": "No hay una opinión de la comunidad detectable para esta herramienta específica. No tiene hilos de Reddit, videos de YouTube, página de Trustpilot, votos en listas de bots ni cobertura en blogs, y su repositorio de GitHub tiene cero estrellas y cero forks. El aparente subreddit r/Warbot y las publicaciones de \"Pyrol\" de Warframe encontradas en las búsquedas no están relacionados con este proyecto. En resumen, parece ser un proyecto personal o de aprendizaje que nunca consiguió audiencia.",
     "safety": {
       "rating": "safe",
-      "notes": "Read-only Discord bot that pulls public game data and warframe.market prices; it does not read game memory or use an overlay, and requires no Warframe account credentials, so it poses no DE ToS/EULA risk. The practical concern is not safety but abandonment: no updates since August 2018 means the discord.io library and API integrations are likely broken or deprecated, and self-hosting unmaintained code is on you."
+      "notes": "Bot de Discord de solo lectura que obtiene datos públicos del juego y precios de warframe.market; no lee la memoria del juego ni usa superposiciones, y no requiere credenciales de la cuenta de Warframe, así que no supone ningún riesgo respecto a los Términos de Servicio/EULA de DE. La preocupación práctica no es la seguridad, sino el abandono: sin actualizaciones desde agosto de 2018, es probable que la librería discord.io y las integraciones con API estén rotas u obsoletas, y alojar por tu cuenta código sin mantenimiento corre bajo tu responsabilidad."
     },
     "tier": "avoid",
     "tierReason": "Abandonado desde 2018 con cero estrellas/forks, sin invitación pública y con funciones marcadas como incompletas. No porque sea peligroso, sino porque está muerto y ha sido reemplazado por alternativas con mantenimiento.",
@@ -3530,7 +3530,7 @@
     "sentimentSummary": "Odealo en sí cuenta con reseñas de comerciantes de terceros bastante positivas (aproximadamente 4 estrellas en Trustpilot en unas 449 reseñas, 4.3/5 en Sitejabber) como una tienda en funcionamiento, pero eso refleja la confiabilidad de las transacciones, no el respaldo de la comunidad. Dentro de la comunidad de Warframe, comprar platinum u objetos con dinero real se considera ampliamente como RMT que socava la economía comercial y conlleva el riesgo de baneo de cuentas, por lo que la herramienta generalmente se ve con sospecha u hostilidad en lugar de aprobación. Debido a que el platinum es barato y se farmea fácilmente a través del comercio dentro del juego y warframe.market, la mayoría de los jugadores ven pocas razones legítimas para usarlo.",
     "safety": {
       "rating": "risky",
-      "notes": "This is real-money trading (RMT). Buying Warframe platinum, items, or accounts with real cash from third parties violates Warframe's EULA/Terms of Service; Digital Extremes can suspend or ban accounts involved in RMT, and there is no in-game recovery for lost items or plat. Payment and account-sharing risks also exist on the buyer side. Not affiliated with or endorsed by Digital Extremes."
+      "notes": "Esto es comercio con dinero real (RMT). Comprar platinum de Warframe, objetos o cuentas con dinero real a terceros infringe el EULA/los Términos de Servicio de Warframe; Digital Extremes puede suspender o banear las cuentas implicadas en RMT, y dentro del juego no hay forma de recuperar objetos o plat perdidos. El comprador también se expone a riesgos en los pagos y al compartir la cuenta. No está afiliado a Digital Extremes ni respaldado por DE."
     },
     "tier": "avoid",
     "tierReason": "Clasificado como 'evitar' porque facilita el comercio con dinero real prohibido que puede hacer que baneen las cuentas, no está respaldado por DE y duplica una funcionalidad que es gratuita, segura y que se ofrece mejor a través del comercio dentro del juego y warframe.market.",
@@ -3546,19 +3546,19 @@
         "source": "Sitejabber",
         "url": "https://www.sitejabber.com/reviews/odealo.com",
         "rating": "4.3/5 (13 reviews)",
-        "snippet": "Third-party review aggregator rating for odealo.com as a marketplace/storefront."
+        "snippet": "Calificación de un agregador de reseñas externo sobre odealo.com como mercado o tienda en línea."
       },
       {
         "source": "Reviews.io",
         "url": "https://www.reviews.io/company-reviews/store/odealo-com",
         "rating": "2.60/5 (5 reviews)",
-        "snippet": "Lower-rated but very small sample of reviews for odealo.com."
+        "snippet": "Muestra de reseñas de odealo.com con una calificación más baja, pero muy pequeña."
       },
       {
         "source": "Scam-Detector",
         "url": "https://www.scam-detector.com/validator/odealo-com-review/",
         "rating": null,
-        "snippet": "Legitimacy/validator review page assessing whether odealo.com is a scam or legitimate site."
+        "snippet": "Página de reseña y validación de legitimidad que evalúa si odealo.com es una estafa o un sitio legítimo."
       }
     ],
     "pros": [
@@ -3574,46 +3574,6 @@
       "Visto negativamente por gran parte de la comunidad de Warframe por ser perjudicial para la economía comercial",
       "Riesgos de pago con dinero real y de interacción con la cuenta más allá de las consecuencias dentro del juego"
     ]
-  },
-  "warframe-market-analytics": {
-    "slug": "warframe-market-analytics",
-    "oneLiner": "Una capa de análisis gratuita sobre Warframe.market: precios de Prime en vivo, set frente a piezas, valor de ducats y reliquias, precios de Riven, señales de flip y seguimiento de objetos vaulted, en 13 idiomas.",
-    "overview": "Tenno Ledger (este sitio) es una aplicación web gratuita y de código abierto que convierte los datos de pedidos en vivo de Warframe.market en decisiones. En lugar de mirar a ojo los anuncios individuales, clasifica y calcula: si un set Prime es más barato ensamblado o por piezas, el pago esperado en platinum de cada reliquia, las mejores piezas de ducats por platinum, el valor justo de Riven, los márgenes de flip líquidos más amplios, las tendencias de precios vaulted y un feed de pedidos en vivo con veredictos de si vale la pena. Los nombres de los objetos y toda la interfaz están localizados a 13 idiomas.",
-    "keyFeatures": [
-      "Precios de Prime/piezas en vivo con comparación de set frente a piezas",
-      "Valor de reliquias (abrir frente a vender) + clasificaciones de EV de farmeo de reliquias",
-      "Clasificaciones de eficiencia de Ducat para Baro Ki'Teer",
-      "Estimador de valor justo de Riven",
-      "Buscador de flips — diferenciales líquidos más amplios con confianza de ejecución",
-      "Seguimiento de precios vaulted, principales variaciones, volatilidad, momento de compra/venta",
-      "Mapa interactivo de drops del Star-chart + ubicaciones de drop por objeto",
-      "Canal de señales del mercado en vivo con veredictos de si vale la pena",
-      "Seguimiento de cartera con lista de seguimiento y alertas de precios",
-      "Nombres de objetos localizados en 13 idiomas + UI"
-    ],
-    "bestFor": "Comerciantes que quieren análisis y decisiones — no solo listados brutos — además de los datos de Warframe.market.",
-    "pros": [
-      "Gratuito y de código abierto; sin inicio de sesión para la mayoría de las herramientas",
-      "Convierte datos brutos del mercado en clasificaciones y calculadoras",
-      "Amplia cobertura: sets, reliquias, Ducats, Rivens, flips, vaulted, drops",
-      "Localizado en 13 idiomas",
-      "Páginas SSR rápidas, PWA instalable"
-    ],
-    "cons": [
-      "Más nueva que las herramientas consolidadas, por lo que tiene una trayectoria comunitaria más corta hasta ahora",
-      "Los precios solo están tan actualizados como su cadencia de sincronización (tiempo casi real, no instantáneo)",
-      "Depende de la disponibilidad de datos de Warframe.market"
-    ],
-    "sentimentSummary": "Esta es nuestra propia herramienta, listada de forma transparente. Es una capa de análisis/decisión sobre Warframe.market en lugar de un reemplazo: reutiliza los mismos datos públicos en los que se basan la mayoría de las herramientas de comercio y añade calculadoras, clasificaciones y señales. Al ser más nueva, tiene una trayectoria menor que pilares básicos como Warframe.market u Overframe, por lo que dejamos que figure junto a las alternativas a las que enlaza.",
-    "safety": {
-      "rating": "safe",
-      "notes": "Web-based and read-only: no game-memory access, no account credentials, no real-money transactions. Open source (github.com/eduair94/warframe). Prices are a guide, not a guarantee."
-    },
-    "tier": "recommended",
-    "tierReason": "Una suite de análisis amplia y gratuita basada en los datos de Warframe.market. Listada de forma transparente como nuestro propio sitio; compárala con las alternativas a las que enlaza.",
-    "dataConfidence": "high",
-    "youtube": [],
-    "otherReviews": []
   },
   "tenno-market": {
     "slug": "tenno-market",
@@ -3695,6 +3655,46 @@
     "reddit": [],
     "youtube": [],
     "trustpilot": null,
+    "otherReviews": []
+  },
+  "warframe-market-analytics": {
+    "slug": "warframe-market-analytics",
+    "oneLiner": "Una capa de análisis gratuita sobre Warframe.market: precios de Prime en vivo, set frente a piezas, valor de ducats y reliquias, precios de Riven, señales de flip y seguimiento de objetos vaulted, en 13 idiomas.",
+    "overview": "Tenno Ledger (este sitio) es una aplicación web gratuita y de código abierto que convierte los datos de pedidos en vivo de Warframe.market en decisiones. En lugar de mirar a ojo los anuncios individuales, clasifica y calcula: si un set Prime es más barato ensamblado o por piezas, el pago esperado en platinum de cada reliquia, las mejores piezas de ducats por platinum, el valor justo de Riven, los márgenes de flip líquidos más amplios, las tendencias de precios vaulted y un feed de pedidos en vivo con veredictos de si vale la pena. Los nombres de los objetos y toda la interfaz están localizados a 13 idiomas.",
+    "keyFeatures": [
+      "Precios de Prime/piezas en vivo con comparación de set frente a piezas",
+      "Valor de reliquias (abrir frente a vender) + clasificaciones de EV de farmeo de reliquias",
+      "Clasificaciones de eficiencia de Ducat para Baro Ki'Teer",
+      "Estimador de valor justo de Riven",
+      "Buscador de flips — diferenciales líquidos más amplios con confianza de ejecución",
+      "Seguimiento de precios vaulted, principales variaciones, volatilidad, momento de compra/venta",
+      "Mapa interactivo de drops del Star-chart + ubicaciones de drop por objeto",
+      "Canal de señales del mercado en vivo con veredictos de si vale la pena",
+      "Seguimiento de cartera con lista de seguimiento y alertas de precios",
+      "Nombres de objetos localizados en 13 idiomas + UI"
+    ],
+    "bestFor": "Comerciantes que quieren análisis y decisiones — no solo listados brutos — además de los datos de Warframe.market.",
+    "pros": [
+      "Gratuito y de código abierto; sin inicio de sesión para la mayoría de las herramientas",
+      "Convierte datos brutos del mercado en clasificaciones y calculadoras",
+      "Amplia cobertura: sets, reliquias, Ducats, Rivens, flips, vaulted, drops",
+      "Localizado en 13 idiomas",
+      "Páginas SSR rápidas, PWA instalable"
+    ],
+    "cons": [
+      "Más nueva que las herramientas consolidadas, por lo que tiene una trayectoria comunitaria más corta hasta ahora",
+      "Los precios solo están tan actualizados como su cadencia de sincronización (tiempo casi real, no instantáneo)",
+      "Depende de la disponibilidad de datos de Warframe.market"
+    ],
+    "sentimentSummary": "Esta es nuestra propia herramienta, listada de forma transparente. Es una capa de análisis/decisión sobre Warframe.market en lugar de un reemplazo: reutiliza los mismos datos públicos en los que se basan la mayoría de las herramientas de comercio y añade calculadoras, clasificaciones y señales. Al ser más nueva, tiene una trayectoria menor que pilares básicos como Warframe.market u Overframe, por lo que dejamos que figure junto a las alternativas a las que enlaza.",
+    "safety": {
+      "rating": "safe",
+      "notes": "Web y de solo lectura: sin acceso a la memoria del juego, sin credenciales de cuenta y sin transacciones con dinero real. De código abierto (github.com/eduair94/warframe). Los precios son orientativos, no una garantía."
+    },
+    "tier": "recommended",
+    "tierReason": "Una suite de análisis amplia y gratuita basada en los datos de Warframe.market. Listada de forma transparente como nuestro propio sitio; compárala con las alternativas a las que enlaza.",
+    "dataConfidence": "high",
+    "youtube": [],
     "otherReviews": []
   }
 }

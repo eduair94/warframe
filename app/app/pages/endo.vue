@@ -858,7 +858,7 @@ const rivenSources = computed<EndoSourceRow[]>(() => {
       plat,
       endoPerPlat: Number(it.endoPerPlat) || endoPerPlat(endo, plat),
       liquidity: 1,
-      sub: t('endo.sub.rerolls', { n: it.item?.re_rolls ?? 0 }),
+      sub: t('endo.sub.rerolls', { n: it.item?.re_rolls ?? 0 }, it.item?.re_rolls ?? 0),
     })
   }
   return out

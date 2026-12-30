@@ -1,179 +1,179 @@
 {
   "faqs": [
     {
-      "q": "我剛開始玩 Warframe — 我應該先做什麼？",
-      "a": "完成開場任務（**Vor's Prize**），然後一步步解鎖星圖上的星球，並在解鎖時完成故事任務。不要著急 — 提升幾把武器和一個戰甲的等級，一次了解一個敵人派系，並跟隨 Junctions（星球之間的通道）。我們的[新手指南](/guides/new-player)規劃了整個前 100 小時的路線。",
-      "cat": "start"
+      "cat": "start",
+      "q": "我剛開始玩 Warframe，應該先做什麼？",
+      "a": "先完成開場任務（**Vor's Prize**），接著逐一推進星圖上的各個星球，劇情任務解鎖後就順著做。別急，練幾把武器和一個戰甲，一次熟悉一個敵人陣營，並跟著 Junctions（星球之間的通道）走。我們的[新手指南](/guides/new-player)整理了完整的前 100 小時路線。"
     },
     {
-      "q": "哪一個初始 Warframe 最好 — Excalibur、Mag 還是 Volt？",
-      "a": "它們都很棒，選擇任何一個都不會出錯。**Excalibur** 是最適合新手、最全能的選擇；**Volt** 速度快，擁有強大的傷害和護盾；而 **Mag** 則是對抗 Corpus 時表現出色的法師型角色。選擇你喜歡的玩法 — 你稍後可以再刷另外兩個。更多細節請見[最適合新手的戰甲](/guides/beginner-warframes)。",
-      "cat": "start"
+      "cat": "start",
+      "q": "哪個初始戰甲最好：Excalibur、Mag 還是 Volt？",
+      "a": "三個都很好，選哪個都不算錯。**Excalibur** 是最適合新手的全能型，**Volt** 速度快、傷害和護盾都不錯，**Mag** 是技能型戰甲，對付 Corpus 特別亮眼。挑你喜歡的玩法就好，另外兩個之後可以再 farm。詳情請看[最佳新手戰甲](/guides/beginner-warframes)。"
     },
     {
-      "q": "在初始戰甲之後，我應該先刷哪一個 Warframe？",
-      "a": "社群幾乎一致的答案是 **Rhino** — 他的 Iron Skin 讓你能在學習遊戲玩法的同時幾乎立於不敗之地，而且他的部件會從 Venus 上的 Jackal 首領掉落。他能輕鬆帶你度過大部分的星圖。請見[最適合新手的戰甲](/guides/beginner-warframes)。",
-      "cat": "start"
+      "cat": "start",
+      "q": "拿到初始戰甲後，應該先 farm 哪個戰甲？",
+      "a": "社群幾乎一致的答案是 **Rhino**：他的 Iron Skin 讓你在學習遊戲時幾乎打不死，部件則從金星的 Jackal 頭目掉落。他能帶你輕鬆打過星圖大部分內容。請看[最佳新手戰甲](/guides/beginner-warframes)。"
     },
     {
-      "q": "Warframe 是 Pay-to-Win 嗎？",
-      "a": "不。幾乎所有東西 — Warframes、武器、mods — 都可以透過遊戲內取得，而付費貨幣（**platinum**）可以透過與其他玩家[交易](/guides/platinum)免費獲得。付費只能節省時間或購買外觀；它無法買到你無法透過刷圖獲得的力量。",
-      "cat": "start"
+      "cat": "start",
+      "q": "Warframe 是課金就能贏的遊戲嗎？",
+      "a": "不是。幾乎所有東西（戰甲、武器、Mod）都能在遊戲中取得，付費貨幣（**白金**）也能透過和其他玩家[交易](/guides/platinum)免費賺到。課金只是省時間或購買外觀，買不到你靠 farm 拿不到的強度。"
     },
     {
-      "q": "Warframe 的遊戲時長有多長？後面會變得更好玩嗎？",
-      "a": "這款遊戲內容極其龐大，且大部分是自由流暢的。早期的星圖是節奏最慢的部分；一旦你正確解鎖了 mods、獲得了第二個戰甲並開始故事任務，遊戲才會真正展開。大多數玩家表示，大約在第一個大型故事任務時，他們就徹底愛上了這款遊戲。堅持度過開局的枯燥刷圖期吧。",
-      "cat": "start"
+      "cat": "start",
+      "q": "Warframe 要玩多久？後面會變好玩嗎？",
+      "a": "內容非常龐大，而且大部分很自由。星圖前期是節奏最慢的部分；等你正式解鎖 Mod 系統、拿到第二個戰甲並開始劇情任務後，遊戲才真正展開。多數玩家表示大約在第一個大型劇情任務前後就開竅了。撐過開頭的刷裝期吧。"
     },
     {
-      "q": "Mastery Rank (MR) 實際上是做什麼用的？",
-      "a": "MR 是你的帳號等級，透過將武器、戰甲和同伴提升到 30 級來獲得（每個只會提供一次段位經驗）。它會提高你的**每日聲望上限**、解鎖一些有 MR 限制的武器/mods、增加每天的交易次數，並提供少量的初始 mod 容量。它**不是**一項強度屬性。請見[Mastery Rank 與快速升級](/guides/mastery-rank)。",
-      "cat": "start"
+      "cat": "start",
+      "q": "精通段位（MR）到底有什麼用？",
+      "a": "MR 是你的帳號等級，靠把武器、戰甲和同伴練到 30 級來提升（每樣只給一次精通經驗）。它會提高你的**每日聲望上限**、解鎖部分有 MR 要求的武器／Mod、增加每日交易次數，並提供少量初始 Mod 容量。它**不是**戰力數值。請看[精通段位與快速升級](/guides/mastery-rank)。"
     },
     {
-      "q": "我該如何獲得新的 Warframes？",
-      "a": "兩種方法：**刷**齊三個部件（Neuroptics、Chassis、Systems）加上藍圖，然後在你的 Foundry 中製作；或者用 platinum **購買**戰甲（這還會附帶一個 slot 和一個 reactor）。大多數戰甲部件會從特定的星球首領或 relics/其他活動中掉落。在我們的[星圖掉落圖](/star-chart)上查看部件的掉落位置。",
-      "cat": "frames"
+      "cat": "frames",
+      "q": "要怎麼取得新的戰甲？",
+      "a": "有兩種方法：**farm** 三個部件（Neuroptics、Chassis、Systems）和藍圖，然後在 Foundry 製造；或用白金**購買**戰甲（同時附贈一個欄位和反應爐）。大多數戰甲部件從特定星球頭目、遺物或其他活動掉落。可以在我們的[星圖掉落地圖](/star-chart)查詢部件出處。"
     },
     {
-      "q": "我的 Warframe / 武器 slots 不夠了 — 我該怎麼辦？",
-      "a": "Slots 是你第一筆 platinum 的最佳用途之一：Warframe slots 和武器 slots 既便宜又是永久的。賣掉你不想要的重複/低價值裝備，並購買 slots，而不是刪除你花時間刷來的東西。請見[如何賺取 Platinum](/guides/platinum) 了解如何先賺取 plat。",
-      "cat": "frames"
+      "cat": "frames",
+      "q": "我的戰甲／武器欄位滿了，該怎麼辦？",
+      "a": "欄位是你第一筆白金最值得花的地方之一：戰甲欄位和武器欄位便宜又永久有效。把不想要的重複或低價值裝備賣掉，寧可買欄位，也別刪掉花時間 farm 來的東西。先看看[如何賺取白金](/guides/platinum)來賺到白金。"
     },
     {
-      "q": "我應該按照什麼順序進行故事任務？",
-      "a": "大致上：隨著星圖和 Mastery Rank 的解鎖來進行任務，從 **Vor's Prize** 開始，然後是早期的戰甲任務，接著是主線史詩（The Second Dream → The War Within → … → The New War → 1999）。有些任務需要先清理特定星球才能解鎖。完整的順序請見[任務與故事順序](/guides/quests)指南。",
-      "cat": "frames"
+      "cat": "frames",
+      "q": "劇情任務應該按什麼順序做？",
+      "a": "大致上：隨著星圖和精通段位解鎖任務就做，從 **Vor's Prize** 開始，接著是前期的戰甲任務，然後是主線（The Second Dream → The War Within → … → The New War → 1999）。有些任務需要先打通特定星球。完整順序請看[任務與劇情順序](/guides/quests)指南。"
     },
     {
-      "q": "最強的 Warframe 是哪一個？有強度排行榜（Tier List）嗎？",
-      "a": "沒有絕對的最強 — 這取決於遊戲內容和你的 build。強度排行榜之所以意見不一，是因為它們評估不同活動的權重不同，而且遊戲補丁會不斷改變現狀。幾乎任何戰甲都能通關星圖。對於 endgame，少數幾個（具備生存能力 + 強大傷害/輔助能力的戰甲）會脫穎而出。閱讀[如何正確閱讀強度排行榜](/guides/tier-list)並關注有信譽的[創作者](/creators)。",
-      "cat": "frames"
+      "cat": "frames",
+      "q": "最強的戰甲是哪個？有強度排行榜嗎？",
+      "a": "沒有唯一的最強，要看內容和你的配裝。各家排行榜意見不一，因為它們重視的活動不同，而且版本更新一直在改變環境。幾乎任何戰甲都能打通星圖。到了終局，有少數幾個（生存能力加上強力輸出／功能型戰甲）比較突出。看看[如何正確解讀強度排行榜](/guides/tier-list)，並參考有口碑的[創作者](/creators)。"
     },
     {
-      "q": "我應該賣掉我已經擁有的 Warframe 嗎？",
-      "a": "通常不建議 — 絕不要賣掉難刷的 frames 或絕版 relics 中的 frames，即使是重複的也一樣，除非你真的沒有 slots 且非常確定。相反地，買一個 slot 吧。你不想要的 Prime frames 可以換成 **ducats** 或 plat，但基礎 frame 要重新刷會非常痛苦。",
-      "cat": "frames"
+      "cat": "frames",
+      "q": "我應該賣掉已經擁有的戰甲嗎？",
+      "a": "一般來說不要。除非欄位真的不夠而且你很確定，否則別賣掉難 farm 的戰甲，或部件在絕版遺物裡的戰甲，就算是重複的也一樣。改買欄位吧。不想要的 Prime 戰甲部件可以換**杜卡德**或白金，但基本版戰甲重新 farm 很麻煩。"
     },
     {
-      "q": "我該如何免費賺取 platinum？",
-      "a": "與其他玩家交易。穩定賺錢的來源是 **prime parts**（來自 relics）、**mods**（Primed/稀有/riven）、**arcanes** 和 **Ayatan sculptures**。將它們列在 warframe.market 上，在交易聊天頻道中等待，並在 dojo 或 relay 與買家見面。我們的[Platinum 指南](/guides/platinum)會引導你完成此過程，而像 [Flip Finder](/flip) 和 [套裝 vs 單件](/comparison) 這樣的工具可以幫助你定價。",
-      "cat": "plat"
+      "cat": "plat",
+      "q": "要怎麼免費賺白金？",
+      "a": "和其他玩家交易。穩定好賺的有 **Prime 部件**（來自遺物）、**Mod**（Primed／稀有／紫卡）、**賦能**和 **Ayatan 雕像**。把它們上架到 warframe.market、待在交易頻道，然後在道場或中繼站和買家碰面。我們的[白金指南](/guides/platinum)有完整說明，[Flip Finder](/flip) 和[整套 vs 部件](/comparison)等工具可以幫你定價。"
     },
     {
-      "q": "交易是如何進行的 / 我需要什麼才能交易？",
-      "a": "你必須達到 **Mastery Rank 2** 才能進行交易。交易需要支付 credit 稅，你每天獲得的交易次數等於你的 MR，且交易必須在 Clan Dojo 交易站或 Maroo's Bazaar relay 親自進行。使用 [warframe.market](https://warframe.market) 來尋找買家和賣家。",
-      "cat": "plat"
+      "cat": "plat",
+      "q": "交易怎麼進行？需要什麼條件？",
+      "a": "必須達到**精通段位 2** 才能交易。交易要付現金稅，每日交易次數等於你的 MR，而且要在氏族道場的交易站或 Maroo's Bazaar 中繼站當面進行。用 [warframe.market](https://warframe.market) 尋找買家和賣家。"
     },
     {
-      "q": "我可以將 platinum 直接交易給朋友嗎？",
-      "a": "不能直接交易 — platinum 只能作為道具交易的一部分進行轉移。要贈送 plat，一名玩家列出一個道具，另一名玩家以協商好的 platinum 金額「購買」它。如果你確實要花錢，購買 plat 的折扣（50%/75% 優惠券）是購買 plat 最便宜的方式。",
-      "cat": "plat"
+      "cat": "plat",
+      "q": "我可以直接把白金轉給朋友嗎？",
+      "a": "不能直接轉，白金只能在物品交易中轉移。要送白金，可以由一方拿出物品，另一方用約定的白金數量「買下」它。如果你真的要花錢，白金購買折扣（50%／75% 折價券）是最划算的買法。"
     },
     {
-      "q": "我的第一筆 platinum 應該花在什麼地方？",
-      "a": "**Slots 和 potatoes。** Warframe/武器 slots（永久倉庫空間）和 Orokin Reactors/Catalysts（使 frame/武器的 mod 容量翻倍）能帶來最大的遊戲體驗提升。外觀道具也不錯 — 只要避免將 plat 花在你可以輕鬆刷到的東西上。",
-      "cat": "plat"
+      "cat": "plat",
+      "q": "第一筆白金應該花在哪裡？",
+      "a": "**欄位和土豆。** 戰甲／武器欄位（永久的存放空間）以及 Orokin 反應爐／催化劑（讓戰甲／武器的 Mod 容量加倍）對遊戲體驗提升最大。買外觀也沒問題，只要別把白金花在容易 farm 到的東西上。"
     },
     {
-      "q": "我的 prime 套裝作為整套賣比較值錢，還是拆開成單件賣比較值錢？",
-      "a": "通常，單個部件的總售價會高於組裝好的套裝，但並不總是如此，而且單件可能賣得比較慢。我們的[套裝 vs 單件計算器](/comparison)會對比即時的 Warframe Market 價格，以便你確切了解目前哪種方式更好。",
-      "cat": "plat"
+      "cat": "plat",
+      "q": "我的 Prime 套裝整套賣比較值錢，還是拆成部件賣？",
+      "a": "通常單賣部件的總價會高於整套，但不一定，而且部件可能賣得比較慢。我們的[整套 vs 部件計算器](/comparison)會比較 Warframe Market 的即時價格，讓你清楚知道現在哪種賣法比較好。"
     },
     {
-      "q": "什麼是 ducats？我該如何獲得它們？",
-      "a": "Ducats 是旅行商人 **Baro Ki'Teer** 的貨幣。你可以透過在 relay 的 Void Trader 亭售賣 prime parts 來獲得它們。一些低 plat 的部件可以換取大量的 ducats，因此值得囤積。我們的[Ducat 價值工具](/ducats)對性價比最高（每個 platinum 可換取最多 ducats）的部件進行了排名，方便你保留。",
-      "cat": "plat"
+      "cat": "plat",
+      "q": "杜卡德是什麼？要怎麼取得？",
+      "a": "杜卡德是向旅行商人 **Baro Ki'Teer** 購物用的貨幣。在中繼站的虛空商人攤位賣掉 Prime 部件就能取得。有些白金價格低的部件能換很多杜卡德，值得囤起來。我們的[杜卡德價值工具](/ducats)會排出最值得保留的高杜卡德／白金比部件。"
     },
     {
-      "q": "relics 和 void traces 是如何運作的？",
-      "a": "Relics 裝有 prime parts。你裝備一個 relic 運行 **Void Fissure** 任務來破解它並選擇其中一個獎勵；與完整的隊伍一起玩可以讓每個人看到四個獎勵選項以供選擇。**Void Traces**（在 fissures 中獲得）讓你能夠精煉 relics，以提高稀有掉落機率。完整細節請見[Relics 與 Void Traces](/guides/relics)。",
-      "cat": "farm"
+      "cat": "farm",
+      "q": "遺物和虛空光體是怎麼運作的？",
+      "a": "遺物裡裝著 Prime 部件。裝備遺物進行 **Void Fissure** 任務即可開啟它，並從獎勵中選一個；滿隊遊玩時，所有人都能看到四份獎勵並從中挑選。**虛空光體**（在裂縫任務中取得）可以用來精煉遺物，提高稀有掉落機率。詳情請看[遺物與虛空光體](/guides/relics)。"
     },
     {
-      "q": "刷 credits 的最佳方法是什麼？",
-      "a": "經典且可靠的刷法是 Neptune 上的 **The Index**（配合 credit booster，收益極高），以及後期的 Profit-Taker 賞金任務。無盡任務和日常活動也有幫助。請見[刷 Credits 指南](/guides/credits)以獲取目前最佳的路線。",
-      "cat": "farm"
+      "cat": "farm",
+      "q": "farm 現金最好的方法是什麼？",
+      "a": "經典又穩定的刷法是海王星的 **The Index**（搭配現金加成，收益非常高），後期還有 Profit-Taker 賞金。無盡任務和每日活動也有幫助。目前的最佳路線請看[現金 Farm](/guides/credits)。"
     },
     {
-      "q": "我該如何刷 Endo 來升級我的 mods？",
-      "a": "最便宜的 Endo-per-platinum 途徑是購買大量重洗過的「垃圾」rivens 並將其分解，因為無論 riven 的屬性如何，其 Endo 價值都是由公式固定的。Ayatan sculptures（來自 Maroo 的每週狩獵和掉落）是經典的來源。請見 [Endo 指南](/guides/endo) 和即時的 [Endo / Plat 工具](/endo)。",
-      "cat": "farm"
+      "cat": "farm",
+      "q": "要怎麼 farm 內融核心來升級 Mod？",
+      "a": "以每白金可得的內融核心來算，最便宜的方法是買洗過很多次的「垃圾」紫卡再分解，因為紫卡的內融核心價值由固定公式決定，和數值好壞無關。Ayatan 雕像（來自 Maroo 的每週尋寶和掉落）則是經典來源。請看[內融核心指南](/guides/endo)和即時的[內融核心／白金工具](/endo)。"
     },
     {
-      "q": "我該如何刷 Kuva？",
-      "a": "Kuva 用於 **riven re-rolls** 和 Kuva 武器。主要的刷法是 Kuva Fortress 中以及整個星圖上的 **Kuva Survival** 和 **Kuva Siphon/Flood** 任務，並可透過 Kuva-Lich 影響等方式獲得加成。請見[刷 Kuva 指南](/guides/kuva)。",
-      "cat": "farm"
+      "cat": "farm",
+      "q": "要怎麼 farm Kuva？",
+      "a": "Kuva 用於**紫卡洗詞條**和 Kuva 武器。主要刷法是 Kuva Fortress 和星圖各處的 **Kuva Survival** 以及 **Kuva Siphon/Flood** 任務，Kuva Lich 的勢力影響等也能提供加成。請看 [Kuva Farm](/guides/kuva)。"
     },
     {
-      "q": "我在哪裡可以刷到 Orokin Cells、Neurodes 和 Argon Crystals？",
-      "a": "**Orokin Cells** 在 Saturn (Helene) 以及某些首領處掉落率很高；**Neurodes** 來自 Deimos/Lua 和 Orokin Derelict；**Argon Crystals** 僅在 Void 中掉落，且**會在 24 小時內衰變**，因此請在需要使用前再刷。完整表格請見[資源刷取參考](/guides/resources)。",
-      "cat": "farm"
+      "cat": "farm",
+      "q": "Orokin 電池、神經元和氬結晶要去哪裡 farm？",
+      "a": "**Orokin 電池**在土星（Helene）和某些頭目身上掉得不錯；**神經元**來自 Deimos／Lua 和 Orokin Derelict；**氬結晶**只在虛空掉落，而且**會在 24 小時內衰變**，所以要用之前再去 farm。完整表格請看[資源 Farm 參考](/guides/resources)。"
     },
     {
-      "q": "我該如何獲得 Nitain Extract？",
-      "a": "Nitain 主要從 **Nightwave** 的 Cred 兌換（季節性獎勵軌道）中購買，偶爾也會從 Sabotage 任務中的資源儲藏箱和 Ghoul 賞金任務中獲得。當它出現在 Nightwave 商店時，請多囤積一些。請見[聲望與集團](/guides/standing)。",
-      "cat": "farm"
+      "cat": "farm",
+      "q": "要怎麼取得泥炭萃取物（Nitain Extract）？",
+      "a": "泥炭萃取物主要是在 **Nightwave**（賽季獎勵系統）的 Cred 商店購買，偶爾也能從 Sabotage 任務的資源箱和 Ghoul 賞金取得。Nightwave 商店有上架時就多囤一點。請看[聲望與集團](/guides/standing)。"
     },
     {
-      "q": "Smeeta Kavat / resource booster — 對於刷資源來說值得嗎？",
-      "a": "是的。**Smeeta Kavat** 的 Charm 增益可以使撿起的資源翻倍或成倍增加，而且 resource/drop-chance booster 還可以與之疊加。對於任何認真的資源或 Kuva 刷取，攜帶 Smeeta 和/或 booster 可以顯著提高你的每小時收益率。",
-      "cat": "farm"
+      "cat": "farm",
+      "q": "Smeeta Kavat／資源加成：farm 的時候值得用嗎？",
+      "a": "值得。**Smeeta Kavat** 的 Charm 增益可以讓拾取的資源翻倍或翻好幾倍，資源／掉落率加成還能再疊加上去。只要是認真 farm 資源或 Kuva，帶上 Smeeta 和／或開加成都能大幅提高每小時收益。"
     },
     {
-      "q": "Modding 是如何運作的？為什麼我這麼弱？",
-      "a": "Mods 是你幾乎所有力量的來源 — 一把沒有裝備 mods 的全新武器注定會顯得微弱。每個道具都有 **mod capacity**（透過升級和使用 Orokin Reactor/Catalyst 來提升），而 **polarities** 可以使相符 mod 的消耗減半。優先考慮武器上的傷害和多重射擊，以及 frames 上的生存能力。請見[必備 Mods 與生存能力](/guides/mods)。",
-      "cat": "power"
+      "cat": "power",
+      "q": "Mod 系統怎麼運作？為什麼我這麼弱？",
+      "a": "你幾乎所有的戰力都來自 Mod，沒裝 Mod 的新武器本來就很弱。每件裝備都有 **Mod 容量**（靠升級和 Orokin 反應爐／催化劑提升），而**極性**能讓相符 Mod 的消耗減半。武器優先堆傷害和多重射擊，戰甲優先堆生存。請看[必備 Mod 與生存能力](/guides/mods)。"
     },
     {
-      "q": "新手有哪些必備的 mods？",
-      "a": "在槍械上：**Serration/Hornet Strike**（基礎傷害）和 **multishot** mod（Split Chamber、Barrel Diffusion）大約能使你的傷害翻三倍。在 frames 上：**Vitality**（生命值）和 **Redirection**（護盾）用於提高生存能力，再加上 **Streamline/Intensify** 用於技能。也順便拿取元素傷害 mods。細節請見[Mods 指南](/guides/mods)。",
-      "cat": "power"
+      "cat": "power",
+      "q": "新手必備的 Mod 有哪些？",
+      "a": "槍械方面：**Serration/Hornet Strike**（基礎傷害）加上一張**多重射擊** Mod（Split Chamber、Barrel Diffusion），傷害大約能變成三倍。戰甲方面：**Vitality**（生命值）和 **Redirection**（護盾）保生存，再加上 **Streamline/Intensify** 強化技能。元素傷害 Mod 也要拿。詳情請看 [Mod 指南](/guides/mods)。"
     },
     {
-      "q": "什麼是 shield gating？為什麼每個人都在討論它？",
-      "a": "Shield gating 在你的護盾破裂時提供短暫的無敵時間，使你能夠在高等級內容中免於被一擊必殺。快速恢復護盾的 Builds（Brief Respite、Augur mods、Decaying Dragon Key 技巧）可以連鎖該無敵時間，從而達到實質上的不死之身。它是 Steel Path 生存能力的支柱 — 請見[必備 Mods 與生存能力](/guides/mods)。",
-      "cat": "power"
+      "cat": "power",
+      "q": "什麼是護盾保護機制（shield gating）？為什麼大家都在講？",
+      "a": "護盾保護機制會在護盾破裂時給你一小段無敵時間，讓你在高等級內容中不會被一擊斃命。能快速回復護盾的配裝（Brief Respite、Augur Mod、Decaying Dragon Key 技巧）可以把這段無敵時間接連起來，幾乎等於不死。它是鋼鐵之路生存的基礎，請看[必備 Mod 與生存能力](/guides/mods)。"
     },
     {
-      "q": "什麼是 Forma？我該如何使用它？",
-      "a": "Forma 可以增加或更改 slot 上的 polarity，讓你能夠裝備更多/更強的 mods — 代價是將該道具重置為 0 級以重新升級。這就是你完成一個認真 build 的方式。你使用資源從藍圖（來自 relics/登入/商店）製作 Forma。在 build 達到其他方面的極限之前，新手不需要使用 Forma。",
-      "cat": "power"
+      "cat": "power",
+      "q": "Forma 是什麼？要怎麼用？",
+      "a": "**Forma** 可以為欄位新增或變更極性，讓你裝上更多或更強的 Mod，代價是該裝備等級歸零，需要重新練。這是完成一套認真配裝的必經步驟。Forma 用藍圖（遺物／登入獎勵／商店）加上資源製造。新手在配裝其他部分拉滿之前用不到 Forma。"
     },
     {
-      "q": "什麼是 Riven mods？它們值得嗎？",
-      "a": "Rivens 是特定武器專用的 mods，具有隨機屬性，你可以使用 Kuva 重新洗屬性。一個好的 riven 可以極大地提升武器，但它們是一個 endgame/plat 的深坑 — 你需要達到 **Mastery Rank 8** 才能使用它們。即使是壞的 rivens 也可以作為廉價的 Endo 使用。請見[Riven Mods 解析](/guides/riven)並使用[Riven 價值工具](/riven-value)為你的 riven 定價。",
-      "cat": "power"
+      "cat": "power",
+      "q": "紫卡是什麼？值得玩嗎？",
+      "a": "紫卡是特定武器專用、數值隨機的 Mod，可以用 Kuva 洗詞條。好的紫卡能大幅強化武器，但它是終局／燒白金的無底洞，而且需要**精通段位 8** 才能使用。就算是爛紫卡，也能當便宜的內融核心來源。請看[紫卡詳解](/guides/riven)，並用[紫卡估價工具](/riven-value)幫你的紫卡定價。"
     },
     {
-      "q": "什麼是 Steel Path？我該如何解鎖它？",
-      "a": "Steel Path 是整個星圖的更難版本（敵人等級 +100，並擁有更多的生命值/護甲/護盾），你可以透過**清理普通星圖**來解鎖它。它會提供額外獎勵和 **Steel Essence**，可用於向 Teshin 購買 incarnon adapters、arcanes、kuva 等。閱讀[Steel Path 與 Steel Essence](/guides/steel-path)。",
-      "cat": "end"
+      "cat": "end",
+      "q": "鋼鐵之路是什麼？要怎麼解鎖？",
+      "a": "鋼鐵之路是整個星圖的高難度版本（敵人等級 +100，生命值／裝甲／護盾大幅增加），**打通一般星圖**即可解鎖。它提供額外獎勵和 **Steel Essence**，可以向 Teshin 兌換 Incarnon 適配器、賦能、Kuva 等物品。請看[鋼鐵之路與 Steel Essence](/guides/steel-path)。"
     },
     {
-      "q": "我該如何開始獵捕 Eidolons？",
-      "a": "Eidolons 是**夜晚的 Plains of Eidolon** 上的巨大 Sentients。你需要一個不錯的 **Amp**（指揮官武器）和一種破除它們護盾的方法（例如 Volt/Unairu）。從單挑第一個（Teralyst）開始學習機制，然後進階到完整的 Tridolon。請見[獵捕 Eidolon 指南](/guides/eidolon)。",
-      "cat": "end"
+      "cat": "end",
+      "q": "要怎麼開始打夜靈？",
+      "a": "夜靈是**夜晚的 Plains of Eidolon** 上出現的巨型 Sentient。你需要一把像樣的**增幅器**（指揮官武器）以及破除其護盾的手段（例如 Volt／Unairu）。先單刷第一隻（Teralyst）熟悉機制，再進階到完整的三傻（Tridolon）。請看[夜靈狩獵](/guides/eidolon)。"
     },
     {
-      "q": "什麼是 Helminth 系統和 subsuming？",
-      "a": "Helminth（透過 **Heart of Deimos** 任務解鎖）讓你能夠永久「subsume」一個 Warframe 以解鎖其技能之一，然後將該技能注入到另一個 frame 上，以取代其原本的能力之一。這是一個強大的配裝工具 — 熱門的 subsumes 可以為缺乏這些能力的 frames 增添傷害增益、治療或群體控制。請見[Helminth 與 Subsumes](/guides/helminth)。",
-      "cat": "end"
+      "cat": "end",
+      "q": "Helminth 系統和技能融合（subsume）是什麼？",
+      "a": "Helminth（透過 **Heart of Deimos** 任務解鎖）讓你永久「融合」一個戰甲，解鎖它的其中一個技能，再把該技能注入到另一個戰甲上，取代其原有技能之一。這是很強大的配裝工具，熱門的融合技能可以為缺少這些功能的戰甲補上增傷、治療或控場。請看 [Helminth 與技能融合](/guides/helminth)。"
     },
     {
-      "q": "什麼是 Archon Shards？",
-      "a": "Archon Shards 是永久的屬性提升（生命值、技能強度、能量等），你可以透過 Helminth 將其插在 Warframe 上。你從每週的 **Archon Hunt** 中獲得它們。Tauforged 碎片提供更大的提升。它們是頂級的力量來源 — 請見[Archon Shards](/guides/archon-shards)。",
-      "cat": "end"
+      "cat": "end",
+      "q": "執政官源力石是什麼？",
+      "a": "執政官源力石是透過 Helminth 鑲嵌到戰甲上的永久屬性加成（生命值、技能強度、能量等）。可以從每週的 **Archon Hunt** 取得。Tauforged 源力石的加成更高。它是頂級的戰力來源，請看[執政官源力石](/guides/archon-shards)。"
     },
     {
-      "q": "什麼是 Duviri？我需要完成任務才能玩它嗎？",
-      "a": "Duviri 是一個開放世界加上類 Rogue 模式（Duviri Experience / Circuit），**從遊戲一開始就可以進入** — 沒有先決條件。Circuit 每週獎勵 Warframes 和 Incarnon 武器適配器，其 Steel Path 版本是一個極佳的 endgame 獎勵循環。請見[The Duviri Paradox 指南](/guides/duviri)。",
-      "cat": "end"
+      "cat": "end",
+      "q": "Duviri 是什麼？需要先完成任務才能玩嗎？",
+      "a": "Duviri 是一個開放地圖加上類 Roguelike 模式（Duviri Experience／迴廊），**從遊戲一開始就能遊玩**，沒有任何前置條件。迴廊每週提供戰甲和 Incarnon 武器適配器獎勵，而它的鋼鐵之路版本是很棒的終局獎勵循環。請看 [Duviri Paradox 指南](/guides/duviri)。"
     },
     {
-      "q": "我該如何達到每日聲望上限？為什麼它有限制？",
-      "a": "你的每日聲望上限與 Mastery Rank 綁定 — 每個 syndicate 每天大約為 **1,000 + 500 × MR**。提高 MR 是提高上限的唯一方法。優先考慮你想要其獎勵的 syndicates。請見[聲望與集團](/guides/standing)。",
-      "cat": "end"
+      "cat": "end",
+      "q": "每日聲望怎麼刷滿？為什麼有上限？",
+      "a": "每日聲望上限取決於精通段位，每個集團每天大約是 **1,000 + 500 × MR**。提升 MR 是提高上限的唯一方法。優先經營你想要其獎勵的集團。請看[聲望與集團](/guides/standing)。"
     }
   ],
   "categories": [
@@ -184,27 +184,27 @@
     },
     {
       "key": "frames",
-      "title": "Warframes 與進度",
+      "title": "戰甲與進度",
       "icon": "mdi-account-group-outline"
     },
     {
       "key": "plat",
-      "title": "Platinum 與交易",
+      "title": "白金與交易",
       "icon": "mdi-cash-multiple"
     },
     {
       "key": "farm",
-      "title": "刷圖與資源",
+      "title": "Farm 與資源",
       "icon": "mdi-timer-sand"
     },
     {
       "key": "power",
-      "title": "Mods 與 Builds",
+      "title": "Mod 與配裝",
       "icon": "mdi-cog-outline"
     },
     {
       "key": "end",
-      "title": "Endgame 與系統",
+      "title": "終局與系統",
       "icon": "mdi-skull-outline"
     }
   ]

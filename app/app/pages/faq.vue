@@ -78,6 +78,7 @@
 
 <script setup lang="ts">
 import { computed, ref, watch, nextTick, onBeforeUnmount, onMounted } from 'vue'
+import { hasEveryWord } from '~/utils/text-search'
 import { FAQS as EN_FAQS, FAQ_CATEGORIES as EN_CATS } from '~/data/faq'
 
 // Localized content for the active locale (English fallback), aliased to the
@@ -94,14 +95,12 @@ function countByCat(key: string) {
   return FAQS.filter((f) => f.cat === key).length
 }
 
-const filtered = computed(() => {
-  const q = query.value.trim().toLowerCase()
-  return FAQS.filter((f) => {
-    if (activeCat.value && f.cat !== activeCat.value) return false
-    if (!q) return true
-    return (f.q + ' ' + f.a).toLowerCase().includes(q)
-  })
-})
+// Names such as Rhino or Steel Path are typed in English too, whatever the language of the answers.
+const searchText = FAQS.map((f, i) => [f.q, f.a, EN_FAQS[i]?.q, EN_FAQS[i]?.a].join(' ').toLowerCase())
+
+const filtered = computed(() =>
+  FAQS.filter((f, i) => (!activeCat.value || f.cat === activeCat.value) && hasEveryWord(searchText[i]!, query.value)),
+)
 
 const grouped = computed(() => {
   const g: Record<string, typeof FAQS> = {}

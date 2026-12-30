@@ -2,209 +2,209 @@
   "faqs": [
     {
       "cat": "start",
-      "q": "I just started Warframe — what should I do first?",
-      "a": "Termine a jornada de abertura (**Vor's Prize**), depois avance pelo mapa estelar planeta por planeta, fazendo as jornadas da história conforme forem desbloqueadas. Não tenha pressa — suba o nível de algumas armas e de um frame, aprenda sobre uma facção de inimigos de cada vez e siga as Junctions (os portais entre os planetas). Nosso [Guia para Novos Jogadores](/guides/new-player) traça todo o caminho das primeiras 100 horas."
+      "q": "Acabei de começar no Warframe — o que devo fazer primeiro?",
+      "a": "Termine a missão de abertura (**Vor's Prize**), depois avance pelo mapa estelar planeta por planeta, fazendo as missões de história conforme forem sendo desbloqueadas. Não tenha pressa — upe algumas armas e um frame, aprenda sobre uma facção inimiga de cada vez e siga as Junções (as passagens entre planetas). Nosso [Guia do Novo Jogador](/guides/new-player) mostra todo o caminho das primeiras 100 horas."
     },
     {
       "cat": "start",
-      "q": "Which starter Warframe is best — Excalibur, Mag or Volt?",
-      "a": "Todos são bons e nenhum é uma escolha errada. O **Excalibur** é o mais versátil e amigável para iniciantes, o **Volt** é rápido, com dano e escudos fortes, e a **Mag** é uma conjuradora que brilha contra os Corpus. Escolha o estilo de jogo que você mais gosta — você pode farmar os outros dois mais tarde. Mais detalhes em [Melhores Warframes para Iniciantes](/guides/beginner-warframes)."
+      "q": "Qual é o melhor Warframe inicial — Excalibur, Mag ou Volt?",
+      "a": "Todos são bons e nenhum é uma escolha errada. **Excalibur** é o mais completo e amigável para iniciantes, **Volt** é rápido, com bom dano e escudos, e **Mag** é focada em habilidades e brilha contra os Corpus. Escolha o estilo de jogo que você curte — dá para farmar os outros dois depois. Mais detalhes em [Melhores Warframes para Iniciantes](/guides/beginner-warframes)."
     },
     {
       "cat": "start",
-      "q": "What Warframe should I farm first after my starter?",
-      "a": "A resposta quase unânime da comunidade é o **Rhino** — sua habilidade Iron Skin torna você quase indestrutível enquanto aprende o jogo, e suas partes caem do chefe Jackal em Venus. Ele carrega você confortavelmente pela maior parte do mapa estelar. Veja [Melhores Warframes para Iniciantes](/guides/beginner-warframes)."
+      "q": "Qual Warframe devo farmar primeiro depois do inicial?",
+      "a": "A resposta quase unânime da comunidade é **Rhino** — o Iron Skin dele deixa você quase impossível de matar enquanto aprende o jogo, e as partes dele caem do chefe Jackal, em Vênus. Ele leva você com tranquilidade pela maior parte do mapa estelar. Veja [Melhores Warframes para Iniciantes](/guides/beginner-warframes)."
     },
     {
       "cat": "start",
-      "q": "Is Warframe pay-to-win?",
-      "a": "Não. Quase tudo — Warframes, armas, mods — pode ser obtido no jogo, e a moeda premium (**platinum**) pode ser obtida de graça através de [trocas](/guides/platinum) com outros jogadores. Pagar apenas economiza tempo ou compra cosméticos; não compra poder que você não possa farmar de outra forma."
+      "q": "Warframe é pay-to-win?",
+      "a": "Não. Quase tudo — Warframes, armas, mods — pode ser conseguido dentro do jogo, e a moeda premium (**platina**) pode ser obtida de graça [negociando](/guides/platinum) com outros jogadores. Pagar só economiza tempo ou compra cosméticos; não compra um poder que você não possa farmar de outra forma."
     },
     {
       "cat": "start",
-      "q": "How long is Warframe and does it get better?",
-      "a": "Ele é enorme e amplamente livre. O início do mapa estelar é a parte mais lenta; o jogo realmente se abre quando você desbloqueia os mods corretamente, consegue um segundo frame e começa as jornadas da história. A maioria dos jogadores diz que o jogo 'clica' por volta da primeira grande jornada da história. Continue firme após o grind inicial."
+      "q": "Qual é a duração do Warframe e o jogo melhora com o tempo?",
+      "a": "Ele é enorme e, em grande parte, livre. O começo do mapa estelar é a parte mais lenta; o jogo se abre de verdade quando você desbloqueia os mods direito, consegue um segundo frame e começa as missões de história. A maioria dos jogadores diz que ele engrena por volta da primeira grande missão de história. Continue firme depois do grind inicial."
     },
     {
       "cat": "start",
-      "q": "What does Mastery Rank (MR) actually do?",
-      "a": "O MR é o nível da sua conta, obtido ao subir o nível de armas, frames e companheiros para o 30 (cada um concede maestria apenas uma vez). Ele aumenta o seu **limite diário de reputação**, desbloqueia algumas armas/mods que exigem um nível de MR, aumenta as trocas por dia e concede uma pequena capacidade inicial de mods. **Não** é um atributo de poder. Veja [Mastery Rank e Nivelamento Rápido](/guides/mastery-rank)."
+      "q": "O que o Rank de Maestria (MR) faz de verdade?",
+      "a": "O MR é o nível da sua conta, obtido ao upar armas, frames e companheiros até o 30 (cada um dá maestria uma única vez). Ele aumenta seu **limite diário de reputação**, desbloqueia algumas armas/mods que exigem um MR mínimo, aumenta as trocas por dia e dá um pouco de capacidade inicial de mods. **Não** é um atributo de poder. Veja [Rank de Maestria e Como Upar Rápido](/guides/mastery-rank)."
     },
     {
       "cat": "frames",
-      "q": "How do I get new Warframes?",
-      "a": "Duas maneiras: **farmar** as três partes (Neuroptics, Chassis, Systems) mais o diagrama e construí-los na sua Foundry, ou **comprar** o frame com platinum (que também vem com um slot e um reator). A maioria das partes de frames cai de um chefe de planeta específico ou de relics/outras atividades. Verifique onde uma parte cai no nosso [mapa de drops do Star Chart](/star-chart)."
+      "q": "Como consigo novos Warframes?",
+      "a": "De duas formas: **farmando** as três partes (Neuroptics, Chassis, Systems) mais o diagrama e construindo-os na sua Foundry, ou **comprando** o frame com platina (que também vem com um slot e um reator). A maioria das partes de frames cai do chefe de um planeta específico ou de relíquias/outras atividades. Confira onde uma parte cai no nosso [mapa de drops do Star Chart](/star-chart)."
     },
     {
       "cat": "frames",
-      "q": "I'm out of Warframe / weapon slots — what do I do?",
-      "a": "Os slots são um dos melhores usos para as suas primeiras platinum: slots de Warframe e de armas são baratos e permanentes. Venda equipamentos duplicados ou de baixo valor que você não queira e compre slots em vez de deletar itens que você passou tempo farmando. Veja [Como Conseguir Platinum](/guides/platinum) para saber como obter as platinas primeiro."
+      "q": "Estou sem slots de Warframe / arma — o que eu faço?",
+      "a": "Slots são um dos melhores usos para a sua primeira platina: slots de Warframe e de arma são baratos e permanentes. Venda equipamentos repetidos ou de pouco valor que você não quer e compre slots, em vez de apagar coisas que você gastou tempo farmando. Veja [Como Ganhar Platina](/guides/platinum) para saber como conseguir a plat primeiro."
     },
     {
       "cat": "frames",
-      "q": "In what order should I do the story quests?",
-      "a": "De modo geral: faça as jornadas conforme o mapa estelar e o Mastery Rank as desbloquearem, começando com **Vor's Prize**, depois as primeiras jornadas de frames, seguidas pela saga principal (The Second Dream → The War Within → … → The New War → 1999). Algumas exigem a conclusão de certos planetas. Ordem completa no guia [Ordem de Jornadas e História](/guides/quests)."
+      "q": "Em que ordem devo fazer as missões de história?",
+      "a": "De modo geral: faça as missões conforme o mapa estelar e o Rank de Maestria as desbloquearem, começando por **Vor's Prize**, depois as primeiras missões de frames e então a saga principal (The Second Dream → The War Within → … → The New War → 1999). Algumas só liberam depois de completar certos planetas. A ordem completa está no guia [Ordem das Missões e da História](/guides/quests)."
     },
     {
       "cat": "frames",
-      "q": "What's the best Warframe? Is there a tier list?",
-      "a": "Não existe um único melhor — depende do conteúdo e da sua build. As tier lists divergem porque priorizam atividades diferentes, e as atualizações mudam as coisas constantemente. Quase qualquer frame limpa o mapa estelar. Para o endgame, alguns poucos (frames de sobrevivência + alto dano/utilidade) se destacam. Leia [como realmente ler uma tier list](/guides/tier-list) e confira [criadores](/creators) de conteúdo confiáveis."
+      "q": "Qual é o melhor Warframe? Existe uma tier list?",
+      "a": "Não existe um único melhor — depende do conteúdo e da sua build. As tier lists discordam porque dão pesos diferentes às atividades, e as atualizações mudam as coisas o tempo todo. Quase qualquer frame completa o mapa estelar. No endgame, alguns poucos (frames com sobrevivência + bom dano/utilidade) se destacam. Leia [como interpretar uma tier list](/guides/tier-list) e confira [criadores](/creators) confiáveis."
     },
     {
       "cat": "frames",
-      "q": "Should I sell a Warframe I already have?",
-      "a": "Geralmente não — nunca venda frames difíceis de farmar ou aqueles que estão em relics sob custódia (vaulted), mesmo que duplicados, a menos que você realmente esteja sem slots e tenha certeza absoluta. Em vez disso, compre um slot. Frames Prime que você não queira podem valer **ducats** ou plat, mas o frame base dá muito trabalho para farmar novamente."
+      "q": "Devo vender um Warframe que já tenho?",
+      "a": "Em geral, não — nunca venda frames difíceis de farmar ou que dependem de relíquias vedadas, mesmo repetidos, a menos que você esteja realmente sem slots e tenha certeza. Em vez disso, compre um slot. Frames Prime que você não quer podem valer **ducados** ou plat, mas o frame base é um saco de farmar de novo."
     },
     {
       "cat": "plat",
-      "q": "How do I make platinum for free?",
-      "a": "Negocie com outros jogadores. Os itens que vendem de forma consistente são **prime parts** (de relics), **mods** (Primed/raros/riven), **arcanes** e **Ayatan sculptures**. Anuncie-os no warframe.market, acompanhe o chat de trocas e encontre os compradores em um dojo ou relay. Nosso [guia de Platinum](/guides/platinum) explica o passo a passo, e ferramentas como o [Flip Finder](/flip) e o [Set vs Parts](/comparison) ajudam você a definir os preços."
+      "q": "Como ganho platina de graça?",
+      "a": "Negocie com outros jogadores. As fontes de renda mais garantidas são **partes prime** (de relíquias), **mods** (Primed/raros/Riven), **arcanos** e **esculturas Ayatan**. Anuncie no warframe.market, fique no chat de trocas e encontre os compradores em um dojo ou relay. Nosso [guia de Platina](/guides/platinum) explica o passo a passo, e ferramentas como o [Flip Finder](/flip) e o [Set vs Parts](/comparison) ajudam você a definir preços."
     },
     {
       "cat": "plat",
-      "q": "How does trading work / what do I need to trade?",
-      "a": "Você precisa ser **Mastery Rank 2** para realizar trocas. As trocas cobram uma taxa de créditos, você tem um número de trocas por dia igual ao seu MR, e a troca acontece pessoalmente em um posto de troca no Clan Dojo ou no relay Maroo's Bazaar. Use o [warframe.market](https://warframe.market) para encontrar compradores e vendedores."
+      "q": "Como funcionam as trocas / o que preciso para negociar?",
+      "a": "Você precisa ter **Rank de Maestria 2** para negociar. As trocas cobram uma taxa em créditos, você tem um número de trocas por dia igual ao seu MR, e a troca é feita pessoalmente em um posto de trocas no Dojo de um clã ou no Maroo's Bazaar, em um relay. Use o [warframe.market](https://warframe.market) para encontrar compradores e vendedores."
     },
     {
       "cat": "plat",
-      "q": "Can I trade platinum directly to a friend?",
-      "a": "Não diretamente — a platinum só pode ser transferida como parte de uma troca de itens. Para presentear plat, um jogador oferece um item e o outro o \"compra\" pelo valor de platinum combinado. Descontos na compra de plat (os cupons de 50%/75%) são a maneira mais barata de comprar plat se você decidir gastar dinheiro real."
+      "q": "Posso transferir platina diretamente para um amigo?",
+      "a": "Não diretamente — a platina só pode ser transferida como parte de uma troca de itens. Para presentear alguém com plat, um jogador oferece um item e o outro o \"compra\" pela quantia de platina combinada. Os descontos na compra de plat (os cupons de 50%/75%) são o jeito mais barato de comprar plat se você for gastar dinheiro."
     },
     {
       "cat": "plat",
-      "q": "What should I spend my first platinum on?",
-      "a": "**Slots e batatas.** Slots de Warframe/armas (espaço permanente no inventário) e Orokin Reactors/Catalysts (que dobram a capacidade de mods de um frame/arma) oferecem a maior melhoria na qualidade de vida. Cosméticos também são válidos — apenas evite gastar plat em coisas que você pode farmar facilmente."
+      "q": "Em que devo gastar minha primeira platina?",
+      "a": "**Slots e batatas.** Slots de Warframe/arma (espaço permanente no inventário) e Reatores/Catalisadores Orokin (dobram a capacidade de mods de um frame/arma) são o que mais melhora sua experiência. Cosméticos também valem — só evite gastar plat em coisas que você consegue farmar facilmente."
     },
     {
       "cat": "plat",
-      "q": "Is my prime set worth more as a set or as parts?",
-      "a": "Geralmente, as partes individuais rendem mais no total do que o set completo, mas nem sempre, e as partes podem demorar mais para vender. Nossa [calculadora Set vs Parts](/comparison) compara os preços em tempo real do Warframe Market para que você veja exatamente qual opção é melhor agora."
+      "q": "Meu set prime vale mais como set ou em partes?",
+      "a": "Normalmente as partes avulsas rendem mais, somadas, do que o set montado, mas nem sempre, e as partes podem demorar mais para vender. Nossa [calculadora Set vs Parts](/comparison) compara os preços atuais do Warframe Market para você ver exatamente qual opção é melhor agora."
     },
     {
       "cat": "plat",
-      "q": "What are ducats and how do I get them?",
-      "a": "Ducats são a moeda do **Baro Ki'Teer**, o mercador viajante. Você os obtém vendendo prime parts nos quiosques do Void Trader nos relays. Algumas partes de baixo valor em plat dão ótimos ducats, então vale a pena acumulá-las. Nossa [ferramenta Ducat Value](/ducats) classifica as melhores partes em termos de custo-benefício de ducats por platinum para guardar."
+      "q": "O que são ducados e como consigo?",
+      "a": "Ducados são a moeda do **Baro Ki'Teer**, o mercador viajante. Você os consegue vendendo partes prime no quiosque do Void Trader em um relay. Algumas partes que valem pouca plat dão muitos ducados, então vale a pena estocá-las. Nossa [ferramenta Ducat Value](/ducats) classifica as melhores partes para guardar em ducados por platina."
     },
     {
       "cat": "farm",
-      "q": "How do relics and void traces work?",
-      "a": "As relics contêm prime parts. Você joga uma missão de **Void Fissure** com uma relic equipada para abri-la e escolher uma das recompensas; jogar com um esquadrão completo permite que todos vejam quatro opções de recompensa para escolher. **Void Traces** (obtidos em fissures) permitem que você refine relics para aumentar a chance de drops raros. Detalhes completos em [Relics & Void Traces](/guides/relics)."
+      "q": "Como funcionam as relíquias e os Void Traces?",
+      "a": "Relíquias contêm partes prime. Você faz uma missão de **Void Fissure** com uma relíquia equipada para abri-la e escolher uma das recompensas; jogando com o esquadrão completo, todos veem quatro sorteios de recompensa para escolher. Os **Void Traces** (obtidos em fissuras) permitem refinar relíquias para aumentar a chance do drop raro. Todos os detalhes em [Relíquias e Void Traces](/guides/relics)."
     },
     {
       "cat": "farm",
-      "q": "What's the best way to farm credits?",
-      "a": "O farm clássico e confiável é o **The Index** em Neptune (com um booster de créditos, rende extremamente bem), além dos contratos da Profit-Taker mais tarde. Missões infinitas e atividades diárias também ajudam. Veja [Credit Farming](/guides/credits) para as melhores rotas atuais."
+      "q": "Qual é a melhor forma de farmar créditos?",
+      "a": "O farm clássico e confiável é o **The Index**, em Netuno (com um booster de créditos ele paga muito bem), além das bounties do Profit-Taker mais adiante. Missões infinitas e atividades diárias também ajudam. Veja [Farm de Créditos](/guides/credits) para as melhores rotas atuais."
     },
     {
       "cat": "farm",
-      "q": "How do I farm Endo to upgrade my mods?",
-      "a": "A rota mais barata de Endo por platinum é comprar rivens 'lixo' com muitos re-rolls e dissolvê-los, já que o valor de Endo de um riven é fixado por uma fórmula, independentemente de seus atributos. As Ayatan sculptures (da caçada semanal da Maroo e de drops) são a fonte clássica. Veja o [guia de Endo](/guides/endo) e a [ferramenta Endo / Plat](/endo) em tempo real."
+      "q": "Como farmo Endo para upar meus mods?",
+      "a": "A forma mais barata de conseguir Endo por platina é comprar Rivens 'lixo' com muitos re-rolls e dissolvê-los, já que o valor de Endo de um Riven é definido por uma fórmula, não importam os atributos. As esculturas Ayatan (da caçada semanal de Maroo e de drops) são a fonte clássica. Veja o [guia de Endo](/guides/endo) e a [ferramenta Endo / Plat](/endo), com dados ao vivo."
     },
     {
       "cat": "farm",
-      "q": "How do I farm Kuva?",
-      "a": "O Kuva serve para fazer **re-rolls de riven** e criar armas Kuva. Os farms principais são as missões de **Kuva Survival** e **Kuva Siphon/Flood** na Kuva Fortress e por todo o mapa estelar, potencializados por coisas como a influência de um Kuva-Lich. Veja [Kuva Farming](/guides/kuva)."
+      "q": "Como farmo Kuva?",
+      "a": "Kuva serve para os **re-rolls de Riven** e para armas Kuva. Os farms principais são as missões **Kuva Survival** e **Kuva Siphon/Flood** na Kuva Fortress e pelo mapa estelar, potencializados por coisas como a influência de um Kuva Lich. Veja [Farm de Kuva](/guides/kuva)."
     },
     {
       "cat": "farm",
-      "q": "Where do I farm Orokin Cells, Neurodes and Argon Crystals?",
-      "a": "**Orokin Cells** caem bem em Saturn (Helene) e de certos chefes; **Neurodes** vêm de Deimos/Lua e do Orokin Derelict; **Argon Crystals** só caem no Void e **expiram em 24 horas**, então farme-os logo antes de precisar deles. Tabela completa na [Referência de Farm de Recursos](/guides/resources)."
+      "q": "Onde farmo Células Orokin, Neurodes e Cristais de Argônio?",
+      "a": "**Células Orokin** caem bem em Saturno (Helene) e de certos chefes; **Neurodes** vêm de Deimos/Lua e da Orokin Derelict; **Cristais de Argônio** só caem no Void e **se deterioram em 24 horas**, então farme-os logo antes de precisar. Tabela completa na [Referência de Farm de Recursos](/guides/resources)."
     },
     {
       "cat": "farm",
-      "q": "How do I get Nitain Extract?",
-      "a": "O Nitain é comprado principalmente nas ofertas de Cred da **Nightwave** (a trilha de recompensas sazonais) e, ocasionalmente, em caches de recursos em missões de Sabotage e contratos de Ghoul. Estoque quando aparecer na loja da Nightwave. Veja [Reputação e Sindicatos](/guides/standing)."
+      "q": "Como consigo Extrato de Nitain?",
+      "a": "O Nitain é comprado principalmente nas ofertas de Cred da **Nightwave** (a trilha de recompensas sazonal) e, de vez em quando, vem de caches de recursos em missões Sabotage e de bounties de Ghoul. Faça estoque quando ele aparecer na loja da Nightwave. Veja [Reputação e Syndicates](/guides/standing)."
     },
     {
       "cat": "farm",
-      "q": "A Smeeta Kavat / resource booster — worth it for farming?",
-      "a": "Sim. O bônus Charm de um **Smeeta Kavat** pode dobrar ou multiplicar a coleta de recursos, e um booster de recursos/chance de drop acumula por cima. Para qualquer farm sério de recursos ou Kuva, trazer um Smeeta e/ou um booster melhora drasticamente a sua taxa por hora."
+      "q": "Smeeta Kavat / booster de recursos — vale a pena para farmar?",
+      "a": "Sim. O buff Charm de um **Smeeta Kavat** pode dobrar ou multiplicar os recursos coletados, e um booster de recursos/chance de drop acumula com ele. Em qualquer farm sério de recursos ou Kuva, levar um Smeeta e/ou um booster melhora muito o seu rendimento por hora."
     },
     {
       "cat": "power",
-      "q": "How does modding work? Why am I so weak?",
-      "a": "Como funciona o modding? Por que sou tão fraco? É dos mods que vem quase todo o seu poder — uma arma nova sem mods foi feita para parecer fraca. Cada item tem uma **capacidade de mods** (aumentada ao subir de nível e com um Orokin Reactor/Catalyst), e as **polaridades** reduzem pela metade o custo de um mod correspondente. Priorize dano e multishot nas armas, e sobrevivência nos frames. Veja [Mods Essenciais e Sobrevivência](/guides/mods)."
+      "q": "Como funcionam os mods? Por que sou tão fraco?",
+      "a": "É dos mods que vem quase todo o seu poder — uma arma nova sem mods é feita para parecer fraca. Cada item tem uma **capacidade de mods** (aumentada ao upar e com um Reator/Catalisador Orokin), e as **polaridades** reduzem pela metade o custo de um mod correspondente. Priorize dano e multishot nas armas e sobrevivência nos frames. Veja [Mods Essenciais e Sobrevivência](/guides/mods)."
     },
     {
       "cat": "power",
-      "q": "What are the must-have mods for a new player?",
-      "a": "Nas armas: **Serration/Hornet Strike** (dano base) e um mod de **multishot** (Split Chamber, Barrel Diffusion) aproximadamente triplicam seu dano. Nos frames: **Vitality** (vida) e **Redirection** (escudos) para sobrevivência, além de **Streamline/Intensify** para habilidades. Pegue os mods de dano elemental também. Detalhes no [guia de Mods](/guides/mods)."
+      "q": "Quais são os mods obrigatórios para um jogador novo?",
+      "a": "Nas armas de fogo: **Serration/Hornet Strike** (dano base) e um mod de **multishot** (Split Chamber, Barrel Diffusion) praticamente triplicam seu dano. Nos frames: **Vitality** (vida) e **Redirection** (escudos) para sobreviver, além de **Streamline/Intensify** para as habilidades. Pegue também os mods de dano elemental. Detalhes no [guia de Mods](/guides/mods)."
     },
     {
       "cat": "power",
-      "q": "What is shield gating and why does everyone talk about it?",
-      "a": "O shield gating concede uma breve janela de invulnerabilidade quando seus escudos quebram, permitindo que você sobreviva a mortes instantâneas (one-shots) em conteúdos de nível alto. Builds que restauram escudos rapidamente (Brief Respite, mods Augur, truques com a Decaying Dragon Key) encadeiam essa janela para manter você efetivamente imortal. É a espinha dorsal da sobrevivência no Steel Path — veja [Mods Essenciais e Sobrevivência](/guides/mods)."
+      "q": "O que é shield gating e por que todo mundo fala disso?",
+      "a": "O shield gating dá uma breve janela de invulnerabilidade quando seus escudos quebram, para você sobreviver a one-shots em conteúdo de nível alto. Builds que restauram os escudos rapidamente (Brief Respite, mods Augur, truques com a Decaying Dragon Key) encadeiam essa janela para ficar praticamente imortais. É a base da sobrevivência no Steel Path — veja [Mods Essenciais e Sobrevivência](/guides/mods)."
     },
     {
       "cat": "power",
-      "q": "What is Forma and how do I use it?",
-      "a": "A **Forma** adiciona ou altera uma polaridade em um slot, permitindo que você equipe mods mais fortes ou em maior quantidade — ao custo de resetar o item para o nível 0 para nivelá-lo novamente. É assim que você finaliza uma build séria. Você fabrica a Forma a partir de um diagrama (relics/login/mercado) usando recursos. Novos jogadores não precisam de Forma até que a build esteja maximizada de outras formas."
+      "q": "O que é Forma e como usar?",
+      "a": "A **Forma** adiciona ou muda a polaridade de um slot, permitindo encaixar mais mods ou mods mais fortes — em troca, o item volta ao nível 0 e precisa ser upado de novo. É assim que se finaliza uma build séria. Você fabrica Forma a partir de um diagrama (relíquias/login/mercado) usando recursos. Jogadores novos não precisam de Forma até que a build já esteja no máximo de resto."
     },
     {
       "cat": "power",
-      "q": "What are Riven mods and are they worth it?",
-      "a": "Os Rivens são mods específicos de armas com atributos aleatórios que você pode re-rollar com Kuva. Um bom riven pode aumentar massivamente o poder de uma arma, mas eles são um poço sem fundo de endgame/plat — você precisa ser **Mastery Rank 8** para usá-los. Mesmo os rivens ruins são úteis como Endo barato. Veja [Mods Riven Explicados](/guides/riven) e avalie o preço do seu com a [ferramenta Riven Value](/riven-value)."
+      "q": "O que são mods Riven e eles valem a pena?",
+      "a": "Rivens são mods específicos de cada arma, com atributos aleatórios que você pode sortear de novo com Kuva. Um bom Riven pode fortalecer muito uma arma, mas é um buraco sem fundo de endgame/plat — você precisa ter **Rank de Maestria 8** para usá-los. Até Rivens ruins são úteis como Endo barato. Veja [Mods Riven Explicados](/guides/riven) e calcule o preço do seu com a [ferramenta Riven Value](/riven-value)."
     },
     {
       "cat": "end",
-      "q": "What is the Steel Path and how do I unlock it?",
-      "a": "O Steel Path é uma versão mais difícil de todo o mapa estelar (inimigos com +100 níveis e muito mais vida/armadura/escudos) que você desbloqueia ao **limpar o mapa estelar normal**. Ele concede recompensas bônus e **Steel Essence**, que serve para comprar adaptadores incarnon, arcanes, kuva e mais com o Teshin. Leia [Steel Path e Steel Essence](/guides/steel-path)."
+      "q": "O que é o Steel Path e como desbloqueio?",
+      "a": "O Steel Path é uma versão mais difícil de todo o mapa estelar (inimigos com +100 níveis e muito mais vida/armadura/escudos) que você desbloqueia ao **completar o mapa estelar normal**. Ele dá recompensas bônus e **Steel Essence**, que compra adaptadores Incarnon, arcanos, Kuva e mais com Teshin. Leia [Steel Path e Steel Essence](/guides/steel-path)."
     },
     {
       "cat": "end",
-      "q": "How do I start hunting Eidolons?",
-      "a": "Os Eidolons são os sentients gigantes nas **Plains of Eidolon à noite**. Você precisa de um **Amp** decente (arma do operador) e de uma maneira de remover os escudos deles (como um Volt/Unairu). Comece derrotando o primeiro sozinho (o Teralyst) para aprender as mecânicas, depois progrida para o Tridolon completo. Veja [Caça aos Eidolons](/guides/eidolon)."
+      "q": "Como começo a caçar Eidolons?",
+      "a": "Eidolons são os sentients gigantes das **Plains of Eidolon à noite**. Você precisa de um **Amp** (arma do operador) decente e de um jeito de remover os escudos deles (como um Volt/Unairu). Comece enfrentando o primeiro (o Teralyst) sozinho para aprender as mecânicas e depois avance para o Tridolon completo. Veja [Caça aos Eidolons](/guides/eidolon)."
     },
     {
       "cat": "end",
-      "q": "What is the Helminth system and subsuming?",
-      "a": "O Helminth (desbloqueado através da jornada **Heart of Deimos**) permite que você 'subsuma' permanentemente um Warframe para desbloquear uma de suas habilidades e, em seguida, injete essa habilidade em outro frame no lugar de um de seus poderes. É uma ferramenta enorme para criação de builds — subsunções populares adicionam bônus de dano, cura ou controle de grupo a frames que não os possuem. Veja [Helminth e Subsunções](/guides/helminth)."
+      "q": "O que é o sistema Helminth e o que é subsumir?",
+      "a": "O Helminth (desbloqueado pela missão **Heart of Deimos**) permite 'subsumir' permanentemente um Warframe para liberar uma das habilidades dele e depois injetar essa habilidade em outro frame, no lugar de um dos poderes dele. É uma ferramenta enorme para montar builds — os subsumes populares adicionam buffs de dano, cura ou controle de grupo a frames que não têm isso. Veja [Helminth e Subsumes](/guides/helminth)."
     },
     {
       "cat": "end",
-      "q": "What are Archon Shards?",
-      "a": "As Archon Shards são bônus permanentes de atributos (vida, força de habilidade, energia, etc.) que você encaixa em um Warframe através do Helminth. Você as obtém na **Archon Hunt** semanal. Shards Tauforged concedem um bônus maior. Elas são uma fonte de poder de alto nível — veja [Archon Shards](/guides/archon-shards)."
+      "q": "O que são Archon Shards?",
+      "a": "Archon Shards são bônus permanentes de atributos (vida, força de habilidade, energia etc.) que você encaixa em um Warframe pelo Helminth. Você as consegue na **Archon Hunt** semanal. Shards Tauforged dão um bônus maior. São uma fonte de poder de alto nível — veja [Archon Shards](/guides/archon-shards)."
     },
     {
       "cat": "end",
-      "q": "What is Duviri and do I need to finish quests to play it?",
-      "a": "Duviri é um cenário aberto somado a um modo roguelike (a Duviri Experience / Circuit) que é **acessível desde o início do jogo** — sem pré-requisitos. O Circuit recompensa com Warframes e adaptadores de armas Incarnon semanalmente, e sua versão no Steel Path é um ótimo ciclo de recompensas de endgame. Veja [O Guia do The Duviri Paradox](/guides/duviri)."
+      "q": "O que é Duviri e preciso terminar missões para jogar?",
+      "a": "Duviri é um cenário aberto com um modo roguelike (Duviri Experience / Circuit) **acessível desde o comecinho do jogo** — sem pré-requisitos. O Circuit recompensa com Warframes e adaptadores Incarnon de armas toda semana, e a versão Steel Path é um ótimo ciclo de recompensas de endgame. Veja [o Guia de The Duviri Paradox](/guides/duviri)."
     },
     {
       "cat": "end",
-      "q": "How do I cap my daily standing and why is it limited?",
-      "a": "Seu limite diário de reputação está atrelado ao seu Mastery Rank — aproximadamente **1.000 + 500 × MR** por dia, por sindicato. Aumentar o MR é a única maneira de aumentá-lo. Priorize os sindicatos cujas recompensas você deseja. Veja [Reputação e Sindicatos](/guides/standing)."
+      "q": "Como atinjo o limite diário de reputação e por que ele existe?",
+      "a": "Seu limite diário de reputação depende do Rank de Maestria — aproximadamente **1.000 + 500 × MR** por dia, por Syndicate. Aumentar o MR é a única forma de aumentar esse limite. Priorize os Syndicates cujas recompensas você quer. Veja [Reputação e Syndicates](/guides/standing)."
     }
   ],
   "categories": [
     {
       "key": "start",
-      "title": "Getting Started",
+      "title": "Primeiros Passos",
       "icon": "mdi-rocket-launch-outline"
     },
     {
       "key": "frames",
-      "title": "Warframes & Progression",
+      "title": "Warframes e Progressão",
       "icon": "mdi-account-group-outline"
     },
     {
       "key": "plat",
-      "title": "Platinum & Trading",
+      "title": "Platina e Trocas",
       "icon": "mdi-cash-multiple"
     },
     {
       "key": "farm",
-      "title": "Farming & Resources",
+      "title": "Farm e Recursos",
       "icon": "mdi-timer-sand"
     },
     {
       "key": "power",
-      "title": "Mods & Builds",
+      "title": "Mods e Builds",
       "icon": "mdi-cog-outline"
     },
     {
       "key": "end",
-      "title": "Endgame & Systems",
+      "title": "Endgame e Sistemas",
       "icon": "mdi-skull-outline"
     }
   ]

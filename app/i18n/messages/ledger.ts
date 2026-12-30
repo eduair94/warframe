@@ -71,8 +71,7 @@ export default {
         delete: "Delete this trade",
         buy: "Buy",
         sell: "Sell",
-        count: "{n} trades recorded",
-        countOne: "1 trade recorded",
+        count: "{n} trade recorded | {n} trades recorded",
         uncovered: "No purchase on record for part of this sale",
       },
       empty: {
@@ -153,8 +152,7 @@ export default {
         delete: "Eliminar esta operación",
         buy: "Compra",
         sell: "Venta",
-        count: "{n} operaciones registradas",
-        countOne: "1 operación registrada",
+        count: "{n} operación registrada | {n} operaciones registradas",
         uncovered: "Sin compra registrada para parte de esta venta",
       },
       empty: {
@@ -235,8 +233,7 @@ export default {
         delete: "Excluir esta troca",
         buy: "Compra",
         sell: "Venda",
-        count: "{n} trocas registradas",
-        countOne: "1 troca registrada",
+        count: "{n} troca registrada | {n} trocas registradas",
         uncovered: "Nenhuma compra registrada para parte desta venda",
       },
       empty: {
@@ -317,8 +314,7 @@ export default {
         delete: "Diesen Trade löschen",
         buy: "Kauf",
         sell: "Verkauf",
-        count: "{n} Trades erfasst",
-        countOne: "1 Trade erfasst",
+        count: "{n} Trade erfasst | {n} Trades erfasst",
         uncovered: "Für einen Teil dieses Verkaufs ist kein Kauf erfasst",
       },
       empty: {
@@ -399,8 +395,7 @@ export default {
         delete: "Supprimer cet échange",
         buy: "Achat",
         sell: "Vente",
-        count: "{n} échanges enregistrés",
-        countOne: "1 échange enregistré",
+        count: "{n} échange enregistré | {n} échanges enregistrés",
         uncovered: "Aucun achat enregistré pour une partie de cette vente",
       },
       empty: {
@@ -481,8 +476,7 @@ export default {
         delete: "Удалить эту сделку",
         buy: "Покупка",
         sell: "Продажа",
-        count: "Записано сделок: {n}",
-        countOne: "Записана 1 сделка",
+        count: "Записана {n} сделка | Записано {n} сделки | Записано {n} сделок",
         uncovered: "Часть этой продажи не подкреплена покупкой",
       },
       empty: {
@@ -563,8 +557,7 @@ export default {
         delete: "이 거래 삭제",
         buy: "매수",
         sell: "매도",
-        count: "거래 {n}건 기록됨",
-        countOne: "거래 1건 기록됨",
+        count: "거래 {n}건 기록됨 | 거래 {n}건 기록됨",
         uncovered: "이 판매의 일부에 매입 기록이 없습니다",
       },
       empty: {
@@ -645,8 +638,7 @@ export default {
         delete: "この取引を削除",
         buy: "買い",
         sell: "売り",
-        count: "{n}件の取引を記録済み",
-        countOne: "1件の取引を記録済み",
+        count: "{n}件の取引を記録済み | {n}件の取引を記録済み",
         uncovered: "この売却の一部に購入記録がありません",
       },
       empty: {
@@ -727,8 +719,7 @@ export default {
         delete: "删除此交易",
         buy: "买",
         sell: "卖",
-        count: "已记录 {n} 笔交易",
-        countOne: "已记录 1 笔交易",
+        count: "已记录 {n} 笔交易 | 已记录 {n} 笔交易",
         uncovered: "本次卖出有部分数量没有买入记录",
       },
       empty: {
@@ -809,8 +800,7 @@ export default {
         delete: "刪除此交易",
         buy: "買",
         sell: "賣",
-        count: "已記錄 {n} 筆交易",
-        countOne: "已記錄 1 筆交易",
+        count: "已記錄 {n} 筆交易 | 已記錄 {n} 筆交易",
         uncovered: "此筆賣出有部分沒有對應的買入紀錄",
       },
       empty: {
@@ -891,8 +881,7 @@ export default {
         delete: "Usuń tę transakcję",
         buy: "Kupno",
         sell: "Sprzedaż",
-        count: "{n} zapisanych transakcji",
-        countOne: "1 zapisana transakcja",
+        count: "{n} zapisana transakcja | {n} zapisane transakcje | {n} zapisanych transakcji",
         uncovered: "Brak zapisanego zakupu dla części tej sprzedaży",
       },
       empty: {
@@ -973,8 +962,7 @@ export default {
         delete: "Elimina questo scambio",
         buy: "Acquisto",
         sell: "Vendita",
-        count: "{n} scambi registrati",
-        countOne: "1 scambio registrato",
+        count: "{n} scambio registrato | {n} scambi registrati",
         uncovered: "Nessun acquisto registrato per parte di questa vendita",
       },
       empty: {
@@ -1055,8 +1043,7 @@ export default {
         delete: "Видалити цю угоду",
         buy: "Купівля",
         sell: "Продаж",
-        count: "Записано {n} угод",
-        countOne: "Записано 1 угоду",
+        count: "Записано {n} угоду | Записано {n} угоди | Записано {n} угод",
         uncovered: "Немає записаної купівлі для частини цього продажу",
       },
       empty: {

@@ -114,7 +114,7 @@
 
           <div class="an-count">
             {{ t('formaRelics.count', { n: filtered.length }, filtered.length) }}
-            <span v-if="hiddenVaulted" class="an-hidden">{{ t('relicFarming.hidden.vaulted', { n: hiddenVaulted }) }}</span>
+            <span v-if="hiddenVaulted" class="an-hidden">{{ t('formaRelics.hidden', { n: hiddenVaulted }) }}</span>
           </div>
         </section>
 

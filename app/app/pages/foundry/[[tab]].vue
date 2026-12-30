@@ -50,7 +50,7 @@
           <div class="an-hero__deal">
             <div class="an-hero__deal-label">{{ t('foundry.hero.rankLabel') }}</div>
             <div class="an-hero__deal-plat">{{ summary.rank.label }}<span>{{ t('foundry.hero.mrShort') }}</span></div>
-            <div class="an-hero__deal-name">{{ t('foundry.hero.points', { n: fmtInt(summary.points) }) }}</div>
+            <div class="an-hero__deal-name">{{ t('foundry.hero.points', { n: fmtInt(summary.points) }, summary.points) }}</div>
             <div class="an-hero__deal-sub">{{ nextRankLine }}</div>
           </div>
         </header>
