@@ -8,7 +8,7 @@
       @click="$emit('click')"
     >
       {{ fixPrice(lastCompleted.avg_price) }}
-      <v-icon v-if="showIcon" size="small" color="primary">mdi-information-outline</v-icon>
+      <i v-if="showIcon" class="mdi mdi-information-outline v-icon v-icon--size-small text-primary notranslate" aria-hidden="true" />
     </component>
     <div v-else>-</div>
   </div>
