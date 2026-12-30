@@ -30,23 +30,23 @@ export interface StarWorld {
 }
 
 export const STAR_WORLDS: Readonly<Record<string, StarWorld>> = {
-  Mercury: { system: 'origin', art: 'mercury', shape: 'sphere', orbit: 0, angle: 192, size: 1.6, color: '#a98a45' },
-  Venus: { system: 'origin', art: 'venus', shape: 'sphere', orbit: 1, angle: 138, size: 2.3, color: '#c08a4a' },
-  Earth: { system: 'origin', art: 'earth', shape: 'sphere', orbit: 2, angle: 98, size: 2.4, color: '#2f5a86' },
-  Lua: { system: 'origin', art: 'lua', shape: 'sphere', parent: 'Earth', angle: 11, size: 1.1, color: '#a9a5a0' },
-  Mars: { system: 'origin', art: 'mars', shape: 'sphere', orbit: 3, angle: 18, size: 2.1, color: '#a5492f' },
-  Phobos: { system: 'origin', art: 'phobos', shape: 'sphere', parent: 'Mars', angle: 48, size: 0.95, color: '#4b4039' },
-  Deimos: { system: 'origin', art: 'deimos', shape: 'sphere', parent: 'Mars', angle: 344, size: 0.95, color: '#8a4a1c' },
-  Ceres: { system: 'origin', art: 'ceres', shape: 'sphere', orbit: 4, angle: 340, size: 1.5, color: '#4d4a33' },
-  Jupiter: { system: 'origin', art: 'jupiter', shape: 'sphere', orbit: 5, angle: 276, size: 4.6, color: '#a06a3a' },
+  Mercury: { system: 'origin', art: 'mercury', shape: 'sphere', orbit: 0, angle: 195, size: 1.6, color: '#a98a45' },
+  Venus: { system: 'origin', art: 'venus', shape: 'sphere', orbit: 1, angle: 120, size: 2.3, color: '#c08a4a' },
+  Earth: { system: 'origin', art: 'earth', shape: 'sphere', orbit: 2, angle: 86, size: 2.4, color: '#2f5a86' },
+  Lua: { system: 'origin', art: 'lua', shape: 'sphere', parent: 'Earth', angle: 39, size: 1.1, color: '#a9a5a0' },
+  Mars: { system: 'origin', art: 'mars', shape: 'sphere', orbit: 3, angle: 12, size: 2.1, color: '#a5492f' },
+  Phobos: { system: 'origin', art: 'phobos', shape: 'sphere', parent: 'Mars', angle: 47, size: 0.95, color: '#4b4039' },
+  Deimos: { system: 'origin', art: 'deimos', shape: 'sphere', parent: 'Mars', angle: 338, size: 0.95, color: '#8a4a1c' },
+  Ceres: { system: 'origin', art: 'ceres', shape: 'sphere', orbit: 4, angle: 329, size: 1.5, color: '#4d4a33' },
+  Jupiter: { system: 'origin', art: 'jupiter', shape: 'sphere', orbit: 5, angle: 267, size: 4.6, color: '#a06a3a' },
   Europa: { system: 'origin', art: 'europa', shape: 'sphere', parent: 'Jupiter', angle: 19, size: 1.3, color: '#5d7268' },
-  Saturn: { system: 'origin', art: 'saturn', shape: 'sphere', orbit: 6, angle: 236, size: 3.9, reach: 1.7, color: '#d6b068' },
-  Uranus: { system: 'origin', art: 'uranus', shape: 'sphere', orbit: 7, angle: 199, size: 3.1, reach: 1.5, color: '#b4dbe6' },
-  Neptune: { system: 'origin', art: 'neptune', shape: 'sphere', orbit: 8, angle: 117, size: 3.1, color: '#3f66c0' },
-  Pluto: { system: 'origin', art: 'pluto', shape: 'sphere', orbit: 9, angle: 89, size: 1.6, color: '#9aa5cf' },
-  Eris: { system: 'origin', art: 'eris', shape: 'sphere', orbit: 10, angle: 9, size: 1.7, color: '#a0705f' },
-  Sedna: { system: 'origin', art: 'sedna', shape: 'sphere', orbit: 11, angle: 312, size: 2, color: '#5e2e1c' },
-  'Kuva Fortress': { system: 'origin', art: 'kuva-fortress', shape: 'object', parent: 'Sedna', angle: 27, size: 1.6, reach: 1.15 },
+  Saturn: { system: 'origin', art: 'saturn', shape: 'sphere', orbit: 6, angle: 242, size: 3.9, reach: 1.7, color: '#d6b068' },
+  Uranus: { system: 'origin', art: 'uranus', shape: 'sphere', orbit: 7, angle: 213, size: 3.1, reach: 1.5, color: '#b4dbe6' },
+  Neptune: { system: 'origin', art: 'neptune', shape: 'sphere', orbit: 8, angle: 108, size: 3.1, color: '#3f66c0' },
+  Pluto: { system: 'origin', art: 'pluto', shape: 'sphere', orbit: 9, angle: 88, size: 1.6, color: '#9aa5cf' },
+  Eris: { system: 'origin', art: 'eris', shape: 'sphere', orbit: 10, angle: 7, size: 1.7, color: '#a0705f' },
+  Sedna: { system: 'origin', art: 'sedna', shape: 'sphere', orbit: 11, angle: 318, size: 2, color: '#5e2e1c' },
+  'Kuva Fortress': { system: 'origin', art: 'kuva-fortress', shape: 'object', parent: 'Sedna', angle: 26, size: 1.6, reach: 1.15 },
   Void: { system: 'origin', art: 'void', shape: 'object', angle: 0, size: 2.8, reach: 1.15 },
   Zariman: { system: 'origin', art: 'zariman', shape: 'object', angle: 0, size: 2.8, reach: 1.15 },
   Duviri: { system: 'origin', art: 'duviri', shape: 'object', angle: 0, size: 2.8, reach: 1.15 },
@@ -143,8 +143,8 @@ export function flatStarMap(system: StarSystem, all: string[], narrow: boolean):
   const width = narrow ? 640 : 1000
   const font = narrow ? 21 : 17
   const perRow = narrow ? 4 : 7
-  const rowHeight = narrow ? 138 : 124
-  const mapHeight = system === 'tau' ? (narrow ? 700 : 640) : narrow ? 880 : 740
+  const rowHeight = narrow ? 138 : 136
+  const mapHeight = system === 'tau' ? (narrow ? 700 : 640) : narrow ? 880 : 780
   const height = mapHeight + Math.ceil(zones.length / perRow) * rowHeight
 
   const tau = system === 'tau'
@@ -156,7 +156,7 @@ export function flatStarMap(system: StarSystem, all: string[], narrow: boolean):
   const reachY = mapHeight / 2 - (narrow ? 52 : 58)
   const place = new Map<string, FlatWorld>()
   const orbits: FlatMap['orbits'] = []
-  const radius = (w: StarWorld) => (narrow ? 11 : 9) + w.size * (narrow ? 5.6 : 7.2)
+  const radius = (w: StarWorld) => narrow ? 11 + w.size * 5.6 : 13 + w.size * 8
   const add = (name: string, x: number, y: number, r: number) =>
     place.set(name, { name, x: Math.round(x), y: Math.round(y), r: Math.round(r), half: Math.round(r * (starWorld(name).reach ?? 1)), lines: nameLines(name) })
 
@@ -192,7 +192,7 @@ export function flatStarMap(system: StarSystem, all: string[], narrow: boolean):
     const row = Math.floor(i / perRow)
     const inRow = Math.min(perRow, shelf.length - row * perRow)
     const step = width / inRow
-    add(name, step * ((i % perRow) + 0.5), mapHeight + row * rowHeight + 36, narrow ? 31 : 33)
+    add(name, step * ((i % perRow) + 0.5), mapHeight + row * rowHeight + 36, narrow ? 31 : 36)
   })
 
   const railAt = (key: string) => [...place.values()].find((p) => starWorld(p.name) === STAR_WORLDS[key])

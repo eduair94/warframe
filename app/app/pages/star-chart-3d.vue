@@ -14,6 +14,7 @@
         :selected="selected"
         :highlighted="highlightedWorlds"
         :system="system"
+        :covered="mapCovered"
         @select="onSceneSelect"
         @unsupported="unsupported = true; trackAction('webgl_unsupported')"
         @ready="onSceneReady"
@@ -24,7 +25,7 @@
         <div class="sc3-hud__corner sc3-hud__corner--tl" aria-hidden="true"></div>
         <div class="sc3-hud__corner sc3-hud__corner--br" aria-hidden="true"></div>
 
-        <header class="sc3-head">
+        <header class="sc3-head" :class="{ 'is-panel-open': panelOpen }">
           <div class="an-eyebrow">{{ t('starChart3d.eyebrow') }}</div>
           <h1 class="sc3-title">{{ t(`starSystems.${system}`) }}</h1>
           <StarSystemSwitch v-model="system" class="sc3-switch" :counts="loading ? null : systemCounts" />
@@ -404,7 +405,7 @@ function onGuideLocate(payload: { item: string; planet?: string; node?: string }
   findItem.value = payload.item
   if (payload.planet && planetsByName.value[payload.planet]) {
     selectPlanet(payload.planet) // sets focusItem = findItem, opens the focus node
-    const p = planetsByName.value[payload.planet]
+    const p = planetsByName.value[payload.planet]!
     if (payload.node && p.nodes.some((n) => n.location === payload.node)) {
       openNode.value = payload.node
     }
@@ -563,6 +564,24 @@ function onSceneSelect(name: string | null) {
     selected.value = ''
     focusItem.value = ''
   }
+}
+
+/** What the header, the panel and the controls cover of the map. */
+function mapCovered() {
+  const part = (name: string) => {
+    const el = mapEl.value?.querySelector<HTMLElement>(name)
+    return el?.offsetHeight ? el : null
+  }
+  const total = mapEl.value?.clientHeight ?? 0
+  const head = part('.sc3-head')
+  const panel = part('.sc3-panel')
+  const dock = part('.sc3-dock')
+  const top = head ? head.offsetTop + head.offsetHeight : 0
+  if (mobile.value) {
+    const lowest = part('.sc3-search') ?? dock ?? panel
+    return { top, right: 0, bottom: lowest ? total - lowest.offsetTop : 0, left: 0 }
+  }
+  return { top, right: panel ? panel.offsetWidth + 26 : 0, bottom: dock ? total - dock.offsetTop : 40, left: 0 }
 }
 
 // Selecting a world keeps an active item search alive: the map highlight
@@ -1622,6 +1641,24 @@ onBeforeUnmount(() => {
     top: 12px;
     left: 14px;
     right: 14px;
+  }
+  .sc3-head .an-eyebrow {
+    display: none;
+  }
+  .sc3-head__links {
+    gap: 8px;
+  }
+  .sc3-guide-btn,
+  .sc3-forma-btn {
+    padding: 4px 8px;
+    letter-spacing: 0.04em;
+  }
+  .sc3-2d {
+    letter-spacing: 0.02em;
+  }
+  /* what is left of the map belongs to the chosen world */
+  .sc3-head.is-panel-open {
+    display: none;
   }
   .sc3-stats {
     display: none;

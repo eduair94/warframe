@@ -58,10 +58,10 @@ for (const narrow of [false, true]) {
       test(`${system}, ${narrow ? 'phone' : 'desktop'}, ${title}: no world or name covers another`, () => {
         const map = flatStarMap(system, names, narrow)
         assert.equal(map.worlds.length, names.filter((n) => starSystemOf(n) === system).length)
-        // What each one takes: its disc, and its name under it.
+        // What each one takes: its disc, and under it its name and (on a desktop) its value.
         const boxes = map.worlds.map((w) => {
           const half = Math.max(...w.lines.map((l) => l.length)) * map.font * 0.25
-          return { name: w.name, disc: w, text: { l: w.x - half, r: w.x + half, t: w.y + w.r + 4, b: w.y + w.r + 4 + map.font * 1.05 * w.lines.length } }
+          return { name: w.name, disc: w, text: { l: w.x - half, r: w.x + half, t: w.y + w.r + 4, b: w.y + w.r + 4 + map.font * 1.05 * (w.lines.length + (narrow ? 0 : 1)) } }
         })
         const clash = []
         for (const a of boxes) {

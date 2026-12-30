@@ -24,6 +24,10 @@ Backend/build tooling. Not the `sync_*.ts` importers (those live at repo root an
   missing sections, FAQs and changed link/source/video metadata even when review dates match;
   prose-only corrections still require an honest source review-date update. `npm run guides:test` checks
   refresh integrity (literal parsing, renderer inputs, video outages, grounding, honest dates).
+- **`star-chart-art/`** — pictures of the worlds in `/star-chart` and `/star-chart-3d`. `worlds.json` holds
+  the prompts; `generate.mjs` paints them with OpenAI (paid, about USD 0.04 each; skips what exists; the raw
+  files stay outside the repo) and `build.py` turns them into `app/public/img/worlds/`. A new world also
+  goes in `app/app/utils/starSystems.ts`, whose test checks that no name covers another world.
 - **`pc-egress/`** — warframe.market egress through the owner's always-on home PC (`ssh omen15`):
   reverse dynamic SSH tunnel loop (`pc-egress-tunnel.ps1`, run at boot by the scheduled task that
   `install-task.ps1` registers) + `warframe-pc-egress-free.sh`, the restricted key's forced command

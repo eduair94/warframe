@@ -417,6 +417,11 @@ const worlds = computed(() =>
     .map((w) => ({ planet: w.name, value: w.value }))
     .sort((a, b) => b.value - a.value),
 )
+// Tau has two worlds: beside its map there is room to open the best one at once.
+watch([system, () => planets.value.length], () => {
+  const best = worlds.value[0]
+  if (system.value === 'tau' && best && !selected.value && !mobile.value) selectPlanet(best.planet)
+}, { flush: 'post' })
 function pickWorld(name: string) {
   trackPlanetSelect(name, 'list')
   selectPlanet(name)
@@ -445,7 +450,7 @@ function onGuideLocate(payload: { item: string; planet?: string; node?: string }
   if (payload.planet && planetsByName.value[payload.planet]) {
     selectPlanet(payload.planet)
     focusItem.value = payload.item || ''
-    const p = planetsByName.value[payload.planet]
+    const p = planetsByName.value[payload.planet]!
     const target =
       (payload.node && p.nodes.find((n: any) => n.location === payload.node)) ||
       p.nodes.find((n: any) =>
@@ -474,7 +479,7 @@ function onSvgKey(e: KeyboardEvent) {
   e.preventDefault()
   const cur = order.indexOf(selected.value)
   const dir = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : -1
-  const next = order[(cur + dir + order.length) % order.length] || order[0]
+  const next = order[(cur + dir + order.length) % order.length]!
   selectPlanet(next)
 }
 function toggleNode(location: string) {

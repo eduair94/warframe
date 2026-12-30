@@ -30,12 +30,21 @@ export interface GalaxyWorld {
   t: number
 }
 
+export interface MapInsets {
+  top: number
+  right: number
+  bottom: number
+  left: number
+}
+
 const props = defineProps<{
   worlds: GalaxyWorld[]
   selected: string
   /** item-search mode: world names that drop the searched item (null = off) */
   highlighted: string[] | null
   system: StarSystem
+  /** What the page draws over each side of the map, in px: the scene is framed in the rest. */
+  covered: () => MapInsets
 }>()
 
 const emit = defineEmits<{
@@ -73,6 +82,16 @@ function orbitRadius(i: number) {
 function yJitter(i: number) {
   return Math.sin(i * 2.7) * 1.5
 }
+/** How much bigger than its orbit asks a world is drawn, so that it is seen in the whole view. */
+let bodyScale = 1
+function setBodyScale() {
+  const upright = (wrap.value?.clientWidth ?? 1000) < 700
+  bodyScale = props.system === 'tau' ? 1 : upright ? 1.9 : 1.45
+}
+/** Zones go around the back and the sides: in front they would be next to the lens. */
+function zoneAngle(i: number, count: number) {
+  return count > 1 ? 160 + (i * 220) / (count - 1) : 200
+}
 function around(angle: number, r: number, y: number): THREE.Vector3 {
   const a = (angle * Math.PI) / 180
   return new THREE.Vector3(r * Math.cos(a), y, r * Math.sin(a))
@@ -93,6 +112,10 @@ interface WorldObj {
   pick: THREE.Mesh
   halo: THREE.Sprite
   label: THREE.Sprite
+  /** Half the width of its text, in px of the label's texture. */
+  labelHalf: number
+  /** Where the label is on the screen, for taps on it; null while it is not drawn. */
+  labelBox: { x0: number; y0: number; x1: number; y1: number } | null
   pos: THREE.Vector3
   radius: number
   t: number
@@ -135,12 +158,6 @@ let downY = 0
 let downAt = 0
 
 const ORIGIN = new THREE.Vector3(0, 0, 0)
-/** The view of a whole system: what the camera looks at and from how far. */
-const HOME: Record<StarSystem, { target: THREE.Vector3; from: THREE.Vector3 }> = {
-  origin: { target: ORIGIN, from: new THREE.Vector3(0, 84, 136) },
-  tau: { target: new THREE.Vector3(13, 0, 15), from: new THREE.Vector3(0, 42, 84) },
-}
-
 interface CamTween {
   t0: number
   dur: number
@@ -148,8 +165,14 @@ interface CamTween {
   toT: THREE.Vector3
   fromP: THREE.Vector3
   toP: THREE.Vector3
+  fromShift: THREE.Vector2
+  toShift: THREE.Vector2
 }
 let camTween: CamTween | null = null
+/** How far the middle of the picture is from the middle of the canvas, in px. */
+const shift = new THREE.Vector2()
+/** The whole system is on show and the reader has not moved the camera. */
+let atHome = true
 /** Seconds of the clock until which the worlds turn: what moves by itself stops after five. */
 let movesUntil = 5
 
@@ -242,30 +265,30 @@ function dress(mat: THREE.MeshStandardMaterial, art: string, size: 512 | 2048) {
   })
 }
 
+const LABEL_W = 640
+const LABEL_H = 128
+const LABEL_NAME_PX = 48
+
 /** Two-line world label: NAME / value readout. */
-function labelTexture(name: string, sub: string, color: string): THREE.CanvasTexture {
+function labelTexture(name: string, sub: string, color: string): { tex: THREE.CanvasTexture; half: number } {
   const c = document.createElement('canvas')
-  c.width = 512
-  c.height = 192
+  c.width = LABEL_W
+  c.height = LABEL_H
   const ctx = c.getContext('2d')!
   ctx.textAlign = 'center'
   ctx.shadowColor = 'rgba(3,4,10,0.95)'
-  ctx.shadowBlur = 14
-  let size = 46
-  ctx.font = `600 ${size}px Rajdhani, 'Segoe UI', sans-serif`
-  const label = name.toUpperCase()
-  while (size > 26 && ctx.measureText(label).width > 470) {
-    size -= 2
-    ctx.font = `600 ${size}px Rajdhani, 'Segoe UI', sans-serif`
+  ctx.shadowBlur = 12
+  const text = (value: string, px: number, fill: string, y: number) => {
+    ctx.font = `700 ${px}px Rajdhani, 'Segoe UI', sans-serif`
+    ctx.fillStyle = fill
+    ctx.fillText(value, LABEL_W / 2, y, LABEL_W - 24)
+    ctx.fillText(value, LABEL_W / 2, y, LABEL_W - 24) // twice: a darker shadow over bright gas
+    return Math.min(ctx.measureText(value).width, LABEL_W - 24) / 2
   }
-  ctx.fillStyle = color
-  ctx.fillText(label, 256, 86)
-  ctx.font = `600 30px Rajdhani, 'Segoe UI', sans-serif`
-  ctx.fillStyle = GOLD_BRIGHT
-  ctx.fillText(sub, 256, 132)
+  const half = Math.max(text(name, LABEL_NAME_PX, color, 56), text(sub, 40, GOLD_BRIGHT, 106))
   const tex = new THREE.CanvasTexture(c)
   tex.colorSpace = THREE.SRGBColorSpace
-  return tex
+  return { tex, half }
 }
 
 /* ------------------------------------------------------------------ */
@@ -457,21 +480,20 @@ function makeHalo(color: string, scale: number, opacity: number): THREE.Sprite {
   return sp
 }
 
-function makeLabel(name: string, sub: string, color: string, radius: number): THREE.Sprite {
-  const tex = labelTexture(name, sub, color)
+function makeLabel(name: string, sub: string, color: string): { sprite: THREE.Sprite; half: number } {
+  const { tex, half } = labelTexture(name, sub, color)
   const mat = new THREE.SpriteMaterial({
     map: tex,
     transparent: true,
     depthWrite: false,
     depthTest: false,
+    toneMapped: false,
   })
-  const sp = new THREE.Sprite(mat)
-  // base aspect only — the animate loop rescales labels each frame so they
-  // keep a constant on-screen size at any zoom (Helldivers-style readouts)
-  sp.scale.set(12, 12 * (192 / 512), 1)
-  sp.position.set(0, radius * 1.3 + 2.4, 0)
-  sp.renderOrder = 12
-  return sp
+  // Its size and place are set on each frame: see placeLabels().
+  const sprite = new THREE.Sprite(mat)
+  sprite.center.set(0.5, 0)
+  sprite.renderOrder = 12
+  return { sprite, half }
 }
 
 function makePickProxy(radius: number): THREE.Mesh {
@@ -537,7 +559,7 @@ function makeArcs(radius: number): THREE.Group {
   return arcs
 }
 
-function makeGlobe(group: THREE.Group, geo: THREE.BufferGeometry, w: StarWorld, t: number): THREE.Mesh {
+function makeGlobe(group: THREE.Group, geo: THREE.BufferGeometry, w: StarWorld, radius: number, t: number): THREE.Mesh {
   const color = w.color ?? '#8a8a96'
   const mat = new THREE.MeshStandardMaterial({
     color,
@@ -547,22 +569,22 @@ function makeGlobe(group: THREE.Group, geo: THREE.BufferGeometry, w: StarWorld, 
     emissiveIntensity: 0.16 + t * 0.14,
   })
   const globe = new THREE.Mesh(geo, mat)
-  globe.scale.setScalar(w.size)
-  group.add(makeRim(geo, color, w.size))
+  globe.scale.setScalar(radius)
+  group.add(makeRim(geo, color, radius))
   if (w.art) {
     dress(mat, w.art, 512)
-    if (RINGS[w.art]) group.add(makeRing(w.art, w.size))
-    if (w.art === 'lua') group.add(makeArcs(w.size))
+    if (RINGS[w.art]) group.add(makeRing(w.art, radius))
+    if (w.art === 'lua') group.add(makeArcs(radius))
   }
   return globe
 }
 
 /** A place that is not a globe: its picture, or an Orokin diamond when it has none. */
-function makeZone(w: StarWorld, t: number): THREE.Object3D {
+function makeZone(w: StarWorld, radius: number, t: number): THREE.Object3D {
   if (w.art) {
     const mat = new THREE.SpriteMaterial({ transparent: true, opacity: 0, depthWrite: false })
     const sp = new THREE.Sprite(mat)
-    sp.scale.setScalar(w.size * 2.6)
+    sp.scale.setScalar(radius * 2.6)
     sp.renderOrder = 6
     picture(`/img/worlds/${w.art}.webp`, (tex) => {
       mat.map = tex
@@ -571,7 +593,7 @@ function makeZone(w: StarWorld, t: number): THREE.Object3D {
     })
     return sp
   }
-  const geo = new THREE.OctahedronGeometry(w.size * 0.7, 0)
+  const geo = new THREE.OctahedronGeometry(radius * 0.7, 0)
   const m = new THREE.Mesh(
     geo,
     new THREE.MeshStandardMaterial({
@@ -594,7 +616,8 @@ function makeZone(w: StarWorld, t: number): THREE.Object3D {
 function buildWorlds(all: GalaxyWorld[]) {
   const worlds = all.filter((w) => starSystemOf(w.name) === props.system)
   if (!scene || !all.length) return
-  const sig = `${props.system}|` + worlds.map((w) => `${w.name}:${Math.round(w.value * 10)}`).join('|')
+  setBodyScale()
+  const sig = `${props.system}|${bodyScale}|` + worlds.map((w) => `${w.name}:${Math.round(w.value * 10)}`).join('|')
   if (sig === worldsSig) return
   worldsSig = sig
 
@@ -621,7 +644,7 @@ function buildWorlds(all: GalaxyWorld[]) {
   worlds.forEach((w, wi) => {
     const group = new THREE.Group()
     const cfg = starWorld(w.name)
-    const radius = cfg.size
+    const radius = cfg.size * bodyScale
     let pos: THREE.Vector3
     let type: WorldObj['type']
 
@@ -633,23 +656,23 @@ function buildWorlds(all: GalaxyWorld[]) {
       type = 'moon'
       const parent = STAR_WORLDS[cfg.parent]!
       const ppos = planetPos(parent)
-      pos = around(cfg.angle, parent.size * (RINGS[parent.art!] ? 2.3 : 1.7) + radius + 1.6, 1.4).add(ppos)
+      pos = around(cfg.angle, parent.size * bodyScale * (RINGS[parent.art!] ? 2.3 : 1.7) + radius + 1.6, 1.4).add(ppos)
       const lineMat = new THREE.LineBasicMaterial({ color: CYAN, transparent: true, opacity: 0.22 })
       connectorsGroup!.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([ppos, pos]), lineMat))
     } else {
       // Void zones & anything the API adds later: the outer ring.
       type = 'special'
       const idx = zones.indexOf(w)
-      pos = around(-20 - (idx * 360) / zones.length, props.system === 'tau' ? 62 : SPECIAL_RING_R, idx % 2 === 0 ? 3 : -3)
+      pos = around(zoneAngle(idx, zones.length), props.system === 'tau' ? 62 : SPECIAL_RING_R, idx % 2 === 0 ? 3 : -3)
     }
-    const mesh = cfg.shape === 'sphere' ? makeGlobe(group, sphereGeo, cfg, w.t) : makeZone(cfg, w.t)
+    const mesh = cfg.shape === 'sphere' ? makeGlobe(group, sphereGeo, cfg, radius, w.t) : makeZone(cfg, radius, w.t)
     const labelColor = type === 'special' ? CYAN_BRIGHT : '#eef1f8'
 
     const haloColor = type === 'special' ? CYAN : GOLD_BRIGHT
     const baseHaloScale = radius * 3.4 + w.t * 9
     const baseHaloOpacity = 0.12 + 0.8 * w.t
     const halo = makeHalo(haloColor, baseHaloScale, baseHaloOpacity)
-    const label = makeLabel(w.name, `${fmtPlat(w.value)} P / DROP`, labelColor, radius)
+    const { sprite: label, half: labelHalf } = makeLabel(w.name, `${fmtPlat(w.value)}p`, labelColor)
     const pick = makePickProxy(radius)
     pick.userData.world = w.name
 
@@ -669,6 +692,8 @@ function buildWorlds(all: GalaxyWorld[]) {
       pick,
       halo,
       label,
+      labelHalf,
+      labelBox: null,
       pos: pos.clone(),
       radius,
       t: w.t,
@@ -708,21 +733,17 @@ function applyHighlight(list: string[] | null) {
   worldObjs.forEach((w) => {
     const hit = set.has(w.name)
     const haloMat = w.halo.material as THREE.SpriteMaterial
-    const labelMat = w.label.material as THREE.SpriteMaterial
     if (!active) {
       haloMat.color.set(w.type === 'special' ? CYAN : GOLD_BRIGHT)
       haloMat.opacity = w.baseHaloOpacity
       w.halo.scale.set(w.baseHaloScale, w.baseHaloScale, 1)
-      labelMat.opacity = 1
     } else if (hit) {
       haloMat.color.set(CYAN_BRIGHT)
       haloMat.opacity = 0.7
       const s = Math.max(w.baseHaloScale, w.radius * 4.4)
       w.halo.scale.set(s, s, 1)
-      labelMat.opacity = 1
     } else {
       haloMat.opacity = w.baseHaloOpacity * 0.12
-      labelMat.opacity = 0.16
     }
   })
 }
@@ -731,36 +752,107 @@ function applyHighlight(list: string[] | null) {
 /* Camera                                                              */
 /* ------------------------------------------------------------------ */
 
-function flyTo(target: THREE.Vector3, dist: number) {
-  if (!camera || !controls || !clock) return
-  const dir = camera.position.clone().sub(controls.target)
-  if (dir.lengthSq() < 1e-6) dir.set(0, 0.6, 1)
-  dir.normalize()
-  if (dir.y < 0.25) {
-    dir.y = 0.25
-    dir.normalize()
+/** The part of the canvas that nothing covers: its size and how far its middle is from the canvas's. */
+function freeArea() {
+  const width = wrap.value?.clientWidth || 1
+  const height = wrap.value?.clientHeight || 1
+  const c = props.covered()
+  // A small landscape phone may have it all covered: then the whole canvas counts.
+  const w = width - c.left - c.right
+  const h = height - c.top - c.bottom
+  const okW = w > 120
+  const okH = h > 120
+  return {
+    width: okW ? w : width,
+    height: okH ? h : height,
+    x: okW ? (c.left - c.right) / 2 : 0,
+    y: okH ? (c.top - c.bottom) / 2 : 0,
   }
-  const toP = target.clone().add(dir.multiplyScalar(dist))
+}
+
+function applyShift() {
+  const el = wrap.value
+  if (!camera || !el) return
+  const w = el.clientWidth || 1
+  const h = el.clientHeight || 1
+  camera.setViewOffset(w, h, -shift.x, -shift.y, w, h)
+}
+
+function flyTo(target: THREE.Vector3, dir: THREE.Vector3, dist: number) {
+  if (!camera || !controls || !clock) return
+  const area = freeArea()
   camTween = {
     t0: clock.elapsedTime,
     dur: reduced ? 0.001 : 0.95,
     fromT: controls.target.clone(),
     toT: target.clone(),
     fromP: camera.position.clone(),
-    toP,
+    toP: target.clone().add(dir.clone().normalize().multiplyScalar(dist)),
+    fromShift: shift.clone(),
+    toShift: new THREE.Vector2(area.x, area.y),
   }
 }
 
-/** Back to the whole system. On an upright screen that is from further away. */
+/** Back to the whole system: from as near as shows every world with its name. */
 function flyHome() {
-  const { target, from } = HOME[props.system]
-  const aspect = camera ? camera.aspect : 1
-  flyTo(target, from.length() * (aspect < 1 ? Math.min(1.7, 1 / aspect ** 0.8) : 1))
+  if (!camera || !wrap.value) return
+  atHome = true
+  const area = freeArea()
+  // The wider the free part, the lower the eye: the orbits fill it as an ellipse.
+  const rise = Math.asin(THREE.MathUtils.clamp((area.height / area.width) * 1.05, 0.5, 0.88))
+  const sin = Math.sin(rise)
+  const cos = Math.cos(rise)
+  const px = (wrap.value.clientHeight || 1) / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)))
+  const worlds = [...worldObjs.values()]
+  if (!worlds.length) return
+  // Where the camera must look for a distance, or null when something would be left out.
+  const lookAt = (dist: number): THREE.Vector2 | null => {
+    for (let z = -30; z <= 40; z += 2) {
+      let x0 = Infinity
+      let x1 = -Infinity
+      const fits = worlds.every((w) => {
+        const dz = w.pos.z - z
+        const depth = dist - dz * cos - w.pos.y * sin
+        if (depth < 5) return false
+        const k = px / depth
+        const r = w.radius * (starWorld(w.name).reach ?? 1.1) * k
+        const y = (dz * sin - w.pos.y * cos) * k
+        const side = Math.max(r, (w.labelHalf * labelPx()) / LABEL_NAME_PX) / k
+        x0 = Math.min(x0, w.pos.x - side)
+        x1 = Math.max(x1, w.pos.x + side)
+        return y - r - labelPx() * 2.4 > -area.height / 2 && y + r + 8 < area.height / 2
+      })
+      if (!fits) continue
+      const x = (x0 + x1) / 2
+      const wide = worlds.every((w) => {
+        const k = px / (dist - (w.pos.z - z) * cos - w.pos.y * sin)
+        const side = Math.max(w.radius * (starWorld(w.name).reach ?? 1.1) * k, (w.labelHalf * labelPx()) / LABEL_NAME_PX)
+        return Math.abs(w.pos.x - x) * k + side + 6 < area.width / 2
+      })
+      if (wide) return new THREE.Vector2(x, z)
+    }
+    return null
+  }
+  let dist = 40
+  let at = lookAt(dist)
+  while (!at && dist < 340) at = lookAt((dist += 4))
+  flyTo(new THREE.Vector3(at?.x ?? 0, 0, at?.y ?? 0), new THREE.Vector3(0, sin, cos), dist)
 }
 
 /** Close enough to see the ground of a world, with its picture in full size. */
 function flyToWorld(w: WorldObj) {
-  flyTo(w.pos, THREE.MathUtils.clamp(w.radius * 7.5, 13, 60))
+  if (!camera || !controls || !wrap.value) return
+  atHome = false
+  const dir = camera.position.clone().sub(controls.target)
+  if (dir.lengthSq() < 1e-6) dir.set(0, 0.6, 1)
+  dir.normalize()
+  dir.y = THREE.MathUtils.clamp(dir.y, 0.25, 0.6)
+  // The world with its ring takes about half of the free part.
+  const area = freeArea()
+  const share = Math.min(area.width, area.height) / (wrap.value.clientHeight || 1)
+  const reach = w.radius * (starWorld(w.name).reach ?? 1.1)
+  const dist = reach / (Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * share * 0.55)
+  flyTo(w.pos, dir, THREE.MathUtils.clamp(dist, 9, 120))
   sharpen(w)
 }
 
@@ -796,16 +888,96 @@ function onPointerMove(e: PointerEvent) {
   pointerDirty = true
 }
 
+/** The world under a point of the canvas: its globe, its name, or the nearest one a finger away. */
+function worldAt(e: PointerEvent): string | null {
+  if (!camera || !renderer) return null
+  raycaster.setFromCamera(pointerNdc, camera)
+  const hit = raycaster.intersectObjects(pickMeshes, false)[0]
+  if (hit) return hit.object.userData.world as string
+  const rect = renderer.domElement.getBoundingClientRect()
+  const x = e.clientX - rect.left
+  const y = e.clientY - rect.top
+  let near: string | null = null
+  let best = e.pointerType === 'mouse' ? 0 : 24
+  for (const w of worldObjs.values()) {
+    const b = w.labelBox
+    if (b && x >= b.x0 && x <= b.x1 && y >= b.y0 && y <= b.y1) return w.name
+    if (!best) continue
+    const p = toScreen(w.pos)
+    const d = p ? Math.hypot(p.x - x, p.y - y) : Infinity
+    if (d < best) {
+      best = d
+      near = w.name
+    }
+  }
+  return near
+}
+
 function onPointerUp(e: PointerEvent) {
   const dx = e.clientX - downX
   const dy = e.clientY - downY
   if (Math.hypot(dx, dy) > 7 || performance.now() - downAt > 700) return
   setNdc(e)
-  if (!camera) return
-  raycaster.setFromCamera(pointerNdc, camera)
-  const hits = raycaster.intersectObjects(pickMeshes, false)
-  const name = hits.length ? (hits[0]!.object.userData.world as string) : null
-  emit('select', name)
+  emit('select', worldAt(e))
+}
+
+/* ------------------------------------------------------------------ */
+/* Labels                                                              */
+/* ------------------------------------------------------------------ */
+
+/** Height of the names on the screen. */
+function labelPx() {
+  return (wrap.value?.clientWidth ?? 1000) < 700 ? 13 : 15
+}
+
+const projected = new THREE.Vector3()
+/** A point of the scene in px of the canvas; null when it is behind the camera. */
+function toScreen(p: THREE.Vector3): { x: number; y: number } | null {
+  if (!camera || !wrap.value) return null
+  projected.copy(p).project(camera)
+  if (projected.z > 1) return null
+  return { x: ((projected.x + 1) / 2) * wrap.value.clientWidth, y: ((1 - projected.y) / 2) * wrap.value.clientHeight }
+}
+
+const camUp = new THREE.Vector3()
+const camDir = new THREE.Vector3()
+const toWorld = new THREE.Vector3()
+/** Which names give way when two of them meet: moons to planets, all to the one in use. */
+function labelRank(w: WorldObj, hits: Set<string> | null) {
+  if (w.name === props.selected) return 0
+  if (hits?.has(w.name)) return 1
+  return w.type === 'moon' ? 3 : 2
+}
+
+/** Keeps every name at one size on the screen, above its world, and hides those that would cover another. */
+function placeLabels() {
+  if (!camera || !wrap.value) return
+  const px = (wrap.value.clientHeight || 1) / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)))
+  const scale = labelPx() / LABEL_NAME_PX
+  const hits = Array.isArray(props.highlighted) ? new Set(props.highlighted) : null
+  camUp.setFromMatrixColumn(camera.matrixWorld, 1)
+  camera.getWorldDirection(camDir)
+  const taken: NonNullable<WorldObj['labelBox']>[] = []
+  const order = [...worldObjs.values()].sort((a, b) => labelRank(a, hits) - labelRank(b, hits) || b.t - a.t)
+  for (const w of order) {
+    w.labelBox = null
+    w.label.visible = false
+    const depth = toWorld.copy(w.pos).sub(camera.position).dot(camDir)
+    const at = depth > 0 ? toScreen(w.pos) : null
+    if (!at) continue
+    const above = w.radius * (starWorld(w.name).shape === 'object' ? 1.25 : 1.08)
+    const base = at.y - (above * px) / depth
+    const half = w.labelHalf * scale
+    const box = { x0: at.x - half, x1: at.x + half, y0: base - labelPx() * 2.3, y1: base }
+    if (taken.some((b) => box.x0 < b.x1 + 4 && box.x1 > b.x0 - 4 && box.y0 < b.y1 && box.y1 > b.y0)) continue
+    taken.push(box)
+    w.labelBox = box
+    w.label.visible = true
+    w.label.position.copy(camUp).multiplyScalar(above)
+    const unit = (scale * depth) / px
+    w.label.scale.set(LABEL_W * unit, LABEL_H * unit, 1)
+    ;(w.label.material as THREE.SpriteMaterial).opacity = hits && !hits.has(w.name) && w.name !== props.selected ? 0.3 : 1
+  }
 }
 
 /* ------------------------------------------------------------------ */
@@ -841,8 +1013,7 @@ function init() {
   scene.background = new THREE.Color('#05060d')
 
   camera = new THREE.PerspectiveCamera(50, (el.clientWidth || 1) / (el.clientHeight || 1), 0.1, 4000)
-  const { target, from } = HOME[props.system]
-  camera.position.copy(from).multiplyScalar(2.2).add(target)
+  camera.position.set(0, 184, 300)
 
   controls = new OrbitControls(camera, renderer.domElement)
   controls.enableDamping = true
@@ -859,6 +1030,7 @@ function init() {
   controls.autoRotate = false
   controls.addEventListener('start', () => {
     camTween = null
+    atHome = false
     dragging = true
     if (renderer) renderer.domElement.style.cursor = 'grabbing'
   })
@@ -908,7 +1080,12 @@ function init() {
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2))
     renderer.setSize(w, h, false)
     camera.aspect = w / h
-    camera.updateProjectionMatrix()
+    const area = freeArea()
+    shift.set(area.x, area.y)
+    applyShift()
+    if (!fontLoaded) return
+    buildWorlds(props.worlds) // a phone that turns changes how big the worlds are
+    if (atHome) flyHome()
   })
   resizeObs.observe(el)
 
@@ -916,7 +1093,7 @@ function init() {
   // block the scene if the font never resolves
   const fontReady = document.fonts && document.fonts.load
     ? Promise.race([
-        document.fonts.load("600 46px Rajdhani").catch(() => null),
+        document.fonts.load("700 48px Rajdhani").catch(() => null),
         new Promise((r) => setTimeout(r, 1500)),
       ])
     : Promise.resolve(null)
@@ -973,6 +1150,8 @@ function animate() {
     const e = easeCubicOut(k)
     controls.target.lerpVectors(camTween.fromT, camTween.toT, e)
     camera.position.lerpVectors(camTween.fromP, camTween.toP, e)
+    shift.lerpVectors(camTween.fromShift, camTween.toShift, e)
+    applyShift()
     if (k >= 1) camTween = null
   }
 
@@ -1004,17 +1183,8 @@ function animate() {
     }
   }
 
-  // labels: constant screen size (scale ∝ distance) + distance fade
-  const highlightActive = Array.isArray(props.highlighted)
-  worldObjs.forEach((w) => {
-    const d = camera!.position.distanceTo(w.pos)
-    const s = THREE.MathUtils.clamp(d * 0.085, 3.2, 16)
-    w.label.scale.set(s, s * (192 / 512), 1)
-    if (!highlightActive) {
-      const mat = w.label.material as THREE.SpriteMaterial
-      mat.opacity = THREE.MathUtils.clamp(1.35 - d / 420, 0.5, 1)
-    }
-  })
+  camera.updateMatrixWorld()
+  placeLabels()
 
   // hover picking (only when the pointer actually moved)
   if (pointerDirty && !dragging) {
@@ -1102,8 +1272,11 @@ onBeforeUnmount(() => {
 watch(
   () => props.worlds,
   (w) => {
-    if (!disposed && scene && fontLoaded) buildWorlds(w)
+    if (disposed || !scene || !fontLoaded) return
+    buildWorlds(w)
+    if (atHome) flyHome()
   },
+  { flush: 'post' },
 )
 
 // Before the one of `selected`: a world of the other system is built when it is looked for.
@@ -1117,6 +1290,7 @@ watch(
     if (camera && controls && !reduced) camera.position.sub(controls.target).multiplyScalar(1.8).add(controls.target)
     flyHome()
   },
+  { flush: 'post' }, // the page has drawn its panel: covered() measures it
 )
 
 watch(
@@ -1128,13 +1302,17 @@ watch(
     if (w) flyToWorld(w)
     else flyHome()
   },
+  { flush: 'post' },
 )
 
 watch(
   () => props.highlighted,
   (list) => {
-    if (!disposed) applyHighlight(list)
+    if (disposed) return
+    applyHighlight(list)
+    if (atHome) flyHome() // the list of finds covers a part of the map
   },
+  { flush: 'post' },
 )
 </script>
 
