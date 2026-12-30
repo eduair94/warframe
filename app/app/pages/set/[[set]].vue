@@ -27,6 +27,7 @@
             hide-details
             variant="outlined"
             prepend-inner-icon="mdi-magnify"
+            v-bind="pickerProps"
             class="st-pick"
             @update:model-value="onPick"
           ></v-autocomplete>
@@ -413,10 +414,14 @@ const { trackAction, trackDialog, trackFilter, trackMarketOpen, trackSelectItem,
   useAnalytics()
 
 const items = useItemsStore()
+const { pickerProps, meantItem } = useCataloguePicker()
 const allSets = computed(() => items.allSets)
 // Localized suggestion titles for the picker; the bound value stays url_name.
+// Until they arrive (see useCataloguePicker) the box knows the set it is showing.
 const allSetsLocalized = computed(() =>
-  allSets.value.map((s: any) => ({ ...s, name: localItemName(s) })),
+  allSets.value.length || !setSlug.value
+    ? allSets.value.map((s: any) => ({ ...s, name: localItemName(s) }))
+    : [{ url_name: setSlug.value, item_name: setName.value, name: displayName.value }],
 )
 
 const setSlug = computed(() => route.params.set as string | undefined)
@@ -432,8 +437,6 @@ const startPicks = computed(() =>
 function onStartPick(id: string) {
   trackSelectItem(allSets.value.find((s) => s.url_name === id)?.item_name || id, { source: 'start_pick' })
 }
-const meantSet = meantSlug('set', setSlug.value, allSets.value)
-if (meantSet) await navigateTo(localePath('/set/' + meantSet), { redirectCode: 301, replace: true })
 const setName = computed(() => prettifySlug(setSlug.value))
 
 // Entity-specific SEO — the set name comes from the route param, so it can't
@@ -489,6 +492,12 @@ const { data: fetched, error, refresh } = await useAsyncData<SetFullPayload | nu
   },
   { watch: [setSlug] },
 )
+
+// Written another way (spaces, capitals, without `_set`), it leads to the right page.
+if (error.value?.statusCode === 404) {
+  const meant = await meantItem('set', setSlug.value)
+  if (meant) await navigateTo(localePath('/set/' + meant), { redirectCode: 301, replace: true })
+}
 
 // Unknown/part slugs are 404; outages are retryable 503 responses. Keep the
 // existing page and retry button, including last-good data on client refreshes.

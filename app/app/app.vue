@@ -1,6 +1,7 @@
 <template>
   <NuxtLayout>
-    <MarketFreshnessNotice v-if="currentNeedsCatalogue" />
+    <!-- Also keeps the clock of the pages that say how old their prices are. -->
+    <MarketFreshnessNotice v-if="routeNeedsItemNames(route.name)" />
     <NuxtPage />
   </NuxtLayout>
   <!-- Global route-loading overlay (#spinner-wrapper). Shown on navigation by
@@ -18,10 +19,7 @@ import type { WarframeItem } from './stores/items'
 // server -> internal origin (no Cloudflare round-trip for the ~2MB SSR fetch),
 // client -> public apiURL. See composables/useApiBase.ts.
 const base = useApiBase()
-// Bump when the catalogue row shape changes. Cloudflare may retain the previous
-// root payload across a deploy; a schema-keyed URL prevents new UI from hydrating
-// against an old shape (the rank expander needs `maxRank`).
-const catalogueUrl = `${base}${base.includes('?') ? '&' : '?'}schema=rank-prices-v1`
+const catalogueUrl = catalogueAddress(base)
 const items = useItemsStore()
 const translations = useTranslationsStore()
 const { locale } = useI18n()
@@ -125,7 +123,7 @@ useHead({
 // were paying the full download-and-revive cost for a store they never read.
 const CATALOGUE_FETCH = { retry: 2, retryDelay: 400, timeout: 25000 } as const
 const route = useRoute()
-const currentNeedsCatalogue = computed(() => routeNeedsCatalogue(route.name))
+const currentNeedsCatalogue = computed(() => routeNeedsCatalogue(route.name, route.params))
 // Bootstrap belongs to the initial route. Refreshes follow the current one.
 const needsCatalogue = currentNeedsCatalogue.value
 const { data } = await useAsyncData('app-items', async () => {
@@ -213,12 +211,12 @@ const onVisibilityChange = () => {
 // including back/forward navigation. An empty store bypasses the cooldown
 // so an earlier failed request cannot leave the next market page blank.
 watch(
-  () => route.name,
-  (name, previous) => {
+  () => [route.name, currentNeedsCatalogue.value] as const,
+  ([name, needed], [, neededBefore]) => {
     if (routeNeedsItemNames(name)) translations.ensureScope('items', locale.value)
-    if (!routeNeedsCatalogue(name)) return
+    if (!needed) return
     if (!items.allItems.length) refreshCatalogue(true)
-    else if (!routeNeedsCatalogue(previous)) refreshCatalogue()
+    else if (!neededBefore) refreshCatalogue()
   }
 )
 

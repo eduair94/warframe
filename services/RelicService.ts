@@ -321,9 +321,11 @@ export class RelicService {
         ? !isRelicDropping(relic) && !resurgence
         : relicItem?.vaulted === true;
 
+      let newest = new Date(relicItem?.priceUpdate ?? 0).getTime() || 0;
       const rewards = relic.rewards.map((reward) => {
         const item = byName.get(reward.itemName);
         const m = item?.market;
+        newest = Math.max(newest, new Date(item?.priceUpdate ?? 0).getTime() || 0);
         return {
           item_name: reward.itemName,
           url_name: item?.url_name ?? '',
@@ -357,6 +359,7 @@ export class RelicService {
           volume: relicItem?.market?.volume ?? 0,
           avgPrice: relicItem?.market?.avg_price ?? 0,
         },
+        newestPriceUpdate: newest ? new Date(newest).toISOString() : null,
         rewards,
       });
     }

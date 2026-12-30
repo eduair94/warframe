@@ -91,6 +91,8 @@ export interface RelicRow {
   vaulted?: boolean
   /** Prime Resurgence (Varzia) relic — Aya-bought, never fissure-farmable. */
   resurgence?: boolean
+  /** When the most recent of its prices was recorded. */
+  newestPriceUpdate?: string | null
   rewards: RelicReward[]
   relic: { buy: number; sell: number; volume: number; avgPrice?: number }
 }

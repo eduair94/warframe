@@ -25,6 +25,7 @@
             hide-details
             variant="outlined"
             prepend-inner-icon="mdi-magnify"
+            v-bind="pickerProps"
             class="rl-pick"
             @update:model-value="onPick"
           ></v-autocomplete>
@@ -76,6 +77,7 @@
               <span>{{ t('relicLedger.meta.tier', { tier: relic.tier }) }}</span><span class="rl-meta__dot"></span>
               <span>{{ t('relicLedger.meta.drops', { n: relic.rewards.length }) }}</span><span class="rl-meta__dot"></span>
               <span>{{ t('relicLedger.meta.relicVol', { n: fmtInt(mkt.volume) }) }}</span>
+              <template v-if="updatedLabel"><span class="rl-meta__dot"></span><span>{{ t('setDetail.updated', { time: updatedLabel }) }}</span></template>
               <template v-if="mix.vaulted"><span class="rl-meta__dot"></span><span class="rl-vtag">{{ t('relicLedger.meta.partsVaulted', { n: mix.vaulted, total: relic.rewards.length }) }}</span></template>
             </div>
             <p class="rl-lede">{{ verdict.lede }}</p>
@@ -267,6 +269,7 @@
 
 <script setup lang="ts">
 import { fetchMarketData } from '~/utils/market-fetch'
+import { formatRelativeTime, parseRecordedTimestamp } from '~/utils/relative-time'
 import { computed, onMounted, ref, watch } from 'vue'
 import {
   RELIC_CHANCES,
@@ -286,6 +289,7 @@ const { itemThumb, THUMB_PLACEHOLDER } = useItemThumb()
 const { trackAction, trackDialog, trackFilter, trackMarketOpen, trackSelectItem, trackViewItem } = useAnalytics()
 
 const items = useItemsStore()
+const { pickerProps, meantItem } = useCataloguePicker()
 const allSets = computed(() => items.allRelics)
 
 const relicSlug = computed(() => route.params.relic as string | undefined)
@@ -301,8 +305,6 @@ const startPicks = computed(() =>
 function onStartPick(id: string) {
   trackSelectItem(allSets.value.find((r) => r.url_name === id)?.item_name || id, { source: 'start_pick' })
 }
-const meantRelic = meantSlug('relic', relicSlug.value, allSets.value)
-if (meantRelic) await navigateTo(localePath('/relic/' + meantRelic), { redirectCode: 301, replace: true })
 const relicName = computed(() => prettifySlug(relicSlug.value))
 
 // SSR fetch of the single relic's EV row (rewards + authoritative chances +
@@ -320,12 +322,24 @@ const { data: relic, error } = await useAsyncData<RelicRow | null>(
   },
   { watch: [relicSlug] },
 )
+// Written another way (spaces, capitals, without `_relic`), it leads to the right page.
+if (error.value?.statusCode === 404) {
+  const meant = await meantItem('relic', relicSlug.value)
+  if (meant) await navigateTo(localePath('/relic/' + meant), { redirectCode: 301, replace: true })
+}
 // Preserve the in-page empty/error states while returning an honest HTTP status
 // to crawlers. An unavailable API must never make a real relic look deleted.
 if (import.meta.server && relicSlug.value && !relic.value) {
   const event = useRequestEvent()
   if (event) setResponseStatus(event, error.value?.statusCode === 404 ? 404 : 503)
 }
+// The notice in app.vue owns the timer of this clock, and the server sends its value.
+const marketClock = useState<number>('market-freshness-clock', () => Date.now())
+const updatedLabel = computed(() => {
+  const stamp = parseRecordedTimestamp(relic.value?.newestPriceUpdate, marketClock.value)
+  return stamp === null ? '' : formatRelativeTime(stamp, marketClock.value, locale.value)
+})
+
 const loadError = computed(() => !!error.value && error.value.statusCode !== 404)
 
 const refinement = ref('Intact')

@@ -186,6 +186,8 @@ export interface IRelicEvRow {
   resurgence: boolean;
   /** The relic's own market data — relics are tradeable */
   relic: { buy: number; sell: number; volume: number; avgPrice: number };
+  /** When the most recent of these prices was recorded; null when none was */
+  newestPriceUpdate: string | null;
   /** The six possible rewards with prices */
   rewards: IRelicEvReward[];
 }

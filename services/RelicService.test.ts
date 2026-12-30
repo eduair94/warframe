@@ -107,6 +107,20 @@ describe('RelicService.buildRelicEvFromData', () => {
     expect(meso.rewards.every((r) => r.vaulted === false)).toBe(true);
   });
 
+  it('dates a relic by the most recent of its prices, in any form the store returns a date', () => {
+    const rewards = [{ itemName: 'Some Part', rarity: 'Common', chance: 25.33 }];
+    const relics = [
+      { relicName: 'Lith A1', tier: 'Lith', state: 'Intact', rewards },
+      { relicName: 'Lith B2', tier: 'Lith', state: 'Intact', rewards: [{ ...rewards[0], itemName: 'Never priced' }] },
+    ] as IRelic[];
+    const items = [
+      { url_name: 'lith_a1_relic', item_name: 'Lith A1 Relic', priceUpdate: new Date('2026-01-01T00:00:00Z') },
+      { url_name: 'some_part', item_name: 'Some Part', priceUpdate: '2026-01-02T00:00:00.000Z' },
+      { url_name: 'never_priced', item_name: 'Never priced' },
+    ] as unknown as IMarketItem[];
+    expect(service.buildRelicEvFromData(relics, items).map((row) => row.newestPriceUpdate)).toEqual(['2026-01-02T00:00:00.000Z', null]);
+  });
+
   it('defaults the relic market to zeros when the relic is not listed', () => {
     const relics: IRelic[] = [
       {

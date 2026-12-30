@@ -221,8 +221,21 @@ const CATALOGUE_FREE_ROUTES = new Set([
 /** True for `/guides`, `/guides/anything`, and their localized variants. */
 const CATALOGUE_FREE_PREFIXES = ['guides']
 
-/** Catalogue-free routes that still print item names, so need their dictionary. */
-const ITEM_NAME_ROUTES = new Set(['mission-slug'])
+/**
+ * One file serves the picker (/set) and the page of an item (/set/ash_prime_set). The second brings its own prices
+ * and pictures, and only its search box reads the catalogue: it asks for it when somebody uses it. Crawlers read
+ * these pages all day; with the catalogue inside, they kept the server busy and everybody else waited.
+ */
+const ITEM_PAGES: Record<string, string> = { 'set-set': 'set', 'relic-relic': 'relic' }
+
+/** Routes that print item names, with or without the catalogue, so need their dictionary. */
+const ITEM_NAME_ROUTES = new Set(['mission-slug', ...Object.keys(ITEM_PAGES)])
+
+/**
+ * Where the catalogue is read from. Bump the key when the row shape changes: Cloudflare may keep the previous answer
+ * across a deploy, and new UI must not hydrate against an old shape (the rank expander needs `maxRank`).
+ */
+export const catalogueAddress = (base: string): string => `${base}${base.includes('?') ? '&' : '?'}schema=rank-prices-v1`
 
 /** @nuxtjs/i18n suffixes every route name with `___<locale>`. */
 const baseRouteName = (routeName: string): string => routeName.split('___')[0] ?? ''
@@ -233,10 +246,11 @@ export function routeNeedsItemNames(routeName: unknown): boolean {
   return ITEM_NAME_ROUTES.has(baseRouteName(String(routeName)))
 }
 
-export function routeNeedsCatalogue(routeName: unknown): boolean {
+export function routeNeedsCatalogue(routeName: unknown, params: Record<string, unknown> = {}): boolean {
   if (typeof routeName !== 'string') return true
   const base = baseRouteName(routeName)
   if (CATALOGUE_FREE_ROUTES.has(base)) return false
+  if (Object.hasOwn(ITEM_PAGES, base) && params[ITEM_PAGES[base]!]) return false
   return !CATALOGUE_FREE_PREFIXES.some((p) => base === p || base.startsWith(`${p}-`))
 }
 

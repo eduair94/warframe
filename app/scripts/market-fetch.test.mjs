@@ -6,7 +6,7 @@ import { ofetch } from 'ofetch'
 import ts from 'typescript'
 import { parse } from '@vue/compiler-sfc'
 import { computed, reactive, ref, watch } from 'vue'
-import { packCatalogue, unpackCatalogue, routeNeedsCatalogue, routeNeedsItemNames } from '../app/utils/catalogue.ts'
+import { catalogueAddress, packCatalogue, unpackCatalogue, routeNeedsCatalogue, routeNeedsItemNames } from '../app/utils/catalogue.ts'
 import { fetchMarketData } from '../app/utils/market-fetch.ts'
 
 afterEach(() => { delete globalThis.window; delete globalThis.$fetch })
@@ -141,7 +141,7 @@ async function mountCatalogue(name, initial = []) {
   const compiled = ts.transpileModule(script, {
     compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS },
   }).outputText
-  const route = reactive({ name })
+  const route = reactive({ name, params: {} })
   const store = reactive({ allItems: [], requested: false, setItems(rows) { this.allItems = rows } })
   const pending = []
   const actions = []
@@ -154,7 +154,7 @@ async function mountCatalogue(name, initial = []) {
     addEventListener: (event, fn) => { events[event] = fn },
   }
   await runInNewContext(`(async () => { ${compiled} })()`, {
-    exports: {}, computed, watch, document, routeNeedsCatalogue, routeNeedsItemNames, unpackCatalogue, packCatalogue,
+    exports: {}, computed, watch, document, routeNeedsCatalogue, routeNeedsItemNames, unpackCatalogue, packCatalogue, catalogueAddress,
     require: (id) => {
       assert.equal(id, '~/utils/market-fetch')
       return { fetchMarketData: () => new Promise(resolve => pending.push(resolve)) }
@@ -170,7 +170,7 @@ async function mountCatalogue(name, initial = []) {
   return {
     pending, store, actions, scopes, events, document,
     advance(ms) { now += ms },
-    async navigate(next) { route.name = next; await new Promise(setImmediate) },
+    async navigate(next, params = {}) { Object.assign(route, { name: next, params }); await new Promise(setImmediate) },
     async answer(rows) { pending.shift()(rows); await new Promise(setImmediate) },
   }
 }
@@ -223,6 +223,15 @@ test('without prices, the notice stays still during the poll and starts over on 
   assert.deepEqual([f.pending.length, f.store.failed], [1, false])
   await f.answer([{ item_name: 'Example' }])
   assert.equal(f.store.failed, false)
+})
+
+test('leaving the page of a set for the list of sets, which has the same route name, brings the catalogue', async () => {
+  const f = await mountCatalogue('faq___es')
+  await f.navigate('set-set___es', { set: 'ash_prime_set' })
+  assert.deepEqual([f.pending.length, f.scopes], [0, [['items', 'es']]])
+  await f.navigate('set-set___es')
+  assert.equal(f.pending.length, 1)
+  await f.answer([{ item_name: 'Example' }])
 })
 
 test('mission pages ship item names without the catalogue, and fetch prices only when a dialog asks', async () => {
