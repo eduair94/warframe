@@ -20,6 +20,7 @@ import { OrderCalculator, ITopOrder } from './OrderCalculator';
 import { StatisticsCalculator, IStatisticsDataPoint } from './StatisticsCalculator';
 import { buildModFlipData, buildRankPriceData, IModFlipData, IRankPriceData } from './ModFlipCalculator';
 import { buildAyatanPriceData, IAyatanPriceData } from './AyatanPriceCalculator';
+import { statisticsMaxAgeMs, type StatisticsStore } from './StatisticsStore';
 import { rarityTier, isEndoRankableMod } from './EndoCost';
 import { WarframeItemsResponse } from "./WarframeItems.interface";
 
@@ -54,12 +55,14 @@ export type PriceCalculationConfig = {
    * come from v2 orders and the stored volume / avg_price are carried forward.
    */
   fetchStatistics?: boolean;
+  /** Where the last statistics are kept between refreshes; without it each refresh asks for them. */
+  statisticsStore?: StatisticsStore;
 };
 
 /**
  * Default price calculation configuration
  */
-const DEFAULT_PRICE_CONFIG: Required<PriceCalculationConfig> = {
+const DEFAULT_PRICE_CONFIG: PriceCalculationConfig = {
   topOrdersCount: PRICE_CONFIG.TOP_ORDERS_COUNT,
   requiredStatus: PRICE_CONFIG.REQUIRED_STATUS as 'ingame',
   ordersMinDelay: 500,
@@ -106,7 +109,7 @@ export class MarketService {
     private readonly httpClient: IHttpClient,
     priceConfig: Partial<PriceCalculationConfig> = {}
   ) {
-    this.priceConfig = { ...DEFAULT_PRICE_CONFIG, ...priceConfig } as Required<PriceCalculationConfig>;
+    this.priceConfig = { ...DEFAULT_PRICE_CONFIG, ...priceConfig };
   }
 
   // =====================================
@@ -516,6 +519,30 @@ export class MarketService {
     );
   }
 
+  /**
+   * The 48-hour points of an item, from the store while `usable` accepts them. The store only saves requests: when
+   * the database does not answer, warframe.market is asked, as without a store.
+   */
+  private async get48hStatistics(
+    urlName: string,
+    usable: (points: IStatisticsDataPoint[], ageMs: number) => boolean
+  ): Promise<IStatisticsDataPoint[]> {
+    const store = this.priceConfig.statisticsStore;
+    const missed = (error: any) => {
+      console.warn(`⚠ Statistics store: ${urlName}: ${error?.message || error}`);
+      return null;
+    };
+    const stored = await store?.read(urlName).catch(missed);
+    if (stored && usable(stored.points, stored.ageMs)) return stored.points;
+    const response = await this.getItemStatistics<{
+      payload: { statistics_closed: { '48hours': IStatisticsDataPoint[] } }
+    }>(urlName);
+    const points = response?.payload?.statistics_closed?.['48hours'];
+    // An answer without the list is not "no trades": do not remember it.
+    if (points) await store?.write(urlName, points).catch(missed);
+    return points || [];
+  }
+
   // =====================================
   // API METHODS - Riven Fetching
   // =====================================
@@ -622,6 +649,26 @@ export class MarketService {
       // like-for-like (buy/sell/avg_price all describe the same tier).
       const subtype = OrderCalculator.dominantSubtype(ordersResponse.payload.orders);
 
+      // The headline buy/sell for a going rate (0 = the order book's own median), credibility-fenced.
+      const pricesAt = (goingRate: number) => OrderCalculator.calculatePrices(ordersResponse.payload.orders, {
+        maxRank,
+        subtype,
+        goingRate,
+        fenceOutliers: true,
+        // Ayatan sculpture filtering for filled sculptures
+        maxAmberStars: item.max_amber_stars,
+        maxCyanStars: item.max_cyan_stars
+      });
+
+      const topOrdersAt = (goingRate: number) => OrderCalculator.topOrders(ordersResponse.payload.orders, {
+        subtype,
+        goingRate,
+        // Same filled-sculpture resolution as the headline price above, so the
+        // dialog's best sellers/buyers describe the same star tier it shows.
+        maxAmberStars: item.max_amber_stars,
+        maxCyanStars: item.max_cyan_stars
+      });
+
       // Fetch statistics ONCE (v1 endpoint, no v2 equivalent). The maxed-rank
       // aggregate below is secondary display data (volume/avg_price/
       // last_completed); the buy/sell prices above (v2 orders) are the primary
@@ -644,16 +691,22 @@ export class MarketService {
         };
         statsCarried = true;
       } else try {
-        const statsResponse = await this.getItemStatistics<{
-          payload: { statistics_closed: { '48hours': IStatisticsDataPoint[] } }
-        }>(item.url_name);
-        rawStats48h = statsResponse?.payload?.statistics_closed?.['48hours'] || [];
-        stats = StatisticsCalculator.calculate(rawStats48h, {
+        const total = (points: IStatisticsDataPoint[]) => StatisticsCalculator.calculate(points, {
           modRank: maxRank,
           subtype,
           amberStars: item.max_amber_stars,
           cyanStars: item.max_cyan_stars,
         });
+        rawStats48h = await this.get48hStatistics(item.url_name, (points, ageMs) => {
+          const { volume, avg_price } = total(points);
+          const shown = (rate: number) => {
+            const { buy, sell } = pricesAt(rate);
+            return JSON.stringify([buy, sell, topOrdersAt(rate)]);
+          };
+          const decides = shown(avg_price) !== shown(0);
+          return ageMs < statisticsMaxAgeMs(volume, decides);
+        });
+        stats = total(rawStats48h);
       } catch (statsError: any) {
         if (this.isRateLimitError(statsError)) {
           throw statsError;
@@ -726,19 +779,7 @@ export class MarketService {
       // real price moves, so it falls back to the live order-book median (0).
       const goingRate = statsCarried ? 0 : stats.avg_price;
 
-      // Calculate the headline buy/sell prices, now credibility-fenced.
-      const prices = OrderCalculator.calculatePrices(
-        ordersResponse.payload.orders,
-        {
-          maxRank,
-          subtype,
-          goingRate,
-          fenceOutliers: true,
-          // Ayatan sculpture filtering for filled sculptures
-          maxAmberStars: item.max_amber_stars,
-          maxCyanStars: item.max_cyan_stars
-        }
-      );
+      const prices = pricesAt(goingRate);
 
       // Compact order-book depth (bulk buy/sell modeler) — extracted from the
       // orders we ALREADY fetched, so the request path can later serve it from
@@ -749,14 +790,7 @@ export class MarketService {
       // Best few NAMED, contactable orders per side — powers the order-book
       // dialog's "best sellers / best buyers" list and its trade-whisper buttons.
       // Same subtype + credibility band as the headline price above.
-      const topOrders = OrderCalculator.topOrders(ordersResponse.payload.orders, {
-        subtype,
-        goingRate,
-        // Same filled-sculpture resolution as the headline price above, so the
-        // dialog's best sellers/buyers describe the same star tier it shows.
-        maxAmberStars: item.max_amber_stars,
-        maxCyanStars: item.max_cyan_stars
-      });
+      const topOrders = topOrdersAt(goingRate);
 
       return {
         ...prices,

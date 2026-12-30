@@ -180,6 +180,20 @@ ssh build 'pm2 ls | grep offbox; pm2 logs warframe-offbox-sync-prices --lines 20
 ssh build 'cd /opt/warframe-sync && git pull --ff-only && export PATH=$(dirname $(. ~/.nvm/nvm.sh && nvm which 24)):$PATH && npm ci && npm run build && pm2 startOrRestart ecosystem.sync.config.js --update-env && pm2 save'
 ```
 
+CI does that update by itself once `SYNC_DEPLOY_ENABLED` is `true` (job "Deploy the sync host"): its key can only run
+`scripts/sync-host/deploy-gate.sh`, installed there as `/usr/local/sbin/warframe-sync-deploy-gate`. It goes back to the
+previous commit when the build fails or no price is saved in 4 minutes, does nothing when no code of the syncs changed,
+and refuses (exit 4) while warframe.market is challenging us, because a restart forgets the pause (a commit that fixes
+the reason of the block: run the workflow by hand with `sync_anyway`).
+
+**How fast prices can be** (measured 2026-12-30): the sync uses 1.9 % of one core; it waits for its request budget, so
+another language would change nothing. Each refresh spent two requests, orders and 48-hour statistics. The
+statistics now come from `warframe-item-statistics` for 2 h (busy items), 4 h (the others) or 1 h (when the average
+decides which orders are believed, `services/StatisticsStore.ts`), and the price budget is 1 request a second. Simulated with the real scheduler and catalogue: 17 -> 30 to 41 prices a minute,
+median age of busy items 59 -> 22 min, of the others 235 -> 95 min. All callers together stay near half of the
+documented 3 a second, from one address with our own name: spreading them over proxies would hide who asks, which the
+rules forbid and which got four of our addresses blocked.
+
 To move the syncs back to `.11` (block lifted): `ssh build 'pm2 delete
 ecosystem.sync.config.js && pm2 save'`, remove `WFM_SYNC_ENABLED=false` from
 `.11`'s `.env`, then `pm2 restart` the six syncs there. Never run both copies:
