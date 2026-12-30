@@ -458,10 +458,6 @@ function fmtChanceRange(src: GuideDropSource): string {
 .wg-row:hover {
   background: rgba(200, 168, 92, 0.06);
 }
-.wg-row:focus-visible {
-  outline: 2px solid #35d6d0;
-  outline-offset: -2px;
-}
 .wg-row__name {
   font-family: 'Rajdhani', sans-serif;
   font-weight: 700;
@@ -632,10 +628,6 @@ function fmtChanceRange(src: GuideDropSource): string {
 }
 button.wg-chip {
   cursor: pointer;
-}
-button.wg-chip:focus-visible {
-  outline: 2px solid #35d6d0;
-  outline-offset: 1px;
 }
 .wg-chip--relic {
   border-color: rgba(53, 214, 208, 0.45);

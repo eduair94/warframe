@@ -333,10 +333,6 @@ onMounted(() => finishLoading())
 .nf__brand:hover {
   opacity: 1;
 }
-.nf__brand:focus-visible {
-  outline: 2px solid var(--energy);
-  outline-offset: 4px;
-}
 
 /* ---- Voidglass console ------------------------------------------------- */
 .nf__console {
@@ -523,10 +519,6 @@ onMounted(() => finishLoading())
   background: rgba(53, 214, 208, 0.16);
   color: #fff;
 }
-.nf__btn:focus-visible {
-  outline: 2px solid var(--energy);
-  outline-offset: 3px;
-}
 
 .nf__report {
   min-height: 40px;
@@ -638,10 +630,6 @@ onMounted(() => finishLoading())
   border-color: var(--line);
 }
 .nf__chip:hover .nf__chip-node { opacity: 1; }
-.nf__chip:focus-visible {
-  outline: 2px solid var(--energy);
-  outline-offset: 2px;
-}
 
 /* ---- Motion ------------------------------------------------------------ */
 @keyframes nf-spin {

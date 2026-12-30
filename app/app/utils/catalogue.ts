@@ -191,8 +191,8 @@ export function unpackCatalogue(packed: PackedCatalogue | null | undefined): War
  * The catalogue is fetched once in app.vue and, packed, still adds ~250 KB to
  * the page payload plus the cost of reviving ~3 800 items during hydration.
  * Roughly half the site — the written guides, the FAQ, the creators list, the
- * community-tools directory, the circuit rotation — never touches the items
- * store, so that whole cost is pure waste there.
+ * community-tools directory, the circuit rotation, the account and text pages —
+ * never touches the items store, so that whole cost is pure waste there.
  *
  * This is an OPT-OUT list on purpose: a route that isn't listed keeps the
  * catalogue, so a new page that needs it works without anyone remembering to
@@ -210,6 +210,12 @@ const CATALOGUE_FREE_ROUTES = new Set([
   'tools',
   'tools-best',
   'tools-slug',
+  'account',
+  'ad-free',
+  'assistant',
+  'developers',
+  'privacy',
+  'terms',
 ])
 
 /** True for `/guides`, `/guides/anything`, and their localized variants. */

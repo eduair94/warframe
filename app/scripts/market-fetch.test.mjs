@@ -213,7 +213,7 @@ test('reading a guide or tool never polls the market, and returning to prices re
 
 test('mission pages ship item names without the catalogue, and fetch prices only when a dialog asks', async () => {
   for (const [name, catalogue, names] of [
-    ['mission-slug___pl', false, true], ['circuit___pl', false, false], ['relic-relic___pl', true, true], [undefined, true, true],
+    ['mission-slug___pl', false, true], ['circuit___pl', false, false], ['account___pl', false, false], ['terms___en', false, false], ['portfolio___pl', true, true], ['relic-relic___pl', true, true], [undefined, true, true],
   ]) {
     assert.equal(routeNeedsCatalogue(name), catalogue, String(name))
     assert.equal(routeNeedsItemNames(name), names, String(name))

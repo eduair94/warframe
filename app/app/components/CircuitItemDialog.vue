@@ -142,9 +142,4 @@ function download() {
 .cid__btn:hover {
   border-color: #e7cf95;
 }
-.cid__close:focus-visible,
-.cid__btn:focus-visible {
-  outline: 2px solid #35d6d0;
-  outline-offset: 2px;
-}
 </style>

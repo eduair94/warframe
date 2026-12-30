@@ -474,8 +474,6 @@ function onDrop(event: DragEvent) {
   background: var(--voidglass);
 }
 
-.chat__starter:focus-visible,
-.chat__trial button:focus-visible { outline: 2px solid var(--energy); outline-offset: 2px; }
 .chat__starter .v-icon { color: var(--orokin); }
 
 .chat__turn + .chat__turn { margin-top: 16px; }

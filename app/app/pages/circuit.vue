@@ -398,11 +398,6 @@ onBeforeUnmount(() => {
 .cir-inline:hover {
   color: #e7cf95;
 }
-.cir-chip:focus-visible,
-.cir-inline:focus-visible {
-  outline: 2px solid #35d6d0;
-  outline-offset: 2px;
-}
 .cir-inline:not(:last-child)::after {
   content: '·';
   color: var(--ink-dim);

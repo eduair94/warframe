@@ -408,7 +408,7 @@ onMounted(() => finishLoading())
 @media (max-width: 620px) { .ga-toc__list { columns: 1; } }
 
 /* ── Sections ───────────────────────────────────────────────────────── */
-.ga-section { padding: 10px 30px 8px; border-top: 1px solid rgba(255, 255, 255, 0.05); scroll-margin-top: 84px; }
+.ga-section { padding: 10px 30px 8px; border-top: 1px solid rgba(255, 255, 255, 0.05); scroll-margin-top: 12px; }
 .ga-section__title {
   font-family: var(--font-display); font-size: 1.42rem; color: var(--gold-ink);
   margin: 24px 0 14px; letter-spacing: 0.01em; line-height: 1.2;

@@ -886,9 +886,6 @@ onBeforeUnmount(() => {
 .sc3-guide-btn:hover {
   background: rgba(200, 168, 92, 0.16);
 }
-.sc3-guide-btn:focus-visible {
-  outline: 2px solid #35d6d0;
-}
 .sc3-forma-btn {
   display: inline-flex;
   align-items: center;
@@ -912,9 +909,6 @@ onBeforeUnmount(() => {
   background: #e7cf95;
   color: #17130a;
   border-color: #e7cf95;
-}
-.sc3-forma-btn:focus-visible {
-  outline: 2px solid #35d6d0;
 }
 .sc3-forma-note {
   pointer-events: auto;
@@ -1098,11 +1092,6 @@ onBeforeUnmount(() => {
 .sc3-dock__arrow:hover {
   color: #e7cf95;
   background: rgba(200, 168, 92, 0.08);
-}
-.sc3-dock__arrow:focus-visible,
-.sc3-dock__name:focus-visible {
-  outline: 2px solid #35d6d0;
-  outline-offset: -2px;
 }
 .sc3-dock__name {
   background: none;
@@ -1296,10 +1285,6 @@ onBeforeUnmount(() => {
 }
 .sc3-node__head:hover {
   background: rgba(200, 168, 92, 0.05);
-}
-.sc3-node__head:focus-visible {
-  outline: 2px solid #35d6d0;
-  outline-offset: -2px;
 }
 .sc3-node__id {
   flex: 1;

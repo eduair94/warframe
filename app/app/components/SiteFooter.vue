@@ -3,7 +3,7 @@
 <template>
   <v-footer class="foot">
     <v-container class="foot__in">
-      <nav class="foot__nav" :aria-label="t('nav.heading')">
+      <nav class="foot__nav" :aria-label="t('nav.heading') + ' · Tenno Ledger'">
         <div v-for="group in footerGroups" :key="group.key">
           <h2 class="foot__title">{{ t(`nav.sections.${group.key}`) }}</h2>
           <ul class="foot__list">

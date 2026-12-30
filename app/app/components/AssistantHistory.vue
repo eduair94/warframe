@@ -212,8 +212,6 @@ async function clearAll() {
   cursor: pointer;
 }
 
-.history__open:focus-visible,
-.history__link:focus-visible { outline: 2px solid var(--energy); outline-offset: 2px; }
 
 .history__title {
   overflow: hidden;

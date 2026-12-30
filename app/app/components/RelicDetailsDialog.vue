@@ -656,7 +656,6 @@ function rarityColor(rarity: string): string {
   transition: color 0.15s ease, border-color 0.15s ease;
 }
 .rld__close:hover { color: #e7cf95; border-color: rgba(200, 168, 92, 0.5); }
-.rld__close:focus-visible { outline: 2px solid #35d6d0; outline-offset: 2px; }
 
 .rld__body { padding: 16px 20px; overflow-y: auto; overflow-x: hidden; }
 
@@ -752,7 +751,6 @@ function rarityColor(rarity: string): string {
 }
 .rld__refine-btn:hover { color: #e7cf95; }
 .rld__refine-btn.is-on { background: rgba(212, 175, 90, 0.9); color: #17131f; }
-.rld__refine-btn:focus-visible { outline: 2px solid #35d6d0; outline-offset: -2px; }
 
 /* Where this relic drops — mission-node farm list */
 .rld__farm {
@@ -853,7 +851,6 @@ function rarityColor(rarity: string): string {
 }
 .rld__qty-btn:hover:not(:disabled) { background: rgba(79, 179, 191, 0.22); color: #fff; }
 .rld__qty-btn:disabled { opacity: 0.4; cursor: default; }
-.rld__qty-btn:focus-visible { outline: 2px solid #35d6d0; outline-offset: 2px; }
 .rld__qty-in {
   width: 58px; text-align: center;
   font-variant-numeric: tabular-nums; font-size: 0.98rem; font-weight: 700;
@@ -977,7 +974,6 @@ a.rld__drop-name:hover { color: #7ff0eb; text-decoration: underline; }
   transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
 }
 .rld__drop-drops:hover { color: #d4af5a; border-color: rgba(212, 175, 90, 0.5); background: rgba(212, 175, 90, 0.08); }
-.rld__drop-drops:focus-visible { outline: 2px solid #35d6d0; outline-offset: 2px; }
 
 /* Footer links */
 .rld__foot {

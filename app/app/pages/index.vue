@@ -1424,7 +1424,6 @@ onBeforeUnmount(() => {
 }
 .rank-detail {
   padding: 14px 18px 18px;
-  scroll-margin-top: 72px;
   border-top: 1px solid rgba(53, 214, 208, 0.18);
   border-bottom: 1px solid rgba(200, 168, 92, 0.2);
 }

@@ -63,7 +63,6 @@ function select() {
 }
 .market-watch.v-btn :deep(.v-btn__content) { white-space: normal; }
 .market-watch--saved.v-btn { color: #35d6d0; }
-.market-watch:focus-visible { outline: 2px solid #35d6d0; outline-offset: 2px; }
 @media (max-width: 700px) {
   .market-watch.v-btn { min-height: 44px; }
 }

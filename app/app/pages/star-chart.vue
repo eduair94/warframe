@@ -840,7 +840,6 @@ function finishLoading(attempt = 0) {
 }
 .sc-forma-btn:hover { background: rgba(79, 179, 191, 0.16); }
 .sc-forma-btn.is-on { background: #e7cf95; color: #17130a; border-color: #e7cf95; }
-.sc-forma-btn:focus-visible { outline: 2px solid #35d6d0; }
 .sc-forma-note {
   display: flex;
   align-items: center;
@@ -1030,7 +1029,6 @@ function finishLoading(attempt = 0) {
   padding: 10px 8px; text-align: left; color: inherit;
 }
 .sc-node__head:hover { background: rgba(200, 168, 92, 0.05); }
-.sc-node__head:focus-visible { outline: 2px solid #35d6d0; outline-offset: -2px; }
 .sc-node__id { flex: 1; min-width: 0; }
 .sc-node__name { display: block; font-weight: 600; color: #eef1f8; font-size: 0.98rem; }
 .sc-node__mode {
@@ -1124,7 +1122,6 @@ function finishLoading(attempt = 0) {
   clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
 }
 .sc-guide-btn:hover { background: rgba(200, 168, 92, 0.16); }
-.sc-guide-btn:focus-visible { outline: 2px solid #35d6d0; }
 
 .sc-disclaimer { margin-top: 22px; }
 

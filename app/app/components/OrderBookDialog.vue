@@ -397,7 +397,6 @@ function fmtInt(n: any): string {
   transition: color 0.15s ease, border-color 0.15s ease;
 }
 .obk__close:hover { color: #e7cf95; border-color: rgba(200, 168, 92, 0.5); }
-.obk__close:focus-visible { outline: 2px solid #35d6d0; outline-offset: 2px; }
 
 .obk__body { padding: 16px 20px; overflow-y: auto; overflow-x: hidden; }
 
@@ -493,7 +492,6 @@ function fmtInt(n: any): string {
 .obk__side--buy .obk__wbtn { color: #f0dca6; background: rgba(200, 168, 92, 0.1); border-color: rgba(200, 168, 92, 0.32); }
 .obk__wbtn:hover { background: rgba(79, 179, 191, 0.22); color: #fff; }
 .obk__side--buy .obk__wbtn:hover { background: rgba(200, 168, 92, 0.24); color: #fff; }
-.obk__wbtn:focus-visible { outline: 2px solid #35d6d0; outline-offset: 2px; }
 
 .obk__none {
   font-family: 'Rajdhani', sans-serif; font-size: 0.84rem; color: #8f95ab;

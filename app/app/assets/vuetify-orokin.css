@@ -65,6 +65,17 @@
 .v-application .v-main {
   --v-layout-top: 64px !important;
 }
+/* The same bar covers what the browser scrolls to: an anchor, or the control a keyboard reaches going up. */
+html { scroll-padding-top: 72px; }
+
+/* Where the keyboard is. The bevels are cut with clip-path, which also cuts an outline drawn outside the
+   box, so the ring goes inside: cyan, with a dark one next to it for the gold buttons. */
+:is(a, button, summary, [role='button'], [tabindex='0']):focus-visible,
+.fq-search:focus-within {
+  outline: 2px solid var(--energy) !important;
+  outline-offset: -2px !important;
+  box-shadow: inset 0 0 0 4px #080910 !important;
+}
 
 /* -------------------------------------------------------------------------
    1. Form fields — v-text-field / v-select / v-autocomplete / v-combobox

@@ -755,10 +755,6 @@ onMounted(() => {
   border-color: rgba(212, 175, 90, 0.5);
   background: rgba(212, 175, 90, 0.08);
 }
-.an-iconbtn:focus-visible {
-  outline: 2px solid #35d6d0;
-  outline-offset: 2px;
-}
 .an-iconbtn--go {
   color: #d4af5a;
   border-color: rgba(212, 175, 90, 0.4);
@@ -876,28 +872,20 @@ onMounted(() => {
   width: 100%;
   text-align: left;
 }
-.an-name--btn:focus-visible {
-  outline: 2px solid #35d6d0;
-  outline-offset: 2px;
-}
 /* Mobile card is now a button (opens the popup); keep pointer + focus ring. The
    inner full-page link escapes the card click via @click.stop. */
 .an-cards .an-card[role='button'] {
   cursor: pointer;
 }
-.an-cards .an-card[role='button']:focus-visible {
-  outline: 2px solid #35d6d0;
-  outline-offset: 2px;
-}
 .an-card__open {
   min-height: 28px;
+  padding: 0;
+  background: none;
+  border: 0;
+  cursor: pointer;
   color: inherit;
   font: inherit;
   text-align: start;
-}
-.an-card__open:focus-visible {
-  outline: 2px solid var(--energy);
-  outline-offset: 3px;
 }
 .an-card__full {
   display: inline-block;

@@ -398,10 +398,6 @@ async function startTour() {
   box-shadow: none;
   transform: none;
 }
-.app-bar-row :is(.v-btn, .app-brand):focus-visible {
-  outline: 2px solid var(--energy);
-  outline-offset: 1px;
-}
 .app-brand {
   background: transparent;
   border: 0;
@@ -618,10 +614,6 @@ body .v-app-bar.v-app-bar--fixed {
 .app-nav__item:hover {
   color: #e7cf95 !important;
   background: rgba(200, 168, 92, 0.12);
-}
-.app-nav__item:focus-visible {
-  outline: 2px solid #35d6d0;
-  outline-offset: -2px;
 }
 .app-nav__item.nuxt-link-exact-active {
   color: #17130a !important;

@@ -184,7 +184,7 @@ onMounted(() => finishLoading())
 .ct-category-nav { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 30px 20px; }
 .ct-category-nav a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 8px 12px; border: 1px solid var(--orokin-line); border-radius: 4px; color: var(--gold-ink); text-decoration: none; }
 .ct-category-nav a:hover { background: rgba(200, 168, 92, 0.12); }
-.ct-section { scroll-margin-top: 100px; }
+.ct-section { scroll-margin-top: 28px; }
 @media (max-width: 600px) { .ct-search, .ct-category-nav { padding-left: 16px; padding-right: 16px; } }
 .ct-section { padding: 8px 30px 24px; border-top: 1px solid rgba(255, 255, 255, 0.05); }
 .ct-section__title { font-family: var(--font-display); font-size: 1.3rem; color: var(--gold-ink); margin: 22px 0 14px; }

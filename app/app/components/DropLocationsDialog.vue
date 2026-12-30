@@ -472,7 +472,6 @@ watch(
   transition: color 0.15s ease, border-color 0.15s ease;
 }
 .dld__close:hover { color: #e7cf95; border-color: rgba(200, 168, 92, 0.5); }
-.dld__close:focus-visible { outline: 2px solid #35d6d0; outline-offset: 2px; }
 
 .dld__market {
   padding: 12px 20px;

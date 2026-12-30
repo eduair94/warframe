@@ -1262,10 +1262,6 @@ onMounted(() => {
   opacity: 0.7;
   font-variant-numeric: tabular-nums;
 }
-.fo-tab:focus-visible {
-  outline: 2px solid var(--energy);
-  outline-offset: 2px;
-}
 
 /* ---- Panels ----------------------------------------------------------- */
 .fo-panel {
@@ -1460,10 +1456,6 @@ onMounted(() => {
   background: var(--gold-ink);
   color: #17130a;
 }
-.fo-btn:focus-visible {
-  outline: 2px solid var(--energy);
-  outline-offset: 2px;
-}
 .fo-data__acts {
   display: flex;
   flex-wrap: wrap;
@@ -1630,10 +1622,6 @@ onMounted(() => {
   color: var(--gold-ink);
   border-color: var(--orokin-line);
 }
-.fo-eye:focus-visible {
-  outline: 2px solid var(--energy);
-  outline-offset: 2px;
-}
 .fo-card__ticks {
   display: flex;
   flex-wrap: wrap;
@@ -1703,10 +1691,6 @@ onMounted(() => {
   border-color: rgba(200, 168, 92, 0.55);
   color: #17130a;
   font-weight: 700;
-}
-.fo-comp:focus-visible {
-  outline: 2px solid var(--energy);
-  outline-offset: 2px;
 }
 .fo-comp__n {
   overflow: hidden;

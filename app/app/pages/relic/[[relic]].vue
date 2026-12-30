@@ -1240,10 +1240,6 @@ onMounted(() => {
   border-color: rgba(212, 175, 90, 0.5);
   background: rgba(212, 175, 90, 0.08);
 }
-.rl-drop__drops:focus-visible {
-  outline: 2px solid var(--energy);
-  outline-offset: 2px;
-}
 .rl-odds-foot {
   display: flex;
   justify-content: space-between;
