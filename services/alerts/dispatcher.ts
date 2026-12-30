@@ -9,7 +9,7 @@ import { findCrossings, mergeAlerts, type PriceMap } from "../pushEval";
 import { channelDocs, healthAfter, saveHealth, sendingTo, type ChannelsDoc, type SendingChannel } from "./channels";
 import { alertEvents, claimDue, eventFrom, postpone, settle, storeEvent, type Claimed } from "./events";
 import { wordsFor } from "./messages";
-import { sendAlertMail, sendDiscord, sendTelegram, sendWebhook, type AlertView, type Sent } from "./senders";
+import { DAILY_LIMIT, sendAlertMail, sendDiscord, sendTelegram, sendWebhook, type AlertView, type Sent } from "./senders";
 import { sendWeekly, type WeekPrices } from "./weekly";
 
 /** Accounts read from the database at a time. */
@@ -22,6 +22,9 @@ const ACCOUNT_MS = 30_000;
 const MAX_WAIT_MS = 30 * 60_000;
 /** How often to look for weekly summaries that are due. */
 const WEEKLY_CHECK_MS = 60 * 60_000;
+/** A summary that found no mails left today: when to try again, and for how long. */
+const WEEKLY_RETRY_MS = 6 * 60 * 60_000;
+const WEEKLY_PATIENCE_MS = 5 * 24 * 60 * 60_000;
 
 /** The accounts with a paid period (services/AdFreeService). */
 export interface Supporters {
@@ -144,7 +147,14 @@ export class AlertDispatcher {
               await this.supporters.isActive(doc.uid)
             )
           : { state: "skipped", error: "channel_off" };
-      for (const job of mails) await settle(job, outcome, new Date());
+      const now = new Date();
+      const full = outcome.state === "skipped" && outcome.error === DAILY_LIMIT;
+      for (const job of mails) {
+        // An alert is old news tomorrow. The summary of the week is not: it waits for the mails of another day.
+        if (full && job.event.kind === "weekly" && now.getTime() - job.event.at.getTime() < WEEKLY_PATIENCE_MS)
+          await postpone(job, new Date(now.getTime() + WEEKLY_RETRY_MS));
+        else await settle(job, outcome, now);
+      }
     }
     /** The targets that failed in this pass, and when to go on with them. */
     const waiting = new Map<SendingChannel, Date>();

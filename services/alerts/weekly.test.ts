@@ -11,11 +11,17 @@ const prices = {
 };
 
 describe("the weekly summary", () => {
-  it("adds up the vault and its change in platinum, not the average of the changes", () => {
+  it("adds up the whole vault, and the change of what has a price of a week ago", () => {
     const week = summarizeWeek([item("up", 2), item("still"), item("unknown", 9)], [], prices)!;
-    expect(week.vault!.value).toBe(320);
+    expect(week.vault!.value).toBe(590);
     // 220 was 200, and 100 was 99.
     expect(week.vault!.change).toBeCloseTo((320 / (200 + 100 / 1.01) - 1) * 100, 5);
+  });
+
+  it("tells the value also when no item has a price of a week ago", () => {
+    const week = summarizeWeek([item("unknown", 2)], [], prices)!;
+    expect(week.vault).toEqual({ value: 60, change: null });
+    expect(weekText(week, "en").body).toBe("Your vault: 60p");
   });
 
   it("lists the largest moves first, once for each item, without what hardly trades", () => {

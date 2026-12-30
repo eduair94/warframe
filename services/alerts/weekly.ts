@@ -22,8 +22,8 @@ interface Held {
 }
 
 export interface WeekSummary {
-  /** Platinum of the vault at the lowest asks of now, and its change in the week. Null without a vault. */
-  vault: { value: number; change: number } | null;
+  /** Platinum of the vault at the lowest asks of now. The change is of the items whose price a week ago is known. */
+  vault: { value: number; change: number | null } | null;
   moves: { name: string; price: number; change: number }[];
 }
 
@@ -33,30 +33,34 @@ const MOVES = 5;
 const MIN_MOVE = 5;
 const MIN_VOLUME = 10;
 
-const usable = (price: WeekPrice | undefined): price is { sell: number; volume?: number | null; change7d: number } =>
-  !!price && Number(price.sell) > 0 && typeof price.change7d === "number" && price.change7d > -100;
+type Priced = WeekPrice & { sell: number };
+const priced = (price: WeekPrice | undefined): price is Priced => !!price && Number(price.sell) > 0;
+const compared = (price: Priced): price is Priced & { change7d: number } => typeof price.change7d === "number" && price.change7d > -100;
 
 /** What a week did to the things of one person. Null when there is nothing to tell. */
 export function summarizeWeek(vault: Held[], watched: Pick<Held, "url_name" | "item_name">[], prices: WeekPrices): WeekSummary | null {
   let value = 0;
+  let now = 0;
   let before = 0;
   for (const { url_name, qty } of vault) {
     const price = prices[url_name];
-    if (!usable(price) || !(qty > 0)) continue;
+    if (!priced(price) || !(qty > 0)) continue;
     value += price.sell * qty;
+    if (!compared(price)) continue;
+    now += price.sell * qty;
     before += (price.sell / (1 + price.change7d / 100)) * qty;
   }
   const names = new Map([...vault, ...watched].map((item) => [item.url_name, item.item_name]));
   const moves = [...names]
     .flatMap(([slug, name]) => {
       const price = prices[slug];
-      if (!usable(price) || Number(price.volume) < MIN_VOLUME || Math.abs(price.change7d) < MIN_MOVE) return [];
+      if (!priced(price) || !compared(price) || Number(price.volume) < MIN_VOLUME || Math.abs(price.change7d) < MIN_MOVE) return [];
       return [{ name, price: price.sell, change: price.change7d }];
     })
     .sort((a, b) => Math.abs(b.change) - Math.abs(a.change))
     .slice(0, MOVES);
   if (!value && !moves.length) return null;
-  return { vault: value ? { value: Math.round(value), change: (value / before - 1) * 100 } : null, moves };
+  return { vault: value ? { value: Math.round(value), change: before ? (now / before - 1) * 100 : null } : null, moves };
 }
 
 const percent = (change: number, locale: string): string =>
@@ -65,8 +69,10 @@ const percent = (change: number, locale: string): string =>
 export function weekText(week: WeekSummary, language: string): { title: string; body: string } {
   const words = wordsFor(language);
   const lines = week.moves.map(({ name, price, change }) => `${name}: ${price}p (${percent(change, language)})`);
-  if (week.vault)
-    lines.unshift(`${words.weekVault}: ${week.vault.value.toLocaleString(language)}p (${percent(week.vault.change, language)})`);
+  if (week.vault) {
+    const { value, change } = week.vault;
+    lines.unshift(`${words.weekVault}: ${value.toLocaleString(language)}p${change === null ? "" : ` (${percent(change, language)})`}`);
+  }
   return { title: words.weekTitle, body: lines.join("\n") };
 }
 

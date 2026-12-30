@@ -42,7 +42,7 @@ What the payment adds (nothing that was free is behind it; the Warframe content 
 | --- | --- | --- | --- |
 | Ads | yes | none | `useAdFree.ts` |
 | Weekly summary | no | on, with a switch in `/account` | `services/alerts/weekly.ts` |
-| Alert mails a day | 5 | 20 | `apiLimits.ts` `SUPPORTER`, `services/alerts/senders.ts` |
+| Alert mails a day (65 for the whole site, shared by all) | 5 | 20 | `apiLimits.ts` `SUPPORTER`, `services/alerts/senders.ts` |
 | API and MCP | 60 a minute, 5,000 a day | 300 and 50,000 | `apiLimits.ts` `API_LIMITS` |
 | API keys | 5 | 20 | `apiLimits.ts` `SUPPORTER` |
 | Mark on the account menu | no | yes | `AccountMenu.vue` |

@@ -53,6 +53,7 @@ export interface PayGateways {
 export class AdFreeService {
   /** Last reconciliation per account, so opening pages does not call the providers each time. */
   private readonly reconciledAt = new Map<string, number>();
+  private readonly running = new Map<string, Promise<unknown>>();
   private readonly known = new Map<string, { active: boolean; until: number }>();
 
   constructor(
@@ -164,7 +165,23 @@ export class AdFreeService {
     return { payments: captures.map((capture) => mapCapture(capture, order._id)), declined };
   }
 
-  private async reconcile(order: AdFreeOrder): Promise<OrderResult> {
+  /** One at a time for each order, over what is stored by then: an older answer must not be saved over a newer one. */
+  private async reconcile({ _id }: AdFreeOrder): Promise<OrderResult> {
+    const run = (this.running.get(_id) ?? Promise.resolve())
+      .catch(() => undefined)
+      .then(async () => {
+        const order = await this.store.findOrder(_id);
+        return order ? this.reconcileNow(order) : "unknown";
+      });
+    this.running.set(_id, run);
+    try {
+      return await run;
+    } finally {
+      if (this.running.get(_id) === run) this.running.delete(_id);
+    }
+  }
+
+  private async reconcileNow(order: AdFreeOrder): Promise<OrderResult> {
     const { payments, declined } = await this.settle(order);
     const statuses: (PaymentStatus | null)[] = [];
     for (const payment of payments) statuses.push(await this.apply(payment));

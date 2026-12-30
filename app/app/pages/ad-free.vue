@@ -151,12 +151,12 @@ const RESULTS = {
 
 const say = (key: string) => t(`adFree.${key}`, { mail: CONTACT })
 
-async function confirm(orderId: string) {
+async function confirm(orderId: string, paymentId?: string) {
   const uid = auth.profile?.uid
   if (!uid) return
   busy.value = 'confirm'
   notice.value = { type: 'info', text: t('adFree.checking') }
-  const answer = await api.adFreeConfirm(orderId, typeof route.query.NP_id === 'string' ? route.query.NP_id : undefined)
+  const answer = await api.adFreeConfirm(orderId, paymentId)
   busy.value = ''
   if (!answer) {
     // The order stays in the address: reloading asks again.
@@ -179,10 +179,12 @@ onMounted(() => {
   // Safari and Firefox bring the page back as it was left, with the spinner on.
   window.addEventListener('pageshow', onReturn)
 
-  const orderId = typeof route.query.order === 'string' ? route.query.order : ''
+  // NOWPayments adds its `NP_id` to an address that already has a query, with `?` or with `&`.
+  const back = new URLSearchParams(window.location.search.slice(1).replaceAll('?', '&'))
+  const orderId = back.get('order') ?? ''
   watch(() => [auth.ready, auth.profile?.uid] as const, ([ready, uid]) => {
     if (!ready) return
-    if (uid) void (orderId && route.query.order ? confirm(orderId) : refresh())
+    if (uid) void (orderId && route.query.order ? confirm(orderId, back.get('NP_id') ?? undefined) : refresh())
     else if (orderId) notice.value = { type: 'warning', text: t('adFree.signInToCheck') }
   }, { immediate: true })
 })

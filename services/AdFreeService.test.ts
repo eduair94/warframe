@@ -416,6 +416,24 @@ describe("AdFreeService with crypto", () => {
     expect(await service.checkout("ana", { amount: 10, provider: "crypto" }, "en")).toEqual({ paid: "pending" });
   });
 
+  it("keeps the newest answer when two notices arrive together", async () => {
+    const order = await buy();
+    arrive("501", order, { payment_status: "sending", actually_paid: 10.2 });
+    const save = store.savePayment.bind(store);
+    let slow = true;
+    jest.spyOn(store, "savePayment").mockImplementation(async (...args) => {
+      // The first answer is old by the time it is written.
+      if (slow) {
+        slow = false;
+        arrive("501", order, { payment_status: "finished", actually_paid: 10.2 });
+        await new Promise((resolve) => setTimeout(resolve, 20));
+      }
+      return save(...args);
+    });
+    await Promise.all([notice(order, "501"), notice(order, "501")]);
+    expect((await service.summary("ana")).active).toBe(true);
+  });
+
   it("takes nothing from the payment of another order, or from another price", async () => {
     const mine = await buy("ana");
     const other = await buy("bruno");

@@ -10,10 +10,9 @@ import type { AlertEvent, Outcome } from "./events";
 import { wordsFor } from "./messages";
 import { telegram } from "./telegram";
 
-/** Mails a day for the whole site (with the 15 of the feedback form, 80). */
+/** Mails a day for the whole site (with the 15 of the feedback form, 80). Every account shares them alike. */
 export const MAILS_PER_DAY = 65;
-/** The last ones of a day are for the accounts that support the site. */
-export const MAILS_FOR_ALL = 45;
+export const DAILY_LIMIT = "daily_limit";
 
 /** The count outlives a deleted account for up to three days, so it does not carry its id. */
 const fingerprint = (uid: string): string => createHash("sha256").update(uid).digest("hex").slice(0, 24);
@@ -134,9 +133,8 @@ export function alertMail(doc: ChannelsDoc, events: AlertView[]) {
 /** One mail with every alert of the pass. */
 export async function sendAlertMail(doc: ChannelsDoc, events: AlertView[], supporter: boolean): Promise<Sent> {
   const own = supporter ? SUPPORTER.alertMails.supporter : SUPPORTER.alertMails.account;
-  const all = supporter ? MAILS_PER_DAY : MAILS_FOR_ALL;
-  if (!(await takeDaily(`mail:${fingerprint(doc.uid)}`, own)) || !(await takeDaily("mail:alerts", all)))
-    return { state: "skipped", error: "daily_limit" };
+  if (!(await takeDaily(`mail:${fingerprint(doc.uid)}`, own)) || !(await takeDaily("mail:alerts", MAILS_PER_DAY)))
+    return { state: "skipped", error: DAILY_LIMIT };
   try {
     await sendMail(alertMail(doc, events));
     return { state: "sent" };

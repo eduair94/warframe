@@ -29,6 +29,7 @@ const record = (channel: string, name: string): Promise<Sent> => {
   return Promise.resolve(answer);
 };
 jest.mock("../alerts/senders", () => ({
+  DAILY_LIMIT: "daily_limit",
   sendAlertMail: (_doc: unknown, events: { name: string }[]) => record("email", events.map((one) => one.name).join("+")),
   sendWebhook: (_to: unknown, event: { name: string }) => record("webhook", event.name),
   sendDiscord: (_to: unknown, event: { name: string }) => record("discord", event.name),
@@ -127,11 +128,12 @@ withMongo("with MongoDB", () => {
   describe("alert channels", () => {
     let prices: PriceMap;
     let payers: string[] = [];
-    const dispatcher = new AlertDispatcher(async () => prices, { isActive: async () => false, activeAccounts: async () => payers });
+    let dispatcher: AlertDispatcher;
     const at = (minutes: number) => new Date(Date.UTC(2027, 0, 1, 0, minutes));
     beforeEach(async () => {
       prices = { ash_prime_set: { sell: 60 } };
       payers = [];
+      dispatcher = new AlertDispatcher(async () => prices, { isActive: async () => false, activeAccounts: async () => payers });
       await new UserDataService().getOrCreate(user);
       await new AccountStore("tenno").setAlert(alert(50));
       await setChannel(user, "discord", { url: DISCORD, locale: "es" });
@@ -204,11 +206,30 @@ withMongo("with MongoDB", () => {
       await setWeekly("tenno", true);
       await dispatcher.runOnce(hour(4));
       await dispatcher.runOnce(hour(6));
-      expect(sent).toEqual(["discord:Resumen semanal"]);
+      expect(sent).toEqual(["discord:Tu semana en Warframe"]);
       const [event] = await recentEvents("tenno");
       expect(event).toMatchObject({ kind: "weekly", body: expect.stringContaining("120p"), path: "/es/vault" });
       await dispatcher.runOnce(hour(4 + 7 * 24));
       expect(sent).toHaveLength(2);
+    });
+
+    it("keeps the summary for later when the mails of the day are used", async () => {
+      await removeChannel("tenno", "discord");
+      prices = { ash_prime_set: { sell: 60, volume: 40, change7d: 20 } };
+      await collection(COLLECTIONS.USERS).updateOne(
+        { uid: "tenno" },
+        { $set: { "data.vault.ash_prime_set": { url_name: "ash_prime_set", item_name: "Ash Prime Set", qty: 2 } } }
+      );
+      payers = ["tenno"];
+      answer = { state: "skipped", error: "daily_limit" };
+      const start = new Date();
+      await dispatcher.runOnce(start);
+      expect(sent).toHaveLength(1);
+      expect((await recentEvents("tenno"))[0].deliveries[0]).toMatchObject({ state: "pending", tries: 0 });
+      answer = { state: "sent" };
+      await dispatcher.runOnce(new Date(start.getTime() + 7 * 60 * 60_000));
+      expect(sent).toHaveLength(2);
+      expect((await recentEvents("tenno"))[0].deliveries[0].state).toBe("sent");
     });
 
     it("puts every alert of a pass in one mail, however many there are", async () => {
