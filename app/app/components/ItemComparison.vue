@@ -8,7 +8,7 @@
         </v-btn>
       </v-card-title>
       <v-card-text>
-        <v-data-table mobile-breakpoint="sm" :headers="compareHeaders" :items="props.items ?? []" hide-default-footer class="elevation-1">
+        <v-data-table v-model:sort-by="sortBy" mobile-breakpoint="sm" :headers="compareHeaders" :items="props.items ?? []" hide-default-footer class="elevation-1">
           <template #item.item_name="{ item, index }">
             <div class="d-flex justify-start align-center py-2">
               <img class="mr-3" width="40px" :alt="localItemName(item)" :src="'https://warframe.market/static/assets/' + item.thumb" />
@@ -68,6 +68,10 @@ const props = defineProps<{
   headers?: { title: string; key: string; [k: string]: any }[];
 }>();
 
+// The dialog has its own order: the Difference column of the main table asks the main table for it.
+const sortBy = ref<{ key: string; order: 'asc' | 'desc' }[]>([]);
+const compareDiff = (a: number | null, b: number | null) => compareSpread(a, b, sortBy.value[0]?.order);
+
 const compareHeaders = computed(() => {
   // The parent hands us the full main-table header set. Drop the columns this
   // dialog has no cell slot for: tags/priceUpdate/drops.
@@ -82,7 +86,9 @@ const compareHeaders = computed(() => {
     'market.diff',
     'market.volume',
   ];
-  return (props.headers ?? []).filter((h) => allowed.includes(h.key));
+  return (props.headers ?? [])
+    .filter((h) => allowed.includes(h.key))
+    .map((h) => (h.key === 'market.diff' ? { ...h, sort: compareDiff } : h));
 });
 
 function close() {
