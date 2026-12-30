@@ -51,7 +51,13 @@ export default defineNuxtPlugin({
         const state = await checkScripts(scripts, (url) => fetch(url))
         if (leaving) return
         if (state === 'unreachable') continue
-        if (claimReload(sessionStorage, location.pathname)) return location.reload()
+        let mayReload = false
+        try {
+          mayReload = claimReload(sessionStorage, location.pathname)
+        } catch {
+          // Storage blocked: nothing would count the reloads, and the page could reload forever.
+        }
+        if (mayReload) return location.reload()
         // The scripts are there and the page still does not start, or the server lost one.
         return void nuxtApp.callHook('app:script-unrecoverable', error)
       }

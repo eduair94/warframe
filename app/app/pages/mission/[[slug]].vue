@@ -230,7 +230,7 @@ if (import.meta.server && slug.value && !detail.value) {
   if (event) setResponseStatus(event, detailErr.value?.statusCode === 404 ? 404 : 503)
 }
 const detailError = computed(() => !!detailErr.value && detailErr.value.statusCode !== 404)
-const displayTitle = computed(() => (detail.value ? `${detail.value.location} — ${detail.value.planet}` : ''))
+const displayTitle = computed(() => (detail.value ? `${detail.value.location} — ${detail.value.planet}` : prettify(slug.value)))
 
 const note = computed(() =>
   detail.value ? missionNote(detail.value.slug, detail.value.gameMode, detail.value.planet) : null,

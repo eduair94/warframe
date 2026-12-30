@@ -689,6 +689,8 @@ const tab = computed<string>(() => {
   const raw = String(route.params.tab || '')
   return raw === 'resources' || CATEGORY_SET.has(raw) ? raw : ''
 })
+// Not under its own address, though: every made-up tab was one more copy of the overview for search engines.
+if (route.params.tab && !tab.value) await navigateTo(localePath('/foundry'), { redirectCode: 301, replace: true })
 
 // ---------------------------------------------------------------- data
 const { data: catalogueData, status: catalogueStatus } = await useAsyncData('foundry-catalogue', () =>

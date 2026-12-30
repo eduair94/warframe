@@ -578,11 +578,11 @@ watch(
 
 // Remember the user's choice across sets and sessions.
 onMounted(() => {
-  const stored = localStorage.getItem(BASIS_STORAGE_KEY) as BasisKey | null
+  const stored = readStored(BASIS_STORAGE_KEY) as BasisKey | null
   if (stored && BASIS_KEYS.includes(stored) && supported.value[stored]) basis.value = stored
 })
 watch(basis, (key) => {
-  if (import.meta.client) localStorage.setItem(BASIS_STORAGE_KEY, key)
+  if (import.meta.client) writeStored(BASIS_STORAGE_KEY, key)
 })
 
 /**

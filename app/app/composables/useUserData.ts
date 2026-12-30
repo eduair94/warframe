@@ -92,18 +92,12 @@ function loadSection(section: UserSection): void {
     case 'vault':
       vault.value = readSection<Record<string, VaultEntry>>('vault', {})
       break
-    case 'goals': {
-      // Self-heal storage that is already the wrong shape, rather than making
-      // the user clear site data to escape one bad import.
-      const rawGoals = readSection<GoalEntry[]>('goals', [])
-      goals.value = Array.isArray(rawGoals) ? rawGoals : []
+    case 'goals':
+      goals.value = readSection<GoalEntry[]>('goals', [])
       break
-    }
-    case 'trades': {
-      const rawTrades = readSection<TradeEntry[]>('trades', [])
-      trades.value = Array.isArray(rawTrades) ? rawTrades : []
+    case 'trades':
+      trades.value = readSection<TradeEntry[]>('trades', [])
       break
-    }
     case 'foundry':
       foundry.value = readSection<FoundryData>('foundry', emptyFoundryData())
       break

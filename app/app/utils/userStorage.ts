@@ -159,13 +159,35 @@ function isBrowser(): boolean {
   return typeof window !== 'undefined'
 }
 
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return !!value && typeof value === 'object' && !Array.isArray(value)
+}
+
+/**
+ * Keeps what has the shape the section must have. An old import, an extension or an edit by hand can leave anything
+ * under these keys, and one wrong value took the whole portfolio or vault page down with no way out for the player.
+ */
+function shaped(section: UserSection, stored: unknown, fallback: unknown): unknown {
+  if (Array.isArray(fallback)) return Array.isArray(stored) ? stored.filter(isRecord) : fallback
+  if (!isRecord(stored)) return fallback
+  if (section === 'settings') return stored
+  if (section !== 'foundry') return Object.fromEntries(Object.entries(stored).filter(([, entry]) => isRecord(entry)))
+  const empty = emptyFoundryData()
+  return {
+    ...stored,
+    items: isRecord(stored.items) ? stored.items : empty.items,
+    resources: isRecord(stored.resources) ? stored.resources : empty.resources,
+    counters: isRecord(stored.counters) ? stored.counters : empty.counters,
+    excluded: Array.isArray(stored.excluded) ? stored.excluded : empty.excluded,
+  }
+}
+
 export function readSection<T>(section: UserSection, fallback: T): T {
   if (!isBrowser()) return fallback
   try {
     const raw = window.localStorage.getItem(STORAGE_KEYS[section])
     if (!raw) return fallback
-    const parsed = JSON.parse(raw)
-    return parsed == null ? fallback : (parsed as T)
+    return shaped(section, JSON.parse(raw), fallback) as T
   } catch {
     return fallback
   }
