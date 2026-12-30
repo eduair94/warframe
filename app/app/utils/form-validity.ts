@@ -7,3 +7,9 @@ export function rowIsValid(event: Event, row: string): boolean {
   const inputs = (event.currentTarget as HTMLElement).closest(row)?.querySelectorAll('input') ?? []
   return Array.from(inputs).every(input => input.reportValidity())
 }
+
+/** What was typed as a whole number from 0 to `max`; null when it cannot be one, so the saved number stays. */
+export function countUpTo(typed: unknown, max: number): number | null {
+  const value = Math.round(Number(typed))
+  return value >= 0 && value <= max ? value : null
+}

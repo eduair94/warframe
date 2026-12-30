@@ -203,7 +203,7 @@
                   persistent-placeholder
                   class="fo-num"
                   @update:model-value="onCounterInput(c.key, $event)"
-                  @blur="flushCounters"
+                  @blur="leaveCounters"
                 ></v-text-field>
                 <div class="fo-counter__pts">{{ t('foundry.counters.each', { n: fmtInt(c.points) }) }}</div>
               </div>
@@ -983,6 +983,8 @@ function haveValue(row: ResourceRow): string {
   const draft = haveDraft.value[row.uniqueKey]
   return draft !== undefined ? draft : String(row.have)
 }
+/** The most credits an account can hold. */
+const MAX_RESOURCE = 2_147_483_647
 let haveTimer: ReturnType<typeof setTimeout> | null = null
 function onHaveInput(key: string, value: any) {
   haveDraft.value = { ...haveDraft.value, [key]: String(value ?? '') }
@@ -996,7 +998,8 @@ function flushHave() {
   }
   const draft = haveDraft.value
   for (const key of Object.keys(draft)) {
-    ud.setFoundryResource(key, Number(draft[key]) || 0)
+    const have = countUpTo(draft[key], MAX_RESOURCE)
+    if (have !== null) ud.setFoundryResource(key, have)
   }
   if (Object.keys(draft).length) haveDraft.value = {}
 }
@@ -1024,9 +1027,15 @@ function flushCounters() {
   }
   const patch: Record<string, number> = {}
   for (const item of COUNTERS) {
-    patch[item.key] = Math.min(MAX_COUNTER, Math.max(0, Math.round(Number(counterDraft.value[item.key]) || 0)))
+    const count = countUpTo(counterDraft.value[item.key], MAX_COUNTER)
+    if (count !== null) patch[item.key] = count
   }
   ud.setFoundryCounters(patch as any)
+}
+/** Leaving a box: an impossible number gives way to the saved one. */
+function leaveCounters() {
+  flushCounters()
+  syncCounterDraft()
 }
 
 // ---------------------------------------------------- import / export

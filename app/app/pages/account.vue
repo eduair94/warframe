@@ -104,7 +104,7 @@
             <span>{{ t('account.signedOut.google') }}</span>
           </button>
         </div>
-        <p v-if="authErrorText" class="ac-error">{{ authErrorText }}</p>
+        <p v-if="authErrorText" class="ac-error" role="alert">{{ authErrorText }}</p>
       </section>
 
       <!-- Signed in: identity detail + sync console. -->
@@ -163,7 +163,7 @@
               </tbody>
             </table>
           </div>
-          <p v-if="authErrorText" class="ac-error">{{ authErrorText }}</p>
+          <p v-if="authErrorText" class="ac-error" role="alert">{{ authErrorText }}</p>
         </section>
         <!-- `key`: another account starts with its own empty panels. -->
         <AccountChannels v-if="signedIn" :key="`channels-${auth.profile?.uid}`" />
