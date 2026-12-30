@@ -8,7 +8,7 @@
         </i18n-t>
         <p class="sc-lede">{{ t('starChart.hero.lede') }}</p>
         <div class="sc-hero__btns">
-          <NuxtLink :to="localePath('/star-chart-3d')" class="sc-3d-btn">
+          <NuxtLink :to="localePath(system === 'tau' ? '/star-chart-3d?system=tau' : '/star-chart-3d')" class="sc-3d-btn">
             <v-icon size="18">mdi-rotate-orbit</v-icon>
             {{ t('starChart.hero.button3d') }}
             <span class="sc-3d-btn__arrow">→</span>

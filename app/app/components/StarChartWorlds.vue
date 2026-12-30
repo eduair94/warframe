@@ -35,7 +35,7 @@ const { t } = useI18n()
 <style scoped>
 .scw { padding: 14px; }
 .scw__hint { margin: 0 0 10px; color: var(--ink-soft, #b6bcd0); font-family: 'Rajdhani', sans-serif; font-size: 1rem; }
-.scw__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: 6px; }
+.scw__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
 .scw__btn {
   display: flex; align-items: center; gap: 10px;
   width: 100%; height: 100%; min-height: 44px; padding: 6px 12px;

@@ -31,7 +31,7 @@
           <StarSystemSwitch v-model="system" class="sc3-switch" :counts="loading ? null : systemCounts" />
           <p v-if="system === 'tau'" class="sc3-tau-note">{{ t('starSystems.tauNote') }}</p>
           <div class="sc3-head__links">
-            <NuxtLink :to="localePath('/star-chart')" class="sc3-2d">{{ t('starChart3d.view2d') }}</NuxtLink>
+            <NuxtLink :to="localePath(system === 'tau' ? '/star-chart?system=tau' : '/star-chart')" class="sc3-2d">{{ t('starChart3d.view2d') }}</NuxtLink>
             <button class="sc3-guide-btn" @click="trackDialog('warframe_guide'); guideOpen = true">
               <v-icon size="15">mdi-shield-star-outline</v-icon>
               {{ t('starChart3d.guide') }}
@@ -574,7 +574,7 @@ function mapCovered() {
   }
   const total = mapEl.value?.clientHeight ?? 0
   const head = part('.sc3-head')
-  const panel = part('.sc3-panel')
+  const panel = panelOpen.value ? part('.sc3-panel') : null // one that is closing is still in the page
   const dock = part('.sc3-dock')
   const top = head ? head.offsetTop + head.offsetHeight : 0
   if (mobile.value) {

@@ -184,6 +184,8 @@ let camTween: CamTween | null = null
 const shift = new THREE.Vector2()
 /** The whole system is on show and the reader has not moved the camera. */
 let atHome = true
+/** The same before a press: a tap is a press that moves nothing. */
+let homeBeforePress = true
 /** What was covered when the camera last found its place, in px: no name goes under the header. */
 let coveredTop = 0
 /** Seconds of the clock until which the worlds turn: what moves by itself stops after five. */
@@ -878,6 +880,13 @@ function flyToWorld(w: WorldObj) {
   sharpen(w)
 }
 
+/** To the chosen world, or to the whole system when none is chosen. */
+function reframe() {
+  const w = worldObjs.get(props.selected)
+  if (w) flyToWorld(w)
+  else flyHome()
+}
+
 function sharpen(w: WorldObj) {
   const { art, shape } = starWorld(w.name)
   if (art && shape === 'sphere') dress((w.mesh as THREE.Mesh).material as THREE.MeshStandardMaterial, art, 2048)
@@ -939,6 +948,7 @@ function onPointerUp(e: PointerEvent) {
   const dx = e.clientX - downX
   const dy = e.clientY - downY
   if (Math.hypot(dx, dy) > 7 || performance.now() - downAt > 700) return
+  atHome = homeBeforePress
   setNdc(e)
   emit('select', worldAt(e))
 }
@@ -1056,6 +1066,7 @@ function init() {
   controls.autoRotate = false
   controls.addEventListener('start', () => {
     camTween = null
+    homeBeforePress = atHome
     atHome = false
     dragging = true
     if (renderer) renderer.domElement.style.cursor = 'grabbing'
@@ -1116,8 +1127,8 @@ function init() {
     if (orbitWidth !== before) {
       buildSystem(props.system)
       buildWorlds(props.worlds)
-    }
-    if (atHome) flyHome()
+      reframe()
+    } else if (atHome) flyHome()
   })
   resizeObs.observe(el)
 
@@ -1134,9 +1145,7 @@ function init() {
     if (disposed) return
     fontLoaded = true
     buildWorlds(props.worlds)
-    const chosen = props.selected ? worldObjs.get(props.selected) : undefined
-    if (chosen) flyToWorld(chosen)
-    else flyHome()
+    reframe()
     emit('ready')
     // onVisibility may already have started the loop during the font wait
     if (!raf) animate()
@@ -1312,7 +1321,6 @@ watch(
   { flush: 'post' },
 )
 
-// Before the one of `selected`: a world of the other system is built when it is looked for.
 watch(
   () => props.system,
   (system) => {
@@ -1321,7 +1329,7 @@ watch(
     if (!fontLoaded) return // the first build is still to come
     buildWorlds(props.worlds)
     if (camera && controls && !reduced) camera.position.sub(controls.target).multiplyScalar(1.8).add(controls.target)
-    flyHome()
+    reframe() // the watcher of `selected` may have run before its world was built
   },
   { flush: 'post' }, // the page has drawn its panel: covered() measures it
 )
@@ -1331,9 +1339,7 @@ watch(
   (name) => {
     if (disposed) return
     applySelection(name)
-    const w = name ? worldObjs.get(name) : undefined
-    if (w) flyToWorld(w)
-    else flyHome()
+    reframe()
   },
   { flush: 'post' },
 )
