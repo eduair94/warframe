@@ -32,6 +32,10 @@ Income: Google AdSense units, and one payment (PayPal or crypto) that removes th
 - The period is always recomputed from every approved payment. A refund or a dispute lost in PayPal
   takes back its own months through the webhook; there is nothing to edit by hand.
 - Only the provider's API answer counts, never the return address or the webhook's body.
+- NOWPayments has a minimum per coin. On 2026-12-29: Bitcoin, Ethereum and Litecoin under USD 3; the others between
+  USD 9.7 and 14.6. The page says so (`adFree.cryptoHelp`); measure again with `GET /v1/min-amount` if buyers complain.
+- The NOWPayments keys belong to an account that another product also uses: rotating them there means updating the two
+  secrets of this repository too.
 - Crypto: the transfers of one order add up, and 95 % of the price is enough (exchange rates move while a
   transfer travels). Less leaves the order as `partial`. NOWPayments does not tell us of money sent back
   outside its own refunds: take those months back by hand only if it matters.

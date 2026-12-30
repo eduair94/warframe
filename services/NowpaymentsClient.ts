@@ -69,7 +69,8 @@ export class NowpaymentsClient implements CryptoGateway {
       ipn_callback_url: this.config.noticeUrl,
       success_url: backUrl,
       cancel_url: `${backUrl}&cancelled=1`,
-      is_fixed_rate: true,
+      // A fixed rate raises the minimum: with it no coin takes USD 5 (measured on 2026-12-29).
+      is_fixed_rate: false,
       is_fee_paid_by_user: false,
     });
     const url = data?.invoice_url;

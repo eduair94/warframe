@@ -17,7 +17,7 @@ export default {
       },
       signIn: "Sign in to pay",
       account: "The paid time is saved in your Tenno Ledger account.",
-      cryptoHelp: "With crypto you choose the coin on the NOWPayments page. The network fee is added to the amount.",
+      cryptoHelp: "With crypto you choose the coin on the NOWPayments page. The network fee is added to the amount. Bitcoin, Ethereum and Litecoin work with every amount; the other coins need USD 20.",
       perksTitle: "What you get",
       perks: {
         ads: "No ads on any page.",
@@ -74,7 +74,7 @@ export default {
       },
       signIn: "Inicia sesión para pagar",
       account: "El tiempo pagado queda guardado en tu cuenta de Tenno Ledger.",
-      cryptoHelp: "Con cripto eliges la moneda en la página de NOWPayments. La comisión de la red se suma al monto.",
+      cryptoHelp: "Con cripto eliges la moneda en la página de NOWPayments. La comisión de la red se suma al monto. Bitcoin, Ethereum y Litecoin sirven con cualquier monto; las demás monedas necesitan USD 20.",
       perksTitle: "Qué recibes",
       perks: {
         ads: "Ningún anuncio en ninguna página.",
@@ -131,7 +131,7 @@ export default {
       },
       signIn: 'Entre para pagar',
       account: 'O tempo pago fica salvo na sua conta do Tenno Ledger.',
-      cryptoHelp: 'Com cripto, você escolhe a moeda na página da NOWPayments. A taxa da rede é somada ao valor.',
+      cryptoHelp: 'Com cripto, você escolhe a moeda na página da NOWPayments. A taxa da rede é somada ao valor. Bitcoin, Ethereum e Litecoin funcionam com qualquer valor; as outras moedas exigem USD 20.',
       perksTitle: 'O que você recebe',
       perks: {
         ads: 'Sem anúncios em nenhuma página.',
@@ -188,7 +188,7 @@ export default {
       },
       signIn: 'Zum Zahlen anmelden',
       account: 'Die bezahlte Zeit wird in deinem Tenno Ledger Konto gespeichert.',
-      cryptoHelp: 'Bei Krypto wählst du die Coin auf der Seite von NOWPayments. Die Netzwerkgebühr kommt zum Betrag dazu.',
+      cryptoHelp: 'Bei Krypto wählst du die Coin auf der Seite von NOWPayments. Die Netzwerkgebühr kommt zum Betrag dazu. Bitcoin, Ethereum und Litecoin gehen mit jedem Betrag; für die anderen Coins sind USD 20 nötig.',
       perksTitle: 'Das bekommst du',
       perks: {
         ads: 'Keine Werbung auf allen Seiten.',
@@ -245,7 +245,7 @@ export default {
       },
       signIn: 'Connectez-vous pour payer',
       account: 'La durée payée est enregistrée dans votre compte Tenno Ledger.',
-      cryptoHelp: 'En crypto, vous choisissez la monnaie sur la page NOWPayments. Les frais de réseau s’ajoutent au montant.',
+      cryptoHelp: 'En crypto, vous choisissez la monnaie sur la page NOWPayments. Les frais de réseau s’ajoutent au montant. Bitcoin, Ethereum et Litecoin acceptent tous les montants ; les autres monnaies demandent USD 20.',
       perksTitle: 'Ce que vous obtenez',
       perks: {
         ads: 'Aucune publicité sur aucune page.',
@@ -302,7 +302,7 @@ export default {
       },
       signIn: 'Войдите, чтобы оплатить',
       account: 'Оплаченный срок сохраняется в вашем аккаунте Tenno Ledger.',
-      cryptoHelp: 'При оплате криптовалютой вы выбираете монету на странице NOWPayments. Комиссия сети добавляется к сумме.',
+      cryptoHelp: 'При оплате криптовалютой вы выбираете монету на странице NOWPayments. Комиссия сети добавляется к сумме. Bitcoin, Ethereum и Litecoin подходят для любой суммы; для остальных монет нужно USD 20.',
       perksTitle: 'Что вы получаете',
       perks: {
         ads: 'Никакой рекламы на всех страницах.',
@@ -359,7 +359,7 @@ export default {
       },
       signIn: '로그인 후 결제',
       account: '결제한 이용 기간은 Tenno Ledger 계정에 저장됩니다.',
-      cryptoHelp: '암호화폐로 결제하면 NOWPayments 페이지에서 코인을 선택합니다. 네트워크 수수료는 금액에 추가됩니다.',
+      cryptoHelp: '암호화폐로 결제하면 NOWPayments 페이지에서 코인을 선택합니다. 네트워크 수수료는 금액에 추가됩니다. Bitcoin, Ethereum, Litecoin은 모든 금액에 사용할 수 있고, 다른 코인은 USD 20부터 가능합니다.',
       perksTitle: '받는 혜택',
       perks: {
         ads: '모든 페이지에서 광고가 없습니다.',
@@ -416,7 +416,7 @@ export default {
       },
       signIn: 'ログインして支払う',
       account: '支払った分の期間は Tenno Ledger のアカウントに保存されます。',
-      cryptoHelp: '暗号資産の場合、通貨は NOWPayments のページで選びます。ネットワーク手数料は金額に上乗せされます。',
+      cryptoHelp: '暗号資産の場合、通貨は NOWPayments のページで選びます。ネットワーク手数料は金額に上乗せされます。Bitcoin、Ethereum、Litecoin はどの金額でも使えます。そのほかの通貨は USD 20 が必要です。',
       perksTitle: '特典内容',
       perks: {
         ads: 'どのページにも広告が出ません。',
@@ -473,7 +473,7 @@ export default {
       },
       signIn: '登录后付款',
       account: '付费时长保存在您的 Tenno Ledger 账户中。',
-      cryptoHelp: '使用加密货币时，币种在 NOWPayments 页面上选择。网络手续费会加到金额中。',
+      cryptoHelp: '使用加密货币时，币种在 NOWPayments 页面上选择。网络手续费会加到金额中。Bitcoin、Ethereum 和 Litecoin 适用于所有金额；其他币种需选择 USD 20。',
       perksTitle: '您将获得',
       perks: {
         ads: '所有页面无广告。',
@@ -530,7 +530,7 @@ export default {
       },
       signIn: '登入後付款',
       account: '付費時間會儲存在你的 Tenno Ledger 帳號中。',
-      cryptoHelp: '使用加密貨幣時，請在 NOWPayments 頁面選擇幣種。網路手續費會另外加到金額上。',
+      cryptoHelp: '使用加密貨幣時，請在 NOWPayments 頁面選擇幣種。網路手續費會另外加到金額上。Bitcoin、Ethereum 和 Litecoin 適用於所有金額；其他幣種需選擇 USD 20。',
       perksTitle: '你會得到',
       perks: {
         ads: '所有頁面都沒有廣告。',
@@ -587,7 +587,7 @@ export default {
       },
       signIn: 'Zaloguj się, aby zapłacić',
       account: 'Opłacony czas zapisuje się na Twoim koncie Tenno Ledger.',
-      cryptoHelp: 'Przy płatności kryptowalutą wybierasz monetę na stronie NOWPayments. Opłata sieciowa jest doliczana do kwoty.',
+      cryptoHelp: 'Przy płatności kryptowalutą wybierasz monetę na stronie NOWPayments. Opłata sieciowa jest doliczana do kwoty. Bitcoin, Ethereum i Litecoin działają przy każdej kwocie; pozostałe monety wymagają USD 20.',
       perksTitle: 'Co dostajesz',
       perks: {
         ads: 'Żadnych reklam na żadnej stronie.',
@@ -644,7 +644,7 @@ export default {
       },
       signIn: 'Accedi per pagare',
       account: 'Il periodo pagato viene salvato nel tuo account Tenno Ledger.',
-      cryptoHelp: "Con le cripto scegli la moneta sulla pagina di NOWPayments. La commissione di rete si aggiunge all'importo.",
+      cryptoHelp: "Con le cripto scegli la moneta sulla pagina di NOWPayments. La commissione di rete si aggiunge all'importo. Bitcoin, Ethereum e Litecoin vanno bene con ogni importo; per le altre monete servono USD 20.",
       perksTitle: 'Cosa ottieni',
       perks: {
         ads: 'Niente pubblicità in nessuna pagina.',
@@ -701,7 +701,7 @@ export default {
       },
       signIn: 'Увійдіть, щоб сплатити',
       account: 'Оплачений час зберігається у вашому акаунті Tenno Ledger.',
-      cryptoHelp: 'Для оплати криптовалютою ви обираєте монету на сторінці NOWPayments. Комісія мережі додається до суми.',
+      cryptoHelp: 'Для оплати криптовалютою ви обираєте монету на сторінці NOWPayments. Комісія мережі додається до суми. Bitcoin, Ethereum і Litecoin підходять для будь-якої суми; для інших монет потрібно USD 20.',
       perksTitle: 'Що ви отримаєте',
       perks: {
         ads: 'Жодної реклами на всіх сторінках.',
