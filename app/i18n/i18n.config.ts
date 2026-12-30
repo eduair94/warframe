@@ -20,6 +20,18 @@
  * the Vuetify-via-vue-i18n wiring still resolves data-table sort labels,
  * no-data text, pagination and friends.
  */
+/** Russian, Ukrainian and Polish count in three forms: "1 мод | 2 мода | 5 модов". A text with two keeps the usual rule. */
+function slavicForm(oneAlsoIn21: boolean) {
+  return (count: number, forms: number): number => {
+    if (forms < 3) return count === 1 ? 0 : forms - 1
+    const n = Math.abs(count)
+    const unit = n % 10
+    const teen = n % 100 >= 11 && n % 100 <= 14
+    if (n === 1 || (oneAlsoIn21 && unit === 1 && !teen)) return 0
+    return unit >= 2 && unit <= 4 && !teen ? 1 : 2
+  }
+}
+
 export default defineI18nConfig(() => ({
   legacy: false,
   // Each generated locale file is COMPLETE — English is layered underneath the
@@ -27,4 +39,5 @@ export default defineI18nConfig(() => ({
   // runtime fallback to find. Pointing this at 'en' would only make the lazy
   // loader fetch the English dictionary alongside every other language.
   fallbackLocale: false,
+  pluralRules: { ru: slavicForm(true), uk: slavicForm(true), pl: slavicForm(false) },
 }))

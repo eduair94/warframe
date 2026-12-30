@@ -17,7 +17,7 @@
            not include the visible channel line and tripped
            label-content-name-mismatch. The thumbnail is decorative here (the
            title is rendered as real text), so alt="". -->
-      <span class="visually-hidden">Play video: </span>
+      <span class="visually-hidden">{{ $t('guidesChrome.playVideo') }} </span>
       <!-- Facade thumbnail (the heavy iframe only mounts on click). `lazy` so a
            guide or /creators page with several videos doesn't fetch every
            below-the-fold poster up front; an above-the-fold one still loads

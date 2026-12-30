@@ -15,7 +15,7 @@ vue-i18n / @nuxtjs/i18n. **Some modules are 100 KB+** — read narrowly (grep a 
 ## Rules
 
 - **Add a key to every locale**, not just `en`. Fill the missing ones with
-  `node scripts/tr-file.mjs` (Gemini-backed) — never spawn per-locale hand translation.
+  `node scripts/tr-file.mjs <file> --engine claude` — never spawn per-locale hand translation.
 - **`i18n:check` is a BLOCKING CI gate.** vue-i18n must compile every message. A literal `@`
   (linked-message marker), an unescaped `{`, or `{{double-brace}}` crashes the page in the prod
   build (this exact bug blanked `/endo`). Escape specials: `@` → `{'@'}`.

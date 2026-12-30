@@ -141,7 +141,7 @@
                   <a :href="research.trustpilot.url" target="_blank" rel="noopener nofollow">Trustpilot</a>
                   <span class="td-link__meta">
                     <template v-if="research.trustpilot.rating != null">★ {{ research.trustpilot.rating }}</template>
-                    <template v-if="research.trustpilot.reviewCount != null"> · {{ research.trustpilot.reviewCount }} reviews</template>
+                    <template v-if="research.trustpilot.reviewCount != null"> · {{ t('toolDetail.reviewCount', { n: research.trustpilot.reviewCount }, research.trustpilot.reviewCount) }}</template>
                   </span>
                 </div>
               </li>

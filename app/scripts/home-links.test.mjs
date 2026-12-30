@@ -91,7 +91,7 @@ async function renderHome(q = '', store = { allItems: catalogue }) {
     exports: {}, require: name => { assert.ok(imports[name], name); return imports[name] },
     FIRST_ROWS, popularPrimeSets, compareSpread, spreadOf, mostTraded: (items, count) => rendered = mostTraded(given = items, count), shallowRef: vue.shallowRef, onNuxtReady: () => {}, useReturnFocus: () => {}, useApiBase: () => '', useAnalytics: () => ({}), useState: (_, init) => vue.ref(init()),
     useRoute: () => router.currentRoute.value, useLocalePath: () => localePath,
-    useI18n: () => ({ t: key => key, locale: localeRef }),
+    useI18n: () => ({ t: key => key, locale: localeRef }), useItemTag: () => ({ tagName: tag => tag }),
     useLocalizedName: () => ({ localItemName: item => item.item_name.replace('Lith C7 Relic', 'Reliquia Lith C7') }),
     useItemsStore: () => store, useUserData: () => ({ watchlist: vue.ref({}) }),
   }

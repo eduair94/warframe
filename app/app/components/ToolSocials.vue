@@ -88,13 +88,14 @@ const BRANDS: Record<SocialKind, { label: string; path: string }> = {
   },
 }
 
+const { t } = useI18n()
 const items = computed(() => {
   const s = props.social
   if (!s) return []
   return SOCIAL_KINDS.filter((k) => s[k]).map((k) => ({
     kind: k,
     url: s[k] as string,
-    label: BRANDS[k].label,
+    label: k === 'website' ? t('sitioWeb') : BRANDS[k].label,
     path: BRANDS[k].path,
   }))
 })

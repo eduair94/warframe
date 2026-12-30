@@ -132,12 +132,12 @@ function parseFrames(raw: any[]): GuideFrame[] {
 export function useWarframeGuide() {
   const frames = ref<GuideFrame[]>([])
   const loading = ref(false)
-  const error = ref('')
+  const error = ref(false)
 
   async function load() {
     if (frames.value.length || loading.value) return
     loading.value = true
-    error.value = ''
+    error.value = false
     try {
       if (!fetchPromise) {
         fetchPromise = $fetch<any[]>(WARFRAMES_URL, { responseType: 'json' }).then(parseFrames)
@@ -145,7 +145,7 @@ export function useWarframeGuide() {
       frames.value = await fetchPromise
     } catch (e) {
       fetchPromise = null
-      error.value = 'Could not load the warframe data. Check your connection and retry.'
+      error.value = true
     } finally {
       loading.value = false
     }

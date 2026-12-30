@@ -80,7 +80,7 @@ export default {
         title: 'Compra en el {low}, vende en el {high}.',
         low: 'mínimo',
         high: 'máximo',
-        lede: 'El gráfico por objeto de warframe.market solo llega a 90 días atrás. Nosotros guardamos un historial diario de precios más largo, así podemos decirte cuándo un objeto está cerca de su mínimo histórico — una compra — o pegado a su máximo — una venta. Cada fila recibe una lectura clara de compra / mantener / venta.',
+        lede: 'El gráfico por objeto de warframe.market solo llega a 90 días atrás. Nosotros guardamos un historial diario de precios más largo, así podemos decirte cuándo un objeto está cerca de su mínimo histórico — una compra — o pegado a su máximo — una venta. Cada fila recibe una lectura clara: comprar / mantener / vender.',
         dealLabel: 'Señal de compra más fuerte',
         dealSub: 'sobre su mínimo de {days}d',
       },
@@ -149,7 +149,7 @@ export default {
         title: 'Compre na {low}, venda na {high}.',
         low: 'mínima',
         high: 'máxima',
-        lede: 'O gráfico por item do warframe.market só alcança 90 dias atrás. Nós guardamos um histórico diário de preços mais longo, então podemos dizer quando um item está perto da sua mínima histórica — uma compra — ou colado na sua máxima — uma venda. Cada linha recebe uma leitura clara de compra / manter / venda.',
+        lede: 'O gráfico por item do warframe.market só cobre os últimos 90 dias. Nós guardamos um histórico diário de preços mais longo, então podemos dizer quando um item está perto da sua mínima histórica — uma compra — ou colado na sua máxima — uma venda. Cada linha recebe uma leitura clara de compra / manter / venda.',
         dealLabel: 'Sinal de compra mais forte',
         dealSub: 'acima da sua mínima de {days}d',
       },
@@ -218,7 +218,7 @@ export default {
         title: 'Kaufe im {low}, verkaufe im {high}.',
         low: 'Tief',
         high: 'Hoch',
-        lede: 'Das Diagramm pro Gegenstand von warframe.market reicht nur 90 Tage zurück. Wir speichern eine längere tägliche Preishistorie, sodass wir dir sagen können, wann ein Gegenstand nahe seinem Allzeittief liegt — ein Kauf — oder an sein Hoch gedrückt wird — ein Verkauf. Jede Zeile erhält eine klare Einschätzung: Kauf / Halten / Verkauf.',
+        lede: 'Das Diagramm pro Gegenstand von warframe.market reicht nur 90 Tage zurück. Wir speichern eine längere tägliche Preishistorie, sodass wir dir sagen können, wann ein Gegenstand nahe seinem Allzeittief liegt — ein Kauf — oder dicht an seinem Hoch steht — ein Verkauf. Jede Zeile erhält eine klare Einschätzung: Kauf / Halten / Verkauf.',
         dealLabel: 'Stärkstes Kaufsignal',
         dealSub: 'über seinem {days}-T.-Tief',
       },
@@ -267,7 +267,7 @@ export default {
         hold: { label: 'Halten', note: 'Mittelfeld' },
       },
       row: {
-        vaulted: 'GEVAULTET',
+        vaulted: 'IM TRESOR',
         history: '{days} T. Historie',
       },
       card: {
@@ -277,7 +277,7 @@ export default {
         historyDays: 'Historie · {days} T.',
       },
       disclaimer:
-        'Die Spannen werden aus unserer eigenen täglichen Preisreihe erstellt (durchschnittlicher Handelspreis, ersatzweise die Verkaufsorder). Ein Gegenstand braucht mindestens 7 Tage Historie für eine Einschätzung, und „nahe seinem Tief / Hoch" bedeutet innerhalb von 5 % des von uns erfassten Extremwerts — die Abdeckung vertieft sich mit jedem Tag, an dem die Synchronisierung läuft.',
+        'Die Spannen werden aus unserer eigenen täglichen Preisreihe erstellt (durchschnittlicher Handelspreis, ersatzweise der Verkaufspreis). Ein Gegenstand braucht mindestens 7 Tage Historie für eine Einschätzung, und „nahe seinem Tief / Hoch" bedeutet innerhalb von 5 % des von uns erfassten Extremwerts — die Abdeckung vertieft sich mit jedem Tag, an dem die Synchronisierung läuft.',
     },
   },
   fr: {
@@ -320,12 +320,12 @@ export default {
         Other: 'Autres',
       },
       loadError: "Impossible de charger les analyses. Le service de marché est peut-être en train de démarrer — essayez d'actualiser.",
-      empty: "Aucun objet n'a encore assez d'historique de prix pour une lecture de timing — cela se remplit à mesure que les captures quotidiennes s'accumulent.",
+      empty: "Aucun objet n'a encore assez d'historique de prix pour dire si c'est le bon moment — cela se remplit à mesure que les captures quotidiennes s'accumulent.",
       table: {
         item: 'Objet',
         price: 'Prix',
-        vsLow: 'vs Bas',
-        vsHigh: 'vs Haut',
+        vsLow: 'vs min.',
+        vsHigh: 'vs max.',
         signal: 'Signal',
         trend: 'Tendance',
         history: 'Historique',
@@ -336,17 +336,17 @@ export default {
         hold: { label: 'Conserver', note: 'milieu de fourchette' },
       },
       row: {
-        vaulted: 'VAULTÉ',
+        vaulted: 'AU COFFRE',
         history: "{days}j d'historique",
       },
       card: {
         priceBands: 'Fourchettes de prix',
-        vsLow: 'vs bas',
-        vsHigh: 'vs haut',
+        vsLow: 'vs min.',
+        vsHigh: 'vs max.',
         historyDays: 'Historique · {days}j',
       },
       disclaimer:
-        "Les fourchettes sont construites à partir de notre propre série quotidienne de prix (prix d'échange moyen, à défaut l'ordre de vente). Un objet a besoin d'au moins 7 jours d'historique pour obtenir une lecture, et « proche de son plus bas / haut » signifie à moins de 5 % de l'extrême que nous avons enregistré — la couverture s'approfondit chaque jour où la synchronisation tourne.",
+        "Les fourchettes sont construites à partir de notre propre série quotidienne de prix (prix d'échange moyen, à défaut l'ordre de vente). Un objet a besoin d'au moins 7 jours d'historique pour obtenir un signal, et « proche de son plus bas / haut » signifie à moins de 5 % de l'extrême que nous avons enregistré — la couverture s'approfondit chaque jour où la synchronisation tourne.",
     },
   },
   ru: {
@@ -356,7 +356,7 @@ export default {
         title: 'Покупай на {low}, продавай на {high}.',
         low: 'минимуме',
         high: 'максимуме',
-        lede: 'График по каждому предмету на warframe.market показывает лишь последние 90 дней. Мы храним более длинную ежедневную историю цен, поэтому можем подсказать, когда предмет находится у своего исторического минимума — покупка — или прижат к максимуму — продажа. Каждая строка получает понятную оценку: покупка / держать / продажа.',
+        lede: 'График по каждому предмету на warframe.market показывает лишь последние 90 дней. Мы храним более длинную ежедневную историю цен, поэтому можем подсказать, когда предмет находится у своего исторического минимума — покупать — или прижат к максимуму — продавать. Каждая строка получает понятную оценку: покупать / держать / продавать.',
         dealLabel: 'Сильнейший сигнал к покупке',
         dealSub: 'выше своего минимума за {days}д',
       },
@@ -369,7 +369,7 @@ export default {
       filters: {
         search: 'Поиск предмета',
         signal: 'Сигнал',
-        count: '{n} предмет | {n} предметов',
+        count: '{n} предмет | {n} предмета | {n} предметов',
       },
       mode: {
         all: 'Все',
@@ -385,7 +385,7 @@ export default {
         Mod: 'Мод',
         Sentinel: 'Страж',
         Companion: 'Компаньон',
-        Arcane: 'Аркана',
+        Arcane: 'Мистификатор',
         Other: 'Другое',
       },
       loadError: 'Не удалось загрузить аналитику. Сервис рынка, возможно, просыпается — попробуйте обновить.',
@@ -425,7 +425,7 @@ export default {
         title: '{low}에 사고, {high}에 팔아라.',
         low: '저점',
         high: '고점',
-        lede: 'warframe.market의 아이템별 차트는 90일 전까지만 표시됩니다. 저희는 더 긴 일별 가격 기록을 보관하므로, 아이템이 사상 최저가에 근접했는지 — 매수 — 아니면 최고가에 바짝 붙었는지 — 매도 — 알려드릴 수 있습니다. 모든 행에 매수 / 보유 / 매도의 간단한 판독이 표시됩니다.',
+        lede: 'warframe.market의 아이템별 차트는 90일 전까지만 표시됩니다. 저희는 더 긴 일별 가격 기록을 보관하므로, 아이템이 사상 최저가에 근접했는지 — 매수 — 아니면 최고가에 바짝 붙었는지 — 매도 — 알려드릴 수 있습니다. 모든 행에 매수 / 보유 / 매도의 간단한 판단이 표시됩니다.',
         dealLabel: '가장 강한 매수 신호',
         dealSub: '{days}일 저점 위',
       },
@@ -458,7 +458,7 @@ export default {
         Other: '기타',
       },
       loadError: '분석을 불러오지 못했습니다. 마켓 서비스가 깨어나는 중일 수 있습니다 — 새로고침해 보세요.',
-      empty: '아직 타이밍 판독에 필요한 가격 기록이 충분한 아이템이 없습니다 — 일별 스냅샷이 쌓이면서 채워집니다.',
+      empty: '아직 타이밍을 판단할 만큼 가격 기록이 충분한 아이템이 없습니다 — 일별 스냅샷이 쌓이면서 채워집니다.',
       table: {
         item: '아이템',
         price: '가격',
@@ -474,7 +474,7 @@ export default {
         hold: { label: '보유', note: '중간 구간' },
       },
       row: {
-        vaulted: '봉인',
+        vaulted: '볼트',
         history: '{days}일 기록',
       },
       card: {
@@ -484,7 +484,7 @@ export default {
         historyDays: '기록 · {days}일',
       },
       disclaimer:
-        '구간은 저희 자체 일별 가격 시계열(평균 거래가, 없으면 판매 주문가)로 구성됩니다. 아이템이 판독을 받으려면 최소 7일의 기록이 필요하며, "저점 / 고점 근처"란 저희가 기록한 극값의 5% 이내를 의미합니다 — 동기화가 실행될 때마다 매일 범위가 깊어집니다.',
+        '구간은 저희 자체 일별 가격 시계열(평균 거래가, 없으면 판매 주문가)로 구성됩니다. 아이템에 판단이 표시되려면 최소 7일의 기록이 필요하며, "저점 / 고점 근처"란 저희가 기록한 최저가 / 최고가의 5% 이내를 의미합니다 — 동기화가 실행될 때마다 데이터가 매일 더 쌓입니다.',
     },
   },
   ja: {
@@ -540,7 +540,7 @@ export default {
       signal: {
         buy: { label: '買い', note: '安値付近' },
         sell: { label: '売り', note: '高値付近' },
-        hold: { label: '保留', note: '中間圏' },
+        hold: { label: '様子見', note: '中間圏' },
       },
       row: {
         vaulted: 'ヴォルト入り',
@@ -600,8 +600,8 @@ export default {
       table: {
         item: '物品',
         price: '价格',
-        vsLow: '较低点',
-        vsHigh: '较高点',
+        vsLow: '距低点',
+        vsHigh: '距高点',
         signal: '信号',
         trend: '趋势',
         history: '历史',
@@ -617,12 +617,12 @@ export default {
       },
       card: {
         priceBands: '价格区间',
-        vsLow: '较低点',
-        vsHigh: '较高点',
+        vsLow: '距低点',
+        vsHigh: '距高点',
         historyDays: '历史 · {days} 天',
       },
       disclaimer:
-        '价格区间基于我们自己的每日价格序列构建（平均成交价，缺失时使用卖单价）。物品至少需要 7 天历史才能获得判断，"接近低点 / 高点"指在我们记录的极值 5% 以内 — 每天同步运行，覆盖范围都会加深。',
+        '价格区间基于我们自己的每日价格序列构建（平均成交价，缺失时使用卖单价）。物品至少需要 7 天历史才能获得判断，"接近低点 / 高点"指在我们记录的极值 5% 以内 — 同步每天运行，数据覆盖也随之逐日加深。',
     },
   },
   'zh-hant': {
@@ -669,8 +669,8 @@ export default {
       table: {
         item: '物品',
         price: '價格',
-        vsLow: '較低點',
-        vsHigh: '較高點',
+        vsLow: '距低點',
+        vsHigh: '距高點',
         signal: '訊號',
         trend: '趨勢',
         history: '歷史',
@@ -686,12 +686,12 @@ export default {
       },
       card: {
         priceBands: '價格區間',
-        vsLow: '較低點',
-        vsHigh: '較高點',
+        vsLow: '距低點',
+        vsHigh: '距高點',
         historyDays: '歷史 · {days} 天',
       },
       disclaimer:
-        '價格區間基於我們自己的每日價格序列建構（平均成交價，缺失時使用賣單價）。物品至少需要 7 天歷史才能獲得判斷，"接近低點 / 高點"指在我們記錄的極值 5% 以內 — 每天同步執行，覆蓋範圍都會加深。',
+        '價格區間基於我們自己的每日價格序列建構（平均成交價，缺失時使用賣單價）。物品至少需要 7 天歷史才能獲得判斷，「接近低點 / 高點」指在我們記錄的極值 5% 以內 — 每天同步後，資料涵蓋都會更完整。',
     },
   },
   pl: {
@@ -701,7 +701,7 @@ export default {
         title: 'Kupuj na {low}, sprzedawaj na {high}.',
         low: 'dołku',
         high: 'szczycie',
-        lede: 'Wykres pojedynczego przedmiotu na warframe.market sięga tylko 90 dni wstecz. My przechowujemy dłuższą, dzienną historię cen, więc możemy powiedzieć, kiedy przedmiot jest blisko swojego historycznego minimum — kupno — albo dociśnięty do maksimum — sprzedaż. Każdy wiersz otrzymuje jasny odczyt: kupno / trzymaj / sprzedaż.',
+        lede: 'Wykres pojedynczego przedmiotu na warframe.market sięga tylko 90 dni wstecz. My przechowujemy dłuższą, dzienną historię cen, więc możemy powiedzieć, kiedy przedmiot jest blisko swojego historycznego minimum — kupno — albo dociśnięty do maksimum — sprzedaż. Każdy wiersz otrzymuje jasny odczyt: kup / trzymaj / sprzedaj.',
         dealLabel: 'Najsilniejszy sygnał kupna',
         dealSub: 'powyżej swojego minimum z {days} dni',
       },
@@ -714,7 +714,7 @@ export default {
       filters: {
         search: 'Szukaj przedmiotu',
         signal: 'Sygnał',
-        count: '{n} przedmiot | {n} przedmiotów',
+        count: '{n} przedmiot | {n} przedmioty | {n} przedmiotów',
       },
       mode: {
         all: 'Wszystkie',
@@ -734,7 +734,7 @@ export default {
         Other: 'Inne',
       },
       loadError: 'Nie udało się załadować analityki. Usługa rynku może się właśnie wybudzać — spróbuj odświeżyć.',
-      empty: 'Żaden przedmiot nie ma jeszcze wystarczającej historii cen do odczytu momentu — wypełnia się to w miarę gromadzenia dziennych migawek.',
+      empty: 'Żaden przedmiot nie ma jeszcze wystarczającej historii cen, aby ocenić, czy to dobry moment na kupno lub sprzedaż — oceny pojawią się w miarę gromadzenia dziennych migawek.',
       table: {
         item: 'Przedmiot',
         price: 'Cena',
@@ -760,7 +760,7 @@ export default {
         historyDays: 'Historia · {days} dni',
       },
       disclaimer:
-        'Przedziały są budowane z naszej własnej dziennej serii cen (średnia cena transakcji, w razie braku — oferta sprzedaży). Przedmiot potrzebuje co najmniej 7 dni historii, aby uzyskać odczyt, a „blisko minimum / maksimum" oznacza w granicach 5% zarejestrowanego przez nas ekstremum — pokrycie pogłębia się z każdym dniem działania synchronizacji.',
+        'Przedziały są budowane z naszej własnej dziennej serii cen (średnia cena transakcji, w razie braku — cena sprzedaży). Przedmiot potrzebuje co najmniej 7 dni historii, aby uzyskać ocenę, a „blisko minimum / maksimum" oznacza w granicach 5% zarejestrowanego przez nas ekstremum — pokrycie pogłębia się z każdym dniem działania synchronizacji.',
     },
   },
   it: {
@@ -770,7 +770,7 @@ export default {
         title: 'Compra al {low}, vendi al {high}.',
         low: 'minimo',
         high: 'massimo',
-        lede: 'Il grafico per singolo oggetto di warframe.market risale solo a 90 giorni fa. Noi conserviamo uno storico giornaliero dei prezzi più lungo, così possiamo dirti quando un oggetto è vicino al suo minimo storico — un acquisto — o schiacciato contro il suo massimo — una vendita. Ogni riga riceve una lettura chiara: acquisto / mantieni / vendita.',
+        lede: 'Il grafico per singolo oggetto di warframe.market risale solo a 90 giorni fa. Noi conserviamo uno storico giornaliero dei prezzi più lungo, così possiamo dirti quando un oggetto è vicino al suo minimo storico — un acquisto — o schiacciato contro il suo massimo — una vendita. Ogni riga riceve una lettura chiara: compra / mantieni / vendi.',
         dealLabel: 'Segnale di acquisto più forte',
         dealSub: 'sopra il suo minimo di {days}g',
       },
@@ -839,7 +839,7 @@ export default {
         title: 'Купуй на {low}, продавай на {high}.',
         low: 'мінімумі',
         high: 'максимумі',
-        lede: 'Графік по кожному предмету на warframe.market сягає лише 90 днів у минуле. Ми зберігаємо довшу щоденну історію цін, тож можемо підказати, коли предмет перебуває біля свого історичного мінімуму — купівля — або притиснутий до максимуму — продаж. Кожен рядок отримує зрозумілу оцінку: купівля / тримати / продаж.',
+        lede: 'Графік по кожному предмету на warframe.market сягає лише 90 днів у минуле. Ми зберігаємо довшу щоденну історію цін, тож можемо підказати, коли предмет перебуває біля свого історичного мінімуму — час купувати — або притиснутий до максимуму — час продавати. Кожен рядок отримує зрозумілу оцінку: купувати / тримати / продавати.',
         dealLabel: 'Найсильніший сигнал до купівлі',
         dealSub: 'вище свого мінімуму за {days}д',
       },
@@ -852,7 +852,7 @@ export default {
       filters: {
         search: 'Пошук предмета',
         signal: 'Сигнал',
-        count: '{n} предмет | {n} предметів',
+        count: '{n} предмет | {n} предмети | {n} предметів',
       },
       mode: {
         all: 'Усі',
@@ -872,7 +872,7 @@ export default {
         Other: 'Інше',
       },
       loadError: 'Не вдалося завантажити аналітику. Сервіс ринку, можливо, прокидається — спробуйте оновити.',
-      empty: 'Поки жоден предмет не має достатньої історії цін для оцінки часу — вона заповнюється в міру накопичення щоденних знімків.',
+      empty: 'Поки жоден предмет не має достатньої історії цін, щоб порадити, коли купувати чи продавати, — вона заповнюється в міру накопичення щоденних знімків.',
       table: {
         item: 'Предмет',
         price: 'Ціна',

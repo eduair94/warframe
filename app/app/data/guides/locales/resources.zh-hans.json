@@ -1,14 +1,14 @@
 {
   "slug": "resources",
-  "eyebrow": "知识中心 · 资源刷取",
-  "title": "资源刷取参考",
-  "lede": "每种制作材料都是星球锁定的，每次刷取都遵循相同的三个原则：正确的星球、敌人最密集的 node、叠加增幅器。以下是玩家真正关心的资源掉落位置——以及如何避免浪费数小时去刷错东西。",
+  "eyebrow": "知识中心 · 资源 farming",
+  "title": "资源 farming 参考指南",
+  "lede": "每种制造材料都锁定在特定星球，而每种 farming 都遵循同样的三条规则：选对星球、挑敌人最密集的节点、叠加倍率。本文告诉你玩家实际在问的那些资源从哪里掉落，以及如何不再把时间浪费在刷错东西上。",
   "category": "farming",
   "readMins": 8,
   "stats": [
     {
       "num": "10",
-      "label": "玩家最常问起的资源",
+      "label": "种玩家最常问的资源",
       "tone": "gold"
     },
     {
@@ -18,31 +18,31 @@
     },
     {
       "num": "4×",
-      "label": "同时叠加两种增幅器时的产量",
+      "label": "两种 booster 叠加后的产量",
       "tone": "good"
     },
     {
       "num": "0",
-      "label": "掉落 Nitain Extract 的 nodes"
+      "label": "掉落 Nitain Extract 的节点数"
     }
   ],
   "sections": [
     {
       "id": "how-drops-work",
-      "title": "资源掉落的实际运作机制",
+      "title": "资源掉落的实际机制",
       "blocks": [
         {
           "type": "p",
-          "text": "在 Warframe 中，几乎每种资源都是**星球锁定**的。每个星球的敌人、容器和可破坏植物都会从固定的掉落表中进行判定，因此最快的刷取方法总是同一个公式：**前往正确的星球，然后选择每分钟击杀敌人最多的 node。**这就是为什么 survival、defense 和 interception 在资源刷取中占据主导地位——密集且无休止的敌人生成每次都完胜短暂的 capture。"
+          "text": "Warframe 中几乎所有资源都是**星球限定**的。每个星球的敌人、容器和可破坏植物都从一张固定的战利品表中抽取掉落，所以最快的 farming 永远是同一套公式：**去对的星球，再挑每分钟击杀敌人最多的节点。**这就是为什么生存、防御和拦截任务是资源 farming 的主流——密集、无尽的刷怪每次都胜过短平快的 Capture。"
         },
         {
           "type": "p",
-          "text": "资源分为不同的稀有度级别。**常见**掉落物（Nano Spores、Ferrite、Salvage）只需正常游玩就能积累成千上万个。**非常见**（Oxium、Plastids）需要稍微花点心思。而**稀有**材料——Orokin Cells、Neurodes、Neural Sensors、Argon Crystals、Tellurium——才是限制你 Foundry 制作的真正瓶颈，因此这些资源才值得专门去优化刷取流程。"
+          "text": "资源分为不同的稀有度层级。**常见**掉落物（Nano Spores、Ferrite、Salvage）光是正常游玩就能成千上万地积累。**罕见**资源（Oxium、Plastids）需要稍微有意识地去刷。而**稀有**材料——Orokin Cells、Neurodes、Neural Sensors、Argon Crystals、Tellurium——才是 Foundry 真正的瓶颈，因此值得专门优化路线去刷的正是它们。"
         },
         {
           "type": "info",
-          "title": "Boss = 快速获取",
-          "text": "Assassination 任务的 Boss 会稳定掉落该星球标志性的稀有资源——有些甚至是 100% 必掉（例如击杀 Sargas Ruk 必掉 Orokin Cells）。当你*现在*急需 5 到 10 个某种资源，而不是想进行长时间的枯燥刷取时，快速击杀一次 Boss 通常比进行无尽任务更快。"
+          "title": "Boss = 爆发式 farming",
+          "text": "刺杀任务的 Boss 会稳定掉落一份其所在星球的代表性稀有资源——有些是 100% 保底掉落（例如掉落 Orokin Cells 的 Sargas Ruk）。当你*现在马上*就需要 5-10 个某种材料、而不是长时间刷取时，快速打一次 Boss 往往比无尽任务更快。"
         }
       ]
     },
@@ -52,7 +52,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "下方的参考表涵盖了 Reddit 社区每日“去哪里刷……”帖子里最常出现的十种资源。Node 名称的变化频率低于掉落率，但 DE 确实会调整它们的位置——请将**推荐刷取点**一栏作为可靠的起点，并通过掉落图或实时 wiki 来确认当前最佳的 node。"
+          "text": "下面的参考表涵盖了十种资源，subreddit 上每天的“我该去哪里刷……”帖子问的基本都是它们。节点名称的变动没有掉落率那么频繁，但 DE 确实会调整内容——请把**首选 farming 点**一栏当作可靠的起点，再用掉落地图或实时 wiki 确认确切的最佳节点。"
         },
         {
           "type": "table",
@@ -60,202 +60,202 @@
             "columns": [
               "资源",
               "稀有度",
-              "来源",
-              "推荐刷取点"
+              "掉落来源",
+              "首选 farming 点"
             ],
             "rows": [
               [
                 "Orokin Cell",
                 "稀有",
-                "Saturn、Ceres、Deimos 的敌人与容器",
-                "Ceres 的 Dark Sector survival（例如 Gabii）；击杀 Saturn 上的 Boss Sargas Ruk 以快速获取"
+                "Saturn、Ceres、Deimos 的敌人和容器",
+                "Ceres 的 Dark Sector 生存（例如 Gabii）；想要快速获取就打 Saturn 的 Boss Sargas Ruk"
               ],
               [
                 "Neurode",
                 "稀有",
-                "Infested / 有机体——Earth、Deimos、Lua、Eris",
-                "Deimos survival；Boss Lephantis 会掉落大量"
+                "Infested／有机环境——Earth、Deimos、Lua、Eris",
+                "Deimos 生存；Boss Lephantis 会掉落一批"
               ],
               [
                 "Neural Sensor",
                 "稀有",
                 "Jupiter（Gas City）、Kuva Fortress",
-                "Jupiter survival/defense；击杀 Alad V 以快速获取"
+                "Jupiter 生存／防御；想要快速获取就打 Alad V"
               ],
               [
                 "Argon Crystal",
                 "稀有——会衰变",
-                "仅限 The Void——敌人与容器",
-                "在制作当天的短暂 Void capture 或 5 分钟 survival"
+                "仅限 Void——敌人和容器",
+                "短时间的 Void Capture 或 5 分钟生存，在制造当天刷"
               ],
               [
                 "Tellurium",
                 "稀有",
-                "Archwing 敌人（任意）；Uranus 海底实验室地形",
-                "Uranus 水下 survival，或任何 Archwing 任务"
+                "Archwing 敌人（任意）；Uranus 海底实验室地图区域",
+                "Uranus 水下生存，或任意 Archwing 任务"
               ],
               [
                 "Oxium",
-                "非常见",
+                "罕见",
                 "仅限 Oxium Ospreys（Corpus 无人机）",
-                "Io, Jupiter (Defense)——在 Ospreys 自爆前将其击杀"
+                "Io，Jupiter（防御）——在 Ospreys 自爆前击杀它们"
               ],
               [
                 "Nitain Extract",
                 "稀有",
-                "无法通过 node 刷取",
-                "Nightwave 币兑换店；反应堆 Sabotage 资源舱；Ghoul Purge 赏金"
+                "无法通过节点 farming 获得",
+                "Nightwave Cred 商店；反应堆 Sabotage 资源箱；Ghoul Purge"
               ],
               [
                 "Plastids",
-                "非常见",
+                "罕见",
                 "Saturn、Uranus、Phobos、Pluto、Eris",
-                "在刷取其他稀有资源时顺带收集；任何 Dark Sector survival"
+                "刷其他稀有资源时顺带拾取；任意 Dark Sector 生存"
               ],
               [
                 "Nano Spores",
                 "常见",
                 "Infested——Saturn、Neptune、Eris、Deimos",
-                "一次 Dark Sector survival（例如 Piscinas）即可获得数千个"
+                "一次 Dark Sector 生存（例如 Piscinas）就能进账数千"
               ],
               [
                 "Kuva",
                 "特殊",
                 "Kuva Siphon / Flood；Kuva Survival",
-                "Kuva Fortress 上的 Kuva Survival；Siphons/Floods 用于快速获取"
+                "在 Kuva Fortress 打 Kuva Survival；想快速拿一点就做 Siphons/Floods"
               ]
             ],
-            "note": "不确定是哪个 node？使用网站上的掉落图 /star-chart 和 /star-chart-3d 来确切查看任何材料的掉落位置，或者交叉比对实时 wiki 以获取当前产量最高的 node。"
+            "note": "不确定去哪个节点？用本站的掉落地图 /star-chart 和 /star-chart-3d 查看任意材料的确切掉落位置，或对照实时 wiki 确认当前产量最高的节点。"
           }
         }
       ]
     },
     {
       "id": "multipliers",
-      "title": "叠加你的增幅器（这比寻找 node 更有效）",
+      "title": "叠加你的倍率（这比挑节点更有用）",
       "blocks": [
         {
           "type": "p",
-          "text": "资源刷取中最大的杠杆并不是*哪一个* node——而是你叠加了多少个增幅器。两种 booster、同伴掉落 mod 以及掉落型 frame 技能的效果都会**相乘**。仅同时运行两种 booster 就已经是 **4 倍产量**；再加上配备了 **Loyal Retriever** 的同伴和 Nekros，你获得的资源将是相同 node 上单人裸刷的好几倍。"
+          "text": "资源 farming 中影响最大的因素不是*哪个*节点，而是你在上面叠了多少倍率。两种 booster、同伴的拾取类 mod 以及拾荒 frame 的技能全部**相乘**。光是两种 booster 一起开就已经是 **4× 产量**；再带上装了 **Loyal Retriever** 的同伴和一个 Nekros，收获会是同一节点裸装单刷的好几倍。"
         },
         {
           "type": "table",
           "table": {
             "columns": [
-              "增幅器",
+              "倍率来源",
               "效果",
-              "是否叠加？"
+              "可叠加？"
             ],
             "rows": [
               [
                 "Resource Booster",
-                "每次掉落的资源数量翻倍 (2×)",
+                "每次掉落的资源数量 2×",
                 "是"
               ],
               [
                 "Resource Drop Chance Booster",
-                "资源掉落概率翻倍 (2×)",
+                "资源掉落概率 2×",
                 "是"
               ],
               [
                 "Loyal Retriever（同伴 mod）",
-                "被动概率使每次拾取的资源/现金翻倍——可装备在任何 Beast 宠物上",
+                "被动概率使每次资源／现金拾取翻倍——任何 Beast 宠物都能装备",
                 "是"
               ],
               [
                 "Nekros — Desecrate",
-                "强制死亡的敌人再次进行掉落表判定",
-                "是——但不能与其他击杀掉落型 frame 叠加"
+                "迫使死亡的敌人再次从其战利品表中抽取掉落",
+                "是——但不能与其他死亡掉落类 frame 叠加"
               ],
               [
                 "Khora / Hydroid — Pilfering 强化 mod",
-                "被该技能击杀的敌人会产生额外的掉落判定",
+                "被该技能击杀的敌人会额外抽取掉落",
                 "是——但不能与 Desecrate 叠加"
               ],
               [
-                "Dark Sector node",
-                "node 本身自带的资源掉落加成",
+                "Dark Sector 节点",
+                "节点自带的资源掉落加成",
                 "是"
               ]
             ],
-            "note": "Booster 可以用 platinum 购买，或者通过 Nightwave、Sortie 和每日登录奖励赠送——在花费 plat 之前，先留意是否有免费的。请注意：击杀掉落型技能（Nekros Desecrate 和 Khora/Hydroid 的 Pilfering 强化 mod）彼此不叠加，因此只需带一个掉落型 frame 即可。"
+            "note": "Booster 可以用白金购买，也会通过 Nightwave、Sortie 和登录奖励发放——花白金之前先留意免费的。注意：死亡掉落类技能（Nekros Desecrate 和 Khora/Hydroid 的 Pilfering 强化 mod）彼此不叠加，所以带一个拾荒 frame 就够了。"
           }
         },
         {
           "type": "tip",
           "title": "梦幻组合",
-          "text": "Resource Booster + Resource Drop Chance Booster + 装备了 **Loyal Retriever** 的 Beast 同伴 + Nekros 或 Khora，在目标星球的 **Dark Sector survival** 中运行。这套单一的配置比你到处寻找 node 都要高效得多。如果你只拥有一种 booster，请优先为稀有资源选择 **Drop Chance** booster——让稀有资源出现概率翻倍，比将你根本没得到的资源翻倍要重要得多。"
+          "text": "Resource Booster + Resource Drop Chance Booster + 装有 **Loyal Retriever** 的 Beast 同伴 + 一个 Nekros 或 Khora，在目标星球打 **Dark Sector 生存**。仅这一套配置的收益就胜过任何挑节点的做法。如果你只有一种 booster，刷稀有资源时优先选 **Drop Chance** booster——让稀有物出现的几率翻倍，比把一个根本没掉出来的堆叠翻倍更重要。"
         }
       ]
     },
     {
       "id": "argon",
-      "title": "Argon Crystals：注意衰变倒计时",
+      "title": "Argon Crystals：留意衰变时钟",
       "blocks": [
         {
           "type": "warn",
-          "title": "Argon 是唯一会腐烂的资源",
-          "text": "游戏会在**每天重置时删除大约一半的 Argon Crystal 库存**，任何单个水晶在捡起后的一两天内就会消失。你今晚刷的一大堆资源到明天基本就一文不值了。这是系统故意设计的——千万不要囤积 Argon。"
+          "title": "Argon 是唯一会腐坏的资源",
+          "text": "游戏每天重置时会删掉你**大约一半的 Argon Crystal 库存**，任何一颗水晶在拾取后一两天内就会消失。今晚刷到的一堆，到明天基本就不值钱了。这是刻意设计的——绝对、绝对不要囤 Argon。"
         },
         {
           "type": "p",
-          "text": "Argon Crystals**仅在 Void 中掉落**，来自敌人和容器。正确的做法是即刷即用：在**准备开始制作**所需物品的同一局游戏中去刷 Argon。一次 Void capture 或 5 分钟的 Void survival 就能满足大多数制作需求。福利——在 Void 任务中你还可以顺便开启 Relic，这样你就能一次性刷到 Argon 和 platinum。参见 [Relic 价值：开启还是出售](/relics-value) 以及 [哪些 Relic 每次运行收益最高](/relic-farming)。"
+          "text": "Argon Crystals **只在 Void 中掉落**，来自敌人和容器。正确做法是即用即刷：在**开始制造需要它的物品的同一次游玩中**去刷 Argon。一次 Void Capture 或 5 分钟的 Void 生存就能满足大多数配方。额外好处——Void 任务顺便还能开 Relic，一次就能同时刷到 Argon 和白金。参见 [Relic 价值：开还是卖](/relics-value) 和 [哪些 Relic 单局收益最高](/relic-farming)。"
         },
         {
           "type": "info",
-          "title": "手里攒了一堆多余的 Argon？",
-          "text": "这是 r/Warframe 社区经久不衰的笑话之一（“如何在 1 小时内用掉 588 个 Argon”）。答案是：在它衰变之前喂给你的 [Helminth](/guides/helminth)。这是处理你刷多了的任何多余资源的经典去处。"
+          "title": "手里积压了一堆多余的 Argon？",
+          "text": "这是 r/Warframe 的老梗之一（“我要怎么在 1 小时内用掉 588 个 Argon”）。答案是：在它衰变之前喂给你的 [Helminth](/guides/helminth)。任何刷多了的闲置资源，这都是经典去处。"
         }
       ]
     },
     {
       "id": "awkward-ones",
-      "title": "尴尬三人组：Nitain、Oxium、Tellurium",
+      "title": "最麻烦的三样：Nitain、Oxium、Tellurium",
       "blocks": [
         {
           "type": "p",
-          "text": "**Nitain Extract**——你无法在任何 node 上刷到它，这让每个尝试过的玩家都感到头疼。它来自 **Nightwave** 的 Cred 兑换（一个常驻的“常青”商品，15 币换 5 个）、反应堆 **Sabotage** 资源舱以及 **Ghoul Purge** 赏金。手里保留少量的 Nitain *和* Forma 储备——它们是制作 Aura Forma（两者都需要）和几个较旧 frame 的门槛，而且它们似乎总是在最糟糕的时刻用尽。"
+          "text": "**Nitain Extract**——它无法在节点上刷取，每个尝试这么做的新手都会栽在这里。它来自 **Nightwave** 的 Cred 兑换（常驻的“长期供应”商品，15 Cred 换 5 个）、反应堆 **Sabotage** 资源箱，以及 **Ghoul Purge** 赏金。手头要少量储备 Nitain *和* Forma——两者共同卡着 Aura Forma（两样都要消耗）和几个较老的 frame，而且总是在最要命的时候用光。"
         },
         {
           "type": "p",
-          "text": "**Oxium**——仅由 **Oxium Ospreys**（Corpus 飞行无人机）掉落，且*只有在它们自爆前将其摧毁*才行。你需要一个能大量生成 Ospreys 的 Corpus node；长期以来的首选是 **Jupiter 上的 Io** (Defense)，它可以同时刷取 Oxium 和段位经验。优先击杀 Ospreys——自爆的无人机什么都不会掉落。"
+          "text": "**Oxium**——只由 **Oxium Ospreys**（Corpus 飞行无人机）掉落，而且*只有在它们自爆前将其摧毁*才行。你需要一个大量刷出 Ospreys 的 Corpus 节点；长期以来的首选是 **Jupiter 的 Io**（防御），可以同时积累 Oxium 和专精经验。优先击杀 Ospreys——自爆掉的什么都不掉。"
         },
         {
           "type": "p",
-          "text": "**Tellurium**——来自 **Archwing** 敌人（任何星球的任何 Archwing 任务）以及 **Uranus** 水下/海底实验室地形的稀有掉落物。对于地面刷取，使用掉落型 frame 在 Uranus 水下 survival（如 Ophelia）是可靠的选择；如果你更喜欢飞行，任何 Archwing node 都可行。它在任何地方都很稀有，所以请带上 booster 和 Nekros。"
+          "text": "**Tellurium**——由 **Archwing** 敌人（任意星球的任意 Archwing 任务）以及 **Uranus** 的水下／海底实验室地图稀有掉落。想在地面刷，带上拾荒 frame 打 Uranus 的水下生存（如 Ophelia）是可靠选择；如果你更想飞，任意 Archwing 节点都行。它在哪里都很稀有，所以要带上 booster 和一个 Nekros。"
         }
       ]
     },
     {
       "id": "staples",
-      "title": "制作必备：Cells、Neurodes、Sensors 和大宗材料",
+      "title": "制造必需品：Cells、Neurodes、Sensors 和大宗材料",
       "blocks": [
         {
           "type": "p",
-          "text": "这些是你在制作 frame、武器和同伴时会大量消耗的稀有资源（外加两种常见资源）。每种资源都有一个用于快速获取的 Boss，以及一个用于刷取积累的无尽 node："
+          "text": "下面是制造 frame、武器和同伴时会大量消耗的稀有资源（外加两种常见资源）。每种都有可快速获取的 Boss，以及用于大量积累的无尽节点："
         },
         {
           "type": "kv",
           "kv": [
             {
               "k": "Orokin Cells",
-              "v": "Saturn 和 Ceres。击杀 Boss Sargas Ruk (Saturn) 必掉以快速获取；在 Ceres 的 Dark Sector survival（如 Gabii）中刷取积累。"
+              "v": "Saturn 和 Ceres。打 Boss Sargas Ruk（Saturn）可获得保底爆发收益；想大量积累就打 Ceres 的 Dark Sector 生存，例如 Gabii。"
             },
             {
               "k": "Neurodes",
-              "v": "Earth、Deimos、Lua 上的 Infested/有机体。击杀 Lephantis (Deimos) 会掉落数个；在 Deimos survival 中刷取。"
+              "v": "Earth、Deimos、Lua 的 Infested／有机环境。Lephantis（Deimos）击杀后掉落数个；大量刷取则打 Deimos 生存。"
             },
             {
               "k": "Neural Sensors",
-              "v": "Jupiter Gas City（以及 Kuva Fortress）。击杀 Alad V 快速获取；在 Jupiter survival（如 Cameria）中刷取。"
+              "v": "Jupiter Gas City（以及 Kuva Fortress）。想快速获取就打 Alad V；大量刷取则打 Jupiter 生存，例如 Cameria。"
             },
             {
               "k": "Plastids",
-              "v": "Saturn、Uranus、Phobos、Pluto、Eris——在这些星球上刷取其他稀有资源时，你会顺便被动收集到这些。"
+              "v": "Saturn、Uranus、Phobos、Pluto、Eris——在这些星球刷其他稀有资源时会顺带收集到。"
             },
             {
               "k": "Nano Spores",
-              "v": "任何有大量 Infested 的星球（Saturn、Neptune、Eris、Deimos）。一次 Dark Sector survival 就能给你成千上万个；你很少需要特意去刷它们。"
+              "v": "任何 Infested 密集的星球（Saturn、Neptune、Eris、Deimos）。一次 Dark Sector 生存就能给你数千个；很少需要专门去刷。"
             }
           ]
         }
@@ -263,55 +263,55 @@
     },
     {
       "id": "kuva",
-      "title": "Kuva：终局游戏资源",
+      "title": "Kuva：后期终极资源",
       "blocks": [
         {
           "type": "p",
-          "text": "Kuva 独立于常规掉落表。它是重洗 [Riven](/riven-value) 以及转化/消灭 Kuva Liches 的货币，你可以通过专属任务获得它：**Kuva Siphon** 和 **Kuva Flood**（星图上标记的游走 node）用于快速获取，而 **Kuva Fortress 上的 Kuva Survival** 则用于大量刷取，期间周期性出现的 Kuva Harvesters 会掉落大块 Kuva。Resource booster 和同伴的资源翻倍 mod 对它同样有提升效果。参见完整的 [Kuva 刷取指南](/guides/kuva)。"
+          "text": "Kuva 不在常规战利品表内。它是洗 [Rivens](/riven-value) 以及转化／处决 Kuva Lich 所用的货币，需要通过专门任务获得：想快速拿一点可做 **Kuva Siphon** 和 **Kuva Flood**（星图上标记的轮换节点），想要大量则打 **Kuva Fortress 上的 Kuva Survival**，其中定期出现的 Kuva Harvester 会掉落大块 kuva。资源 booster 和同伴的掉落翻倍 mod 对它和对其他资源一样生效。"
         },
         {
           "type": "p",
-          "text": "因为 Kuva 直接用于 Riven 洗属性——这是游戏中最深的 platinum 消耗坑——所以它有专门的深度解析。完整的刷取方法解析请参见 [Kuva 刷取指南](/guides/kuva)，在消耗 20,000 Kuva 去追求极品属性之前，先用 [Riven 价值评估器](/riven-value) 看看洗好的 Riven 实际值多少钱。"
+          "text": "由于 Kuva 直接用于 Riven 赌博——游戏中最深的白金无底洞——它有专门的深度攻略。完整方法详见 [Kuva farming 指南](/guides/kuva)，在为追求完美属性烧掉 20,000 Kuva 之前，先用 [Riven 价值估算器](/riven-value) 查查洗出来的 Riven 到底值多少。"
         }
       ]
     },
     {
       "id": "smart-farming",
-      "title": "被动收入与可重复的常规流程",
+      "title": "被动收入与可重复的刷取流程",
       "blocks": [
         {
           "type": "p",
-          "text": "大多数玩家遗忘的两个效率倍增器，以及一个你可以针对任何稀有资源重复使用的运行模板："
+          "text": "两个大多数玩家会忘记的增益手段，然后是一套适用于任何稀有资源的刷取模板："
         },
         {
           "type": "list",
           "items": [
-            "**Extractors**——在已完全清理所有 node 的任何星球上部署 **Titan**（倾向于常见资源）或 **Distilling**（倾向于稀有资源）采集器。它们会在你离线时悄悄收集资源。在不同星球上轮流部署 Distilling 采集器，无需任何游戏时间即可免费获得 Neurodes、Orokin Cells 和 Tellurium。",
-            "**在刷取前先检查**——许多“我需要 25 个 Orokin Cells”的恐慌其实是可以避免的。你也许可以直接用几个 plat 购买现成的 Prime 部件，而不是去刷取制作它所需的资源。在决定刷取之前，先对比 [成套与单件成本对比](/comparison) 并检查 [Ducat 价值](/ducats)。"
+            "**Extractors**——在任何节点已全部通关的星球上部署 **Titan**（偏重常见资源）或 **Distilling**（偏重稀有资源）extractor。它们会在你离线时默默采集资源。让 Distilling extractor 在各星球间轮换，不花任何游玩时间就能白拿 Neurodes、Orokin Cells 和 Tellurium。",
+            "**刷之前先查一查**——很多“我需要 25 个 Orokin Cells”的焦虑其实可以避免。你也许花几个白金就能直接买到成品 Prime 部件，而不必去刷它的资源成本。先对比 [整套与部件价格](/comparison) 并查看 [Ducat 价值](/ducats)，再决定要不要投入去刷。"
           ]
         },
         {
           "type": "steps",
           "steps": [
             {
-              "h": "加载你的增幅器",
-              "p": "装备 Resource + Resource Drop Chance booster（或者至少带上一只配备了 Loyal Retriever mod 的 Beast 同伴）。免费的 booster 会经常出现在登录奖励、Sorties 和 Nightwave 中。"
+              "h": "叠满你的倍率",
+              "p": "装备 Resource + Resource Drop Chance booster（或者至少带一只装了 Loyal Retriever mod 的 Beast 同伴）。登录奖励、Sorties 和 Nightwave 经常送免费 booster。"
             },
             {
-              "h": "带上掉落型 frame",
-              "p": "Nekros (Desecrate) 或 Khora (Pilfering Strangledome)——或者与拥有这些 frame 的玩家组队。他们的额外掉落会与你的 booster 叠加（尽管这两个击杀掉落型 frame 彼此不叠加）。"
+              "h": "带一个拾荒 frame",
+              "p": "Nekros（Desecrate）或 Khora（Pilfering Strangledome）——或者和有这些的玩家组队。它们的额外掉落与你的 booster 叠加（不过两种死亡掉落类 frame 彼此不叠加）。"
             },
             {
-              "h": "选择一个敌人密集的无尽 node",
-              "p": "目标星球上的 Dark Sector survival 是最理想的选择——无尽的敌人生成加上自带的资源加成。在 [掉落图](/star-chart-3d) 上确认该 node。"
+              "h": "挑一个敌人密集的无尽节点",
+              "p": "目标星球的 Dark Sector 生存最理想——无尽刷怪外加自带资源加成。在 [掉落地图](/star-chart-3d) 上确认节点。"
             },
             {
-              "h": "进行短周期运行",
-              "p": "5-10 分钟后便撤离，只有在确实还缺少资源时才重新开始。稀有资源的掉落是概率性的，因此一旦你的 booster 窗口失效，更长的运行时间并不会带来线性的收益提升。"
+              "h": "分短轮次进行",
+              "p": "打 5-10 分钟就撤离，只有确实还缺时再排下一局。稀有资源按概率掉落，一旦 booster 时限过了，打得越久并不意味着收益线性增长。"
             },
             {
-              "h": "Argon 是个例外",
-              "p": "只在准备制作的当天刷取 Argon Crystals——它会衰变，因此提前囤积只是白费力气。"
+              "h": "Argon 是例外",
+              "p": "只在要制造的当天刷 Argon Crystals——它会衰变，提前囤货只是白费力气。"
             }
           ]
         }
@@ -320,36 +320,36 @@
   ],
   "faqs": [
     {
-      "q": "哪里是刷取 Orokin Cells 的最佳地点？",
-      "a": "Saturn 和 Ceres。如果想快速获取，可以去刺杀 Saturn 的 Boss Sargas Ruk——他被击杀时必掉 Orokin Cells。如果想刷取积累，可以使用 Nekros 并带上资源 booster 运行 Ceres 的 Dark Sector survival（如 Gabii）。在 [掉落图](/star-chart-3d) 上确认确切的 node。"
+      "q": "刷 Orokin Cells 最好的地方是哪里？",
+      "a": "Saturn 和 Ceres。想快速获取，就刺杀 Saturn 的 Boss Sargas Ruk——击杀后掉落 Orokin Cells（保底掉落）。想大量积累，就带上 Nekros 和资源 booster 打 Ceres 的 Dark Sector 生存，例如 Gabii。在 [掉落地图](/star-chart-3d) 上确认确切节点。"
     },
     {
-      "q": "为什么我的 Argon Crystals 一直在消失？",
-      "a": "Argon Crystals 的衰变是系统故意设计的——游戏会在每天重置时删除大约一半的库存，任何水晶在捡起后的一两天内就会消失。只在制作所需物品之前去（Void 中）刷取 Argon，并将多余的资源喂给你的 [Helminth](/guides/helminth) 以免浪费。"
+      "q": "为什么我的 Argon Crystals 总是消失？",
+      "a": "Argon Crystals 的衰变是刻意设计的——游戏每天重置时会移除你大约一半的库存，任何水晶在拾取后一两天内就会消失。只在制造需要它的物品之前才去（Void 中）刷 Argon，多余的就丢给你的 [Helminth](/guides/helminth)，免得浪费。"
     },
     {
-      "q": "如何刷取 Nitain Extract？",
-      "a": "你无法在任何 node 上刷到 Nitain——这就是难点所在。从 Nightwave 币兑换店购买（这是一个常驻的“常青”商品，15 币换 5 个），或者从反应堆 Sabotage 资源舱和 Ghoul Purge 赏金中获取。手里保留少量储备，因为它是制作 Aura Forma 和一些较旧 frame 的门槛。"
+      "q": "Nitain Extract 要怎么刷？",
+      "a": "Nitain 无法在任何节点刷到——问题就在这里。可以在 Nightwave Cred 商店购买（常驻的“长期供应”商品，15 Cred 换 5 个），也可以从反应堆 Sabotage 资源箱和 Ghoul Purge 赏金中获得。建议保留少量储备，因为它卡着 Aura Forma 和一些较老的 frame。"
     },
     {
-      "q": "资源 booster 是否能与掉落型 frame 以及我宠物的掉落 mod 叠加？",
-      "a": "是的——它们的效果都是相乘的。仅 Resource Booster（2 倍数量）和 Resource Drop Chance Booster（2 倍概率）本身叠加就能带来约 4 倍的收益，此外还能叠加 Nekros Desecrate 等掉落型 frame 的技能。请注意：自 2024 年同伴重做以来，旧的 Smeeta Charm “双倍资源”触发效果已不复存在——资源翻倍现在存在于 Loyal Retriever mod 上，你可以将其插在任何 Beast 同伴上（不限于 Smeeta），以获得被动使每次拾取翻倍的概率。叠加这些增幅器远比寻找单一的“完美” node 重要得多。"
+      "q": "资源 booster 能和拾荒 frame 以及宠物的拾取 mod 叠加吗？",
+      "a": "能——它们全部相乘。Resource Booster（数量 2×）和 Resource Drop Chance Booster（概率 2×）本身叠加约为 4×，在此之上还能叠加 Nekros Desecrate 等拾荒 frame 技能。提醒一点：自 2024 年同伴系统重做后，旧的 Smeeta Charm“资源翻倍”触发效果已经取消——资源翻倍现在改由 Loyal Retriever mod 提供，任何 Beast 同伴（不只是 Smeeta）都能装备，被动概率使每次拾取翻倍。叠加这些倍率远比寻找唯一的“完美”节点重要。"
     },
     {
-      "q": "刷取 Oxium 最快的方法是什么？",
-      "a": "Oxium 仅由 Oxium Ospreys 掉落，且只有在它们自爆前将其摧毁才行。长期以来的首选是 Jupiter 上的 Io (Defense)，它会大量生成 Ospreys，并同时提供段位经验。快速集中火力消灭 Ospreys——自爆的无人机什么都不会掉落。"
+      "q": "刷 Oxium 最快的方法是什么？",
+      "a": "Oxium 只从 Oxium Ospreys 身上掉落，而且必须在它们自爆前摧毁。长期以来的首选是 Jupiter 的 Io（防御），那里会大量刷出 Ospreys，同时还能获得专精经验。快速集火 Ospreys——自爆掉的什么都不掉。"
     },
     {
-      "q": "最好的 Kuva 刷取点是哪里？",
-      "a": "Kuva Fortress 上的 Kuva Survival 适合大量刷取，外加 Kuva Siphons 和 Floods（星图上的游走 node）用于快速获取。Resource booster 和同伴的资源翻倍 mod 对它同样有提升效果。参见完整的 [Kuva 刷取指南](/guides/kuva)。"
+      "q": "最好的 Kuva farming 方式是什么？",
+      "a": "追求总量就打 Kuva Fortress 上的 Kuva Survival，想快速拿一点则做 Kuva Siphons 和 Floods（星图上的轮换节点）。资源 booster 和同伴的掉落翻倍 mod 对它和对其他资源一样生效。完整内容见 [Kuva farming 指南](/guides/kuva)。"
     },
     {
-      "q": "Nekros Desecrate 真的能让我获得的资源翻倍吗？",
-      "a": "不完全是——Desecrate 会强制死亡的敌人再次进行掉落表判定，从而产生包括资源在内的额外掉落物。它与资源 booster 和同伴掉落 mod 叠加，因此队伍中拥有 Nekros 或 Khora 可以显著提高每个人的产量，而不仅仅是他们自己的。请注意，Desecrate 和 Khora/Hydroid 的 Pilfering 强化 mod 都是击杀掉落效果，因此它们彼此不叠加——每个队伍带一个掉落型 frame 就足够了。"
+      "q": "Nekros 的 Desecrate 真的会让我的资源翻倍吗？",
+      "a": "不完全是——Desecrate 会迫使死亡的敌人第二次从其战利品表中抽取掉落，产生包括资源在内的额外掉落物。它能与资源 booster 和同伴拾取 mod 叠加，所以队伍里有 Nekros 或 Khora 能明显提高所有人的收益，而不只是他们自己的。注意 Desecrate 和 Khora/Hydroid 的 Pilfering 强化 mod 都属于死亡掉落效果，彼此不叠加——每队一个拾荒 frame 就够了。"
     },
     {
-      "q": "我该如何处理不需要的资源？",
-      "a": "大多数原始资源是无法交易的，因此主要的去处是你的 [Helminth](/guides/helminth)，它会消耗多余的材料来进行注入和技能吸取。更好的是，从一开始就不要过度刷取稀有资源——在开始刷取其资源成本之前，先看看是否能用一点 platinum 直接购买现成的 [Prime 部件](/comparison) 呢。"
+      "q": "用不上的资源该怎么处理？",
+      "a": "大多数原始资源无法交易，所以主要去处是你的 [Helminth](/guides/helminth)，它会消耗多余材料用于 Invigorations 和技能吸收。更好的做法是一开始就别过量刷稀有资源——在刷它的资源成本之前，先看看能不能花少量白金直接买到成品 [Prime 部件](/comparison)。"
     }
   ],
   "videos": [
@@ -398,40 +398,40 @@
   ],
   "related": [
     {
-      "label": "Kuva 刷取",
+      "label": "Kuva farming",
       "to": "/guides/kuva",
       "icon": "diamond-stone",
-      "note": "用于重洗 Riven 的终局资源"
+      "note": "用于洗 Rivens 的后期终极资源"
     },
     {
-      "label": "Credit 刷取",
+      "label": "现金 farming",
       "to": "/guides/credits",
       "icon": "cash-multiple",
-      "note": "为每一次 Foundry 制作提供资金"
+      "note": "为每一项 Foundry 制造提供资金"
     },
     {
       "label": "Helminth 系统",
       "to": "/guides/helminth",
       "icon": "dna",
-      "note": "你多余资源的去处"
+      "note": "闲置资源的去处"
     },
     {
-      "label": "掉落位置图",
+      "label": "掉落位置地图",
       "to": "/star-chart-3d",
       "icon": "map-marker-radius",
-      "note": "寻找任何材料的确切 node"
+      "note": "查找任意材料的确切节点"
     },
     {
-      "label": "Relic 刷取",
+      "label": "Relic farming",
       "to": "/guides/relics",
       "icon": "cube-outline",
-      "note": "运行 Void 任务的同时也能顺便刷取 Argon"
+      "note": "Void 任务兼作 Argon farming"
     },
     {
-      "label": "成套与单件计算器",
+      "label": "整套与部件价格计算器",
       "to": "/comparison",
       "icon": "scale-balance",
-      "note": "购买部件，还是刷取材料？"
+      "note": "买部件，还是刷材料？"
     }
   ],
   "updated": "2026-07-18"

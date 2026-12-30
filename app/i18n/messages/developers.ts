@@ -108,7 +108,7 @@ export default {
     developers: {
       eyebrow: "API · MCP · Skill",
       title: "Nossos dados de mercado nos seus programas e na sua IA",
-      lede: "Preços, tendências, valores de relics e sets, estatísticas de rivens, drops e guias, via API ou direto no Claude, ChatGPT e seu editor.",
+      lede: "Preços, tendências, valores de relíquias e sets, estatísticas de Rivens, drops e guias, via API ou direto no Claude, ChatGPT e seu editor.",
       getKey: "Obter chave grátis",
       tryChat: "Teste no chat",
       stats: {
@@ -119,7 +119,7 @@ export default {
       },
       connect: {
         title: "Conecte sua IA",
-        lede: "Depois pergunte com suas próprias palavras: “Quais relics rendem mais hoje?” ou “Avise quando o Ash Prime Set cair abaixo de 50”.",
+        lede: "Depois pergunte com suas próprias palavras: “Quais relíquias rendem mais hoje?” ou “Avise quando o Ash Prime Set cair abaixo de 50”.",
         claudeCode: "O plugin traz a skill e a conexão. Deixe a chave em branco para testar primeiro.",
         claude: "Na web ou desktop: Configurações, Conectores, Adicionar conector personalizado. Cole este endereço.",
         chatgpt: "Ative o modo de desenvolvedor em Configurações, Apps. Crie um app com este endereço e sem autenticação.",
@@ -160,7 +160,7 @@ export default {
     developers: {
       eyebrow: "API · MCP · Skill",
       title: "Unsere Marktdaten in deinen Programmen und deiner KI",
-      lede: "Preise, Trends, Relic- und Set-Werte, Riven-Statistiken, Drops und Guides – per API oder direkt in Claude, ChatGPT und deinen Editor.",
+      lede: "Preise, Trends, Relikt- und Set-Werte, Riven-Statistiken, Drops und Guides – per API oder direkt in Claude, ChatGPT und deinen Editor.",
       getKey: "Kostenlosen Key holen",
       tryChat: "Im Chat ausprobieren",
       stats: {
@@ -171,7 +171,7 @@ export default {
       },
       connect: {
         title: "Verbinde deine KI",
-        lede: "Frag einfach in deinen Worten: „Welche Relics zahlen heute Abend am besten?“ oder „Sag mir, wenn das Ash Prime Set unter 50 fällt“.",
+        lede: "Frag einfach in deinen Worten: „Welche Relikte zahlen sich heute Abend am meisten aus?“ oder „Sag mir, wenn das Ash Prime Set unter 50 fällt“.",
         claudeCode: "Das Plugin liefert den Skill und die Verbindung. Lass den Key leer, um es erst zu testen.",
         claude: "Im Web oder Desktop: Einstellungen, Connectors, Benutzerdefinierten Connector hinzufügen. Diese Adresse einfügen.",
         chatgpt: "Entwicklermodus in Einstellungen, Apps aktivieren. Erstelle eine App mit dieser Adresse und ohne Authentifizierung.",
@@ -204,7 +204,7 @@ export default {
         account: "Mit Key: {minute} Aufrufe pro Minute und {day} pro Tag für alle Keys deines Kontos zusammen.",
         supporter: "Als Supporter: {minute} Aufrufe pro Minute und {day} pro Tag.",
         credit: "Wenn du die Daten veröffentlichst, verlinke die Quellseite.",
-        price: "Preise sind in Platinum angegeben und werden den ganzen Tag über aktualisiert. Prüfe sie im Spiel, bevor du handelst.",
+        price: "Preise sind in Platin angegeben und werden den ganzen Tag über aktualisiert. Prüfe sie im Spiel, bevor du handelst.",
       },
     },
   },
@@ -212,7 +212,7 @@ export default {
     developers: {
       eyebrow: "API · MCP · Skill",
       title: "Nos données de marché dans vos programmes et vos IA",
-      lede: "Prix, tendances, valeurs des Relics et sets, statistiques de rivens, drops et guides, par API ou directement dans Claude, ChatGPT et votre éditeur.",
+      lede: "Prix, tendances, valeurs des reliques et sets, statistiques de rivens, drops et guides, par API ou directement dans Claude, ChatGPT et votre éditeur.",
       getKey: "Obtenir une clé gratuite",
       tryChat: "Essayer dans le chat",
       stats: {
@@ -223,7 +223,7 @@ export default {
       },
       connect: {
         title: "Connecter votre IA",
-        lede: "Puis demandez avec vos propres mots : « Quelles Relics rapportent le plus ce soir ? » ou « Préviens-moi quand l'Ash Prime Set passe sous 50 ».",
+        lede: "Puis demandez avec vos propres mots : « Quelles reliques rapportent le plus ce soir ? » ou « Préviens-moi quand l'Ash Prime Set passe sous 50 ».",
         claudeCode: "Le plugin fournit la skill et la connexion. Laissez la clé vide pour tester d'abord.",
         claude: "Sur le web ou l'application : Paramètres, Connecteurs, Ajouter un connecteur personnalisé. Collez cette adresse.",
         chatgpt: "Activez le mode développeur dans Paramètres, Applications. Créez une application avec cette adresse et sans authentification.",
@@ -264,7 +264,7 @@ export default {
     developers: {
       eyebrow: "API · MCP · Skill",
       title: "Рыночные данные в ваших программах и ИИ",
-      lede: "Цены, тренды, ценность Relic и сетов, статистика Riven, дроп и гайды — через API или прямо в Claude, ChatGPT и ваш редактор.",
+      lede: "Цены, тренды, ценность реликвий и сетов, статистика модов Разлома, дроп и гайды — через API или прямо в Claude, ChatGPT и ваш редактор.",
       getKey: "Получить бесплатный ключ",
       tryChat: "Попробовать в чате",
       stats: {
@@ -275,7 +275,7 @@ export default {
       },
       connect: {
         title: "Подключите свой ИИ",
-        lede: "Спросите своими словами: «Какие Relic выгоднее всего сегодня?» или «Сообщи, когда Ash Prime Set опустится ниже 50».",
+        lede: "Спросите своими словами: «Какие реликвии выгоднее всего сегодня?» или «Сообщи, когда Ash Prime Set опустится ниже 50».",
         claudeCode: "Плагин добавляет навык и подключение. Оставьте ключ пустым для пробы.",
         claude: "В веб-версии или на ПК: Настройки, Коннекторы, Добавить свой коннектор. Вставьте этот адрес.",
         chatgpt: "Включите режим разработчика в меню Настройки, Приложения. Создайте приложение с этим адресом без аутентификации.",
@@ -316,7 +316,7 @@ export default {
     developers: {
       eyebrow: "API · MCP · Skill",
       title: "프로그램과 AI에 활용하는 시장 데이터",
-      lede: "시세, 동향, Relic 및 세트 가치, 리벤 통계, 드롭 및 가이드를 API 또는 Claude, ChatGPT, 에디터에서 바로 확인하세요.",
+      lede: "시세, 동향, 성유물 및 세트 가치, 리벤 통계, 드롭 및 가이드를 API 또는 Claude, ChatGPT, 에디터에서 바로 확인하세요.",
       getKey: "무료 키 발급",
       tryChat: "채팅에서 사용해 보기",
       stats: {
@@ -327,7 +327,7 @@ export default {
       },
       connect: {
         title: "AI 연결하기",
-        lede: "그런 다음 편하게 물어보세요: “오늘 밤 가장 효율 좋은 Relic은?” 또는 “Ash Prime 세트가 50 이하로 떨어지면 알려줘”.",
+        lede: "그런 다음 편하게 물어보세요: “오늘 밤 가장 효율 좋은 성유물은?” 또는 “Ash Prime 세트가 50 이하로 떨어지면 알려줘”.",
         claudeCode: "플러그인이 스킬과 연결을 제공합니다. 먼저 사용해 보려면 키 입력을 비워두세요.",
         claude: "웹 또는 데스크톱: 설정, 커넥터, 사용자 지정 커넥터 추가. 이 주소를 붙여넣으세요.",
         chatgpt: "설정, 앱에서 개발자 모드를 켜세요. 인증 없이 이 주소로 앱을 만듭니다.",
@@ -368,7 +368,7 @@ export default {
     developers: {
       eyebrow: "API · MCP · Skill",
       title: "プログラムやAIにマーケットデータを直接連携",
-      lede: "価格、トレンド、Relicやセットの価値、Riven統計、ドロップ情報やガイドをAPIやClaude、ChatGPT、エディタに直接連携。",
+      lede: "価格、トレンド、レリックやセットの価値、Riven統計、ドロップ情報やガイドをAPIやClaude、ChatGPT、エディタに直接連携。",
       getKey: "無料キーを取得",
       tryChat: "チャットで試す",
       stats: {
@@ -379,7 +379,7 @@ export default {
       },
       connect: {
         title: "AIを接続",
-        lede: "あとは自然な言葉で尋ねるだけ：「今夜一番稼げるRelicはどれ？」「Ash Prime Setが50以下になったら教えて」など。",
+        lede: "あとは自然な言葉で尋ねるだけ：「今夜一番稼げるレリックはどれ？」「Ash Prime Setが50以下になったら教えて」など。",
         claudeCode: "プラグインがSkillと接続機能を提供します。まずはお試しならキーは空欄で構いません。",
         claude: "ウェブまたはデスクトップ版：「設定」>「コネクタ」>「カスタムコネクタを追加」を開き、このアドレスを貼り付けます。",
         chatgpt: "「設定」>「アプリ」で開発者モードを有効化し、このアドレスを指定して認証なしでアプリを作成します。",
@@ -420,7 +420,7 @@ export default {
     developers: {
       eyebrow: "API · MCP · Skill",
       title: "将市场数据接入您的程序与 AI",
-      lede: "价格、趋势、Relic 与套装价值、紫卡统计、掉落与攻略，可通过 API 接入，亦可直通 Claude、ChatGPT 与您的编辑器。",
+      lede: "价格、趋势、遗物与套装价值、紫卡统计、掉落与攻略，可通过 API 接入，亦可直通 Claude、ChatGPT 与您的编辑器。",
       getKey: "获取免费密钥",
       tryChat: "在聊天中体验",
       stats: {
@@ -431,7 +431,7 @@ export default {
       },
       connect: {
         title: "连接您的 AI",
-        lede: "随后用自己的话提问：“今晚开哪个 Relic 收益最高？”或“Ash Prime 套装降至 50 以下时提醒我”。",
+        lede: "随后用自己的话提问：“今晚开哪个遗物收益最高？”或“Ash Prime 套装降至 50 以下时提醒我”。",
         claudeCode: "插件提供技能与连接。留空密钥即可先行体验。",
         claude: "网页或桌面端：设置、连接器、添加自定义连接器。粘贴此地址。",
         chatgpt: "在“设置”的“应用”中开启开发者模式。使用此地址创建应用，无需身份验证。",
@@ -472,7 +472,7 @@ export default {
     developers: {
       eyebrow: "API · MCP · 技能",
       title: "將我們的市場資料帶入你的程式與 AI",
-      lede: "價格、趨勢、Relic 與套裝價值、紫卡統計、掉落與指南，可透過 API 或直接導入 Claude、ChatGPT 及編輯器。",
+      lede: "價格、趨勢、遺物與套裝價值、紫卡統計、掉落與指南，可透過 API 或直接導入 Claude、ChatGPT 及編輯器。",
       getKey: "取得免費金鑰",
       tryChat: "在對話中試用",
       stats: {
@@ -483,7 +483,7 @@ export default {
       },
       connect: {
         title: "連接你的 AI",
-        lede: "接著用你自己的話提問：「今晚開哪些 Relic 收益最高？」或「當 Ash Prime 套裝降到 50 以下時通知我」。",
+        lede: "接著用你自己的話提問：「今晚開哪些遺物收益最高？」或「當 Ash Prime 套裝降到 50 以下時通知我」。",
         claudeCode: "外掛程式提供技能與連線能力。金鑰留空即可先行試用。",
         claude: "網頁版或電腦版：設定、連接器、新增自訂連接器。貼上此位址。",
         chatgpt: "在「設定」>「應用程式」中開啟開發者模式。以此位址建立不需身分驗證的應用程式。",
@@ -524,7 +524,7 @@ export default {
     developers: {
       eyebrow: "API · MCP · Skill",
       title: "Nasze dane rynkowe w Twoich programach i AI",
-      lede: "Ceny, trendy, wartości Relic i zestawów, statystyki rivenów, dropy i poradniki przez API lub wprost do Claude'a, ChatGPT i edytora.",
+      lede: "Ceny, trendy, wartości reliktów i zestawów, statystyki rivenów, dropy i poradniki przez API lub wprost do Claude'a, ChatGPT i edytora.",
       getKey: "Zdobądź darmowy klucz",
       tryChat: "Wypróbuj na czacie",
       stats: {
@@ -535,7 +535,7 @@ export default {
       },
       connect: {
         title: "Połącz swoje AI",
-        lede: "Potem zapytaj własnymi słowami: „Które Relics opłacają się najlepiej dziś wieczorem?” lub „Powiadom mnie, gdy Ash Prime Set spadnie poniżej 50”.",
+        lede: "Potem zapytaj własnymi słowami: „Które relikty opłacają się najlepiej dziś wieczorem?” lub „Powiadom mnie, gdy Ash Prime Set spadnie poniżej 50”.",
         claudeCode: "Wtyczka zapewnia umiejętność i połączenie. Pozostaw pole klucza puste, aby ją wypróbować.",
         claude: "W przeglądarce lub na pulpicie: Ustawienia, Łączniki, Dodaj niestandardowy łącznik. Wklej ten adres.",
         chatgpt: "Włącz tryb dewelopera w Ustawienia, Aplikacje. Utwórz aplikację z tym adresem i bez uwierzytelniania.",
@@ -576,7 +576,7 @@ export default {
     developers: {
       eyebrow: "API · MCP · Skill",
       title: "I nostri dati di mercato nei tuoi programmi e nella tua IA",
-      lede: "Prezzi, trend, valori di Relic e set, statistiche Riven, drop e guide, via API o direttamente in Claude, ChatGPT e nel tuo editor.",
+      lede: "Prezzi, trend, valori di reliquie e set, statistiche Riven, drop e guide, via API o direttamente in Claude, ChatGPT e nel tuo editor.",
       getKey: "Ottieni una chiave gratuita",
       tryChat: "Provalo in chat",
       stats: {
@@ -587,7 +587,7 @@ export default {
       },
       connect: {
         title: "Collega la tua IA",
-        lede: "Poi chiedi a parole tue: “Quali Relic rendono di più stasera?” o “Avvisami quando Ash Prime Set scende sotto 50”.",
+        lede: "Poi chiedi a parole tue: “Quali reliquie rendono di più stasera?” o “Avvisami quando Ash Prime Set scende sotto 50”.",
         claudeCode: "Il plugin fornisce la skill e la connessione. Lascia vuota la chiave per provarlo.",
         claude: "Sul web o desktop: Impostazioni, Connettori, Aggiungi connettore personalizzato. Incolla questo indirizzo.",
         chatgpt: "Attiva la modalità sviluppatore in Impostazioni, App. Crea un'app con questo indirizzo e senza autenticazione.",
@@ -620,7 +620,7 @@ export default {
         account: "Con chiave: {minute} chiamate al minuto e {day} al giorno, complessive per tutte le chiavi del tuo account.",
         supporter: "Da sostenitore: {minute} chiamate al minuto e {day} al giorno.",
         credit: "Se pubblichi i dati, inserisci il link alla pagina da cui provengono.",
-        price: "I prezzi sono in platinum e si aggiornano tutto il giorno. Verificali in gioco prima di scambiare.",
+        price: "I prezzi sono in platino e si aggiornano tutto il giorno. Verificali in gioco prima di scambiare.",
       },
     },
   },
@@ -628,7 +628,7 @@ export default {
     developers: {
       eyebrow: "API · MCP · Skill",
       title: "Наші ринкові дані у ваших програмах та ШІ",
-      lede: "Ціни, тренди, вартість Relic і наборів, статистика riven, дропи та ґайди — через API або напряму в Claude, ChatGPT і ваш редактор.",
+      lede: "Ціни, тренди, вартість реліквій і наборів, статистика Riven, дропи та ґайди — через API або напряму в Claude, ChatGPT і ваш редактор.",
       getKey: "Отримати безкоштовний ключ",
       tryChat: "Спробувати в чаті",
       stats: {
@@ -639,7 +639,7 @@ export default {
       },
       connect: {
         title: "Підключіть свій ШІ",
-        lede: "Потім запитайте своїми словами: «Які Relic найприбутковіші сьогодні?» або «Повідом, коли Ash Prime Set впаде нижче 50».",
+        lede: "Потім запитайте своїми словами: «Які реліквії найприбутковіші сьогодні?» або «Повідом, коли Ash Prime Set впаде нижче 50».",
         claudeCode: "Плагін додає навичку та підключення. Залиште ключ порожнім, щоб спершу протестувати.",
         claude: "У браузері чи на ПК: Налаштування, Конектори, Додати власний конектор. Вставте цю адресу.",
         chatgpt: "Увімкніть режим розробника в Налаштування, Програми. Створіть застосунок із цією адресою без автентифікації.",

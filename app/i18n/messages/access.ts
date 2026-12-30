@@ -287,7 +287,7 @@ export default {
         push: {
           name: "Navegador",
           text: "Notificações neste dispositivo, mesmo com o site fechado. Cada dispositivo deve ser ativado individualmente.",
-          open: "Alertas de preço em aberto",
+          open: "Abrir alertas de preço",
         },
       },
       history: {
@@ -840,7 +840,7 @@ export default {
         none: "暂无密钥。",
         scopeRead: "读取",
         scopeWrite: "读取并修改预警",
-        used: "使用于 {when}",
+        used: "上次使用：{when}",
         unused: "尚未使用",
         delete: "删除",
         freshTitle: "您的新密钥",
@@ -935,12 +935,12 @@ export default {
         new: "新增金鑰",
         name: "名稱",
         nameExample: "我的 Discord 機器人",
-        write: "亦可建立、修改及刪除我的價格快訊",
+        write: "亦可建立、修改及刪除我的價格提醒",
         create: "建立金鑰",
         yours: "您的金鑰",
         none: "目前尚無金鑰。",
         scopeRead: "讀取",
-        scopeWrite: "讀取與修改快訊",
+        scopeWrite: "讀取與修改提醒",
         used: "{when}使用過",
         unused: "尚未使用",
         delete: "刪除",
@@ -949,9 +949,9 @@ export default {
         deleteText: "使用此金鑰的程式將立即停止運作。",
       },
       channels: {
-        title: "價格快訊接收管道",
-        lede: "可隨意啟用多個管道。每則快訊都會發送至所有目標。",
-        alerts: "建立或修改快訊",
+        title: "價格提醒接收管道",
+        lede: "可隨意啟用多個管道。每則提醒都會發送至所有已啟用的管道。",
+        alerts: "建立或修改提醒",
         on: "開啟",
         paused: "已暫停",
         pausedText: "因連續一天傳送失敗，系統已停止發送。請修正您的接收位址，並發送測試以重新啟用。",
@@ -987,19 +987,19 @@ export default {
         },
         rss: {
           name: "RSS",
-          text: "供閱讀器使用的專屬位址。持有此位址者皆可讀取您的快訊。",
+          text: "供閱讀器使用的專屬位址。持有此位址者皆可讀取您的提醒。",
           turnOn: "建立位址",
           refused: "位址建立失敗。請再試一次。",
         },
         push: {
           name: "瀏覽器",
           text: "在此裝置上接收通知，即使關閉網頁也能收到。各裝置需個別啟用。",
-          open: "開啟價格快訊",
+          open: "開啟價格提醒",
         },
       },
       history: {
-        title: "最新快訊",
-        alert: "快訊",
+        title: "最新提醒",
+        alert: "提醒",
         when: "時間",
         sent: "發送至",
         states: {
@@ -1095,7 +1095,7 @@ export default {
         push: {
           name: "Przeglądarka",
           text: "Powiadomienia na tym urządzeniu, także przy zamkniętej stronie. Każde urządzenie włącza się osobno.",
-          open: "Aktywne alerty cenowe",
+          open: "Otwórz alerty cenowe",
         },
       },
       history: {
@@ -1196,7 +1196,7 @@ export default {
         push: {
           name: "Browser",
           text: "Notifiche su questo dispositivo, anche a sito chiuso. Ogni dispositivo va attivato separatamente.",
-          open: "Avvisi di prezzo aperti",
+          open: "Apri avvisi di prezzo",
         },
       },
       history: {
@@ -1263,10 +1263,10 @@ export default {
         tested: "Надіслано. Перевірте, чи надійшло.",
         turnOff: "Вимкнути",
         email: {
-          name: "Email",
+          name: "Ел. пошта",
           text: "На адресу, з якої ви входите. Одночасні сповіщення надходять в одному листі.",
           turnOn: "Увімкнути",
-          refused: "У вашому акаунті немає підтвердженої адреси email.",
+          refused: "У вашому акаунті немає підтвердженої адреси ел. пошти.",
         },
         discord: {
           name: "Discord",
@@ -1304,7 +1304,7 @@ export default {
         title: "Останні сповіщення",
         alert: "Сповіщення",
         when: "Коли",
-        sent: "Надіслано до",
+        sent: "Куди надіслано",
         states: {
           sent: "надіслано",
           pending: "надсилається",

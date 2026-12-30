@@ -17,6 +17,7 @@ async function loadDialog(store) {
     ref: vue.ref, computed: vue.computed, watch: vue.watch, encodeURIComponent, useReturnFocus: () => {},
     buildItemIndex, resolveMarketItem, marketSignal, itemWikiUrl: () => '',
     useI18n: () => ({ t: key => key.split('.').reduce((node, part) => node?.[part], dropDialog.es) ?? key }),
+    useItemTag: () => ({ tagName: tag => tag }),
     useLocalePath: () => path => path, useApiBase: () => '', useItemsStore: () => store,
     useAnalytics: () => ({ trackAction: () => {}, trackMarketOpen: () => {} }),
     useItemThumb: () => ({ itemThumb: () => 'none', THUMB_PLACEHOLDER: 'none' }),

@@ -322,7 +322,7 @@ export default {
         searchTitle: 'Finde deinen Gegenstand',
         searchDesc: 'Suche und wähle einen Gegenstand, um ihn zu beobachten.',
         targetTitle: 'Lege ein Ziel fest',
-        targetDesc: 'Wähle einen Preis; wir benachrichtigen dich, wenn der Markt ihn überschreitet.',
+        targetDesc: 'Wähle einen Preis; wir benachrichtigen dich, wenn der Markt ihn erreicht.',
         notifyTitle: 'Alarme aktivieren',
         notifyDesc: 'Erlaube Benachrichtigungen, um informiert zu werden, solange dieser Tab geöffnet ist.',
       },
@@ -353,13 +353,13 @@ export default {
       none: 'aucun',
       atLow: 'au plus bas !',
       totalValue: 'Valeur totale du portefeuille :',
-      replayTour: 'Revoir le tour',
+      replayTour: 'Revoir la visite',
       pickCategory: 'Parcourir par catégorie',
       noMatches: 'Aucun objet ne correspond',
       tabOnlyNote: 'Fonctionne tant que cet onglet est ouvert',
       pushOn: 'Alertes push activées — vous serez notifié même lorsque cet onglet est fermé',
       pushBlocked: 'Les notifications sont bloquées — autorisez-les dans les paramètres de votre navigateur pour recevoir des alertes',
-      watching: 'Surveille {n}',
+      watching: '{n} en surveillance',
       categories: {
         All: 'Tous',
         Warframe: 'Warframes',
@@ -450,7 +450,7 @@ export default {
         Mod: 'Моды',
         Sentinel: 'Стражи',
         Companion: 'Спутники',
-        Arcane: 'Арканы',
+        Arcane: 'Мистификаторы',
         Other: 'Прочее',
       },
       card: {
@@ -484,7 +484,7 @@ export default {
         searchTitle: 'Найдите свой предмет',
         searchDesc: 'Найдите и выберите предмет, чтобы начать за ним следить.',
         targetTitle: 'Задайте цель',
-        targetDesc: 'Выберите цену; мы уведомим вас, когда рынок её пересечёт.',
+        targetDesc: 'Выберите цену; мы уведомим вас, когда рыночная цена её пересечёт.',
         notifyTitle: 'Включите оповещения',
         notifyDesc: 'Разрешите уведомления, чтобы получать сигналы, пока эта вкладка открыта.',
       },
@@ -575,7 +575,7 @@ export default {
     portfolio: {
       title: 'マイポートフォリオ',
       intro: {
-        text: '所有している、または注目したいアイテムを追跡し、売却価格が設定したしきい値を超えたとき — またはアイテムが当サイトの長期価格履歴で{atl}に達したときにブラウザ通知を受け取れます（warframe.market の90日チャートでは分からない情報です）。これはこのブラウザ内にのみ保存されます（アカウント不要）- ブラウザのデータを消去するとリストも消去されます。',
+        text: '所有している、または注目したいアイテムを追跡し、売値が設定したしきい値を超えたとき — またはアイテムが当サイトの長期価格履歴で{atl}に達したときにブラウザ通知を受け取れます（warframe.market の90日チャートでは分からない情報です）。これはこのブラウザ内にのみ保存されます（アカウント不要）- ブラウザのデータを消去するとリストも消去されます。',
         atl: '過去最安値',
       },
       addLabel: 'ポートフォリオにアイテムを追加',
@@ -587,7 +587,7 @@ export default {
       table: {
         item: 'アイテム',
         ownedQty: '所有数',
-        sellPrice: '売却価格',
+        sellPrice: '売値',
         value: '価値',
         alertBelow: '以下でアラート',
         alertAbove: '以上でアラート',
@@ -656,7 +656,7 @@ export default {
     portfolio: {
       title: '我的投资组合',
       intro: {
-        text: '追踪你拥有或想关注的物品，当它们的售价越过你设定的阈值时 — 或当某个物品在我们的长期价格历史中达到其{atl}时（这是 warframe.market 的90天图表无法告诉你的信息），获得浏览器通知。这些数据仅保存在此浏览器中（无需账户）- 清除浏览器数据会清空你的列表。',
+        text: '追踪你拥有或想关注的物品，当它们的卖价越过你设定的阈值时 — 或当某个物品在我们的长期价格历史中达到其{atl}时（这是 warframe.market 的90天图表无法告诉你的信息），获得浏览器通知。这些数据仅保存在此浏览器中（无需账户）- 清除浏览器数据会清空你的列表。',
         atl: '历史最低价',
       },
       addLabel: '向你的投资组合添加一个物品',
@@ -668,7 +668,7 @@ export default {
       table: {
         item: '物品',
         ownedQty: '持有数量',
-        sellPrice: '售价',
+        sellPrice: '卖价',
         value: '价值',
         alertBelow: '低于时提醒',
         alertAbove: '高于时提醒',
@@ -727,7 +727,7 @@ export default {
         searchTitle: '找到你的物品',
         searchDesc: '搜索并选择一个物品以开始关注它。',
         targetTitle: '设置目标',
-        targetDesc: '选择一个价格；当市场越过它时我们会通知你。',
+        targetDesc: '选择一个价格；市场价越过该价格时我们会通知你。',
         notifyTitle: '开启提醒',
         notifyDesc: '允许通知，以便在此标签页打开时收到提示。',
       },
@@ -737,7 +737,7 @@ export default {
     portfolio: {
       title: '我的投資組合',
       intro: {
-        text: '追蹤你擁有或想關注的物品，當它們的售價越過你設定的閾值時 — 或當某個物品在我們的長期價格歷史中達到其{atl}時（這是 warframe.market 的90天圖表無法告訴你的資訊），獲得瀏覽器通知。這些資料僅儲存在此瀏覽器中（無需帳戶）- 清除瀏覽器資料會清空你的清單。',
+        text: '追蹤你擁有或想關注的物品，當它們的賣價越過你設定的閾值時 — 或當某個物品在我們的長期價格歷史中達到其{atl}時（這是 warframe.market 的90天圖表無法告訴你的資訊），獲得瀏覽器通知。這些資料僅儲存在此瀏覽器中（無需帳戶）- 清除瀏覽器資料會清空你的清單。',
         atl: '歷史最低價',
       },
       addLabel: '向你的投資組合新增一個物品',
@@ -749,7 +749,7 @@ export default {
       table: {
         item: '物品',
         ownedQty: '持有數量',
-        sellPrice: '售價',
+        sellPrice: '賣價',
         value: '價值',
         alertBelow: '低於時提醒',
         alertAbove: '高於時提醒',
@@ -767,7 +767,7 @@ export default {
       watching: '正在關注 {n} 個',
       categories: {
         All: '全部',
-        Warframe: '戰甲',
+        Warframe: 'Warframe',
         Primary: '主武器',
         Secondary: '副武器',
         Melee: '近戰武器',
@@ -808,7 +808,7 @@ export default {
         searchTitle: '找到你的物品',
         searchDesc: '搜尋並選擇一個物品以開始關注它。',
         targetTitle: '設定目標',
-        targetDesc: '選擇一個價格；當市場越過它時我們會通知你。',
+        targetDesc: '選擇一個價格；當市價達到該價格時，我們會通知你。',
         notifyTitle: '開啟提醒',
         notifyDesc: '允許通知，以便在此分頁開啟時收到提示。',
       },
@@ -849,7 +849,7 @@ export default {
       categories: {
         All: 'Wszystkie',
         Warframe: 'Warframy',
-        Primary: 'Broń podstawowa',
+        Primary: 'Broń główna',
         Secondary: 'Broń boczna',
         Melee: 'Broń biała',
         Mod: 'Mody',
@@ -1010,7 +1010,7 @@ export default {
       watching: 'Відстежується: {n}',
       categories: {
         All: 'Усі',
-        Warframe: 'Варфрейми',
+        Warframe: 'Warframes',
         Primary: 'Основна зброя',
         Secondary: 'Вторинна зброя',
         Melee: 'Ближній бій',

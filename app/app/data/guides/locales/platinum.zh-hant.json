@@ -1,283 +1,288 @@
 {
   "slug": "platinum",
   "eyebrow": "知識中心 · Platinum",
-  "title": "如何賺取 Platinum (免費遊玩)",
-  "lede": "Platinum 是一種你永遠不需要付費購買的付費貨幣。你所 farming 的一切都可以賣給其他玩家 —— 這裡將詳細介紹哪些東西好賣、交易如何運作，以及如何安全地賺取你的第一筆 Plat。",
+  "title": "如何賺取 Platinum（免費遊玩）",
+  "lede": "將符合資格的物品賣給其他玩家來賺取 Platinum。了解交易條件、如何為未製作的 Prime 套組和多餘的 Mod 定價，以及接受前如何檢查報價。",
   "category": "farming",
   "readMins": 11,
   "stats": [
     {
       "num": "MR 2",
-      "label": "解鎖交易",
+      "label": "解鎖交易功能",
       "tone": "good"
     },
     {
-      "num": "= MR",
-      "label": "每 24 小時允許的交易次數",
+      "num": "MR",
+      "label": "每日交易次數的計算依據",
       "tone": "alt"
     },
     {
       "num": "$0",
-      "label": "開始賺取 Plat 所需的條件",
+      "label": "開始賺取 Platinum 所需條件",
       "tone": "good"
     },
     {
-      "num": "10k+",
-      "label": "F2P Plat 是完全可行的",
+      "num": "6",
+      "label": "每次交易中每一方的欄位數",
       "tone": "gold"
     }
   ],
   "sections": [
     {
       "id": "free-plat-basics",
-      "title": "你永遠不需要付費購買 Platinum",
+      "title": "你永遠不必花錢購買 Platinum",
       "blocks": [
         {
           "type": "p",
-          "text": "Platinum (Plat) 是 Warframe 的付費貨幣，但這裡有一個每個老玩家都知道的秘密：它完全是**玩家間可交易的**。Prime parts、mods、rivens、arcanes —— 幾乎你 farming 的所有東西都可以賣給其他玩家以換取 Plat。整個經濟體系都建立在你免費獲得的物品上。了解哪些東西值得賣以及在哪裡賣，你就不需要掏錢包。玩家們通常能**完全不花一分錢就賺取數千 Plat**。"
+          "text": "只要將符合資格的物品賣給其他玩家，你**不用花錢購買就能賺到 Platinum**。Prime 藍圖、武器部件和許多 Mod 都是例子；但並非所有刷到的物品都能出售。規劃 farm 之前，請先在交易視窗確認物品是否可交易。"
         },
         {
           "type": "info",
           "title": "唯一的限制",
-          "text": "每個新帳號開始時贈送的約 50 Platinum —— 以及透過**抽獎或促銷活動**獲得的任何 Platinum —— 都是**「個人 Platinum」**：它是不可交易的，並會顯示一個小鎖圖示。只有你**透過交易賺取**或**購買**（即使是打折購買）的 Platinum 才能繼續交易。因此，你的第一筆*真正*的 Plat 來自銷售物品，而不是那個初始儲備。"
+          "text": "新手贈送和活動贈送的 Platinum 無法交易。購買的 Platinum 可透過玩家交易流通，因此出售符合資格的物品是賺取可交易 Platinum 的一種途徑。玩家用可交易 Platinum 舉辦的贈送活動，與 Digital Extremes 發放的活動贈幣並不相同。"
         },
         {
           "type": "p",
-          "text": "本指南涵蓋了整個流程：哪些東西好賣、交易實際上如何運作、Mastery 和稅金規則、適合新手的安全首賣，以及如何防止被騙。在交易時，你可以使用 [市場篩選器](/screener)、[價格波動排行](/movers) 和 [即時訂單動態](/live) 來對比即時市場價格。"
+          "text": "本指南涵蓋完整流程：哪些東西賣得出去、交易實際如何運作、Mastery 與交易稅規則、新手也能安心進行的首批出售，以及如何避免被詐騙。過程中可隨時透過[市場篩選器](/screener)、[價格變動榜](/movers)和[即時訂單動態](/live)對照即時市場定價。"
         }
       ]
     },
     {
       "id": "trading-rules",
-      "title": "交易規則 (MR、限制與稅金)",
+      "title": "交易規則（MR、次數限制與交易稅）",
       "blocks": [
         {
           "type": "p",
-          "text": "在你開始交易之前有幾個門檻。都不難 —— 一個下午就能全部搞定。"
+          "text": "聯絡買家前請先確認以下條件。PC 與 Cross Platform Save 帳號需透過帳號管理啟用 [TennoGuard 2FA](https://www.warframe.com/en/2fa-faq)。"
         },
         {
           "type": "kv",
           "kv": [
             {
-              "k": "解鎖要求",
-              "v": "Mastery Rank 2 —— 完成幾個 MR 測試"
+              "k": "解鎖條件",
+              "v": "Mastery Rank 2 以上，並符合適用的帳號驗證要求"
             },
             {
-              "k": "每日交易限制",
-              "v": "等於你的 Mastery Rank (MR2 = 2 次交易/天，MR15 = 15 次，依此類推)"
+              "k": "每日交易上限",
+              "v": "依 Mastery Rank 而定；Founders 每天可多交易兩次。請在遊戲內查看剩餘次數。"
             },
             {
-              "k": "什麼算作一次交易",
-              "v": "一次交易 —— 每方最多五個物品 —— 算作單次交易，因此可以打包以節省次數"
+              "k": "怎樣算一次交易",
+              "v": "單次交易中每一方最多六個欄位；Platinum 出價會佔用一個欄位"
             },
             {
               "k": "交易稅",
-              "v": "Credits，由雙方玩家支付，根據物品稀有度按比例計算"
+              "v": "以 Credits 支付，雙方都要付，金額依物品稀有度而定"
             },
             {
-              "k": "在哪裡交易",
-              "v": "你的 Clan Dojo 的 Trading Post，或 Maroo's Bazaar (一個 Mars 轉繼站)"
+              "k": "交易地點",
+              "v": "你的氏族 Dojo 的 Trading Post，或 Maroo's Bazaar（位於火星的中繼站）"
             }
           ]
         },
         {
           "type": "p",
-          "text": "當你的 Mastery Rank 較低時，每日限制最為重要，因此在早期，請圍繞它規劃較大的交易 —— 隨著你的 MR 提升，這個上限就不再是問題。每次交易還會向雙方收取 **credit tax**：便宜的 prime parts 需要幾千 credits，而 [rivens](/guides/riven) 和其他稀有物品的費用最高。保持一定的 credit 緩衝 —— 如果你缺錢，請參閱 [credits 指南](/guides/credits)。"
+          "text": "雙方都需要有 Credits 支付自己所收到物品的交易稅；氏族也可能另外加徵稅金。確認前請查看顯示的金額。可參考 [Credits 指南](/guides/credits)預留一些餘額，尤其是交易 [Riven](/guides/riven) 這類高稅金的 Mod 時。"
         },
         {
           "type": "tip",
-          "title": "沒有 Clan？沒問題",
-          "text": "你不需要任何人。從遊戲內的 Market 獲取免費的 **Clan Key**，建立一個單人「Ghost」clan，並在自己的 Dojo 中建造一個 **Trading Post**。或者完全跳過 clan，在 **Maroo's Bazaar** 進行交易，這是 Mars 上的公共樞紐，任何人都可以設立銷售攤位。"
+          "title": "沒有氏族？沒問題",
+          "text": "你不必加入對方的氏族，也能使用其他玩家 Dojo 的 Trading Post，或是在 **Maroo's Bazaar** 交易。在 Bazaar 時，可使用 Gear → Set up shop 開設攤位，或走向現有的攤位。建立自己的 Dojo 需要建造和資源；第一次交易並不需要。"
+        },
+        {
+          "type": "info",
+          "title": "跨平台交易",
+          "text": "跨平台交易需啟用 Cross Platform Play。**Nintendo Switch 與其他平台之間無法交易 Platinum**。安排交易前，請查看[官方 Cross Platform 指南](https://www.warframe.com/en/crossprogression)了解帳號要求。"
         }
       ]
     },
     {
       "id": "how-to-sell",
-      "title": "銷售實際上如何運作：warframe.market + Trade Chat",
+      "title": "實際上怎麼賣：warframe.market + Trade Chat",
       "blocks": [
         {
           "type": "p",
-          "text": "有兩個管道處理幾乎所有的玩家交易。**warframe.market** 是一個免費的社群網站（非 DE 製作），玩家可以在上面發布買賣訂單 —— 它是整個遊戲事實上的價格指南，列在我們的 [社群工具目錄](/tools) 中。遊戲內的 **Trade Chat** 是區域頻道，玩家可以在其中即時發布 `WTS`（想要出售）和 `WTB`（想要購買）的資訊。"
+          "text": "幾乎所有玩家交易都透過兩個管道進行。**warframe.market** 是免費的社群網站（並非 DE 製作），玩家在上面張貼買單和賣單——它是整款遊戲公認的價格參考依據，已收錄於我們的[社群工具目錄](/tools)。遊戲內的 **Trade Chat** 是區域頻道，玩家會即時發布 `WTS`（想賣）和 `WTB`（想買）訊息。"
         },
         {
           "type": "steps",
           "steps": [
             {
               "h": "查詢價格",
-              "p": "在 warframe.market 上搜尋你的物品並按價格排序。忽略單個惡意低價的異常值 —— 那些最便宜的*在線*賣家聚集的價格才是真實的市場價格。在 [篩選器](/screener) 和 [波動排行](/movers) 上交叉比對趨勢。"
+              "p": "在 warframe.market 搜尋你的物品並依價格排序。忽略單一的超低價離群值——最便宜的那一群*在線*賣家才代表真正的市價。再到[篩選器](/screener)和[價格變動榜](/movers)交叉比對趨勢。"
             },
             {
-              "h": "發布或回應訂單",
-              "p": "將你的物品列為出售訂單，或者瀏覽現有的購買訂單並選擇買家。該網站會為你生成一條可直接複製貼上的遊戲內私訊。"
+              "h": "張貼或回應訂單",
+              "p": "將物品掛成賣單，或瀏覽現有買單並挑選買家。網站會產生可直接貼到遊戲中的密語訊息。"
             },
             {
-              "h": "在遊戲內發送私訊",
-              "p": "發送私訊 —— 「online in game」（遊戲內在線）的使用者回應最快，因此請篩選他們。在 Trade Chat 中，發布簡潔的「WTS [Item] 20p」並等待回覆。"
+              "h": "在遊戲內密語",
+              "p": "發送私訊——狀態為 'online in game' 的玩家回覆最快，所以請篩選這類玩家。在 Trade Chat 中，發一則簡短的 'WTS [Item] 20p' 然後等待回覆。"
             },
             {
-              "h": "邀請並見面",
-              "p": "邀請他們到你的 Dojo 或 Maroo's Bazaar（或接受他們的邀請），然後走到 Trading Post 開始交易。"
+              "h": "邀請並會面",
+              "p": "邀請對方到你的 Dojo 或 Maroo's Bazaar（或接受對方的邀請），然後走到 Trading Post 開啟交易。"
             },
             {
               "h": "仔細確認",
-              "p": "雙方將物品和 Plat 放入同一個視窗，然後雙方確認。在接受之前，請再次仔細閱讀確切的物品和 Plat 數量 —— 如果有任何變動，請退出交易。操作正確的話，Plat 會立即到帳。"
+              "p": "雙方將物品和 Platinum 放入同一個視窗，然後**雙方**都要確認。接受前再看一次確切的物品和 Platinum 數量——如果有任何變動，立刻退出。操作正確的話，Platinum 會立即入帳。"
             }
           ]
         },
         {
           "type": "info",
-          "text": "在合適的時間銷售非常重要 —— 買家在你所在地區的晚上高峰期最密集。[最佳交易時間工具](/timing) 顯示了特定物品實際交易活躍的小時。"
+          "text": "在對的時段出售很重要——你所在地區的晚間尖峰時段買家最多。[最佳交易時間工具](/timing)會顯示特定物品實際成交熱絡的時段。"
         }
       ]
     },
     {
       "id": "what-sells",
-      "title": "到底什麼好賣（以及能賣多少錢）",
+      "title": "什麼東西賣得出去（以及能賣多少）",
       "blocks": [
         {
           "type": "p",
-          "text": "並非所有東西都值得佔用一個交易欄位。以下是從新手到老手、其他玩家願意支付真實 Plat 購買的物品層級，大致按銷售的*可靠程度*排序。當你有一整套部件時，可以使用 [套裝 vs 單件計算器](/comparison) 來檢查是拆開賣還是整套賣。"
+          "text": "先從你已經擁有且符合資格的物品開始，花時間刷更多之前先比較需求。Prime 套組指的是一整組**未製作的藍圖和部件**，而不是製作完成的 Warframe 或武器。可用[套組與部件比較計算器](/comparison)比較整套出售和分開出售的差異。"
         },
         {
           "type": "table",
           "table": {
             "columns": [
               "物品",
-              "來源",
-              "大致價值",
+              "取得來源",
+              "大約價值",
               "備註"
             ],
             "rows": [
               [
-                "Prime parts",
+                "Prime 部件",
                 "開啟 Void Relics",
-                "每個約 5 到 100+ Plat",
-                "F2P 的基本收入來源；vaulted parts 的價格最高"
+                "每個約 5 至 100+ Platinum",
+                "查看目前需求；Vaulted 不保證價格更高"
               ],
               [
-                "Prime sets",
-                "收集整套部件",
-                "各部件的總和，通常會加上溢價",
-                "買家為一次性購齊的便利性付費"
+                "Prime 套組",
+                "收集所有必需的未製作藍圖和部件",
+                "比較目前的套組與部件價格",
+                "買家願意為一次購足的便利付費"
               ],
               [
-                "Rare mods",
-                "Nightmare、Corrupted (Vaults)、活動、Baro 的 Primed mods",
-                "約 10 到數百 Plat",
-                "數量少，但每個交易欄位的價值高"
+                "稀有 Mod",
+                "Nightmare、Corrupted（Vaults）、活動、Baro 的 Primed Mod",
+                "約 10 至數百 Platinum",
+                "不佔空間，每個交易欄位價值高"
               ],
               [
-                "Riven mods",
+                "Riven Mod",
                 "Sorties、Duviri 的 Circuit、Riven Slivers",
-                "20 到數千 Plat",
-                "遊戲中價值上限最高，但純屬賭博"
+                "20 至數千 Platinum",
+                "全遊戲價值上限最高，但純屬賭博"
               ],
               [
                 "Arcanes",
-                "Eidolons、Netracells、Profit-Taker、活動",
-                "約 5 到數百 Plat",
-                "需求穩定；meta 選擇的價格會飆升"
+                "請在 [Arcanes 指南](/guides/arcanes)中查看特定的 Arcane",
+                "約 5 至數百 Platinum",
+                "需求穩定；主流熱門款價格會飆升"
               ],
               [
-                "Ayatan sculptures & stars",
-                "Ayatan 獵取、sorties、bounties",
-                "幾個到幾十個 Plat",
-                "買家需要它們來換取 Endo"
+                "Ayatan 雕像與星星",
+                "Ayatan 尋寶、Sorties、賞金任務",
+                "數個到數十個 Platinum",
+                "買家用它們來換取 Endo"
               ],
               [
-                "Converted Liches & weapons",
+                "已轉化的宿敵",
                 "Kuva Liches / Sisters of Parvos",
-                "差異很大",
-                "進階 —— 只有 Converted（而非 Vanquished）可以交易"
+                "差異極大",
+                "進階：安排轉移前，請先確認資格與 Dojo 要求"
               ]
             ],
-            "note": "價格經常波動 —— 在列出之前，請務必在篩選器或即時動態中確認最新價格。"
+            "note": "以上為示意範圍，並非即時報價或保證收入。請針對確切的物品和等級比較目前訂單與近期成交紀錄；掛單不保證一定有買家。"
           }
         },
         {
           "type": "tip",
-          "text": "低需求的 prime parts（「prime junk」）通常賣給 **Baro Ki'Teer 換取 ducats** 的價值，比任何玩家願意支付的 Plat 還要高。使用 [ducat 計算器](/ducats) 篩選出最佳的單個部件 ducat 收益，並在開啟遺物前使用 [relic 價值：開啟或出售](/relics-value) 來了解該 relic 的預期收益。"
+          "text": "Ducats 和 Platinum 用途不同。使用 [Ducats 計算器](/ducats)衡量該賣給玩家，還是在中繼站的兌換機將符合資格的 Prime 物品換成 Ducats 向 Baro 購物。Ducats 並不是 Platinum 收入。可用[遺物價值：開啟還是出售](/relics-value)比較開啟遺物與直接出售的差異。"
         }
       ]
     },
     {
       "id": "first-100",
-      "title": "你的前 100 Plat（適合新手/安全）",
+      "title": "你的第一個 100 Platinum（新手安全版）",
       "blocks": [
         {
           "type": "p",
-          "text": "新帳號、零 Plat、剛到 MR2？這是獲取你第一批可售資產的最安全路徑 —— 無需賭博，毫無風險。"
+          "text": "從多餘的物品和小額交易開始。能否達到 100 Platinum 取決於你的掉落物、可遊玩時間、價格以及能否找到買家；這是一個目標，而非保證的報酬。"
         },
         {
           "type": "steps",
           "ordered": true,
           "steps": [
             {
-              "h": "Farming 並開啟 Void Relics",
-              "p": "運行 Void Fissure 任務以開啟 relics —— 每個都有機會掉落價值 Plat 的 prime part。從 [relics 指南](/guides/relics) 和 [哪些 relics 每場收益最高](/relic-farming) 開始。"
+              "h": "刷取並開啟 Void Relics",
+              "p": "執行 Void Fissure 任務來開啟遺物——每個都可能掉落值 Platinum 的 Prime 部件。先從[遺物指南](/guides/relics)和[哪些遺物每場收益最高](/relic-farming)開始。"
             },
             {
-              "h": "出售你不需要的 prime parts",
-              "p": "在 warframe.market 上查詢每個部件。即使是常見部件也能賣到幾個 Plat；熱門部件可以賣到 20–50p。讓 [開啟或出售](/relics-value) 來幫你做決定。"
+              "h": "賣掉你不需要的 Prime 部件",
+              "p": "在 warframe.market 上查詢每個部件。即使是普通部件也能賣幾個 Platinum；熱門部件可達 20–50p。難以抉擇時，交給[開啟還是出售](/relics-value)來判斷。"
             },
             {
-              "h": "清理重複和稀有的 mods",
-              "p": "你會撿到已經擁有的 mods。稀有、Nightmare 和 Corrupted 的重複品很好賣；普通 mods 最好分解成 Endo。在確認市場價格之前，千萬不要出售 mod。"
+              "h": "出清重複和稀有的 Mod",
+              "p": "你會撿到已經擁有的 Mod。重複的稀有、Nightmare 和 Corrupted Mod 賣得出去；普通 Mod 則最好分解成 Endo。出售任何 Mod 前務必先查詢市價。"
             },
             {
-              "h": "保留 prime junk 給 Baro",
-              "p": "將低 Plat 的 prime parts 留著，用來兌換 [Baro Ki'Teer 的 ducats](/ducats)，而不是佔用你有限的交易欄位。"
+              "h": "把廉價 Prime 部件留給 Baro",
+              "p": "將只值少量 Platinum 的 Prime 部件留下來換取 [Baro Ki'Teer 的 Ducats](/ducats)，不要讓它們佔用你有限的交易次數。"
             },
             {
-              "h": "重新投資於 slots，而不是外觀",
-              "p": "將你的第一筆 Plat 花在 Warframe 和武器的 **slots**，以及偶爾購買 **Orokin Reactor/Catalyst** —— 這是價值最高的 F2P 購買項目。外觀可以等以後再說。"
+              "h": "投資在欄位上，而非外觀",
+              "p": "將最初的 Platinum 花在 Warframe 和武器**欄位**，以及偶爾購買 **Orokin Reactor/Catalyst**——這是免費玩家最划算的消費。外觀裝飾可以之後再說。"
             }
           ]
         },
         {
           "type": "warn",
-          "text": "在出售任何不熟悉的物品之前，請先查詢。新玩家曾以極低的價格送出了價值數百 Plat 的物品 —— 請參閱下方的詐騙章節。"
+          "text": "出售任何不熟悉的東西之前，先查清楚。曾有新手以極低價格交出價值數百 Platinum 的物品——請看下方的詐騙章節。"
         }
       ]
     },
     {
       "id": "relic-engine",
-      "title": "Prime & Relic 引擎 (你的 F2P 薪水)",
+      "title": "Prime 與遺物循環",
       "blocks": [
         {
           "type": "p",
-          "text": "如果你只想掌握一種 Plat 來源，那就選擇 **relic cracking**。Void Relics 會從整個星圖的任務中掉落，在 Void Fissures 開啟它們可以獲得 prime parts —— 這是整個經濟體系中流動性最強的物品。它可以無限重複，不涉及純運氣的賭博，並且會隨著你的裝備提升而增加效率。"
+          "text": "Void Fissure 是可重複取得 Prime 物品的來源，但獎勵是隨機的。有些遺物獎勵是 Forma 藍圖，而非可交易的 Prime 部件。期望值應用來比較多場的平均表現，而不是對下一個遺物的保證。"
         },
         {
           "type": "list",
           "items": [
-            "**Farming，然後使用 Void Traces 精煉** relics，以提高獲得貴重掉落物的機率 —— 詳細攻略請參閱 [relics 指南](/guides/relics)。",
-            "**在小隊中開啟**：在四人 fissure 中，每個人都會開啟一個 relic，你們可以從桌面上的四個獎勵中進行選擇 —— 與隊友運行*同一個* relic，以疊加獲得你想要的特定部件的機率。",
-            "**出售單件或套裝**：組裝好的 prime sets 通常比散裝部件能賣出更高的溢價 —— [套裝 vs 單件計算器](/comparison) 可以幫你計算。",
-            "**追蹤 vaulted primes**：當 DE 將某個 prime 入庫時，其部件將停止掉落，價格也會上漲。在 [vaulted 追蹤器](/vaulted) 上追蹤它們，並捕捉 [價格飆升的 vaulted primes](/vault-spikes)。"
+            "**先刷取，再精煉**：用 Void Traces 精煉遺物以提高珍貴掉落物的機率——完整教學請見[遺物指南](/guides/relics)。",
+            "**組隊開啟**：在四人裂縫任務中，每個人都開一個遺物，大家都能從檯面上的四個獎勵中挑選——和隊友開*相同的*遺物，可疊加取得目標部件的機率。",
+            "**比較整套與分開出售**：讓部件保持未製作狀態，並查看[套組與部件比較計算器](/comparison)；套組不一定能賣出溢價。",
+            "**了解 Vaulted 機制**：遺物從任務掉落表移除後，現有的遺物仍可開啟或交易。可在 [Vaulted 追蹤器](/vaulted)和 [Vault 價格飆升](/vault-spikes)比較現有資料，但不要因為缺少 Vaulted 狀態就認定該物品可取得，或認定價格一定上漲。"
           ]
         },
         {
           "type": "tip",
-          "text": "在新 **Prime Access** 推出和 **Prime Resurgence** 解除入庫前後，價格波動會非常劇烈。[波動排行](/movers) 和 [波動率](/volatility) 頁面會顯示哪些物品正在升溫，以便你在價格飆升時出售，而不是在飆升後。"
+          "text": "新的 **Prime Access** 推出和 **Prime Resurgence** 解除封存前後，價格波動劇烈。[價格變動榜](/movers)和[波動率](/volatility)頁面能讓你看到正在升溫的物品，趁漲勢中出售，而不是錯過之後才賣。"
         }
       ]
     },
     {
       "id": "big-ticket",
-      "title": "Rivens、Arcanes 與高價物品",
+      "title": "Riven、Arcanes 與高價物品",
       "blocks": [
         {
           "type": "p",
-          "text": "一旦你熟悉了流程，高端市場才是真正累積 Plat 的地方。**[Riven mods](/guides/riven)** 是隨機的武器 mods，擁有遊戲中最高的價值上限 —— 熱門武器的神級屬性可以賣到數千 Plat。它們也是最純粹的賭博：重置它們會消耗 [kuva](/guides/kuva)，而且大多數重置結果都是垃圾。在出售或重置之前，務必使用 [riven 價值估算器](/riven-value) 進行估價。"
+          "text": "熟悉之後，高價市場才是真正累積 Platinum 的地方。**[Riven Mod](/guides/riven)** 是數值隨機的武器 Mod，價值上限為全遊戲最高——熱門武器的極品 Riven 可賣到數千 Platinum。它們也是最純粹的賭博：洗詞條會消耗 [Kuva](/guides/kuva)，而且大多數結果都是垃圾。出售或重洗前，務必用 [Riven 估價工具](/riven-value)估價。"
         },
         {
           "type": "p",
-          "text": "**Arcanes**（來自 Eidolon 獵取、Netracells、Profit-Taker 和活動）有穩定的需求，且 meta 選擇的價值會飆升。**Ayatan sculptures 和 Amber/Cyan stars** 可以交易給正在尋找 [Endo](/endo) 的玩家。一旦你深入遊戲，**converted Kuva Liches 和 Sisters of Parvos** —— 以及它們的招牌武器 —— 將成為一個利潤豐厚但有些繁瑣的市場。"
+          "text": "關於 **Arcanes**，請在 [Arcanes 指南](/guides/arcanes)中查看特定物品的來源和交易資格。Ayatan 雕像和星星對想取得 [Endo](/endo) 的玩家很有用。已轉化宿敵的交易是另一套進階系統；不要把製作好的 Kuva 或 Tenet 武器當成一般可交易武器掛單。"
         },
         {
           "type": "warn",
-          "text": "Rivens 就像賭場。永遠不要把你的全部身家都投入到重置同一個 riven 中以期望中大獎 —— 設定一個 kuva 預算，出售還不錯的屬性而不是追求完美，並將任何大獎視為額外獎勵。[riven 指南](/guides/riven) 涵蓋了如何正確評估屬性。"
+          "text": "Riven 就像賭場。千萬別把全部身家拿去洗一張 Riven 期待中大獎——設定 Kuva 預算，出售還不錯的結果而不是追求完美，並把任何大豐收當成額外獎勵。[Riven 指南](/guides/riven)詳細說明如何評定詞條好壞。"
         }
       ]
     },
@@ -287,122 +292,122 @@
       "blocks": [
         {
           "type": "p",
-          "text": "永遠賣不出去的 Plat 與今天就能賣出的 Plat 之間的差距就在於定價。比目前最低的**在線**賣家稍微低一點點，你的物品就能快速售出；如果匹配最高價格，它就會滯銷。快速周轉勝過從每一次交易中榨取最後一分 Plat。"
+          "text": "針對確切的物品和等級比較線上訂單，再查看可取得的近期成交統計。較低的開價可能吸引買家，但任何價格都不保證能快速售出。自行判斷是否值得花時間等待更好的出價。"
         },
         {
           "type": "list",
           "items": [
-            "**獲取即時資訊，拒絕過時數據。** 價格每天都在變動 —— 在列出之前，請務必查看 [篩選器](/screener)、[波動排行](/movers) 和 [即時訂單動態](/live)。",
-            "**順應需求銷售。** Vaulted-prime 價格飆升、新的 meta frames 以及全新的 Prime Access 都會推高價格 —— [vault-spikes](/vault-spikes) 和 [波動率](/volatility) 頁面會標記這些機會。",
-            "**把握發布時機。** 在你所在地區的晚上高峰期發布；[最佳交易時間工具](/timing) 顯示了物品的活躍交易時間。",
-            "**賺取差價。** 低價買入，按市場價賣出 —— [差價尋找器](/flip) 可以找出最大的買賣價差。"
+            "**看即時資料，別看舊資料。**價格每天都在變——掛單前先查看[篩選器](/screener)、[價格變動榜](/movers)和[即時訂單動態](/live)。",
+            "**趁需求高時出售。**Vaulted Prime 價格飆升、新的主流 Warframe 和剛推出的 Prime Access 都會推高價格——[Vault 價格飆升](/vault-spikes)和[波動率](/volatility)頁面會標示出來。",
+            "**掌握掛單時機。**在你所在地區的晚間尖峰時段發布；[時段工具](/timing)會顯示物品的活躍時段。",
+            "**賺取價差。**低價買進、按市價賣出——[轉賣搜尋器](/flip)會找出買賣價差最大的物品。"
           ]
         },
         {
           "type": "tip",
-          "text": "使用 [投資組合與觀察清單](/portfolio) 追蹤你持有的物品並設定價格警報，這樣你就可以在接近高點時售出，而不是憑空猜測。"
+          "text": "用[投資組合與關注清單](/portfolio)追蹤持有物品並設定價格提醒，讓你能在接近高點時賣出，而不是靠猜。"
         }
       ]
     },
     {
       "id": "scams",
-      "title": "防止被騙",
+      "title": "別被詐騙",
       "blocks": [
         {
           "type": "p",
-          "text": "Warframe 的交易機制*本質上*是安全的 —— 交易視窗會確切顯示雙方提供的物品，且雙方都必須確認 —— 但新玩家仍然會因為社交套路（而非漏洞）而失去貴重物品。經典的騙局：有人對你不知道價值的物品開出極低的價格。"
+          "text": "Warframe 的交易*在設計上*是安全的——交易視窗會清楚顯示雙方提供的內容，且雙方都必須確認——但新手仍可能因為話術（而非程式漏洞）失去珍貴物品。經典手法是：有人對你不知道價值的物品開出超低價。"
         },
         {
           "type": "list",
           "items": [
-            "**務必先查詢每個物品的價格。** 最近有一位新玩家因為不知道其價值，僅以 20p 的價格送出了一個 **Legendary Core**（輕鬆價值 100p+，通常高達數百）。如有疑問，在接受任何交易前先在 warframe.market 上進行確認。",
-            "**絕對不要進行「信任交易」。** 任何要求你先交出物品並「信任」他們隨後付款的人都在詐騙你。所有物品和 Plat 都必須同時放入**同一個**交易視窗中。",
-            "**仔細閱讀最後的確認畫面。** 騙子會在最後一秒更換報價 —— 減少 Plat，或者更換不同的物品。在進行第二次確認之前，請再次仔細閱讀確切的物品和數量。",
-            "**忽略「中間人」和平台外交易。** 真實貨幣交易、帳號交易和第三方「中間人」都是違反規則的，也是常見的詐騙手段。"
+            "**先查清楚每件物品的價格。**接受交易前，針對確切的物品和等級比較多筆目前的報價。不熟悉的物品應該先查價，而不是立刻賣掉。",
+            "**絕對不要做「信任交易」。**任何要求你先交出物品、並「相信」對方之後會付款的人，都是在詐騙你。所有物品和 Platinum 都要在**同一個**交易視窗中同時交換。",
+            "**看清楚最後的確認畫面。**詐騙者會在最後一刻調包報價——Platinum 變少，或換成別的物品。第二次確認前，再看一次確切的物品和數量。",
+            "**不要理會「中間人」和平台外交易。**現金買賣、帳號交易和第三方「中間人」都違反規定，也是常見的詐騙管道。"
           ]
         },
         {
           "type": "warn",
-          "text": "DE 客服有時可以撤銷意外的**購買**，但他們通常**不會**撤銷糟糕的玩家間交易。交易視窗是你唯一的保護 —— 請謹慎使用。"
+          "text": "DE 客服有時可以撤銷誤**購**，但通常**不會**撤銷玩家之間吃虧的交易。交易視窗是你唯一的保障——請謹慎使用。"
         }
       ]
     },
     {
       "id": "realistic-expectations",
-      "title": "實際的 Plat/小時 收益以及該花在什麼地方",
+      "title": "實際的每小時 Platinum 收益與花費建議",
       "blocks": [
         {
           "type": "p",
-          "text": "建立合理的預期。Plat 的收入是爆發性的 —— 你在幾次遊戲中 farming 物品，然後在短時間內集中售出。實際的大致範圍如下："
+          "text": "以實際成交金額對比花在刷取、掛單和交易上的全部時間。光看開價無法得出每小時收益。"
         },
         {
           "type": "table",
           "table": {
             "columns": [
               "方法",
-              "精力 / 技巧",
-              "大致回報"
+              "投入心力 / 技巧",
+              "收益受限因素"
             ],
             "rows": [
               [
-                "Relic cracking → 出售部件",
-                "低，對新手友好",
-                "穩定，每次專注的遊戲可獲得幾十 Plat"
+                "開遺物 → 出售部件",
+                "低，適合新手",
+                "獎勵隨機，且找買家需要時間"
               ],
               [
-                "Prime set 差價交易",
-                "中等 —— 了解價格，低價買入",
-                "較高，隨市場知識的累積而增長"
+                "Prime 套組轉賣",
+                "中等——需懂行情、低價買進",
+                "資金卡在未售出的套組；價差可能縮小"
               ],
               [
-                "Riven 重置與銷售",
-                "高風險，高技巧",
-                "波動大 —— 有時大賺，多數時候落空"
+                "洗 Riven 並出售",
+                "高風險、高技巧",
+                "花在洗詞條上的 Kuva，結果可能找不到買家"
               ],
               [
-                "Arcane / Lich 銷售",
-                "中到高，需要遊戲進度",
-                "一旦你可以 farming 來源，收益就會很穩定"
+                "出售 Arcanes / Lich",
+                "中高，需要遊戲進度",
+                "遊戲進度、資格，以及確切物品的需求"
               ]
             ],
-            "note": "數字僅供參考且經常變動 —— 將 Plat 視為遊戲的副產品，而不是工資。"
+            "note": "用你自己的實際成交紀錄比較各種方法；沒有任何一種有固定的每小時收益。"
           }
         },
         {
           "type": "p",
-          "text": "值得把錢花在什麼地方？Wiki 和老玩家都一致同意：首先是 **inventory slots** 和 **Orokin Reactors/Catalysts** —— slots 基本上只能用 Plat 購買，且兩者都是永久性的 —— 然後如果你喜歡的話，可以購買外觀。其他所有東西都可以透過 farming 獲得。在 [投資組合](/portfolio) 中管理你的資產和警報。"
+          "text": "當欄位不足阻礙遊戲進度時，可考慮購買物品欄位，再將其他消費與遊戲內可取得的獎勵做比較。保留一些儲備，不要每次賣出就馬上花掉。可在[投資組合](/portfolio)中管理你的持有物品。"
         }
       ]
     }
   ],
   "faqs": [
     {
-      "q": "如何在不花錢的情況下在 Warframe 中賺取 Platinum？",
-      "a": "Farming 可交易的物品 —— 主要是來自 Void Relics 的 prime parts，加上稀有 mods、rivens 和 arcanes —— 並在 warframe.market 或 Trade Chat 中將它們賣給其他玩家以換取 Plat。這完全是免費遊玩的；整個經濟都建立在 farming 的物品上，玩家通常可以在不花一分錢的情況下獲得數千 Plat。從 [relic cracking 循環](/relic-farming) 開始。"
+      "q": "在 Warframe 中如何不花錢賺取 Platinum？",
+      "a": "將符合資格的多餘物品賣給其他玩家。比較目前價格、確認交易條件，然後透過遊戲內交易介面進行交換。[遺物 farm 指南](/relic-farming)可幫你決定從哪裡開始；收益取決於獎勵和買家。"
     },
     {
-      "q": "在 Warframe 中交易需要什麼 Mastery Rank？",
-      "a": "交易在 **Mastery Rank 2** 解鎖，這只需要完成幾個 MR 測試。之後，你的每日交易限制等於你的 Mastery Rank —— MR2 允許每天交易 2 次，MR10 允許 10 次，依此類推。單次交易可以打包多個物品（每方最多五個），因此在你的 MR 較低時，請好好利用每個交易次數。"
+      "q": "在 Warframe 中交易需要多少 Mastery Rank？",
+      "a": "需要 **Mastery Rank 2 以上**。PC 與 Cross Platform Save 帳號還需要 TennoGuard 2FA。單次交易**每一方有六個欄位**，Platinum 出價會佔用一個欄位。請在遊戲內查看每日剩餘次數。"
     },
     {
-      "q": "免費的初始 Platinum 可以交易嗎？",
-      "a": "不行。約 50 的初始 Platinum，以及透過**抽獎或促銷活動**獲得的任何 Platinum，都是**「個人 Platinum」** —— 鎖定且不可交易（它會顯示一個小鎖圖示）。你**購買**（即使是打折購買）或透過與其他玩家**交易賺取**的 Platinum 才能繼續交易。因此，你的第一筆可交易 Plat 來自銷售物品。"
+      "q": "新手贈送的免費 Platinum 可以交易嗎？",
+      "a": "不行。新手贈送和活動贈送的 Platinum 無法交易。透過玩家交易賺到的合格 Platinum 可以再次交易；這與直接發放到帳號的活動贈幣不同。"
     },
     {
-      "q": "什麼東西能賣最多 Platinum？",
-      "a": "[Riven mods](/riven-value) 的價值上限最高 —— 神級屬性可以賣到數千 Plat —— 其次是稀有 arcanes、vaulted prime sets 和稀有 mods。不過，若要獲得穩定的收入，普通的 [來自 relics 的 prime parts](/relics-value) 是最穩定的來源。低價值的 prime parts 通常賣給 Baro 換取 [ducats](/ducats) 更划算。"
+      "q": "什麼東西能賣到最多 Platinum？",
+      "a": "[Riven Mod](/riven-value) 的價值上限最高——極品詞條可值數千 Platinum——其次是稀有 Arcanes、Vaulted Prime 套組和稀有 Mod。不過若要穩定收入，普通的[遺物 Prime 部件](/relics-value)是最穩的來源。低價值的 Prime 部件通常拿去跟 Baro 換 [Ducats](/ducats) 更划算。"
     },
     {
-      "q": "在 Warframe 中交易需要 Clan 嗎？",
-      "a": "不需要。你完全可以在沒有 clan 的情況下，在 Mars 上的公共轉繼站 **Maroo's Bazaar** 進行交易，或者創建你自己的免費單人 clan 並在你的 Dojo 中建造一個 Trading Post。兩種方式都可行 —— Maroo's Bazaar 還允許你設立銷售攤位供買家瀏覽。"
+      "q": "在 Warframe 中交易需要加入氏族嗎？",
+      "a": "不需要。可使用其他玩家 Dojo 的 Trading Post 或 **Maroo's Bazaar**。開始交易不必建造自己的 Dojo。"
     },
     {
-      "q": "如何在交易時避免被騙？",
-      "a": "在出售前，務必先在 warframe.market 上查詢物品的價格，絕對不要同意先交出物品的「信任交易」，並仔細閱讀交易確認畫面以防最後一秒的更換。交易視窗需要雙方確認，因此未經你的同意，任何東西都不會離開你的倉庫 —— 且 DE 通常不會撤銷糟糕的玩家交易。"
+      "q": "交易時如何避免被詐騙？",
+      "a": "出售前務必在 warframe.market 查詢物品價格，絕不同意要你先交出物品的「信任交易」，並再次檢查交易確認畫面，防止最後一刻調包。交易視窗需要雙方確認，因此沒有你的同意，任何物品都不會離開你的物品欄——而且 DE 通常不會撤銷吃虧的玩家交易。"
     },
     {
-      "q": "在 Warframe 中每小時可以賺取多少 Platinum？",
-      "a": "這有很大差異，而且是爆發性的，而不是穩定的工資。一個開啟 relics 的新玩家在專注的遊戲中可能會賺取幾十 Plat；而倒賣 sets、rivens 或 arcanes 的經驗豐富的玩家賺得要多得多。將 Plat 視為玩你喜歡的遊戲的副產品，而不是一項工作。"
+      "q": "在 Warframe 中每小時能賺多少 Platinum？",
+      "a": "沒有固定的每小時 Platinum 收益。獎勵、價格、等待買家的時間和交易上限都會影響結果。評斷某種 farm 方法前，請記錄實際成交金額和總花費時間（包括掛單和交易）。"
     }
   ],
   "videos": [
@@ -429,6 +434,22 @@
   ],
   "sources": [
     {
+      "label": "Warframe Support — Trading FAQ & Safe Trading Tips",
+      "href": "https://support.warframe.com/hc/en-us/articles/37999066923533-Trading-FAQ-Safe-Trading-Tips"
+    },
+    {
+      "label": "Warframe — TennoGuard 2FA FAQ",
+      "href": "https://www.warframe.com/en/2fa-faq"
+    },
+    {
+      "label": "Warframe — Cross Platform Guide",
+      "href": "https://www.warframe.com/en/crossprogression"
+    },
+    {
+      "label": "Warframe — Relic Hunting 101",
+      "href": "https://www.warframe.com/en/news/reliktjagd-fur-anfanger"
+    },
+    {
       "label": "r/Warframe — Finally reached 10k plat as a F2P player",
       "href": "https://reddit.com/r/Warframe/comments/1tqyo3m/finally_reached_10k_plat_as_a_f2p_player/"
     },
@@ -443,45 +464,49 @@
     {
       "label": "Warframe Wiki — Trading",
       "href": "https://wiki.warframe.com/w/Trading"
+    },
+    {
+      "label": "Warframe community forums — Warframe, Trading, and You! (six trade slots)",
+      "href": "https://forums.warframe.com/topic/1216131-warframe-trading-and-you/"
     }
   ],
   "related": [
     {
-      "label": "Relics & Void Traces",
+      "label": "遺物與 Void Traces",
       "to": "/guides/relics",
       "icon": "diamond-stone",
-      "note": "開啟 relics 以獲得你要出售的 prime parts"
+      "note": "開遺物取得可出售的 Prime 部件"
     },
     {
-      "label": "Riven Mods",
+      "label": "Riven Mod",
       "to": "/guides/riven",
       "icon": "dice-multiple",
-      "note": "遊戲中價值上限最高的 Plat 物品"
+      "note": "遊戲中 Platinum 價值上限最高的物品"
     },
     {
-      "label": "Credits Farming",
+      "label": "Credits Farm",
       "to": "/guides/credits",
       "icon": "cash-multiple",
-      "note": "你需要 credits 來支付交易稅"
+      "note": "支付交易稅需要 Credits"
     },
     {
-      "label": "Relic 價值：開啟或出售",
+      "label": "遺物價值：開啟還是出售",
       "to": "/relics-value",
       "icon": "calculator-variant",
-      "note": "在開啟 relic 之前預期的 Plat 收益"
+      "note": "開啟前先看每個遺物的預期 Platinum"
     },
     {
-      "label": "套裝 vs 單件計算器",
+      "label": "套組與部件比較計算器",
       "to": "/comparison",
       "icon": "scale-balance",
-      "note": "出售組裝好的套裝還是散裝部件？"
+      "note": "比較整套未製作套組與部件分開出售"
     },
     {
       "label": "社群常見問題",
       "to": "/faq",
       "icon": "help-circle",
-      "note": "快速解答常見的 Tenno 問題"
+      "note": "快速解答 Tenno 的常見疑問"
     }
   ],
-  "updated": "2026-07-18"
+  "updated": "2026-12-02"
 }

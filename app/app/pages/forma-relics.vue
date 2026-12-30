@@ -2,28 +2,24 @@
      shared /relics_ev payload via useFormaRelics; default shows only currently-
      dropping (non-vaulted) relics. Each relic → exact farm nodes via the shared
      DropLocationsDialog. Cross-links the Forma guide + the star-chart Forma
-     preset. English-hardcoded chrome (like /guides/farming); item/relic display
-     names localize via useLocalizedName. -->
+     preset. -->
 <template>
   <div class="an">
     <div class="an-console">
       <!-- Keep the explanation and contextual links visible before the board hydrates. -->
       <header class="an-hero">
         <div class="an-hero__text">
-          <div class="an-eyebrow">Void Ledger · Forma Farming</div>
-          <h1 class="an-title">Which Relics Drop <span class="accent-a">Forma</span></h1>
-          <p class="an-lede">
-            Forma Blueprints appear as <b>Common</b> (1×) or <b>Uncommon</b> (2×) rewards in the relics below.
-            <b>Intact</b> favors Common rewards; refinement improves Uncommon odds.
-            A squad offers more possible choices, but each eligible player selects one reward.
-            Showing what currently drops; flip the toggle for vaulted relics too.
-          </p>
+          <div class="an-eyebrow">{{ t('formaRelics.eyebrow') }}</div>
+          <i18n-t keypath="formaRelics.title" tag="h1" class="an-title" scope="global">
+            <template #forma><span class="accent-a">Forma</span></template>
+          </i18n-t>
+          <p class="an-lede">{{ t('formaRelics.lede') }}</p>
           <div class="fr-hero-cta">
             <NuxtLink :to="localePath('/guides/forma')" class="fr-cta">
-              <v-icon size="16">mdi-book-open-page-variant-outline</v-icon> Full Forma farming guide
+              <v-icon size="16">mdi-book-open-page-variant-outline</v-icon> {{ t('formaRelics.cta.guide') }}
             </NuxtLink>
             <NuxtLink :to="localePath('/star-chart-3d?forma=1')" class="fr-cta fr-cta--map">
-              <v-icon size="16">mdi-map-marker-radius</v-icon> See Forma nodes on the star map
+              <v-icon size="16">mdi-map-marker-radius</v-icon> {{ t('formaRelics.cta.map') }}
             </NuxtLink>
           </div>
         </div>
@@ -32,9 +28,9 @@
       <client-only>
         <template #fallback>
           <SeoFallbackTable
-            caption="Which Relics Drop Forma Blueprints"
-            name-label="Relic"
-            :columns="['Forma reward', 'Intact odds', 'Status']"
+            :caption="t('formaRelics.caption')"
+            :name-label="t('formaRelics.table.relic')"
+            :columns="[t('formaRelics.table.reward'), t('formaRelics.table.odds'), t('formaRelics.table.status')]"
             :rows="fallbackRows"
           />
         </template>
@@ -43,19 +39,19 @@
         <div class="an-stats">
           <div class="an-stat">
             <div class="an-stat__num is-good">{{ stats.dropping }}</div>
-            <div class="an-stat__lbl">relics dropping Forma now</div>
+            <div class="an-stat__lbl">{{ t('formaRelics.stats.dropping') }}</div>
           </div>
           <div class="an-stat">
             <div class="an-stat__num is-gold">{{ stats.doubleDropping }}</div>
-            <div class="an-stat__lbl">of those pay 2× Forma</div>
+            <div class="an-stat__lbl">{{ t('formaRelics.stats.double') }}</div>
           </div>
           <div class="an-stat">
             <div class="an-stat__num is-alt">{{ stats.vaulted }}</div>
-            <div class="an-stat__lbl">Forma relics vaulted</div>
+            <div class="an-stat__lbl">{{ t('formaRelics.stats.vaulted') }}</div>
           </div>
           <div class="an-stat">
             <div class="an-stat__num">{{ stats.total }}</div>
-            <div class="an-stat__lbl">Forma relics total</div>
+            <div class="an-stat__lbl">{{ t('formaRelics.stats.total') }}</div>
           </div>
         </div>
 
@@ -68,7 +64,7 @@
               hide-details
               clearable
               prepend-inner-icon="mdi-magnify"
-              label="Search a relic (e.g. Lith C7)"
+              :label="t('relicFarming.filters.search')"
               placeholder="Lith C7"
               persistent-placeholder
               class="an-search"
@@ -80,7 +76,7 @@
               item-value="value"
               density="compact"
               hide-details
-              label="Sort by"
+              :label="t('relicFarming.filters.sortBy')"
               class="an-field"
               style="flex: 0 1 220px"
               @update:model-value="onSort"
@@ -89,7 +85,7 @@
 
           <v-chip-group v-model="tier" mandatory column class="an-cats" @update:model-value="onTier" selected-class="an-chip--on">
             <v-chip v-for="tv in tierOptions" :key="tv" :value="tv" role="button" :aria-pressed="tier === tv" size="small">
-              {{ tv === 'All' ? 'All tiers' : tv }}
+              {{ tv === 'All' ? t('relicFarming.filters.allTiers') : tv }}
             </v-chip>
           </v-chip-group>
 
@@ -100,7 +96,7 @@
               density="compact"
               inset
               color="#4fb3bf"
-              label="Currently dropping only"
+              :label="t('relicFarming.toggles.dropping')"
               class="an-toggle"
               @update:model-value="onToggle('dropping_only', $event)"
             ></v-switch>
@@ -110,33 +106,33 @@
               density="compact"
               inset
               color="#d4af5a"
-              label="Only 2× Forma (Uncommon)"
+              :label="t('formaRelics.onlyDouble')"
               class="an-toggle"
               @update:model-value="onToggle('double_forma_only', $event)"
             ></v-switch>
           </div>
 
           <div class="an-count">
-            {{ filtered.length }} relic{{ filtered.length === 1 ? '' : 's' }}
-            <span v-if="hiddenVaulted" class="an-hidden">· {{ hiddenVaulted }} vaulted hidden</span>
+            {{ t('formaRelics.count', { n: filtered.length }, filtered.length) }}
+            <span v-if="hiddenVaulted" class="an-hidden">{{ t('relicFarming.hidden.vaulted', { n: hiddenVaulted }) }}</span>
           </div>
         </section>
 
         <v-alert v-if="loadError" type="error" density="compact" class="ma-4">
-          Couldn't load relic data. Try again in a moment.
+          {{ t('formaRelics.error') }}
         </v-alert>
-        <div v-else-if="!filtered.length" class="an-empty">No Forma relics match those filters.</div>
+        <div v-else-if="!filtered.length" class="an-empty">{{ t('formaRelics.empty') }}</div>
 
         <!-- Desktop table -->
         <div v-else-if="!isMobile" class="an-tablewrap">
           <table class="an-table">
             <thead>
               <tr>
-                <th class="col-name">Relic</th>
-                <th>Forma reward</th>
-                <th>Intact odds</th>
-                <th>Status</th>
-                <th class="col-drops">Where it drops</th>
+                <th class="col-name">{{ t('formaRelics.table.relic') }}</th>
+                <th>{{ t('formaRelics.table.reward') }}</th>
+                <th>{{ t('formaRelics.table.odds') }}</th>
+                <th>{{ t('formaRelics.table.status') }}</th>
+                <th class="col-drops">{{ t('formaRelics.table.where') }}</th>
               </tr>
             </thead>
             <tbody>
@@ -146,7 +142,7 @@
                     <img class="an-thumb" :src="relicThumb(f.row)" alt="" loading="lazy" @error="onImgError" />
                     <span>
                       {{ localName('items', f.row.url_name, f.row.relicName) }}
-                      <small class="an-sub">{{ f.row.tier }} · {{ f.row.rewards.length }} drops</small>
+                      <small class="an-sub">{{ f.row.tier }} · {{ t('relicFarming.row.drops', { n: f.row.rewards.length }) }}</small>
                     </span>
                   </nuxt-link>
                 </td>
@@ -154,7 +150,7 @@
                   <span class="fr-forma" :class="f.count === 2 ? 'fr-forma--2' : 'fr-forma--1'">
                     <v-icon size="15">mdi-vector-triangle</v-icon>
                     {{ f.count }}× Forma
-                    <small>{{ f.rarity }}</small>
+                    <small>{{ tagName(f.rarity.toLowerCase()) }}</small>
                   </span>
                 </td>
                 <td class="an-num">{{ fmtPct(f.intactChance) }}%</td>
@@ -162,9 +158,9 @@
                   <span class="fr-status" :class="'fr-status--' + f.status">{{ statusLabel(f.status) }}</span>
                 </td>
                 <td class="col-drops">
-                  <button class="an-drops" title="Where does this relic drop?" @click="openDrops(f.row)">
+                  <button class="an-drops" :title="t('relicFarming.row.farmTip')" @click="openDrops(f.row)">
                     <v-icon size="18">mdi-map-marker-radius-outline</v-icon>
-                    <span>Drop nodes</span>
+                    <span>{{ t('formaRelics.table.nodes') }}</span>
                   </button>
                 </td>
               </tr>
@@ -180,18 +176,18 @@
                 <img class="an-thumb" :src="relicThumb(f.row)" alt="" loading="lazy" @error="onImgError" />
                 <div class="an-card__title">
                   <div class="an-card__name">{{ localName('items', f.row.url_name, f.row.relicName) }}</div>
-                  <small class="an-sub">{{ f.row.tier }} · {{ f.row.rewards.length }} drops</small>
+                  <small class="an-sub">{{ f.row.tier }} · {{ t('relicFarming.row.drops', { n: f.row.rewards.length }) }}</small>
                 </div>
               </nuxt-link>
               <span class="fr-status" :class="'fr-status--' + f.status">{{ statusLabel(f.status) }}</span>
             </div>
             <div class="an-card__row">
               <span class="fr-forma" :class="f.count === 2 ? 'fr-forma--2' : 'fr-forma--1'">
-                <v-icon size="15">mdi-vector-triangle</v-icon> {{ f.count }}× Forma <small>{{ f.rarity }}</small>
+                <v-icon size="15">mdi-vector-triangle</v-icon> {{ f.count }}× Forma <small>{{ tagName(f.rarity.toLowerCase()) }}</small>
               </span>
-              <span class="fr-odds">{{ fmtPct(f.intactChance) }}% Intact</span>
+              <span class="fr-odds">{{ t('formaRelics.table.odds') }}: {{ fmtPct(f.intactChance) }}%</span>
               <button class="an-drops" @click="openDrops(f.row)">
-                <v-icon size="18">mdi-map-marker-radius-outline</v-icon><span>Drops</span>
+                <v-icon size="18">mdi-map-marker-radius-outline</v-icon><span>{{ t('relicsValue.dialog.dropsTitle') }}</span>
               </button>
             </div>
           </div>
@@ -204,22 +200,21 @@
 
       <!-- How to run them -->
       <section class="fr-note">
-        <div class="an-eyebrow">How to actually farm these</div>
+        <div class="an-eyebrow">{{ t('formaRelics.how.title') }}</div>
         <ul class="fr-note__list">
-          <li><b>Check the reward slot.</b> Intact gives a Common slot a 25.33% chance. Refining to Radiant lowers that to 16.67%, but raises an Uncommon slot from 11% to 20% at a cost of 100 Void Traces.</li>
-          <li><b>A squad gives more choices.</b> Each eligible player selects one revealed reward. A two-blueprint Forma reward gives two blueprints; it does not give you every teammate's reward.</li>
-          <li><b>Choose a fissure you can finish reliably.</b> Endless missions let you equip another relic each reward interval; short Capture or Exterminate missions can also suit your session.</li>
+          <li v-for="tip in ['slot', 'squad', 'fissure']" :key="tip">
+            <b>{{ t(`formaRelics.how.${tip}.title`) }}</b> {{ t(`formaRelics.how.${tip}.text`) }}
+          </li>
         </ul>
         <NuxtLink :to="localePath('/guides/forma')" class="fr-cta">
-          <v-icon size="16">mdi-book-open-page-variant-outline</v-icon> Read the full Forma guide
+          <v-icon size="16">mdi-book-open-page-variant-outline</v-icon> {{ t('formaRelics.cta.read') }}
         </NuxtLink>
       </section>
     </div>
 
     <client-only>
       <v-alert class="an-disclaimer" color="blue-darken-4" type="info" density="compact">
-        “Currently dropping” is sourced from the live WFCD drop tables (the same data the drop-locations dialog shows),
-        not the unreliable market vaulted flag. Relic contents rotate as items are vaulted and unvaulted.
+        {{ t('formaRelics.disclaimer') }}
       </v-alert>
 
       <DropLocationsDialog v-model="dropsDialog" :item-name="dropsRelic" :thumb="dropsThumb" />
@@ -234,6 +229,8 @@ import { useFormaRelics, type FormaRelic, type FormaStatus } from '~/composables
 import type { RelicRow } from '~/composables/useRelicValue'
 
 const { trackAction, trackDialog, trackFilter, trackSearch, trackSort } = useAnalytics()
+const { t } = useI18n()
+const { tagName } = useItemTag()
 const { localName } = useLocalizedName()
 const { itemThumb } = useItemThumb()
 const localePath = useLocalePath()
@@ -258,12 +255,9 @@ const dropsThumb = ref('')
 const placeholderImg =
   "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44'%3E%3Crect width='44' height='44' rx='8' fill='%232a2a3d'/%3E%3Cpath d='M22 11 L31 22 L22 33 L13 22 Z' fill='none' stroke='%234fb3bf' stroke-width='2' opacity='0.75'/%3E%3C/svg%3E"
 
-const sortOptions = [
-  { text: 'Forma per crack', value: 'forma' },
-  { text: 'Best odds', value: 'odds' },
-  { text: 'Tier', value: 'tier' },
-  { text: 'Name', value: 'name' },
-]
+const sortOptions = computed(() =>
+  ['forma', 'odds', 'tier', 'name'].map((value) => ({ text: t(`formaRelics.sort.${value}`), value })),
+)
 
 const TIER_ORDER = ['Lith', 'Meso', 'Neo', 'Axi', 'Requiem']
 const tierOptions = computed<string[]>(() => {
@@ -273,7 +267,7 @@ const tierOptions = computed<string[]>(() => {
 })
 
 function statusLabel(s: FormaStatus): string {
-  return s === 'dropping' ? 'Dropping' : s === 'resurgence' ? 'Resurgence' : 'Vaulted'
+  return t(`formaRelics.status.${s}`)
 }
 
 const matched = computed<FormaRelic[]>(() => {
@@ -316,7 +310,7 @@ const fallbackRows = computed(() =>
   filtered.value.slice(0, 40).map((f) => ({
     key: f.row.url_name,
     href: localePath('/relic/' + f.row.url_name),
-    name: f.row.relicName,
+    name: localName('items', f.row.url_name, f.row.relicName),
     cells: [`${f.count}× Forma`, `${fmtPct(f.intactChance)}%`, statusLabel(f.status)],
   })),
 )

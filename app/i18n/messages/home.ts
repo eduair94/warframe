@@ -107,11 +107,11 @@ export default {
   },
   es: {
     home: {
-      h1: "Analíticas de Warframe Market — precios prime en vivo, valores de ducados, reliquias y riven",
+      h1: "Precios de Warframe Market — precios prime en vivo, valores de ducados, reliquias y Riven",
       landing: {
         eyebrow: "Mercado de Warframe",
         title: "¿Cuánto vale tu botín?",
-        intro: "Compará precios de Warframe en platino y recibí alertas para saber cuándo comprar o vender.",
+        intro: "Compara precios de Warframe en platino y recibe alertas para saber cuándo comprar o vender.",
         placeholder: "Buscar un objeto",
         popular: "Populares",
         board: "Precios del mercado",
@@ -206,11 +206,11 @@ export default {
   },
   pt: {
     home: {
-      h1: "Análises do Warframe Market — preços prime ao vivo, valores de ducados, relíquias e riven",
+      h1: "Preços do Warframe Market — preços prime ao vivo, valores de ducados, relíquias e riven",
       landing: {
         eyebrow: "Mercado de Warframe",
         title: "Quanto vale o seu saque?",
-        intro: "Compare preços de itens em platina, decida o que vender e receba alertas de preços.",
+        intro: "Compare preços de Warframe em platina e receba alertas para saber quando comprar ou vender.",
         placeholder: "Procure um item",
         popular: "Itens populares",
         board: "Preços de mercado",
@@ -239,7 +239,7 @@ export default {
           Arcane: "Arcano",
           Weapon: "Arma",
           Sentinel: "Sentinela",
-          Imprint: "Impressão",
+          Imprint: "Código Genético",
           Mod: "Mod",
           Relic: "Relíquia",
         },
@@ -305,12 +305,12 @@ export default {
   },
   de: {
     home: {
-      h1: "Warframe Market Analysen — Live-Prime-Preise, Werte für Dukaten, Relikte & Riven",
+      h1: "Warframe-Market-Preise — Live-Prime-Preise, Werte für Dukaten, Relikte & Riven",
       landing: {
         eyebrow: "Warframe-Markt",
         title: "Was ist deine Beute wert?",
-        intro: "Vergleichen Sie die Artikelpreise in Platin, entscheiden Sie, was Sie verkaufen möchten, und erhalten Sie Preisbenachrichtigungen.",
-        placeholder: "Suchen Sie nach einem Artikel",
+        intro: "Vergleiche Warframe-Preise in Platin und erhalte Alarme, um zu wissen, wann du kaufen oder verkaufen solltest.",
+        placeholder: "Nach einem Item suchen",
         popular: "Beliebte Artikel",
         board: "Marktpreise",
         filters: "Filter",
@@ -404,11 +404,11 @@ export default {
   },
   fr: {
     home: {
-      h1: "Analyses de Warframe Market — prix prime en direct, valeurs des ducats, reliques et riven",
+      h1: "Prix Warframe Market — prix Prime en direct, valeurs en ducats, reliques et Riven",
       landing: {
         eyebrow: "Marché de Warframe",
         title: "Que vaut votre butin ?",
-        intro: "Comparez les prix des articles en platine, décidez quoi vendre et recevez des alertes de prix.",
+        intro: "Comparez les prix Warframe en platine et recevez des alertes pour savoir quand acheter ou vendre.",
         placeholder: "Rechercher un article",
         popular: "Articles populaires",
         board: "Prix du marché",
@@ -464,7 +464,7 @@ export default {
       headers: {
         buyLive: "Achat (ordre en direct)",
         sellLive: "Vente (ordre en direct)",
-        avgSold: "Vendu moy. (48 h)",
+        avgSold: "Prix moy. vendu (48 h)",
         latestTrades: "Dernières transactions 48 h",
         updated: "Mis à jour",
         buyAvg: "Achat (moy. en direct)",
@@ -507,7 +507,7 @@ export default {
       landing: {
         eyebrow: "Рынок в Warframe",
         title: "Сколько стоит твоя добыча?",
-        intro: "Сравните цены на предметы в платине, решите, что продавать, и получайте оповещения о ценах.",
+        intro: "Сравнивайте цены Warframe в платине и получайте оповещения, когда покупать или продавать.",
         placeholder: "Поиск предмета",
         popular: "Популярные товары",
         board: "Рыночные цены",
@@ -550,7 +550,7 @@ export default {
         clearTags: "Очистить теги",
       },
       compare: {
-        selected: "{n} объект выбран | {n} объектов выбрано",
+        selected: "{n} предмет выбран | {n} предмета выбрано | {n} предметов выбрано",
         compareBtn: "Сравнить выбранные",
       },
       options: {
@@ -602,11 +602,11 @@ export default {
   },
   ko: {
     home: {
-      h1: "Warframe Market 분석 — 실시간 Prime 가격, 두캇·유물·Riven 가치",
+      h1: "Warframe Market 시세 — 실시간 Prime 가격, 두캇·성유물·리벤 가치",
       landing: {
         eyebrow: "Warframe 시장",
         title: "당신의 전리품 가치는 얼마입니까?",
-        intro: "플래티넘으로 품목 가격을 비교하고, 무엇을 판매할지 결정하고, 가격 알림을 받으세요.",
+        intro: "Warframe 가격을 플래티넘으로 비교하고, 알림을 받아 언제 사고팔지 파악하세요.",
         placeholder: "항목 검색",
         popular: "인기상품",
         board: "시장 가격",
@@ -637,7 +637,7 @@ export default {
           Sentinel: "센티넬",
           Imprint: "각인",
           Mod: "모드",
-          Relic: "유물",
+          Relic: "성유물",
         },
       },
       advanced: {
@@ -657,7 +657,7 @@ export default {
         multiSort: "다중 정렬 (여러 열 머리글 클릭)",
       },
       row: {
-        relicCalculator: "유물 계산기",
+        relicCalculator: "성유물 계산기",
       },
       headers: {
         buyLive: "구매 (실시간 주문)",
@@ -692,20 +692,20 @@ export default {
         retry: "재시도",
         pending: "다음 마켓 업데이트 후 랭크별 시세가 표시됩니다.",
         rank: "랭크",
-        pricesByStars: "별 시세",
+        pricesByStars: "별 개수별 시세",
         amberStars: "호박색 별",
         cyanStars: "청록색 별",
-        errorStars: "별 시세를 불러올 수 없습니다.",
+        errorStars: "별 개수별 시세를 불러올 수 없습니다.",
       },
     },
   },
   ja: {
     home: {
-      h1: "Warframe Market 分析 — リアルタイムの Prime 価格、ダカット・レリック・Riven の価値",
+      h1: "Warframe Market 価格 — リアルタイムの Prime 価格、ダカット・レリック・Riven の価値",
       landing: {
         eyebrow: "Warframeの市場",
-        title: "あなたの戦利品の価値は何ですか？",
-        intro: "プラチナの商品価格を比較し、何を売るかを決定し、価格アラートを受け取ります。",
+        title: "あなたの戦利品はいくら？",
+        intro: "Warframeの価格をプラチナで比較し、アラートで売り時・買い時を把握できます。",
         placeholder: "アイテムを検索する",
         popular: "人気のアイテム",
         board: "市場価格",
@@ -761,7 +761,7 @@ export default {
       headers: {
         buyLive: "買い (リアルタイム注文)",
         sellLive: "売り (リアルタイム注文)",
-        avgSold: "平均売却 (48時間)",
+        avgSold: "平均成約額 (48時間)",
         latestTrades: "直近48時間の取引",
         updated: "更新",
         buyAvg: "買い (リアルタイム平均)",
@@ -800,11 +800,11 @@ export default {
   },
   'zh-hans': {
     home: {
-      h1: "Warframe Market 分析 — 实时 Prime 价格，杜卡德、遗物与 Riven 价值",
+      h1: "Warframe Market 价格 — 实时 Prime 价格，杜卡德、遗物与紫卡价值",
       landing: {
         eyebrow: "Warframe 市场",
         title: "你的战利品值多少钱？",
-        intro: "比较白金商品价格，决定出售什么，并获取价格提醒。",
+        intro: "比较 Warframe 的白金价格，并获取提醒，把握买卖时机。",
         placeholder: "搜索商品",
         popular: "热门商品",
         board: "市场价格",
@@ -890,27 +890,27 @@ export default {
         retry: "重试",
         pending: "各等级价格将在下次市场更新后显示。",
         rank: "等级",
-        pricesByStars: "阿耶坛之星价格",
+        pricesByStars: "各星数价格",
         amberStars: "琥珀星",
         cyanStars: "青蓝星",
-        errorStars: "无法加载阿耶坛之星价格。",
+        errorStars: "无法加载各星数价格。",
       },
     },
   },
   'zh-hant': {
     home: {
-      h1: "Warframe Market 分析 — 即時 Prime 價格，杜卡德、遺物與 Riven 價值",
+      h1: "Warframe Market 價格 — 即時 Prime 價格，杜卡德、遺物與紫卡價值",
       landing: {
         eyebrow: "Warframe 市場",
         title: "你的戰利品值多少錢？",
-        intro: "比較白金商品價格，決定出售什麼，並取得價格提醒。",
+        intro: "比較 Warframe 的白金價格，並透過提醒掌握買賣時機。",
         placeholder: "搜尋商品",
         popular: "熱門商品",
         board: "市場價格",
         filters: "過濾器",
         sort: "排序方式",
         details: "顯示詳情",
-        hide: "隱藏詳細訊息",
+        hide: "隱藏詳情",
         buy: "買入",
         sell: "賣出",
         volume: "48小時 交易量",
@@ -998,7 +998,7 @@ export default {
   },
   pl: {
     home: {
-      h1: "Analityka Warframe Market — ceny prime na żywo, wartości dukatów, reliktów i riven",
+      h1: "Ceny Warframe Market — ceny prime na żywo, wartości dukatów, reliktów i riven",
       landing: {
         eyebrow: "Rynek w Warframe",
         title: "Jaka jest wartość twojego łupu?",
@@ -1030,7 +1030,7 @@ export default {
           Warframe: "Warframe",
           Arcane: "Arkana",
           Weapon: "Broń",
-          Sentinel: "Sentinel",
+          Sentinel: "Strażnik",
           Imprint: "Odcisk",
           Mod: "Mod",
           Relic: "Relikt",
@@ -1045,7 +1045,7 @@ export default {
         clearTags: "Wyczyść tagi",
       },
       compare: {
-        selected: "{n} przedmiot wybrany | {n} przedmiotów wybranych",
+        selected: "{n} wybrany przedmiot | {n} wybrane przedmioty | {n} wybranych przedmiotów",
         compareBtn: "Porównaj wybrane",
       },
       options: {
@@ -1058,7 +1058,7 @@ export default {
       headers: {
         buyLive: "Kupno (oferta na żywo)",
         sellLive: "Sprzedaż (oferta na żywo)",
-        avgSold: "Śr. sprzedaż (48 h)",
+        avgSold: "Śr. cena transakcji (48 h)",
         latestTrades: "Ostatnie transakcje 48 h",
         updated: "Zaktualizowano",
         buyAvg: "Kupno (śr. na żywo)",
@@ -1097,11 +1097,11 @@ export default {
   },
   it: {
     home: {
-      h1: "Analisi di Warframe Market — prezzi prime in tempo reale, valori di ducati, reliquie e riven",
+      h1: "Prezzi di Warframe Market — prezzi Prime in tempo reale, valori di ducati, reliquie e Riven",
       landing: {
         eyebrow: "Mercato di Warframe",
         title: "Quanto vale il tuo bottino?",
-        intro: "Confronta i prezzi degli articoli in platino, decidi cosa vendere e ricevi avvisi sui prezzi.",
+        intro: "Confronta i prezzi di Warframe in platino e ricevi avvisi per sapere quando comprare o vendere.",
         placeholder: "Cerca un oggetto",
         popular: "Articoli popolari",
         board: "Prezzi di mercato",
@@ -1200,7 +1200,7 @@ export default {
       landing: {
         eyebrow: "Ринок у Warframe",
         title: "Скільки коштує ваша здобич?",
-        intro: "Порівнюйте ціни на товари в платині, вирішуйте, що продавати, і отримуйте сповіщення про ціни.",
+        intro: "Порівнюйте ціни Warframe у платині та отримуйте сповіщення, щоб знати, коли купувати чи продавати.",
         placeholder: "Пошук предмета",
         popular: "Популярні речі",
         board: "Ринкові ціни",
@@ -1243,7 +1243,7 @@ export default {
         clearTags: "Очистити теги",
       },
       compare: {
-        selected: "{n} предмет вибрано | {n} предметів вибрано",
+        selected: "{n} предмет вибрано | {n} предмети вибрано | {n} предметів вибрано",
         compareBtn: "Порівняти вибрані",
       },
       options: {
@@ -1257,7 +1257,7 @@ export default {
         buyLive: "Купівля (активний ордер)",
         sellLive: "Продаж (активний ордер)",
         avgSold: "Сер. продаж (48 год)",
-        latestTrades: "Останні угоди за 48 год",
+        latestTrades: "Угоди за останні 48 год",
         updated: "Оновлено",
         buyAvg: "Купівля (сер. активн.)",
         sellAvg: "Продаж (сер. активн.)",
@@ -1287,8 +1287,8 @@ export default {
         pending: "Ціни за рангом з'являться після наступного оновлення ринку.",
         rank: "Ранг",
         pricesByStars: "Ціни за зірками",
-        amberStars: "Бурштинові зірки",
-        cyanStars: "Блакитні зірки",
+        amberStars: "Бурштинові зірки Аятан",
+        cyanStars: "Блакитні зірки Аятан",
         errorStars: "Не вдалося завантажити ціни за зірками.",
       },
     },

@@ -45,7 +45,7 @@ export default {
   ko: {
     relicDetail: {
       h1Titled: '{name} — 드롭 및 가치',
-      h1Fallback: 'Warframe 유물 드롭',
+      h1Fallback: 'Warframe 성유물 드롭',
     },
   },
   ja: {
@@ -74,8 +74,8 @@ export default {
   },
   it: {
     relicDetail: {
-      h1Titled: '{name} — Drops e valore',
-      h1Fallback: 'Drops delle reliquie di Warframe',
+      h1Titled: '{name} — Drop e valore',
+      h1Fallback: 'Drop delle reliquie di Warframe',
     },
   },
   uk: {

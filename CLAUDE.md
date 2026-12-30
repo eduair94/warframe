@@ -79,7 +79,7 @@ whenever you add/rename a route, endpoint, service, or i18n module** — CI chec
 | `interfaces/`, `*.interface.ts` (root) | shared TS types | — |
 | `constants/` | shared constants | — |
 | `sync_*.ts` (root) | data importers (Mongo populators) | — |
-| `scripts/` | tooling: i18n + gemini translate + `gen-repo-index.mjs` | `scripts/CLAUDE.md` |
+| `scripts/` | tooling: i18n + translation + `gen-repo-index.mjs` | `scripts/CLAUDE.md` |
 | `scripts/dev/` | throwaway probes (`debug-ayatan`, `test-*` — not jest tests) | — |
 | `app/app/` | **Nuxt 4 frontend source** (pages, components, stores, composables) | `app/app/CLAUDE.md` |
 | `app/i18n/` | translations, 13 locales, some modules 100 KB+ | `app/i18n/CLAUDE.md` |
@@ -100,7 +100,7 @@ These are huge and greping/reading them blind burns 100k+ tokens:
 - **Frontend edits go in `app/app/`**, not `app/pages/` (deleted Nuxt-2 tree).
 - **`<head>` is central**: `app/app/utils/seo.ts` map + the default layout. No per-page `useHead`.
 - **New page must hide the spinner**: call the `#spinner-wrapper` hide on mount or it spins forever.
-- **i18n = add the key to all locales.** Use `node scripts/tr-file.mjs`, never hand-edit per locale.
+- **i18n = add the key to all locales.** Use `node scripts/tr-file.mjs <file> --engine claude`, never hand-edit per locale.
 - **Design system = Orokin "Void Ledger"**: `app/app/assets/analytics.css` `.an-*` classes,
   Cinzel/Rajdhani fonts, void+gold+cyan palette. Match it on new pages.
 - WFCD is Cloudflare-walled in this environment — use the raw-github mirror for drop data.

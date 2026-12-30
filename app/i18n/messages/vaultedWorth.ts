@@ -80,7 +80,7 @@ export default {
       hero: {
         title: "Primes vedados — ¿{worth} ahora mismo?",
         titleWorth: "merece la pena comprar",
-        lede: "Compara los precios de los objetos Prime en la bóveda, las tendencias de 7 y 30 días y la posición de cada objeto dentro de su rango de precios de 30 días. Usa las señales de comprar o descartar como orientación y comprueba los anuncios actuales y las reliquias disponibles de Varzia. Aya permite comprar reliquias, no Primes completos; la mejor opción depende de la disponibilidad, las probabilidades de obtener las piezas y tu tiempo.",
+        lede: "Compara los precios de los objetos Prime vedados, las tendencias de 7 y 30 días y la posición de cada objeto dentro de su rango de precios de 30 días. Usa las señales de comprar o descartar como orientación y comprueba los anuncios actuales y las reliquias disponibles de Varzia. Aya permite comprar reliquias, no Primes completos; la mejor opción depende de la disponibilidad, las probabilidades de obtener las piezas y tu tiempo.",
         pickLabel: "Mejor compra ahora mismo",
         pickSub: "7d {d7} · 30d {d30}",
       },
@@ -142,7 +142,7 @@ export default {
     },
     nav: {
       items: {
-        vaultedWorth: "¿Merece comprar?",
+        vaultedWorth: "¿Vale la pena comprar?",
       },
     },
   },
@@ -152,7 +152,7 @@ export default {
       hero: {
         title: "Primes vedados — {worth} agora mesmo?",
         titleWorth: "vale a pena comprar",
-        lede: "Compare os preços dos itens Prime no Cofre, as tendências de 7 e 30 dias e a posição de cada item na sua faixa de preços de 30 dias. Use os sinais de comprar ou dispensar como referência e confira os anúncios atuais e as relíquias disponíveis de Varzia. Aya compra relíquias, não Primes completos; a melhor opção depende da disponibilidade, das chances de obter as peças e do seu tempo.",
+        lede: "Compare os preços dos itens Prime vedados, as tendências de 7 e 30 dias e a posição de cada item na sua faixa de preços de 30 dias. Use os sinais de comprar ou dispensar como referência e confira os anúncios atuais e as relíquias disponíveis de Varzia. Aya compra relíquias, não Primes completos; a melhor opção depende da disponibilidade, das chances de obter as peças e do seu tempo.",
         pickLabel: "Melhor compra agora",
         pickSub: "7d {d7} · 30d {d30}",
       },
@@ -201,7 +201,7 @@ export default {
         item: "Prime",
         verdict: "Veredito",
         price: "Preço",
-        pos: "pos 30d",
+        pos: "pos. 30d",
         vol: "Vol",
         history: "Histórico",
       },
@@ -220,16 +220,16 @@ export default {
   },
   de: {
     vaultedWorth: {
-      eyebrow: "Warframe Market · Gevaultete Primes",
+      eyebrow: "Warframe Market · Primes im Tresor",
       hero: {
-        title: "Gevaultete Primes — jetzt {worth}?",
+        title: "Primes im Tresor — jetzt {worth}?",
         titleWorth: "kaufenswert",
-        lede: "Vergleiche Preise von Prime-Gegenständen im Vault, Trends über 7 und 30 Tage und die Position jedes Gegenstands innerhalb seiner Preisspanne der letzten 30 Tage. Nutze die Kauf- oder Verzichtssignale zur Orientierung und prüfe aktuelle Verkaufsangebote sowie Varzias verfügbare Relikte. Mit Aya kaufst du Relikte, keine fertigen Primes; der beste Weg hängt von Verfügbarkeit, Drop-Chancen und deiner Zeit ab.",
+        lede: "Vergleiche Preise von Prime-Gegenständen im Tresor, Trends über 7 und 30 Tage und die Position jedes Gegenstands innerhalb seiner Preisspanne der letzten 30 Tage. Nutze die Kauf- oder Verzichtssignale zur Orientierung und prüfe aktuelle Verkaufsangebote sowie Varzias verfügbare Relikte. Mit Aya kaufst du Relikte, keine fertigen Primes; der beste Weg hängt von Verfügbarkeit, Drop-Chancen und deiner Zeit ab.",
         pickLabel: "Bester Kauf jetzt",
         pickSub: "7T {d7} · 30T {d30}",
       },
       stats: {
-        vaulted: "gevaultet erfasst",
+        vaulted: "im Tresor erfasst",
         buyNow: "kaufenswert",
         resurgence: "in Resurgence",
         avg30: "Ø 30T",
@@ -253,8 +253,8 @@ export default {
         resurgence: "Varzia",
       },
       reason: {
-        buy: "Gevaultet, steigend und noch unter seinem 30-Tage-Hoch — ein fairer Einstieg.",
-        watch: "Gevaultet, aber flach oder dünn — noch kein klares Signal; behalte ihn im Auge.",
+        buy: "Im Tresor, steigend und noch unter seinem 30-Tage-Hoch — ein fairer Einstieg.",
+        watch: "Im Tresor, aber Preis stagniert oder wenig Handel — noch kein klares Signal; behalte ihn im Auge.",
         wait: "An seiner 30-Tage-Obergrenze oder fallend — warte auf einen Rücksetzer vor dem Kauf.",
         resurgence: "Mögliche Option über Prime Resurgence — prüfe, welche Relikte Varzia aktuell anbietet. Mit Aya kaufst du Relikte; beim Öffnen ist das gewünschte Teil nicht garantiert.",
       },
@@ -264,9 +264,9 @@ export default {
         Primary: "Primär",
         Secondary: "Sekundär",
         Melee: "Nahkampf",
-        Sentinel: "Sentinel",
+        Sentinel: "Wächter",
         Companion: "Begleiter",
-        Arcane: "Arcane",
+        Arcane: "Arkana",
         Other: "Sonstige",
       },
       table: {
@@ -280,9 +280,9 @@ export default {
       card: {
         sub: "{price}p · Vol. {vol}",
       },
-      loadError: "Analytik konnte nicht geladen werden. Der Marktdienst wacht vielleicht gerade auf — versuche eine Aktualisierung.",
-      empty: "Nichts passt zu diesem Filter. Stelle das Urteil auf „Alle“, um jeden gevaulteten Prime zu sehen.",
-      disclaimer: "Die Bewertungen fassen unsere tägliche Markthistorie zusammen: durchschnittlicher Handelspreis (oder der verfügbare Angebotspreis eines Verkäufers), Trend, 30-Tage-Preisspanne und Volumen. Sie dienen dem Vergleich und garantieren keine Gewinne. Die Varzia-Markierung wird aus Daten zu zugehörigen Relikten abgeleitet; prüfe das aktuelle Angebot im Spiel, bevor du Aya oder Platin ausgibst.",
+      loadError: "Analysedaten konnten nicht geladen werden. Der Marktdienst wacht vielleicht gerade auf — versuche eine Aktualisierung.",
+      empty: "Nichts passt zu diesem Filter. Stelle das Urteil auf „Alle“, um jeden Prime im Tresor zu sehen.",
+      disclaimer: "Die Bewertungen fassen unsere tägliche Markthistorie zusammen: durchschnittlicher Handelspreis (oder der verfügbare Verkaufspreis), Trend, 30-Tage-Preisspanne und Volumen. Sie dienen dem Vergleich und garantieren keine Gewinne. Die Varzia-Markierung wird aus Daten zu zugehörigen Relikten abgeleitet; prüfe das aktuelle Angebot im Spiel, bevor du Aya oder Platin ausgibst.",
     },
     nav: {
       items: {
@@ -292,16 +292,16 @@ export default {
   },
   fr: {
     vaultedWorth: {
-      eyebrow: "Warframe Market · Primes Vaulted",
+      eyebrow: "Warframe Market · Primes au coffre",
       hero: {
-        title: "Primes vaulted — {worth} en ce moment ?",
+        title: "Primes au coffre — {worth} en ce moment ?",
         titleWorth: "à acheter",
-        lede: "Comparez les prix des objets Prime du Vault, les tendances sur 7 et 30 jours et la position de chaque objet dans sa fourchette de prix sur 30 jours. Utilisez les signaux d'achat ou d'abstention comme repères, puis vérifiez les annonces actuelles et les reliques disponibles chez Varzia. Aya permet d'acheter des reliques, pas des Primes déjà fabriqués ; le meilleur choix dépend de la disponibilité, des probabilités d'obtention et de votre temps.",
+        lede: "Comparez les prix des objets Prime au coffre, les tendances sur 7 et 30 jours et la position de chaque objet dans sa fourchette de prix sur 30 jours. Utilisez les signaux d'achat ou d'abstention comme repères, puis vérifiez les annonces actuelles et les reliques disponibles chez Varzia. Aya permet d'acheter des reliques, pas des Primes déjà fabriqués ; le meilleur choix dépend de la disponibilité, des probabilités d'obtention et de votre temps.",
         pickLabel: "Meilleur achat maintenant",
         pickSub: "7j {d7} · 30j {d30}",
       },
       stats: {
-        vaulted: "vaulted suivis",
+        vaulted: "au coffre suivis",
         buyNow: "à acheter",
         resurgence: "en Resurgence",
         avg30: "moy. 30j",
@@ -325,15 +325,15 @@ export default {
         resurgence: "Varzia",
       },
       reason: {
-        buy: "Vaulted, en hausse et encore sous son plus haut sur 30 jours — un point d'entrée correct.",
-        watch: "Vaulted mais stable ou peu échangé — pas de signal clair pour l'instant ; garde un œil dessus.",
+        buy: "Au coffre, en hausse et encore sous son plus haut sur 30 jours — un point d'entrée correct.",
+        watch: "Au coffre mais stable ou peu échangé — pas de signal clair pour l'instant ; garde un œil dessus.",
         wait: "À son plafond sur 30 jours ou en baisse — attends une chute avant d'acheter.",
         resurgence: "Option potentielle via Prime Resurgence : consultez les reliques actuellement proposées par Varzia. Aya permet d’acheter des reliques ; leur ouverture ne garantit pas la pièce.",
       },
       categories: {
         All: "Tous",
         Warframe: "Warframe",
-        Primary: "Primaire",
+        Primary: "Principale",
         Secondary: "Secondaire",
         Melee: "Mêlée",
         Sentinel: "Sentinelle",
@@ -353,7 +353,7 @@ export default {
         sub: "{price}p · vol {vol}",
       },
       loadError: "Impossible de charger les analyses. Le service de marché se réveille peut-être — essaie de rafraîchir.",
-      empty: "Rien ne correspond à ce filtre. Passe le verdict sur « Tous » pour voir tous les primes vaulted.",
+      empty: "Rien ne correspond à ce filtre. Passe le verdict sur « Tous » pour voir tous les primes au coffre.",
       disclaimer: "Les évaluations résument notre historique quotidien du marché : prix moyen des échanges (ou prix demandé dans l'offre de vente disponible), tendance, fourchette de prix sur 30 jours et volume. Ce sont des indicateurs de comparaison, sans garantie de gains. Le marqueur Varzia est déduit des données des reliques associées ; vérifiez les offres actuelles en jeu avant de dépenser de l’Aya ou du Platinum.",
     },
     nav: {
@@ -364,16 +364,16 @@ export default {
   },
   ru: {
     vaultedWorth: {
-      eyebrow: "Warframe Market · Vaulted Primes",
+      eyebrow: "Warframe Market · Prime в хранилище",
       hero: {
-        title: "Vaulted Prime — {worth} прямо сейчас?",
+        title: "Prime из хранилища — {worth} прямо сейчас?",
         titleWorth: "стоит покупать",
         lede: "Сравните цены на Prime из Хранилища, тенденции за 7 и 30 дней и положение каждого предмета в его 30-дневном диапазоне цен. Используйте сигналы покупки или пропуска как ориентир, затем проверьте текущие объявления и доступные реликвии Варзии. За Айю покупают реликвии, а не готовые Prime; лучший способ зависит от доступности, шансов выпадения и вашего времени.",
         pickLabel: "Лучшая покупка прямо сейчас",
         pickSub: "7д {d7} · 30д {d30}",
       },
       stats: {
-        vaulted: "в Vaulted отслеживается",
+        vaulted: "отслеживается в хранилище",
         buyNow: "стоит покупать",
         resurgence: "в Resurgence",
         avg30: "средняя за 30д",
@@ -381,7 +381,7 @@ export default {
       filters: {
         search: "Поиск prime",
         verdict: "Вердикт",
-        count: "{n} item | {n} items",
+        count: "{n} предмет | {n} предмета | {n} предметов",
       },
       verdictFilters: {
         buy: "Купить сейчас",
@@ -394,13 +394,13 @@ export default {
         buy: "Купить",
         watch: "Наблюдать",
         wait: "Ждать",
-        resurgence: "Varzia",
+        resurgence: "Варзия",
       },
       reason: {
-        buy: "В Vaulted, растёт в цене и всё ещё ниже 30-дневного максимума — честная точка входа.",
-        watch: "В Vaulted, но без движения или мало предложений — чёткого сигнала пока нет; держите на контроле.",
+        buy: "В хранилище, растёт в цене и всё ещё ниже 30-дневного максимума — неплохая точка входа.",
+        watch: "В хранилище, но цена стоит или торгов мало — чёткого сигнала пока нет; держите на контроле.",
         wait: "На 30-дневном потолке или падает — дождитесь просадки перед покупкой.",
-        resurgence: "Возможный вариант через Prime Resurgence — проверьте, какие реликвии сейчас предлагает Varzia. За Aya покупают реликвии; их открытие не гарантирует получение нужной детали.",
+        resurgence: "Возможный вариант через Prime Resurgence — проверьте, какие реликвии сейчас предлагает Варзия. За Айю покупают реликвии; их открытие не гарантирует получение нужной детали.",
       },
       categories: {
         All: "Все",
@@ -408,9 +408,9 @@ export default {
         Primary: "Основное",
         Secondary: "Вторичное",
         Melee: "Ближний бой",
-        Sentinel: "Sentinel",
+        Sentinel: "Страж",
         Companion: "Компаньон",
-        Arcane: "Arcane",
+        Arcane: "Мистификатор",
         Other: "Прочее",
       },
       table: {
@@ -425,8 +425,8 @@ export default {
         sub: "{price}p · объём {vol}",
       },
       loadError: "Не удалось загрузить аналитику. Рыночный сервис, возможно, ещё запускается — попробуйте обновить.",
-      empty: "По этому фильтру ничего не найдено. Переключите вердикт на «Все», чтобы увидеть все Vaulted prime.",
-      disclaimer: "Оценки обобщают нашу ежедневную историю рынка: среднюю цену сделок (или доступную цену предложения продавца), тренд, диапазон цен за 30 дней и объём. Это ориентиры для сравнения, а не гарантия прибыли. Отметка Varzia выводится из данных связанных реликвий; проверьте текущие предложения в игре, прежде чем тратить Aya или платину.",
+      empty: "По этому фильтру ничего не найдено. Переключите вердикт на «Все», чтобы увидеть все Prime из хранилища.",
+      disclaimer: "Оценки обобщают нашу ежедневную историю рынка: среднюю цену сделок (или доступную цену продажи), тренд, диапазон цен за 30 дней и объём. Это ориентиры для сравнения, а не гарантия прибыли. Отметка «Варзия» выводится из данных связанных реликвий; проверьте текущие предложения в игре, прежде чем тратить Айю или платину.",
     },
     nav: {
       items: {
@@ -436,16 +436,16 @@ export default {
   },
   ko: {
     vaultedWorth: {
-      eyebrow: "Warframe 마켓 · 봉인된 Prime",
+      eyebrow: "Warframe Market · 볼트 Prime",
       hero: {
-        title: "봉인된 Prime — 지금 {worth}?",
+        title: "볼트 Prime — 지금 {worth}?",
         titleWorth: "살 만한가",
-        lede: "프라임 볼트에 들어간 아이템의 가격, 7일 및 30일 추세, 각 아이템의 30일 가격 범위 내 위치를 비교하세요. 구매 또는 보류 신호를 참고한 뒤 현재 판매 목록과 바르지아가 제공하는 성유물을 확인하세요. 아야로 구매하는 것은 완성된 프라임이 아니라 성유물입니다. 가장 좋은 방법은 획득 가능 여부, 드롭 확률, 자신이 들일 시간에 따라 달라집니다.",
+        lede: "볼트된 Prime 아이템의 가격, 7일 및 30일 추세, 각 아이템의 30일 가격 범위 내 위치를 비교하세요. 구매 또는 대기 신호를 참고한 뒤 현재 판매 목록과 Varzia가 제공하는 성유물을 확인하세요. Aya로 구매하는 것은 완성된 Prime이 아니라 성유물입니다. 가장 좋은 방법은 획득 가능 여부, 드롭 확률, 자신이 들일 시간에 따라 달라집니다.",
         pickLabel: "지금 가장 살 만한 Prime",
         pickSub: "7일 {d7} · 30일 {d30}",
       },
       stats: {
-        vaulted: "추적 중인 Vaulted",
+        vaulted: "추적 중인 볼트",
         buyNow: "살 만한 것",
         resurgence: "Resurgence 진행 중",
         avg30: "30일 평균",
@@ -469,8 +469,8 @@ export default {
         resurgence: "Varzia",
       },
       reason: {
-        buy: "Vaulted 상태이며 상승 중이고 아직 30일 최고가 아래 — 합리적인 진입 시점입니다.",
-        watch: "Vaulted 상태이지만 가격이 정체되었거나 거래가 적음 — 아직 뚜렷한 신호가 없으니 지켜보세요.",
+        buy: "볼트 상태이며 상승 중이고 아직 30일 최고가 아래 — 합리적인 진입 시점입니다.",
+        watch: "볼트 상태이지만 가격이 정체되었거나 거래가 적음 — 아직 뚜렷한 신호가 없으니 지켜보세요.",
         wait: "30일 최고가에 도달했거나 하락 중 — 가격이 떨어질 때까지 기다렸다가 구매하세요.",
         resurgence: "Prime Resurgence를 통한 획득 가능성 — Varzia가 현재 제공하는 성유물을 확인하세요. Aya로 구매하는 것은 성유물이며, 개봉해도 해당 부품을 반드시 얻는 것은 아닙니다.",
       },
@@ -497,8 +497,8 @@ export default {
         sub: "{price}p · 거래량 {vol}",
       },
       loadError: "분석 데이터를 불러오지 못했습니다. 마켓 서비스가 다시 시작되는 중일 수 있습니다 — 새로고침해 보세요.",
-      empty: "이 필터에 맞는 항목이 없습니다. 판정을 “전체”로 바꾸면 모든 봉인된 Prime을 볼 수 있습니다.",
-      disclaimer: "평가는 일별 시장 기록을 요약합니다. 평균 거래 가격(또는 확인 가능한 판매 호가), 추세, 30일 가격 범위와 거래량을 반영합니다. 비교를 위한 지표이며 수익을 보장하지 않습니다. Varzia 표시는 관련 성유물 데이터를 바탕으로 추정한 것이므로, Aya나 플래티넘을 쓰기 전에 게임 내 현재 판매 품목을 확인하세요.",
+      empty: "이 필터에 맞는 항목이 없습니다. 판정을 “전체”로 바꾸면 모든 볼트 Prime을 볼 수 있습니다.",
+      disclaimer: "평가는 일별 시장 기록을 요약합니다. 평균 거래 가격(또는 확인 가능한 판매가), 추세, 30일 가격 범위와 거래량을 반영합니다. 비교를 위한 지표이며 수익을 보장하지 않습니다. Varzia 표시는 관련 성유물 데이터를 바탕으로 추정한 것이므로, Aya나 플래티넘을 쓰기 전에 게임 내 현재 판매 품목을 확인하세요.",
     },
     nav: {
       items: {
@@ -508,16 +508,16 @@ export default {
   },
   ja: {
     vaultedWorth: {
-      eyebrow: "Warframe マーケット · Vaulted Prime",
+      eyebrow: "Warframe マーケット · ヴォルト入りPrime",
       hero: {
-        title: "Vaulted Prime — 今 {worth}？",
+        title: "ヴォルト入りPrime — 今 {worth}？",
         titleWorth: "買う価値あり",
-        lede: "Prime Vault入りしたアイテムの価格、7日・30日の傾向、直近30日の価格帯における現在の位置を比較できます。購入するか見送るかの目安を参考にし、現在の出品とVarziaから入手できるレリックも確認しましょう。Ayaで買えるのは完成品のPrimeではなくレリックです。最適な入手方法は、入手可否、ドロップ確率、使える時間によって変わります。",
+        lede: "ヴォルト入りしたPrimeアイテムの価格、7日・30日の傾向、直近30日の価格帯における現在の位置を比較できます。購入するか見送るかの目安を参考にし、現在の出品とVarziaから入手できるレリックも確認しましょう。Ayaで買えるのは完成品のPrimeではなくレリックです。最適な入手方法は、入手可否、ドロップ確率、使える時間によって変わります。",
         pickLabel: "今いちばんの買い",
         pickSub: "7日 {d7} · 30日 {d30}",
       },
       stats: {
-        vaulted: "Vaulted 追跡数",
+        vaulted: "ヴォルト入り追跡数",
         buyNow: "買う価値あり",
         resurgence: "Resurgence 対象",
         avg30: "30日平均",
@@ -541,8 +541,8 @@ export default {
         resurgence: "Varzia",
       },
       reason: {
-        buy: "Vaulted で価格上昇中、しかも30日高値より下 — 妥当な買い時。",
-        watch: "Vaulted だが横ばいか取引薄 — まだ明確なシグナルなし。要チェック。",
+        buy: "ヴォルト入りで価格上昇中、しかも30日高値より下 — 妥当な買い時。",
+        watch: "ヴォルト入りだが横ばいか取引薄 — まだ明確なシグナルなし。要チェック。",
         wait: "30日高値圏か下落中 — 下がるのを待ってから買おう。",
         resurgence: "Prime Resurgenceで入手できる可能性があります。Varziaが現在販売しているレリックを確認してください。Ayaで買えるのはレリックであり、開封しても目的のパーツが必ず手に入るわけではありません。",
       },
@@ -569,8 +569,8 @@ export default {
         sub: "{price}p · 取引 {vol}",
       },
       loadError: "分析データを読み込めませんでした。マーケットサービスが起動中かもしれません — 更新してみてください。",
-      empty: "このフィルターに一致する項目はありません。判定を「すべて」に切り替えると、すべての Vaulted Prime を表示できます。",
-      disclaimer: "評価は日々の市場履歴をまとめたもので、平均取引価格（または確認できる売り手の提示価格）、傾向、30日間の価格帯、取引量に基づきます。比較のための目安であり、利益を保証するものではありません。Varziaの表示は関連レリックのデータから推定しているため、Ayaやプラチナを使う前にゲーム内の現在の販売品を確認してください。",
+      empty: "このフィルターに一致する項目はありません。判定を「すべて」に切り替えると、すべてのヴォルト入りPrimeを表示できます。",
+      disclaimer: "評価は日々の市場履歴をまとめたもので、平均取引価格（または確認できる売値）、傾向、30日間の価格帯、取引量に基づきます。比較のための目安であり、利益を保証するものではありません。Varziaの表示は関連レリックのデータから推定しているため、Ayaやプラチナを使う前にゲーム内の現在の販売品を確認してください。",
     },
     nav: {
       items: {
@@ -580,16 +580,16 @@ export default {
   },
   'zh-hans': {
     vaultedWorth: {
-      eyebrow: "Warframe 市场 · Vaulted 的 Prime",
+      eyebrow: "Warframe Market · 绝版 Prime",
       hero: {
-        title: "Vaulted 的 Prime——现在{worth}吗？",
+        title: "绝版 Prime——现在{worth}吗？",
         titleWorth: "值得买",
-        lede: "比较已入库Prime的价格、7日和30日趋势，以及各物品在其30日价格区间中的位置。将购买或跳过的信号作为参考，再检查当前挂单和Varzia可提供的遗物。Aya购买的是遗物，而不是成品Prime；最佳获取方式取决于供应情况、掉落概率和你的时间。",
+        lede: "比较绝版 Prime 的价格、7 日和 30 日趋势，以及各物品在其 30 日价格区间中的位置。将购买或跳过的信号作为参考，再检查当前挂单和 Varzia 可提供的遗物。Aya 购买的是遗物，而不是成品 Prime；最佳获取方式取决于供应情况、掉落概率和你的时间。",
         pickLabel: "现在最佳买入",
         pickSub: "7天 {d7} · 30天 {d30}",
       },
       stats: {
-        vaulted: "追踪的 Vaulted",
+        vaulted: "追踪的绝版物品",
         buyNow: "值得买",
         resurgence: "处于 Resurgence",
         avg30: "30天均价",
@@ -597,7 +597,7 @@ export default {
       filters: {
         search: "搜索某个 Prime",
         verdict: "判断",
-        count: "{n} item | {n} items",
+        count: "{n} 件物品 | {n} 件物品",
       },
       verdictFilters: {
         buy: "现在买",
@@ -613,8 +613,8 @@ export default {
         resurgence: "Varzia",
       },
       reason: {
-        buy: "已 Vaulted、正在上涨，且仍低于其 30 天高点——是个合理的入手点。",
-        watch: "已 Vaulted，但走势平稳或成交稀薄——尚无明确信号，先盯着它。",
+        buy: "已绝版、正在上涨，且仍低于其 30 天高点——是个合理的入手点。",
+        watch: "已绝版，但走势平稳或成交稀薄——尚无明确信号，先盯着它。",
         wait: "处于 30 天上限或正在下跌——等回落再买。",
         resurgence: "可能通过 Prime Resurgence 获取——请查看 Varzia 当前出售的遗物。Aya 购买的是遗物；开启遗物并不保证获得该部件。",
       },
@@ -641,8 +641,8 @@ export default {
         sub: "{price}p · 成交量 {vol}",
       },
       loadError: "无法加载分析数据。市场服务可能正在启动——请刷新重试。",
-      empty: "没有符合此筛选条件的物品。将判断切换为“全部”即可查看所有 Vaulted Prime。",
-      disclaimer: "评估汇总了我们的每日市场历史：平均成交价（或可用的卖方报价）、趋势、30 日价格区间和交易量。这些是供比较的信号，并不保证收益。Varzia 标记根据相关遗物数据推断得出；花费 Aya 或白金前，请确认游戏内当前出售的商品。",
+      empty: "没有符合此筛选条件的物品。将判断切换为“全部”即可查看所有绝版 Prime。",
+      disclaimer: "评估汇总了我们的每日市场历史：平均成交价（或可用的卖价）、趋势、30 日价格区间和交易量。这些是供比较的信号，并不保证收益。Varzia 标记根据相关遗物数据推断得出；花费 Aya 或白金前，请确认游戏内当前出售的商品。",
     },
     nav: {
       items: {
@@ -652,16 +652,16 @@ export default {
   },
   'zh-hant': {
     vaultedWorth: {
-      eyebrow: "Warframe Market · Vaulted Prime",
+      eyebrow: "Warframe Market · 絕版 Prime",
       hero: {
-        title: "Vaulted 的 Prime——現在{worth}嗎？",
+        title: "絕版的 Prime——現在{worth}嗎？",
         titleWorth: "值得入手",
-        lede: "比較已入庫 Prime 的價格、7 日和 30 日趨勢，以及各物品在其 30 日價格區間中的位置。將購買或略過的訊號作為參考，再檢查當前掛單和 Varzia 可提供的遺物。Aya 購買的是遺物，而不是成品 Prime；最佳獲取方式取決於供應情況、掉落機率和你的時間。",
+        lede: "比較絕版 Prime 的價格、7 日和 30 日趨勢，以及各物品在其 30 日價格區間中的位置。將購買或略過的訊號作為參考，再檢查當前掛單和 Varzia 可提供的遺物。Aya 購買的是遺物，而不是成品 Prime；最佳獲取方式取決於供應情況、掉落機率和你的時間。",
         pickLabel: "現在最佳買入",
         pickSub: "7天 {d7} · 30天 {d30}",
       },
       stats: {
-        vaulted: "追蹤中的 Vaulted",
+        vaulted: "追蹤中的絕版",
         buyNow: "值得入手",
         resurgence: "在 Resurgence 中",
         avg30: "30天均價",
@@ -685,9 +685,9 @@ export default {
         resurgence: "Varzia",
       },
       reason: {
-        buy: "已 Vaulted、正在上漲，且仍低於 30 天高點——合理的入手時機。",
-        watch: "已 Vaulted 但走勢持平或量少——目前無明確訊號；持續留意。",
-        wait: "處於 30 天上限或正在下跌——等回落再買入。",
+        buy: "已絕版、正在上漲，且仍低於 30 天高點——合理的入手時機。",
+        watch: "已絕版但走勢持平或量少——目前無明確訊號；持續留意。",
+        wait: "處於 30 天高點或正在下跌——等回落再買入。",
         resurgence: "可能透過 Prime Resurgence 獲取——請查看 Varzia 當前出售的遺物。Aya 購買的是遺物；開啟遺物並不保證獲得該部件。",
       },
       categories: {
@@ -696,9 +696,9 @@ export default {
         Primary: "主武器",
         Secondary: "副武器",
         Melee: "近戰",
-        Sentinel: "哨衛",
+        Sentinel: "守護",
         Companion: "夥伴",
-        Arcane: "秘法",
+        Arcane: "賦能",
         Other: "其他",
       },
       table: {
@@ -713,8 +713,8 @@ export default {
         sub: "{price}p · 成交量 {vol}",
       },
       loadError: "無法載入分析數據。市場服務可能正在啟動——請試著重新整理。",
-      empty: "沒有符合此篩選的項目。將判定切換為「全部」以檢視所有 Vaulted Prime。",
-      disclaimer: "評估彙整了我們的每日市場歷史：平均成交價（或可取得的賣方報價）、趨勢、30 日價格區間和交易量。這些是供比較的訊號，並不保證收益。Varzia 標記根據相關遺物資料推斷得出；花費 Aya 或白金前，請確認遊戲內當前出售的商品。",
+      empty: "沒有符合此篩選的項目。將判定切換為「全部」以檢視所有絕版 Prime。",
+      disclaimer: "評估彙整了我們的每日市場歷史：平均成交價（或可取得的賣價）、趨勢、30 日價格區間和交易量。這些是供比較的訊號，並不保證收益。Varzia 標記根據相關遺物資料推斷得出；花費 Aya 或白金前，請確認遊戲內當前出售的商品。",
     },
     nav: {
       items: {
@@ -724,16 +724,16 @@ export default {
   },
   pl: {
     vaultedWorth: {
-      eyebrow: "Warframe Market · Vaulted Primy",
+      eyebrow: "Warframe Market · Prime w skarbcu",
       hero: {
-        title: "Vaulted primy — {worth} teraz?",
+        title: "Prime w skarbcu — {worth} teraz?",
         titleWorth: "warto kupić",
         lede: "Porównaj ceny Prime ze Skarbca, trendy z 7 i 30 dni oraz pozycję każdego przedmiotu w jego 30-dniowym przedziale cenowym. Traktuj sygnały kupna lub pominięcia jako wskazówki, a następnie sprawdź aktualne ogłoszenia i relikty dostępne u Varzii. Za Aya kupisz relikty, a nie gotowe Prime; najlepszy sposób zależy od dostępności, szans na zdobycie części i twojego czasu.",
         pickLabel: "Najlepszy zakup teraz",
         pickSub: "7d {d7} · 30d {d30}",
       },
       stats: {
-        vaulted: "śledzonych vaulted",
+        vaulted: "śledzonych w skarbcu",
         buyNow: "warto kupić",
         resurgence: "w Resurgence",
         avg30: "śr. 30d",
@@ -741,7 +741,7 @@ export default {
       filters: {
         search: "Szukaj prime",
         verdict: "Werdykt",
-        count: "{n} item | {n} items",
+        count: "{n} przedmiot | {n} przedmioty | {n} przedmiotów",
       },
       verdictFilters: {
         buy: "Kup teraz",
@@ -757,9 +757,9 @@ export default {
         resurgence: "Varzia",
       },
       reason: {
-        buy: "Vaulted, rośnie i wciąż poniżej swojego maksimum z 30 dni — uczciwe wejście.",
-        watch: "Vaulted, ale płaski lub o niskim wolumenie — brak wyraźnego sygnału; miej go na oku.",
-        wait: "Przy swoim pułapie z 30 dni lub spada — poczekaj na spadek przed zakupem.",
+        buy: "W skarbcu, drożeje i wciąż poniżej maksimum z 30 dni — rozsądny moment na zakup.",
+        watch: "W skarbcu, ale cena stoi lub wolumen jest niski — brak wyraźnego sygnału; miej go na oku.",
+        wait: "Cena jest przy maksimum z 30 dni lub spada — poczekaj na dołek przed zakupem.",
         resurgence: "Możliwa opcja w Prime Resurgence — sprawdź, jakie relikty oferuje obecnie Varzia. Za Aya kupujesz relikty; ich otwarcie nie gwarantuje zdobycia części.",
       },
       categories: {
@@ -785,7 +785,7 @@ export default {
         sub: "{price}p · wol. {vol}",
       },
       loadError: "Nie udało się wczytać analityki. Usługa rynku może się właśnie budzić — spróbuj odświeżyć.",
-      empty: "Nic nie pasuje do tego filtra. Przełącz werdykt na „Wszystkie”, aby zobaczyć każdy vaulted prime.",
+      empty: "Nic nie pasuje do tego filtra. Przełącz werdykt na „Wszystkie”, aby zobaczyć wszystkie Prime w skarbcu.",
       disclaimer: "Oceny podsumowują naszą codzienną historię rynku: średnią cenę transakcji (lub dostępną cenę z oferty sprzedaży), trend, 30-dniowy zakres cen i wolumen. Są wskazówkami do porównań, a nie gwarancją zysku. Oznaczenie Varzia wynika z danych powiązanych reliktów; przed wydaniem Aya lub platyny sprawdź aktualną ofertę w grze.",
     },
     nav: {
@@ -796,16 +796,16 @@ export default {
   },
   it: {
     vaultedWorth: {
-      eyebrow: "Warframe Market · Prime Vaulted",
+      eyebrow: "Warframe Market · Prime in caveau",
       hero: {
-        title: "Prime Vaulted — {worth} adesso?",
+        title: "Prime in caveau — {worth} adesso?",
         titleWorth: "da comprare",
-        lede: "Confronta i prezzi degli oggetti Prime nel Vault, le tendenze a 7 e 30 giorni e la posizione di ciascun oggetto nella sua fascia di prezzo di 30 giorni. Usa i segnali di acquisto o rinuncia come riferimento, poi controlla gli annunci attuali e le reliquie disponibili di Varzia. Aya permette di acquistare reliquie, non Prime già completi; la scelta migliore dipende dalla disponibilità, dalle probabilità di ottenere le parti e dal tempo a disposizione.",
+        lede: "Confronta i prezzi degli oggetti Prime in caveau, le tendenze a 7 e 30 giorni e la posizione di ciascun oggetto nella sua fascia di prezzo di 30 giorni. Usa i segnali di acquisto o rinuncia come riferimento, poi controlla gli annunci attuali e le reliquie disponibili di Varzia. Aya permette di acquistare reliquie, non Prime già completi; la scelta migliore dipende dalla disponibilità, dalle probabilità di ottenere le parti e dal tempo a disposizione.",
         pickLabel: "Miglior acquisto adesso",
         pickSub: "7g {d7} · 30g {d30}",
       },
       stats: {
-        vaulted: "Vaulted monitorati",
+        vaulted: "in caveau monitorati",
         buyNow: "da comprare",
         resurgence: "in Resurgence",
         avg30: "media 30g",
@@ -829,8 +829,8 @@ export default {
         resurgence: "Varzia",
       },
       reason: {
-        buy: "Vaulted, in salita e ancora sotto il suo massimo a 30 giorni — un buon momento per entrare.",
-        watch: "Vaulted ma stabile o poco scambiato — nessun segnale chiaro per ora; tienilo d'occhio.",
+        buy: "In caveau, in salita e ancora sotto il suo massimo a 30 giorni — un buon momento per entrare.",
+        watch: "In caveau ma stabile o poco scambiato — nessun segnale chiaro per ora; tienilo d'occhio.",
         wait: "Al suo massimo a 30 giorni o in calo — aspetta un ribasso prima di comprare.",
         resurgence: "Possibile opzione tramite Prime Resurgence: controlla le reliquie attualmente offerte da Varzia. Con Aya acquisti reliquie; aprirle non garantisce il componente.",
       },
@@ -857,8 +857,8 @@ export default {
         sub: "{price}p · vol {vol}",
       },
       loadError: "Impossibile caricare le analisi. Il servizio di mercato potrebbe essere in fase di avvio — prova ad aggiornare.",
-      empty: "Nessun risultato per questo filtro. Imposta il verdetto su “Tutti” per vedere tutti i Prime Vaulted.",
-      disclaimer: "Le valutazioni riassumono la nostra cronologia giornaliera del mercato: prezzo medio degli scambi (o prezzo dell'offerta di vendita disponibile), tendenza, fascia di prezzo su 30 giorni e volume. Sono indicatori per il confronto, senza garanzia di guadagni. L'indicatore Varzia è dedotto dai dati delle reliquie associate; verifica le offerte attuali nel gioco prima di spendere Aya o platino.",
+      empty: "Nessun risultato per questo filtro. Imposta il verdetto su “Tutti” per vedere tutti i Prime in caveau.",
+      disclaimer: "Le valutazioni riassumono la nostra cronologia giornaliera del mercato: prezzo medio degli scambi (o il prezzo di vendita disponibile), tendenza, fascia di prezzo su 30 giorni e volume. Sono indicatori per il confronto, senza garanzia di guadagni. L'indicatore Varzia è dedotto dai dati delle reliquie associate; verifica le offerte attuali nel gioco prima di spendere Aya o platino.",
     },
     nav: {
       items: {
@@ -868,16 +868,16 @@ export default {
   },
   uk: {
     vaultedWorth: {
-      eyebrow: "Warframe Market · Vaulted Prime",
+      eyebrow: "Warframe Market · Prime у сховищі",
       hero: {
-        title: "Vaulted Prime — {worth} прямо зараз?",
+        title: "Prime у сховищі — {worth} прямо зараз?",
         titleWorth: "варто купувати",
         lede: "Порівняйте ціни на Prime зі Сховища, тенденції за 7 і 30 днів та положення кожного предмета в його 30-денному діапазоні цін. Використовуйте сигнали купівлі чи пропуску як орієнтир, потім перевірте поточні оголошення та доступні реліквії Varzia. За Aya купують реліквії, а не готові Prime; найкращий шлях залежить від доступності, шансів випадіння та вашого часу.",
         pickLabel: "Найкраща покупка зараз",
         pickSub: "7д {d7} · 30д {d30}",
       },
       stats: {
-        vaulted: "Vaulted відстежено",
+        vaulted: "відстежено у сховищі",
         buyNow: "варто купувати",
         resurgence: "у Resurgence",
         avg30: "сер. 30д",
@@ -885,7 +885,7 @@ export default {
       filters: {
         search: "Пошук Prime",
         verdict: "Вердикт",
-        count: "{n} предмет | {n} предметів",
+        count: "{n} предмет | {n} предмети | {n} предметів",
       },
       verdictFilters: {
         buy: "Купити зараз",
@@ -901,8 +901,8 @@ export default {
         resurgence: "Varzia",
       },
       reason: {
-        buy: "У Vaulted, зростає і все ще нижче свого 30-денного максимуму — справедливий момент для входу.",
-        watch: "У Vaulted, але без руху чи з малим обсягом — чіткого сигналу поки немає; тримайте на оці.",
+        buy: "У сховищі, дорожчає і все ще нижче свого 30-денного максимуму — слушний момент для входу.",
+        watch: "У сховищі, але без руху чи з малим обсягом — чіткого сигналу поки немає; тримайте на оці.",
         wait: "На 30-денній стелі або падає — зачекайте на просідання, перш ніж купувати.",
         resurgence: "Можливий варіант через Prime Resurgence — перевірте, які реліквії зараз пропонує Varzia. За Aya купують реліквії; їх відкриття не гарантує отримання потрібної деталі.",
       },
@@ -929,8 +929,8 @@ export default {
         sub: "{price}p · обсяг {vol}",
       },
       loadError: "Не вдалося завантажити аналітику. Сервіс ринку, можливо, ще прокидається — спробуйте оновити.",
-      empty: "Нічого не відповідає цьому фільтру. Перемкніть вердикт на «Усі», щоб побачити всі Vaulted Prime.",
-      disclaimer: "Оцінки узагальнюють нашу щоденну історію ринку: середню ціну угод (або доступну ціну пропозиції продавця), тенденцію, діапазон цін за 30 днів і обсяг. Це орієнтири для порівняння, а не гарантія прибутку. Позначка Varzia визначається за даними пов’язаних реліквій; перевірте поточні пропозиції в грі, перш ніж витрачати Aya або платину.",
+      empty: "Нічого не відповідає цьому фільтру. Перемкніть вердикт на «Усі», щоб побачити всі Prime у сховищі.",
+      disclaimer: "Оцінки узагальнюють нашу щоденну історію ринку: середню ціну угод (або доступну ціну продажу), тенденцію, діапазон цін за 30 днів і обсяг. Це орієнтири для порівняння, а не гарантія прибутку. Позначка Varzia визначається за даними пов’язаних реліквій; перевірте поточні пропозиції в грі, перш ніж витрачати Aya або платину.",
     },
     nav: {
       items: {

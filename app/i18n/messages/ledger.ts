@@ -162,7 +162,7 @@ export default {
         body: "Registra tu primera operación arriba. Cuando tengas una compra y una venta del mismo ítem, esta página calcula lo que ganaste de verdad, ordena tus mejores y peores ítems y traza la curva de todo lo que llevas acumulado.",
         hint: "Todo queda en este dispositivo hasta que inicies sesión; nada se comparte.",
       },
-      disclaimer: "La ganancia se calcula con costo promedio ponderado: cada compra de un ítem entra al mismo pool y cada venta se carga al precio promedio que pagaste por todo lo que aún tenías. Las ventas de ítems cuya compra nunca registraste cuentan como ganancia pura, así que agrega esas compras si quieres que los números sean honestos.",
+      disclaimer: "La ganancia se calcula con costo promedio ponderado: cada compra de un ítem entra a un mismo fondo común y cada venta se carga al precio promedio que pagaste por todo lo que aún tenías. Las ventas de ítems cuya compra nunca registraste cuentan como ganancia pura, así que agrega esas compras si quieres que los números sean honestos.",
     },
   },
   pt: {
@@ -298,7 +298,7 @@ export default {
         avgCost: "Ø Kosten",
         realized: "Realisiert",
         uncoveredTip: "{n} Einheiten wurden ohne passenden Kauf in deinem Log verkauft und daher als reiner Gewinn verbucht. Trage den Kauf nach, um das zu korrigieren.",
-        flow: "Fluss",
+        flow: "Cashflow",
         result: "Ergebnis",
       },
       log: {
@@ -307,7 +307,7 @@ export default {
         hide: "Log ausblenden",
         export: "CSV exportieren",
         date: "Datum",
-        side: "Seite",
+        side: "Art",
         item: "Item",
         qty: "Anz.",
         price: "Preis",
@@ -418,8 +418,8 @@ export default {
         title: "Журнал сделок",
         lede: "Записывайте реально совершённые сделки и узнайте, действительно ли вы зарабатываете платину. Каждая продажа списывается по средневзвешенной стоимости покупок, поэтому вы видите прибыль, которая осталась у вас, а не спред, на который вы рассчитывали.",
         dealLabel: "Реализованная прибыль",
-        dealSub: "{trades} сделок за {days} дн.",
-        dealSubOne: "{trades} сделок за один день",
+        dealSub: "Сделок: {trades} за {days} дн.",
+        dealSubOne: "Сделок за один день: {trades}",
       },
       stats: {
         realized: "Реализованная платина",
@@ -826,7 +826,7 @@ export default {
       eyebrow: "Warframe · Księga transakcji",
       hero: {
         title: "Księga transakcji",
-        lede: "Zapisuj transakcje, które naprawdę zawarłeś, i sprawdź, czy faktycznie zarabiasz platynę. Każda sprzedaż jest księgowana wobec średniego ważonego kosztu zakupu, więc widzisz zysk, który został w kieszeni — a nie spread, na który liczyłeś.",
+        lede: "Zapisuj transakcje, które naprawdę zawarłeś, i sprawdź, czy faktycznie zarabiasz platynę. Każda sprzedaż jest rozliczana według średniego ważonego kosztu zakupu, więc widzisz zysk, który został w kieszeni — a nie spread, na który liczyłeś.",
         dealLabel: "Zrealizowany zysk",
         dealSub: "{trades} transakcji w ciągu {days} dni",
         dealSubOne: "{trades} transakcji jednego dnia",
@@ -990,7 +990,7 @@ export default {
       eyebrow: "Warframe · Журнал угод",
       hero: {
         title: "Журнал угод",
-        lede: "Записуйте угоди, які ви справді уклали, і дізнайтеся, чи справді ви заробляєте платину. Кожен продаж списується за середньозваженою вартістю купівлі, тож ви бачите прибуток, який залишився у вас, а не спред, на який ви розраховували.",
+        lede: "Записуйте угоди, які ви справді уклали, і дізнайтеся, чи справді ви заробляєте платину. Кожен продаж списується за середньозваженою вартістю купленого, тож ви бачите прибуток, який залишився у вас, а не спред, на який ви розраховували.",
         dealLabel: "Реалізований прибуток",
         dealSub: "{trades} угод за {days} днів",
         dealSubOne: "{trades} угод за один день",

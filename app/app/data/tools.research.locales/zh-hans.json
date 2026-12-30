@@ -3614,5 +3614,87 @@
     "dataConfidence": "high",
     "youtube": [],
     "otherReviews": []
+  },
+  "tenno-market": {
+    "slug": "tenno-market",
+    "oneLiner": "免费的 Warframe.market 辅助工具，帮你决定卖什么：在一个浏览器标签页里即可查看实时价格、利润空间、遗物价值、市场趋势和 ducat 效率。",
+    "overview": "TennoMarket 是一个单人业余项目，旨在替代决定卖什么时在 Warframe.market 和电子表格之间来回切换的繁琐操作。它将 Warframe.market 的公开价格与 WFCD 掉落数据、WarframeStatus 世界状态数据结合起来，整理成可浏览的物品、遗物、市场和 ducat 视图。其公开页面称市场数据每 15 分钟自动刷新一次，核心工具无需账号即可使用。",
+    "keyFeatures": [
+      "Relic Advisor 根据真实掉落概率，按预期白金价值对完整遗物进行排名",
+      "可交易物品目录，提供实时买价和卖价、利润空间及价格历史",
+      "最有价值和交易最活跃物品的市场概览",
+      "ducat 效率对比，帮助决定是出售还是分解 Prime 部件",
+      "Void Trader、Nightwave、Sortie 和 Steel Path 的实时世界状态摘要",
+      "免费网页访问，核心工具无需账号",
+      "可选的关注列表、价格提醒和库存保险库",
+      "用于查询价格、遗物和 Ducat 的 Discord 机器人指令"
+    ],
+    "bestFor": "适合正在清理积压可交易物品、希望在一处同时获得 Warframe.market 价格和电子表格式出售决策的玩家。",
+    "pros": [
+      "将多种常见的出售检查功能整合在一个网页应用中",
+      "使用公开的 Warframe.market、WFCD 和 WarframeStatus 数据",
+      "核心工具无需安装、无需账号",
+      "明确专注于实用的决策：卖还是留、卖还是换 ducat",
+      "包含 Discord 机器人，可在网站外快速查询"
+    ],
+    "cons": [
+      "较新的单人项目，目前独立的社区反馈有限",
+      "市场数据每 15 分钟刷新一次，而非即时反映每一笔订单",
+      "关注列表、提醒和库存保险库需要账号"
+    ],
+    "sentimentSummary": "TennoMarket 是一个较新的独立项目，因此公开的社区反馈尚不足以形成强有力的共识。本条目基于上线网站和作者本人的公开说明；其专注的工作流程很有潜力，但交易者在发布订单前仍应在 Warframe.market 上确认最终价格。",
+    "safety": {
+      "rating": "safe",
+      "notes": "核心工具基于浏览器运行，使用公开的社区数据，无需登录 Warframe 或 Warframe.market。可选的 Tenno Market 账号可解锁保存功能。与任何第三方市场辅助工具一样，完成交易前请在 Warframe.market 上核实实时订单。"
+    },
+    "tier": "situational",
+    "tierReason": "一款实用且专注的辅助工具，适合出售规划和 ducat 决策。它仍然较新，因此在获得更多独立的社区反馈之前，排名保持保守。",
+    "dataConfidence": "medium",
+    "reddit": [
+      {
+        "title": "Made a free Warframe.market tool site, would appreciate some eyes on it",
+        "url": "https://www.reddit.com/r/Warframe/comments/1v40y5x/made_a_free_warframemarket_tool_site_would/",
+        "subreddit": "Warframe",
+        "sentiment": "positive"
+      }
+    ],
+    "youtube": [],
+    "trustpilot": null,
+    "otherReviews": []
+  },
+  "tipsycontent-checklist": {
+    "slug": "tipsycontent-checklist",
+    "oneLiner": "一个浏览器清单工具，涵盖 Warframe 的每日、每周及轮换任务，并配有清晰的 UTC 重置倒计时。",
+    "overview": "TipsyContent 的 Warframe Checklist 将反复要做的养成日常集中在一处。它将每日、每周和其他轮换任务分开列出，显示每日与每周重置倒计时，并涵盖 Forma 制造、Syndicate 声望、Nightwave、两种 Duviri 回廊、Archon Hunts、Netracells、Baro Ki'Teer 以及商人兑换等提醒事项。",
+    "keyFeatures": [
+      "以 UTC 计的每日和每周重置倒计时",
+      "每日、每周和其他任务分栏显示",
+      "每项周期性活动都可勾选",
+      "涵盖 Nightwave、回廊、Archon Hunts、Netracells、Baro、Syndicates 和制造",
+      "简短的任务说明，解释每条提醒的用途"
+    ],
+    "bestFor": "适合想用一个轻量提醒面板来管理 Warframe 众多每日、每周周期性活动的玩家。",
+    "pros": [
+      "在浏览器中即可使用，无需安装",
+      "广泛覆盖周期性养成任务",
+      "重置倒计时让周期节奏一目了然",
+      "简洁的清单布局便于快速浏览"
+    ],
+    "cons": [
+      "清单完成状态需手动勾选，不会与游戏内数据核对",
+      "新增或变更的轮换内容取决于网站是否及时更新任务列表"
+    ],
+    "sentimentSummary": "本条目基于对该工具本身的实际查看；目前独立的社区反馈还不足，无法给出更全面的评价。",
+    "safety": {
+      "rating": "safe",
+      "notes": "该清单是一款基于浏览器的提醒工具，无需访问 Warframe 客户端或 Warframe 账号。"
+    },
+    "tier": "situational",
+    "tierReason": "对于需要兼顾众多周期性活动的玩家来说，这是一款实用的便利工具；不过如果游戏内提醒已能满足日常需要，则不必使用。",
+    "dataConfidence": "medium",
+    "reddit": [],
+    "youtube": [],
+    "trustpilot": null,
+    "otherReviews": []
   }
 }

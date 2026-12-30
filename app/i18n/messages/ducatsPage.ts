@@ -74,13 +74,13 @@ export default {
         title: 'Más {ducats} por {platinum}.',
         titleDucats: 'ducados',
         titlePlatinum: 'platino',
-        lede: "Baro Ki'Teer paga ducados por las partes Prime. Compra las partes que dan más ducados por el menor platino, y cada visita del Void Trader te cuesta menos. Ordenado por ducados ganados por platino gastado.",
+        lede: "Baro Ki'Teer paga ducados por las partes Prime. Compra las partes que dan más ducados por menos platino, y cada visita del Void Trader te cuesta menos. Ordenado por ducados ganados por platino gastado.",
         dealLabel: 'Mejor valor en ducados',
         dealSub: '{ducats} ducados · {sell}p',
       },
       stats: {
         primeParts: 'partes Prime',
-        bestPerPlat: 'mejor ducados/plat',
+        bestPerPlat: 'más ducados/plat',
         avgPerPlat: 'ducados/plat prom.',
         cheapParts: 'partes ≤ 15p',
       },
@@ -109,7 +109,7 @@ export default {
       empty: 'Ninguna parte coincide con estos filtros. Puede que algunos objetos aún no tengan valores de ducados.',
       table: {
         primePart: 'Parte Prime',
-        platAsk: 'Plat (pedido)',
+        platAsk: 'Plat (venta)',
         ducats: 'Ducados',
         ducatsPerPlat: 'Ducados / plat',
         vol: 'Vol',
@@ -144,7 +144,7 @@ export default {
       },
       stats: {
         primeParts: 'peças Prime',
-        bestPerPlat: 'melhor ducados/plat',
+        bestPerPlat: 'máx. ducados/plat',
         avgPerPlat: 'ducados/plat méd.',
         cheapParts: 'peças ≤ 15p',
       },
@@ -173,7 +173,7 @@ export default {
       empty: 'Nenhuma peça corresponde a esses filtros. Alguns itens podem ainda não ter valores de ducados.',
       table: {
         primePart: 'Peça Prime',
-        platAsk: 'Plat (oferta)',
+        platAsk: 'Plat (preço de venda)',
         ducats: 'Ducados',
         ducatsPerPlat: 'Ducados / plat',
         vol: 'Vol',
@@ -237,7 +237,7 @@ export default {
       empty: 'Keine Teile passen zu diesen Filtern. Manche Gegenstände haben möglicherweise noch keine Dukaten-Werte.',
       table: {
         primePart: 'Prime-Teil',
-        platAsk: 'Plat (Angebot)',
+        platAsk: 'Plat (Verkaufspreis)',
         ducats: 'Dukaten',
         ducatsPerPlat: 'Dukaten / Plat',
         vol: 'Vol',
@@ -266,13 +266,13 @@ export default {
         title: 'Le plus de {ducats} par {platinum}.',
         titleDucats: 'ducats',
         titlePlatinum: 'platine',
-        lede: "Baro Ki'Teer paie des ducats pour les pièces Prime. Achetez les pièces qui rapportent le plus de ducats pour le moins de platine, et chaque visite du Void Trader vous coûtera moins cher. Classé par ducats gagnés par platine dépensé.",
+        lede: "Baro Ki'Teer paie des ducats pour les pièces Prime. Achetez les pièces qui rapportent le plus de ducats pour le moins de platine, et chaque visite du Marchand du Néant vous coûtera moins cher. Classé par ducats gagnés par platine dépensé.",
         dealLabel: 'Meilleure valeur en ducats',
         dealSub: '{ducats} ducats · {sell}p',
       },
       stats: {
         primeParts: 'pièces Prime',
-        bestPerPlat: 'meilleur ducats/plat',
+        bestPerPlat: 'meilleur ratio ducats/plat',
         avgPerPlat: 'ducats/plat moy.',
         cheapParts: 'pièces ≤ 15p',
       },
@@ -294,14 +294,14 @@ export default {
       },
       sort: {
         efficiency: 'Ducats par plat',
-        ducats: 'Plus de ducats',
+        ducats: 'Le plus de ducats',
         cheapest: 'Moins cher',
         volume: 'Volume',
       },
       empty: "Aucune pièce ne correspond à ces filtres. Certains objets n'ont peut-être pas encore de valeurs en ducats.",
       table: {
         primePart: 'Pièce Prime',
-        platAsk: 'Plat (offre)',
+        platAsk: 'Plat (prix de vente)',
         ducats: 'Ducats',
         ducatsPerPlat: 'Ducats / plat',
         vol: 'Vol',
@@ -336,7 +336,7 @@ export default {
       },
       stats: {
         primeParts: 'части Prime',
-        bestPerPlat: 'лучшее дукаты/плат',
+        bestPerPlat: 'лучший курс дукаты/плат',
         avgPerPlat: 'сред. дукаты/плат',
         cheapParts: 'части ≤ 15p',
       },
@@ -344,7 +344,7 @@ export default {
         search: 'Поиск части',
         maxPrice: 'Макс. цена (плат)',
         sortBy: 'Сортировать по',
-        count: '{n} часть найдена | {n} частей найдено',
+        count: 'Найдена {n} часть | Найдено {n} части | Найдено {n} частей',
       },
       categories: {
         All: 'Все',
@@ -365,7 +365,7 @@ export default {
       empty: 'Ни одна часть не подходит под эти фильтры. Для некоторых предметов значения дукатов могут быть ещё не заполнены.',
       table: {
         primePart: 'Часть Prime',
-        platAsk: 'Плат (продажа)',
+        platAsk: 'Цена продажи (плат)',
         ducats: 'Дукаты',
         ducatsPerPlat: 'Дукаты / плат',
         vol: 'Об.',
@@ -429,7 +429,7 @@ export default {
       empty: '이 필터에 맞는 부품이 없습니다. 일부 아이템은 아직 두캇 값이 없을 수 있습니다.',
       table: {
         primePart: 'Prime 부품',
-        platAsk: '플랫 (판매)',
+        platAsk: '플랫 (판매가)',
         ducats: '두캇',
         ducatsPerPlat: '두캇 / 플랫',
         vol: '거래량',
@@ -493,7 +493,7 @@ export default {
       empty: 'これらのフィルターに一致するパーツはありません。一部のアイテムはまだダカット値が設定されていない場合があります。',
       table: {
         primePart: 'Primeパーツ',
-        platAsk: 'プラチナ (売り)',
+        platAsk: 'プラチナ (売値)',
         ducats: 'ダカット',
         ducatsPerPlat: 'ダカット / プラチナ',
         vol: '取引量',
@@ -557,7 +557,7 @@ export default {
       empty: '没有部件符合这些筛选条件。部分物品可能尚未录入杜卡德价值。',
       table: {
         primePart: 'Prime 部件',
-        platAsk: '白金 (卖单)',
+        platAsk: '白金 (卖价)',
         ducats: '杜卡德',
         ducatsPerPlat: '杜卡德 / 白金',
         vol: '交易量',
@@ -621,7 +621,7 @@ export default {
       empty: '沒有部件符合這些篩選條件。部分物品可能尚未錄入杜卡德價值。',
       table: {
         primePart: 'Prime 部件',
-        platAsk: '白金 (賣單)',
+        platAsk: '白金 (賣價)',
         ducats: '杜卡德',
         ducatsPerPlat: '杜卡德 / 白金',
         vol: '交易量',
@@ -664,7 +664,7 @@ export default {
         search: 'Szukaj części',
         maxPrice: 'Maks. cena (plat)',
         sortBy: 'Sortuj według',
-        count: '{n} część pasuje | {n} części pasuje',
+        count: '{n} pasująca część | {n} pasujące części | {n} pasujących części',
       },
       categories: {
         All: 'Wszystkie',
@@ -685,7 +685,7 @@ export default {
       empty: 'Żadna część nie pasuje do tych filtrów. Niektóre przedmioty mogą jeszcze nie mieć wartości w dukatach.',
       table: {
         primePart: 'Część Prime',
-        platAsk: 'Plat (oferta)',
+        platAsk: 'Plat (cena sprzedaży)',
         ducats: 'Dukaty',
         ducatsPerPlat: 'Dukaty / plat',
         vol: 'Wol.',
@@ -720,7 +720,7 @@ export default {
       },
       stats: {
         primeParts: 'parti Prime',
-        bestPerPlat: 'miglior ducati/plat',
+        bestPerPlat: 'miglior rapporto ducati/plat',
         avgPerPlat: 'ducati/plat medi',
         cheapParts: 'parti ≤ 15p',
       },
@@ -749,7 +749,7 @@ export default {
       empty: 'Nessuna parte corrisponde a questi filtri. Alcuni oggetti potrebbero non avere ancora valori in ducati.',
       table: {
         primePart: 'Parte Prime',
-        platAsk: 'Plat (offerta)',
+        platAsk: 'Plat (vendita)',
         ducats: 'Ducati',
         ducatsPerPlat: 'Ducati / plat',
         vol: 'Vol',
@@ -778,13 +778,13 @@ export default {
         title: 'Найбільше {ducats} за {platinum}.',
         titleDucats: 'дукатів',
         titlePlatinum: 'платину',
-        lede: "Baro Ki'Teer платить дукати за частини Prime. Купуйте частини, які дають найбільше дукатів за найменшу платину, і кожен візит Void Trader коштуватиме дешевше. Відсортовано за дукатами, отриманими на витрачену платину.",
+        lede: "Baro Ki'Teer платить дукати за частини Prime. Купуйте частини, які дають найбільше дукатів за найменшу кількість платини, і кожен візит Void Trader коштуватиме дешевше. Відсортовано за дукатами, отриманими на витрачену платину.",
         dealLabel: 'Найкраща цінність у дукатах',
         dealSub: '{ducats} дукатів · {sell}p',
       },
       stats: {
         primeParts: 'частини Prime',
-        bestPerPlat: 'найкраще дукати/плат',
+        bestPerPlat: 'найкр. дукати/плат',
         avgPerPlat: 'сер. дукати/плат',
         cheapParts: 'частини ≤ 15p',
       },
@@ -792,7 +792,7 @@ export default {
         search: 'Пошук частини',
         maxPrice: 'Макс. ціна (плат)',
         sortBy: 'Сортувати за',
-        count: '{n} частина збігається | {n} частин збігається',
+        count: '{n} частина збігається | {n} частини збігаються | {n} частин збігається',
       },
       categories: {
         All: 'Усі',
@@ -813,7 +813,7 @@ export default {
       empty: 'Жодна частина не відповідає цим фільтрам. Деякі предмети можуть ще не мати значень у дукатах.',
       table: {
         primePart: 'Частина Prime',
-        platAsk: 'Плат (продаж)',
+        platAsk: 'Плат (ціна продажу)',
         ducats: 'Дукати',
         ducatsPerPlat: 'Дукати / плат',
         vol: 'Об.',

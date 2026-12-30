@@ -34,7 +34,7 @@ export default {
         thin: 'Débil',
         spec: 'Especulativo',
       },
-      dissolveMaxed: 'disolver al máx. (prom. 48h)',
+      dissolveMaxed: 'disolver a rango máx. (prom. 48h)',
     },
   },
   pt: {
@@ -51,7 +51,7 @@ export default {
         thin: 'Fraco',
         spec: 'Especulativo',
       },
-      dissolveMaxed: 'dissolver no máx. (méd. 48h)',
+      dissolveMaxed: 'dissolver no nível máx. (méd. 48h)',
     },
   },
   de: {
@@ -68,7 +68,7 @@ export default {
         thin: 'Dünn',
         spec: 'Spekulativ',
       },
-      dissolveMaxed: 'max. auflösen (48h-Schnitt)',
+      dissolveMaxed: 'Max-Rang auflösen (48h-Schnitt)',
     },
   },
   fr: {
@@ -85,7 +85,7 @@ export default {
         thin: 'Faible',
         spec: 'Spéculatif',
       },
-      dissolveMaxed: 'dissoudre au max. (moy. 48h)',
+      dissolveMaxed: 'dissoudre au rang max (moy. 48h)',
     },
   },
   ru: {
@@ -102,7 +102,7 @@ export default {
         thin: 'Слабый',
         spec: 'Спекулятивный',
       },
-      dissolveMaxed: 'растворить на макс. (сред. 48ч)',
+      dissolveMaxed: 'растворить макс. ранг (ср. за 48ч)',
     },
   },
   ko: {
@@ -119,7 +119,7 @@ export default {
         thin: '약함',
         spec: '투기성',
       },
-      dissolveMaxed: '최대 분해 (48시간 평균)',
+      dissolveMaxed: '풀랭크 분해 (48시간 평균)',
     },
   },
   ja: {
@@ -136,7 +136,7 @@ export default {
         thin: '薄い',
         spec: '投機的',
       },
-      dissolveMaxed: '最大まで分解 (48時間平均)',
+      dissolveMaxed: '最大ランクを分解 (48時間平均)',
     },
   },
   'zh-hans': {
@@ -187,7 +187,7 @@ export default {
         thin: 'Słaby',
         spec: 'Spekulacyjny',
       },
-      dissolveMaxed: 'rozłóż na maks. (śr. 48h)',
+      dissolveMaxed: 'rozłóż wymaksowane (śr. 48h)',
     },
   },
   it: {
@@ -204,7 +204,7 @@ export default {
         thin: 'Debole',
         spec: 'Speculativo',
       },
-      dissolveMaxed: 'dissolvi al max. (media 48h)',
+      dissolveMaxed: 'dissolvi al grado max (media 48h)',
     },
   },
   uk: {
@@ -221,7 +221,7 @@ export default {
         thin: 'Слабкий',
         spec: 'Спекулятивний',
       },
-      dissolveMaxed: 'розкласти на макс. (сер. 48 год)',
+      dissolveMaxed: 'розчинення на макс. ранзі (сер. за 48 год)',
     },
   },
 }

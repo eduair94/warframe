@@ -1,67 +1,67 @@
 {
   "slug": "quests",
-  "eyebrow": "Centre de connaissances · Quêtes & Histoire",
+  "eyebrow": "Centre de connaissances · Quêtes et histoire",
   "title": "Ordre des quêtes et de l'histoire",
-  "lede": "Les quêtes de Warframe ne sont pas du contenu secondaire — c'est ainsi que le jeu vous confie l'Operator, le Helminth, le Railjack et certains des meilleurs rebondissements du jeu vidéo. Voici l'ordre dans lequel les jouer, ce que chacune débloque, et la quête unique que presque tout le monde commence trop tôt.",
+  "lede": "Suivez l'histoire de Warframe, des premières quêtes jusqu'à Tau. Vérifiez la condition d'accès actuelle à Duviri, les chapitres de Prologue to Tau et ce qu'il faut préparer avant de commencer la nouvelle quête, sans spoilers sur l'histoire.",
   "category": "start",
   "readMins": 10,
   "stats": [
     {
       "num": "40+",
-      "label": "quêtes du jeu",
+      "label": "quêtes dans le jeu",
       "tone": "good"
     },
     {
-      "num": "None",
-      "label": "Palier de Maîtrise requis pour les quêtes de l'histoire principale",
+      "num": "Codex",
+      "label": "Vérifiez la condition de votre prochaine quête",
       "tone": "gold"
     },
     {
-      "num": "Day 1",
-      "label": "Duviri est jouable presque immédiatement",
+      "num": "Uranus",
+      "label": "Jonction requise pour accéder à Duviri",
       "tone": "alt"
     },
     {
       "num": "Free",
-      "label": "chaque quête — sans aucun Platinum, jamais",
+      "label": "toutes les quêtes — sans platinum, jamais",
       "tone": "good"
     }
   ],
   "sections": [
     {
       "id": "why-quests",
-      "title": "Pourquoi les quêtes importent plus que tout le reste",
+      "title": "Pourquoi les quêtes comptent plus que tout le reste",
       "blocks": [
         {
           "type": "p",
-          "text": "Dans la plupart des looter-shooters, la campagne est un échauffement que l'on bâche rapidement. Dans Warframe, c'est tout le contraire : **les quêtes sont le système de distribution des mécaniques fondamentales du jeu.** L'Operator, le Helminth, le Railjack, les Necramechs, les mondes ouverts, le Focus et tout le endgame sont verrouillés derrière des quêtes d'histoire. Passez-les, et vous ne jouez qu'à une fraction du jeu."
+          "text": "Dans la plupart des looter-shooters, la campagne est un échauffement qu'on expédie. Dans Warframe, c'est l'inverse : **les quêtes sont le moyen par lequel le jeu vous livre ses mécaniques principales.** L'Operator, le Helminth, le Railjack, les Necramechs, les mondes ouverts, le focus et tout le contenu de fin de jeu sont verrouillés derrière des quêtes d'histoire. Si vous les ignorez, vous ne jouez qu'à une fraction du jeu."
         },
         {
           "type": "p",
-          "text": "Elles sont également gratuites. Vous ne payez jamais de Platinum pour une quête, et en terminer une vous récompense généralement avec une Warframe ou une arme complète en plus du déblocage. Si vous vous demandez quoi faire ensuite en tant que nouveau joueur, la réponse honnête est presque toujours : **faites la quête suivante.** Pour une vue d'ensemble, associez cette page au [Guide de progression](/guides/progression) et au [Guide du nouveau joueur](/guides/new-player)."
+          "text": "Elles sont aussi gratuites. Vous ne payez jamais de platinum pour une quête, et en terminer une rapporte généralement une Warframe ou une arme complète en plus du déblocage. Si vous vous demandez quoi faire ensuite en tant que nouveau joueur, la réponse honnête est presque toujours : **faites la prochaine quête.** Pour une vue d'ensemble, associez cette page au [guide de progression](/guides/progression) et au [guide du nouveau joueur](/guides/new-player)."
         },
         {
           "type": "kv",
           "kv": [
             {
               "k": "Première quête",
-              "v": "Vor's Prize (Terre)"
+              "v": "Vor's Prize (Earth)"
             },
             {
               "k": "La révélation charnière",
               "v": "The Second Dream"
             },
             {
-              "k": "Le point culminant de la saga",
+              "k": "L'apogée de la saga",
               "v": "The New War"
             },
             {
               "k": "Où les trouver",
-              "v": "Codex → Onglet Quêtes"
+              "v": "Codex → onglet Quêtes"
             },
             {
               "k": "Coût",
-              "v": "Gratuit — aucun Platinum, jamais"
+              "v": "Gratuit — sans platinum, jamais"
             }
           ]
         }
@@ -69,19 +69,19 @@
     },
     {
       "id": "order-rule",
-      "title": "La seule règle : suivez la flèche (avec une seule exception)",
+      "title": "Suivez le parcours des quêtes et vérifiez les conditions de déblocage",
       "blocks": [
         {
           "type": "p",
-          "text": "Le Warframe moderne marque une **quête recommandée** sur votre Navigation et vous oriente vers elle au fur et à mesure que vous complétez la carte céleste. Pour 95 % de l'histoire, suivez simplement cette flèche — l'ordre prévu est également le bon ordre pour éviter les spoilers, car chaque grande quête est conçue pour s'enchaîner après les précédentes."
+          "text": "Le Warframe actuel indique une **quête recommandée** dans votre Navigation et vous guide vers elle à mesure que vous terminez la carte stellaire. Pour 95 % de l'histoire, suivez simplement cette flèche — l'ordre prévu est aussi le bon ordre pour éviter les spoilers, car chaque grande quête est conçue pour arriver après celles qui la précèdent."
         },
         {
           "type": "p",
-          "text": "La seule quête dont le moment idéal fait réellement débat est **The Duviri Paradox.** Elle n'a presque aucun prérequis — vous pouvez l'atteindre dès vos premières heures de jeu (les nouveaux comptes peuvent même commencer leur voyage à Duviri), et DE la place désormais *tôt* dans l'ordre recommandé — pourtant, son histoire s'appuie sur des révélations bien plus tardives. Ce décalage est le débat le plus courant sur l'ordre des quêtes sur r/Warframe (\"pourquoi est-ce même une option mdr\")."
+          "text": "**The Duviri Paradox nécessite de débloquer la Uranus Junction sur Saturn.** Ce n'est pas une option de départ pour un compte neuf. Le [guide officiel de Duviri](https://www.warframe.com/en/guides/quest-guide/the-duviri-paradox) indique qu'elle devient un prérequis de l'histoire principale à partir de **The Hex**."
         },
         {
           "type": "warn",
-          "text": "Duviri est un excellent farm dans lequel vous pouvez vous lancer très tôt pour obtenir des adaptateurs Incarnon Genesis et des ressources. Mais l'*histoire* de Duviri s'apprécie le mieux une fois que vous avez vu les grandes révélations — ainsi, de nombreux joueurs profitent du gameplay tôt et gardent la narration pour après **The Second Dream, The War Within et The New War.** Notez que Duviri est désormais une quête principale complète et un prérequis pour la toute nouvelle intrigue de 1999, vous finirez donc par la terminer de toute façon."
+          "text": "Débloquer la quête de Duviri n'est pas la même chose que débloquer les récompenses du Circuit en Steel Path. Les récompenses Incarnon exigent la difficulté Steel Path ; commencer Duviri ne débloque pas immédiatement ce farm. Consultez le [guide de Duviri](/guides/duviri) et vérifiez la difficulté disponible dans votre Navigation."
         }
       ]
     },
@@ -91,41 +91,41 @@
       "blocks": [
         {
           "type": "p",
-          "text": "C'est la colonne vertébrale cinématique — la chaîne de quêtes 'canon' qui porte l'intrigue de votre réveil jusqu'à nos jours. Les exigences changent légèrement d'un patch à l'autre, considérez donc la colonne des prérequis comme une *indication générale* et confirmez les conditions exactes actuelles sur le [wiki officiel](https://wiki.warframe.com/w/Quest). Les descriptions sont délibérément gardées légères en spoilers."
+          "text": "C'est la colonne vertébrale cinématique — l'enchaînement des quêtes « canon » qui portent l'intrigue depuis votre éveil jusqu'à aujourd'hui. Les conditions changent légèrement d'un patch à l'autre : considérez donc la colonne des prérequis comme la *forme générale* de la condition et vérifiez les conditions exactes actuelles sur le [wiki officiel](https://wiki.warframe.com/w/Quest). Les descriptions évitent volontairement les spoilers."
         },
         {
           "type": "table",
           "table": {
             "columns": [
               "Quête",
-              "Verrou / Prérequis",
-              "Pourquoi elle est importante (sans spoiler)"
+              "Condition / prérequis",
+              "Pourquoi elle compte (sans spoilers)"
             ],
             "rows": [
               [
                 "Vor's Prize",
-                "Commence sur la Terre après l'intro",
-                "Le véritable tutoriel — votre première Warframe, la Fonderie et la carte céleste"
+                "Commence sur Earth après l'introduction",
+                "Le véritable tutoriel — votre première Warframe, la Foundry et la carte stellaire"
               ],
               [
-                "Quêtes d'introduction initiales",
-                "Tâches de la carte céleste + Jonctions (The Archwing, Stolen Dreams, The New Strange, Natah…)",
-                "Débloque l'Archwing et les compagnons, et prépare discrètement les grandes révélations"
+                "Premières quêtes d'introduction",
+                "Carte stellaire + tâches de Jonction (The Archwing, Stolen Dreams, The New Strange, Natah…)",
+                "Débloquez l'Archwing et les compagnons, et préparez discrètement les grandes révélations"
               ],
               [
                 "The Second Dream",
                 "Atteignez les planètes extérieures et terminez Natah",
-                "Le tournant majeur — débloque votre Operator. Lancez-vous complètement à l'aveugle"
+                "Le retournement charnière — débloque votre Operator. Lancez-vous sans rien savoir"
               ],
               [
                 "The War Within",
-                "The Second Dream (l'ancien verrou du MR 5 a été supprimé)",
-                "Pouvoirs de l'Operator en combat et accès à du contenu plus profond du Void"
+                "The Second Dream (l'ancienne condition de MR 5 a été supprimée)",
+                "Pouvoirs de l'Operator au combat et accès à du contenu Void plus avancé"
               ],
               [
                 "Chains of Harrow",
                 "The War Within",
-                "Un chapitre teinté d'horreur ; débloque la warframe Harrow"
+                "Un chapitre teinté d'horreur ; débloque la Warframe Harrow"
               ],
               [
                 "The Sacrifice",
@@ -134,36 +134,81 @@
               ],
               [
                 "The New War",
-                "The Sacrifice + quêtes de monde ouvert & de prologue",
-                "Le point culminant de l'histoire et un changement de rythme radical"
+                "The Sacrifice + quêtes des mondes ouverts et prologues",
+                "L'apogée de l'histoire et un changement de rythme radical"
               ],
               [
                 "Whispers in the Walls",
                 "The New War",
-                "Ouvre le Sanctum Anatomica, les Netracells et le farming d'arcanes"
+                "Ouvre le Sanctum Anatomica, les Netracells et le farm d'arcanes"
               ],
               [
-                "Derniers chapitres",
-                "Histoire précédente terminée",
-                "The Lotus Eaters, The Hex (Warframe: 1999 / Höllvania), The Old Peace et Jade Shadows — de nouveaux chapitres sortent souvent, alors consultez le wiki pour connaître l'ordre actuel"
+                "Les chapitres de la Void War",
+                "Suivez les conditions du Codex pour chaque quête",
+                "The Lotus Eaters → The Hex → The Old Peace → Prologue to Tau ; terminez Duviri avant The Hex"
+              ],
+              [
+                "Tau",
+                "Terminez Prologue to Tau et Rising Tide ; installez le Reliquary Drive du Railjack",
+                "Ouvre Fornax et Perita dans le système Tau"
               ]
             ],
-            "note": "De courtes quêtes de 'prologue' (Apostasy Prologue, Chimera Prologue) font le pont entre les grandes et se déclenchent automatiquement lorsque vous remplissez leurs conditions."
+            "note": "De courtes quêtes « prologues » (Apostasy Prologue, Chimera Prologue) font le lien entre les grandes et se déclenchent automatiquement lorsque vous remplissez leurs conditions."
           }
         },
         {
           "type": "info",
-          "text": "Vous ne pouvez littéralement pas toutes les enchaîner le premier jour — les verrous vous obligent à progresser. La progression sur la carte céleste et les prérequis de quête signifient que l'histoire se rythme naturellement sur des dizaines d'heures de jeu."
+          "text": "Vous ne pouvez littéralement pas tout enchaîner dès le premier jour — les conditions vous obligent à progresser. La progression sur la carte stellaire et les prérequis des quêtes répartissent naturellement l'histoire sur des dizaines d'heures de jeu."
+        }
+      ]
+    },
+    {
+      "id": "tau",
+      "title": "Comment commencer Tau : prérequis et préparation",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "**Tau est sortie avec l'Update 45 le 9 décembre 2026.** Terminez les quêtes principales jusqu'aux trois chapitres de Prologue to Tau : **Lua, Vessel et Eris Mortem**. Lancez ensuite Tau depuis le Codex. Consultez les [notes officielles de l'Update 45](https://www.warframe.com/en/patch-notes/pc/45-0-0) pour connaître les conditions à la sortie."
+        },
+        {
+          "type": "p",
+          "text": "**Vérifiez aussi votre Railjack.** Digital Extremes confirme que Tau nécessite également **Rising Tide** et un **Reliquary Drive** installé dans sa [mise à jour du 24 décembre](https://www.warframe.com/en/news/warframe-over-the-holidays). Utilisez le [guide du Railjack](/guides/railjack) en parallèle des conditions de votre Codex."
+        },
+        {
+          "type": "steps",
+          "ordered": true,
+          "steps": [
+            {
+              "h": "Vérifiez le prérequis manquant",
+              "p": "Terminez les chapitres de prologue requis et Rising Tide, puis vérifiez que le Reliquary Drive est installé sur votre Railjack avant de réessayer Tau."
+            },
+            {
+              "h": "Préparez vos équipements",
+              "p": "Choisissez l'équipement et l'apparence de votre Warframe, de votre Operator et de votre Drifter avant de commencer."
+            },
+            {
+              "h": "Prévoyez du temps",
+              "p": "Digital Extremes estime la durée à environ deux heures. Le reste du contenu du jeu reste accessible tant que cette quête est active."
+            },
+            {
+              "h": "Trouvez le nouveau système",
+              "p": "Après avoir terminé Tau, utilisez l'option Tau de la console de Navigation pour visiter Fornax et Perita."
+            }
+          ]
+        },
+        {
+          "type": "tip",
+          "text": "Vous revenez après une longue pause ? Utilisez le [guide de progression](/guides/progression) pour identifier vos anciens déblocages, puis suivez les conditions indiquées dans votre Codex au lieu de passer directement à un nouveau farm."
         }
       ]
     },
     {
       "id": "system-quests",
-      "title": "Quêtes de déblocage de système à ne pas manquer",
+      "title": "Les quêtes qui débloquent des systèmes à ne pas manquer",
       "blocks": [
         {
           "type": "p",
-          "text": "Chacune d'elles greffe un système entier sur votre compte. La plupart des joueurs les font vers le milieu du jeu, à mesure qu'ils débloquent les planètes concernées. Si une fonctionnalité majeure semble 'manquante' dans votre jeu, elle est presque toujours verrouillée derrière l'une de ces quêtes."
+          "text": "Chacune d'elles ajoute un système entier à votre compte. La plupart des joueurs les font vers le milieu de partie, à mesure qu'ils ouvrent les planètes concernées. Si une énorme fonctionnalité semble « manquer » dans votre jeu, elle est presque toujours verrouillée derrière l'une d'elles."
         },
         {
           "type": "table",
@@ -171,74 +216,74 @@
             "columns": [
               "Quête",
               "Débloque",
-              "Pourquoi s'en soucier"
+              "Pourquoi la faire"
             ],
             "rows": [
               [
                 "Howl of the Kubrow",
                 "Compagnon Kubrow",
-                "Votre premier animal de compagnie et un premier aperçu du farming libre"
+                "Votre premier animal de compagnie et un premier aperçu du farming sans fin"
               ],
               [
                 "Saya's Vigil",
-                "Cetus & les Plains of Eidolon",
-                "Pêche, minage, chasses aux Eidolons et farming de Focus"
+                "Cetus et les Plains of Eidolon",
+                "Pêche, minage, chasses aux Eidolon et farming de focus"
               ],
               [
                 "Vox Solaris",
-                "Fortuna & l'Orb Vallis",
+                "Fortuna et l'Orb Vallis",
                 "Deuxième monde ouvert, K-Drives, Profit-Taker, plus de réputation"
               ],
               [
                 "Heart of Deimos",
-                "Cambion Drift, Necramechs & le Helminth",
-                "L'assimilation de capacités via le Helminth est un système de puissance de premier ordre"
+                "Cambion Drift, Necramechs et le Helminth",
+                "Transférer des capacités via le Helminth est un système de puissance de premier ordre"
               ],
               [
                 "Rising Tide",
                 "Railjack",
-                "Construisez votre propre vaisseau pour le combat spatial et gagnez rapidement de l'affinité"
+                "Construisez votre propre vaisseau pour le combat spatial et une affinité rapide"
               ],
               [
                 "The Duviri Paradox",
-                "Duviri & adaptateurs Incarnon Genesis",
-                "D'excellentes récompenses très tôt — de nombreux joueurs gardent les éléments de l'histoire pour plus tard"
+                "Activités de Duviri et le Circuit",
+                "Déblocage de la Uranus Junction ; les récompenses Steel Path ont des conditions distinctes"
               ]
             ]
           }
         },
         {
           "type": "p",
-          "text": "Plusieurs d'entre elles ouvrent la voie à des guides complets sur ce site : le [guide du Helminth](/guides/helminth) (de Heart of Deimos), le [guide du Railjack](/guides/railjack) (de Rising Tide), le [guide de l'Eidolon](/guides/eidolon) et le [farming de Focus](/guides/focus) (de Saya's Vigil), ainsi que le [guide de Duviri](/guides/duviri)."
+          "text": "Plusieurs d'entre elles sont la porte d'entrée de guides entiers sur ce site : le [guide du Helminth](/guides/helminth) (à partir de Heart of Deimos), le [guide du Railjack](/guides/railjack) (à partir de Rising Tide), le [guide des Eidolon](/guides/eidolon) et le [farming de focus](/guides/focus) (à partir de Saya's Vigil), ainsi que le [guide de Duviri](/guides/duviri)."
         }
       ]
     },
     {
       "id": "gating",
-      "title": "Comment les quêtes sont verrouillées (jonctions, prérequis & carte céleste)",
+      "title": "Comment les quêtes sont verrouillées (jonctions, prérequis et carte stellaire)",
       "blocks": [
         {
           "type": "p",
-          "text": "Les nouveaux joueurs demandent souvent pourquoi une quête 'n'apparaît pas'. Warframe ne vous donne jamais toute l'histoire d'un coup — il distille les quêtes à travers quelques types de verrous. Comprendre cela vous indique exactement quoi faire ensuite."
+          "text": "Les nouveaux joueurs demandent souvent pourquoi une quête « n'apparaît pas ». Warframe ne vous donne jamais toute l'histoire d'un coup — il distille les quêtes à travers quelques types de conditions. Les comprendre vous indique exactement quoi faire ensuite."
         },
         {
           "type": "list",
           "items": [
-            "**Progression sur la carte céleste** — la plupart des quêtes n'apparaissent que lorsque vous avez débloqué la planète sur laquelle elles se déroulent. Continuez à nettoyer les nœuds et les Jonctions pour progresser vers l'extérieur.",
-            "**Jonctions** — les nœuds spéciaux reliant les planètes. Chacune a une liste de tâches à accomplir, et certaines de ces tâches consistent littéralement à 'terminer la quête X'. Les Jonctions sont le principal mécanisme de rythme en début de jeu.",
-            "**Palier de Maîtrise** — historiquement, quelques quêtes (notamment The War Within) nécessitaient un MR minimum, mais DE a supprimé les exigences de Palier de Maîtrise pour les quêtes de l'histoire principale, de sorte que la campagne ne dépend plus de votre rang. Le MR bloque toujours les armes, les mods et le volume de vos échanges, il vaut donc la peine d'augmenter son niveau de toute façon — voir le [guide du Palier de Maîtrise](/guides/mastery-rank).",
-            "**Quêtes précédentes** — la trame principale est une chaîne : chaque grande quête nécessite la précédente, vous ne pouvez donc pas choisir de faire The New War sans faire les révélations qui la préparent."
+            "**Progression sur la carte stellaire** — la plupart des quêtes n'apparaissent qu'une fois débloquée la planète sur laquelle elles se déroulent. Continuez à terminer des nodes et des Jonctions pour avancer.",
+            "**Jonctions** — les nodes spéciaux qui relient les planètes. Chacune a une liste de tâches, et certaines sont littéralement « terminer la quête X ». Les Jonctions sont le principal mécanisme de rythme du début de jeu.",
+            "**Mastery Rank** — par le passé, quelques quêtes (notamment The War Within) exigeaient un MR minimum, mais DE a supprimé les conditions de Mastery Rank des quêtes principales, si bien que la campagne ne se bloque plus sur votre rang. Le MR conditionne toujours les armes, les mods et le volume d'échanges possible, il vaut donc la peine de le monter — voir le [guide du Mastery Rank](/guides/mastery-rank).",
+            "**Quêtes précédentes** — la trame principale est une chaîne : chaque grande quête exige la précédente, vous ne pouvez donc pas choisir directement The New War sans avoir vécu les révélations qui la préparent."
           ]
         },
         {
           "type": "tip",
-          "text": "Bloqué ? Ouvrez un nœud de Jonction et lisez sa liste de prérequis — il indiquera la quête ou la tâche exacte qui vous manque. Compléter les Jonctions est généralement le moyen le plus rapide de 'débloquer' le chapitre suivant de l'histoire."
+          "text": "Bloqué ? Ouvrez un node de Jonction et lisez sa liste de conditions — elle nommera la quête ou la tâche exacte qui vous manque. Terminer des Jonctions est généralement le moyen le plus rapide de « débloquer » le chapitre suivant de l'histoire."
         }
       ]
     },
     {
       "id": "starting",
-      "title": "Comment lancer, suivre & rejouer une quête",
+      "title": "Comment lancer, suivre et rejouer une quête",
       "blocks": [
         {
           "type": "steps",
@@ -246,58 +291,58 @@
           "steps": [
             {
               "h": "Ouvrez le Codex",
-              "p": "Depuis votre Orbiter, allez sur la console du Codex (ou le menu de pause) et sélectionnez l'onglet Quêtes. Chaque quête que vous avez débloquée se trouve ici."
+              "p": "Depuis votre Orbiter, allez à la console du Codex (ou au menu pause) et sélectionnez l'onglet Quêtes. Toutes les quêtes que vous avez débloquées s'y trouvent."
             },
             {
               "h": "Activez la quête",
-              "p": "Choisissez la quête et activez-la. Elle est désormais signalée sur votre Navigation avec sa propre chaîne de missions."
+              "p": "Choisissez la quête et rendez-la active. Elle est alors signalée dans votre Navigation avec sa propre chaîne de missions."
             },
             {
-              "h": "Volez vers le nœud indiqué",
-              "p": "Ouvrez la Navigation — la prochaine mission de la quête est mise en surbrillance. Certaines quêtes déclenchent plutôt une cinématique dès que vous les débloquez ; suivez simplement les instructions."
+              "h": "Rendez-vous au node indiqué",
+              "p": "Ouvrez la Navigation — la prochaine mission de la quête est mise en évidence. Certaines quêtes déclenchent plutôt une cinématique dès que vous les débloquez ; suivez simplement les indications."
             },
             {
               "h": "Terminez la chaîne",
-              "p": "Les quêtes se déroulent comme une suite de missions entrecoupées d'éléments d'histoire. Terminez-les dans l'ordre pour obtenir la récompense et débloquer le système associé à la quête."
+              "p": "Les quêtes se déroulent comme une suite de missions entrecoupées de moments narratifs. Terminez-les dans l'ordre pour obtenir la récompense et débloquer le système que la quête verrouille."
             }
           ]
         },
         {
           "type": "tip",
-          "text": "Vous pouvez **rejouer n'importe quelle quête terminée** depuis l'onglet Codex → Quêtes pour revoir l'histoire — mais vous n'obtenez les récompenses d'objets (pièces de Warframe, armes) que la première fois. Rejouer ne vous enlève jamais rien, vous pouvez donc revisiter vos favorites en toute sécurité."
+          "text": "Vous pouvez **rejouer n'importe quelle quête terminée** depuis Codex → onglet Quêtes pour revoir l'histoire — mais vous n'obtenez les récompenses en objets (pièces de Warframe, armes) que la première fois. Rejouer ne vous retire jamais rien, vous pouvez donc revisiter vos préférées sans risque."
         }
       ]
     },
     {
       "id": "spoilers",
-      "title": "Spoilers : s'il vous plaît, lancez-vous à l'aveugle",
+      "title": "Spoilers : lancez-vous sans rien savoir",
       "blocks": [
         {
           "type": "p",
-          "text": "The Second Dream, The War Within, The Sacrifice et The New War contiennent des révélations que les joueurs de longue date considèrent encore comme faisant partie des meilleurs moments du jeu vidéo. Elles ont le plus d'impact lorsque vous n'avez aucune idée de ce qui vous attend — c'est exactement pourquoi la communauté les protège farouchement."
+          "text": "The Second Dream, The War Within, The Sacrifice et The New War contiennent des révélations que les joueurs de longue date citent encore parmi les meilleurs moments du jeu vidéo. Elles frappent le plus fort quand vous n'avez aucune idée de ce qui vous attend — c'est précisément pourquoi la communauté les protège farouchement."
         },
         {
           "type": "quote",
-          "text": "Le meilleur conseil pour Warframe : ne regardez pas de résumé de l'histoire, ne cherchez pas le dénouement sur Google, ne laissez pas un coéquipier vous spoiler. Jouez simplement les quêtes dans l'ordre et laissez le jeu vous surprendre.",
+          "text": "Le meilleur conseil sur Warframe : ne regardez pas de résumé de l'histoire, ne cherchez pas le retournement sur Google, ne laissez pas un coéquipier vous le gâcher. Jouez simplement les quêtes dans l'ordre et laissez le jeu vous surprendre.",
           "cite": "Consensus de r/Warframe"
         },
         {
           "type": "warn",
-          "text": "Évitez les vidéos du genre 'l'histoire complète expliquée' avant d'avoir réellement joué la quête — les miniatures à elles seules spoilent régulièrement les plus grandes révélations. Si vous voulez vous préparer, regardez des guides d'*ordre/progression* sans spoiler, pas des résumés de l'histoire."
+          "text": "Évitez les vidéos « toute l'histoire expliquée » tant que vous n'avez pas joué la quête — les miniatures à elles seules gâchent régulièrement les plus grandes révélations. Si vous voulez vous préparer, regardez des guides d'*ordre/progression* sans spoilers, pas des résumés du lore."
         }
       ]
     },
     {
       "id": "endgame",
-      "title": "Où mène l'histoire : le endgame",
+      "title": "Où mène l'histoire : la fin de jeu",
       "blocks": [
         {
           "type": "p",
-          "text": "Terminer la trame principale ne met pas fin au jeu — cela l'*ouvre*. Compléter l'histoire est la porte d'entrée vers le Steel Path, les Kuva Liches, le circuit de Duviri et les systèmes de puissance plus profonds. The New War en particulier active plusieurs leviers du endgame à la fois."
+          "text": "Terminer la trame principale ne met pas fin au jeu — cela l'*ouvre*. Finir l'histoire est la porte d'entrée vers le Steel Path, les Kuva Liches, le circuit de Duviri et les systèmes de puissance avancés. The New War en particulier active d'un coup plusieurs éléments de fin de jeu."
         },
         {
           "type": "p",
-          "text": "Cela vous connecte également à l'économie de Warframe. Les quêtes d'histoire vous offrent des frames et des armes gratuitement, mais le Platinum qui alimente tout le reste provient des pièces Prime — ainsi, une fois la campagne terminée, le farming et les échanges prennent le relais. Apprenez le cycle économique avec le [guide du Platinum](/guides/platinum) et le [guide des Reliques](/guides/relics)."
+          "text": "Cela vous connecte aussi à l'économie de Warframe. Les quêtes d'histoire vous offrent des frames et des armes gratuitement, mais le platinum qui alimente tout le reste vient des pièces Prime — ainsi, une fois la campagne terminée, le farming et le commerce prennent le relais. Apprenez la boucle pour gagner de l'argent avec le [guide du Platinum](/guides/platinum) et le [guide des Relics](/guides/relics)."
         },
         {
           "type": "links",
@@ -306,16 +351,16 @@
               "label": "Guide du Steel Path",
               "to": "/guides/steel-path",
               "icon": "skull",
-              "note": "Mode difficile post-histoire + Steel Essence"
+              "note": "Mode difficile après l'histoire + Steel Essence"
             },
             {
-              "label": "Guide de farming de Kuva",
+              "label": "Guide du farm de Kuva",
               "to": "/guides/kuva",
               "icon": "chess-rook",
-              "note": "Alimentez les rivens & les armes Kuva — et le système de némésis des Liches"
+              "note": "Alimentez les rivens et les armes Kuva — et le système de némésis des Liches"
             },
             {
-              "label": "Outil de valeur des Reliques",
+              "label": "Outil de valeur des reliques",
               "to": "/relics-value",
               "icon": "diamond-stone",
               "note": "Ouvrir ou vendre ? Plat attendu par relique"
@@ -324,10 +369,10 @@
               "label": "Meilleures reliques à farmer",
               "to": "/relic-farming",
               "icon": "cube-scan",
-              "note": "Quelles reliques rapportent le plus par mission"
+              "note": "Les reliques qui rapportent le plus par run"
             },
             {
-              "label": "Outil de valeur des Ducats",
+              "label": "Outil de valeur en ducats",
               "to": "/ducats",
               "icon": "cash",
               "note": "Meilleures pièces Prime à échanger contre des ducats"
@@ -336,7 +381,7 @@
               "label": "Carte des lieux de drop",
               "to": "/star-chart-3d",
               "icon": "map-search",
-              "note": "Trouvez où tout s'obtient"
+              "note": "Trouvez où tombe n'importe quel objet"
             }
           ]
         }
@@ -345,32 +390,36 @@
   ],
   "faqs": [
     {
-      "q": "Dans quel ordre dois-je faire les quêtes de Warframe ?",
-      "a": "Suivez la flèche de quête recommandée par le jeu — elle correspond à l'ordre prévu de l'histoire. La trame cinématique se déroule ainsi : Vor's Prize → quêtes d'introduction initiales → The Second Dream → The War Within → Chains of Harrow → The Sacrifice → The New War, puis les chapitres plus récents (Whispers in the Walls, The Lotus Eaters, The Hex de 1999 et au-delà). La seule quête dont le moment idéal fait débat parmi les joueurs est The Duviri Paradox — vous pouvez y jouer très tôt, mais son histoire s'apprécie mieux plus tard. Voir l'explication complète dans le [guide de progression](/guides/progression)."
+      "q": "Dans quel ordre faire les quêtes de Warframe ?",
+      "a": "Suivez les conditions de votre Codex et le [guide officiel des quêtes](https://www.warframe.com/en/guides/quest-guide). Les chapitres suivants passent par The Lotus Eaters, The Hex, The Old Peace et Prologue to Tau, puis Tau. Consultez le [guide de progression](/guides/progression) pour la feuille de route plus large."
     },
     {
-      "q": "Dois-je faire The Duviri Paradox avant ou après The New War ?",
-      "a": "Côté gameplay, vous pouvez accéder à Duviri dès vos premières heures, et c'est un excellent farm de début de jeu pour les adaptateurs Incarnon Genesis et les ressources — DE le place même tôt dans l'ordre recommandé. Côté histoire, cependant, il fait référence à des révélations bien plus tardives, de sorte que de nombreux joueurs préfèrent ne vivre la narration de Duviri qu'après The New War (ou du moins après The Second Dream et The War Within). Dans tous les cas, vous finirez par la terminer : Duviri est désormais une quête principale et un prérequis pour la toute nouvelle intrigue de 1999."
+      "q": "Faut-il faire The Duviri Paradox avant ou après The New War ?",
+      "a": "La condition d'accès est la Uranus Junction sur Saturn. Vous pouvez choisir quand jouer la quête après l'avoir débloquée, mais vous devez la terminer avant The Hex. Les récompenses Incarnon du Circuit nécessitent le Steel Path, et pas seulement d'avoir terminé la quête."
     },
     {
-      "q": "Quelle est la quête la plus importante dans Warframe ?",
-      "a": "The Second Dream. C'est le rebondissement emblématique de la série et cela débloque votre Operator, qui est requis pour le Focus, les chasses aux Eidolons, le système de Kuva Lich et une grande partie du endgame. The War Within et The New War s'appuient directement dessus, faisant de The Second Dream le pivot sur lequel repose toute l'histoire. Lancez-vous sans aucun spoiler."
+      "q": "Quelle est la quête la plus importante de Warframe ?",
+      "a": "The Second Dream. C'est le retournement emblématique de la série et elle débloque votre Operator, nécessaire pour le focus, les chasses aux Eidolon, le système des Kuva Liches et une grande partie de la fin de jeu. The War Within et The New War s'appuient directement sur elle : The Second Dream est donc le pivot de toute l'histoire. Lancez-vous sans le moindre spoiler."
     },
     {
-      "q": "Les quêtes de Warframe sont-elles obligatoires, ou puis-je les passer ?",
-      "a": "Les petites quêtes secondaires sont facultatives, mais les quêtes de la trame principale ne le sont pas vraiment — elles bloquent l'accès à l'Operator, au Railjack, au Helminth, aux mondes ouverts et au endgame, et plusieurs sont obligatoires pour les Jonctions afin de progresser sur la carte céleste. Vous pouvez jouer à votre propre rythme, mais passer les grandes quêtes signifie vous priver de la plupart des systèmes du jeu."
+      "q": "Les quêtes de Warframe sont-elles obligatoires, ou puis-je les ignorer ?",
+      "a": "Les petites quêtes secondaires sont facultatives, mais les quêtes de la trame principale ne le sont pratiquement pas — elles verrouillent l'Operator, le Railjack, le Helminth, les mondes ouverts et la fin de jeu, et plusieurs sont strictement exigées par des Jonctions pour avancer sur la carte stellaire. Vous pouvez jouer à votre rythme, mais ignorer les grandes quêtes revient à vous priver de la plupart des systèmes du jeu."
     },
     {
       "q": "Comment débloquer The Second Dream et The War Within ?",
-      "a": "The Second Dream apparaît une fois que vous avez progressé sur la carte céleste vers les planètes plus lointaines et terminé la quête d'introduction Natah. The War Within ne nécessite ensuite que de terminer The Second Dream — DE a supprimé l'ancienne exigence de Palier de Maîtrise, il n'y a donc plus de verrou de MR strict. Les exigences peuvent varier légèrement entre les mises à jour, confirmez donc les conditions exactes actuelles sur le [wiki officiel](https://wiki.warframe.com/w/Quest)."
+      "a": "The Second Dream apparaît une fois que vous avez avancé sur la carte stellaire jusqu'aux planètes les plus lointaines et terminé la quête d'introduction Natah. The War Within exige ensuite seulement d'avoir terminé The Second Dream — DE a supprimé l'ancienne condition de Mastery Rank, il n'y a donc plus de blocage strict lié au MR. Les conditions peuvent légèrement changer d'une mise à jour à l'autre, vérifiez donc les conditions exactes actuelles sur le [wiki officiel](https://wiki.warframe.com/w/Quest)."
     },
     {
       "q": "Puis-je rejouer les quêtes de Warframe ?",
-      "a": "Oui. Allez dans Codex → Quêtes et sélectionnez n'importe quelle quête terminée pour la rejouer et revoir l'histoire. Vous ne recevez les récompenses d'objets (pièces de Warframe, armes) que lors de votre première réussite, mais rejouer ne supprime jamais ce que vous avez déjà gagné, vous pouvez donc y revenir en toute sécurité."
+      "a": "Oui. Allez dans Codex → Quêtes et sélectionnez n'importe quelle quête terminée pour la rejouer et revoir l'histoire. Vous ne recevez les récompenses en objets (pièces de Warframe, armes) qu'à la première réussite, mais rejouer ne supprime jamais rien de ce que vous avez déjà gagné, vous pouvez donc y revenir sans risque."
     },
     {
-      "q": "Pourquoi une quête ne s'affiche-t-elle pas chez moi ?",
-      "a": "Elle est bloquée par quelque chose que vous n'avez pas encore fait — généralement la progression sur la carte céleste, une tâche de Jonction ou une quête antérieure de la chaîne. Ouvrez le nœud de Jonction le plus proche et lisez sa liste de prérequis ; il indiquera la quête ou la tâche exacte qui vous manque, ce qui est presque toujours le chemin le plus rapide pour débloquer le chapitre suivant."
+      "q": "Pourquoi une quête n'apparaît-elle pas chez moi ?",
+      "a": "Elle est verrouillée par quelque chose que vous n'avez pas encore fait — généralement la progression sur la carte stellaire, une tâche de Jonction ou une quête antérieure de la chaîne. Ouvrez le node de Jonction le plus proche et lisez sa liste de conditions ; elle nommera la quête ou la tâche exacte qui vous manque, ce qui est presque toujours le chemin le plus rapide pour débloquer le chapitre suivant."
+    },
+    {
+      "q": "Comment débloquer la quête Tau ?",
+      "a": "Terminez les chapitres Lua, Vessel et Eris Mortem de Prologue to Tau ainsi que Rising Tide. Installez le Reliquary Drive de votre Railjack, puis lancez Tau depuis le Codex."
     }
   ],
   "videos": [
@@ -391,6 +440,22 @@
     }
   ],
   "sources": [
+    {
+      "label": "Warframe — Warframe Over the Holidays: Tau requirements (December 24, 2026)",
+      "href": "https://www.warframe.com/en/news/warframe-over-the-holidays"
+    },
+    {
+      "label": "Warframe — Update 45: Tau (December 9, 2026)",
+      "href": "https://www.warframe.com/en/patch-notes/pc/45-0-0"
+    },
+    {
+      "label": "Warframe — Official Quest Guide",
+      "href": "https://www.warframe.com/en/guides/quest-guide"
+    },
+    {
+      "label": "Warframe — The Duviri Paradox",
+      "href": "https://www.warframe.com/en/guides/quest-guide/the-duviri-paradox"
+    },
     {
       "label": "Official Warframe Wiki — Quest (recommended order & prerequisites)",
       "href": "https://wiki.warframe.com/w/Quest",
@@ -422,25 +487,25 @@
       "label": "Guide du nouveau joueur",
       "to": "/guides/new-player",
       "icon": "rocket-launch",
-      "note": "Commencez ici si vous êtes tout nouveau"
+      "note": "Commencez ici si vous débutez"
     },
     {
       "label": "Guide de progression",
       "to": "/guides/progression",
       "icon": "sign-direction",
-      "note": "La feuille de route globale"
+      "note": "La feuille de route d'ensemble"
     },
     {
-      "label": "Guide du Palier de Maîtrise",
+      "label": "Guide du Mastery Rank",
       "to": "/guides/mastery-rank",
       "icon": "chevron-triple-up",
-      "note": "Passez rapidement les verrous de MR"
+      "note": "Franchissez vite les paliers de MR"
     },
     {
       "label": "Guide de Duviri",
       "to": "/guides/duviri",
       "icon": "sword-cross",
-      "note": "La quête que presque tout le monde commence trop tôt"
+      "note": "Activités de Duviri et progression du Circuit"
     },
     {
       "label": "Guide du Steel Path",
@@ -455,5 +520,5 @@
       "note": "Réponses rapides aux questions courantes"
     }
   ],
-  "updated": "2026-07-18"
+  "updated": "2026-12-29"
 }

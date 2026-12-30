@@ -119,7 +119,7 @@ export default {
       hero: {
         title: 'Señales {signals}.',
         titleSignals: 'en vivo',
-        lede: 'La mejor compra/venta en línea directo del libro de órdenes, con un veredicto de compra/venta frente a un valor justo combinado. Los objetos con rango (arcanos/mods) se valoran al rango máximo; los objetos de bajo volumen se retienen, nunca se recomiendan.',
+        lede: 'La mejor compra/venta en línea directo del libro de órdenes, con un veredicto de compra/venta frente a un valor justo combinado. Los objetos con rango (arcanos/mods) se valoran al rango máximo; los objetos de bajo volumen quedan en espera, nunca se recomiendan.',
       },
       pulse: {
         tradersOnline: 'traders en línea',
@@ -141,8 +141,8 @@ export default {
       },
       modes: {
         all: 'Todos',
-        buy: 'Ofertas de compra',
-        sell: 'Ofertas de venta',
+        buy: 'Buenas compras',
+        sell: 'Buenas ventas',
         flip: 'Reventas',
       },
       count: {
@@ -174,12 +174,12 @@ export default {
         now: 'ahora',
       },
       disclaimer:
-        'Los veredictos comparan la venta en línea más baja con un valor justo combinado (promedio realizado + historial de precios). Los arcanos/mods se valoran a su rango máximo. Los objetos de bajo volumen (⚠) se retienen, ya que un par de órdenes puede manipular el precio. Haz clic en cualquier objeto para ver su libro de órdenes en vivo.',
+        'Los veredictos comparan el precio de venta en línea más bajo con un valor justo combinado (promedio realizado + historial de precios). Los arcanos/mods se valoran a su rango máximo. Los objetos de bajo volumen (⚠) quedan en espera, ya que un par de órdenes puede manipular el precio. Haz clic en cualquier objeto para ver su libro de órdenes en vivo.',
       ob: {
         buying: 'Comprando',
         selling: 'Vendiendo',
-        meta: 'Valor justo {fv}p · spread {spread}p · vol {vol}/48h',
-        thin: '· ⚠ bajo',
+        meta: 'Valor justo {fv}p · margen {spread}p · vol {vol}/48h',
+        thin: '· ⚠ poco vol.',
         updated: '· actualizado {ago}',
         sellersTitle: 'Vendedores · WTS',
         sellersHint: 'más baratos primero',
@@ -196,15 +196,15 @@ export default {
           noSellers: 'No hay vendedores en línea ahora mismo.',
           thin: 'Volumen bajo ({vol}/48h) — un par de órdenes puede manipularlo, no lo persigas.',
           good: 'Compra al vendedor más barato a {price}p — {pct}% por debajo del valor justo ({fv}p). Buena compra.',
-          over: 'La venta más barata {price}p está {pct}% por encima del valor justo ({fv}p). Sobrevalorado — espera.',
-          fair: 'La venta más barata {price}p está cerca del valor justo ({fv}p). Sin ventaja en ningún sentido.',
+          over: 'El precio de venta más bajo ({price}p) está {pct}% por encima del valor justo ({fv}p). Sobrevalorado — espera.',
+          fair: 'El precio de venta más bajo ({price}p) está cerca del valor justo ({fv}p). Sin ventaja en ningún sentido.',
         },
         sell: {
           noBuyers: 'No hay compradores en línea — publica una orden de venta y espera.',
           thin: 'Volumen bajo — pocos compradores reales, el precio no es fiable.',
           good: 'Vende al instante al mejor comprador a {price}p — {pct}% por encima del valor justo. Gran venta.',
-          under: 'El mejor comprador solo {price}p ({pct}% por debajo del valor justo). Mejor publica la tuya a ~{fv}p.',
-          fair: 'El mejor comprador {price}p está cerca del valor justo. O publica la tuya cerca de {fv}p.',
+          under: 'El mejor comprador ofrece solo {price}p ({pct}% por debajo del valor justo). Mejor publica tu venta a ~{fv}p.',
+          fair: 'La mejor oferta de compra ({price}p) está cerca del valor justo. O publica tu venta cerca de {fv}p.',
         },
       },
       whisper: {
@@ -246,8 +246,8 @@ export default {
       },
       modes: {
         all: 'Todos',
-        buy: 'Ofertas de compra',
-        sell: 'Ofertas de venda',
+        buy: 'Boas compras',
+        sell: 'Boas vendas',
         flip: 'Revendas',
       },
       count: {
@@ -279,12 +279,12 @@ export default {
         now: 'agora',
       },
       disclaimer:
-        'Os veredictos comparam a menor venda online com um valor justo combinado (média realizada + histórico de preços). Arcanos/mods são precificados no seu rank máximo. Itens de baixo volume (⚠) são retidos, pois algumas ordens podem manipular o preço. Clique em qualquer item para ver seu livro de ordens ao vivo.',
+        'Os veredictos comparam o menor preço de venda online com um valor justo combinado (média realizada + histórico de preços). Arcanos/mods são precificados no seu rank máximo. Itens de baixo volume (⚠) são retidos, pois algumas ordens podem manipular o preço. Clique em qualquer item para ver seu livro de ordens ao vivo.',
       ob: {
         buying: 'Comprando',
         selling: 'Vendendo',
         meta: 'Valor justo {fv}p · spread {spread}p · vol {vol}/48h',
-        thin: '· ⚠ baixo',
+        thin: '· ⚠ pouco vol.',
         updated: '· atualizado {ago}',
         sellersTitle: 'Vendedores · WTS',
         sellersHint: 'mais baratos primeiro',
@@ -299,17 +299,17 @@ export default {
       advice: {
         buy: {
           noSellers: 'Nenhum vendedor online no momento.',
-          thin: 'Volume baixo ({vol}/48h) — algumas ordens podem manipular isto, não persiga.',
+          thin: 'Volume baixo ({vol}/48h) — algumas ordens podem manipular isto, não vá atrás.',
           good: 'Compre do vendedor mais barato a {price}p — {pct}% abaixo do valor justo ({fv}p). Boa compra.',
-          over: 'A venda mais barata {price}p está {pct}% acima do valor justo ({fv}p). Sobrevalorizado — espere.',
-          fair: 'A venda mais barata {price}p está perto do valor justo ({fv}p). Sem vantagem de nenhum lado.',
+          over: 'O menor preço de venda, {price}p, está {pct}% acima do valor justo ({fv}p). Caro demais — espere.',
+          fair: 'O menor preço de venda, {price}p, está perto do valor justo ({fv}p). Sem vantagem de nenhum lado.',
         },
         sell: {
           noBuyers: 'Nenhum comprador online — publique uma ordem de venda e espere.',
           thin: 'Volume baixo — poucos compradores reais, o preço não é confiável.',
           good: 'Venda na hora para o melhor comprador a {price}p — {pct}% acima do valor justo. Ótima venda.',
-          under: 'O melhor comprador só {price}p ({pct}% abaixo do valor justo). Melhor publicar a sua a ~{fv}p.',
-          fair: 'O melhor comprador {price}p está perto do valor justo. Ou publique a sua perto de {fv}p.',
+          under: 'O melhor comprador só paga {price}p ({pct}% abaixo do valor justo). Melhor anunciar o seu a ~{fv}p.',
+          fair: 'A maior oferta de compra, {price}p, está perto do valor justo. Ou anuncie o seu perto de {fv}p.',
         },
       },
       whisper: {
@@ -384,7 +384,7 @@ export default {
         now: 'jetzt',
       },
       disclaimer:
-        'Urteile vergleichen den niedrigsten Online-Verkauf mit einem kombinierten fairen Wert (realisierter Durchschnitt + Preisverlauf). Arkana/Mods werden mit ihrem maximalen Rang bewertet. Gegenstände mit geringem Volumen (⚠) werden zurückgehalten, da ein paar Orders den Preis manipulieren können. Klicke auf einen Gegenstand für sein Live-Orderbuch.',
+        'Urteile vergleichen den niedrigsten Online-Verkaufspreis mit einem kombinierten fairen Wert (realisierter Durchschnitt + Preisverlauf). Arkana/Mods werden mit ihrem maximalen Rang bewertet. Gegenstände mit geringem Volumen (⚠) werden zurückgehalten, da ein paar Orders den Preis manipulieren können. Klicke auf einen Gegenstand für sein Live-Orderbuch.',
       ob: {
         buying: 'Kaufen',
         selling: 'Verkaufen',
@@ -406,15 +406,15 @@ export default {
           noSellers: 'Gerade keine Verkäufer online.',
           thin: 'Geringes Volumen ({vol}/48h) — ein paar Orders können das manipulieren, nicht hinterherjagen.',
           good: 'Kaufe vom günstigsten Verkäufer zu {price}p — {pct}% unter dem fairen Wert ({fv}p). Guter Kauf.',
-          over: 'Günstigster Verkauf {price}p liegt {pct}% über dem fairen Wert ({fv}p). Überteuert — warte.',
-          fair: 'Günstigster Verkauf {price}p liegt etwa beim fairen Wert ({fv}p). Kein Vorteil in beide Richtungen.',
+          over: 'Günstigster Verkaufspreis {price}p liegt {pct}% über dem fairen Wert ({fv}p). Überteuert — warte.',
+          fair: 'Günstigster Verkaufspreis {price}p liegt etwa beim fairen Wert ({fv}p). Kein Vorteil in beide Richtungen.',
         },
         sell: {
           noBuyers: 'Keine Käufer online — stelle eine Verkaufsorder ein und warte.',
           thin: 'Geringes Volumen — wenige echte Käufer, Preis ist unzuverlässig.',
           good: 'Verkaufe sofort an den Top-Käufer zu {price}p — {pct}% über dem fairen Wert. Toller Verkauf.',
-          under: 'Top-Käufer nur {price}p ({pct}% unter dem fairen Wert). Stelle lieber deine eigene zu ~{fv}p ein.',
-          fair: 'Top-Käufer {price}p liegt etwa beim fairen Wert. Oder stelle deine eigene um {fv}p ein.',
+          under: 'Top-Käufer nur {price}p ({pct}% unter dem fairen Wert). Stelle lieber ein eigenes Angebot zu ~{fv}p ein.',
+          fair: 'Top-Käufer {price}p liegt etwa beim fairen Wert. Oder stelle ein eigenes Angebot um {fv}p ein.',
         },
       },
       whisper: {
@@ -434,7 +434,7 @@ export default {
       hero: {
         title: 'Signaux {signals}.',
         titleSignals: 'en direct',
-        lede: "Meilleur achat/vente en ligne directement depuis le carnet d'ordres, avec un verdict d'achat/vente face à une valeur juste combinée. Les objets à rang (arcanes/mods) sont évalués au rang maximum ; les objets à faible volume sont retenus, jamais recommandés.",
+        lede: "Meilleure offre d'achat et meilleur prix de vente en ligne directement depuis le carnet d'ordres, avec un verdict d'achat/vente face à une valeur juste combinée. Les objets à rang (arcanes/mods) sont évalués au rang maximum ; les objets à faible volume sont mis en attente, jamais recommandés.",
       },
       pulse: {
         tradersOnline: 'traders en ligne',
@@ -447,7 +447,7 @@ export default {
       stats: {
         goodBuys: 'Bons achats (page)',
         goodSells: 'Bonnes ventes (page)',
-        streaming: 'Diffusion',
+        streaming: 'En direct',
         matches: 'Correspondances',
       },
       filters: {
@@ -456,13 +456,13 @@ export default {
       },
       modes: {
         all: 'Tous',
-        buy: "Offres d'achat",
-        sell: 'Offres de vente',
+        buy: "Bons achats",
+        sell: 'Bonnes ventes',
         flip: 'Reventes',
       },
       count: {
-        line: 'Diffusion de {shown} sur {total} · objet | Diffusion de {shown} sur {total} · objets',
-        sortedBy: '· trié par meilleures {what}',
+        line: 'En direct : {shown} sur {total} · objet | En direct : {shown} sur {total} · objets',
+        sortedBy: '· tri : top {what}',
         sortBuys: 'achats',
         sortSells: 'ventes',
         sortFlips: 'reventes',
@@ -470,8 +470,8 @@ export default {
       empty: 'Aucun objet échangeable ne correspond à cette recherche.',
       table: {
         item: 'Objet',
-        bestBuy: 'Meilleur achat',
-        bestSell: 'Meilleure vente',
+        bestBuy: "Meilleure offre d'achat",
+        bestSell: 'Meilleur prix de vente',
         fair: 'Valeur juste',
         vol: 'Vol',
         flip: 'Revente',
@@ -489,7 +489,7 @@ export default {
         now: 'maintenant',
       },
       disclaimer:
-        "Les verdicts comparent la vente en ligne la plus basse à une valeur juste combinée (moyenne réalisée + historique des prix). Les arcanes/mods sont évalués à leur rang maximum. Les objets à faible volume (⚠) sont retenus, car quelques ordres peuvent truquer le prix. Cliquez sur un objet pour voir son carnet d'ordres en direct.",
+        "Les verdicts comparent le prix de vente en ligne le plus bas à une valeur juste combinée (moyenne réalisée + historique des prix). Les arcanes/mods sont évalués à leur rang maximum. Les objets à faible volume (⚠) sont mis en attente, car quelques ordres peuvent truquer le prix. Cliquez sur un objet pour voir son carnet d'ordres en direct.",
       ob: {
         buying: 'Achat',
         selling: 'Vente',
@@ -511,15 +511,15 @@ export default {
           noSellers: 'Aucun vendeur en ligne pour le moment.',
           thin: 'Faible volume ({vol}/48h) — quelques ordres peuvent truquer ça, ne courez pas après.',
           good: 'Achetez au vendeur le moins cher à {price}p — {pct}% sous la valeur juste ({fv}p). Bon achat.',
-          over: 'La vente la moins chère {price}p est {pct}% au-dessus de la valeur juste ({fv}p). Surévalué — attendez.',
-          fair: 'La vente la moins chère {price}p est proche de la valeur juste ({fv}p). Aucun avantage.',
+          over: 'Le prix de vente le plus bas ({price}p) est {pct}% au-dessus de la valeur juste ({fv}p). Surévalué — attendez.',
+          fair: 'Le prix de vente le plus bas ({price}p) est proche de la valeur juste ({fv}p). Aucun avantage.',
         },
         sell: {
           noBuyers: 'Aucun acheteur en ligne — publiez un ordre de vente et attendez.',
           thin: "Faible volume — peu d'acheteurs réels, le prix n'est pas fiable.",
           good: 'Vendez immédiatement au meilleur acheteur à {price}p — {pct}% au-dessus de la valeur juste. Excellente vente.',
-          under: 'Meilleur acheteur seulement {price}p ({pct}% sous la valeur juste). Publiez plutôt la vôtre à ~{fv}p.',
-          fair: 'Meilleur acheteur {price}p est proche de la valeur juste. Ou publiez la vôtre autour de {fv}p.',
+          under: "Le meilleur acheteur n'offre que {price}p ({pct}% sous la valeur juste). Publiez plutôt votre ordre de vente à ~{fv}p.",
+          fair: "L'offre du meilleur acheteur ({price}p) est proche de la valeur juste. Ou publiez votre ordre de vente autour de {fv}p.",
         },
       },
       whisper: {
@@ -539,7 +539,7 @@ export default {
       hero: {
         title: 'Сигналы {signals}.',
         titleSignals: 'вживую',
-        lede: 'Лучшие онлайн покупка/продажа прямо из книги ордеров, с вердиктом покупки/продажи относительно смешанной справедливой цены. Предметы с рангом (арканы/моды) оцениваются по максимальному рангу; предметы с низким объёмом удерживаются, никогда не рекомендуются.',
+        lede: 'Лучшие онлайн-цены покупки и продажи прямо из книги ордеров, с вердиктом «покупать/продавать» относительно смешанной справедливой цены. Предметы с рангом (мистификаторы/моды) оцениваются по макс. рангу; по предметам с низким объёмом вердикт — «держать», советы не даются.',
       },
       pulse: {
         tradersOnline: 'трейдеров онлайн',
@@ -561,12 +561,12 @@ export default {
       },
       modes: {
         all: 'Все',
-        buy: 'Предложения покупки',
-        sell: 'Предложения продажи',
+        buy: 'Выгодно купить',
+        sell: 'Выгодно продать',
         flip: 'Перепродажи',
       },
       count: {
-        line: 'Трансляция {shown} из {total} · предмет | Трансляция {shown} из {total} · предметов',
+        line: 'Трансляция {shown} из {total} · предмет | Трансляция {shown} из {total} · предмета | Трансляция {shown} из {total} · предметов',
         sortedBy: '· отсортировано по лучшим {what}',
         sortBuys: 'покупкам',
         sortSells: 'продажам',
@@ -594,19 +594,19 @@ export default {
         now: 'сейчас',
       },
       disclaimer:
-        'Вердикты сравнивают самую низкую онлайн-продажу со смешанной справедливой ценой (реализованное среднее + история цен). Арканы/моды оцениваются по максимальному рангу. Предметы с низким объёмом (⚠) удерживаются, так как пара ордеров может накрутить цену. Нажмите на любой предмет, чтобы увидеть его книгу ордеров вживую.',
+        'Вердикты сравнивают самую низкую цену продажи онлайн со смешанной справедливой ценой (реализованное среднее + история цен). Мистификаторы/моды оцениваются по макс. рангу. По предметам с низким объёмом (⚠) вердикт — «держать», так как пара ордеров может накрутить цену. Нажмите на любой предмет, чтобы увидеть его книгу ордеров вживую.',
       ob: {
         buying: 'Покупка',
         selling: 'Продажа',
         meta: 'Справедливая цена {fv}p · спред {spread}p · объём {vol}/48h',
-        thin: '· ⚠ низкий',
+        thin: '· ⚠ мало сделок',
         updated: '· обновлено {ago}',
         sellersTitle: 'Продавцы · WTS',
         sellersHint: 'сначала дешёвые',
         buyersTitle: 'Покупатели · WTB',
         buyersHint: 'сначала высокие',
-        copyBuy: 'Скопировать /w шёпот (купить у этого продавца)',
-        copySell: 'Скопировать /w шёпот (продать этому покупателю)',
+        copyBuy: 'Скопировать /w-сообщение (купить у этого продавца)',
+        copySell: 'Скопировать /w-сообщение (продать этому покупателю)',
         noSellers: 'Нет продавцов онлайн',
         noBuyers: 'Нет покупателей онлайн',
         foot: '🟢 в игре — торгуйте сейчас · 🟡 онлайн — напишите им',
@@ -614,17 +614,17 @@ export default {
       advice: {
         buy: {
           noSellers: 'Сейчас нет продавцов онлайн.',
-          thin: 'Низкий объём ({vol}/48h) — пара ордеров может это накрутить, не гонитесь.',
+          thin: 'Низкий объём ({vol}/48h) — пара ордеров может накрутить цену, не гонитесь.',
           good: 'Купите у самого дешёвого продавца за {price}p — на {pct}% ниже справедливой цены ({fv}p). Хорошая покупка.',
-          over: 'Самая дешёвая продажа {price}p на {pct}% выше справедливой цены ({fv}p). Переоценено — подождите.',
-          fair: 'Самая дешёвая продажа {price}p около справедливой цены ({fv}p). Выгоды нет ни в какую сторону.',
+          over: 'Мин. цена продажи {price}p на {pct}% выше справедливой цены ({fv}p). Переоценено — подождите.',
+          fair: 'Мин. цена продажи {price}p около справедливой цены ({fv}p). Выгоды нет ни в какую сторону.',
         },
         sell: {
           noBuyers: 'Нет покупателей онлайн — выставьте ордер на продажу и подождите.',
           thin: 'Низкий объём — мало реальных покупателей, цена ненадёжна.',
           good: 'Продайте мгновенно топ-покупателю за {price}p — на {pct}% выше справедливой цены. Отличная продажа.',
-          under: 'Топ-покупатель всего {price}p (на {pct}% ниже справедливой цены). Лучше выставьте свой ~{fv}p.',
-          fair: 'Топ-покупатель {price}p около справедливой цены. Или выставьте свой около {fv}p.',
+          under: 'Макс. цена покупки всего {price}p (на {pct}% ниже справедливой цены). Лучше выставьте свой ордер за ~{fv}p.',
+          fair: 'Макс. цена покупки {price}p — около справедливой. Или выставьте свой ордер примерно за {fv}p.',
         },
       },
       whisper: {
@@ -642,9 +642,9 @@ export default {
         connecting: '연결 중…',
       },
       hero: {
-        title: '{signals} 신호.',
-        titleSignals: '실시간',
-        lede: '주문서에서 바로 가져온 최적의 온라인 구매/판매, 혼합 적정 가치 대비 구매/판매 판정과 함께 제공됩니다. 랭크 아이템(아케인/모드)은 최대 랭크로 가격이 매겨지며, 거래량이 적은 아이템은 보류되고 추천되지 않습니다.',
+        title: '실시간 {signals}.',
+        titleSignals: '신호',
+        lede: '주문서에서 바로 가져온 온라인 최고 구매가와 최저 판매가를 보여주고, 혼합 적정 가치와 비교해 구매/판매를 판정합니다. 랭크 아이템(아케인/모드)은 최대 랭크 기준으로 가격을 매기며, 거래량이 적은 아이템은 보류하고 추천하지 않습니다.',
       },
       pulse: {
         tradersOnline: '거래자 온라인',
@@ -666,8 +666,8 @@ export default {
       },
       modes: {
         all: '전체',
-        buy: '구매 거래',
-        sell: '판매 거래',
+        buy: '구매 기회',
+        sell: '판매 기회',
         flip: '플립',
       },
       count: {
@@ -680,8 +680,8 @@ export default {
       empty: '이 검색과 일치하는 거래 가능 아이템이 없습니다.',
       table: {
         item: '아이템',
-        bestBuy: '최고 구매',
-        bestSell: '최고 판매',
+        bestBuy: '최고 구매가',
+        bestSell: '최저 판매가',
         fair: '적정 가치',
         vol: '거래량',
         flip: '플립',
@@ -719,7 +719,7 @@ export default {
       advice: {
         buy: {
           noSellers: '지금은 온라인 판매자가 없습니다.',
-          thin: '거래량 적음 ({vol}/48h) — 주문 몇 개로 조작될 수 있으니 쫓지 마세요.',
+          thin: '거래량 적음 ({vol}/48h) — 주문 몇 개로 조작될 수 있으니 추격하지 마세요.',
           good: '가장 저렴한 판매자에게 {price}p에 구매하세요 — 적정 가치({fv}p)보다 {pct}% 낮음. 좋은 구매.',
           over: '가장 저렴한 판매가 {price}p는 적정 가치({fv}p)보다 {pct}% 높습니다. 고평가 — 기다리세요.',
           fair: '가장 저렴한 판매가 {price}p는 적정 가치({fv}p)와 비슷합니다. 어느 쪽도 이점 없음.',
@@ -729,12 +729,12 @@ export default {
           thin: '거래량 적음 — 실제 구매자가 적어 가격이 불안정합니다.',
           good: '최고 구매자에게 {price}p에 즉시 판매하세요 — 적정 가치보다 {pct}% 높음. 훌륭한 판매.',
           under: '최고 구매자가 {price}p뿐 (적정 가치보다 {pct}% 낮음). 대신 ~{fv}p에 직접 올리세요.',
-          fair: '최고 구매자 {price}p는 적정 가치와 비슷합니다. 또는 {fv}p 정도에 직접 올리세요.',
+          fair: '최고 구매가 {price}p는 적정 가치와 비슷합니다. 또는 {fv}p 정도에 직접 올리세요.',
         },
       },
       whisper: {
-        buy: '/w {name} 안녕하세요! "{item}"{rank} 을(를) {platinum} 플래티넘에 구매하고 싶습니다. (warframe.market)',
-        sell: '/w {name} 안녕하세요! "{item}"{rank} 을(를) {platinum} 플래티넘에 판매하고 싶습니다. (warframe.market)',
+        buy: '/w {name} 안녕하세요! "{item}"{rank}을(를) {platinum} 플래티넘에 구매하고 싶습니다. (warframe.market)',
+        sell: '/w {name} 안녕하세요! "{item}"{rank}을(를) {platinum} 플래티넘에 판매하고 싶습니다. (warframe.market)',
         rank: ' (랭크 {rank})',
       },
     },
@@ -747,8 +747,8 @@ export default {
         connecting: '接続中…',
       },
       hero: {
-        title: '{signals}シグナル。',
-        titleSignals: 'ライブ',
+        title: 'ライブ{signals}。',
+        titleSignals: 'シグナル',
         lede: 'オーダーブックから直接取得した最良のオンライン売買を、混合適正価格に対する売買判定とともに表示します。ランク付きアイテム（アルケイン/MOD）は最大ランクで価格設定され、取引量の少ないアイテムは保留され、推奨されません。',
       },
       pulse: {
@@ -785,8 +785,8 @@ export default {
       empty: 'この検索に一致する取引可能なアイテムはありません。',
       table: {
         item: 'アイテム',
-        bestBuy: '最良購入',
-        bestSell: '最良販売',
+        bestBuy: '最高買値',
+        bestSell: '最安売値',
         fair: '適正価格',
         vol: '取引量',
         flip: 'フリップ',
@@ -804,12 +804,12 @@ export default {
         now: '今',
       },
       disclaimer:
-        '判定は、最も安いオンライン販売を混合適正価格（実現平均 + 価格履歴）と比較します。アルケイン/MODは最大ランクで価格設定されます。取引量の少ないアイテム（⚠）は、数件のオーダーで価格が操作され得るため保留されます。任意のアイテムをクリックすると、ライブのオーダーブックが表示されます。',
+        '判定は、最安のオンライン売値を混合適正価格（実現平均 + 価格履歴）と比較します。アルケイン/MODは最大ランクで価格設定されます。取引量の少ないアイテム（⚠）は、数件のオーダーで価格が操作され得るため保留されます。任意のアイテムをクリックすると、ライブのオーダーブックが表示されます。',
       ob: {
         buying: '購入',
         selling: '販売',
         meta: '適正価格 {fv}p · スプレッド {spread}p · 取引量 {vol}/48h',
-        thin: '· ⚠ 少',
+        thin: '· ⚠ 薄商い',
         updated: '· {ago}に更新',
         sellersTitle: '売り手 · WTS',
         sellersHint: '安い順',
@@ -826,13 +826,13 @@ export default {
           noSellers: '現在オンラインの売り手はいません。',
           thin: '取引量が少ない（{vol}/48h）— 数件のオーダーで操作され得るので追いかけないこと。',
           good: '最も安い売り手から {price}p で購入 — 適正価格（{fv}p）より{pct}%安い。お得な購入。',
-          over: '最安販売 {price}p は適正価格（{fv}p）より{pct}%高い。割高 — 待つべき。',
-          fair: '最安販売 {price}p は適正価格（{fv}p）とほぼ同じ。どちらにも優位性なし。',
+          over: '最安の売値 {price}p は適正価格（{fv}p）より{pct}%高い。割高 — 待つべき。',
+          fair: '最安の売値 {price}p は適正価格（{fv}p）とほぼ同じ。どちらにも優位性なし。',
         },
         sell: {
           noBuyers: 'オンラインの買い手なし — 販売オーダーを出して待ちましょう。',
           thin: '取引量が少ない — 実際の買い手が少なく、価格は信頼できません。',
-          good: 'トップの買い手に {price}p で即売 — 適正価格より{pct}%高い。絶好の販売。',
+          good: 'トップの買い手に {price}p で即売却 — 適正価格より{pct}%高い。絶好の売り時。',
           under: 'トップの買い手はわずか {price}p（適正価格より{pct}%安い）。代わりに ~{fv}p で自分で出品を。',
           fair: 'トップの買い手 {price}p は適正価格とほぼ同じ。または {fv}p 前後で自分で出品を。',
         },
@@ -852,22 +852,22 @@ export default {
         connecting: '连接中…',
       },
       hero: {
-        title: '{signals}信号。',
-        titleSignals: '实时',
-        lede: '直接来自订单簿的最优在线买卖，并给出对比综合合理价格的买入/卖出判定。带等级的物品（赋能/模组）按满级定价；成交量低的物品会被保留，绝不推荐。',
+        title: '实时{signals}。',
+        titleSignals: '信号',
+        lede: '直接来自订单簿的最优在线买价和卖价，并对照综合合理价格给出买入/卖出判定。带等级的物品（赋能/模组）按满级定价；成交量低的物品一律观望，绝不给出建议。',
       },
       pulse: {
         tradersOnline: '在线交易者',
         signedIn: '已登录',
         ordersPerMin: '订单/分钟',
-        latest: '最新挂单，来自 warframe.market 实时 →',
+        latest: '最新挂单，实时来自 warframe.market →',
         pause: '暂停',
         resume: '继续',
       },
       stats: {
         goodBuys: '优质买入（本页）',
         goodSells: '优质卖出（本页）',
-        streaming: '正在传输',
+        streaming: '实时更新',
         matches: '匹配',
       },
       filters: {
@@ -876,12 +876,12 @@ export default {
       },
       modes: {
         all: '全部',
-        buy: '买入交易',
-        sell: '卖出交易',
+        buy: '买入良机',
+        sell: '卖出良机',
         flip: '倒卖',
       },
       count: {
-        line: '正在传输 {total} 个中的 {shown} 个 · 物品 | 正在传输 {total} 个中的 {shown} 个 · 物品',
+        line: '实时显示 {total} 个中的 {shown} 个 · 物品 | 实时显示 {total} 个中的 {shown} 个 · 物品',
         sortedBy: '· 按最佳{what}排序',
         sortBuys: '买入',
         sortSells: '卖出',
@@ -890,8 +890,8 @@ export default {
       empty: '没有可交易物品匹配此搜索。',
       table: {
         item: '物品',
-        bestBuy: '最佳买入',
-        bestSell: '最佳卖出',
+        bestBuy: '最佳买价',
+        bestSell: '最佳卖价',
         fair: '合理价格',
         vol: '成交量',
         flip: '倒卖',
@@ -909,17 +909,17 @@ export default {
         now: '刚刚',
       },
       disclaimer:
-        '判定将最低的在线卖价与综合合理价格（成交均价 + 价格历史）进行比较。赋能/模组按其满级定价。成交量低的物品（⚠）会被保留，因为几笔订单就可能操纵价格。点击任意物品可查看其实时订单簿。',
+        '判定将最低的在线卖价与综合合理价格（成交均价 + 价格历史）进行比较。赋能/模组按其满级定价。成交量低的物品（⚠）一律观望，因为几笔订单就可能操纵价格。点击任意物品可查看其实时订单簿。',
       ob: {
         buying: '买入',
         selling: '卖出',
         meta: '合理价格 {fv}p · 价差 {spread}p · 成交量 {vol}/48h',
-        thin: '· ⚠ 低',
+        thin: '· ⚠ 量少',
         updated: '· {ago}更新',
         sellersTitle: '卖家 · WTS',
         sellersHint: '最便宜优先',
         buyersTitle: '买家 · WTB',
-        buyersHint: '最高优先',
+        buyersHint: '高价优先',
         copyBuy: '复制 /w 私聊（向此卖家购买）',
         copySell: '复制 /w 私聊（向此买家出售）',
         noSellers: '无在线卖家',
@@ -937,9 +937,9 @@ export default {
         sell: {
           noBuyers: '无在线买家 — 挂一个卖单等待。',
           thin: '成交量低 — 真实买家少，价格不可靠。',
-          good: '以 {price}p 立即卖给最高买家 — 比合理价格高 {pct}%。极佳卖出。',
-          under: '最高买家仅 {price}p（比合理价格低 {pct}%）。不如以约 {fv}p 自己挂单。',
-          fair: '最高买家 {price}p 接近合理价格。或以约 {fv}p 自己挂单。',
+          good: '以 {price}p 立即卖给出价最高的买家 — 比合理价格高 {pct}%。极佳卖出。',
+          under: '最高买价仅 {price}p（比合理价格低 {pct}%）。不如以约 {fv}p 自己挂单。',
+          fair: '最高买价 {price}p 接近合理价格。或以约 {fv}p 自己挂单。',
         },
       },
       whisper: {
@@ -959,20 +959,20 @@ export default {
       hero: {
         title: '{signals}訊號。',
         titleSignals: '即時',
-        lede: '直接來自訂單簿的最佳線上買賣，並提供對比綜合合理價格的買入/賣出判定。帶等級的物品（賦能/模組）以滿級定價；成交量低的物品會被保留，絕不推薦。',
+        lede: '直接取自訂單簿的最佳線上買賣價，並依綜合合理價格給出買入/賣出判定。帶等級的物品（賦能/模組）以滿級定價；成交量低的物品一律列為觀望，絕不建議交易。',
       },
       pulse: {
         tradersOnline: '線上交易者',
         signedIn: '已登入',
         ordersPerMin: '訂單/分鐘',
-        latest: '最新掛單，來自 warframe.market 即時 →',
+        latest: '最新掛單，即時來自 warframe.market →',
         pause: '暫停',
         resume: '繼續',
       },
       stats: {
         goodBuys: '優質買入（本頁）',
         goodSells: '優質賣出（本頁）',
-        streaming: '正在傳輸',
+        streaming: '即時更新中',
         matches: '符合',
       },
       filters: {
@@ -981,12 +981,12 @@ export default {
       },
       modes: {
         all: '全部',
-        buy: '買入交易',
-        sell: '賣出交易',
+        buy: '超值買入',
+        sell: '高價賣出',
         flip: '倒賣',
       },
       count: {
-        line: '正在傳輸 {total} 個中的 {shown} 個 · 物品 | 正在傳輸 {total} 個中的 {shown} 個 · 物品',
+        line: '即時顯示 {shown}/{total} 個物品 | 即時顯示 {shown}/{total} 個物品',
         sortedBy: '· 依最佳{what}排序',
         sortBuys: '買入',
         sortSells: '賣出',
@@ -1001,7 +1001,7 @@ export default {
         vol: '成交量',
         flip: '倒賣',
         signal: '訊號',
-        updated: '已更新',
+        updated: '更新時間',
       },
       thinTitle: '成交量低 — 價格可能被操縱',
       card: {
@@ -1014,12 +1014,12 @@ export default {
         now: '剛剛',
       },
       disclaimer:
-        '判定將最低的線上賣價與綜合合理價格（成交均價 + 價格歷史）進行比較。賦能/模組以其滿級定價。成交量低的物品（⚠）會被保留，因為幾筆訂單就可能操縱價格。點擊任意物品即可查看其即時訂單簿。',
+        '判定將最低的線上賣價與綜合合理價格（成交均價 + 價格歷史）進行比較。賦能/模組以其滿級定價。成交量低的物品（⚠）一律列為觀望，因為幾筆訂單就可能操縱價格。點擊任意物品即可查看其即時訂單簿。',
       ob: {
         buying: '買入',
         selling: '賣出',
         meta: '合理價格 {fv}p · 價差 {spread}p · 成交量 {vol}/48h',
-        thin: '· ⚠ 低',
+        thin: '· ⚠ 量少',
         updated: '· {ago}更新',
         sellersTitle: '賣家 · WTS',
         sellersHint: '最便宜優先',
@@ -1086,12 +1086,12 @@ export default {
       },
       modes: {
         all: 'Wszystkie',
-        buy: 'Oferty kupna',
-        sell: 'Oferty sprzedaży',
+        buy: 'Okazje kupna',
+        sell: 'Okazje sprzedaży',
         flip: 'Flipy',
       },
       count: {
-        line: 'Transmisja {shown} z {total} · przedmiot | Transmisja {shown} z {total} · przedmiotów',
+        line: 'Transmisja {shown} z {total} · przedmiot | Transmisja {shown} z {total} · przedmioty | Transmisja {shown} z {total} · przedmiotów',
         sortedBy: '· sortowane wg najlepszych {what}',
         sortBuys: 'zakupów',
         sortSells: 'sprzedaży',
@@ -1100,8 +1100,8 @@ export default {
       empty: 'Żaden przedmiot na handel nie pasuje do tego wyszukiwania.',
       table: {
         item: 'Przedmiot',
-        bestBuy: 'Najlepsze kupno',
-        bestSell: 'Najlepsza sprzedaż',
+        bestBuy: 'Najl. oferta kupna',
+        bestSell: 'Najl. cena sprzedaży',
         fair: 'Uczciwa wartość',
         vol: 'Wol.',
         flip: 'Flip',
@@ -1119,17 +1119,17 @@ export default {
         now: 'teraz',
       },
       disclaimer:
-        'Werdykty porównują najniższą sprzedaż online z łączoną uczciwą wartością (średnia zrealizowana + historia cen). Arcany/mody są wyceniane przy maksymalnej randze. Przedmioty o niskim wolumenie (⚠) są wstrzymywane, ponieważ kilka zleceń może zmanipulować cenę. Kliknij dowolny przedmiot, aby zobaczyć jego księgę zleceń na żywo.',
+        'Werdykty porównują najniższą cenę sprzedaży online z łączoną uczciwą wartością (średnia zrealizowana + historia cen). Arcany/mody są wyceniane przy maksymalnej randze. Przedmioty o niskim wolumenie (⚠) są wstrzymywane, ponieważ kilka zleceń może zmanipulować cenę. Kliknij dowolny przedmiot, aby zobaczyć jego księgę zleceń na żywo.',
       ob: {
         buying: 'Kupno',
         selling: 'Sprzedaż',
         meta: 'Uczciwa wartość {fv}p · spread {spread}p · wol. {vol}/48h',
-        thin: '· ⚠ niski',
+        thin: '· ⚠ niski wol.',
         updated: '· zaktualizowano {ago}',
         sellersTitle: 'Sprzedający · WTS',
         sellersHint: 'najtańsi najpierw',
         buyersTitle: 'Kupujący · WTB',
-        buyersHint: 'najwyżsi najpierw',
+        buyersHint: 'najwyższe oferty najpierw',
         copyBuy: 'Kopiuj szept /w (kup od tego sprzedającego)',
         copySell: 'Kopiuj szept /w (sprzedaj temu kupującemu)',
         noSellers: 'Brak sprzedających online',
@@ -1141,15 +1141,15 @@ export default {
           noSellers: 'Brak sprzedających online w tej chwili.',
           thin: 'Niski wolumen ({vol}/48h) — kilka zleceń może to zmanipulować, nie goń za tym.',
           good: 'Kup od najtańszego sprzedającego za {price}p — {pct}% poniżej uczciwej wartości ({fv}p). Dobry zakup.',
-          over: 'Najtańsza sprzedaż {price}p jest {pct}% powyżej uczciwej wartości ({fv}p). Zawyżona — poczekaj.',
-          fair: 'Najtańsza sprzedaż {price}p jest blisko uczciwej wartości ({fv}p). Brak przewagi w którąkolwiek stronę.',
+          over: 'Najniższa cena sprzedaży {price}p jest {pct}% powyżej uczciwej wartości ({fv}p). Zawyżona — poczekaj.',
+          fair: 'Najniższa cena sprzedaży {price}p jest blisko uczciwej wartości ({fv}p). Brak przewagi w którąkolwiek stronę.',
         },
         sell: {
           noBuyers: 'Brak kupujących online — wystaw zlecenie sprzedaży i poczekaj.',
           thin: 'Niski wolumen — mało prawdziwych kupujących, cena jest niewiarygodna.',
           good: 'Sprzedaj natychmiast najlepszemu kupującemu za {price}p — {pct}% powyżej uczciwej wartości. Świetna sprzedaż.',
-          under: 'Najlepszy kupujący tylko {price}p ({pct}% poniżej uczciwej wartości). Lepiej wystaw własne za ~{fv}p.',
-          fair: 'Najlepszy kupujący {price}p jest blisko uczciwej wartości. Albo wystaw własne w okolicach {fv}p.',
+          under: 'Najlepszy kupujący daje tylko {price}p ({pct}% poniżej uczciwej wartości). Lepiej wystaw własną ofertę za ~{fv}p.',
+          fair: 'Najlepszy kupujący daje {price}p, blisko uczciwej wartości. Albo wystaw własną ofertę w okolicach {fv}p.',
         },
       },
       whisper: {
@@ -1169,7 +1169,7 @@ export default {
       hero: {
         title: 'Segnali {signals}.',
         titleSignals: 'in diretta',
-        lede: 'Il miglior acquisto/vendita online direttamente dal libro degli ordini, con un verdetto di acquisto/vendita rispetto a un valore equo combinato. Gli oggetti con grado (arcani/mod) sono valutati al grado massimo; gli oggetti a basso volume sono trattenuti, mai consigliati.',
+        lede: 'Il miglior acquisto/vendita online direttamente dal libro degli ordini, con un verdetto di acquisto/vendita rispetto a un valore equo combinato. Gli oggetti con grado (arcani/mod) sono valutati al grado massimo; per quelli a basso volume si resta in attesa, senza mai dare consigli.',
       },
       pulse: {
         tradersOnline: 'trader online',
@@ -1182,7 +1182,7 @@ export default {
       stats: {
         goodBuys: 'Buoni acquisti (pagina)',
         goodSells: 'Buone vendite (pagina)',
-        streaming: 'Trasmissione',
+        streaming: 'In diretta',
         matches: 'Corrispondenze',
       },
       filters: {
@@ -1191,12 +1191,12 @@ export default {
       },
       modes: {
         all: 'Tutti',
-        buy: 'Offerte di acquisto',
-        sell: 'Offerte di vendita',
+        buy: "Occasioni d'acquisto",
+        sell: 'Occasioni di vendita',
         flip: 'Rivendite',
       },
       count: {
-        line: 'Trasmissione di {shown} di {total} · oggetto | Trasmissione di {shown} di {total} · oggetti',
+        line: 'In diretta: {shown} di {total} · oggetto | In diretta: {shown} di {total} · oggetti',
         sortedBy: '· ordinato per migliori {what}',
         sortBuys: 'acquisti',
         sortSells: 'vendite',
@@ -1224,7 +1224,7 @@ export default {
         now: 'ora',
       },
       disclaimer:
-        'I verdetti confrontano la vendita online più bassa con un valore equo combinato (media realizzata + storico prezzi). Arcani/mod sono valutati al loro grado massimo. Gli oggetti a basso volume (⚠) sono trattenuti, poiché un paio di ordini possono manipolare il prezzo. Clicca su un oggetto qualsiasi per vedere il suo libro degli ordini in diretta.',
+        'I verdetti confrontano il prezzo di vendita online più basso con un valore equo combinato (media realizzata + storico prezzi). Arcani/mod sono valutati al loro grado massimo. Per gli oggetti a basso volume (⚠) si resta in attesa, poiché un paio di ordini possono manipolare il prezzo. Clicca su un oggetto qualsiasi per vedere il suo libro degli ordini in diretta.',
       ob: {
         buying: 'Acquisto',
         selling: 'Vendita',
@@ -1246,15 +1246,15 @@ export default {
           noSellers: 'Nessun venditore online al momento.',
           thin: 'Volume basso ({vol}/48h) — un paio di ordini possono manipolarlo, non inseguirlo.',
           good: 'Compra dal venditore più economico a {price}p — {pct}% sotto il valore equo ({fv}p). Buon acquisto.',
-          over: 'La vendita più economica {price}p è {pct}% sopra il valore equo ({fv}p). Sopravvalutato — aspetta.',
-          fair: 'La vendita più economica {price}p è vicina al valore equo ({fv}p). Nessun vantaggio da nessuna parte.',
+          over: 'Il prezzo di vendita più basso ({price}p) è {pct}% sopra il valore equo ({fv}p). Sopravvalutato — aspetta.',
+          fair: 'Il prezzo di vendita più basso ({price}p) è vicino al valore equo ({fv}p). Nessun vantaggio da nessuna parte.',
         },
         sell: {
           noBuyers: 'Nessun acquirente online — pubblica un ordine di vendita e aspetta.',
           thin: 'Volume basso — pochi acquirenti reali, il prezzo non è affidabile.',
           good: 'Vendi subito al miglior acquirente a {price}p — {pct}% sopra il valore equo. Ottima vendita.',
-          under: 'Miglior acquirente solo {price}p ({pct}% sotto il valore equo). Meglio pubblicare il tuo a ~{fv}p.',
-          fair: 'Miglior acquirente {price}p è vicino al valore equo. Oppure pubblica il tuo intorno a {fv}p.',
+          under: 'Il miglior acquirente offre solo {price}p ({pct}% sotto il valore equo). Meglio pubblicare un tuo ordine a ~{fv}p.',
+          fair: 'Il miglior acquirente offre {price}p, circa il valore equo. Oppure pubblica un tuo ordine intorno a {fv}p.',
         },
       },
       whisper: {
@@ -1296,12 +1296,12 @@ export default {
       },
       modes: {
         all: 'Усі',
-        buy: 'Пропозиції купівлі',
-        sell: 'Пропозиції продажу',
+        buy: 'Вигідно купити',
+        sell: 'Вигідно продати',
         flip: 'Перепродажі',
       },
       count: {
-        line: 'Трансляція {shown} із {total} · предмет | Трансляція {shown} із {total} · предметів',
+        line: 'Трансляція {shown} із {total} · предмет | Трансляція {shown} із {total} · предмети | Трансляція {shown} із {total} · предметів',
         sortedBy: '· відсортовано за найкращими {what}',
         sortBuys: 'покупками',
         sortSells: 'продажами',
@@ -1329,12 +1329,12 @@ export default {
         now: 'зараз',
       },
       disclaimer:
-        'Вердикти порівнюють найнижчий онлайн-продаж зі змішаною справедливою ціною (реалізоване середнє + історія цін). Аркани/моди оцінюються за їхнім максимальним рангом. Предмети з низьким обсягом (⚠) утримуються, оскільки кілька ордерів можуть накрутити ціну. Натисніть на будь-який предмет, щоб побачити його книгу ордерів наживо.',
+        'Вердикти порівнюють найнижчу онлайн-ціну продажу зі змішаною справедливою ціною (реалізоване середнє + історія цін). Аркани/моди оцінюються за їхнім максимальним рангом. Предмети з низьким обсягом (⚠) утримуються, оскільки кілька ордерів можуть накрутити ціну. Натисніть на будь-який предмет, щоб побачити його книгу ордерів наживо.',
       ob: {
         buying: 'Купівля',
         selling: 'Продаж',
         meta: 'Справедлива ціна {fv}p · спред {spread}p · обсяг {vol}/48h',
-        thin: '· ⚠ низький',
+        thin: '· ⚠ малий обсяг',
         updated: '· оновлено {ago}',
         sellersTitle: 'Продавці · WTS',
         sellersHint: 'спершу дешевші',
@@ -1351,15 +1351,15 @@ export default {
           noSellers: 'Зараз немає продавців онлайн.',
           thin: 'Низький обсяг ({vol}/48h) — кілька ордерів можуть це накрутити, не женіться.',
           good: 'Купіть у найдешевшого продавця за {price}p — на {pct}% нижче справедливої ціни ({fv}p). Гарна купівля.',
-          over: 'Найдешевший продаж {price}p на {pct}% вище справедливої ціни ({fv}p). Завищено — зачекайте.',
-          fair: 'Найдешевший продаж {price}p близький до справедливої ціни ({fv}p). Немає переваги в жоден бік.',
+          over: 'Найнижча ціна продажу {price}p на {pct}% вище справедливої ціни ({fv}p). Завищено — зачекайте.',
+          fair: 'Найнижча ціна продажу {price}p близька до справедливої ціни ({fv}p). Немає переваги в жоден бік.',
         },
         sell: {
           noBuyers: 'Немає покупців онлайн — виставте ордер на продаж і зачекайте.',
           thin: 'Низький обсяг — мало реальних покупців, ціна ненадійна.',
           good: 'Продайте миттєво топ-покупцю за {price}p — на {pct}% вище справедливої ціни. Чудовий продаж.',
-          under: 'Топ-покупець лише {price}p (на {pct}% нижче справедливої ціни). Краще виставте свій ~{fv}p.',
-          fair: 'Топ-покупець {price}p близький до справедливої ціни. Або виставте свій близько {fv}p.',
+          under: 'Топ-покупець дає лише {price}p (на {pct}% нижче справедливої ціни). Краще виставте свій ордер за ~{fv}p.',
+          fair: 'Ціна топ-покупця {price}p близька до справедливої. Або виставте свій ордер приблизно за {fv}p.',
         },
       },
       whisper: {

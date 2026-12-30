@@ -1,14 +1,16 @@
 #!/usr/bin/env node
 // Generic content translator: walk a JSON file, collect every string leaf whose
 // IMMEDIATE key is in the --keys allowlist (arrays-of-strings under such a key are
-// translated element-wise), translate that flat array with Gemini, reinject into a
+// translated element-wise), translate that flat array with the Claude CLI (plan login), reinject into a
 // deep clone. Keys not in the allowlist (slug, url, name, icon, tier, …) are left
 // untouched, so identifiers and proper nouns never drift.
 //
 //   node scripts/translate-json.mjs <input.json> <outDir> --keys blurb,oneLiner,pros [--locales es,fr] [--force]
-// Writes <outDir>/<locale>.json for every locale. Env: GEMINI_API_KEY, GEMINI_MODEL.
+// Writes <outDir>/<locale>.json for every locale.
 
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs'
+import { translateNumbered } from './lib/claude-engine.mjs'
+import { glossaryRules } from './lib/game-glossary.mjs'
 
 const LANGS = {
   es: 'Spanish', pt: 'Brazilian Portuguese', de: 'German', fr: 'French', ru: 'Russian',
@@ -23,7 +25,6 @@ const arg = (n) => { const i = argv.indexOf(n); return i >= 0 ? argv[i + 1] : un
 const FORCE = argv.includes('--force')
 const KEYS = new Set((arg('--keys') || '').split(',').map((s) => s.trim()).filter(Boolean))
 const ONLY = (arg('--locales') || '').split(',').map((s) => s.trim()).filter(Boolean)
-const MODEL = process.env.GEMINI_MODEL || 'gemini-flash-latest'
 const LOCALES = ONLY.length ? ONLY : Object.keys(LANGS)
 
 function collect(node, strings, setters) {
@@ -41,47 +42,28 @@ function collect(node, strings, setters) {
   }
 }
 
-function parseArray(text) {
-  let t = String(text || '').trim().replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim()
-  const a = t.indexOf('['), b = t.lastIndexOf(']')
-  if (a > 0 || b < t.length - 1) t = t.slice(a, b + 1)
-  return JSON.parse(t)
-}
 // Chunk large string sets so one call stays reasonable.
 function chunk(arr, n) { const out = []; for (let i = 0; i < arr.length; i += n) out.push(arr.slice(i, i + n)); return out }
 
-async function translateBatch(ai, strings, langName) {
-  const prompt = [
-    `Translate each string in this JSON array from English to ${langName}. Context: a Warframe (video game) tools/creators directory.`,
-    `- Keep Warframe game proper nouns, brand/tool/creator names, and website names in English.`,
-    `- Preserve markdown links [text](/route): translate visible text, keep URL. Keep inline \`code\`, {placeholders}, numbers, URLs unchanged.`,
-    `- "farm/farming" = grinding for loot (gaming sense), not agriculture.`,
-    `- Return ONLY a JSON array of the SAME length and order. No commentary.`,
-    ``, `Input:`, JSON.stringify(strings),
-  ].join('\n')
-  const res = await ai.models.generateContent({ model: MODEL, contents: prompt, config: { temperature: 0.3 } })
-  return parseArray(res.text)
-}
+const linksOf = (text) => [...text.matchAll(/\]\([^)]+\)/g)].map((match) => match[0]).sort().join()
 
-async function translateAll(ai, strings, langName) {
-  const chunks = chunk(strings, 40)
+async function translateAll(strings, loc) {
+  const rules = [
+    `Translate each text from English to ${LANGS[loc]}. Context: a Warframe (video game) tools/creators directory.`,
+    `- Keep brand, tool, creator and website names in English.`,
+    `- Preserve markdown links [text](/route): translate the visible text, keep the URL. Keep inline \`code\`, {placeholders}, numbers and URLs unchanged.`,
+    `- "farm/farming" = grinding for loot (gaming sense), not agriculture.`,
+    ...glossaryRules(loc),
+  ]
   const out = []
-  for (const c of chunks) {
-    let r = await translateBatch(ai, c, langName)
-    if (!Array.isArray(r) || r.length !== c.length) r = await translateBatch(ai, c, langName)
-    if (!Array.isArray(r) || r.length !== c.length) throw new Error(`chunk length mismatch ${r?.length}/${c.length}`)
-    out.push(...r)
-  }
+  for (const part of chunk(strings, 80)) out.push(...await translateNumbered(rules, part, { accept: (source, text) => linksOf(source) === linksOf(text) }))
   return out
 }
 
 async function main() {
-  if (!process.env.GEMINI_API_KEY) { console.error('FATAL: GEMINI_API_KEY not set'); process.exit(1) }
   if (!IN || !OUT_DIR || !KEYS.size) { console.error('usage: translate-json.mjs <in.json> <outDir> --keys a,b,c'); process.exit(1) }
   if (!existsSync(OUT_DIR)) mkdirSync(OUT_DIR, { recursive: true })
   const en = JSON.parse(readFileSync(IN, 'utf8'))
-  const { GoogleGenAI } = await import('@google/genai')
-  const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY })
 
   let ok = 0, fail = 0
   const CONC = Number(process.env.TRANSLATE_CONCURRENCY || 4)
@@ -95,7 +77,7 @@ async function main() {
         const clone = JSON.parse(JSON.stringify(en))
         const strings = [], setters = []
         collect(clone, strings, setters)
-        const out = await translateAll(ai, strings, LANGS[loc])
+        const out = await translateAll(strings, loc)
         setters.forEach((set, i) => set(typeof out[i] === 'string' ? out[i] : strings[i]))
         writeFileSync(outPath, JSON.stringify(clone, null, 2), 'utf8')
         ok++; console.log(`  ✓ ${loc} (${strings.length} strings)`)

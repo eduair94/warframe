@@ -1,54 +1,54 @@
 {
   "slug": "quests",
-  "eyebrow": "知识中心 · 系列任务与故事",
-  "title": "Quest 与故事顺序",
-  "lede": "Warframe 的 Quest 不是旁支内容——它们是游戏向你引出 Operator、Helminth、Railjack 以及游戏界最精彩的一些剧情反转的方式。以下是游玩它们的顺序、每个 Quest 解锁的内容，以及几乎所有人都会过早游玩的一个 Quest。",
+  "eyebrow": "知识中心 · 任务与剧情",
+  "title": "任务与剧情顺序",
+  "lede": "从早期任务一路跟进 Warframe 的剧情，直到 Tau。查看当前进入 Duviri 的要求、Prologue to Tau 的各个章节，以及开始新任务前需要做的准备，全程无剧透。",
   "category": "start",
   "readMins": 10,
   "stats": [
     {
       "num": "40+",
-      "label": "游戏中的 Quest",
+      "label": "个游戏内任务",
       "tone": "good"
     },
     {
-      "num": "None",
-      "label": "主线 Quest 的段位限制",
+      "num": "Codex",
+      "label": "查看下一个任务的要求",
       "tone": "gold"
     },
     {
-      "num": "Day 1",
-      "label": "几乎可以立即游玩 Duviri",
+      "num": "Uranus",
+      "label": "进入 Duviri 所需的 Junction",
       "tone": "alt"
     },
     {
       "num": "Free",
-      "label": "每个 Quest —— 绝不需要 Platinum",
+      "label": "所有任务——永远不需要白金",
       "tone": "good"
     }
   ],
   "sections": [
     {
       "id": "why-quests",
-      "title": "为什么 Quest 比其他任何东西都更重要",
+      "title": "为什么任务比其他一切都重要",
       "blocks": [
         {
           "type": "p",
-          "text": "在大多数刷子射击游戏中，战役只是你匆匆带过的热身。但在 Warframe 中恰恰相反：**Quest 是游戏核心机制的传达系统。** Operator、Helminth、Railjack、Necramechs、开放世界、Focus 以及整个终局玩法都锁定在故事 Quest 之后。跳过它们，你玩到的只是游戏冰山一角。"
+          "text": "在大多数刷宝射击游戏里，战役只是让你匆匆带过的热身。Warframe 恰恰相反：**任务是游戏核心机制的交付方式。**Operator、Helminth、Railjack、Necramechs、开放世界、Focus 以及整个终局内容，全都锁在剧情任务之后。跳过它们，你玩到的只是游戏的一小部分。"
         },
         {
           "type": "p",
-          "text": "它们也是免费的。你永远不需要为 Quest 支付 Platinum，而且完成一个 Quest 通常除了解锁内容外，还会奖励一个完整的 Warframe 或 weapon。如果你作为新玩家不知道下一步该做什么，最诚实的回答几乎总是：**去做下一个 Quest。** 宏观来看，请将此页面与 [开荒指南](/guides/progression) 和 [新玩家指南](/guides/new-player) 结合阅读。"
+          "text": "而且它们是免费的。任务永远不需要花费白金，完成一个任务除了解锁新内容，通常还会奖励一个完整的 Warframe 或武器。如果你是新玩家，正在纠结下一步该做什么，最实在的答案几乎总是：**做下一个任务。**想了解整体规划，可将本页与[进阶指南](/guides/progression)和[新手指南](/guides/new-player)搭配阅读。"
         },
         {
           "type": "kv",
           "kv": [
             {
-              "k": "第一个 Quest",
-              "v": "Vor's Prize (Earth)"
+              "k": "第一个任务",
+              "v": "Vor's Prize（Earth）"
             },
             {
-              "k": "关键的揭秘",
+              "k": "关键的真相揭示",
               "v": "The Second Dream"
             },
             {
@@ -60,8 +60,8 @@
               "v": "Codex → Quests 标签页"
             },
             {
-              "k": "消耗",
-              "v": "免费 —— 绝不需要 Platinum"
+              "k": "费用",
+              "v": "免费——永远不需要白金"
             }
           ]
         }
@@ -69,176 +69,221 @@
     },
     {
       "id": "order-rule",
-      "title": "唯一规则：跟随箭头（只有一个例外）",
+      "title": "跟随任务路线并查看解锁条件",
       "blocks": [
         {
           "type": "p",
-          "text": "现代 Warframe 会在你的 Navigation 上标记一个**推荐 Quest**，并在你清理星图时引导你走向它。对于 95% 的故事，只需跟随该箭头即可 —— 预期的顺序也是正确的防剧透顺序，因为每个大型 Quest 的设计都是为了承接前作。"
+          "text": "现在的 Warframe 会在 Navigation 上标记一个**推荐任务**，并在你推进星图时指引你前往。95% 的剧情只要跟着箭头走就行——官方设定的顺序同时也是避免剧透的正确顺序，因为每个大型任务都是按照在前作之后登场来设计的。"
         },
         {
           "type": "p",
-          "text": "唯一一个在游玩时机上真正存在争议的 Quest 是 **The Duviri Paradox**。它几乎没有先决条件 —— 你可以在最初的几个小时内到达那里（新账号甚至可以在 Duviri 开始他们的旅程），并且 DE 现在将其列在推荐顺序的*较早*位置 —— 然而它的故事依赖于很久以后的揭秘。这种错配是 r/Warframe 上最常见的 Quest 顺序争议（“为什么这甚至是一个选项，笑死”）。"
+          "text": "**The Duviri Paradox 需要先解锁位于 Saturn 的 Uranus Junction。**全新账号无法在开局时直接选择它。[官方 Duviri 指南](https://www.warframe.com/en/guides/quest-guide/the-duviri-paradox)指出，从 **The Hex** 开始，它是主线剧情的前置条件。"
         },
         {
           "type": "warn",
-          "text": "Duviri 是一个极好的 farming 点，你可以在很早期就进入其中以获取 Incarnon Genesis 适配器和资源。但 Duviri 的*故事*在你看过重大揭秘后体验最好 —— 因此许多玩家会先体验其玩法，而将叙事留到 **The Second Dream、The War Within 和 The New War** 之后。请注意，Duviri 现在是一个完整的主线 Quest，也是最新 1999 故事线的先决条件，所以无论如何你最终都会完成它。"
+          "text": "解锁 Duviri 任务与解锁 Steel Path Circuit 奖励是两回事。Incarnon 奖励需要 Steel Path 难度；开启 Duviri 并不会立刻解锁这项 farm。请参阅 [Duviri 指南](/guides/duviri)，并在 Navigation 中查看可选的难度。"
         }
       ]
     },
     {
       "id": "story-spine",
-      "title": "主线故事脉络（按顺序）",
+      "title": "主线剧情脉络（按顺序）",
       "blocks": [
         {
           "type": "p",
-          "text": "这是电影级的骨架 —— 承载着从你苏醒到如今剧情的“正史” Quest 链。每个版本的需求都会略有变化，因此请将限制列视为要求的*大致轮廓*，并在 [官方 Wiki](https://wiki.warframe.com/w/Quest) 上确认当前的具体条件。描述刻意保持了轻微剧透。"
+          "text": "这是剧情演出的主干——一连串「正史」任务，讲述从你苏醒直到当下的故事。解锁要求会随版本略有变化，因此请把「解锁条件」一栏看作要求的*大致轮廓*，并到[官方 wiki](https://wiki.warframe.com/w/Quest) 确认当前的确切条件。说明部分刻意尽量避免剧透。"
         },
         {
           "type": "table",
           "table": {
             "columns": [
-              "Quest",
-              "门槛 / 先决条件",
-              "为什么它很重要（轻微剧透）"
+              "任务",
+              "解锁条件 / 前置任务",
+              "为什么重要（轻度剧透规避）"
             ],
             "rows": [
               [
                 "Vor's Prize",
-                "在新手教程后始于 Earth",
-                "真正的教程 —— 你的第一个 Warframe、Foundry 和星图"
+                "序章之后在 Earth 开始",
+                "真正的教学关——你的第一个 Warframe、Foundry 和星图"
               ],
               [
-                "早期引导 Quest",
-                "星图 + Junction 任务（The Archwing、Stolen Dreams、The New Strange、Natah……）",
-                "解锁 Archwing 和同伴，并悄然为重大揭秘铺平道路"
+                "早期铺垫任务",
+                "星图进度 + Junction 挑战（The Archwing、Stolen Dreams、The New Strange、Natah……）",
+                "解锁 Archwing 和同伴，并悄悄为重大揭示埋下伏笔"
               ],
               [
                 "The Second Dream",
-                "到达外行星并完成 Natah",
-                "关键的转折点 —— 解锁你的 Operator。请在完全不看剧透的情况下开始"
+                "抵达外层星球并完成 Natah",
+                "剧情的关键反转——解锁你的 Operator。请在一无所知的状态下体验"
               ],
               [
                 "The War Within",
-                "The Second Dream（旧的 MR 5 限制已被移除）",
-                "战斗中的 Operator 能力以及访问更深层 Void 内容的权限"
+                "The Second Dream（原先的 MR 5 门槛已移除）",
+                "在战斗中使用 Operator 能力，并可进入更深层的 Void 内容"
               ],
               [
                 "Chains of Harrow",
                 "The War Within",
-                "带有恐怖色彩的章节；解锁 Harrow warframe"
+                "带有恐怖色彩的一章；解锁 Harrow 战甲"
               ],
               [
                 "The Sacrifice",
                 "The War Within + Chains of Harrow",
-                "解锁 Excalibur Umbra 和强大的 Umbral mods"
+                "解锁 Excalibur Umbra 和强力的 Umbral mods"
               ],
               [
                 "The New War",
-                "The Sacrifice + 开放世界与前置 Quest",
-                "故事的高潮和节奏的狂野转变"
+                "The Sacrifice + 开放世界任务与序章任务",
+                "剧情的高潮，节奏也随之大变"
               ],
               [
                 "Whispers in the Walls",
                 "The New War",
-                "开启 Sanctum Anatomica、Netracells 和 arcane farming"
+                "开启 Sanctum Anatomica、Netracells 和 Arcanes farm"
               ],
               [
-                "最新章节",
-                "前置故事已完成",
-                "The Lotus Eaters、The Hex（Warframe: 1999 / Höllvania）、The Old Peace 和 Jade Shadows —— 新章节经常发布，因此请查看 wiki 以获取当前顺序"
+                "Void War 篇章",
+                "按照 Codex 中显示的各任务要求进行",
+                "The Lotus Eaters → The Hex → The Old Peace → Prologue to Tau；需在 The Hex 之前完成 Duviri"
+              ],
+              [
+                "Tau",
+                "完成 Prologue to Tau 和 Rising Tide；安装 Railjack 的 Reliquary Drive",
+                "开启 Tau 星系中的 Fornax 和 Perita"
               ]
             ],
-            "note": "简短的“序幕” Quest（Apostasy Prologue、Chimera Prologue）连接了大型 Quest，并在你满足条件时自动触发。"
+            "note": "简短的「序章」任务（Apostasy Prologue、Chimera Prologue）用于衔接各大型任务，在你满足条件时会自动触发。"
           }
         },
         {
           "type": "info",
-          "text": "你绝对无法在第一天就冲完所有这些内容 —— 门槛会迫使你成长。星图进度和 Quest 先决条件意味着故事会在数十个小时的游玩中自然展开。"
+          "text": "这些任务根本不可能在第一天就全部赶完——各种门槛会迫使你不断成长。星图进度和任务前置条件意味着剧情节奏自然会分散在数十小时的游玩过程中。"
+        }
+      ]
+    },
+    {
+      "id": "tau",
+      "title": "如何开启 Tau：前置条件与准备工作",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "**Tau 已于 2026 年 12 月 9 日随 Update 45 上线。**请完成主线任务，直到 Prologue to Tau 的全部三个章节：**Lua、Vessel 和 Eris Mortem**。然后从 Codex 开启 Tau。上线版本的要求请参阅[官方 Update 45 更新说明](https://www.warframe.com/en/patch-notes/pc/45-0-0)。"
+        },
+        {
+          "type": "p",
+          "text": "**别忘了检查你的 Railjack。**Digital Extremes 在 [12 月 24 日的更新公告](https://www.warframe.com/en/news/warframe-over-the-holidays)中确认，Tau 还需要完成 **Rising Tide** 并安装 **Reliquary Drive**。请对照 Codex 中的要求并参考 [Railjack 指南](/guides/railjack)。"
+        },
+        {
+          "type": "steps",
+          "ordered": true,
+          "steps": [
+            {
+              "h": "检查缺少的前置条件",
+              "p": "完成所需的 Prologue 章节和 Rising Tide，然后确认 Reliquary Drive 已安装在你的 Railjack 上，再重新尝试开启 Tau。"
+            },
+            {
+              "h": "准备好你的配置",
+              "p": "开始前，先选好 Warframe、Operator 和 Drifter 的装备与外观。"
+            },
+            {
+              "h": "预留时间",
+              "p": "Digital Extremes 预计耗时约两小时。任务进行期间，游戏的其他内容仍可正常游玩。"
+            },
+            {
+              "h": "找到新星系",
+              "p": "完成 Tau 后，在 Navigation 控制台使用 Tau 选项即可前往 Fornax 和 Perita。"
+            }
+          ]
+        },
+        {
+          "type": "tip",
+          "text": "时隔很久才回归？可以先用[进阶指南](/guides/progression)确认自己此前已解锁的内容，再按照 Codex 中显示的要求推进，不要直接跳去 farm 新内容。"
         }
       ]
     },
     {
       "id": "system-quests",
-      "title": "你不应跳过的系统解锁类 Quest",
+      "title": "不该跳过的系统解锁任务",
       "blocks": [
         {
           "type": "p",
-          "text": "这些 Quest 中的每一个都会为你的账号绑定一个完整的系统。大多数玩家会在游戏中期，随着解锁相关行星而完成它们。如果你的游戏中似乎“缺失”了某个重大功能，它几乎总是锁定在这些 Quest 之一的后面。"
+          "text": "这些任务每一个都会为你的账号增加一整套系统。大多数玩家会在游戏中期前后、解锁相关星球时完成它们。如果你的游戏里似乎「缺了」某个大型功能，几乎可以肯定它锁在其中某个任务之后。"
         },
         {
           "type": "table",
           "table": {
             "columns": [
-              "Quest",
+              "任务",
               "解锁内容",
-              "为什么要做"
+              "为什么值得做"
             ],
             "rows": [
               [
                 "Howl of the Kubrow",
                 "Kubrow 同伴",
-                "你的第一只宠物，以及早期体验开放式 farming 的滋味"
+                "你的第一只宠物，也让你初步体验开放式的 farm"
               ],
               [
                 "Saya's Vigil",
                 "Cetus 与 Plains of Eidolon",
-                "钓鱼、采矿、Eidolon 狩猎和 focus farming"
+                "钓鱼、采矿、Eidolon 狩猎和 Focus farm"
               ],
               [
                 "Vox Solaris",
                 "Fortuna 与 Orb Vallis",
-                "第二个开放世界、K-Drives、Profit-Taker、更多声望"
+                "第二个开放世界、K-Drives、Profit-Taker 以及更多声望"
               ],
               [
                 "Heart of Deimos",
-                "Cambion Drift、Necramechs 与 Helminth",
-                "通过 Helminth 移植技能是顶级的强化系统"
+                "Cambion Drift、Necramechs 和 Helminth",
+                "通过 Helminth 融合技能是顶级的强化体系"
               ],
               [
                 "Rising Tide",
                 "Railjack",
-                "建造你自己的飞船进行太空战斗并快速获取 Affinity"
+                "打造自己的飞船，用于太空战斗和快速获取 Affinity"
               ],
               [
                 "The Duviri Paradox",
-                "Duviri 与 Incarnon Genesis 适配器",
-                "极早期即可获得丰厚奖励 —— 许多玩家会将故事剧情留到以后体验"
+                "Duviri 玩法和 Circuit",
+                "需解锁 Uranus Junction；Steel Path 奖励另有要求"
               ]
             ]
           }
         },
         {
           "type": "p",
-          "text": "其中有几个是本站完整指南的入口：[Helminth 指南](/guides/helminth)（来自 Heart of Deimos）、[Railjack 指南](/guides/railjack)（来自 Rising Tide）、[Eidolon 指南](/guides/eidolon) 和 [focus farming 指南](/guides/focus)（来自 Saya's Vigil），以及 [Duviri 指南](/guides/duviri)。"
+          "text": "其中好几个任务是本站整篇指南内容的入口：[Helminth 指南](/guides/helminth)（来自 Heart of Deimos）、[Railjack 指南](/guides/railjack)（来自 Rising Tide）、[Eidolon 指南](/guides/eidolon)和 [Focus farm](/guides/focus)（来自 Saya's Vigil），以及 [Duviri 指南](/guides/duviri)。"
         }
       ]
     },
     {
       "id": "gating",
-      "title": "Quest 是如何被限制的（Junction、先决条件与星图）",
+      "title": "任务的解锁机制（Junction、前置任务与星图）",
       "blocks": [
         {
           "type": "p",
-          "text": "新玩家经常会问为什么某个 Quest “没有显示”。Warframe 绝不会一次性把所有故事都交给你 —— 它会通过几种限制来循序渐进地提供 Quest。理解这些能让你确切地知道下一步该做什么。"
+          "text": "新玩家经常问为什么某个任务「没有出现」。Warframe 从不会一次把整个故事交给你——它通过几类门槛逐步放出任务。弄懂这些，你就能清楚知道下一步该做什么。"
         },
         {
           "type": "list",
           "items": [
-            "**星图进度** —— 大多数 Quest 只有在你解锁了它们所发生的行星后才会出现。继续清理节点和 Junctions 以向外拓展。",
-            "**Junctions** —— 连接行星的特殊节点。每个节点都有一个任务清单，其中一些任务确实就是“完成 Quest X”。Junctions 是游戏早期的主要节奏控制机制。",
-            "**Mastery Rank** —— 历史上，少数 Quest（尤其是 The War Within）需要最低 MR，但 DE 已经从主线故事 Quest 中移除了 Mastery Rank 要求，因此战役不再硬性卡住你的等级。MR 仍然限制着 weapon、mods 以及你的交易额度，所以提升等级仍然是值得的 —— 参见 [Mastery Rank 指南](/guides/mastery-rank)。",
-            "**前置 Quest** —— 主线是一个链条：每个大型 Quest 都需要前一个，所以你不能在没有完成铺垫揭秘的情况下直接挑选 The New War。"
+            "**星图进度**——大多数任务只有在你解锁了其所在星球后才会出现。继续清理节点和 Junction，向外推进。",
+            "**Junction**——连接各星球的特殊节点。每个 Junction 都有一份挑战清单，其中一些挑战就是「完成任务 X」。Junction 是游戏前期控制节奏的主要机制。",
+            "**Mastery Rank**——过去有少数任务（尤其是 The War Within）要求最低 MR，但 DE 已移除主线剧情任务的 Mastery Rank 要求，因此战役不会再因为段位而卡住。MR 仍然限制武器、mods 以及你的可交易次数，所以还是值得提升的——请参阅 [Mastery Rank 指南](/guides/mastery-rank)。",
+            "**前置任务**——主线是一条链：每个大型任务都要求完成前一个，因此你无法跳过那些铺垫性的剧情揭示而直接挑着做 The New War。"
           ]
         },
         {
           "type": "tip",
-          "text": "卡关了？打开一个 Junction 节点并阅读其要求列表 —— 它会指明你缺失的具体 Quest 或任务。清理 Junctions 通常是“解锁”故事下一章的最快方法。"
+          "text": "卡住了？打开 Junction 节点查看要求清单——上面会写明你缺少的具体任务或挑战。清理 Junction 通常是「解锁」剧情下一章最快的方法。"
         }
       ]
     },
     {
       "id": "starting",
-      "title": "如何开始、追踪和重玩 Quest",
+      "title": "如何开启、追踪和重玩任务",
       "blocks": [
         {
           "type": "steps",
@@ -246,58 +291,58 @@
           "steps": [
             {
               "h": "打开 Codex",
-              "p": "在你的 Orbiter 中，前往 Codex 控制台（或暂停菜单）并选择 Quests 标签页。你解锁的每个 Quest 都保存在这里。"
+              "p": "在你的 Orbiter 中前往 Codex 控制台（或打开暂停菜单），选择 Quests 标签页。你已解锁的所有任务都在这里。"
             },
             {
-              "h": "激活 Quest",
-              "p": "选择该 Quest 并将其设为活动状态。它现在会在你的 Navigation 上被标记，并拥有自己的任务链。"
+              "h": "激活任务",
+              "p": "选中任务并将其设为当前任务。之后它会在 Navigation 上标记出来，并带有自己的关卡链。"
             },
             {
-              "h": "飞往标记的节点",
-              "p": "打开 Navigation —— 该 Quest 的下一个任务会被高亮显示。某些 Quest 则会在你解锁它们的瞬间触发过场动画；只需跟随提示即可。"
+              "h": "前往标记的节点",
+              "p": "打开 Navigation——任务的下一个关卡会高亮显示。有些任务则会在解锁瞬间直接触发过场动画，按照提示操作即可。"
             },
             {
-              "h": "完成任务链",
-              "p": "Quest 是一系列任务，其间穿插着故事节奏。按顺序完成它们以获得奖励，并解锁该 Quest 限制的任何系统。"
+              "h": "完成整条任务链",
+              "p": "任务由一系列关卡组成，其间穿插剧情。按顺序完成即可获得奖励，并解锁该任务所限定的系统。"
             }
           ]
         },
         {
           "type": "tip",
-          "text": "你可以从 Codex → Quests 标签页**重玩任何已完成的 Quest** 以重新观看故事 —— 但你只有在首次完成时才能获得道具奖励（Warframe 部件、weapon）。重玩绝不会扣除任何东西，因此可以放心重温你最喜欢的内容。"
+          "text": "你可以从 Codex → Quests 标签页**重玩任何已完成的任务**来重温剧情——但物品奖励（Warframe 部件、武器）只有第一次能获得。重玩绝不会让你失去任何东西，所以可以放心回味喜欢的任务。"
         }
       ]
     },
     {
       "id": "spoilers",
-      "title": "剧透警告：请在完全不看剧透的情况下开始",
+      "title": "剧透警告：请在一无所知的状态下体验",
       "blocks": [
         {
           "type": "p",
-          "text": "The Second Dream、The War Within、The Sacrifice 和 The New War 包含的揭秘，至今仍被老玩家称为游戏界最精彩的时刻。当你在对即将发生的事情一无所知时，它们的震撼力最强 —— 这正是为什么社区对它们保护得如此严密。"
+          "text": "The Second Dream、The War Within、The Sacrifice 和 The New War 中的剧情揭示，至今仍被老玩家称为游戏史上最精彩的时刻之一。当你完全不知道接下来会发生什么时，冲击力最强——这正是社区如此竭力守护它们的原因。"
         },
         {
           "type": "quote",
-          "text": "关于 Warframe 唯一最好的建议：不要看故事梗概，不要谷歌搜索剧情反转，不要让队友剧透。只需按顺序游玩 Quest，让游戏带给你惊喜。",
-          "cite": "r/Warframe 的共识"
+          "text": "关于 Warframe 最好的一条建议：不要看剧情回顾，不要去 Google 反转内容，也别让队友剧透给你。只管按顺序做任务，让游戏带给你惊喜。",
+          "cite": "r/Warframe 社区共识"
         },
         {
           "type": "warn",
-          "text": "在实际游玩该 Quest 之前，避免观看“完整故事解析”视频 —— 仅仅是缩略图就经常会剧透最大的揭秘。如果你想做准备，请观看无剧透的*顺序/进度*指南，而不是背景故事回顾。"
+          "text": "在亲自玩过任务之前，别看「完整剧情解析」类视频——光是封面图就常常剧透最大的秘密。想提前做准备的话，请看无剧透的*顺序/进阶*指南，而不是剧情回顾。"
         }
       ]
     },
     {
       "id": "endgame",
-      "title": "故事的走向：终局玩法",
+      "title": "剧情通向何方：终局内容",
       "blocks": [
         {
           "type": "p",
-          "text": "完成主线脉络并不意味着游戏结束 —— 而是*开启*了它。完成故事是通往 Steel Path、Kuva Liches、Duviri Circuit 以及更深层能力系统的门户。尤其是 The New War，会同时开启多个终局玩法开关。"
+          "text": "打完主线并不代表游戏结束——而是游戏真正*开启*。完成剧情是通往 Steel Path、Kuva Liches、Duviri Circuit 以及更深层强化系统的大门。尤其是 The New War，会一次开启多项终局内容。"
         },
         {
           "type": "p",
-          "text": "它还将你融入了 Warframe 的经济体系。故事 Quest 会免费赠送你 frames 和 weapon，但支撑其他一切的 Platinum 则来自 Prime 部件 —— 因此一旦战役告一段落，farming 和交易就会成为主旋律。通过 [Platinum 指南](/guides/platinum) 和 [Relics 指南](/guides/relics) 来学习这一资金循环。"
+          "text": "它还会让你接入 Warframe 的经济体系。剧情任务免费送你战甲和武器，但驱动其他一切的白金来自 Prime 部件——所以当战役告一段落后，farm 和交易就成了重心。可以通过[白金指南](/guides/platinum)和 [Relics 指南](/guides/relics)了解赚钱循环。"
         },
         {
           "type": "links",
@@ -306,37 +351,37 @@
               "label": "Steel Path 指南",
               "to": "/guides/steel-path",
               "icon": "skull",
-              "note": "故事后困难模式 + Steel Essence"
+              "note": "通关后的困难模式 + Steel Essence"
             },
             {
-              "label": "Kuva Farming 指南",
+              "label": "Kuva Farm 指南",
               "to": "/guides/kuva",
               "icon": "chess-rook",
-              "note": "为 Rivens 和 Kuva 武器提供燃料 —— 以及 Lich 死敌系统"
+              "note": "为 Riven 和 Kuva 武器供给资源——以及 Lich 宿敌系统"
             },
             {
               "label": "Relic 价值工具",
               "to": "/relics-value",
               "icon": "diamond-stone",
-              "note": "开核还是出售？每个 Relic 的预期 Platinum 收益"
+              "note": "开还是卖？每个 Relic 的预期白金收益"
             },
             {
               "label": "最值得 farm 的 Relics",
               "to": "/relic-farming",
               "icon": "cube-scan",
-              "note": "每次运行收益最高的 Relics"
+              "note": "哪些 Relics 每局收益最高"
             },
             {
-              "label": "Ducat 价值工具",
+              "label": "Ducats 价值工具",
               "to": "/ducats",
               "icon": "cash",
-              "note": "最适合换取 Ducats 的 Prime 部件"
+              "note": "最适合换 Ducats 的 Prime 部件"
             },
             {
-              "label": "掉落位置地图",
+              "label": "掉落地点地图",
               "to": "/star-chart-3d",
               "icon": "map-search",
-              "note": "查找任何物品的掉落地点"
+              "note": "查询任意物品的掉落位置"
             }
           ]
         }
@@ -345,32 +390,36 @@
   ],
   "faqs": [
     {
-      "q": "我应该按什么顺序游玩 Warframe Quest？",
-      "a": "跟随游戏推荐的 Quest 箭头 —— 它符合预期的故事顺序。电影级主线脉络为 Vor's Prize → 早期引导 Quest → The Second Dream → The War Within → Chains of Harrow → The Sacrifice → The New War，然后是较新的章节（Whispers in the Walls、The Lotus Eaters、1999 的 The Hex 等）。玩家们唯一争议游玩时机的 Quest 是 The Duviri Paradox —— 你可以在很早期游玩它，但它的故事在后期体验更好。参见 [开荒指南](/guides/progression) 中的完整解析。"
+      "q": "Warframe 任务应该按什么顺序做？",
+      "a": "请按照 Codex 中的要求和[官方任务指南](https://www.warframe.com/en/guides/quest-guide)进行。后期章节依次为 The Lotus Eaters、The Hex、The Old Peace 和 Prologue to Tau，之后是 Tau。更完整的路线图请参阅[进阶指南](/guides/progression)。"
     },
     {
-      "q": "我应该在 The New War 之前还是之后游玩 The Duviri Paradox？",
-      "a": "在玩法方面，你可以在最初的几个小时内进入 Duviri，这是早期获取 Incarnon Genesis 适配器和资源的极佳 farming 点 —— DE 甚至将其列在推荐顺序的较早位置。然而在故事方面，它引用了很久以后的揭秘，因此许多玩家更喜欢在 The New War 之后（或至少在 The Second Dream 和 The War Within 之后）才体验 Duviri 的叙事。无论哪种方式，你最终都会完成它：Duviri 现在是一个主线 Quest，也是最新 1999 故事线的先决条件。"
+      "q": "The Duviri Paradox 应该在 The New War 之前还是之后做？",
+      "a": "进入门槛是位于 Saturn 的 Uranus Junction。解锁后何时游玩由你决定，但必须在 The Hex 之前完成。Incarnon Circuit 奖励需要 Steel Path，仅完成任务是不够的。"
     },
     {
-      "q": "Warframe 中最重要的 Quest 是什么？",
-      "a": "The Second Dream。它是该系列的招牌转折点，并解锁了你的 Operator，这是 focus、Eidolon 狩猎、Kuva Lich 系统以及大部分终局玩法所必需的。The War Within 和 The New War 直接建立在它的基础之上，因此 The Second Dream 是整个故事赖以运转的枢纽。请在完全不看剧透的情况下开始游玩。"
+      "q": "Warframe 中最重要的任务是哪个？",
+      "a": "The Second Dream。它是本系列标志性的剧情反转，并会解锁你的 Operator，而 Focus、Eidolon 狩猎、Kuva Lich 系统以及大部分终局内容都离不开 Operator。The War Within 和 The New War 直接建立在它之上，因此 The Second Dream 是整个故事的转折枢纽。请在完全没被剧透的状态下体验它。"
     },
     {
-      "q": "Warframe Quest 是必需的吗，还是说我可以跳过它们？",
-      "a": "小型支线 Quest 是可选的，但主线 Quest 实际上不是 —— 它们限制了 Operator、Railjack、Helminth、开放世界和终局玩法，并且有几个是 Junctions 推进星图的硬性要求。你可以按照自己的节奏游玩，但跳过大型 Quest 意味着将自己排除在游戏的大多数系统之外。"
+      "q": "Warframe 的任务是必做的吗？可以跳过吗？",
+      "a": "小型支线任务是可选的，但主线任务实际上并非如此——它们限定着 Operator、Railjack、Helminth、开放世界和终局内容，其中好几个还是 Junction 推进星图的硬性要求。你可以按自己的节奏游玩，但跳过大型任务就等于把自己挡在游戏大部分系统之外。"
     },
     {
-      "q": "我该如何解锁 The Second Dream 和 The War Within？",
-      "a": "一旦你将星图推进到后面的行星并完成了前置 Quest Natah，The Second Dream 就会出现。之后，The War Within 只需要完成 The Second Dream —— DE 移除了旧的 Mastery Rank 要求，因此不再有硬性的 MR 限制。不同更新之间的要求可能会略有变化，因此请在 [官方 Wiki](https://wiki.warframe.com/w/Quest) 上确认当前的具体条件。"
+      "q": "如何解锁 The Second Dream 和 The War Within？",
+      "a": "当你把星图推进到靠后的星球并完成铺垫任务 Natah 后，The Second Dream 就会出现。之后 The War Within 只要求完成 The Second Dream——DE 已移除原先的 Mastery Rank 要求，因此不再有 MR 硬性门槛。要求可能会随版本更新略有变化，请到[官方 wiki](https://wiki.warframe.com/w/Quest) 确认当前的确切条件。"
     },
     {
-      "q": "我可以重玩 Warframe Quest 吗？",
-      "a": "可以。前往 Codex → Quests 并选择任何已完成的 Quest 即可重玩并重新观看故事。你只有在首次完成时才能获得道具奖励（Warframe 部件、weapon），但重玩绝不会移除你已经获得的任何东西，因此可以放心重温。"
+      "q": "Warframe 的任务可以重玩吗？",
+      "a": "可以。前往 Codex → Quests，选择任意已完成的任务即可重玩并重温剧情。物品奖励（Warframe 部件、武器）只有首次完成时发放，但重玩绝不会移除你已经获得的任何东西，所以可以放心回顾。"
     },
     {
-      "q": "为什么我没有显示某个 Quest？",
-      "a": "它被你尚未完成的内容限制了 —— 通常是星图进度、Junction 任务或该链条中更早的 Quest。打开最近的 Junction 节点并阅读其要求列表；它会指明你缺失的具体 Quest 或任务，这几乎总是解锁下一章的最快路径。"
+      "q": "为什么某个任务没有出现？",
+      "a": "因为它被某个你尚未完成的条件锁住了——通常是星图进度、某项 Junction 挑战，或任务链中更早的任务。打开最近的 Junction 节点查看要求清单，上面会写明你缺少的具体任务或挑战，这几乎总是解锁下一章最快的途径。"
+    },
+    {
+      "q": "如何解锁 Tau 任务？",
+      "a": "完成 Prologue to Tau 的 Lua、Vessel 和 Eris Mortem 章节以及 Rising Tide。安装好 Railjack 的 Reliquary Drive，然后从 Codex 开启 Tau。"
     }
   ],
   "videos": [
@@ -391,6 +440,22 @@
     }
   ],
   "sources": [
+    {
+      "label": "Warframe — Warframe Over the Holidays: Tau requirements (December 24, 2026)",
+      "href": "https://www.warframe.com/en/news/warframe-over-the-holidays"
+    },
+    {
+      "label": "Warframe — Update 45: Tau (December 9, 2026)",
+      "href": "https://www.warframe.com/en/patch-notes/pc/45-0-0"
+    },
+    {
+      "label": "Warframe — Official Quest Guide",
+      "href": "https://www.warframe.com/en/guides/quest-guide"
+    },
+    {
+      "label": "Warframe — The Duviri Paradox",
+      "href": "https://www.warframe.com/en/guides/quest-guide/the-duviri-paradox"
+    },
     {
       "label": "Official Warframe Wiki — Quest (recommended order & prerequisites)",
       "href": "https://wiki.warframe.com/w/Quest",
@@ -419,41 +484,41 @@
   ],
   "related": [
     {
-      "label": "新玩家指南",
+      "label": "新手指南",
       "to": "/guides/new-player",
       "icon": "rocket-launch",
-      "note": "如果你是全新玩家，从这里开始"
+      "note": "纯新手请从这里开始"
     },
     {
-      "label": "开荒指南",
+      "label": "进阶指南",
       "to": "/guides/progression",
       "icon": "sign-direction",
-      "note": "宏观路线图"
+      "note": "整体发展路线图"
     },
     {
       "label": "Mastery Rank 指南",
       "to": "/guides/mastery-rank",
       "icon": "chevron-triple-up",
-      "note": "快速突破 MR 限制"
+      "note": "快速通过 MR 门槛"
     },
     {
       "label": "Duviri 指南",
       "to": "/guides/duviri",
       "icon": "sword-cross",
-      "note": "几乎所有人都会过早游玩的 Quest"
+      "note": "Duviri 玩法与 Circuit 进度"
     },
     {
       "label": "Steel Path 指南",
       "to": "/guides/steel-path",
       "icon": "skull",
-      "note": "故事最后解锁的内容"
+      "note": "剧情通关后解锁的内容"
     },
     {
-      "label": "FAQ",
+      "label": "常见问题",
       "to": "/faq",
       "icon": "help-circle",
-      "note": "常见问题的快速解答"
+      "note": "常见问题快速解答"
     }
   ],
-  "updated": "2026-07-18"
+  "updated": "2026-12-29"
 }

@@ -3614,5 +3614,87 @@
     "dataConfidence": "high",
     "youtube": [],
     "otherReviews": []
+  },
+  "tenno-market": {
+    "slug": "tenno-market",
+    "oneLiner": "Warframe.market と併用して何を売るか判断できる無料のコンパニオンツール。最新価格、利益幅、レリックの価値、市場の動向、ducat 効率を1つのブラウザタブで確認できます。",
+    "overview": "TennoMarket は、何を売るか判断するときに Warframe.market とスプレッドシートのタブを行き来する作業を置き換えるために作られた、個人開発のサイドプロジェクトです。公開されている Warframe.market の価格に、WFCD のドロップデータと WarframeStatus のワールドステートデータを組み合わせ、アイテム、レリック、市場、ducat の閲覧しやすいビューにまとめます。公開ページによると、市場データは15分ごとに自動更新され、主要ツールの利用にアカウントは必要ありません。",
+    "keyFeatures": [
+      "Relic Advisor は、実際のドロップ率を使い、無傷のレリックを platinum の期待値順にランク付けします",
+      "取引可能アイテムのカタログ。最新の購入価格と売却価格、利益幅、価格履歴を掲載",
+      "特に価値の高いアイテムや取引が活発なアイテムの市場概要",
+      "Prime パーツを売るか分解するかを判断するための ducat 効率の比較",
+      "Void Trader、Nightwave、Sortie、Steel Path のワールドステート最新概要",
+      "主要ツールはアカウント不要で、ウェブから無料で利用可能",
+      "任意で使えるウォッチリスト、価格アラート、インベントリ保管庫",
+      "価格、レリック、Ducat を検索できる Discord ボットコマンド"
+    ],
+    "bestFor": "取引可能アイテムの在庫がたまっていて、Warframe.market の価格とスプレッドシート形式の売却判断を1か所で確認したいプレイヤー向け。",
+    "pros": [
+      "売却時によく行う複数の確認作業を1つのウェブアプリに集約",
+      "公開されている Warframe.market、WFCD、WarframeStatus のデータを使用",
+      "主要ツールはインストールもアカウントも不要",
+      "「売るか残すか」「platinum で売るか ducat にするか」という実用的な判断に明確に特化",
+      "サイト外でも手早く検索できる Discord ボットを搭載"
+    ],
+    "cons": [
+      "比較的新しい個人開発プロジェクトで、第三者コミュニティからのフィードバックはまだ限られています",
+      "市場データの更新は15分ごとで、すべての注文が即座に反映されるわけではありません",
+      "ウォッチリスト、アラート、インベントリ保管庫の利用にはアカウントが必要"
+    ],
+    "sentimentSummary": "TennoMarket は比較的新しい独立系プロジェクトのため、確かな総意といえるほどの公開コミュニティのフィードバックはまだ集まっていません。この掲載内容は、稼働中のサイトと制作者自身の公開説明に基づいています。用途を絞った使い勝手は有望ですが、取引する際は注文を出す前に Warframe.market で最終的な価格を確認してください。",
+    "safety": {
+      "rating": "safe",
+      "notes": "主要ツールはブラウザ上で動作し、公開されているコミュニティデータを使用するため、Warframe や Warframe.market へのログインは不要です。任意の Tenno Market アカウントを使うと、保存機能が利用できるようになります。サードパーティの市場支援ツール全般にいえることですが、取引を完了する前に Warframe.market で現在の注文を確認してください。"
+    },
+    "tier": "situational",
+    "tierReason": "売却計画や ducat の判断に役立つ、目的を絞ったコンパニオンツールです。まだ新しいため、第三者コミュニティからのフィードバックが増えるまでは、ランキング上の評価は控えめにしています。",
+    "dataConfidence": "medium",
+    "reddit": [
+      {
+        "title": "Made a free Warframe.market tool site, would appreciate some eyes on it",
+        "url": "https://www.reddit.com/r/Warframe/comments/1v40y5x/made_a_free_warframemarket_tool_site_would/",
+        "subreddit": "Warframe",
+        "sentiment": "positive"
+      }
+    ],
+    "youtube": [],
+    "trustpilot": null,
+    "otherReviews": []
+  },
+  "tipsycontent-checklist": {
+    "slug": "tipsycontent-checklist",
+    "oneLiner": "Warframeのデイリー、ウィークリー、ローテーションタスクをまとめたブラウザ版チェックリストで、UTC基準のわかりやすいリセットタイマーも備えています。",
+    "overview": "TipsyContentのWarframe Checklistは、繰り返し行う進行上の日課を一か所にまとめます。デイリー、ウィークリー、その他のローテーションタスクを分けて表示し、デイリーとウィークリーのリセットまでのカウントダウンを示すほか、Formaの製作、Syndicateの地位、Nightwave、2種類のDuviri Circuit、Archon Hunts、Netracells、Baro Ki'Teer、ベンダーでの交換などのリマインダーにも対応しています。",
+    "keyFeatures": [
+      "UTC基準のデイリー・ウィークリーリセットのカウントダウン",
+      "デイリー、ウィークリー、その他のタスクを分けた列",
+      "繰り返し行う各アクティビティのチェックオフ機能",
+      "Nightwave、Circuit、Archon Hunts、Netracells、Baro、Syndicates、製作に対応",
+      "各リマインダーの目的を説明する短いタスク解説"
+    ],
+    "bestFor": "Warframeの数多い日次・週次の繰り返しアクティビティを、軽量なリマインダーボード1つで管理したいプレイヤー向け。",
+    "pros": [
+      "インストール不要でブラウザ上で動作",
+      "繰り返し行う進行タスクを幅広くカバー",
+      "リセットタイマーで周期が一目でわかる",
+      "シンプルなチェックリスト形式で素早く確認できる"
+    ],
+    "cons": [
+      "チェックリストの完了状況は手動入力で、ゲーム内の状況とは照合されない",
+      "新しいローテーションや変更への対応は、サイト側のタスクリスト更新に左右される"
+    ],
+    "sentimentSummary": "この掲載情報はツール本体に基づくもので、より広い評価を下せるだけの独立したコミュニティの意見はまだ十分にありません。",
+    "safety": {
+      "rating": "safe",
+      "notes": "このチェックリストはブラウザ上で使うリマインダーツールで、WarframeのクライアントやWarframeアカウントへのアクセスは必要ありません。"
+    },
+    "tier": "situational",
+    "tierReason": "多くの繰り返しアクティビティをこなすプレイヤーにとって便利な快適化ツールですが、ゲーム内のリマインダーで普段の日課が足りているなら必要ありません。",
+    "dataConfidence": "medium",
+    "reddit": [],
+    "youtube": [],
+    "trustpilot": null,
+    "otherReviews": []
   }
 }

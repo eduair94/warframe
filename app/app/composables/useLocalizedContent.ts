@@ -21,9 +21,9 @@ async function pick<T>(overrides: Record<string, () => Promise<unknown>>, rel: s
   }
 }
 
-/** Localized per-tool research map (slug → ToolResearch), English fallback. */
-export function useLocalizedResearch(en: Record<string, ToolResearch>) {
-  return pick(researchOverrides, '../data/tools.research.locales/<loc>.json', en)
+/** Localized per-tool research map (slug → ToolResearch). A tool that is not translated yet stays in English. */
+export async function useLocalizedResearch(en: Record<string, ToolResearch>) {
+  return { ...en, ...(await pick(researchOverrides, '../data/tools.research.locales/<loc>.json', en)) }
 }
 
 /** Localized creators array (translated blurbs), English fallback. */
@@ -31,7 +31,16 @@ export function useLocalizedCreators(en: Creator[]) {
   return pick(creatorOverrides, '../data/creators.locales/<loc>.json', en)
 }
 
-/** Localized farm index ({ targets, kinds }), English fallback. */
-export function useLocalizedFarmIndex(en: { targets: FarmTarget[]; kinds: Record<FarmKind, string> }) {
-  return pick(farmOverrides, '../data/farmIndex.locales/<loc>.json', en)
+/**
+ * Localized farm index ({ targets, kinds }). Only the texts are translated, each stored under its English text:
+ * names, aliases and links always come from the English index, so a translation cannot send a visitor to an old
+ * guide, and a text that changed is shown in English until scripts/translate-farm-index.mjs runs again.
+ */
+export async function useLocalizedFarmIndex(en: { targets: FarmTarget[]; kinds: Record<FarmKind, string> }) {
+  const { texts } = await pick<{ texts: Record<string, string> }>(farmOverrides, '../data/farmIndex.locales/<loc>.json', { texts: {} })
+  const translated = (text: string) => texts[text] ?? text
+  return {
+    targets: en.targets.map((target) => ({ ...target, hint: translated(target.hint) })),
+    kinds: Object.fromEntries(Object.entries(en.kinds).map(([kind, label]) => [kind, translated(label)])) as Record<FarmKind, string>,
+  }
 }

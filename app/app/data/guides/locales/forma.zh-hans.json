@@ -1,25 +1,25 @@
 {
   "slug": "forma",
   "eyebrow": "知识中心 · Forma 来源",
-  "title": "如何刷 Forma：遗物、制作与免费奖励",
-  "lede": "从虚空遗物中提取 Forma 蓝图，规划制作资源并比较成品 Forma 来源。 Hotfix 44.1.3 为所有玩家提供登录礼物，即 2 个成品 Forma 和 100,000 Kuva，截止时间为 2026 年 12 月 31 日。",
+  "title": "如何 farm Forma：遗物、制造与免费奖励",
+  "lede": "对比可重复进行的 Forma farming 途径与限定日期的登录礼物和节日警报。在规划下一次升级之前，先确认奖励是成品 Forma 还是蓝图。",
   "category": "farming",
   "readMins": 9,
-  "updated": "2026-10-23",
+  "updated": "2026-12-28",
   "stats": [
     {
       "num": "1",
-      "label": "每位玩家在每次开启Relic时可进行奖励选择",
+      "label": "每名玩家每开启一个遗物可选择的奖励",
       "tone": "good"
     },
     {
       "num": "2×",
-      "label": "罕见（Uncommon）Forma奖励中的蓝图",
+      "label": "Uncommon Forma 奖励中的蓝图数量",
       "tone": "alt"
     },
     {
       "num": "23 h",
-      "label": "标准Forma的铸造厂制造时间",
+      "label": "标准 Forma 的 Foundry 制造时间",
       "tone": "gold"
     },
     {
@@ -30,123 +30,142 @@
   "sections": [
     {
       "id": "why-zero",
-      "title": "为什么你开启了Relic却没拿到Forma？",
+      "title": "为什么开了遗物却没有拿到 Forma？",
       "blocks": [
         {
           "type": "p",
-          "text": "Forma奖励是随机的。即使你选择了合适的Relic和队伍，也可能会连续多次开不出。请检查实际的奖励列表：**并非所有Relic都包含Forma**，且蓝图不等于成品Forma。"
+          "text": "Forma 奖励是随机的。即使选对了遗物和队伍，也可能连续多次开启都一无所获。请查看实际的奖励列表：**并非每个遗物都包含 Forma**，而且蓝图并不等于成品 Forma。"
         },
         {
           "type": "list",
           "items": [
-            "**检查槽位与数量。** Forma蓝图出现在普通（Common）和罕见（Uncommon）Relic奖励槽位中。根据[Update 36.1](https://www.warframe.com/en/patch-notes/pc/36-1-0)，罕见Forma奖励会给予两张蓝图。请查看你正在开启的具体Relic上的数量说明。",
-            "**将强化等级与槽位匹配。** Intact倾向于普通奖励；强化会提高获得罕见奖励的几率。在消耗Void Traces前，请先检查奖励槽位。",
-            "**当你想要更多选择时请组队。** 符合条件的玩家可以从队友揭晓的奖励中进行选择。只有当队友开启了你想要的奖励时，这些额外的选择机会才有帮助；公开匹配无法保证一定能出Forma。"
+            "**查看奖励槽位和数量。** Forma Blueprints 出现在 Common 和 Uncommon 遗物奖励槽位中。根据 [Update 36.1](https://www.warframe.com/en/patch-notes/pc/36-1-0)，Uncommon Forma 奖励会给予两张蓝图。请查看你正在开启的那个遗物上标注的数量。",
+            "**根据槽位选择精炼等级。** Intact 有利于 Common 奖励；精炼会提高获得 Uncommon 奖励的概率。花费 Void Traces 之前先确认奖励槽位。",
+            "**想要更多选择时就组队。** 符合条件的玩家可以从队友开出的奖励中进行选择。只有当队友开启的遗物开出你想要的奖励时，这些额外的机会才有帮助；公共匹配无法保证获得 Forma。"
           ]
         },
         {
           "type": "info",
-          "title": "一个实用的起点",
-          "text": "使用[FormaRelic查找器](/forma-relics)来寻找合适的Relic及其刷取地点。将普通槽位的FormaRelic保持Intact，加入你能稳定通关的裂缝任务，并在拥有蓝图后开始制造。"
+          "title": "实用的起步方法",
+          "text": "使用 [Forma 遗物查询器](/forma-relics) 查找合适的遗物及其 farming 地点。Common 槽位的 Forma 遗物保持 Intact，加入一个你能稳定完成的裂缝任务，拿到蓝图后就开始制造。"
+        }
+      ]
+    },
+    {
+      "id": "holiday-alerts-2026",
+      "title": "节日 Forma 警报：12月26日至1月3日",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "[官方节日公告](https://www.warframe.com/en/news/warframe-over-the-holidays) 在 Origin System 的 Gift of the Lotus 奖励中列出了**成品 Forma**，时间为 **2026年12月26日上午11点（ET）至2027年1月3日上午11点（ET）（16:00 UTC）**。请在此期间完成对应的警报任务；这是警报奖励，并非自动发放的登录礼物。"
+        },
+        {
+          "type": "warn",
+          "title": "Umbra Forma 领取窗口已关闭",
+          "text": "第一波节日活动提供的是**成品 Umbra Forma**，已于 **12月26日上午11点（ET）** 结束。第二波列出的则是标准成品 Forma。请不要混淆这两个版本，也不要按照已过期的第一波来做计划。"
+        },
+        {
+          "type": "tip",
+          "text": "请在星图导航中查看当前可用的警报及其要求。超过上述截止时间后，可使用 [Forma 遗物查询器](/forma-relics) 和下文的制造方法来持续获取。"
         }
       ]
     },
     {
       "id": "arsenal-retuning",
-      "title": "Hotfix 44.1.3：两个免费成品的 Forma",
+      "title": "Hotfix 44.1.3：两个免费成品 Forma",
       "blocks": [
         {
           "type": "p",
-          "text": "**在 Hotfix 44.1.3 后登录即可获得 2 个成品 Forma 和 100,000 Kuva。** [军械库调整收件箱](https://www.warframe.com/en/patch-notes/pc/44-1-3) 可供所有玩家使用，直至 **2026 年 12 月 31 日晚上 11:59（美国东部时间）**。登录后检查您的收件箱；这是一次性奖励。"
+          "text": "**在 Hotfix 44.1.3 之后登录即可获得 2 个成品 Forma 和 100,000 Kuva。** [Arsenal Retuning 收件箱消息](https://www.warframe.com/en/patch-notes/pc/44-1-3) 面向所有玩家开放，截止时间为 **2026年12月31日晚上11:59（ET）**。登录后请查看收件箱；此奖励仅可领取一次。"
         },
         {
           "type": "info",
-          "text": "该礼物与下面之前的 Banshee 登录奖励是分开的。收到 Banshee 并不意味着您无法获得 Hotfix 44.1.3 礼物。已发布的补丁说明指定 **2 个成品 Forma**，取代了早期开发者研讨会公告中的 1 个 Forma。"
+          "text": "这份礼物与下文较早的 Banshee 登录奖励相互独立。领取过 Banshee 并不影响你获得 Hotfix 44.1.3 礼物。正式发布的补丁说明写明为 **2 个成品 Forma**，取代了此前开发者研讨会公告中所说的一个。"
         }
       ]
     },
     {
       "id": "free-forma-2026",
-      "title": "较早的Banshee奖励：剩余的 Forma 资格",
+      "title": "较早的 Banshee 奖励：剩余的 Forma 领取资格",
       "blocks": [
         {
           "type": "p",
-          "text": "**免费 Banshee 赠品活动于 2026 年 10 月 7 日晚上 11:59（美国东部时间 ET）结束**。其最初的[更新 44](https://www.warframe.com/en/patch-notes/pc/44-0-0) 登录窗口于美国东部时间 9 月 23 日上午 11:30 开始，其中包括一个成品 Forma。Banshee 赠送活动的领取窗口已关闭；剩余的 Forma 领取的截止日期较晚。"
+          "text": "**Banshee 免费赠送活动已于 2026年10月7日晚上11:59（ET）结束。** 其最初的 [Update 44](https://www.warframe.com/en/patch-notes/pc/44-0-0) 登录领取期自9月23日上午11:30（ET）开始，包含一个成品 Forma。Banshee 的领取期已关闭；剩余的 Forma 领取有更晚的截止时间。"
         },
         {
           "type": "p",
-          "text": "**如果您没有收到 Banshee 收件箱，您仍然可以在 2026 年 12 月 31 日或之前领取一件成品 Forma。** 登录到 Warframe 并检查您的收件箱和库存。官方 Update 44 注释明确在 Banshee 过期后保留此仅 Forma 的声明。较早的奖励不能重复领取；单独的修补程序 44.1.3 礼物仍然可供所有玩家使用。"
+          "text": "**如果你没有收到 Banshee 收件箱消息，在 2026年12月31日之前仍可领取那一个成品 Forma。** 登录 Warframe 后查看收件箱和物品栏。Update 44 官方说明明确指出，在 Banshee 过期后仍保留这项仅限 Forma 的领取。这项较早的奖励无法重复领取；单独的 Hotfix 44.1.3 礼物仍面向所有玩家。"
         },
         {
           "type": "tip",
-          "text": "一个成品 Forma 可以直接使用。此奖励无需蓝图、制作资源或铸造厂等待时间。若要获取可重复的供应，请继续阅读下方的遗物与制作方法。"
+          "text": "成品 Forma 可直接使用。此奖励无需蓝图、制造资源，也不用等待 Foundry。如需持续获取，请继续参考下文的遗物和制造方法。"
         }
       ]
     },
     {
       "id": "plague-star-2026",
-      "title": "Plague Star 2026 已结束：活动参考",
+      "title": "Plague Star 2026 已结束：活动参考资料",
       "blocks": [
         {
           "type": "p",
-          "text": "[Operation: Plague Star](https://www.warframe.com/en/news/operation-plague-star-2026) **已于 2026年9月23日 10 a.m. ET (14:00 UTC) 结束**。其赏金任务不再是当前的 Forma 刷取途径。下方的活动详情仅供历史参考；请通过上方的登录奖励或下方的遗物与铸造厂方法来获取你的下一个 Forma。"
+          "text": "[Operation: Plague Star](https://www.warframe.com/en/news/operation-plague-star-2026) **已于 2026年9月23日上午10点（ET）（14:00 UTC）结束**。其赏金任务目前不再是 Forma farming 途径。以下活动详情仅作历史记录；下一个 Forma 请通过上述登录奖励，或遗物与 Foundry 方法获取。"
         },
         {
           "type": "table",
           "table": {
             "columns": [
-              "阶段",
-              "前置条件",
-              "基础声望 + 通关奖励"
+              "层级",
+              "要求",
+              "基础声望 + 完成奖励"
             ],
             "rows": [
               [
                 "1",
-                "无前置条件",
+                "无前置要求",
                 "1025 + 25"
               ],
               [
                 "2",
-                "1个Eidolon Phylaxis + 1个Infested Catalyst",
+                "1 个 Eidolon Phylaxis + 1 个 Infested Catalyst",
                 "3200 + 75"
               ],
               [
                 "3",
-                "阶段2消耗品 + 解锁Steel Path资格",
+                "第 2 层消耗品 + Steel Path 资格",
                 "3800 + 100"
               ]
             ],
-            "note": "2026年9月历史赏金奖励。完成奖励独立于基础奖励；这些档位并非当前活跃的刷取推荐。"
+            "note": "2026年9月赏金任务的历史奖励数据。完成奖励与基础奖励分开计算；这些层级并非当前可用的 farming 推荐。"
           }
         },
         {
           "type": "p",
-          "text": "公告列出了Nakak新增的物品，其中包括**成品Umbra Forma**、三个徽章以及Two-Handed Nikana Maligna Skin。公告并未设定活动结束后的商店上架窗口或下一次活动日期。请勿假定赏金任务或这些购买项目在截止日期后仍然有效。"
+          "text": "公告在 Nakak 的新增商品中列出了**成品 Umbra Forma**、三个纹章以及 Two-Handed Nikana Maligna Skin。公告并未说明活动结束后是否有商店开放期，也未公布下次活动日期。请不要认为截止时间之后仍能进行赏金任务或购买这些物品。"
         }
       ]
     },
     {
       "id": "relic-method",
-      "title": "如何从Relic中刷取Forma蓝图",
+      "title": "如何从遗物中 farm Forma Blueprints",
       "blocks": [
         {
           "type": "steps",
           "steps": [
             {
-              "h": "选择Relic及其强化等级",
-              "p": "首先检查其Forma奖励槽位。如果Forma是你的主要目标，请将普通槽位Relic保持Intact。对于罕见槽位，请权衡提升的几率与原本可用于其他奖励的Void Traces。你背包中已绝版的Relic仍然可以开启。"
+              "h": "选择遗物及其精炼等级",
+              "p": "先查看它的 Forma 奖励槽位。如果主要目标是 Forma，Common 槽位的遗物保持 Intact。对于 Uncommon 槽位，请权衡提升的概率与这些 Void Traces 用于其他奖励的价值。物品栏中已有的 Vaulted 遗物仍然可以开启。"
             },
             {
-              "h": "开启Relic并获得奖励资格",
-              "p": "选择一个匹配的虚空裂缝并装备Relic。在完成任务或奖励轮次之前收集**10个Reactant**。携带你自己的Relic并完成其开启要求，即可从队伍揭晓的奖励中进行选择。"
+              "h": "开启遗物并取得奖励资格",
+              "p": "选择对应的 Void Fissure 并装备遗物。在任务结束或奖励轮次结束前收集 **10 个 Reactant**。带上自己的遗物并满足开启要求，才能从队伍开出的奖励中进行选择。"
             },
             {
-              "h": "选择一个奖励，然后重复",
-              "p": "每个符合条件的玩家从揭晓的选择中**选择一个奖励**。如果该奖励是双蓝图Forma同捆包，你将获得两张蓝图。你无法获得所有四份队友的奖励，即使每个Relic都开出了Forma。"
+              "h": "选择一项奖励，然后重复",
+              "p": "每名符合条件的玩家从开出的奖励中选择**一项**。如果该奖励是包含两张蓝图的 Forma 组合，你会获得两张蓝图。即使每个遗物都开出 Forma，你也无法拿到队伍的全部四份奖励。"
             },
             {
-              "h": "通过已完成的轮次来对比任务",
-              "p": "快节奏的捕获或歼灭裂缝适合短时间的游玩。无尽裂缝让你无需返回轨道飞行器即可开启更多Relic；每个轮次都要装备一枚新Relic。在收集Reactant的同时，选择你的队伍能够稳定通关的可用任务。无尽模式并不意味着一定更快。"
+              "h": "按完成的开启次数比较任务",
+              "p": "快速的 Capture 或 Exterminate 裂缝适合短时间游玩。无尽裂缝让你无需返回 Orbiter 就能开启更多遗物；每个轮次装备一个新遗物。在当前可用的任务中，选择队伍能稳定通关并收集到 Reactant 的那一个。无尽模式并不一定更快。"
             }
           ]
         },
@@ -154,9 +173,9 @@
           "type": "table",
           "table": {
             "columns": [
-              "强化等级",
-              "一个普通槽位",
-              "一个罕见槽位",
+              "精炼等级",
+              "单个 Common 槽位",
+              "单个 Uncommon 槽位",
               "Void Traces"
             ],
             "rows": [
@@ -185,92 +204,92 @@
                 "100"
               ]
             ],
-            "note": "单槽位概率，而非组队保证。如果一个Relic在多个槽位中列出了Forma，请考虑所有列出的Forma奖励及其数量。"
+            "note": "以上为单个槽位的概率，并非对队伍的保证。如果某个遗物在多个槽位列有 Forma，请将列出的每项 Forma 奖励及其数量都考虑在内。"
           }
         },
         {
           "type": "p",
-          "text": "[官方PC掉落表](https://www.warframe.com/droptables)列出了各个Relic的奖励和概率。[FormaRelic查找器](/forma-relics)有助于定位刷取节点；在消耗Relic之前，请检查游戏内的奖励预览。有关强化和裂缝的基础知识，请参阅[Relic与Void Traces](/guides/relics)。"
+          "text": "[官方 PC 掉落表](https://www.warframe.com/droptables) 列出了各个遗物的奖励及概率。[Forma 遗物查询器](/forma-relics) 可帮助查找 farming 节点；消耗遗物前请查看游戏内的奖励预览。关于精炼和裂缝的基础知识，请参阅 [遗物与 Void Traces](/guides/relics)。"
         }
       ]
     },
     {
       "id": "no-relics",
-      "title": "无需开启Relic即可获取Forma",
+      "title": "不开遗物获取 Forma",
       "blocks": [
         {
           "type": "p",
-          "text": "在对比奖励时，请区分**成品Forma**与**Forma蓝图**。成品Forma可直接使用；蓝图仍需要资源和铸造厂时间。同时检查具体的变体：标准、Omni、Umbra和StanceForma用途各异。"
+          "text": "比较奖励时，请区分**成品 Forma** 和 **Forma Blueprints**。成品 Forma 可直接使用；蓝图则还需要资源和 Foundry 制造时间。同时要确认具体版本：标准、Omni、Umbra 和 Stance Forma 各有不同用途。"
         },
         {
           "type": "table",
           "table": {
             "columns": [
               "途径",
-              "需要检查的内容",
-              "何时适用"
+              "需要确认的事项",
+              "适用情况"
             ],
             "rows": [
               [
-                "游戏内市场",
-                "标准的3个Forma同捆包标价为35白金；购买前请检查最终价格。",
-                "你需要立刻获得成品Forma且已为此预算了白金。"
+                "游戏内 Market",
+                "标准的 3 个 Forma 组合包标价为 35 Platinum；购买前请确认最终价格。",
+                "你急需成品 Forma，并且已预留好 Platinum。"
               ],
               [
                 "Nightwave",
-                "查看当前奖励路线中的Forma同捆包及其对应的实际等级。",
-                "你已经在完成挑战；往期赛季的奖励等级可能会有所不同。"
+                "查看当前奖励进度线中是否有 Forma 组合包，以及它实际所在的等级。",
+                "你本来就在完成挑战；过往赛季的奖励等级可能有所不同。"
               ],
               [
-                "突击及其他奖励池",
-                "阅读当前的奖励列表，分清随机几率与保底奖励。",
-                "你也想要其他奖励。请勿围绕某次幸运掉落来规划固定的刷取次数。"
+                "Sorties 及其他奖励池",
+                "阅读当前奖励列表，区分随机概率奖励和保底奖励。",
+                "你也想要其他奖励。不要按照靠运气掉落来规划固定的刷取次数。"
               ],
               [
                 "登录奖励与活动",
-                "Hotfix 44.1.3 登录礼物包含 2 个成品 Forma 和 100,000 Kuva，截止时间为 2026 年 12 月 31 日晚上 11:59（美国东部时间）。早期无人认领的 Banshee Forma 奖励具有单独的资格。",
-                "领取符合条件的一次性礼物；通过遗物和制作获取可持续供应。"
+                "Hotfix 44.1.3 登录礼物包含 2 个成品 Forma 和 100,000 Kuva，领取截止时间为 2026年12月31日晚上11:59（ET）。较早的未领取 Banshee Forma 奖励另有单独的领取资格。",
+                "领取符合资格的一次性礼物；持续供应则依靠遗物和制造。"
               ]
             ],
-            "note": "市场同捆包是在Specters of the Rail更新中引入的。季节性奖励和活动库存需要通过当前游戏内进行核实。"
+            "note": "Market 组合包是在 Specters of the Rail 中加入的。赛季奖励和活动商店内容需要在游戏内确认当前情况。"
           }
         },
         {
           "type": "tip",
-          "title": "在购买前规划好成本",
-          "text": "如果你通过交易获取白金，请将赚取白金所需的时间与开启Relic及等待铸造厂的时间进行对比。为其他优先事项（如武器/战甲栏位）留出足够余量。我们的[白金指南](/guides/platinum)涵盖了交易选项。"
+          "title": "购买前先规划花费",
+          "text": "如果你通过交易获取 Platinum，请将赚取它所需的时间与开遗物并等待 Foundry 的时间进行比较。为其他优先事项（例如物品栏位）保留足够的 Platinum。我们的 [Platinum 指南](/guides/platinum) 介绍了交易方式。"
         }
       ]
     },
     {
       "id": "bulk",
-      "title": "如何建立实用的Forma储备",
+      "title": "如何积累实用的 Forma 储备",
       "blocks": [
         {
           "type": "list",
           "items": [
-            "**在你需要库存时保持铸造厂运转。** 标准Forma需要23小时。在你平时登录时领取做好的物品并开始下一次制造，可以保持大致每日供应的可行性；它不会自动开始。",
-            "**让蓝图和资源储备领先于你的下一次制造。** 仅凭大量的蓝图库存并不能产出可用的Forma。在进行长时间的Relic速刷前，请检查你所有四种制造资源的储备。",
-            "**首先完成一套计划中的配装。** 预算它实际需要的极性，然后为下一个物品建立储备。把Forma花在每个新获得的武器上可能会让你的主力配装迟迟无法完成。",
-            "**将成品奖励与制造进行对比。** 登录礼物或商店购买可以跳过铸造厂的时间。请先检查资格、日期和消耗；一次性礼物无法替代可持续的蓝图和资源供应。"
+            "**需要库存时让 Foundry 持续运转。** 标准 Forma 需要 23 小时。在平时登录的时间领取成品并开始下一次制造，就能实现大约每天一个的供应；制造不会自动开始。",
+            "**让蓝图和资源储备领先于下一套配置的需求。** 仅囤积大量蓝图并不能得到可用的 Forma。长时间刷遗物之前，先检查四种制造资源的存量。",
+            "**先完成一套计划中的装备配置。** 为实际需要的极性做好预算，然后再为下一件物品积累储备。把 Forma 花在每一把新获得的武器上，可能会导致你的主力配置迟迟无法完成。",
+            "**比较成品奖励与自行制造。** 登录礼物或 Market 购买可以跳过 Foundry 等待时间。先确认资格、日期和花费；一次性礼物无法取代可持续的蓝图和资源供应。"
           ]
         }
       ]
     },
     {
       "id": "build",
-      "title": "Forma制造配方及应用方法",
+      "title": "Forma 制造配方及使用方法",
       "blocks": [
         {
           "type": "p",
-          "text": "每个标准Forma的制造需要消耗**一个Forma蓝图**加上以下资源。[Warframe社区开发者物品数据](https://github.com/WFCD/warframe-items/blob/master/data/json/Misc.json)记录了此配方；[Update 27.3](https://www.warframe.com/en/patch-notes/pc/27-3-0)确立了23小时的制造时间。"
+          "text": "每次制造标准 Forma 会消耗**一张 Forma Blueprint** 以及下列资源。[Warframe Community Developers 物品数据](https://github.com/WFCD/warframe-items/blob/master/data/json/Misc.json) 记录了该配方；[Update 27.3](https://www.warframe.com/en/patch-notes/pc/27-3-0) 将制造时间定为 23 小时。"
         },
         {
           "type": "table",
           "table": {
             "columns": [
-              "材料或成本",
-              "单个Forma"
+              "材料或花费",
+              "制造一个 Forma 所需"
             ],
             "rows": [
               [
@@ -295,172 +314,180 @@
               ],
               [
                 "制造时间",
-                "23小时"
+                "23 小时"
               ]
             ],
-            "note": "两个Forma蓝图需要两次独立的制造以及双倍的资源。蓝图在制造时会被消耗。"
+            "note": "两张 Forma Blueprints 需要分两次制造，并消耗两倍的上述资源。蓝图会在制造时消耗。"
           }
         },
         {
           "type": "p",
-          "text": "若要对符合条件的装备进行极化，请打开 **Arsenal → Upgrade → Actions → Polarize**。仔细选择槽位和目标极化符号，然后查看确认信息。标准的 Forma 可以添加、更改或移除极化符号，并会将物品的装备等级重置。匹配的极化符号会减少常规 Mod 的容量消耗；Aura 和 Stance 槽位对容量的影响则有所不同。"
+          "text": "要为符合条件的装备进行极化，请打开 **Arsenal → Upgrade → Actions → Polarize**。仔细选择槽位和目标极性，然后核对确认信息。标准 Forma 可以添加、更改或移除极性，并会重置物品等级。极性匹配会降低普通 Mod 的容量消耗；Aura 和 Stance 槽位对容量的影响方式有所不同。"
         },
         {
           "type": "warn",
-          "title": "在消耗Forma前确认极性",
-          "text": "使用Forma会将其消耗。如果你不小心选错了极性，[Warframe客服的极化FAQ](https://support.warframe.com/hc/en-us/articles/200240380-Polarization-and-Forma-FAQ)说明了每个账号一次的修正服务：立即报告错误，并在等待客服期间避免再次极化该物品。之后在合适的任务中重新升级；场次取决于你的配置。"
+          "title": "花费 Forma 前先确认极性",
+          "text": "使用 Forma 会将其消耗。如果误选了极性，[Warframe Support 的极化常见问题](https://support.warframe.com/hc/en-us/articles/200240380-Polarization-and-Forma-FAQ) 说明每个账号可享受一次性的更正服务：请立即上报错误，并在等待 Support 处理期间避免再次极化该物品。之后在合适的任务中重新升级；所需场次取决于你的配置。"
         }
       ]
     },
     {
       "id": "variants",
-      "title": "标准、Omni、Umbra和StanceForma",
+      "title": "标准、Omni、Umbra 和 Stance Forma",
       "blocks": [
         {
           "type": "table",
           "table": {
             "columns": [
-              "变体",
+              "版本",
               "主要用途",
-              "在你使用它之前"
+              "使用前注意"
             ],
             "rows": [
               [
-                "标准Forma",
-                "为符合条件的装备上的槽位选择普通极性。",
-                "规划你要放入的MOD以及你使用的其他配置。"
+                "标准 Forma",
+                "为符合条件装备的槽位选择一种普通极性。",
+                "规划好要放入该槽位的 Mod，以及你使用的其他配置。"
               ],
               [
                 "Omni Forma",
-                "为MOD槽位应用通用极性，Umbra极性匹配除外。",
-                "前身为AuraForma；Update 38.5将其扩展到了Aura槽位之外。"
+                "为一个 Mod 槽位赋予 Universal Polarity，但不能匹配 Umbra 极性。",
+                "原名 Aura Forma；Update 38.5 将其使用范围扩展到 Aura 槽位之外。"
               ],
               [
                 "Umbra Forma",
-                "应用 Umbra 极化符号以适配兼容的 Umbral 或 Sacrificial Mods。",
-                "为受益于这些MOD的配装保留它。"
+                "为兼容的 Umbral 或 Sacrificial Mod 赋予 Umbra 极性。",
+                "留给能从这些 Mod 中受益的配置。"
               ],
               [
                 "Stance Forma",
-                "为近战Stance槽位赋予通用极性。",
-                "在切换具有不同极性的Stance时非常有用。"
+                "为近战武器的 Stance 槽位赋予 Universal Polarity。",
+                "在更换不同极性的 Stance 时很实用。"
               ]
             ]
           }
         },
         {
           "type": "p",
-          "text": "[Techrot Encore的补丁说明](https://www.warframe.com/en/patch-notes/pc/38-5-0)解释了OmniForma的改动，并在Temporal Archimedea奖励池中列出了OmniForma蓝图。在寻找变体时，请检查确切的物品名称和奖励池。"
+          "text": "[Techrot Encore 补丁说明](https://www.warframe.com/en/patch-notes/pc/38-5-0) 解释了 Omni Forma 的改动，并在 Temporal Archimedea 奖励池中列出了 Omni Forma Blueprints。寻找特定版本时，请确认准确的物品名称和奖励池。"
         }
       ]
     },
     {
       "id": "how-many",
-      "title": "你的配装需要多少个Forma？",
+      "title": "你的配置需要多少个 Forma？",
       "blocks": [
         {
           "type": "p",
-          "text": "一把武器或一个Warframe并没有通用的Forma数量。这取决于装备现有的极性、你打算使用的MOD及其等级、其容量升级以及你是否需要多套配置。Arcanes不消耗MOD容量。"
+          "text": "武器或 Warframe 所需的 Forma 数量并没有通用标准。它取决于装备现有的极性、你打算使用的 Mod 及其等级、容量升级，以及是否需要多套配置。Arcanes 不占用 Mod 容量。"
         },
         {
           "type": "steps",
           "steps": [
             {
-              "h": "规划完整的MOD配置",
-              "p": "使用你打算达到的MOD等级。检查是否已经安装了反应堆（Reactor）或催化剂（Catalyst）以及所需的任何槽位解锁；Forma无法替代它们。"
+              "h": "规划完整的 Mod 配置",
+              "p": "按照你打算升到的 Mod 等级来计算。确认是否已安装 Reactor 或 Catalyst，以及是否已解锁所需槽位；Forma 无法替代它们。"
             },
             {
-              "h": "选择能够解决实际容量短缺的极性",
-              "p": "优先考虑你预期会保留的高消耗MOD。在更改槽位之前检查你的其他配置：帮助某一配装的极性可能会限制另一配装。"
+              "h": "选择能解决实际容量不足的极性",
+              "p": "优先处理你打算长期使用的高消耗 Mod。更改槽位前检查你的其他配置：对一套配置有利的极性可能会限制另一套。"
             },
             {
-              "h": "应用、重新升级并在添加更多之前进行测试",
-              "p": "当配装符合要求且表现如预期时即可停止。某些装备在 Forma 后拥有特殊的装备等级提升进度；请单独查阅该物品的规则，而不要仅看其当前的 Mod 容量需求。"
+              "h": "使用后重新升级并测试，再决定是否追加",
+              "p": "当配置装得下且表现符合预期时就可以停手。部分装备在使用 Forma 后有特殊的等级成长机制；请将该物品的规则与其当前的 Mod 容量需求分开查看。"
             }
           ]
         },
         {
           "type": "p",
-          "text": "有关更大的配装计划，请继续阅读[如何构建Warframe或武器](/guides/builds)。如遇制造材料短缺，请使用[资源刷取指南](/guides/resources)。"
+          "text": "如需更完整的配置规划，请继续阅读 [如何配置 Warframe 或武器](/guides/builds)。如果缺少制造材料，请使用 [资源 farming 指南](/guides/resources)。"
         }
       ]
     }
   ],
   "faqs": [
     {
-      "q": "为什么我开了好几个Relic却没出Forma？",
-      "a": "Relic奖励是随机的，因此可能会遇到非酋时期。请检查你的Relic是否包含Forma、检查其奖励槽位，并满足开启要求。组队可以提供更多可能的选择，但不能保证必出Forma。"
+      "q": "节日成品 Forma 警报什么时候结束？",
+      "a": "2027年1月3日上午11点（ET）（16:00 UTC）。请在此之前完成 Origin System 警报；Umbra Forma 的领取窗口已于12月26日结束。"
     },
     {
-      "q": "我应该把FormaRelic做成Radiant吗？",
-      "a": "先检查槽位。Intact倾向于普通Forma奖励；强化会提高获得罕见Forma奖励的几率。罕见Forma奖励包含两张蓝图。请将收益与所需的Void Traces进行对比。"
+      "q": "为什么我开了好几个遗物都没有拿到 Forma？",
+      "a": "遗物奖励是随机的，因此可能出现连续落空。请确认你的遗物包含 Forma，查看它所在的奖励槽位，并满足开启要求。组队能提供更多可选项，但无法保证获得 Forma。"
     },
     {
-      "q": "满编队伍每轮能给我四个Forma吗？",
-      "a": "不能。每个符合条件的玩家从揭晓的奖励中选择一个。双蓝图奖励会给你两张蓝图，但你无法拿走所有四个队友的奖励。"
+      "q": "我应该把 Forma 遗物精炼到 Radiant 吗？",
+      "a": "先查看槽位。Intact 有利于 Common Forma 奖励；精炼会提高 Uncommon 奖励的概率。Uncommon Forma 奖励包含两张蓝图。请将收益与所需的 Void Traces 进行比较。"
     },
     {
-      "q": "我能不等待铸造厂就拿到成品Forma吗？",
-      "a": "是的。 请在 Hotfix 44.1.3 上线后、2026年12月31日晚上11:59（美国东部时间）之前登录，即可领取 2 个成品 Forma 和 100,000 Kuva。所有玩家都有资格，包括那些获得女妖的玩家。另外，没有收到 Update 44 Banshee 收件箱的玩家仍然可以在 2026 年 12 月 31 日或之前领取一份 Forma；之前的奖励不能重复领取。游戏内市场还出售成品的 Forma。瘟疫之星已经结束了。"
+      "q": "满员队伍每轮能让我获得四个 Forma 吗？",
+      "a": "不能。每名符合条件的玩家只能从开出的奖励中选择一项。两张蓝图的奖励会给你两张蓝图，但你无法拿走队伍的全部四份奖励。"
     },
     {
-      "q": "Forma制造需要多长时间？",
-      "a": "标准Forma需要23小时。每次制造消耗一张蓝图、35,000Credits、1个Morphics、1个Neural Sensors、1个Neurodes和1个Orokin Cell。在开始下一次制造之前，请先领取做好的Forma。"
+      "q": "不等 Foundry 也能获得成品 Forma 吗？",
+      "a": "可以。在 Hotfix 44.1.3 之后、2026年12月31日晚上11:59（ET）之前登录，即可获得 2 个成品 Forma 和 100,000 Kuva。所有玩家均符合资格，包括已领取 Banshee 的玩家。另外，未收到 Update 44 Banshee 收件箱消息的玩家，在 2026年12月31日之前仍可领取其中的一个 Forma；这项较早的奖励无法重复领取。游戏内 Market 也出售成品 Forma。Plague Star 已经结束。"
     },
     {
-      "q": "OmniForma和UmbraForma是一回事吗？",
-      "a": "不是。OmniForma（以前称为AuraForma）提供不包括Umbra匹配的通用极性。UmbraForma应用专属的Umbra极性。请根据你实际打算装备的MOD选择相应的变体。"
+      "q": "制造 Forma 需要多长时间？",
+      "a": "标准 Forma 需要 23 小时。每次制造消耗一张蓝图、35,000 Credits、一个 Morphics、一个 Neural Sensors、一个 Neurodes 和一个 Orokin Cell。请先领取制造完成的 Forma，再开始下一次制造。"
     },
     {
-      "q": "我应该在一个配装里投入多少个Forma？",
-      "a": "使用你所选MOD和配置所需的数量。先规划容量和极性，然后在每次应用后重新升级和测试。并没有每个配装都需要固定数量的说法。"
+      "q": "Omni Forma 和 Umbra Forma 是一样的吗？",
+      "a": "不一样。Omni Forma（原名 Aura Forma）提供 Universal Polarity，但不能匹配 Umbra 极性。Umbra Forma 赋予专属的 Umbra 极性。请根据你实际打算装备的 Mod 来选择版本。"
+    },
+    {
+      "q": "一套配置应该使用多少个 Forma？",
+      "a": "按照你所选 Mod 和配置的需要来使用。先规划容量和极性，每次使用后重新升级并测试。并不存在每套配置都需要的固定数量。"
     }
   ],
   "related": [
     {
-      "label": "哪些Relic掉落Forma？",
+      "label": "哪些遗物会掉落 Forma？",
       "to": "/forma-relics",
-      "note": "寻找Forma奖励及其Relic刷取地点。",
+      "note": "查找 Forma 奖励及其遗物的 farming 地点。",
       "icon": "cube-outline"
     },
     {
-      "label": "Relic与Void Traces",
+      "label": "遗物与 Void Traces",
       "to": "/guides/relics",
-      "note": "开启Relic、强化Relic以及选择奖励。",
+      "note": "开启遗物、精炼遗物以及选择奖励。",
       "icon": "cube-scan"
     },
     {
-      "label": "如何赚取白金",
+      "label": "如何赚取 Platinum",
       "to": "/guides/platinum",
-      "note": "为成品Forma做预算时的交易选项。",
+      "note": "为购买成品 Forma 做预算时的交易方式。",
       "icon": "currency-usd"
     },
     {
       "label": "Steel Path",
       "to": "/guides/steel-path",
-      "note": "解锁要求与高难任务准备。",
+      "note": "更高难度任务的解锁要求与准备工作。",
       "icon": "skull-outline"
     },
     {
-      "label": "如何构建Warframe或武器",
+      "label": "如何配置 Warframe 或武器",
       "to": "/guides/builds",
-      "note": "在消耗Forma之前规划MOD和容量。",
+      "note": "花费 Forma 之前先规划 Mod 和容量。",
       "icon": "wrench-outline"
     },
     {
-      "label": "Relic刷取",
+      "label": "遗物 farming",
       "to": "/relic-farming",
-      "note": "定位下一次开启Relic所需的Relic。",
+      "note": "查找下次开启遗物所需的遗物。",
       "icon": "map-marker-outline"
     },
     {
-      "label": "资源刷取",
+      "label": "资源 farming",
       "to": "/guides/resources",
-      "note": "为下一次铸造厂制造准备材料。",
+      "note": "为下一次 Foundry 制造准备材料。",
       "icon": "database-outline"
     }
   ],
   "sources": [
+    {
+      "label": "Warframe — Warframe Over the Holidays (December 24, 2026)",
+      "href": "https://www.warframe.com/en/news/warframe-over-the-holidays"
+    },
     {
       "label": "Warframe — Hotfix 44.1.3: Arsenal Retuning login gift (October 22, 2026)",
       "href": "https://www.warframe.com/en/patch-notes/pc/44-1-3"

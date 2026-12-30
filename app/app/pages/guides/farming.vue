@@ -1,7 +1,7 @@
 <!-- /guides/farming — the Farming hub. A farming-focused front door: a
      "what do you want to farm?" item-type search (curated item -> guide router,
      see data/guides/farmIndex.ts) on top of the farming guide cards.
-     Orokin "Void Ledger" look, English copy hardcoded like the guide content. -->
+     Orokin "Void Ledger" look. -->
 <template>
   <div class="an gh">
     <article class="an-console">
@@ -114,7 +114,7 @@
           >
             <div class="gh-card__top">
               <v-icon class="gh-card__icon">{{ g.icon }}</v-icon>
-              <span v-if="g.featured" class="gh-card__badge">Start here</span>
+              <span v-if="g.featured" class="gh-card__badge">{{ t('guidesHub.startBadge') }}</span>
             </div>
             <h3 class="gh-card__title">{{ g.title }}</h3>
             <p class="gh-card__blurb">{{ g.blurb }}</p>
@@ -138,18 +138,21 @@
 <script setup lang="ts">
 import { computed, ref, watch, nextTick, onBeforeUnmount, onMounted } from 'vue'
 import { GUIDES_INDEX } from '~/data/guides/registry'
+import { resolveSeo } from '~/utils/seo'
+import { buildGuideCards } from '~/utils/guide-search'
 import { FARM_TARGETS as EN_TARGETS, FARM_KIND_LABEL as EN_KINDS, type FarmKind, type FarmTarget } from '~/data/guides/farmIndex'
 
 // Localized farm targets (translated hints) + kind labels for the active locale.
 const { targets: FARM_TARGETS, kinds: FARM_KIND_LABEL } = await useLocalizedFarmIndex({ targets: EN_TARGETS, kinds: EN_KINDS })
 
-const { t } = useI18n()
+const { t, locale } = useI18n()
 const localePath = useLocalePath()
+const cards = computed(() => buildGuideCards(GUIDES_INDEX, locale.value, resolveSeo))
 
 const query = ref('')
 const kindFilter = ref<FarmKind | null>(null)
 
-const farmingGuides = computed(() => GUIDES_INDEX.filter((g) => g.category === 'farming'))
+const farmingGuides = computed(() => cards.value.filter((g) => g.category === 'farming'))
 
 const baseResults = computed(() => {
   const q = query.value.trim().toLowerCase()
@@ -168,11 +171,11 @@ const activeKinds = computed(() => {
 
 const guideTitleMap = computed(() => {
   const m: Record<string, string> = {}
-  for (const g of GUIDES_INDEX) m[g.slug] = g.title
+  for (const g of cards.value) m[g.slug] = g.title
   return m
 })
 function guideTitle(slug: string): string {
-  return guideTitleMap.value[slug] ?? 'Guide'
+  return guideTitleMap.value[slug] ?? ''
 }
 
 const { trackContent, trackFilter, trackSearch } = useAnalytics()

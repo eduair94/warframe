@@ -3614,5 +3614,87 @@
     "dataConfidence": "high",
     "youtube": [],
     "otherReviews": []
+  },
+  "tenno-market": {
+    "slug": "tenno-market",
+    "oneLiner": "Un complemento gratuito de Warframe.market para decidir qué vender, con precios en vivo, márgenes, valores de reliquias, tendencias del mercado y eficiencia en ducados en una sola pestaña del navegador.",
+    "overview": "TennoMarket es un proyecto paralelo de una sola persona, creado para reemplazar la rutina de alternar entre Warframe.market y una hoja de cálculo al decidir qué vender. Reúne los precios públicos de Warframe.market con los datos de drops de WFCD y los datos del estado del mundo de WarframeStatus, y los convierte en vistas navegables de objetos, reliquias, mercado y ducados. Según sus páginas públicas, los datos del mercado se actualizan automáticamente cada 15 minutos y las herramientas principales no requieren una cuenta.",
+    "keyFeatures": [
+      "Relic Advisor ordena las reliquias con refinamiento Intacta según el valor esperado en platino, usando las probabilidades reales de obtención",
+      "Catálogo de objetos intercambiables con precios de compra y venta en vivo, márgenes e historial de precios",
+      "Resumen del mercado con los objetos más valiosos y los que más se comercian",
+      "Comparación de eficiencia en ducados para decidir si vender o disolver las partes prime",
+      "Resúmenes en vivo del estado del mundo de Void Trader, Nightwave, Sortie y Steel Path",
+      "Acceso web gratuito sin necesidad de cuenta para las herramientas principales",
+      "Listas de seguimiento, alertas de precios y una bóveda de inventario opcionales",
+      "Comandos de bot de Discord para consultar precios, reliquias y ducados"
+    ],
+    "bestFor": "Jugadores que quieren ordenar su acumulación de objetos intercambiables y tener en un solo lugar los precios de Warframe.market y las decisiones de venta al estilo de una hoja de cálculo.",
+    "pros": [
+      "Combina varias comprobaciones habituales para vender en una sola aplicación web",
+      "Usa datos públicos de Warframe.market, WFCD y WarframeStatus",
+      "Las herramientas principales no requieren instalación ni cuenta",
+      "Enfoque claro en decisiones prácticas: vender o conservar, y vender o cambiar por ducados",
+      "Incluye un bot de Discord para consultas rápidas fuera del sitio"
+    ],
+    "cons": [
+      "Un proyecto reciente de una sola persona, con pocas opiniones independientes de la comunidad hasta ahora",
+      "Los datos del mercado se actualizan cada 15 minutos en lugar de reflejar cada orden al instante",
+      "Las listas de seguimiento, las alertas y la bóveda de inventario requieren una cuenta"
+    ],
+    "sentimentSummary": "TennoMarket es un proyecto independiente reciente, por lo que todavía no hay suficientes opiniones públicas de la comunidad para un consenso sólido. Esta ficha se basa en el sitio en vivo y en la descripción pública del propio creador; su flujo de trabajo específico es prometedor, pero quienes comercian deberían confirmar el precio final en Warframe.market antes de publicar una orden.",
+    "safety": {
+      "rating": "safe",
+      "notes": "Las herramientas principales funcionan en el navegador, usan datos públicos de la comunidad y no requieren iniciar sesión en Warframe ni en Warframe.market. Una cuenta opcional de Tenno Market desbloquea las funciones de guardado. Como con cualquier asistente de mercado de terceros, verifica las órdenes activas en Warframe.market antes de completar un intercambio."
+    },
+    "tier": "situational",
+    "tierReason": "Un complemento útil y específico para planificar ventas y decidir sobre ducados. Todavía es nuevo, así que la clasificación se mantiene conservadora hasta que haya más opiniones independientes de la comunidad.",
+    "dataConfidence": "medium",
+    "reddit": [
+      {
+        "title": "Made a free Warframe.market tool site, would appreciate some eyes on it",
+        "url": "https://www.reddit.com/r/Warframe/comments/1v40y5x/made_a_free_warframemarket_tool_site_would/",
+        "subreddit": "Warframe",
+        "sentiment": "positive"
+      }
+    ],
+    "youtube": [],
+    "trustpilot": null,
+    "otherReviews": []
+  },
+  "tipsycontent-checklist": {
+    "slug": "tipsycontent-checklist",
+    "oneLiner": "Una lista de control en el navegador para las tareas diarias, semanales y rotativas de Warframe, acompañada de claros temporizadores de reinicio en UTC.",
+    "overview": "Warframe Checklist de TipsyContent reúne en un solo lugar las tareas de progresión recurrentes. Separa las tareas diarias, semanales y otras rotativas, muestra las cuentas regresivas de los reinicios diario y semanal, e incluye recordatorios como la fabricación de Forma, la reputación con los Syndicate, Nightwave, ambos Duviri Circuits, Archon Hunts, Netracells, Baro Ki'Teer y los intercambios con vendedores.",
+    "keyFeatures": [
+      "Cuentas regresivas de los reinicios diario y semanal en UTC",
+      "Columnas separadas para tareas diarias, semanales y otras",
+      "Casillas para marcar cada actividad recurrente",
+      "Cobertura de Nightwave, Circuit, Archon Hunts, Netracells, Baro, Syndicates y fabricación",
+      "Descripciones breves de las tareas que explican para qué sirve cada recordatorio"
+    ],
+    "bestFor": "Jugadores que quieren un tablero de recordatorios ligero para las muchas actividades diarias y semanales recurrentes de Warframe.",
+    "pros": [
+      "Funciona en el navegador sin instalación",
+      "Amplia cobertura de tareas de progresión recurrentes",
+      "Los temporizadores de reinicio dejan clara la frecuencia al instante",
+      "El diseño sencillo de lista de control se revisa rápidamente"
+    ],
+    "cons": [
+      "El marcado de la lista es manual y no se verifica con el juego",
+      "Las rotaciones nuevas o modificadas dependen de que el sitio mantenga actualizada la lista de tareas"
+    ],
+    "sentimentSummary": "Esta ficha se basa en la propia herramienta en funcionamiento; todavía no hay suficientes opiniones independientes de la comunidad para un veredicto más amplio.",
+    "safety": {
+      "rating": "safe",
+      "notes": "La lista de control es una herramienta de recordatorios en el navegador y no necesita acceso al cliente de Warframe ni a una cuenta de Warframe."
+    },
+    "tier": "situational",
+    "tierReason": "Una herramienta útil que mejora la comodidad de los jugadores que hacen malabares con muchas actividades recurrentes, aunque no es necesaria si los recordatorios del juego ya cubren su rutina.",
+    "dataConfidence": "medium",
+    "reddit": [],
+    "youtube": [],
+    "trustpilot": null,
+    "otherReviews": []
   }
 }

@@ -89,7 +89,7 @@ export default {
       filters: {
         search: 'Buscar un objeto',
         board: 'Tablero',
-        window: 'Ventana',
+        window: 'Periodo',
         count: '{n} objeto | {n} objetos',
       },
       boards: {
@@ -125,13 +125,13 @@ export default {
       },
       row: {
         vaulted: 'VEDADO',
-        tracked: '{n}d rastreado',
+        tracked: '{n}d rastreados',
       },
       card: {
         trackedDays: '{tf} · {n} días rastreados',
       },
       disclaimer:
-        'El cambio se mide sobre nuestra propia serie de precios diaria (precio de comercio promedio, con retorno a la orden de venta). Los objetos necesitan al menos la ventana de historial seleccionada para aparecer en los tableros de subidas/caídas — la cobertura crece cada día que se ejecuta la sincronización.',
+        'El cambio se mide sobre nuestra propia serie de precios diaria (precio promedio de intercambio o, si falta, el de la orden de venta). Los objetos necesitan al menos el periodo de historial seleccionado para aparecer en los tableros de subidas/caídas — la cobertura crece cada día que se ejecuta la sincronización.',
     },
   },
   pt: {
@@ -190,7 +190,7 @@ export default {
       },
       row: {
         vaulted: 'VEDADO',
-        tracked: '{n}d rastreado',
+        tracked: '{n}d rastreados',
       },
       card: {
         trackedDays: '{tf} · {n} dias rastreados',
@@ -218,7 +218,7 @@ export default {
       },
       filters: {
         search: 'Objekt suchen',
-        board: 'Tafel',
+        board: 'Rangliste',
         window: 'Zeitfenster',
         count: '{n} Objekt | {n} Objekte',
       },
@@ -243,7 +243,7 @@ export default {
       empty: {
         volume: 'Keine Objekte entsprechen diesen Filtern.',
         history:
-          'Noch keine Objekte mit {tf}-Verlauf. Die Bewegungstafel füllt sich, während sich tägliche Momentaufnahmen ansammeln — schau bald wieder vorbei.',
+          'Noch keine Objekte mit {tf}-Verlauf. Die Bewegungs-Rangliste füllt sich, während sich tägliche Momentaufnahmen ansammeln — schau bald wieder vorbei.',
       },
       table: {
         item: 'Objekt',
@@ -261,7 +261,7 @@ export default {
         trackedDays: '{tf} · {n} Tage erfasst',
       },
       disclaimer:
-        'Die Änderung wird anhand unserer eigenen täglichen Preisreihe gemessen (durchschnittlicher Handelspreis, ersatzweise die Verkaufsorder). Objekte benötigen mindestens das ausgewählte Verlaufsfenster, um auf den Gewinner-/Verlierer-Tafeln zu erscheinen — die Abdeckung wächst mit jedem Tag, an dem die Synchronisierung läuft.',
+        'Die Änderung wird anhand unserer eigenen täglichen Preisreihe gemessen (durchschnittlicher Handelspreis, ersatzweise die Verkaufsorder). Objekte benötigen mindestens das ausgewählte Verlaufsfenster, um in den Gewinner-/Verlierer-Ranglisten zu erscheinen — die Abdeckung wächst mit jedem Tag, an dem die Synchronisierung läuft.',
     },
   },
   fr: {
@@ -271,7 +271,7 @@ export default {
         title: 'Ce qui {pumping}, ce qui {dumping}.',
         titlePumping: 'grimpe',
         titleDumping: 'dévisse',
-        lede: "Les plus gros mouvements de prix et de volume sur tout le marché, construits à partir de notre propre historique de prix quotidien — quelque chose que le graphique de 90 jours par objet de warframe.market ne peut pas vous montrer. Saisissez une hausse avant son pic ou une baisse avant qu'elle ne se redresse.",
+        lede: "Les plus gros mouvements de prix et de volume sur tout le marché, construits à partir de notre propre historique de prix quotidien — quelque chose que le graphique de 90 jours par objet de warframe.market ne peut pas vous montrer. Saisissez une hausse avant son pic ou un creux avant la remontée.",
         dealLabel: 'Meilleure hausse · {tf}',
         dealSub: '{price}p · vol {vol}',
       },
@@ -320,7 +320,7 @@ export default {
       },
       row: {
         vaulted: 'AU COFFRE',
-        tracked: '{n}j suivi',
+        tracked: '{n}j suivis',
       },
       card: {
         trackedDays: '{tf} · {n} jours suivis',
@@ -338,7 +338,7 @@ export default {
         titleDumping: 'падает',
         lede: 'Крупнейшие движения цены и объёма по всему рынку, построенные на основе нашей собственной ежедневной истории цен — то, что 90-дневный график по каждому предмету на warframe.market показать не может. Поймайте рост до пика или падение до восстановления.',
         dealLabel: 'Крупнейший рост · {tf}',
-        dealSub: '{price}p · vol {vol}',
+        dealSub: '{price}p · объём {vol}',
       },
       stats: {
         withHistory: 'предметов с историей',
@@ -350,7 +350,7 @@ export default {
         search: 'Поиск предмета',
         board: 'Список',
         window: 'Окно',
-        count: '{n} предмет | {n} предметов',
+        count: '{n} предмет | {n} предмета | {n} предметов',
       },
       boards: {
         gainers: 'Растущие',
@@ -363,7 +363,7 @@ export default {
         Primary: 'Основное',
         Secondary: 'Вторичное',
         Melee: 'Ближний бой',
-        Mod: 'Mod',
+        Mod: 'Мод',
         Sentinel: 'Страж',
         Companion: 'Спутник',
         Arcane: 'Мистификатор',
@@ -380,7 +380,7 @@ export default {
         price: 'Цена',
         change: 'Изменение {tf}',
         trend: 'Тренд',
-        vol: 'Vol',
+        vol: 'Объём',
         history: 'История',
       },
       row: {
@@ -388,10 +388,10 @@ export default {
         tracked: '{n}д отслежено',
       },
       card: {
-        trackedDays: '{tf} · {n} дней отслежено',
+        trackedDays: '{tf} · дней отслежено: {n}',
       },
       disclaimer:
-        'Изменение измеряется по нашей собственной ежедневной серии цен (средняя цена сделки, с откатом к ордеру на продажу). Чтобы попасть на доски растущих/падающих, предметам нужна как минимум выбранная история за период — охват растёт с каждым днём работы синхронизации.',
+        'Изменение измеряется по нашей собственной ежедневной серии цен (средняя цена сделки, а если её нет — цена продажи). Чтобы попасть на доски растущих/падающих, предметам нужна история как минимум за выбранный период — охват растёт с каждым днём работы синхронизации.',
     },
   },
   ko: {
@@ -403,7 +403,7 @@ export default {
         titleDumping: '내리는',
         lede: '자체 일일 가격 기록으로 구축한 전체 시장의 가장 큰 가격 및 거래량 변동 — warframe.market의 아이템별 90일 차트로는 볼 수 없는 정보입니다. 정점에 도달하기 전에 상승세를, 회복되기 전에 하락세를 포착하세요.',
         dealLabel: '최대 상승 · {tf}',
-        dealSub: '{price}p · vol {vol}',
+        dealSub: '{price}p · 거래량 {vol}',
       },
       stats: {
         withHistory: '기록이 있는 아이템',
@@ -428,7 +428,7 @@ export default {
         Primary: '주무기',
         Secondary: '보조무기',
         Melee: '근접무기',
-        Mod: 'Mod',
+        Mod: '모드',
         Sentinel: '센티널',
         Companion: '컴패니언',
         Arcane: '아케인',
@@ -445,7 +445,7 @@ export default {
         price: '가격',
         change: '{tf} 변동',
         trend: '추세',
-        vol: 'Vol',
+        vol: '거래량',
         history: '기록',
       },
       row: {
@@ -468,7 +468,7 @@ export default {
         titleDumping: '下がっている',
         lede: '独自の日次価格履歴から構築した、市場全体で最も大きな価格と取引量の変動 — warframe.marketのアイテムごとの90日チャートでは見られない情報です。ピークを迎える前の上昇や、回復する前の下落を捉えましょう。',
         dealLabel: '最大の上昇 · {tf}',
-        dealSub: '{price}p · vol {vol}',
+        dealSub: '{price}p · 取引量 {vol}',
       },
       stats: {
         withHistory: '履歴のあるアイテム',
@@ -510,7 +510,7 @@ export default {
         price: '価格',
         change: '{tf}の変動',
         trend: 'トレンド',
-        vol: 'Vol',
+        vol: '取引量',
         history: '履歴',
       },
       row: {
@@ -531,9 +531,9 @@ export default {
         title: '什么在{pumping}，什么在{dumping}。',
         titlePumping: '上涨',
         titleDumping: '下跌',
-        lede: '基于我们自己的每日价格历史构建的整个市场最大的价格和交易量变动 — 这是 warframe.market 的单件 90 天图表无法向你展示的。在见顶前抓住涨势，在反弹前抓住跌势。',
+        lede: '基于我们自己的每日价格历史构建的整个市场最大的价格和交易量变动 — 这是 warframe.market 的单件 90 天图表无法向你展示的。在见顶前抓住涨势，在回升前抓住低点。',
         dealLabel: '最大涨幅 · {tf}',
-        dealSub: '{price}p · vol {vol}',
+        dealSub: '{price}p · 量 {vol}',
       },
       stats: {
         withHistory: '有历史记录的物品',
@@ -559,7 +559,7 @@ export default {
         Secondary: '次要武器',
         Melee: '近战武器',
         Mod: 'Mod',
-        Sentinel: '哨兵',
+        Sentinel: '守护',
         Companion: '同伴',
         Arcane: '赋能',
         Other: '其他',
@@ -575,7 +575,7 @@ export default {
         price: '价格',
         change: '{tf} 变动',
         trend: '趋势',
-        vol: 'Vol',
+        vol: '交易量',
         history: '历史',
       },
       row: {
@@ -598,7 +598,7 @@ export default {
         titleDumping: '下跌',
         lede: '基於我們自己的每日價格歷史建構的整個市場最大的價格和交易量變動 — 這是 warframe.market 的單件 90 天圖表無法向你展示的。在見頂前抓住漲勢，在反彈前抓住跌勢。',
         dealLabel: '最大漲幅 · {tf}',
-        dealSub: '{price}p · vol {vol}',
+        dealSub: '{price}p · 量 {vol}',
       },
       stats: {
         withHistory: '有歷史記錄的物品',
@@ -624,7 +624,7 @@ export default {
         Secondary: '次要武器',
         Melee: '近戰武器',
         Mod: 'Mod',
-        Sentinel: '哨兵',
+        Sentinel: '守護',
         Companion: '同伴',
         Arcane: '賦能',
         Other: '其他',
@@ -640,7 +640,7 @@ export default {
         price: '價格',
         change: '{tf} 變動',
         trend: '趨勢',
-        vol: 'Vol',
+        vol: '量',
         history: '歷史',
       },
       row: {
@@ -675,7 +675,7 @@ export default {
         search: 'Szukaj przedmiotu',
         board: 'Tablica',
         window: 'Okno',
-        count: '{n} przedmiot | {n} przedmiotów',
+        count: '{n} przedmiot | {n} przedmioty | {n} przedmiotów',
       },
       boards: {
         gainers: 'Wzrosty',
@@ -686,7 +686,7 @@ export default {
         All: 'Wszystkie',
         Warframe: 'Warframe',
         Primary: 'Główna',
-        Secondary: 'Poboczna',
+        Secondary: 'Boczna',
         Melee: 'Wręcz',
         Mod: 'Mod',
         Sentinel: 'Wartownik',
@@ -716,7 +716,7 @@ export default {
         trackedDays: '{tf} · {n} dni śledzenia',
       },
       disclaimer:
-        'Zmiana jest mierzona na podstawie naszej własnej dziennej serii cen (średnia cena transakcji, z powrotem do zlecenia sprzedaży). Przedmioty potrzebują co najmniej wybranego okna historii, aby pojawić się na tablicach wzrostów/spadków — pokrycie rośnie z każdym dniem działania synchronizacji.',
+        'Zmiana jest mierzona na podstawie naszej własnej dziennej serii cen (średnia cena transakcji, a w razie jej braku – cena ze zlecenia sprzedaży). Przedmioty potrzebują co najmniej wybranego okna historii, aby pojawić się na tablicach wzrostów/spadków — pokrycie rośnie z każdym dniem działania synchronizacji.',
     },
   },
   it: {
@@ -775,7 +775,7 @@ export default {
       },
       row: {
         vaulted: 'IN CAVEAU',
-        tracked: '{n}g tracciato',
+        tracked: '{n}g tracciati',
       },
       card: {
         trackedDays: '{tf} · {n} giorni tracciati',
@@ -786,7 +786,7 @@ export default {
   },
   uk: {
     movers: {
-      eyebrow: 'Warframe Market · Лідери руху',
+      eyebrow: 'Warframe Market · Найбільші зміни',
       hero: {
         title: 'Що {pumping}, що {dumping}.',
         titlePumping: 'зростає',
@@ -805,7 +805,7 @@ export default {
         search: 'Пошук предмета',
         board: 'Список',
         window: 'Вікно',
-        count: '{n} предмет | {n} предметів',
+        count: '{n} предмет | {n} предмети | {n} предметів',
       },
       boards: {
         gainers: 'Зростання',
@@ -818,7 +818,7 @@ export default {
         Primary: 'Основна',
         Secondary: 'Другорядна',
         Melee: 'Ближній бій',
-        Mod: 'Mod',
+        Mod: 'Мод',
         Sentinel: 'Вартовий',
         Companion: 'Компаньйон',
         Arcane: 'Містифікатор',
@@ -828,25 +828,25 @@ export default {
       empty: {
         volume: 'Жоден предмет не відповідає цим фільтрам.',
         history:
-          'Поки що жоден предмет не має історії за {tf}. Дошка рухів заповнюється в міру накопичення щоденних знімків — завітайте пізніше.',
+          'Поки що жоден предмет не має історії за {tf}. Список змін заповнюється в міру накопичення щоденних знімків — завітайте пізніше.',
       },
       table: {
         item: 'Предмет',
         price: 'Ціна',
         change: 'Зміна {tf}',
         trend: 'Тренд',
-        vol: 'Vol',
+        vol: 'Обсяг',
         history: 'Історія',
       },
       row: {
         vaulted: 'У СХОВИЩІ',
-        tracked: '{n}д відстежено',
+        tracked: 'відстежено {n} дн.',
       },
       card: {
-        trackedDays: '{tf} · {n} днів відстежено',
+        trackedDays: '{tf} · відстежено днів: {n}',
       },
       disclaimer:
-        'Зміна вимірюється за нашою власною щоденною серією цін (середня ціна угоди, з поверненням до ордера на продаж). Щоб потрапити на дошки зростання/падіння, предметам потрібна щонайменше вибрана історія за період — охоплення зростає з кожним днем роботи синхронізації.',
+        'Зміна вимірюється за нашою власною щоденною серією цін (середня ціна угоди, а якщо її немає — ціна з ордера на продаж). Щоб потрапити до списків зростання/падіння, предмет повинен мати історію щонайменше за вибраний період — охоплення зростає з кожним днем роботи синхронізації.',
     },
   },
 }

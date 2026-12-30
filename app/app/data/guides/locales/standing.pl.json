@@ -1,14 +1,14 @@
 {
   "slug": "standing",
-  "eyebrow": "Centrum Wiedzy · Reputacja i Syndykaty",
-  "title": "Przewodnik po Reputacji i Syndykatach",
-  "lede": "Reputacja to waluta lojalnościowa w Warframe — przepustka do modów augmentów, części Ampów, arkaniów i Nitain. Poznaj dzienny limit, sześć głównych syndykatów, każdą frakcję z otwartego świata i dowiedz się, jak osiągnąć swój limit w kilka minut zamiast całych misji.",
+  "eyebrow": "Centrum wiedzy · Reputacja i syndykaty",
+  "title": "Poradnik o reputacji i syndykatach",
+  "lede": "Standing (reputacja) to waluta zaufania w Warframe – bez niej nie zdobędziesz modów augment, części Amp, Arcanes ani Nitain. Poznaj dzienny limit, sześć głównych syndykatów i wszystkie frakcje z otwartych światów oraz dowiedz się, jak dobić do limitu w kilka minut zamiast w wiele misji.",
   "category": "farming",
   "readMins": 9,
   "stats": [
     {
       "num": "6",
-      "label": "główne syndykaty",
+      "label": "głównych syndykatów",
       "tone": "gold"
     },
     {
@@ -18,56 +18,56 @@
     },
     {
       "num": "5",
-      "label": "rangi do maksymalnego poziomu każdego",
+      "label": "rang do zdobycia w każdym",
       "tone": "alt"
     },
     {
       "num": "00:00 UTC",
-      "label": "dzienny reset reputacji",
+      "label": "codzienny reset reputacji",
       "tone": "good"
     }
   ],
   "sections": [
     {
       "id": "how-it-works",
-      "title": "Jak działa reputacja i dzienny limit",
+      "title": "Jak działają reputacja i dzienny limit",
       "blocks": [
         {
           "type": "p",
-          "text": "**Reputacja** (zwana również **reputacją** lub **repą**) to waluta lojalnościowa, którą zdobywasz u każdej frakcji w Warframe. Wydając ją, odblokowujesz **mody augmentów do Warframe/broni**, bronie i skórki syndykatowe, części **Ampów** Operatora, **arkania**, przedmioty kosmetyczne i wiele więcej. W przeciwieństwie do kredytów czy platyny, reputacją nie można handlować — zdobywasz ją poprzez grę, a każda frakcja śledzi ją osobno."
+          "text": "**Standing** (nazywany też **reputacją** lub **rep**) to waluta lojalności, którą zdobywasz osobno u każdej frakcji w Warframe. Wydając ją, odblokowujesz **mody augment do Warframe'ów i broni**, bronie i skórki syndykatów, części **Amp** dla Operatora, **Arcanes**, przedmioty kosmetyczne i nie tylko. W przeciwieństwie do kredytów czy platyny reputacją nie można handlować – zdobywa się ją, grając, a każda frakcja liczy ją oddzielnie."
         },
         {
           "type": "p",
-          "text": "Haczyk polega na **dziennym limicie reputacji**. Każdego dnia możesz zgromadzić tylko określoną ilość u danej frakcji, a limit ten skaluje się z Twoją **Rangą Mistrzostwa**: `16,000 + (500 × MR)`. Tak więc nawet początkujący gracz z MR0 może zdobyć 16 000 reputacji na syndykat dziennie, gracz z MR10 ma limit 21 000, a gracz z MR30 ma limit 31 000. Zwiększanie swojej [Rangi Mistrzostwa](/guides/mastery-rank) to najważniejszy czynnik wpływający na to, jak szybko robisz postępy we wszystkich frakcjach jednocześnie."
+          "text": "Haczyk tkwi w **dziennym limicie reputacji**. Każdego dnia możesz zdobyć u danej frakcji tylko określoną jej ilość, a limit rośnie wraz z twoim **Mastery Rank**: `16,000 + (500 × MR)`. Nawet zupełnie nowy gracz z MR0 zdobywa więc 16,000 na syndykat dziennie, przy MR10 limit wynosi 21,000, a przy MR30 – 31,000. Podnoszenie [Mastery Rank](/guides/mastery-rank) to najskuteczniejszy sposób na przyspieszenie postępów we wszystkich frakcjach naraz."
         },
         {
           "type": "kv",
           "kv": [
             {
               "k": "Wzór na dzienny limit",
-              "v": "16,000 + (500 × Ranga Mistrzostwa)"
+              "v": "16,000 + (500 × Mastery Rank)"
             },
             {
-              "k": "Przykłady limitów",
+              "k": "Przykładowe limity",
               "v": "16,000 przy MR0 · 21,000 przy MR10 · 31,000 przy MR30"
             },
             {
-              "k": "Resety",
+              "k": "Reset",
               "v": "Codziennie o 00:00 UTC (północ GMT)"
             },
             {
-              "k": "Śledzone",
+              "k": "Naliczanie",
               "v": "Osobno dla każdego syndykatu"
             },
             {
               "k": "Aby zacząć zdobywać",
-              "v": "Złóż ślubowanie frakcji, a następnie wyposaż jej Sigil"
+              "v": "Złóż przysięgę frakcji, a potem załóż jej Sigil"
             }
           ]
         },
         {
           "type": "tip",
-          "text": "Limit działa na zasadzie **wykorzystaj lub stracisz** — niewykorzystany dzienny limit nie przechodzi na kolejny dzień. Ponieważ każda frakcja ma swój własny limit, poświęcenie kilku minut dziennie na kilka frakcji jest lepsze niż jedna maratońska sesja. Wypracuj sobie nawyk wokół resetu o 00:00 UTC."
+          "text": "Limit działa na zasadzie **wykorzystaj albo przepadnie** – niewykorzystana dzienna pula nie przechodzi na następny dzień. Ponieważ każda frakcja ma własny limit, kilka minut dziennie rozłożonych na parę frakcji daje więcej niż jedna maratońska sesja. Wyrób sobie nawyk związany z resetem o 00:00 UTC."
         }
       ]
     },
@@ -77,14 +77,14 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Dostępne z poziomu **konsoli Syndykatów** w Twoim Orbiterze (oraz w dowolnym Relay), sześć głównych syndykatów to klasyczny grind reputacji. **Złóż ślubowanie** jednemu z nich (bezpłatnie), a następnie wyposaż jego **Sigil** — kosmetyczny emblemat noszony na Twoim Warframe. Od tego momentu część Affinity zdobywanej w misjach automatycznie zamienia się na reputację tego syndykatu."
+          "text": "Sześć głównych syndykatów, dostępnych z **konsoli syndykatów** w twoim Orbiterze (lub na dowolnym Relay), to klasyczny grind reputacji. **Złóż przysięgę** jednemu z nich (za darmo), a następnie załóż jego **Sigil** – ozdobny emblemat noszony na Warframe. Od tej pory część affinity zdobywanego w misjach będzie automatycznie zamieniana na reputację tego syndykatu."
         },
         {
           "type": "table",
           "table": {
             "columns": [
               "Syndykat",
-              "Lore / motyw"
+              "Historia / motyw"
             ],
             "rows": [
               [
@@ -93,31 +93,31 @@
               ],
               [
                 "Arbiters of Hexis",
-                "Dyscyplina i dążenie Tenno do samodoskonalenia"
+                "Dyscyplina i dążenie Tenno do doskonalenia samych siebie"
               ],
               [
                 "Cephalon Suda",
-                "Zachowanie wiedzy, danych i pamięci"
+                "Ochrona wiedzy, danych i pamięci"
               ],
               [
                 "The Perrin Sequence",
-                "Reformatorzy Corpus dążący do równowagi gospodarczej"
+                "Reformatorzy Corpus dążący do równowagi ekonomicznej"
               ],
               [
                 "Red Veil",
-                "Fanatycy, którzy oczyszczają zepsucie krwią"
+                "Fanatycy, którzy wypalają zepsucie krwią"
               ],
               [
                 "New Loka",
                 "Przywrócenie „czystej” Ziemi i ludzkości"
               ]
             ],
-            "note": "Każdy syndykat sprzedaje własny zestaw modów augmentów do Warframe/broni, bronie i skórki syndykatowe, pakiety reliktów, rzeźby i sceny Captura. Wybierz swoją pierwszą frakcję pod kątem konkretnych augmentów, które chcesz zdobyć — sprawdź konsolę w grze lub wiki, aby zobaczyć aktualną, dokładną listę nagród."
+            "note": "Każdy syndykat sprzedaje własny zestaw modów augment do Warframe'ów i broni, bronie i skórki syndykatu, pakiety relics, rzeźby i scenerie Captura. Pierwszą frakcję wybierz pod kątem augmentów, na których ci zależy – dokładną, aktualną listę nagród sprawdzisz w konsoli w grze lub na wiki."
           }
         },
         {
           "type": "warn",
-          "text": "Ta szóstka znajduje się w **sieci sojuszy i konfliktów**: zdobywanie reputacji u jednego z nich powoli **obniża** reputację u jego rywali. Dlatego powracający gracz czasami widzi, że ranga jakiejś frakcji po cichu spada, mimo że nigdy jej nie dotykał. To normalne — konsola pokazuje dokładny wpływ +/− wyposażonego Sigilu. Większość graczy skupia się na jednej lub dwóch frakcjach, a następnie zmienia Sigile, aby uzupełnić resztę."
+          "text": "Cała szóstka tworzy **sieć sojuszy i rywalizacji**: zdobywając reputację u jednego syndykatu, powoli **tracisz** ją u jego rywali. Dlatego gracz wracający po przerwie czasem widzi, że reputacja u jakiejś frakcji po cichu spadła, choć nawet jej nie ruszał. To normalne – konsola pokazuje dokładne zmiany +/− wywoływane przez założony Sigil. Większość graczy skupia się na jednej lub dwóch frakcjach, a potem zmienia Sigile, żeby uzupełnić resztę."
         }
       ]
     },
@@ -127,42 +127,42 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Istnieją trzy sposoby na rozwijanie głównego syndykatu, a łączenie ich to sposób, w jaki weterani błyskawicznie zdobywają rangi:"
+          "text": "Główny syndykat można zasilać na trzy sposoby, a łącząc je, weterani błyskawicznie zdobywają rangi:"
         },
         {
           "type": "steps",
           "steps": [
             {
-              "h": "Noś odpowiedni Sigil",
-              "p": "Reputacja skaluje się z Affinity, więc każda misja z dużą liczbą zabójstw ją zasila — w tym Affinity dzielona z zabójstw członków drużyny w Twojej pobliżu. Wyposaż Sigil wybranej frakcji *zanim* dołączysz do kolejki, inaczej to XP się zmarnuje."
+              "h": "Noś właściwy Sigil",
+              "p": "Reputacja rośnie wraz z affinity, więc daje ją każda misja z dużą liczbą zabójstw – liczy się także affinity za zabójstwa członków drużyny w pobliżu. Załóż Sigil wybranej frakcji, *zanim* dołączysz do kolejki, inaczej to XP się zmarnuje."
             },
             {
-              "h": "Poluj na Medaliony Syndykatów",
-              "p": "Każda frakcja udostępnia codzienne misje na konsoli. Na ich mapach ukryte są medaliony do zebrania; podnieś je, a następnie oddaj w syndykacie, aby otrzymać dużą ilość reputacji. Co kluczowe, oddawanie medalionów pozwala przekroczyć normalny dzienny limit — to najszybszy sposób na awansowanie."
+              "h": "Poluj na Syndicate Medallions",
+              "p": "Każda frakcja codziennie udostępnia misje w konsoli. Na ich mapach ukryte są medaliony do zebrania – znajdź je i oddaj syndykatowi w zamian za sporą porcję reputacji. Co najważniejsze, oddawanie medalionów pozwala przekroczyć zwykły dzienny limit, więc to najszybszy sposób na awans."
             },
             {
               "h": "Złóż ofiarę, aby awansować",
-              "p": "Każda nowa ranga wymaga zarówno odpowiedniej ilości całkowitej reputacji, jak i jednorazowej „ofiary” z przedmiotów, których żąda frakcja. Niższe rangi wymagają pospolitych surowców; wyższe rangi wymagają rzadkich modów, surowców lub przedmiotów specyficznych dla danego syndykatu. Konsola dokładnie pokazuje, co jest wymagane."
+              "p": "Każda nowa ranga wymaga odpowiedniej łącznej reputacji oraz jednorazowej „ofiary” z przedmiotów, których żąda frakcja. Na niskich rangach są to pospolite surowce, na wyższych – rzadkie mody, surowce lub przedmiot specyficzny dla syndykatu. Konsola pokazuje dokładnie, co jest potrzebne."
             }
           ]
         },
         {
           "type": "tip",
-          "text": "**Gromadź medaliony.** Ponieważ oddawanie ich może przekroczyć dzienny limit, zachowaj zapas i oddaj je tuż po złożeniu ofiary rangi — dzięki temu od razu przeskoczysz do kolejnego poziomu. Mod z radarem łupów lub wykrywaczem skarbów sprawia, że znalezienie ukrytych medalionów staje się banalnie proste."
+          "text": "**Chomikuj medaliony.** Skoro ich oddawanie pozwala przekroczyć dzienny limit, uzbieraj zapas i oddaj wszystko zaraz po złożeniu ofiary za rangę – jednym ruchem mocno zbliżysz się do kolejnego progu. Mod z radarem łupów lub wykrywaczem skarbów sprawia, że znalezienie ukrytych medalionów to drobnostka."
         },
         {
           "type": "info",
-          "text": "Mody **augmentów syndykatowych można wymieniać**, co sprawia, że maksymalnie rozwinięte frakcje są stałym źródłem platyny. Poznaj pętlę handlową w [przewodniku po Platynie](/guides/platinum), wyceń swoje augmenty na [skanerze rynku](/screener) i łap okazje cenowe dzięki [flip finderze](/flip)."
+          "text": "**Mody augment z syndykatów można sprzedawać**, więc wymaksowane frakcje to stałe źródło platyny. Zasady handlu poznasz w [poradniku o platynie](/guides/platinum), augmenty wycenisz w [skanerze rynku](/screener), a różnice między cenami kupna i sprzedaży wyłapiesz w [wyszukiwarce okazji](/flip)."
         }
       ]
     },
     {
       "id": "open-worlds",
-      "title": "Frakcje otwartego świata i hubów",
+      "title": "Frakcje z otwartych światów i hubów",
       "blocks": [
         {
           "type": "p",
-          "text": "Frakcje otwartego świata działają inaczej: zamiast Sigili i Affinity, **oddajesz surowce** — ryby, oszlifowane klejnoty, odznaki ochrony zwierząt, tokeny i nagrody ze zleceń — ich sprzedawcom. Nadal podlegają one temu samemu dziennemu limitowi `16,000 + 500 × MR`, śledzonemu niezależnie, więc możesz zmaksymalizować kilka frakcji w jeden dzień."
+          "text": "Frakcje z otwartych światów działają inaczej: zamiast Sigili i affinity **oddajesz ich handlarzom surowce** – ryby, szlifowane klejnoty, tagi z odłowu zwierząt, żetony i nagrody z bounty. Obowiązuje je ten sam dzienny limit `16,000 + 500 × MR`, liczony niezależnie, więc jednego dnia możesz dobić do limitu w kilku z nich."
         },
         {
           "type": "table",
@@ -170,61 +170,61 @@
             "columns": [
               "Hub · otwarty świat",
               "Frakcja",
-              "Oddajesz",
-              "Co kupisz za reputację (ogólne)"
+              "Co oddajesz",
+              "Co kupisz za reputację (ogólnie)"
             ],
             "rows": [
               [
                 "Cetus · Plains of Eidolon",
                 "Ostron",
-                "Zlecenia, ryby, oszlifowane klejnoty",
-                "Części Zaw (Hok), sprzęt wędkarski i górniczy, maski i sceny"
+                "Bounty, ryby, szlifowane klejnoty",
+                "Części Zaw (Hok), sprzęt do łowienia i wydobycia, maski i scenerie"
               ],
               [
                 "Fortuna · Orb Vallis",
                 "Solaris United",
-                "Zlecenia, ryby, klejnoty, obligacje dłużne",
+                "Bounty, ryby, klejnoty, debt-bonds",
                 "Części Kitgun (Rude Zuud), towarzysze MOA (Legs), sprzęt"
               ],
               [
                 "Necralisk · Cambion Drift",
                 "Entrati",
-                "Zlecenia, ryby, odznaki ochrony zwierząt, klejnoty, tokeny",
-                "Mody, arkania, sprzęt do Necramechów, przedmioty kosmetyczne"
+                "Bounty, ryby, tagi z odłowu, klejnoty, żetony",
+                "Mody, Arcanes, sprzęt do Necramech, przedmioty kosmetyczne"
               ],
               [
                 "Sanctum Anatomica",
                 "Cavia",
-                "Netracelle i zlecenia z Sanctum",
-                "Arkania i mody z Whispers-in-the-Walls"
+                "Netracells i bounty z Sanctum",
+                "Arcanes i mody z Whispers-in-the-Walls"
               ],
               [
                 "Höllvania (1999)",
                 "The Hex",
-                "Aktywności i zlecenia z 1999",
-                "Nowe arkania, bronie, mody, przedmioty kosmetyczne"
+                "Aktywności i bounty z 1999",
+                "Nowe Arcanes, bronie, mody, przedmioty kosmetyczne"
               ]
             ],
-            "note": "Listy nagród zmieniają się z każdą aktualizacją — potwierdź aktualną ofertę na wiki. Informacje o samych surowcach znajdziesz w przewodniku po Zasobach."
+            "note": "Listy nagród zmieniają się z każdą aktualizacją – bieżącą ofertę sprawdź na wiki. Informacje o samych surowcach znajdziesz w poradniku o surowcach."
           }
         },
         {
           "type": "tip",
-          "text": "Gdy jesteś blisko limitu, skorzystaj z **systemu tokenów / ogników** w tych hubach (szczególnie na Deimos i w nowszych światach). Zamieniasz nadmiarowe zasoby na tokeny, które *zatrzymujesz*, a następnie wymieniasz je innego dnia — dzięki czemu świetny połów ryb lub owocne górnictwo nigdy się nie zmarnują. Ta poprawka komfortu rozgrywki to dokładnie powód, dla którego społeczność wiwatowała „dziękujemy za tokeny reputacji”."
+          "text": "Gdy zbliżasz się do limitu, skorzystaj z **systemu żetonów i wisps** w tych hubach (zwłaszcza na Deimos i w nowszych światach). Nadwyżkę surowców zamieniasz na żetony, które *trzymasz*, a wymieniasz innego dnia – dzięki temu udany połów czy wydobycie nigdy się nie marnuje. Właśnie za to ułatwienie społeczność tak entuzjastycznie dziękowała za „standing tokens”."
         },
         {
           "type": "p",
-          "text": "Zasoby z otwartego świata zasilają również ekonomię rzemieślniczą opisaną w [przewodniku po Zasobach](/guides/resources), a polowania na Eidolony/Orby łączą się bezpośrednio z frakcjami Operatora poniżej."
+          "text": "Surowce z otwartych światów zasilają też opisane w [poradniku o surowcach](/guides/resources) wytwarzanie przedmiotów, a polowania na Eidolon i Orb łączą się bezpośrednio z opisanymi niżej frakcjami Operatora."
         }
       ]
     },
     {
       "id": "other-factions",
-      "title": "Inni sprzedawcy reputacji, których warto znać",
+      "title": "Inni warci uwagi handlarze przyjmujący reputację",
       "blocks": [
         {
           "type": "p",
-          "text": "Poza dużymi syndykatami, kilka specjalistycznych frakcji prowadzi własne ścieżki reputacji — to stąd pochodzą **Ampy** Operatora, **arkania** oraz sprzęt do Necramechów."
+          "text": "Poza dużymi syndykatami kilka wyspecjalizowanych frakcji ma własne ścieżki reputacji – to od nich pochodzą **Amps** dla Operatora, **Arcanes** i sprzęt do Necramech."
         },
         {
           "type": "table",
@@ -233,128 +233,128 @@
               "Frakcja",
               "Gdzie",
               "Jak zdobywać",
-              "Na co wydawać"
+              "Na co wydać"
             ],
             "rows": [
               [
                 "Cephalon Simaris",
-                "Relays (Sanctuary)",
-                "Skanowanie celów Syntezy",
-                "Ekskluzywne mody, schematy broni i narzędzi, widżety skanera Sanctuary"
+                "Relay (Sanctuary)",
+                "Skanowanie celów Synthesis",
+                "Ekskluzywne mody, schematy broni i przedmiotów użytkowych, widżety do skanera Sanctuary"
               ],
               [
                 "The Quills",
                 "Cetus (Onkko)",
-                "Wymiana odłamków Eidolona",
-                "Części Ampów, arkania, soczewki Focus"
+                "Oddawanie odłamków Eidolon",
+                "Części Amp, Arcanes, soczewki focus"
               ],
               [
                 "Vox Solaris",
                 "Fortuna (Little Duck)",
-                "Materiały z walk z Orbami i z Vallis",
-                "The Holdfasts"
+                "Materiały z walk z Orb i z Vallis",
+                "Części Amp, Arcanes dla Operatora"
               ],
               [
+                "The Holdfasts",
                 "Zariman (Chrysalith)",
-                "Misje na Zarimanie → Voidplumes",
-                "Arkania, mody, przedmioty kosmetyczne",
-                "Necraloid"
+                "Misje na Zariman → Voidplumes",
+                "Arcanes, mody, przedmioty kosmetyczne"
               ],
               [
+                "Necraloid",
                 "Necralisk",
-                "Aktywności związane z Necramechami i Deimos",
-                "Mody i części do Necramechów",
-                "Ventkids"
+                "Aktywności z Necramech i na Deimos",
+                "Mody i części do Necramech"
               ],
               [
+                "Ventkids",
                 "Fortuna",
                 "Triki i wyścigi na K-Drive",
-                "Części i przedmioty kosmetyczne do K-Drive",
-                "Conclave"
+                "Części K-Drive i przedmioty kosmetyczne"
               ],
               [
-                "Relays (Teshin)",
+                "Conclave",
+                "Relay (Teshin)",
                 "Mecze PvP",
-                "Mody PvP, przedmioty kosmetyczne, Captura",
-                "Teshin prowadzi również sklep Steel Path, ale tam wydaje się Steel Essence (walutę), a nie reputację — zobacz przewodnik po Steel Path."
+                "Mody PvP, przedmioty kosmetyczne, Captura"
               ]
             ],
-            "note": "Budujesz Ampa do polowań na Eidolony? The Quills i Vox Solaris to Twoi dostawcy, a obaj łączą się z postępem Twojego Operatora. Połącz to z [przewodnikiem po Focus](/guides/focus) oraz [przewodnikiem po Eidolonach](/guides/eidolon)."
+            "note": "Teshin prowadzi też sklep Steel Path, ale płaci się w nim Steel Essence (walutą), a nie reputacją – zobacz poradnik o Steel Path."
           }
         },
         {
           "type": "info",
-          "text": "Najszybsze sposoby na osiągnięcie limitu reputacji"
+          "text": "Budujesz Amp do polowań na Eidolon? Zaopatrzą cię The Quills i Vox Solaris, a obie frakcje wiążą się z rozwojem Operatora. Zajrzyj też do [poradnika o Focus](/guides/focus) i [poradnika o Eidolon](/guides/eidolon)."
         }
       ]
     },
     {
       "id": "fastest-cap",
-      "title": "Nie potrzebujesz żadnych exploitów — wystarczy wydajna trasa. Niezawodny, zawsze aktualny plan działania:",
+      "title": "Najszybsze sposoby na dobicie do limitu reputacji",
       "blocks": [
         {
           "type": "p",
-          "text": "**Najpierw wyposaż odpowiedni Sigil.** Reputacja zależy od Affinity, więc długa misja typu endless z dużą liczbą zabójstw (lub szybki węzeł Affinity) może zapełnić — lub prawie zapełnić — limit głównego syndykatu w jednym podejściu. Nigdy nie graj bez Sigilu."
+          "text": "Nie potrzeba żadnych exploitów – wystarczy dobrze zaplanowana trasa. Oto sprawdzony i zawsze aktualny plan:"
         },
         {
           "type": "list",
           "items": [
-            "**Wykonuj codzienne misje syndykatu, aby zdobyć medaliony**, a następnie je oddawaj — oddawanie medalionów omija dzienny limit, więc to Twój sposób na przekroczenie barier.",
-            "**Nafarmuj wcześniej przedmioty do oddania w otwartym świecie.** Zgromadź ryby, klejnoty i odznaki ochrony podczas spokojnej sesji, a następnie oddaj je po resecie, aby natychmiast osiągnąć limit; zamień nadmiar na tokeny, aby nic się nie zmarnowało.",
-            "**Zmieniaj frakcje codziennie.** Ponieważ każda ma niezależny limit, 15-minutowa pętla obejmująca dwie lub trzy frakcje przyniesie znacznie więcej całkowitej reputacji niż skupianie się tylko na jednej.",
-            "**Zwiększaj Rangę Mistrzostwa.** Każdy MR dodaje 500 do dziennego limitu każdej frakcji — to jedyny stały sposób na podniesienie całego limitu.",
-            "Możesz ustawić **przezroczystość Sigilu na prawie zero** w Arsenale, dzięki czemu będzie zdobywał reputację, nie psując Twojego wyglądu. To świetny sposób, aby mieć Sigil do farmienia zawsze na sobie."
+            "**Najpierw załóż właściwy Sigil.** Reputacja idzie w parze z affinity, więc dobra misja endless z dużą liczbą zabójstw (lub szybki node do zdobywania affinity) pozwala dobić – albo prawie dobić – do limitu głównego syndykatu w jednym podejściu. Nigdy nie grinduj bez Sigila.",
+            "**Rób codzienne misje syndykatu dla medalionów**, a potem je oddawaj – medaliony omijają dzienny limit, więc to twój sposób na jego przebicie.",
+            "**Farm z wyprzedzeniem to, co oddajesz w otwartych światach.** Zbierz ryby, klejnoty i tagi podczas spokojnej sesji, a po resecie oddaj je i od razu dobij do limitu; nadwyżkę zamień na żetony, żeby nic się nie zmarnowało.",
+            "**Codziennie zmieniaj frakcje.** Każda ma osobny limit, więc 15-minutowa rundka po dwóch lub trzech da łącznie znacznie więcej reputacji niż męczenie jednej.",
+            "**Podnoś Mastery Rank.** Każdy MR dodaje 500 do dziennego limitu każdej frakcji – to jedyny trwały sposób na podniesienie wszystkich limitów."
           ]
         },
         {
           "type": "tip",
-          "text": "Nightwave: powiązane, ale to nie reputacja syndykatowa"
+          "text": "W Arsenale możesz ustawić **krycie Sigila prawie na zero**, dzięki czemu będzie zbierał reputację, nie psując wyglądu. To świetny sposób, by mieć Sigil do farmienia zawsze założony."
         }
       ]
     },
     {
       "id": "nightwave",
-      "title": "**Nightwave** myląco również przyznaje „reputację”, ale to osobny, sezonowy system — pomyśl o nim jak o rotacyjnej ścieżce wyzwań. Wykonujesz **Czyny** (codzienne, tygodniowe i elitarne wyzwania tygodniowe), aby piąć się po szczeblach rang, a każda ranga zapewnia nagrody oraz **Kredyty Nightwave** do wydania w dedykowanym sklepie.",
+      "title": "Nightwave: podobne, ale to nie reputacja syndykatu",
       "blocks": [
         {
           "type": "p",
-          "text": "**Codzienne Czyny** są drobne i odświeżają się każdego dnia; **tygodniowe i elitarne tygodniowe Czyny** są warte znacznie więcej reputacji — traktuj je priorytetowo."
+          "text": "**Nightwave**, co bywa mylące, też przyznaje „standing”, ale to osobny, sezonowy system – coś w rodzaju rotacyjnej ścieżki wyzwań. Wykonujesz **Acts** (wyzwania dzienne, tygodniowe i tygodniowe elitarne), aby wspinać się po szczeblach rang, a każda ranga daje nagrody oraz **Nightwave Cred** do wydania w sklepie z ofertami."
         },
         {
           "type": "list",
           "items": [
-            "**Podstawowe produkty w sklepie za Kredyty** to jedne z najcenniejszych rzeczy w grze: **Ekstrakt Nitain**, **Reaktory/Katalizatory Orokin** (tzw. „ziemniaki”), **Forma**, **Kuva**, mody Aury oraz ekskluzywne przedmioty kosmetyczne danego sezonu.",
-            "Po osiągnięciu ostatniego poziomu nadal awansujesz na powtarzalne rangi **Prestiżu**, które wciąż przynoszą Kredyty.",
-            "Między sezonami **Nightwave: Przerwa** pozwala na korzystanie ze sklepu i zachowanie pozostałych Kredytów, dzięki czemu nagły reset nigdy nie zostawi Cię z niczym.",
-            "Ekskluzywne kosmetyki sezonowe (a czasami nawet Warframe) mogą zniknąć na długi czas po zakończeniu sezonu, dlatego gracze tak bardzo mobilizują się w ostatnim tygodniu. Nie wpadaj w panikę i nie grinduj wszystkiego — rzadko potrzebujesz każdego Czynu, aby osiągnąć najwyższą rangę — ale koniecznie wydaj swoje Kredyty na Nitain i „ziemniaki” przed zamknięciem sezonu."
+            "**Dzienne Acts** są małe i odnawiają się codziennie; **tygodniowe i tygodniowe elitarne Acts** dają znacznie więcej reputacji – traktuj je priorytetowo.",
+            "**Podstawowe zakupy za Cred** należą do najbardziej opłacalnych w grze: **Nitain Extract**, **Orokin Reactors/Catalysts** („ziemniaki”), **Forma**, **Kuva**, mody Aura i ekskluzywne przedmioty kosmetyczne z danego sezonu.",
+            "Po ostatniej randze awansujesz dalej w powtarzalnych rangach **Prestige**, które nadal przyznają Cred.",
+            "Między sezonami **Nightwave: Intermission** utrzymuje sklep i pozwala wydać pozostały Cred, więc twardy reset nigdy nie zostawi cię z niczym."
           ]
         },
         {
           "type": "warn",
-          "text": "Często zadawane pytania i typowe błędy"
+          "text": "Sezonowe przedmioty kosmetyczne (a czasem i frame) potrafią zniknąć na długo po zakończeniu sezonu, dlatego w ostatnim tygodniu gracze tak się spieszą. Nie grinduj wszystkiego w panice – do najwyższej rangi rzadko potrzeba każdego Act – ale przed końcem sezonu wydaj Cred na Nitain i ziemniaki."
         }
       ]
     },
     {
       "id": "pitfalls",
-      "title": "**„Wykonałem Zabójstwo Miłosierdzia na Grineerze i moja mapa gwiezdna zrobiła się czerwona”** — to nie syndykat. Stworzyłeś **Kuva Lich**, osobistego wroga, który nakłada podatek na kontrolowane przez siebie węzły (oznaczone na czerwono). To całkowicie oddzielny system; przejdź do [przewodnika po Kuva i Liczach](/guides/kuva), aby na niego zapolować.",
+      "title": "Częste pytania i pułapki",
       "blocks": [
         {
           "type": "info",
-          "text": "Nie grinduj bez Sigilu."
+          "text": "**„Po wykonaniu mercy na Grineer moja mapa gwiezdna zrobiła się czerwona”** – to nie syndykat. Właśnie powstał **Kuva Lich**, twój osobisty wróg (nemesis), który pobiera haracz w kontrolowanych przez siebie node'ach (oznaczonych na czerwono). To zupełnie osobny system; zajrzyj do [poradnika o Kuva i Lich](/guides/kuva), żeby go dopaść."
         },
         {
           "type": "list",
           "items": [
-            "Nie bój się spadku reputacji u przeciwników.",
-            "Nie pozwól, aby nadmiar się zmarnował.",
-            "Nie myl walut.",
-            "Reputacja syndykatowa, Kredyty Nightwave i Steel Essence to trzy różne rzeczy — wydawaj każdą w jej własnym sklepie."
+            "**Nie grinduj bez Sigila.** Affinity zdobyte bez niego to stracona reputacja.",
+            "**Nie bój się spadków u rywali.** Niewielka strata u przeciwnej frakcji to celowy mechanizm; z czasem możesz wbić rangi we wszystkich, zmieniając Sigile i odrabiając straty u rywali.",
+            "**Nie pozwól, by nadwyżki się marnowały.** Po osiągnięciu limitu zamieniaj surowce z otwartych światów na żetony, a medaliony zachowaj na później.",
+            "**Nie myl walut.** Reputacja syndykatu, Nightwave Cred i Steel Essence to trzy różne rzeczy – każdą wydajesz w osobnym sklepie."
           ]
         },
         {
           "type": "p",
-          "text": "Aby uzyskać szerszy obraz postępu — gdzie farmienie reputacji łączy się z kredytami, reliktami i Mistrzostwem — zajrzyj do [przewodnika po Postępie](/guides/progression) oraz do naszego [katalogu narzędzi społecznościowych](/tools)."
+          "text": "Szerszy obraz rozwoju – czyli jak farmienie reputacji ma się do kredytów, relics i Mastery – znajdziesz w [poradniku o progresji](/guides/progression) oraz w wyselekcjonowanym [spisie narzędzi społeczności](/tools)."
         }
       ]
     }
@@ -362,35 +362,35 @@
   "faqs": [
     {
       "q": "Jak obliczany jest dzienny limit reputacji w Warframe?",
-      "a": "Limit wynosi `16,000 + (500 × your Mastery Rank)`, jest naliczany osobno dla każdej frakcji i resetuje się codziennie o 00:00 UTC. Tak więc nawet początkujący gracz z MR0 może zdobyć 16 000 reputacji na syndykat dziennie, gracz z MR10 ma limit 21 000, a gracz z MR30 ma limit 31 000. Zwiększanie swojej [Rangi Mistrzostwa](/guides/mastery-rank) to jedyny sposób na stałe podniesienie limitu dla wszystkich frakcji jednocześnie."
+      "a": "Limit wynosi `16,000 + (500 × twój Mastery Rank)`, obowiązuje osobno dla każdej frakcji i resetuje się codziennie o 00:00 UTC. Nawet zupełnie nowy gracz z MR0 zdobywa więc 16,000 na syndykat dziennie, przy MR10 limit wynosi 21,000, a przy MR30 – 31,000. Podnoszenie [Mastery Rank](/guides/mastery-rank) to jedyny sposób na trwałe zwiększenie limitu we wszystkich frakcjach naraz."
     },
     {
-      "q": "Jaki jest najszybszy sposób na farmienie reputacji syndykatu?",
-      "a": "Wyposaż Sigil danej frakcji, rozegraj misję z dużą liczbą zabójstw, aby szybko zdobyć Affinity i osiągnąć limit, oraz zbieraj Medaliony Syndykatów z codziennych misji. Oddawanie medalionów pozwala przekroczyć dzienny limit, więc zachowanie zapasu i oddanie go tuż po złożeniu ofiary rangi to najszybszy sposób na awans."
+      "q": "Jak najszybciej farmić reputację syndykatów?",
+      "a": "Załóż Sigil wybranej frakcji, przejdź misję z dużą liczbą zabójstw i affinity, żeby szybko dobić do limitu, i zbieraj Syndicate Medallions z codziennych misji. Oddawanie medalionów pozwala przekroczyć dzienny limit, więc najszybciej zdobędziesz nową rangę, gromadząc zapas i oddając go zaraz po złożeniu ofiary."
     },
     {
-      "q": "Czy mogę zmaksymalizować wszystkie sześć głównych syndykatów?",
-      "a": "Tak, z czasem. Ta szóstka znajduje się w sieci sojuszy i konfliktów, więc zdobywanie reputacji u jednego powoli obniża ją u rywali — ale z czasem możesz po prostu zmieniać Sigile i uzupełniać braki u pozostałych. Zaplanuj swoje działania z uwzględnieniem konfliktów, a zdołasz osiągnąć maksymalną rangę w każdej frakcji."
+      "q": "Czy można wymaksować wszystkie sześć głównych syndykatów?",
+      "a": "Tak, z czasem. Cała szóstka tworzy sieć sojuszy i rywalizacji, więc zdobywanie reputacji u jednego powoli obniża ją u rywali – wystarczy jednak zmieniać Sigile i z czasem odrabiać straty. Uwzględniając te zależności w planach, osiągniesz maksymalną rangę w każdej frakcji."
     },
     {
-      "q": "Czy reputacja Nightwave to to samo co reputacja syndykatowa?",
-      "a": "Nie. Nightwave to osobna sezonowa ścieżka wyzwań: wykonujesz codzienne, tygodniowe i elitarne tygodniowe Czyny, aby zdobywać rangi Nightwave i Kredyty Nightwave. Wydawaj te Kredyty na Nitain, Reaktory/Katalizatory Orokin, Formę, Kuvę i przedmioty kosmetyczne — nie ma to nic wspólnego z reputacją w sześciu głównych syndykatach."
+      "q": "Czy reputacja Nightwave to to samo co reputacja syndykatu?",
+      "a": "Nie. Nightwave to osobna, sezonowa ścieżka wyzwań: wykonujesz dzienne, tygodniowe i tygodniowe elitarne Acts, aby zdobywać rangi Nightwave i Nightwave Cred. Cred wydasz na Nitain, Orokin Reactors/Catalysts, Forma, Kuva i przedmioty kosmetyczne – nie ma to nic wspólnego z reputacją w sześciu syndykatach."
     },
     {
-      "q": "Dlaczego moja reputacja spadła w syndykacie, w którym nie grałem?",
-      "a": "Z powodu konfliktów między syndykatami. Zdobywanie reputacji u jednej frakcji obniża ją u jej rywali, w zależności od noszonego Sigilu. Jest to zamierzone — konsola Syndykatów pokazuje dokładny wpływ +/− każdego Sigilu, dzięki czemu możesz zaplanować, które frakcje rozwijać razem."
+      "q": "Dlaczego spadła mi reputacja w syndykacie, dla którego nic nie robię?",
+      "a": "Z powodu rywalizacji syndykatów. Zyskując reputację u jednej frakcji, tracisz ją u jej rywali – zależnie od noszonego Sigila. To celowe działanie – konsola syndykatów pokazuje dokładne zmiany +/− dla każdego Sigila, więc możesz zaplanować, które frakcje rozwijać razem."
     },
     {
-      "q": "Gdzie mogę zdobyć części do Ampów Operatora i arkania?",
-      "a": "Od specjalistycznych frakcji reputacji: The Quills w Cetus (wymiana odłamków Eidolona) oraz Vox Solaris w Fortuna (z walk z Orbami i materiałów z Vallis) sprzedają części do Ampów i arkania. Połącz to z [przewodnikiem po Focus](/guides/focus) i [przewodnikiem po Eidolonach](/guides/eidolon), aby stworzyć zestaw do polowań."
+      "q": "Skąd wziąć części Amp i Arcanes dla Operatora?",
+      "a": "Od wyspecjalizowanych frakcji z własną reputacją: The Quills w Cetus (za odłamki Eidolon) i Vox Solaris w Fortuna (za materiały z walk z Orb i z Vallis) sprzedają części Amp oraz Arcanes. Skorzystaj też z [poradnika o Focus](/guides/focus) i [poradnika o Eidolon](/guides/eidolon), aby przygotować zestaw na polowania."
     },
     {
-      "q": "Dobiłem Grineera i cała moja planeta zrobiła się czerwona — czy to sprawa syndykatu?",
-      "a": "Nie. Wykonanie Zabójstwa Miłosierdzia na Kuva Larvling spawnuje Kuva Lich, osobistego wroga, który przejmuje węzły i oznacza je na czerwono na Twojej mapie gwiezdnej. Nie ma to związku z reputacją syndykatów — zobacz [przewodnik po Kuva i Liczach](/guides/kuva), aby go pokonać i odzyskać swoje węzły."
+      "q": "Po egzekucji Grineer cała moja planeta zrobiła się czerwona – czy to sprawka syndykatu?",
+      "a": "Nie. Wykonanie mercy na Kuva Larvling tworzy Kuva Lich – wroga (nemesis), który przejmuje node'y i oznacza je na czerwono na mapie gwiezdnej. Nie ma to związku z reputacją syndykatów – w [poradniku o Kuva i Lich](/guides/kuva) sprawdzisz, jak go pokonać i odzyskać node'y."
     },
     {
-      "q": "Czy nagrody syndykatowe są warte platyny?",
-      "a": "Jak najbardziej — mody augmentów syndykatowych można wymieniać i cieszą się one stałym popytem, co czyni maksymalnie rozwinięte frakcje niezawodnym źródłem platyny. Poznaj pętlę handlową w [przewodniku po Platynie](/guides/platinum) i wyceniaj swoje mody za pomocą [skanera rynku](/screener) oraz [flip finderze](/flip)."
+      "q": "Czy nagrody z syndykatów są warte platyny?",
+      "a": "Jak najbardziej – mody augment z syndykatów można sprzedawać i stale są na nie chętni, więc wymaksowane frakcje to pewne źródło platyny. Zasady poznasz w [poradniku o platynie](/guides/platinum), a mody wycenisz w [skanerze rynku](/screener) i [wyszukiwarce okazji](/flip)."
     }
   ],
   "videos": [
@@ -439,40 +439,40 @@
   ],
   "related": [
     {
-      "label": "Przewodnik po Focus i Operatorze",
+      "label": "Poradnik o Focus i Operatorze",
       "to": "/guides/focus",
       "icon": "school",
-      "note": "Ampy, soczewki i reputacja u The Quills/Vox Solaris"
+      "note": "Amps, soczewki i reputacja u Quills/Vox Solaris"
     },
     {
-      "label": "Przewodnik po Polowaniach na Eidolony",
+      "label": "Poradnik polowania na Eidolon",
       "to": "/guides/eidolon",
       "icon": "weather-night",
-      "note": "Odłamki zasilają reputację u The Quills na Ampy"
+      "note": "Odłamki dają reputację u Quills potrzebną na Amps"
     },
     {
-      "label": "Przewodnik po Kuva i Liczach",
+      "label": "Poradnik o Kuva i Lich",
       "to": "/guides/kuva",
       "icon": "skull",
-      "note": "Wyjaśnienie czerwonej mapy gwiezdnej"
+      "note": "Czerwona mapa gwiezdna – wyjaśnienie"
     },
     {
-      "label": "Przewodnik po Platynie",
+      "label": "Poradnik o platynie",
       "to": "/guides/platinum",
       "icon": "diamond-stone",
-      "note": "Wymieniaj augmenty syndykatowe na platynę"
+      "note": "Sprzedawaj augmenty z syndykatów za platynę"
     },
     {
-      "label": "Przewodnik po Zasobach",
+      "label": "Poradnik o surowcach",
       "to": "/guides/resources",
       "icon": "pickaxe",
-      "note": "Materiały do oddania z otwartego świata"
+      "note": "Materiały do oddania w otwartych światach"
     },
     {
-      "label": "Narzędzia Społecznościowe",
+      "label": "Narzędzia społeczności",
       "to": "/tools",
       "icon": "tools",
-      "note": "Wiki, Overframe i monitory rynku"
+      "note": "Wiki, Overframe i trackery rynku"
     }
   ],
   "updated": "2026-07-18"

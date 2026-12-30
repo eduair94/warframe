@@ -93,7 +93,7 @@ export default {
         bug: "O que aconteceu e o que você esperava?",
       },
       example: {
-        suggestion: "Gostaria de comparar duas Relics lado a lado.",
+        suggestion: "Gostaria de comparar duas relíquias lado a lado.",
         bug: "Abri o Ash Prime Set e o gráfico de preços ficou vazio.",
       },
       email: "Seu e-mail (opcional)",
@@ -131,7 +131,7 @@ export default {
         bug: "Was ist passiert und was hast du erwartet?",
       },
       example: {
-        suggestion: "Ich möchte zwei Relics nebeneinander vergleichen.",
+        suggestion: "Ich möchte zwei Relikte nebeneinander vergleichen.",
         bug: "Ich habe Ash Prime Set geöffnet und das Preisdiagramm blieb leer.",
       },
       email: "Deine E-Mail (optional)",
@@ -169,7 +169,7 @@ export default {
         bug: "Que s'est-il passé et à quoi vous attendiez-vous ?",
       },
       example: {
-        suggestion: "J'aimerais comparer deux Relics côte à côte.",
+        suggestion: "J'aimerais comparer deux reliques côte à côte.",
         bug: "J'ai ouvert le Set Ash Prime et le graphique de prix est resté vide.",
       },
       email: "Votre e-mail (facultatif)",
@@ -207,7 +207,7 @@ export default {
         bug: "Что произошло и чего вы ожидали?",
       },
       example: {
-        suggestion: "Хотелось бы сравнивать два Relic рядом.",
+        suggestion: "Хотелось бы сравнивать две реликвии рядом.",
         bug: "Открыл Ash Prime Set, а график цен остался пустым.",
       },
       email: "Ваш email (необязательно)",
@@ -245,7 +245,7 @@ export default {
         bug: "어떤 문제가 발생했고, 무엇을 예상하셨나요?",
       },
       example: {
-        suggestion: "Relic 두 개를 나란히 비교하고 싶습니다.",
+        suggestion: "성유물 두 개를 나란히 비교하고 싶습니다.",
         bug: "Ash Prime Set을 열었는데 가격 차트가 비어 있습니다.",
       },
       email: "이메일 (선택 사항)",
@@ -283,7 +283,7 @@ export default {
         bug: "何が発生し、本来どうなるはずでしたか？",
       },
       example: {
-        suggestion: "2つの Relic を並べて比較したい。",
+        suggestion: "2つのレリックを並べて比較したい。",
         bug: "Ash Prime Set を開いたが価格チャートが表示されない。",
       },
       email: "メールアドレス（任意）",
@@ -321,7 +321,7 @@ export default {
         bug: "发生了什么，预期结果是什么？",
       },
       example: {
-        suggestion: "我想并排对比两个 Relic。",
+        suggestion: "我想并排对比两个遗物。",
         bug: "我打开了 Ash Prime 套装，但价格图表显示为空。",
       },
       email: "电子邮箱（选填）",
@@ -359,7 +359,7 @@ export default {
         bug: "發生了什麼狀況，而您的預期又是什麼？",
       },
       example: {
-        suggestion: "我想並排比較兩個 Relic。",
+        suggestion: "我想並排比較兩個遺物。",
         bug: "我開啟了 Ash Prime 套裝，但價格圖表維持空白。",
       },
       email: "您的電子郵件（選填）",
@@ -397,8 +397,8 @@ export default {
         bug: "Co się stało i czego oczekiwano?",
       },
       example: {
-        suggestion: "Chcę porównać dwie Relic obok siebie.",
-        bug: "Otwarto Ash Prime Set, a wykres cen pozostał pusty.",
+        suggestion: "Chcę porównać dwa relikty obok siebie.",
+        bug: "Po otwarciu Ash Prime Set wykres cen pozostał pusty.",
       },
       email: "Twój e-mail (opcjonalnie)",
       emailHint: "Tylko w celu odpowiedzi.",
@@ -435,7 +435,7 @@ export default {
         bug: "Cos'è successo e cosa ti aspettavi?",
       },
       example: {
-        suggestion: "Vorrei confrontare due Relic affiancate.",
+        suggestion: "Vorrei confrontare due reliquie affiancate.",
         bug: "Ho aperto Ash Prime Set e il grafico dei prezzi è rimasto vuoto.",
       },
       email: "La tua email (facoltativa)",
@@ -473,7 +473,7 @@ export default {
         bug: "Що сталося і чого ви очікували?",
       },
       example: {
-        suggestion: "Хотілося б порівняти два Relic поруч.",
+        suggestion: "Хотілося б порівняти дві реліквії поруч.",
         bug: "Відкрив Ash Prime Set, а графік цін залишився порожнім.",
       },
       email: "Ел. пошта (необов'язково)",

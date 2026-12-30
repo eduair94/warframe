@@ -1,8 +1,8 @@
 {
   "slug": "quests",
-  "eyebrow": "ナレッジセンター · クエスト＆ストーリー",
-  "title": "クエスト＆ストーリーの順序",
-  "lede": "Warframeのクエストは単なるサイドコンテンツではありません。Operator、Helminth、Railjack、そしてゲーム史に残る最高のどんでん返しをプレイヤーに提供するためのものです。ここでは、クエストをプレイする順序、それぞれで解放される要素、そしてほぼすべてのプレイヤーが早すぎる段階でプレイしてしまう「あのクエスト」について解説します。",
+  "eyebrow": "ナレッジセンター · クエストとストーリー",
+  "title": "クエストとストーリーの進行順",
+  "lede": "序盤のクエストからTauまで、Warframeのストーリーを追いましょう。現在のDuviriの参加条件、Prologue to Tauの各章、新クエストを始める前の準備を、ストーリーのネタバレなしで確認できます。",
   "category": "start",
   "readMins": 10,
   "stats": [
@@ -12,33 +12,33 @@
       "tone": "good"
     },
     {
-      "num": "None",
-      "label": "メインストーリークエストのマスタリー制限",
+      "num": "Codex",
+      "label": "次のクエストの条件を確認",
       "tone": "gold"
     },
     {
-      "num": "Day 1",
-      "label": "Duviriはほぼすぐにプレイ可能",
+      "num": "Uranus",
+      "label": "DuviriへのアクセスにはJunctionが必要",
       "tone": "alt"
     },
     {
       "num": "Free",
-      "label": "すべてのクエスト — プラチナは一切不要",
+      "label": "すべてのクエストが対象 — Platinumは一切不要",
       "tone": "good"
     }
   ],
   "sections": [
     {
       "id": "why-quests",
-      "title": "なぜクエストが何よりも重要なのか",
+      "title": "クエストが何よりも重要な理由",
       "blocks": [
         {
           "type": "p",
-          "text": "ほとんどのルートシューターでは、キャンペーンは急いで通り過ぎるウォーミングアップに過ぎません。しかしWarframeではその逆です。**クエストこそがゲームの核心的なシステムを提供する仕組みなのです。** Operator、Helminth、Railjack、Necramech、オープンワールド、focus、そしてエンドゲーム全体がすべてストーリークエストの背後にロックされています。これらをスキップすると、ゲームのほんの一部しかプレイしていないことになります。"
+          "text": "多くのルートシューターでは、キャンペーンは駆け足で終わらせる準備運動です。Warframeはその逆で、**クエストこそがゲームの中核システムを解放していく仕組みです。** Operator、Helminth、Railjack、Necramech、オープンワールド、Focus、そしてエンドゲーム全体が、ストーリークエストの先にあります。飛ばしてしまうと、ゲームのほんの一部しか遊べません。"
         },
         {
           "type": "p",
-          "text": "また、これらはすべて無料です。クエストにプラチナを支払う必要は一切なく、クリアすると要素の解放に加えて、通常はWarframe一式やweaponが報酬として手に入ります。新規プレイヤーとして次に何をすべきか迷っているなら、率直な答えはほぼ常にこれです：**次のクエストを進めること。** 全体像を把握するには、このページとあわせて[プログレッションガイド](/guides/progression)や[新規プレイヤーガイド](/guides/new-player)も参考にしてください。"
+          "text": "しかもクエストは無料です。クエストにPlatinumを支払うことはなく、クリアすればシステムの解放に加えて、Warframeや武器が丸ごと手に入ることもよくあります。初心者が次に何をすべきか迷ったら、正直な答えはほぼいつも **次のクエストを進めること** です。全体像を知りたい場合は、このページと合わせて[進行ガイド](/guides/progression)と[初心者ガイド](/guides/new-player)もご覧ください。"
         },
         {
           "type": "kv",
@@ -48,7 +48,7 @@
               "v": "Vor's Prize (Earth)"
             },
             {
-              "k": "決定的な真実の開示",
+              "k": "物語の転換点となる真実",
               "v": "The Second Dream"
             },
             {
@@ -57,11 +57,11 @@
             },
             {
               "k": "クエストの確認場所",
-              "v": "Codex → クエストタブ"
+              "v": "Codex → Questsタブ"
             },
             {
-              "k": "コスト",
-              "v": "無料 — プラチナは一切不要"
+              "k": "費用",
+              "v": "無料 — Platinumは一切不要"
             }
           ]
         }
@@ -69,176 +69,221 @@
     },
     {
       "id": "order-rule",
-      "title": "唯一のルール：矢印に従うこと（例外は1つだけ）",
+      "title": "クエストの道筋をたどり、解放条件を確認する",
       "blocks": [
         {
           "type": "p",
-          "text": "現在のWarframeでは、星系マップ（star chart）を進めるにつれて、Navigation上に**推奨クエスト**がマークされ、そこへ誘導されます。ストーリーの95%においては、単にその矢印に従うだけで問題ありません。意図された順序はネタバレを防ぐ正しい順序でもあります。なぜなら、それぞれの大型クエストは、その前のクエストを終えた後に体験することを前提に作られているからです。"
+          "text": "現在のWarframeでは、Navigationに**おすすめクエスト**が表示され、星系マップを進めるにつれてそこへ案内してくれます。ストーリーの95%は、その矢印に従うだけで大丈夫です。大型クエストはそれぞれ前のクエストの後に体験するように作られているため、想定された順番がそのままネタバレを避けられる順番でもあります。"
         },
         {
           "type": "p",
-          "text": "プレイするタイミングについて真剣に議論されている唯一のクエストが、**The Duviri Paradox**です。前提条件がほとんどなく、プレイ開始から数時間で到達でき（新規アカウントはDuviriから旅を始めることすら可能でした）、DEも現在は推奨順序の*かなり早い段階*に配置しています。しかし、そのストーリーははるか後になって明かされる真実に依存しています。このミスマッチは、r/Warframeで最も頻繁に議論されるクエスト順序のテーマです（「なぜこれが最初から選べるんだ（笑）」など）。"
+          "text": "**The Duviri ParadoxにはSaturnにあるUranus Junctionの解放が必要です。** 作りたてのアカウントでは最初から選ぶことはできません。[公式のDuviriガイド](https://www.warframe.com/en/guides/quest-guide/the-duviri-paradox)によると、**The Hex**の時点でメインストーリーの必須条件になります。"
         },
         {
           "type": "warn",
-          "text": "Duviriは、Incarnon Genesisアダプターやリソースを獲得するために非常に早い段階から挑戦できる優れたファーム（周回コンテンツ）です。しかし、Duviriの*ストーリー*を最大限に楽しむには、主要な真実を知った後が最適です。そのため、多くのプレイヤーはゲームプレイ自体は早期に進めつつ、ストーリーの解釈は**The Second Dream、The War Within、およびThe New War**の後に取っておきます。なお、Duviriは現在、完全なメインクエストであり、最新の1999ストーリーラインの前提条件となっているため、いずれにせよ最終的にはクリアすることになります。"
+          "text": "Duviriクエストの解放と、Steel PathのCircuit報酬の解放は別物です。Incarnonの報酬にはSteel Path難易度が必要で、Duviriを始めてもそのfarmがすぐに解放されるわけではありません。[Duviriガイド](/guides/duviri)を参照し、Navigationで選べる難易度を確認してください。"
         }
       ]
     },
     {
       "id": "story-spine",
-      "title": "メインストーリーの基幹（順序通り）",
+      "title": "メインストーリーの本筋(順番どおり)",
       "blocks": [
         {
           "type": "p",
-          "text": "これはシネマティックな骨子であり、目覚めから現在に至るまでのプロットを繋ぐ「正史」クエストの連なりです。前提条件はパッチごとに若干変動するため、条件の列は「大まかな目安」として捉え、正確な最新条件は[公式wiki](https://wiki.warframe.com/w/Quest)で確認してください。説明は意図的にネタバレを最小限に抑えています。"
+          "text": "これは物語の映画的な骨格で、目覚めから現在までの筋書きを描く「正史」クエストの流れです。条件はパッチごとに少し変わることがあるため、条件の列は要件の**大まかな形**として捉え、正確な最新条件は[公式wiki](https://wiki.warframe.com/w/Quest)で確認してください。説明はあえてネタバレを控えめにしています。"
         },
         {
           "type": "table",
           "table": {
             "columns": [
               "クエスト",
-              "制限 / 前提条件",
-              "重要な理由（ネタバレ控えめ）"
+              "解放条件 / 前提",
+              "重要な理由(ネタバレ控えめ)"
             ],
             "rows": [
               [
                 "Vor's Prize",
-                "イントロダクションの後、Earthから開始",
-                "真のチュートリアル — 最初のWarframe、Foundry、および星系マップ（star chart）"
+                "イントロの後、Earthで開始",
+                "本当のチュートリアル — 最初のWarframe、Foundry、星系マップ"
               ],
               [
-                "序盤の導入クエスト群",
-                "星系マップ（star chart） ＋ Junctionタスク（The Archwing、Stolen Dreams、The New Strange、Natah…）",
-                "Archwingやコンパニオンを解放し、大きな真実の開示に向けて静かに伏線を張る"
+                "序盤の導入クエスト",
+                "星系マップ + Junctionのタスク(The Archwing、Stolen Dreams、The New Strange、Natah…)",
+                "Archwingとコンパニオンを解放し、大きな真実への布石をひそかに打つ"
               ],
               [
                 "The Second Dream",
-                "外縁の惑星に到達し、Natahをクリアする",
-                "決定的な大どんでん返し — Operatorを解放。完全なネタバレなしの状態で挑んでください"
+                "外側の惑星に到達し、Natahをクリア",
+                "物語を揺るがす展開 — Operatorが解放される。何も知らずに挑もう"
               ],
               [
                 "The War Within",
-                "The Second Dream（かつてのMR 5制限は撤廃されました）",
-                "戦闘におけるOperatorの能力解放と、より深いVoidコンテンツへのアクセス"
+                "The Second Dream(以前のMR 5の条件は撤廃)",
+                "戦闘でのOperatorの能力と、より深いVoidコンテンツへのアクセス"
               ],
               [
                 "Chains of Harrow",
                 "The War Within",
-                "ホラーテイストの章。Harrowフレームを解放"
+                "ホラー風味の章。Harrow Warframeが解放される"
               ],
               [
                 "The Sacrifice",
-                "The War Within ＋ Chains of Harrow",
-                "Excalibur Umbraと強力なUmbral modを解放"
+                "The War Within + Chains of Harrow",
+                "Excalibur Umbraと強力なUmbral Modが解放される"
               ],
               [
                 "The New War",
-                "The Sacrifice ＋ オープンワールド＆プロローグクエスト",
-                "ストーリーのクライマックスであり、ゲームプレイの劇的な変化"
+                "The Sacrifice + オープンワールドとプロローグのクエスト",
+                "物語のクライマックスと、がらりと変わる展開"
               ],
               [
                 "Whispers in the Walls",
                 "The New War",
-                "Sanctum Anatomica、Netracells、およびarcaneのファーム（周回）を解放"
+                "Sanctum Anatomica、Netracell、Arcanesのfarmが解放される"
               ],
               [
-                "最新章",
-                "これまでのストーリーの完了",
-                "The Lotus Eaters、The Hex（Warframe: 1999 / Höllvania）、The Old Peace、Jade Shadows — 新しい章が頻繁に登場するため、現在の順序はwikiを確認してください"
+                "Void Warの各章",
+                "各クエストのCodexに表示される条件に従う",
+                "The Lotus Eaters → The Hex → The Old Peace → Prologue to Tau。The Hexの前にDuviriをクリア"
+              ],
+              [
+                "Tau",
+                "Prologue to TauとRising Tideをクリアし、RailjackのReliquary Driveを取り付ける",
+                "Tau星系のFornaxとPeritaが解放される"
               ]
             ],
-            "note": "短い「プロローグ」クエスト（Apostasy Prologue、Chimera Prologue）が大型クエストの間を繋ぎ、条件を満たすと自動的に発生します。"
+            "note": "短い「プロローグ」クエスト(Apostasy Prologue、Chimera Prologue)は大型クエストの橋渡し役で、条件を満たすと自動的に始まります。"
           }
         },
         {
           "type": "info",
-          "text": "これらすべてを初日に一気に進めることは物理的に不可能です。制限によってプレイヤー自身の成長が求められます。星系マップ（star chart）の進行とクエストの前提条件により、ストーリーは数十時間のプレイを通じて自然なペースで進んでいきます。"
+          "text": "これらを初日に一気に進めることは文字どおり不可能です。解放条件があるので、成長が欠かせません。星系マップの進行とクエストの前提条件により、ストーリーは自然と数十時間のプレイにわたって進んでいきます。"
+        }
+      ]
+    },
+    {
+      "id": "tau",
+      "title": "Tauの始め方:前提条件と準備",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "**Tauは2026年12月9日のUpdate 45で実装されました。** Prologue to Tauの3つの章 **Lua、Vessel、Eris Mortem** すべてを含むメインクエストをクリアしてから、CodexでTauを開始してください。実装時の条件は[Update 45の公式パッチノート](https://www.warframe.com/en/patch-notes/pc/45-0-0)をご覧ください。"
+        },
+        {
+          "type": "p",
+          "text": "**Railjackも確認しましょう。** Digital Extremesは[12月24日の更新情報](https://www.warframe.com/en/news/warframe-over-the-holidays)で、Tauには**Rising Tide**と取り付け済みの**Reliquary Drive**も必要であることを明らかにしています。Codexの条件と合わせて[Railjackガイド](/guides/railjack)も活用してください。"
+        },
+        {
+          "type": "steps",
+          "ordered": true,
+          "steps": [
+            {
+              "h": "不足している前提条件を確認",
+              "p": "必要なPrologueの章とRising Tideをクリアし、RailjackにReliquary Driveが取り付けられていることを確認してから、もう一度Tauに挑戦してください。"
+            },
+            {
+              "h": "ロードアウトを準備する",
+              "p": "開始前に、Warframe、Operator、Drifterの装備と外見を選んでおきましょう。"
+            },
+            {
+              "h": "時間を確保する",
+              "p": "Digital Extremesによると、所要時間は約2時間です。このクエストの進行中も、ほかのゲームコンテンツは利用できます。"
+            },
+            {
+              "h": "新しい星系を見つける",
+              "p": "Tauのクリア後は、NavigationコンソールのTauオプションからFornaxとPeritaを訪れることができます。"
+            }
+          ]
+        },
+        {
+          "type": "tip",
+          "text": "久しぶりの復帰ですか?まず[進行ガイド](/guides/progression)でこれまでの解放状況を確認し、新しいfarmに直接飛びつかず、Codexに表示される条件を順に満たしていきましょう。"
         }
       ]
     },
     {
       "id": "system-quests",
-      "title": "スキップすべきではないシステム解放クエスト",
+      "title": "飛ばしてはいけないシステム解放クエスト",
       "blocks": [
         {
           "type": "p",
-          "text": "これらはそれぞれ、アカウントにシステム全体を組み込む重要なクエストです。ほとんどのプレイヤーは、関連する惑星を解放するゲーム中盤あたりでこれらを進めます。ゲーム内で重要な機能が「見当たらない」と感じる場合、ほぼ間違いなくこれらのいずれかの背後にロックされています。"
+          "text": "これらのクエストは、それぞれがアカウントに丸ごと1つのシステムを追加します。多くのプレイヤーは、該当する惑星が解放される中盤前後に進めます。大きな機能がゲームに「見当たらない」と感じたら、ほぼ間違いなくこれらのどれかが解放条件です。"
         },
         {
           "type": "table",
           "table": {
             "columns": [
               "クエスト",
-              "解放要素",
-              "プレイすべき理由"
+              "解放されるもの",
+              "進める価値"
             ],
             "rows": [
               [
                 "Howl of the Kubrow",
                 "Kubrowコンパニオン",
-                "最初のペットであり、自由度の高いファーム（素材集め）の初期体験"
+                "最初のペットと、終わりのないfarmの入り口"
               ],
               [
                 "Saya's Vigil",
-                "Cetus ＆ Plains of Eidolon",
-                "釣り、採掘、Eidolonハント、およびfocusファーム（稼ぎ）"
+                "CetusとPlains of Eidolon",
+                "釣り、採掘、Eidolon狩り、Focusのfarm"
               ],
               [
                 "Vox Solaris",
-                "Fortuna ＆ Orb Vallis",
-                "第2のオープンワールド、K-Drives、Profit-Taker、さらなるシンジケート地位"
+                "FortunaとOrb Vallis",
+                "2つ目のオープンワールド、K-Drive、Profit-Taker、さらなるStanding"
               ],
               [
                 "Heart of Deimos",
-                "Cambion Drift、Necramech ＆ Helminth",
-                "Helminthを介したアビリティの移植（Subsume）は、最高峰の強化システムです"
+                "Cambion Drift、Necramech、Helminth",
+                "Helminthでアビリティを移植するのは最高峰の強化システム"
               ],
               [
                 "Rising Tide",
                 "Railjack",
-                "宇宙戦と高速なaffinity稼ぎのための自船を建造"
+                "自分の船を建造して、宇宙戦闘と高速のAffinity稼ぎ"
               ],
               [
                 "The Duviri Paradox",
-                "Duviri ＆ Incarnon Genesisアダプター",
-                "非常に早い段階で素晴らしい報酬が得られます — 多くのプレイヤーはストーリーの展開を後回しにしています"
+                "DuviriのアクティビティとCircuit",
+                "Uranus Junctionの解放が条件。Steel Path報酬には別の条件あり"
               ]
             ]
           }
         },
         {
           "type": "p",
-          "text": "これらのいくつかは、当サイトの各種ガイドへの入り口となっています：[Helminthガイド](/guides/helminth)（Heart of Deimosから）、[Railjackガイド](/guides/railjack)（Rising Tideから）、[Eidolonガイド](/guides/eidolon)および[focusファーム](/guides/focus)（Saya's Vigilから）、そして[Duviriガイド](/guides/duviri)です。"
+          "text": "このうちいくつかは、当サイトの各ガイドへの入り口でもあります。[Helminthガイド](/guides/helminth)(Heart of Deimosから)、[Railjackガイド](/guides/railjack)(Rising Tideから)、[Eidolonガイド](/guides/eidolon)と[Focusのfarm](/guides/focus)(Saya's Vigilから)、そして[Duviriガイド](/guides/duviri)です。"
         }
       ]
     },
     {
       "id": "gating",
-      "title": "クエストの制限方法（Junction、前提条件、星系マップ）",
+      "title": "クエストの解放条件(Junction、前提条件、星系マップ)",
       "blocks": [
         {
           "type": "p",
-          "text": "新規プレイヤーから「クエストが表示されない」という質問がよく寄せられます。Warframeはストーリーのすべてを一度に提供することはありません。いくつかの制限を設けて、少しずつクエストを解放していきます。これらを理解すれば、次に何をすべきかが正確に分かります。"
+          "text": "初心者はよく「クエストが表示されないのはなぜ?」と疑問に思います。Warframeはストーリー全体を一度に見せることはなく、いくつかの種類の条件を通じて少しずつクエストを出してきます。これを理解すれば、次に何をすべきかがはっきりわかります。"
         },
         {
           "type": "list",
           "items": [
-            "**星系マップ（star chart）の進行** — ほとんどのクエストは、その舞台となる惑星を解放した後にのみ出現します。ノードやJunctionをクリアして、探索範囲を広げていきましょう。",
-            "**Junction** — 惑星同士を繋ぐ特別なノードです。それぞれにタスクのチェックリストがあり、中には「クエストXをクリアする」というタスクもあります。Junctionはゲーム序盤の進行ペースを調整する主な仕組みです。",
-            "**Mastery Rank** — かつてはいくつかのクエスト（特にThe War Within）で最低MRが必要でしたが、DEはメインストーリークエストからMastery Rankの要求条件を撤廃したため、ランクによってキャンペーンが完全にストップすることはなくなりました。ただし、MRは依然としてweapon、mod、取引回数などを制限するため、上げておく価値は十分にあります。詳細は[Mastery Rankガイド](/guides/mastery-rank)を参照してください。",
-            "**前提クエスト** — メインの基幹は一本のチェーンになっています。それぞれの大型クエストはその前のクエストを要求するため、伏線となる真実の開示を経ずにThe New Warだけをいいとこ取りすることはできません。"
+            "**星系マップの進行** — ほとんどのクエストは、舞台となる惑星を解放して初めて表示されます。ノードとJunctionをクリアして、外へ進み続けましょう。",
+            "**Junction** — 惑星同士をつなぐ特別なノードです。それぞれにタスクのチェックリストがあり、中には「クエストXをクリアする」というタスクもあります。Junctionは序盤の進行ペースを決める主な仕組みです。",
+            "**Mastery Rank** — 以前は一部のクエスト(特にThe War Within)に最低MRが必要でしたが、DEがメインストーリークエストのMastery Rank条件を撤廃したため、キャンペーンがランクで足止めされることはなくなりました。それでもMRは武器、Mod、トレードできる量の制限に関わるので、上げておく価値はあります。[Mastery Rankガイド](/guides/mastery-rank)をご覧ください。",
+            "**前のクエスト** — 本筋は一本の鎖のようになっています。大型クエストはそれぞれ直前のクエストが必要なので、布石となる真実を飛ばしてThe New Warだけを遊ぶことはできません。"
           ]
         },
         {
           "type": "tip",
-          "text": "行き詰まりましたか？Junctionノードを開いて要件リストを読んでみてください。不足している具体的なクエストやタスクの名前が記載されています。通常、Junctionをクリアすることがストーリーの次の章を「解放」する最も早い方法です。"
+          "text": "行き詰まったら、Junctionノードを開いて条件一覧を読みましょう。不足しているクエストやタスクが名指しで表示されます。Junctionをクリアするのが、ストーリーの次の章を「解放」する最短ルートであることがほとんどです。"
         }
       ]
     },
     {
       "id": "starting",
-      "title": "クエストの開始、追跡、再プレイ方法",
+      "title": "クエストの開始、追跡、リプレイの方法",
       "blocks": [
         {
           "type": "steps",
@@ -246,58 +291,58 @@
           "steps": [
             {
               "h": "Codexを開く",
-              "p": "OrbiterからCodexコンソール（またはポーズメニュー）に移動し、「クエスト」タブを選択します。解放済みのすべてのクエストがここに表示されます。"
+              "p": "OrbiterからCodexコンソール(またはポーズメニュー)を開き、Questsタブを選びます。解放したクエストはすべてここにあります。"
             },
             {
               "h": "クエストをアクティブにする",
-              "p": "クエストを選択し、アクティブに設定します。これでNavigation上に独自のミッションチェーンとしてマークされます。"
+              "p": "クエストを選んでアクティブにします。Navigationに目印が付き、専用のミッションが順に表示されます。"
             },
             {
               "h": "マークされたノードへ向かう",
-              "p": "Navigationを開くと、クエストの次のミッションがハイライトされています。一部のクエストでは、解放した瞬間にカットシーンがトリガーされる場合もあります。その場合は画面の指示に従ってください。"
+              "p": "Navigationを開くと、クエストの次のミッションが強調表示されています。解放した瞬間にカットシーンが始まるクエストもあるので、その場合は画面の指示に従ってください。"
             },
             {
-              "h": "ミッションチェーンを完了する",
-              "p": "クエストは、ストーリー展開を挟みながら一連のミッションとして進行します。順にクリアして報酬を獲得し、そのクエストが制限していたシステムを解放しましょう。"
+              "h": "一連のミッションをクリアする",
+              "p": "クエストは、合間にストーリーが展開する一連のミッションとして進みます。順にクリアすると、報酬が手に入り、そのクエストが条件となっているシステムが解放されます。"
             }
           ]
         },
         {
           "type": "tip",
-          "text": "Codex → クエストタブから、**クリア済みの任意のクエストを再プレイ**してストーリーを再体験できます。ただし、アイテム報酬（Warframeパーツ、weapon）を受け取れるのは初回のみです。再プレイによって失われるものは何もないため、お気に入りのストーリーを安心して再訪してください。"
+          "text": "**クリア済みのクエストはいつでもリプレイできます。** Codex → Questsタブからストーリーを見直せますが、アイテム報酬(Warframeのパーツ、武器)がもらえるのは初回だけです。リプレイで何かが失われることはないので、お気に入りのクエストは安心して遊び直せます。"
         }
       ]
     },
     {
       "id": "spoilers",
-      "title": "ネタバレ注意：事前情報なしで挑んでください",
+      "title": "ネタバレ注意:何も知らずに挑もう",
       "blocks": [
         {
           "type": "p",
-          "text": "The Second Dream、The War Within、The Sacrifice、およびThe New Warには、古参プレイヤーが今でもゲーム史に残る最高の瞬間と呼ぶ真実の開示が含まれています。これらは、何が起こるか全く知らない状態で体験したときに最も強い衝撃を与えます。コミュニティがこれらを徹底的に保護（ネタバレ防止）しているのはまさにそのためです。"
+          "text": "The Second Dream、The War Within、The Sacrifice、The New Warには、古参プレイヤーが今でもゲーム史に残る名場面と呼ぶ真実が隠されています。何が起こるかまったく知らないときが一番心に響きます。だからこそコミュニティは、それを必死に守っているのです。"
         },
         {
           "type": "quote",
-          "text": "Warframeにおける唯一にして最高のアドバイス：ストーリーのまとめ動画を見ないこと、どんでん返しをググらないこと、分隊メンバーにネタバレさせないこと。ただ順番にクエストをプレイし、ゲームの驚きをそのまま味わってください。",
-          "cite": "r/Warframeのコンセンサス"
+          "text": "Warframeで最高のアドバイスはこれです。ストーリーのまとめ動画を見ない、展開を検索しない、分隊の仲間にネタバレさせない。順番どおりにクエストを遊んで、ゲームに驚かせてもらいましょう。",
+          "cite": "r/Warframeの総意"
         },
         {
           "type": "warn",
-          "text": "実際にクエストをプレイし終えるまでは、「ストーリー解説」動画を避けてください。サムネイルだけで最大のネタバレを食らうことが日常茶飯事です。準備をしたい場合は、設定の解説ではなく、ネタバレのない*進行順序/プログレッション*ガイドを視聴してください。"
+          "text": "実際にクエストを遊ぶまでは、「ストーリー完全解説」系の動画は避けましょう。サムネイルだけで最大の秘密がばれることがよくあります。予習したいなら、ロアのまとめではなく、ネタバレなしの**進行順・攻略順**ガイドを見ましょう。"
         }
       ]
     },
     {
       "id": "endgame",
-      "title": "ストーリーの先にあるもの：エンドゲーム",
+      "title": "ストーリーの先にあるもの:エンドゲーム",
       "blocks": [
         {
           "type": "p",
-          "text": "メインの基幹ストーリーを終えてもゲームは終わりません。むしろそこから*始まり*ます。ストーリーの完了は、Steel Path、Kuva Liches、Duviriのサーキット、およびより深い強化システムへの入り口となります。特にThe New Warは、複数のエンドゲームのスイッチを一度にオンにします。"
+          "text": "本筋をクリアしてもゲームは終わりません。むしろそこから**広がります**。ストーリーの完了は、Steel Path、Kuva Lich、DuviriのCircuit、さらに奥深い強化システムへの入り口です。特にThe New Warは、エンドゲームの複数の要素を一気に解放します。"
         },
         {
           "type": "p",
-          "text": "また、ストーリーの完了によってWarframeの経済システムにも組み込まれます。ストーリークエストではフレームやweaponが無料で手に入りますが、それ以外のあらゆる活動の原動力となるプラチナはPrimeパーツから得られます。そのため、キャンペーンが落ち着くと、ファーム（周回）と取引が中心になります。[プラチナガイド](/guides/platinum)と[Relicガイド](/guides/relics)で、ゲーム内マネーループを学びましょう。"
+          "text": "また、Warframeの経済にも本格的に参加することになります。ストーリークエストではWarframeや武器が無料で手に入りますが、ほかのすべてを支えるPlatinumはPrimeパーツから生まれます。そのため、キャンペーンが一段落したら、farmとトレードが中心になります。稼ぎのサイクルは[Platinumガイド](/guides/platinum)と[Relicガイド](/guides/relics)で学びましょう。"
         },
         {
           "type": "links",
@@ -306,31 +351,31 @@
               "label": "Steel Pathガイド",
               "to": "/guides/steel-path",
               "icon": "skull",
-              "note": "ストーリークリア後のハードモード ＋ Steel Essence"
+              "note": "ストーリー後のハードモード + Steel Essence"
             },
             {
-              "label": "Kuvaファームガイド",
+              "label": "Kuvaのfarmガイド",
               "to": "/guides/kuva",
               "icon": "chess-rook",
-              "note": "RivenやKuva weaponの強化 — そしてLichネメシスシステム"
+              "note": "RivenとKuva武器の燃料 — そしてLichの宿敵システム"
             },
             {
-              "label": "Relic価値評価ツール",
+              "label": "Relic価値ツール",
               "to": "/relics-value",
               "icon": "diamond-stone",
-              "note": "開封するか、売却するか？Relicあたりの期待プラチナ額"
+              "note": "割るか売るか?Relicごとの期待Platinum"
             },
             {
-              "label": "ファーム（収集）に最適なRelic",
+              "label": "farmにおすすめのRelic",
               "to": "/relic-farming",
               "icon": "cube-scan",
-              "note": "1ランあたり最も効率よく稼げるRelic"
+              "note": "1回あたりの稼ぎが最も良いRelic"
             },
             {
-              "label": "Ducat価値評価ツール",
+              "label": "Ducat価値ツール",
               "to": "/ducats",
               "icon": "cash",
-              "note": "ducatに換金するのに最適なPrimeパーツ"
+              "note": "Ducat交換に回すのに最適なPrimeパーツ"
             },
             {
               "label": "ドロップ場所マップ",
@@ -345,32 +390,36 @@
   ],
   "faqs": [
     {
-      "q": "Warframeのクエストはどの順序でプレイすべきですか？",
-      "a": "ゲーム内の推奨クエストの矢印に従ってください。これが意図されたストーリーの順序と一致しています。シネマティックな基幹は、Vor's Prize → 序盤の導入クエスト群 → The Second Dream → The War Within → Chains of Harrow → The Sacrifice → The New War、そしてその後の最新章（Whispers in the Walls、The Lotus Eaters、1999のThe Hexなど）へと続きます。プレイヤー間でタイミングが議論されている唯一のクエストはThe Duviri Paradoxです。非常に早い段階でプレイ可能ですが、ストーリーは後から体験した方がより楽しめます。詳細な内訳は[プログレッションガイド](/guides/progression)をご覧ください。"
+      "q": "Warframeのクエストはどの順番で進めるべき?",
+      "a": "Codexの条件と[公式クエストガイド](https://www.warframe.com/en/guides/quest-guide)に従いましょう。後半の章はThe Lotus Eaters、The Hex、The Old Peace、Prologue to Tauと進み、その後がTauです。より広い道筋は[進行ガイド](/guides/progression)をご覧ください。"
     },
     {
-      "q": "The Duviri ParadoxはThe New Warの前と後のどちらにプレイすべきですか？",
-      "a": "ゲームプレイの面では、開始から数時間でDuviriに入ることができ、Incarnon Genesisアダプターやリソースを獲得するための優れた早期ファーム（周回コンテンツ）となります。DEも推奨順序の早い段階にこれをリストしています。しかしストーリーの面では、はるか後になって明かされる真実に言及しているため、多くのプレイヤーはThe New Warの後（あるいは少なくともThe Second DreamとThe War Withinの後）にDuviriのストーリーを体験することを好みます。いずれにせよ、Duviriは現在メインクエストであり、最新の1999ストーリーラインの前提条件となっているため、最終的にはクリアすることになります。"
+      "q": "The Duviri ParadoxはThe New Warの前と後、どちらで進めるべき?",
+      "a": "参加条件はSaturnのUranus Junctionです。解放後はいつ遊んでもかまいませんが、The Hexの前にクリアする必要があります。IncarnonのCircuit報酬には、クエストのクリアだけでなくSteel Pathが必要です。"
     },
     {
-      "q": "Warframeで最も重要なクエストは何ですか？",
-      "a": "The Second Dreamです。シリーズを代表するどんでん返しであり、focus、Eidolonハント、Kuva Lichシステム、およびエンドゲームの大部分に必要となるOperatorを解放します。The War WithinやThe New Warはこれの上に直接構築されているため、The Second Dreamはストーリー全体が回転する蝶番（要）と言えます。完全なネタバレなしの状態で挑んでください。"
+      "q": "Warframeで最も重要なクエストは?",
+      "a": "The Second Dreamです。シリーズを象徴する大きな展開があり、Operatorが解放されます。OperatorはFocus、Eidolon狩り、Kuva Lichシステム、そしてエンドゲームの多くに必要です。The War WithinとThe New Warはこのクエストの上に直接積み重なっているため、The Second Dreamは物語全体の要となります。一切ネタバレなしで挑んでください。"
     },
     {
-      "q": "Warframeのクエストは必須ですか、それともスキップできますか？",
-      "a": "小さなサイドクエストは任意ですが、メインの基幹クエストは実質的に必須です。これらはOperator、Railjack、Helminth、オープンワールド、およびエンドゲームを制限しており、いくつかは星系マップ（star chart）を進めるためのJunctionで必須条件となっています。自分のペースでプレイできますが、大型クエストをスキップすると、ゲームのほとんどのシステムから締め出されることになります。"
+      "q": "Warframeのクエストは必須?飛ばせる?",
+      "a": "小さなサイドクエストは任意ですが、本筋のクエストは事実上必須です。Operator、Railjack、Helminth、オープンワールド、エンドゲームの解放条件となっており、いくつかは星系マップを進めるためにJunctionで必ず求められます。自分のペースで遊べますが、大型クエストを飛ばすと、ゲームのほとんどのシステムを使えないままになります。"
     },
     {
-      "q": "How do I unlock The Second Dream and The War Within？",
-      "a": "The Second Dreamは、星系マップ（star chart）を後半の惑星まで進め、導入クエストNatahをクリアすると出現します。その後、The War WithinはThe Second Dreamを完了するだけで開始できます。DEがかつてのMastery Rank要件を撤廃したため、現在はMRによる制限はありません。要件はアップデート間で若干変動する可能性があるため、正確な最新条件は[公式wiki](https://wiki.warframe.com/w/Quest)で確認してください。"
+      "q": "The Second DreamとThe War Withinはどうやって解放する?",
+      "a": "The Second Dreamは、星系マップを後半の惑星まで進め、導入クエストのNatahをクリアすると表示されます。The War Withinに必要なのはThe Second Dreamのクリアだけです。DEが以前のMastery Rank条件を撤廃したため、厳格なMR制限はもうありません。条件はアップデートで少し変わることがあるので、正確な最新条件は[公式wiki](https://wiki.warframe.com/w/Quest)で確認してください。"
     },
     {
-      "q": "Warframeのクエストは再プレイできますか？",
-      "a": "はい。Codex → クエストに移動し、クリア済みの任意のクエストを選択して再プレイし、ストーリーを再体験できます。アイテム報酬（Warframeパーツ、weapon）を受け取れるのは初回クリア時のみですが、再プレイによってすでに獲得したものが失われることはないため、安心して再訪できます。"
+      "q": "Warframeのクエストはリプレイできる?",
+      "a": "できます。Codex → Questsでクリア済みのクエストを選ぶと、リプレイしてストーリーを見直せます。アイテム報酬(Warframeのパーツ、武器)は初回クリア時のみですが、リプレイで獲得済みのものが失われることはないので、安心して遊び直せます。"
     },
     {
-      "q": "クエストが表示されないのはなぜですか？",
-      "a": "まだ完了していない要素によって制限されているためです。通常は星系マップ（star chart）の進行状況、Junctionタスク、またはチェーン内の前提クエストが原因です。最寄りのJunctionノードを開いて要件リストを読んでみてください。不足している具体的なクエストやタスクの名前が記載されており、それが次の章を解放するほぼ常に最速の道となります。"
+      "q": "クエストが表示されないのはなぜ?",
+      "a": "まだ満たしていない条件があるためです。たいていは星系マップの進行、Junctionのタスク、または一連の流れの前のクエストです。一番近いJunctionノードを開いて条件一覧を読みましょう。不足しているクエストやタスクが名指しで表示されるので、次の章を解放する最短ルートがわかることがほとんどです。"
+    },
+    {
+      "q": "Tauクエストはどうやって解放する?",
+      "a": "Prologue to Tauの章であるLua、Vessel、Eris Mortemと、Rising Tideをクリアします。RailjackのReliquary Driveを取り付けてから、CodexでTauを開始してください。"
     }
   ],
   "videos": [
@@ -391,6 +440,22 @@
     }
   ],
   "sources": [
+    {
+      "label": "Warframe — Warframe Over the Holidays: Tau requirements (December 24, 2026)",
+      "href": "https://www.warframe.com/en/news/warframe-over-the-holidays"
+    },
+    {
+      "label": "Warframe — Update 45: Tau (December 9, 2026)",
+      "href": "https://www.warframe.com/en/patch-notes/pc/45-0-0"
+    },
+    {
+      "label": "Warframe — Official Quest Guide",
+      "href": "https://www.warframe.com/en/guides/quest-guide"
+    },
+    {
+      "label": "Warframe — The Duviri Paradox",
+      "href": "https://www.warframe.com/en/guides/quest-guide/the-duviri-paradox"
+    },
     {
       "label": "Official Warframe Wiki — Quest (recommended order & prerequisites)",
       "href": "https://wiki.warframe.com/w/Quest",
@@ -419,41 +484,41 @@
   ],
   "related": [
     {
-      "label": "新規プレイヤーガイド",
+      "label": "初心者ガイド",
       "to": "/guides/new-player",
       "icon": "rocket-launch",
-      "note": "完全な初心者ならここからスタート"
+      "note": "完全な初心者はここから"
     },
     {
-      "label": "プログレッションガイド",
+      "label": "進行ガイド",
       "to": "/guides/progression",
       "icon": "sign-direction",
-      "note": "全体像のロードマップ"
+      "note": "全体像がわかるロードマップ"
     },
     {
       "label": "Mastery Rankガイド",
       "to": "/guides/mastery-rank",
       "icon": "chevron-triple-up",
-      "note": "MR制限を素早く突破する"
+      "note": "MR制限を素早く突破"
     },
     {
       "label": "Duviriガイド",
       "to": "/guides/duviri",
       "icon": "sword-cross",
-      "note": "ほぼすべてのプレイヤーが早すぎる段階でプレイしてしまうクエスト"
+      "note": "DuviriのアクティビティとCircuitの進め方"
     },
     {
       "label": "Steel Pathガイド",
       "to": "/guides/steel-path",
       "icon": "skull",
-      "note": "ストーリーの最後に解放される要素"
+      "note": "ストーリーの最後に解放されるもの"
     },
     {
-      "label": "FAQ",
+      "label": "よくある質問",
       "to": "/faq",
       "icon": "help-circle",
-      "note": "よくある質問へのクイック回答"
+      "note": "よくある疑問への簡潔な回答"
     }
   ],
-  "updated": "2026-07-18"
+  "updated": "2026-12-29"
 }

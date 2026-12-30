@@ -27,7 +27,7 @@
       </div>
       <div v-else-if="error" class="wg-state">
         <v-icon color="#e0a3a3" size="34">mdi-alert-circle-outline</v-icon>
-        <p>{{ error }}</p>
+        <p>{{ t('guideDialog.loadError') }}</p>
         <v-btn size="small" variant="outlined" color="#7ff0eb" @click="load">{{ t('guideDialog.retry') }}</v-btn>
       </div>
 
@@ -151,7 +151,7 @@
               <span class="wg-row__name">{{ f.name }}</span>
               <span v-if="f.vaulted" class="wg-badge wg-badge--vaulted">{{ t('guideDialog.badge.vaulted') }}</span>
               <span v-if="f.isPrime" class="wg-badge wg-badge--prime">Prime</span>
-              <span v-if="f.isPrime && setPrice(f)" class="wg-row__price">{{ fmtPlat(setPrice(f)) }}p set</span>
+              <span v-if="f.isPrime && setPrice(f)" class="wg-row__price">{{ t('guideDialog.setPrice', { price: fmtPlat(setPrice(f)) }) }}</span>
               <v-icon size="18" class="wg-row__chev">mdi-chevron-right</v-icon>
             </button>
           </li>

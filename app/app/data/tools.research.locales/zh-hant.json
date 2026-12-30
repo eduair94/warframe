@@ -3614,5 +3614,87 @@
     "dataConfidence": "high",
     "youtube": [],
     "otherReviews": []
+  },
+  "tenno-market": {
+    "slug": "tenno-market",
+    "oneLiner": "免費的 Warframe.market 輔助工具，幫你決定該賣什麼，在同一個瀏覽器分頁中提供即時價格、利潤空間、遺物價值、市場趨勢和 ducat 效益。",
+    "overview": "TennoMarket 是一個單人業餘專案，目的是讓你在決定賣什麼時，不必再反覆切換 Warframe.market 和試算表。它將 Warframe.market 的公開價格與 WFCD 掉落資料及 WarframeStatus 世界狀態資料整合在一起，再轉化為可瀏覽的物品、遺物、市場和 ducat 檢視頁面。其公開頁面表示，市場資料每 15 分鐘自動更新一次，且核心工具不需要帳號。",
+    "keyFeatures": [
+      "Relic Advisor 依據實際掉落機率，以預期 platinum 價值為完整遺物排名",
+      "可交易物品目錄，附即時買價與賣價、利潤空間和價格歷史",
+      "最有價值及交易最熱絡物品的市場總覽",
+      "ducat 效益比較，幫你決定 prime 部件該出售還是分解",
+      "Void Trader、Nightwave、Sortie 和 Steel Path 的即時世界狀態摘要",
+      "免費網頁使用，核心工具不需要帳號",
+      "可選用的關注清單、價格提醒和庫存保管庫",
+      "用於查詢價格、遺物和 Ducat 的 Discord 機器人指令"
+    ],
+    "bestFor": "適合想整理大量積存的可交易物品，並希望在同一處取得 Warframe.market 價格和試算表式出售決策的玩家。",
+    "pros": [
+      "將數種常見的出售前查核整合在一個網頁應用程式中",
+      "使用 Warframe.market、WFCD 和 WarframeStatus 的公開資料",
+      "核心工具免安裝、免帳號",
+      "明確聚焦於實用的決策：出售還是保留、出售還是換成 ducat",
+      "內含 Discord 機器人，方便在網站外快速查詢"
+    ],
+    "cons": [
+      "較新的單人專案，目前來自社群的獨立回饋有限",
+      "市場資料每 15 分鐘更新一次，而非即時反映每一筆訂單",
+      "關注清單、提醒和庫存保管庫需要帳號"
+    ],
+    "sentimentSummary": "TennoMarket 是較新的獨立專案，因此公開的社群回饋還不足以形成明確的共識。本條目是根據實際運作中的網站及製作者本人的公開說明撰寫；其聚焦的工作流程頗具潛力，但交易者在發布訂單前，仍應在 Warframe.market 上確認最終價格。",
+    "safety": {
+      "rating": "safe",
+      "notes": "核心工具在瀏覽器中運作，使用公開的社群資料，不需要登入 Warframe 或 Warframe.market。可選擇註冊 Tenno Market 帳號以解鎖儲存功能。與任何第三方市場輔助工具一樣，完成交易前請在 Warframe.market 上核實即時訂單。"
+    },
+    "tier": "situational",
+    "tierReason": "一款實用且功能聚焦的輔助工具，適合規劃出售和做 ducat 決策。由於它仍然很新，在累積更多來自社群的獨立回饋之前，排名會保持保守。",
+    "dataConfidence": "medium",
+    "reddit": [
+      {
+        "title": "Made a free Warframe.market tool site, would appreciate some eyes on it",
+        "url": "https://www.reddit.com/r/Warframe/comments/1v40y5x/made_a_free_warframemarket_tool_site_would/",
+        "subreddit": "Warframe",
+        "sentiment": "positive"
+      }
+    ],
+    "youtube": [],
+    "trustpilot": null,
+    "otherReviews": []
+  },
+  "tipsycontent-checklist": {
+    "slug": "tipsycontent-checklist",
+    "oneLiner": "一個在瀏覽器中使用的清單，涵蓋 Warframe 的每日、每週和輪替任務，並搭配清楚的 UTC 重置倒數計時器。",
+    "overview": "TipsyContent 的 Warframe Checklist 將週期性的進度例行事項集中在一處。它將每日、每週和其他輪替任務分開列出，顯示每日與每週重置倒數，並涵蓋 Forma 製作、Syndicate 聲望、Nightwave、兩種 Duviri 迴廊、Archon Hunts、Netracells、Baro Ki'Teer 和商人兌換等提醒事項。",
+    "keyFeatures": [
+      "以 UTC 顯示的每日與每週重置倒數",
+      "每日、每週和其他任務分欄顯示",
+      "每項週期性活動都可勾選",
+      "涵蓋 Nightwave、迴廊、Archon Hunts、Netracells、Baro、Syndicates 和製作",
+      "簡短的任務說明，解釋每個提醒的用途"
+    ],
+    "bestFor": "適合想用一個輕巧的提醒看板管理 Warframe 眾多每日與每週週期性活動的玩家。",
+    "pros": [
+      "在瀏覽器中即可使用，無需安裝",
+      "廣泛涵蓋週期性的進度任務",
+      "重置計時器讓週期節奏一目瞭然",
+      "簡單的清單版面，便於快速瀏覽"
+    ],
+    "cons": [
+      "清單需手動勾選完成，不會與遊戲內容核對",
+      "新增或變動的輪替內容，取決於網站是否持續更新任務清單"
+    ],
+    "sentimentSummary": "本條目是根據實際工具本身撰寫；目前尚無足夠的獨立社群回饋可供做出更全面的評價。",
+    "safety": {
+      "rating": "safe",
+      "notes": "這份清單是瀏覽器提醒工具，不需要存取 Warframe 用戶端或 Warframe 帳號。"
+    },
+    "tier": "situational",
+    "tierReason": "對於要兼顧許多週期性活動的玩家來說，是一款實用的便利工具；不過，如果遊戲內提醒已能滿足日常需求，就不一定需要它。",
+    "dataConfidence": "medium",
+    "reddit": [],
+    "youtube": [],
+    "trustpilot": null,
+    "otherReviews": []
   }
 }

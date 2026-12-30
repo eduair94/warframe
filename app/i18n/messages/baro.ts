@@ -254,7 +254,7 @@ export default {
       },
       "first": {
         "title": "Qué comprar primero",
-        "sub": "Los mods que se usan en más builds, en el orden en que los compraríamos. Debajo de los ducados: lo que pide otro jugador."
+        "sub": "Los mods que se usan en más builds, en el orden en que los compraríamos. Debajo de los ducados: el precio de venta de otro jugador."
       },
       "picks": {
         "primed_continuity": "Las habilidades duran más. Sirve para la mayoría de los Warframes, así que empieza por este.",
@@ -264,7 +264,7 @@ export default {
         "primed_target_cracker": "Daño crítico para pistolas.",
         "primed_ravage": "Daño crítico para escopetas.",
         "primed_cryo_rounds": "El mod de frío más fuerte para rifles.",
-        "primed_bane_of_grineer": "Más daño a los Grineer, que se aplica otra vez en cada tic del daño progresivo."
+        "primed_bane_of_grineer": "Más daño a los Grineer, que se aplica otra vez en cada tic del daño con el tiempo."
       },
       "row": {
         "hereNow": "Aquí ahora",
@@ -287,7 +287,7 @@ export default {
         "titleNow": "Qué vende Baro Ki'Teer ahora",
         "titleLast": "Lo que trajo el {date}",
         "subNow": "Los precios entre jugadores son del objeto tal como él lo vende: mods sin rangos.",
-        "subLast": "Trae una selección distinta cada vez, así que esto muestra cuánto valen las cosas, no lo que traerá la próxima. Los precios de los mods son sin rangos."
+        "subLast": "Trae una selección distinta cada vez, así que esto muestra cuánto valen las cosas, no lo que traerá la próxima. Los precios de los mods son de mods sin rango."
       },
       "kind": {
         "all": "Todo",
@@ -391,7 +391,7 @@ export default {
       },
       "source": "Las fechas y el inventario vienen del juego. Los precios vienen de warframe.market. La lista de visitas anteriores se hizo con datos de {wiki} ({license}).",
       "item": {
-        "seoTitle": "{name}: precio con Baro Ki'Teer y última visita",
+        "seoTitle": "{name}: precio con Baro Ki'Teer, última y próxima visita",
         "seoCost": "{name} cuesta {ducats} ducados y {credits} créditos con Baro Ki'Teer.",
         "seoPrice": "Entre jugadores vale unos {price} de platino.",
         "here": "Baro Ki'Teer vende {name} ahora mismo, hasta el {end} UTC.",
@@ -413,7 +413,7 @@ export default {
         "chartSub": "Las líneas punteadas son los días en que Baro lo trajo.",
         "chartSubMod": "A rango máximo. Las líneas punteadas son los días en que Baro lo trajo.",
         "noChart": "No hay precios para graficar: los jugadores no lo comercian en warframe.market.",
-        "effect": "En promedio, lo que él trae cambia {week} después de una semana y {month} después de un mes.",
+        "effect": "En promedio, el precio de lo que él trae cambia {week} después de una semana y {month} después de un mes.",
         "historyTitle": "Todas las visitas con {name}",
         "relatedTitle": "Otros objetos que vende",
         "market": "Ver ofertas",
@@ -674,7 +674,7 @@ export default {
       "stats": {
         "stockNow": "Items im Angebot",
         "stockLast": "Items letztes Mal",
-        "resell": "Lohnt zum Verkauf",
+        "resell": "Lohnt Weiterverkauf",
         "rate": "Dukaten pro Platin",
         "drop": "Preis nach 1 Woche"
       },
@@ -893,7 +893,7 @@ export default {
       },
       "first": {
         "title": "Quoi acheter en premier",
-        "sub": "Les mods présents dans le plus de builds, dans l'ordre où nous les achèterions. Sous les Ducats : le prix demandé par un autre joueur."
+        "sub": "Les mods présents dans le plus de builds, dans l'ordre où nous les achèterions. Sous les Ducats : le prix de vente d'un autre joueur."
       },
       "picks": {
         "primed_continuity": "Les pouvoirs durent plus longtemps. Il va sur la plupart des Warframes, commencez par lui.",
@@ -972,7 +972,7 @@ export default {
       },
       "figure": {
         "players": "{n}p chez les joueurs",
-        "margin": "{n}p après les Ducats"
+        "margin": "{n}p, Ducats déduits"
       },
       "trade": {
         "title": "Quand acheter et vendre",
@@ -1030,7 +1030,7 @@ export default {
       },
       "source": "Les dates et le stock viennent du jeu. Les prix viennent de warframe.market. La liste des visites passées a été établie avec les données du {wiki} ({license}).",
       "item": {
-        "seoTitle": "{name} : prix, dernière visite de Baro Ki'Teer et retour",
+        "seoTitle": "{name} : prix chez Baro Ki'Teer, dernière venue et prochaine visite",
         "seoCost": "{name} coûte {ducats} Ducats et {credits} crédits chez Baro Ki'Teer.",
         "seoPrice": "Entre joueurs, sa valeur est d'environ {price} platinum.",
         "here": "Baro Ki'Teer vend {name} en ce moment, jusqu'au {end} UTC.",
@@ -1185,7 +1185,7 @@ export default {
       },
       "figure": {
         "players": "{n}p у игроков",
-        "margin": "{n}p сверх дукатов"
+        "margin": "{n}p за вычетом дукатов"
       },
       "trade": {
         "title": "Когда покупать и продавать",
@@ -1319,7 +1319,7 @@ export default {
       },
       "first": {
         "title": "먼저 살 것",
-        "sub": "가장 많은 빌드에 들어가는 모드를 추천 구매 순서대로 정리했습니다. 두캇 아래는 다른 유저가 부르는 가격입니다."
+        "sub": "가장 많은 빌드에 들어가는 모드를 추천 구매 순서대로 정리했습니다. 두캇 아래는 다른 유저의 판매가입니다."
       },
       "picks": {
         "primed_continuity": "어빌리티 지속시간이 늘어납니다. 대부분의 Warframe에 맞으니 이것부터 사세요.",
@@ -1358,7 +1358,7 @@ export default {
         "all": "전체",
         "mod": "모드",
         "weapon": "무기",
-        "relic": "유물",
+        "relic": "성유물",
         "cosmetic": "스킨",
         "decoration": "장식",
         "other": "기타"
@@ -1442,12 +1442,12 @@ export default {
         },
         "ducats": {
           "q": "두캇은 어떻게 얻나요?",
-          "a": "보이드 유물을 열고, 필요 없는 Prime 부품을 아무 중계소의 두캇 키오스크에서 교환하세요. 부품 하나당 15~100 두캇을 받습니다.",
+          "a": "보이드 성유물을 열고, 필요 없는 Prime 부품을 아무 중계소의 두캇 키오스크에서 교환하세요. 부품 하나당 15~100 두캇을 받습니다.",
           "rate": "부품을 사서 바꾸면 오늘 기준 1 플래티넘당 약 {rate} 두캇입니다."
         },
         "sell": {
           "q": "Baro에게서 산 것을 팔 수 있나요?",
-          "a": "모드, 유물, 대부분의 무기는 팔 수 있습니다. 단, 무기는 사용하지 않은 상태여야 합니다. 스킨과 장식은 대부분 거래할 수 없습니다."
+          "a": "모드, 성유물, 대부분의 무기는 팔 수 있습니다. 단, 무기는 사용하지 않은 상태여야 합니다. 스킨과 장식은 대부분 거래할 수 없습니다."
         },
         "prices": {
           "q": "이 가격은 어디서 가져오나요?",
@@ -1470,7 +1470,7 @@ export default {
         "visits": "등장 횟수",
         "adviceTitle": "두캇을 쓸 가치가 있을까?",
         "ducatCost": "필요 두캇의 Prime 부품 비용",
-        "ask": "유저 최저 매물가",
+        "ask": "유저 최저 판매가",
         "sales": "최근 거래 {n}건 평균",
         "maxed": "풀랭크",
         "gap": "평균 방문 간격",
@@ -1511,7 +1511,7 @@ export default {
         "yourTime": "現地時間：{time}",
         "countdown": "{d}日 {h}時間 {m}分",
         "countdownShort": "{h}時間 {m}分 {s}秒",
-        "remindGoogle": "Google Calendar",
+        "remindGoogle": "Google カレンダー",
         "remindFile": "カレンダーファイル",
         "eventTitle": "Baro Ki'Teerが{relay}に来訪中",
         "eventDetails": "Voidトレーダーの滞在は2日間です。持ってきた品とその価値はこちら："
@@ -1532,7 +1532,7 @@ export default {
       },
       "first": {
         "title": "優先して買うべきもの",
-        "sub": "多くのビルドで使うMODを、おすすめの購入順に並べています。デュカットの下は他のプレイヤーの出品価格です。"
+        "sub": "多くのビルドで使うMODを、おすすめの購入順に並べています。デュカットの下は他のプレイヤーの売値です。"
       },
       "picks": {
         "primed_continuity": "アビリティの効果時間が延びます。ほとんどのWarframeに合うので、まずはこれから。",
@@ -1716,7 +1716,7 @@ export default {
       "ducats": "{n} 杜卡德金币",
       "showAll": "显示全部 {n} 件",
       "visit": {
-        "hereLabel": "Baro 已到达，距离开还有",
+        "hereLabel": "Baro 已到达，距他离开还有",
         "nextLabel": "距 Baro 到达还有",
         "unknown": "日期尚未公布",
         "place": "{relay}（{planet}）",
@@ -1724,7 +1724,7 @@ export default {
         "yourTime": "你的当地时间：{time}",
         "countdown": "{d}天 {h}时 {m}分",
         "countdownShort": "{h}时 {m}分 {s}秒",
-        "remindGoogle": "Google Calendar",
+        "remindGoogle": "Google 日历",
         "remindFile": "日历文件",
         "eventTitle": "Baro Ki'Teer 已到达 {relay}",
         "eventDetails": "虚空商人停留两天。他带来的商品及其价值："
@@ -1745,7 +1745,7 @@ export default {
       },
       "first": {
         "title": "先买什么",
-        "sub": "配装中最常用的 MOD，按我们建议的购买顺序排列。杜卡德价格下方是其他玩家的要价。"
+        "sub": "配装中最常用的 MOD，按我们建议的购买顺序排列。杜卡德价格下方是其他玩家的卖价。"
       },
       "picks": {
         "primed_continuity": "延长技能持续时间。适用于大多数 Warframe，建议先买。",
@@ -1958,7 +1958,7 @@ export default {
       },
       "first": {
         "title": "該先買什麼",
-        "sub": "最多配置會用到的 MOD，依我們建議的購買順序排列。杜卡德下方是其他玩家的開價。"
+        "sub": "最多配置會用到的 MOD，依我們建議的購買順序排列。杜卡德下方是其他玩家的賣價。"
       },
       "picks": {
         "primed_continuity": "技能持續更久。大多數 Warframe 都適用，先買這張。",
@@ -1991,7 +1991,7 @@ export default {
         "titleNow": "Baro Ki'Teer 目前販售的物品",
         "titleLast": "他在 {date} 帶來的物品",
         "subNow": "玩家交易價以他販售時的狀態為準：MOD 為未升級。",
-        "subLast": "他每次帶來的商品都不同，所以這裡是讓你參考行情，並非下次的清單。MOD 價格為未升級。"
+        "subLast": "他每次帶來的商品都不同，所以這裡是讓你參考行情，並非下次的清單。MOD 價格以未升級計。"
       },
       "kind": {
         "all": "全部",
@@ -2033,7 +2033,7 @@ export default {
         "even": "價值和成本差不多。買來自己用，不適合轉賣。",
         "market": "其他玩家的售價低於杜卡德成本，直接向玩家買。",
         "unpriced": "可以交易，但近期沒有成交紀錄，無法得知價格。",
-        "collect": "warframe.market 上無法交易。只有 Baro 販售，喜歡就買。"
+        "collect": "warframe.market 上沒有人交易。只有 Baro 販售，喜歡就買。"
       },
       "figure": {
         "players": "玩家價 {n}p",
@@ -2109,14 +2109,14 @@ export default {
         "visits": "出現次數",
         "adviceTitle": "值得花杜卡德嗎？",
         "ducatCost": "所需杜卡德的 Prime 部件成本",
-        "ask": "玩家最低開價",
+        "ask": "玩家最低賣價",
         "sales": "最近 {n} 筆成交均價",
         "maxed": "滿級價格",
         "gap": "平均來訪間隔",
         "chartTitle": "玩家交易價",
         "chartSub": "虛線是 Baro 帶來此物品的日子。",
         "chartSubMod": "滿級價格。虛線是 Baro 帶來此物品的日子。",
-        "noChart": "沒有價格可繪圖：玩家無法在 warframe.market 上交易此物品。",
+        "noChart": "沒有價格可繪圖：玩家不在 warframe.market 上交易此物品。",
         "effect": "平均而言，他帶來的物品價格在一週後變動 {week}，一個月後變動 {month}。",
         "historyTitle": "{name} 的歷次販售紀錄",
         "relatedTitle": "他販售的其他物品",
@@ -2171,7 +2171,7 @@ export default {
       },
       "first": {
         "title": "Co kupić najpierw",
-        "sub": "Mody używane w największej liczbie buildów, w kolejności, w jakiej my byśmy je kupowali. Pod dukatami: cena u innego gracza."
+        "sub": "Mody używane w największej liczbie buildów, w kolejności, w jakiej my byśmy je kupowali. Pod dukatami: cena sprzedaży u innego gracza."
       },
       "picks": {
         "primed_continuity": "Umiejętności działają dłużej. Pasuje do większości Warframe'ów, więc zacznij od niego.",
@@ -2308,7 +2308,7 @@ export default {
       },
       "source": "Daty i asortyment pochodzą z gry. Ceny pochodzą z warframe.market. Listę dawnych wizyt przygotowano na podstawie danych z {wiki} ({license}).",
       "item": {
-        "seoTitle": "{name}: cena u Baro Ki'Teera i następna wizyta",
+        "seoTitle": "{name}: cena u Baro Ki'Teera, ostatnia i następna wizyta",
         "seoCost": "{name} u Baro Ki'Teera – cena w dukatach: {ducats}, w kredytach: {credits}.",
         "seoPrice": "U graczy jest wart około {price} platyny.",
         "here": "Baro Ki'Teer sprzedaje teraz {name}. Koniec wizyty: {end} UTC.",
@@ -2393,7 +2393,7 @@ export default {
         "primed_reach": "Gli attacchi corpo a corpo colpiscono da più lontano e prendono più nemici.",
         "primed_target_cracker": "Danno critico per le pistole.",
         "primed_ravage": "Danno critico per i fucili a pompa.",
-        "primed_cryo_rounds": "La mod freddo più forte per i fucili.",
+        "primed_cryo_rounds": "La mod da gelo più forte per i fucili.",
         "primed_bane_of_grineer": "Più danni ai Grineer, applicati di nuovo a ogni tick dei danni nel tempo."
       },
       "row": {
@@ -2447,7 +2447,7 @@ export default {
       },
       "verdict": {
         "profit": "Da rivendere",
-        "slow": "Si vende piano",
+        "slow": "Si rivende lentamente",
         "even": "Solo per usarlo",
         "market": "Da un giocatore",
         "unpriced": "Senza prezzo",
@@ -2521,7 +2521,7 @@ export default {
       },
       "source": "Date e merce vengono dal gioco. I prezzi vengono da warframe.market. L'elenco delle visite passate è stato creato con i dati di {wiki} ({license}).",
       "item": {
-        "seoTitle": "{name}: prezzo, ultima visita di Baro Ki'Teer e prossima",
+        "seoTitle": "{name}: prezzo, ultima e prossima visita di Baro Ki'Teer",
         "seoCost": "{name} costa {ducats} ducati e {credits} crediti da Baro Ki'Teer.",
         "seoPrice": "Tra giocatori vale circa {price} platinum.",
         "here": "Baro Ki'Teer vende {name} proprio ora, fino a: {end} UTC.",
@@ -2535,7 +2535,7 @@ export default {
         "visits": "Visite con l'oggetto",
         "adviceTitle": "Vale i ducati?",
         "ducatCost": "Costo dei ducati in parti Prime",
-        "ask": "Offerta più bassa di un giocatore",
+        "ask": "Prezzo di vendita minimo di un giocatore",
         "sales": "Media delle ultime {n} vendite",
         "maxed": "Al grado max",
         "gap": "Tempo tipico tra le visite",
@@ -2574,8 +2574,8 @@ export default {
         "place": "{relay} ({planet})",
         "utc": "{time} UTC",
         "yourTime": "Ваш час: {time}",
-        "countdown": "{d}д {h}г {m}хв",
-        "countdownShort": "{h}г {m}хв {s}с",
+        "countdown": "{d}д {h}год {m}хв",
+        "countdownShort": "{h}год {m}хв {s}с",
         "remindGoogle": "Google Calendar",
         "remindFile": "Файл календаря",
         "eventTitle": "Baro Ki'Teer на реле {relay}",
@@ -2622,7 +2622,7 @@ export default {
         "empty": "Нічого з привезеного не продається помітно дорожче, ніж коштує."
       },
       "overdue": {
-        "title": "Найімовірніше наступними",
+        "title": "Найімовірніше наступного разу",
         "sub": "Предмети, яких не було найдовше з огляду на те, як часто він їх привозить. Це оцінка: за останні 18 місяців 1 з 4 таких з'явився на наступному візиті, а з решти — 1 з 10.",
         "note": "Зазвичай кожні {gap}, востаннє {ago}"
       },
@@ -2645,7 +2645,7 @@ export default {
         "label": "Сортування",
         "advice": "Для перепродажу",
         "price": "Найдорожчі",
-        "ducats": "Менше дукатів",
+        "ducats": "Найменше дукатів",
         "name": "Назва"
       },
       "col": {
@@ -2676,7 +2676,7 @@ export default {
       },
       "figure": {
         "players": "{n}p у гравців",
-        "margin": "{n}p понад дукати"
+        "margin": "{n}p понад ціну дукатів"
       },
       "trade": {
         "title": "Коли купувати й продавати",
@@ -2700,7 +2700,7 @@ export default {
         "sub": "Огляди його останнього візиту з'являються тут, щойно канали їх публікують, поряд із гайдами про дукати та Primed-моди."
       },
       "all": {
-        "title": "Коли кожен предмет був востаннє?",
+        "title": "Коли кожен предмет привозили востаннє?",
         "sub": "Усі його предмети, якими торгують гравці, з датою останнього візиту. Відкрийте будь-який, щоб побачити всі візити та ціну.",
         "search": "Пошук предмета, також скінів і декорацій",
         "empty": "Baro не продавав нічого з такою назвою."

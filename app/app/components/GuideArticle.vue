@@ -66,13 +66,13 @@
           </ol>
 
           <div v-else-if="b.type === 'tip'" class="ga-call ga-call--tip">
-            <span class="ga-call__tag">TIP</span><span><strong v-if="b.title">{{ b.title }} — </strong><span v-html="rich(b.text)" /></span>
+            <span class="ga-call__tag">{{ t('guidesChrome.call.tip') }}</span><span><strong v-if="b.title">{{ b.title }} — </strong><span v-html="rich(b.text)" /></span>
           </div>
           <div v-else-if="b.type === 'warn'" class="ga-call ga-call--warn">
-            <span class="ga-call__tag">⚠ HEADS UP</span><span><strong v-if="b.title">{{ b.title }} — </strong><span v-html="rich(b.text)" /></span>
+            <span class="ga-call__tag">⚠ {{ t('guidesChrome.call.warn') }}</span><span><strong v-if="b.title">{{ b.title }} — </strong><span v-html="rich(b.text)" /></span>
           </div>
           <div v-else-if="b.type === 'info'" class="ga-call ga-call--info">
-            <span class="ga-call__tag">NOTE</span><span><strong v-if="b.title">{{ b.title }} — </strong><span v-html="rich(b.text)" /></span>
+            <span class="ga-call__tag">{{ t('guidesChrome.call.note') }}</span><span><strong v-if="b.title">{{ b.title }} — </strong><span v-html="rich(b.text)" /></span>
           </div>
 
           <blockquote v-else-if="b.type === 'quote'" class="ga-quote">

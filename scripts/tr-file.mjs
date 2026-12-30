@@ -15,11 +15,15 @@
 // build — a literal `@` (vue-i18n's linked-message marker) and a placeholder
 // that does not survive translation.
 //
+//   node scripts/tr-file.mjs <file> --engine claude   # Claude CLI on the plan login, no API key
+//
 // Env: GEMINI_API_KEY (see .env), GEMINI_MODEL (default gemini-flash-latest).
 
 import { readFileSync, writeFileSync, existsSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { dirname, resolve } from 'node:path'
+import { translateNumbered } from './lib/claude-engine.mjs'
+import { glossaryRules } from './lib/game-glossary.mjs'
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 
@@ -59,8 +63,9 @@ const DRY = argv.includes('--dry')
 const ONLY = (arg('--locales') || '').split(',').map((s) => s.trim()).filter(Boolean)
 const LOCALES = ONLY.length ? ONLY : Object.keys(LANGS)
 const MODEL = process.env.GEMINI_MODEL || 'gemini-flash-latest'
-// Translation backend: 'gemini' (default, best copy) or 'free' (free-translate,
-// Google-backed, no API key — faster/cheaper for bulk fills, plainer wording).
+// Translation backend: 'gemini' (default), 'claude' (the CLI on the plan login, no API key, good copy) or
+// 'free' (Google, no API key). 'free' does not know the trading words: it once wrote "low demand" under a
+// price for "low ask". Do not use it for labels.
 const ENGINE = (arg('--engine') || 'gemini').toLowerCase()
 
 // Our locale codes -> the codes free-translate/Google expect. Most match; only
@@ -163,22 +168,27 @@ async function withRetry(fn, label, attempts = 5) {
   }
 }
 
-async function askGemini(ai, strings, langName) {
-  const prompt = [
-    `Translate each string in this JSON array from English to ${langName}.`,
+const rulesFor = (loc) => [
+    `Translate each text from English to ${LANGS[loc]}.`,
     `Context: UI strings for a Warframe (video game) market-analysis web app. Terse, confident product copy.`,
     ``,
     `HARD RULES — a violation breaks the production build:`,
-    `- Return ONLY a JSON array of the SAME length and SAME order. No commentary, no markdown fence.`,
     `- Placeholders look like {name} {pct} {basis} {time} {days} {total}. Copy them EXACTLY: same spelling, same single braces, no spaces inside. Never translate a placeholder name.`,
     `- NEVER output a literal @ character, and never output { or } except as part of a placeholder. vue-i18n treats @ as a linked-message marker and the build gate rejects it.`,
+    `- A text with " | " holds plural forms, "one | many". Russian, Ukrainian and Polish take three forms: "one | few | many" (1 | 2 | 5). Every other language keeps exactly two; write the same text twice when it has no plural. Every form keeps the placeholders.`,
     ``,
-    `GLOSSARY: "set" = an assembled multi-part item; "parts" = its components; "platinum" = the premium currency;`,
-    `"Ducats" = Baro Ki Teer currency; "Vaulted" = removed from the drop tables; "Relic" and "Prime" stay in English.`,
+    ...glossaryRules(loc),
+    `"set" = an assembled multi-part item; "parts" = its components; "platinum" = the premium currency; "Ducats" = Baro Ki'Teer currency; "flip" = buy low and sell high.`,
     `"order book", "sell orders", "buy orders", "spread", "median", "volume" are standard trading terms.`,
     ``,
     `STYLE: strings that look like column headers or buttons must stay SHORT — they sit in a dense table and a long label breaks the layout.`,
     ``,
+]
+
+async function askGemini(ai, strings, loc) {
+  const prompt = [
+    ...rulesFor(loc),
+    `Return ONLY a JSON array of the SAME length and SAME order. No commentary, no markdown fence.`,
     `Input:`,
     JSON.stringify(strings),
   ].join('\n')
@@ -186,15 +196,15 @@ async function askGemini(ai, strings, langName) {
   return parseArray(res.text)
 }
 
-async function translate(ai, strings, langName, label) {
-  let out = await withRetry(() => askGemini(ai, strings, langName), label)
+async function translate(ai, strings, loc) {
+  let out = await withRetry(() => askGemini(ai, strings, loc), loc)
   const bad = () =>
     !Array.isArray(out) ||
     out.length !== strings.length ||
     out.some((s, i) => typeof s !== 'string' || phOf(s) !== phOf(strings[i]) || s.includes('@'))
   // One retry: a placeholder or an @ slipping through is a build-breaker, so it
   // is worth a second call before falling back to English.
-  if (bad()) out = await withRetry(() => askGemini(ai, strings, langName), label)
+  if (bad()) out = await withRetry(() => askGemini(ai, strings, loc), loc)
   if (!Array.isArray(out)) return null
   return out
 }
@@ -310,6 +320,30 @@ async function runFree(work) {
   return { ok, fail }
 }
 
+const usableCopy = (source, text) => {
+  const names = (form) => [...new Set(phOf(form).split(','))].join(',')
+  const forms = text.split(' | ')
+  return !text.includes('@') && source.includes(' | ') === forms.length > 1 && forms.every((form) => names(form) === names(source))
+}
+
+async function runClaude(work) {
+  const results = await Promise.all(work.map(async ({ loc, missing }) => {
+    const strings = missing.map((p) => get(tree.en, p))
+    try {
+      const out = await translateNumbered(rulesFor(loc), strings, { accept: usableCopy })
+      tree[loc] ||= {}
+      missing.forEach((p, i) => set(tree[loc], p, out[i]))
+      console.log(`  ✓ ${loc}: ${missing.length} translated`)
+      return true
+    } catch (e) {
+      console.error(`  ✗ ${loc}: ${e?.message || e}`)
+      return false
+    }
+  }))
+  const ok = results.filter(Boolean).length
+  return { ok, fail: results.length - ok }
+}
+
 async function runGemini(work) {
   if (!process.env.GEMINI_API_KEY) {
     console.error('FATAL: GEMINI_API_KEY not set')
@@ -329,7 +363,7 @@ async function runGemini(work) {
       const { loc, missing } = work[idx++]
       const strings = missing.map((p) => get(tree.en, p))
       try {
-        const out = await translate(ai, strings, LANGS[loc], loc)
+        const out = await translate(ai, strings, loc)
         if (!out) throw new Error('no usable response')
         let kept = 0
         missing.forEach((p, i) => {
@@ -374,6 +408,8 @@ async function main() {
   let fail = 0
   if (ENGINE === 'free') {
     ;({ ok, fail } = await runFree(work))
+  } else if (ENGINE === 'claude') {
+    ;({ ok, fail } = await runClaude(work))
   } else {
     ;({ ok, fail } = await runGemini(work))
   }

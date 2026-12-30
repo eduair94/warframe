@@ -221,11 +221,11 @@
                     <NuxtLink
                       :to="localePath('/mission/' + missionSlug(selectedData.planet, node.location))"
                       class="sc3-node__details"
-                    >details →</NuxtLink>
+                    >{{ t('starChart.missionDetails') }} →</NuxtLink>
                     <div v-for="rot in node.rotations" :key="rot.rotation || 'flat'" class="sc3-rot">
                       <div v-if="rot.rotation" class="sc3-rot__head">
                         <span class="sc3-rot__badge" :data-rot="rot.rotation">{{ rot.rotation }}</span>
-                        <span class="sc3-rot__val">{{ fmtPlat(rot.value) }} p/drop</span>
+                        <span class="sc3-rot__val">{{ fmtPlat(rot.value) }} {{ t('starChart.units.perDrop') }}</span>
                       </div>
                       <div
                         v-for="(rw, i) in sortedRewards(rot.rewards)"
@@ -304,7 +304,7 @@
         <NuxtLink :to="localePath('/star-chart')" class="sc3-fallback__link">{{ t('starChart3d.fallback.link') }}</NuxtLink>
         <ul v-if="planets.length" class="sc3-fallback__list">
           <li v-for="p in rankedPlanets" :key="p.planet">
-            <strong>{{ p.planet }}</strong> — {{ fmtPlat(p.value) }}p/drop
+            <strong>{{ p.planet }}</strong> — {{ fmtPlat(p.value) }}{{ t('starChart.units.perDrop') }}
             <template v-if="p.bestNode"> · {{ p.bestNode.location }} ({{ p.bestNode.gameMode }})</template>
           </li>
         </ul>

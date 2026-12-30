@@ -1,54 +1,54 @@
 {
   "slug": "quests",
-  "eyebrow": "知識中心 · 系列任務與故事",
-  "title": "系列任務與故事順序",
-  "lede": "Warframe 的系列任務並非旁支內容 — 它們是遊戲向你引進 Operator、Helminth、Railjack 以及遊戲界中一些最精彩劇情轉折的方式。以下是遊玩它們的順序、各個任務解鎖的內容，以及幾乎所有人都在過早階段遊玩的單個系列任務。",
+  "eyebrow": "知識中心 · 任務與劇情",
+  "title": "任務與劇情順序",
+  "lede": "從初期任務一路追隨 Warframe 的劇情直到 Tau。在開始新任務前，先確認目前進入 Duviri 的條件、Prologue to Tau 各章節以及需要做的準備，全程不劇透劇情。",
   "category": "start",
   "readMins": 10,
   "stats": [
     {
       "num": "40+",
-      "label": "遊戲中的系列任務",
+      "label": "遊戲中的任務",
       "tone": "good"
     },
     {
-      "num": "None",
-      "label": "主線系列任務的 Mastery Rank 限制",
+      "num": "Codex",
+      "label": "查看你下一個任務的條件",
       "tone": "gold"
     },
     {
-      "num": "Day 1",
-      "label": "幾乎可以立即遊玩 Duviri",
+      "num": "Uranus",
+      "label": "進入 Duviri 所需的 Junction",
       "tone": "alt"
     },
     {
       "num": "Free",
-      "label": "每個系列任務 — 完全不需要 platinum",
+      "label": "所有任務——完全不需要 Platinum",
       "tone": "good"
     }
   ],
   "sections": [
     {
       "id": "why-quests",
-      "title": "為什麼系列任務比其他任何事情都重要",
+      "title": "為什麼任務比其他一切都重要",
       "blocks": [
         {
           "type": "p",
-          "text": "在大多數掠奪射擊遊戲中，戰役只是讓你快速帶過的熱身。但在 Warframe 中恰恰相反：**系列任務是遊戲核心機制的傳遞系統。** Operator、Helminth、Railjack、Necramechs、開放世界、focus 以及整個終局玩法全都鎖在故事系列任務後面。跳過它們，你玩的就只是這款遊戲的冰山一角。"
+          "text": "在多數刷寶射擊遊戲中，主線戰役只是讓你匆匆帶過的暖身。Warframe 則恰恰相反：**任務正是遊戲核心機制的傳遞系統。** Operator、Helminth、Railjack、Necramech、開放世界、Focus，以及整個終局內容，全都鎖在劇情任務之後。跳過它們，你玩到的就只是這款遊戲的一小部分。"
         },
         {
           "type": "p",
-          "text": "它們也是免費的。你永遠不需要為系列任務支付 platinum，而且完成一個任務通常除了能解鎖系統外，還會獎勵一整套 Warframe 或 weapon。如果你身為新玩家正疑惑接下來該做什麼，最誠實的答案幾乎總是：**去做下一個系列任務。** 若想了解更全面的規劃，請將此頁面與 [Progression 指南](/guides/progression) 和 [New Player 指南](/guides/new-player) 搭配閱讀。"
+          "text": "而且任務是免費的。你永遠不需要為任務花 Platinum，完成任務除了解鎖內容外，通常還會獎勵一整套 Warframe 或一把武器。如果你是新手，不知道接下來該做什麼，老實說答案幾乎永遠是：**做下一個任務。** 想了解整體脈絡，可以將本頁搭配[進度指南](/guides/progression)和[新手指南](/guides/new-player)一起閱讀。"
         },
         {
           "type": "kv",
           "kv": [
             {
-              "k": "第一個系列任務",
-              "v": "Vor's Prize (Earth)"
+              "k": "第一個任務",
+              "v": "Vor's Prize（Earth）"
             },
             {
-              "k": "關鍵的揭示",
+              "k": "關鍵性的真相揭露",
               "v": "The Second Dream"
             },
             {
@@ -56,12 +56,12 @@
               "v": "The New War"
             },
             {
-              "k": "在哪裡可以找到它們",
+              "k": "在哪裡找到任務",
               "v": "Codex → Quests 分頁"
             },
             {
-              "k": "花費",
-              "v": "免費 — 完全不需要 platinum"
+              "k": "費用",
+              "v": "免費——完全不需要 Platinum"
             }
           ]
         }
@@ -69,176 +69,221 @@
     },
     {
       "id": "order-rule",
-      "title": "唯一規則：跟隨箭頭（只有一個例外）",
+      "title": "依循任務路線並確認解鎖條件",
       "blocks": [
         {
           "type": "p",
-          "text": "現代的 Warframe 會在你的 Navigation 上標記出**推薦的系列任務**，並在你清理星圖時指引你前往。對於 95% 的劇情，只需跟隨該箭頭即可 — 設計的順序也是正確的防劇透順序，因為每個大型系列任務都是為了承接前作而設計的。"
+          "text": "現在的 Warframe 會在你的 Navigation 上標示**推薦任務**，並隨著你清完星圖逐步引導你前往。95% 的劇情只要跟著那個箭頭走就好——官方預設的順序同時也是避免劇透的正確順序，因為每個大型任務的設計都是要在前面的任務之後體驗。"
         },
         {
           "type": "p",
-          "text": "唯一一個在遊玩時機上存在真正爭議的系列任務是 **The Duviri Paradox**。它幾乎沒有任何前置要求 — 你可以在開始遊玩的前幾個小時內接觸到它（新帳號甚至可以在 Duviri 開始他們的旅程），而且 DE 現在將其列在推薦順序的*早期* — 然而它的故事卻依賴於很久以後才揭示的劇情。這種不匹配是 r/Warframe 上最常見的系列任務順序爭議（「為什麼這甚至是一個選項，笑死」）。"
+          "text": "**The Duviri Paradox 需要先解鎖位於 Saturn 的 Uranus Junction。** 全新帳號一開始並不能選擇它。[官方 Duviri 指南](https://www.warframe.com/en/guides/quest-guide/the-duviri-paradox)指出，到了 **The Hex** 時，它會成為主線劇情的前置任務。"
         },
         {
           "type": "warn",
-          "text": "Duviri 是一個極佳的 farming 點，你可以在非常早期就加入，以獲取 Incarnon Genesis 適配器和資源。但 Duviri 的*故事*在你看過重大揭示後體驗最為完美 — 因此許多玩家會先進行遊戲玩法，而將劇情保留在 **The Second Dream**、**The War Within** 和 **The New War** 之後。請注意，Duviri 現在已是完整的主線系列任務，也是最新 1999 故事線的前置要求，因此無論如何你最終都會完成它。"
+          "text": "解鎖 Duviri 任務與解鎖 Steel Path Circuit 獎勵是兩回事。Incarnon 獎勵需要 Steel Path 難度；開始 Duviri 並不會立即解鎖該項 farm。請參閱 [Duviri 指南](/guides/duviri)，並在你的 Navigation 中確認可選的難度。"
         }
       ]
     },
     {
       "id": "story-spine",
-      "title": "主線故事核心順序",
+      "title": "主線劇情骨幹（依順序）",
       "blocks": [
         {
           "type": "p",
-          "text": "這是電影般的骨幹 — 串聯起從你甦醒到今日劇情的「正史」系列任務鏈。每個版本的限制要求可能會有些許變動，因此請將限制條件欄位視為要求的*大致輪廓*，並在 [官方 wiki](https://wiki.warframe.com/w/Quest) 上確認當前的確切條件。描述刻意保持低劇透。"
+          "text": "這是整個故事的電影級主幹——一連串「正史」任務，將劇情從你甦醒一路推進到現在。條件會隨版本更新略有變動，因此請將門檻欄位視為條件的*大致樣貌*，確切的現行條件請到[官方 wiki](https://wiki.warframe.com/w/Quest) 確認。說明內容刻意盡量避免劇透。"
         },
         {
           "type": "table",
           "table": {
             "columns": [
-              "系列任務",
-              "限制 / 前置要求",
-              "為什麼它很重要（輕微劇透）"
+              "任務",
+              "門檻／前置條件",
+              "重要性（少量劇透）"
             ],
             "rows": [
               [
                 "Vor's Prize",
-                "在序幕結束後於 Earth 開始",
-                "真正的教學 — 你的第一套 Warframe、Foundry 和星圖"
+                "開場之後於 Earth 開始",
+                "真正的新手教學——你的第一個 Warframe、Foundry 和星圖"
               ],
               [
-                "早期引導系列任務",
-                "星圖 + Junction 任務 (The Archwing, Stolen Dreams, The New Strange, Natah…)",
-                "解鎖 Archwing 和同伴，並悄悄為重大揭示鋪路"
+                "初期鋪陳任務",
+                "星圖 + Junction 目標（The Archwing、Stolen Dreams、The New Strange、Natah……）",
+                "解鎖 Archwing 和同伴，並悄悄為重大真相埋下伏筆"
               ],
               [
                 "The Second Dream",
-                "抵達外行星並完成 Natah",
-                "關鍵的轉折 — 解鎖你的 Operator。請在完全不看劇透的情況下進行"
+                "抵達外圍行星並完成 Natah",
+                "關鍵轉折——解鎖你的 Operator。請在完全不知情的狀態下遊玩"
               ],
               [
                 "The War Within",
-                "The Second Dream (舊有的 MR 5 限制已被移除)",
-                "Operator 在戰鬥中的能力，以及進入更深層 Void 內容的權限"
+                "The Second Dream（舊有的 MR 5 門檻已移除）",
+                "戰鬥中的 Operator 能力，以及更深層 Void 內容的進入權限"
               ],
               [
                 "Chains of Harrow",
                 "The War Within",
-                "帶有恐怖色彩的章節；解鎖 Harrow warframe"
+                "帶有恐怖色彩的章節；解鎖 Harrow Warframe"
               ],
               [
                 "The Sacrifice",
                 "The War Within + Chains of Harrow",
-                "解鎖 Excalibur Umbra 和強大的 Umbral mods"
+                "解鎖 Excalibur Umbra 和強力的 Umbral mod"
               ],
               [
                 "The New War",
-                "The Sacrifice + 開放世界與序幕系列任務",
-                "故事的高潮與節奏的狂野轉變"
+                "The Sacrifice + 開放世界任務與序章任務",
+                "劇情的高潮，節奏也為之大變"
               ],
               [
                 "Whispers in the Walls",
                 "The New War",
-                "開啟 Sanctum Anatomica、Netracells 和 arcane farming"
+                "開啟 Sanctum Anatomica、Netracells 和 Arcanes farming"
               ],
               [
-                "最新章節",
-                "前置故事已完成",
-                "The Lotus Eaters、The Hex (Warframe: 1999 / Höllvania)、The Old Peace 和 Jade Shadows — 新章節經常推出，因此請查看 wiki 以獲取當前順序"
+                "Void War 章節",
+                "依照 Codex 中每個任務的條件進行",
+                "The Lotus Eaters → The Hex → The Old Peace → Prologue to Tau；需在 The Hex 之前完成 Duviri"
+              ],
+              [
+                "Tau",
+                "完成 Prologue to Tau 和 Rising Tide；安裝 Railjack 的 Reliquary Drive",
+                "開啟 Tau 星系中的 Fornax 和 Perita"
               ]
             ],
-            "note": "簡短的「序幕」系列任務 (Apostasy Prologue, Chimera Prologue) 連接了各個大型任務，並在您滿足條件時自動觸發。"
+            "note": "簡短的「序章」任務（Apostasy Prologue、Chimera Prologue）銜接各個大型任務，只要符合條件就會自動觸發。"
           }
         },
         {
           "type": "info",
-          "text": "你絕對無法在第一天就衝完所有這些任務 — 限制條件會迫使你成長。星圖進度與系列任務前置要求意味著故事會在數十個小時的遊玩過程中自然展開。"
+          "text": "你真的無法在第一天就趕完全部任務——各種門檻會迫使你成長。星圖進度和任務前置條件讓劇情自然地分散在數十小時的遊玩過程中。"
+        }
+      ]
+    },
+    {
+      "id": "tau",
+      "title": "如何開始 Tau：前置條件與準備",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "**Tau 隨 Update 45 於 2026 年 12 月 9 日推出。** 請完成所有主線任務，直到 Prologue to Tau 的三個章節：**Lua、Vessel 和 Eris Mortem**。接著從 Codex 開始 Tau。發布時的條件請參閱[官方 Update 45 更新說明](https://www.warframe.com/en/patch-notes/pc/45-0-0)。"
+        },
+        {
+          "type": "p",
+          "text": "**也要檢查你的 Railjack。** Digital Extremes 在其 [12 月 24 日的公告](https://www.warframe.com/en/news/warframe-over-the-holidays)中確認，Tau 還需要 **Rising Tide** 以及已安裝的 **Reliquary Drive**。請在查看 Codex 條件的同時參考 [Railjack 指南](/guides/railjack)。"
+        },
+        {
+          "type": "steps",
+          "ordered": true,
+          "steps": [
+            {
+              "h": "檢查缺少的前置條件",
+              "p": "完成必要的 Prologue 章節和 Rising Tide，接著確認 Reliquary Drive 已安裝在你的 Railjack 上，再重新嘗試 Tau。"
+            },
+            {
+              "h": "準備你的配裝",
+              "p": "開始前，先選好你的 Warframe、Operator 和 Drifter 的裝備與外觀。"
+            },
+            {
+              "h": "預留時間",
+              "p": "Digital Extremes 估計約需兩小時。此任務進行中時，仍可遊玩其他遊戲內容。"
+            },
+            {
+              "h": "找到新星系",
+              "p": "完成 Tau 後，使用 Navigation 主控台上的 Tau 選項即可前往 Fornax 和 Perita。"
+            }
+          ]
+        },
+        {
+          "type": "tip",
+          "text": "久違回歸嗎？先用[進度指南](/guides/progression)釐清你先前已解鎖的內容，再依照 Codex 顯示的條件進行，不要直接跳去新的 farm。"
         }
       ]
     },
     {
       "id": "system-quests",
-      "title": "不容錯過的系統解鎖系列任務",
+      "title": "不該跳過的系統解鎖任務",
       "blocks": [
         {
           "type": "p",
-          "text": "這些任務中的每一個都會為你的帳號實裝一個完整的系統。大多數玩家會在遊戲中期、解鎖相關行星時完成它們。如果你的遊戲中似乎「缺少」某個重大功能，它幾乎總是被鎖在這些任務之一的後面。"
+          "text": "這些任務每一個都會為你的帳號加入一整套系統。多數玩家會在遊戲中期前後、陸續開啟相關行星時完成它們。如果你的遊戲裡似乎「缺少」某個重大功能，幾乎都是鎖在這些任務之一的後面。"
         },
         {
           "type": "table",
           "table": {
             "columns": [
-              "系列任務",
+              "任務",
               "解鎖內容",
-              "為什麼要做"
+              "為什麼值得做"
             ],
             "rows": [
               [
                 "Howl of the Kubrow",
                 "Kubrow 同伴",
-                "你的第一隻寵物，以及早期體驗開放式 farming 的滋味"
+                "你的第一隻寵物，以及對開放式 farming 的初步體驗"
               ],
               [
                 "Saya's Vigil",
-                "Cetus & Plains of Eidolon",
-                "釣魚、採礦、Eidolon 獵捕和 focus farming"
+                "Cetus 與 Plains of Eidolon",
+                "釣魚、採礦、Eidolon 狩獵和 Focus farming"
               ],
               [
                 "Vox Solaris",
-                "Fortuna & Orb Vallis",
-                "第二個開放世界、K-Drives、Profit-Taker、更多聲望"
+                "Fortuna 與 Orb Vallis",
+                "第二個開放世界、K-Drive、Profit-Taker，以及更多 Standing"
               ],
               [
                 "Heart of Deimos",
-                "Cambion Drift、Necramechs & Helminth",
-                "透過 Helminth 汲取技能是頂級的強度系統"
+                "Cambion Drift、Necramech 與 Helminth",
+                "透過 Helminth 吸收移植技能是頂級的強化系統"
               ],
               [
                 "Rising Tide",
                 "Railjack",
-                "建造你自己的飛船以進行太空戰鬥並快速獲取 affinity"
+                "打造自己的飛船，進行太空戰鬥並快速累積 affinity"
               ],
               [
                 "The Duviri Paradox",
-                "Duviri & Incarnon Genesis 適配器",
-                "非常早期就能獲得優渥獎勵 — 許多玩家會將故事劇情留到以後體驗"
+                "Duviri 活動與 Circuit",
+                "需解鎖 Uranus Junction；Steel Path 獎勵另有條件"
               ]
             ]
           }
         },
         {
           "type": "p",
-          "text": "其中有幾個是通往本網站其他完整指南的入口：[Helminth 指南](/guides/helminth)（來自 Heart of Deimos）、[Railjack 指南](/guides/railjack)（來自 Rising Tide）、[Eidolon 指南](/guides/eidolon) 與 [focus farming](/guides/focus)（來自 Saya's Vigil），以及 [Duviri 指南](/guides/duviri)。"
+          "text": "其中好幾個任務是本站完整指南的入口：[Helminth 指南](/guides/helminth)（源自 Heart of Deimos）、[Railjack 指南](/guides/railjack)（源自 Rising Tide）、[Eidolon 指南](/guides/eidolon)和 [Focus farming](/guides/focus)（源自 Saya's Vigil），以及 [Duviri 指南](/guides/duviri)。"
         }
       ]
     },
     {
       "id": "gating",
-      "title": "系列任務是如何被限制的（junctions、前置要求與星圖）",
+      "title": "任務的門檻機制（Junction、前置條件與星圖）",
       "blocks": [
         {
           "type": "p",
-          "text": "新玩家經常會問為什麼某個系列任務「沒有顯示」。Warframe 絕不會一次把所有故事都交給你 — 它會透過幾種限制條件循序漸進地提供系列任務。了解這些能讓你確切知道下一步該做什麼。"
+          "text": "新手常問為什麼某個任務「沒有出現」。Warframe 從不會一次給你完整的劇情——它透過幾種門檻逐步釋出任務。了解這些門檻，就能清楚知道下一步該做什麼。"
         },
         {
           "type": "list",
           "items": [
-            "**星圖進度** — 大多數系列任務只有在你解鎖了它們發生所在的行星後才會出現。繼續清理 nodes 和 Junctions 以向外推進。",
-            "**Junctions** — 連接行星的特殊 nodes。每個都有一個任務清單，其中一些任務字面意思就是「完成系列任務 X」。Junctions 是早期遊戲的主要節奏控制機制。",
-            "**Mastery Rank** — 歷史上有一些系列任務（特別是 The War Within）需要最低 MR，但 DE 移除了主線故事系列任務的 Mastery Rank 要求，因此戰役不再因你的段位而硬性卡關。MR 仍然限制著 weapons、mods 以及你可以交易的額度，所以提升它仍然很值得 — 請參閱 [Mastery Rank 指南](/guides/mastery-rank)。",
-            "**前置系列任務** — 主線核心是一個鏈條：每個大型系列任務都需要前一個任務，因此你無法在不完成鋪路劇透的情況下直接挑選 The New War。"
+            "**星圖進度**——多數任務要等你解鎖其發生地點所在的行星後才會出現。持續清除節點和 Junction，向外推進。",
+            "**Junction**——連接各行星的特殊節點。每個 Junction 都有一份目標清單，其中有些目標就是「完成某某任務」。Junction 是遊戲前期控制節奏的主要機制。",
+            "**Mastery Rank**——過去有少數任務（尤其是 The War Within）需要最低 MR，但 DE 已移除主線劇情任務的 Mastery Rank 條件，因此戰役不會再因你的段位而卡關。MR 仍會限制武器、mod 以及你的交易量，所以還是值得提升——請參閱 [Mastery Rank 指南](/guides/mastery-rank)。",
+            "**先前的任務**——主線骨幹是一條鎖鏈：每個大型任務都需要先完成前一個，所以你無法略過鋪陳真相的任務，直接挑 The New War 來玩。"
           ]
         },
         {
           "type": "tip",
-          "text": "卡關了？打開一個 Junction node 並閱讀其要求清單 — 它會指出你缺少的確切系列任務或任務。清理 Junctions 通常是「解鎖」故事下一章最快的方法。"
+          "text": "卡住了嗎？打開 Junction 節點查看條件清單——它會列出你缺少的確切任務或目標。清除 Junction 通常是「解鎖」下一章劇情最快的方法。"
         }
       ]
     },
     {
       "id": "starting",
-      "title": "如何開始、追蹤與重玩系列任務",
+      "title": "如何開始、追蹤與重玩任務",
       "blocks": [
         {
           "type": "steps",
@@ -246,58 +291,58 @@
           "steps": [
             {
               "h": "打開 Codex",
-              "p": "在你的 Orbiter 中，前往 Codex 控制台（或暫停選單）並選擇 Quests 分頁。你解鎖的每個系列任務都在這裡。"
+              "p": "在你的 Orbiter 中前往 Codex 主控台（或使用暫停選單），然後選擇 Quests 分頁。所有已解鎖的任務都在這裡。"
             },
             {
-              "h": "啟用系列任務",
-              "p": "選擇該系列任務並將其設為啟用。它現在會在你的 Navigation 上標記出專屬的任務鏈。"
+              "h": "啟用任務",
+              "p": "選擇任務並將其設為啟用。它現在會以專屬的關卡鏈標示在你的 Navigation 上。"
             },
             {
-              "h": "飛往標記的 node",
-              "p": "打開 Navigation — 該系列任務的下一個 mission 會被高亮顯示。某些系列任務則會在解鎖時立即觸發過場動畫；只需跟隨提示即可。"
+              "h": "飛往標示的節點",
+              "p": "打開 Navigation——任務的下一個關卡會醒目標示。有些任務則會在解鎖的瞬間觸發過場動畫，只要依照提示操作即可。"
             },
             {
-              "h": "完成任務鏈",
-              "p": "系列任務是以一系列 mission 的形式進行，中間穿插著故事節奏。按順序完成它們以獲得獎勵，並解鎖該系列任務所限制的任何系統。"
+              "h": "完成整個任務鏈",
+              "p": "任務由一系列關卡組成，關卡之間穿插劇情段落。依序完成即可獲得獎勵，並解鎖該任務所限制的系統。"
             }
           ]
         },
         {
           "type": "tip",
-          "text": "你可以從 Codex → Quests 分頁**重玩任何已完成的系列任務**以重新觀看故事 — 但你只有在第一次完成時才會獲得道具獎勵（Warframe 部件、weapons）。重玩絕不會奪走任何東西，因此可以放心重溫你最喜愛的內容。"
+          "text": "你可以從 Codex → Quests 分頁**重玩任何已完成的任務**來重溫劇情——但物品獎勵（Warframe 部件、武器）只有第一次能取得。重玩不會讓你失去任何東西，可以放心回味喜愛的任務。"
         }
       ]
     },
     {
       "id": "spoilers",
-      "title": "劇透警告：請在無知的情況下體驗",
+      "title": "劇透警告：請在不知情的狀態下遊玩",
       "blocks": [
         {
           "type": "p",
-          "text": "The Second Dream、The War Within、The Sacrifice 和 The New War 包含了一些老玩家至今仍稱之為遊戲界最棒時刻的揭示。當你對即將發生的事情一無所知時，這些內容帶來的震撼最強烈 — 這正是社群極力保護它們不被劇透的原因。"
+          "text": "The Second Dream、The War Within、The Sacrifice 和 The New War 中的真相揭露，至今仍被老玩家譽為遊戲史上最精彩的時刻之一。在你完全不知道會發生什麼時，衝擊力最強——這正是社群極力守護這些內容的原因。"
         },
         {
           "type": "quote",
-          "text": "唯一最好的 Warframe 建議：不要看劇情回顧，不要 Google 劇透轉折，不要讓隊友劇透。只需按順序遊玩系列任務，讓遊戲帶給你驚喜。",
-          "cite": "r/Warframe 共識"
+          "text": "最好的一條 Warframe 建議：不要看劇情回顧、不要 Google 劇情轉折、別讓隊友爆雷。按順序玩任務，讓遊戲給你驚喜就好。",
+          "cite": "r/Warframe 的共識"
         },
         {
           "type": "warn",
-          "text": "在實際遊玩系列任務之前，請避免觀看「完整故事解析」影片 — 單是縮圖就經常會劇透最大的揭示。如果你想做準備，請觀看無劇透的*順序/進度*指南，而不是背景故事回顧。"
+          "text": "在真正玩過任務之前，請避開「完整劇情解說」影片——光是縮圖就常常劇透最重大的真相。如果想做準備，請看無劇透的*順序／進度*指南，而不是背景故事回顧。"
         }
       ]
     },
     {
       "id": "endgame",
-      "title": "故事的走向：終局玩法",
+      "title": "劇情的走向：終局內容",
       "blocks": [
         {
           "type": "p",
-          "text": "完成主線核心並非遊戲的終點 — 而是它的*起點*。完成故事是通往 Steel Path、Kuva Liches、Duviri circuit 以及更深層強度系統的門戶。特別是 The New War，會一次開啟多個終局玩法開關。"
+          "text": "完成主線骨幹並不代表遊戲結束——而是*開啟*了遊戲。通關劇情是通往 Steel Path、Kuva Lich、Duviri Circuit 以及更深層強化系統的大門。尤其是 The New War，會一次開啟好幾項終局內容。"
         },
         {
           "type": "p",
-          "text": "它還能讓你融入 Warframe 的經濟體系。故事系列任務會免費贈送你 frames 和 weapons，但支撐其他一切的 platinum 則來自 Prime 部件 — 因此一旦戰役告一段落，farming 和交易就會接管一切。透過 [Platinum 指南](/guides/platinum) 和 [Relics 指南](/guides/relics) 來學習賺錢循環。"
+          "text": "它也讓你接上 Warframe 的經濟體系。劇情任務免費送你 Warframe 和武器，但驅動其他一切的 Platinum 來自 Prime 部件——所以戰役告一段落後，重心就轉向 farming 和交易。透過 [Platinum 指南](/guides/platinum)和 [Relic 指南](/guides/relics)學習賺錢循環。"
         },
         {
           "type": "links",
@@ -306,37 +351,37 @@
               "label": "Steel Path 指南",
               "to": "/guides/steel-path",
               "icon": "skull",
-              "note": "通關故事後的困難模式 + Steel Essence"
+              "note": "劇情通關後的困難模式 + Steel Essence"
             },
             {
               "label": "Kuva Farming 指南",
               "to": "/guides/kuva",
               "icon": "chess-rook",
-              "note": "為 riven 與 Kuva weapons 提供燃料 — 以及 Lich 宿敵系統"
+              "note": "為 riven 和 Kuva 武器提供資源——以及 Lich 宿敵系統"
             },
             {
               "label": "Relic 價值工具",
               "to": "/relics-value",
               "icon": "diamond-stone",
-              "note": "開核還是出售？每個 relic 的預期 plat"
+              "note": "開還是賣？每個 Relic 的期望 Platinum 收益"
             },
             {
-              "label": "最適合 farm 的 relics",
+              "label": "最值得 farm 的 Relic",
               "to": "/relic-farming",
               "icon": "cube-scan",
-              "note": "哪些 relics 每次運行的收益最高"
+              "note": "哪些 Relic 每場收益最高"
             },
             {
               "label": "Ducat 價值工具",
               "to": "/ducats",
               "icon": "cash",
-              "note": "最適合換取 ducats 的 Prime 部件"
+              "note": "最適合換成 Ducat 的 Prime 部件"
             },
             {
-              "label": "掉落位置地圖",
+              "label": "掉落地點地圖",
               "to": "/star-chart-3d",
               "icon": "map-search",
-              "note": "尋找任何物品的掉落位置"
+              "note": "查詢任何物品的掉落地點"
             }
           ]
         }
@@ -345,32 +390,36 @@
   ],
   "faqs": [
     {
-      "q": "我應該按什麼順序遊玩 Warframe 系列任務？",
-      "a": "跟隨遊戲的推薦系列任務箭頭 — 它符合設計的故事順序。電影般的骨幹順序為 Vor's Prize → 早期引導系列任務 → The Second Dream → The War Within → Chains of Harrow → The Sacrifice → The New War，然後是較新的章節（Whispers in the Walls、The Lotus Eaters、1999 的 The Hex 等等）。玩家們爭議遊玩時機的唯一任務是 The Duviri Paradox — 你可以在非常早期遊玩它，但它的故事在後期體驗會更好。請參閱 [Progression 指南](/guides/progression) 中的完整分析。"
+      "q": "Warframe 任務應該按什麼順序進行？",
+      "a": "依照你的 Codex 條件和[官方任務指南](https://www.warframe.com/en/guides/quest-guide)進行。後期章節依序經過 The Lotus Eaters、The Hex、The Old Peace 和 Prologue to Tau，接著是 Tau。更完整的路線圖請參閱[進度指南](/guides/progression)。"
     },
     {
-      "q": "我應該在 The New War 之前還是之後遊玩 The Duviri Paradox？",
-      "a": "在遊戲玩法方面，你可以在最初的幾個小時內進入 Duviri，這是一個早期獲取 Incarnon Genesis 適配器和資源的極佳 farming 點 — DE 甚至將其列在推薦順序的早期。然而在故事方面，它引用了很久以後才揭示的劇情，因此許多玩家更傾向於在 The New War 之後（或至少在 The Second Dream 和 The War Within 之後）才體驗 Duviri 的故事。無論哪種方式，你最終都會完成它：Duviri 現在是主線系列任務，也是最新 1999 故事線的前置要求。"
+      "q": "The Duviri Paradox 應該在 The New War 之前還是之後做？",
+      "a": "進入門檻是位於 Saturn 的 Uranus Junction。解鎖後你可以自行決定何時遊玩，但必須在 The Hex 之前完成。Incarnon Circuit 獎勵需要 Steel Path，光是完成任務並不夠。"
     },
     {
-      "q": "Warframe 中最重要的系列任務是什麼？",
-      "a": "The Second Dream。它是該系列的招牌轉折，並解鎖了你的 Operator，這是 focus、Eidolon 獵捕、Kuva Lich 系統以及大部分終局玩法所必需的。The War Within 和 The New War 直接建立在其基礎之上，因此 The Second Dream 是整個故事發展的關鍵樞紐。請在完全不被劇透的情況下開始遊玩。"
+      "q": "Warframe 中最重要的任務是哪一個？",
+      "a": "The Second Dream。它是本系列的招牌劇情轉折，並解鎖你的 Operator，而 Focus、Eidolon 狩獵、Kuva Lich 系統和大部分終局內容都需要 Operator。The War Within 和 The New War 直接建立在它之上，因此 The Second Dream 是整個故事的轉捩點。請在完全未被劇透的狀態下進行。"
     },
     {
-      "q": "Warframe 的系列任務是必需的嗎，還是我可以跳過它們？",
-      "a": "小型支線系列任務是可選的，但主線核心系列任務實際上並非如此 — 它們限制了 Operator、Railjack、Helminth、開放世界以及終局玩法，且有幾個是 Junctions 推進星圖所硬性要求的。你可以按照自己的節奏遊玩，但跳過大型系列任務意味著你會將自己排除在遊戲的大多數系統之外。"
+      "q": "Warframe 的任務是必要的嗎？可以跳過嗎？",
+      "a": "小型支線任務是選擇性的，但主線任務實際上並非如此——它們是 Operator、Railjack、Helminth、開放世界和終局內容的門檻，其中好幾個更是 Junction 推進星圖的硬性條件。你可以按自己的步調遊玩，但跳過大型任務就等於把自己鎖在遊戲大部分系統之外。"
     },
     {
-      "q": "我該如何解鎖 The Second Dream 和 The War Within？",
-      "a": "當你將星圖推進到後面的行星並完成引導系列任務 Natah 後，The Second Dream 就會出現。接著，The War Within 只需要完成 The Second Dream — DE 移除了舊有的 Mastery Rank 要求，因此不再有硬性的 MR 限制。各個更新之間的要求可能會有些許變動，因此請在 [官方 wiki](https://wiki.warframe.com/w/Quest) 上確認當前的確切條件。"
+      "q": "如何解鎖 The Second Dream 和 The War Within？",
+      "a": "當你將星圖推進到後期行星，並完成鋪陳任務 Natah 後，The Second Dream 就會出現。之後 The War Within 只需要完成 The Second Dream——DE 已移除舊有的 Mastery Rank 條件，因此不再有硬性的 MR 門檻。條件可能隨更新略有變動，確切的現行條件請到[官方 wiki](https://wiki.warframe.com/w/Quest) 確認。"
     },
     {
-      "q": "我可以重玩 Warframe 系列任務嗎？",
-      "a": "可以。前往 Codex → Quests 並選擇任何已完成的系列任務以重玩並重新觀看故事。你只有在第一次完成時才會收到道具獎勵（Warframe 部件、weapons），但重玩絕不會移除你已經獲得的任何東西，因此可以放心重溫。"
+      "q": "可以重玩 Warframe 的任務嗎？",
+      "a": "可以。前往 Codex → Quests，選擇任何已完成的任務即可重玩並重溫劇情。物品獎勵（Warframe 部件、武器）只在首次完成時取得，但重玩絕不會移除你已獲得的任何東西，可以放心重溫。"
     },
     {
-      "q": "為什麼我沒有顯示某個系列任務？",
-      "a": "它被你尚未完成的某些內容所限制 — 通常是星圖進度、Junction 任務或鏈條中較早的系列任務。打開最近的 Junction node 並閱讀其要求清單；它會指出你缺少的確切系列任務或任務，這幾乎總是解鎖下一章最快的途徑。"
+      "q": "為什麼某個任務沒有出現？",
+      "a": "它被你尚未完成的事項擋住了——通常是星圖進度、Junction 目標，或任務鏈中較早的任務。打開最近的 Junction 節點查看條件清單；它會列出你缺少的確切任務或目標，這幾乎永遠是解鎖下一章最快的途徑。"
+    },
+    {
+      "q": "如何解鎖 Tau 任務？",
+      "a": "完成 Prologue to Tau 的 Lua、Vessel 和 Eris Mortem 章節以及 Rising Tide。安裝 Railjack 的 Reliquary Drive，然後從 Codex 開始 Tau。"
     }
   ],
   "videos": [
@@ -391,6 +440,22 @@
     }
   ],
   "sources": [
+    {
+      "label": "Warframe — Warframe Over the Holidays: Tau requirements (December 24, 2026)",
+      "href": "https://www.warframe.com/en/news/warframe-over-the-holidays"
+    },
+    {
+      "label": "Warframe — Update 45: Tau (December 9, 2026)",
+      "href": "https://www.warframe.com/en/patch-notes/pc/45-0-0"
+    },
+    {
+      "label": "Warframe — Official Quest Guide",
+      "href": "https://www.warframe.com/en/guides/quest-guide"
+    },
+    {
+      "label": "Warframe — The Duviri Paradox",
+      "href": "https://www.warframe.com/en/guides/quest-guide/the-duviri-paradox"
+    },
     {
       "label": "Official Warframe Wiki — Quest (recommended order & prerequisites)",
       "href": "https://wiki.warframe.com/w/Quest",
@@ -419,41 +484,41 @@
   ],
   "related": [
     {
-      "label": "New Player 指南",
+      "label": "新手指南",
       "to": "/guides/new-player",
       "icon": "rocket-launch",
-      "note": "如果你是完全的新手，請從這裡開始"
+      "note": "如果你是全新玩家，從這裡開始"
     },
     {
-      "label": "Progression 指南",
+      "label": "進度指南",
       "to": "/guides/progression",
       "icon": "sign-direction",
-      "note": "大局路線圖"
+      "note": "整體路線圖"
     },
     {
       "label": "Mastery Rank 指南",
       "to": "/guides/mastery-rank",
       "icon": "chevron-triple-up",
-      "note": "快速突破 MR 限制"
+      "note": "快速通過 MR 門檻"
     },
     {
       "label": "Duviri 指南",
       "to": "/guides/duviri",
       "icon": "sword-cross",
-      "note": "幾乎所有人都在過早階段遊玩的系列任務"
+      "note": "Duviri 活動與 Circuit 進度"
     },
     {
       "label": "Steel Path 指南",
       "to": "/guides/steel-path",
       "icon": "skull",
-      "note": "故事最後解鎖的內容"
+      "note": "劇情在最後解鎖的內容"
     },
     {
-      "label": "FAQ",
+      "label": "常見問題",
       "to": "/faq",
       "icon": "help-circle",
-      "note": "常見問題的快速解答"
+      "note": "常見問題快速解答"
     }
   ],
-  "updated": "2026-07-18"
+  "updated": "2026-12-29"
 }

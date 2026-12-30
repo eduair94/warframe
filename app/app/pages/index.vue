@@ -495,7 +495,7 @@
                 @click.stop="addTagToFilter(tag)"
               >
                 <span class="v-chip__overlay" /><span class="v-chip__underlay" />
-                <span class="v-chip__content">{{ formatTag(tag) }}</span>
+                <span class="v-chip__content">{{ tagName(tag) }}</span>
               </button>
             </div>
           </template>
@@ -661,6 +661,7 @@ import type { OrderBook } from '~/composables/useOrderBook'
 
 const base = useApiBase()
 const { t, locale } = useI18n()
+const { tagName } = useItemTag()
 const marketClock = useState<number>('market-freshness-clock', () => Date.now())
 const localePath = useLocalePath()
 const { localItemName } = useLocalizedName()
@@ -797,7 +798,7 @@ const availableTags = computed(() => {
   return Array.from(tags)
     .sort()
     .map((tag) => ({
-      text: formatTag(tag),
+      text: tagName(tag),
       value: tag,
     }))
 })
@@ -1010,14 +1011,6 @@ async function loadRankPrices(item: any, force = false) {
 function fixPrice(price: number) {
   if (!price) return '—'
   return Math.round(price * 100) / 100
-}
-
-function formatTag(tag: string) {
-  if (!tag) return ''
-  return tag
-    .split('_')
-    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
-    .join(' ')
 }
 
 function fixDate(date: unknown) {

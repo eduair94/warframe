@@ -75,7 +75,7 @@ export default {
       title404: 'Diese Koordinaten führen ins Leere',
       titleError: 'Ein Riss wurde destabilisiert',
       lede404:
-        'Die gesuchte Seite ist im Void verschwunden – verschoben, verschlossen oder nie verzeichnet. Setze unten einen neuen Wegpunkt.',
+        'Die gesuchte Seite ist im Void verschwunden – verschoben, im Tresor gelandet oder nie verzeichnet. Setze unten einen neuen Wegpunkt.',
       ledeError:
         'Ein unerwarteter Fehler hat die Übertragung unterbrochen. Kehre zum Ursprung zurück und versuche es erneut.',
       homeCta: 'Zurück zum Anfang',
@@ -96,7 +96,7 @@ export default {
       title404: 'Ces coordonnées ne mènent nulle part',
       titleError: "Une faille s'est déstabilisée",
       lede404:
-        'La page recherchée a dérivé dans le Vide : déplacée, verrouillée ou jamais cartographiée. Définissez un nouveau cap ci-dessous.',
+        'La page recherchée a dérivé dans le Vide : déplacée, mise au coffre ou jamais cartographiée. Définissez un nouveau cap ci-dessous.',
       ledeError:
         "Une erreur inattendue a interrompu la transmission. Revenez à l'origine et réessayez.",
       homeCta: "Retour à l'accueil",
@@ -117,7 +117,7 @@ export default {
       title404: 'Эти координаты ведут в никуда',
       titleError: 'Разлом дестабилизирован',
       lede404:
-        'Страница, которую вы ищете, унесена в Бездну — перемещена, скрыта или никогда не существовала. Задайте новый курс ниже.',
+        'Страница, которую вы ищете, унесена в Бездну — перемещена, убрана в хранилище или никогда не существовала. Задайте новый курс ниже.',
       ledeError:
         'Непредвиденный сбой прервал передачу. Вернитесь на главную и повторите попытку.',
       homeCta: 'Вернуться на главную',
@@ -138,7 +138,7 @@ export default {
       title404: '이 좌표는 어디에도 이어지지 않습니다',
       titleError: '균열이 불안정해졌습니다',
       lede404:
-        '찾으시는 페이지가 보이드로 사라졌습니다 — 이동되었거나, 봉인되었거나, 존재한 적이 없습니다. 아래에서 새 경로를 설정하세요.',
+        '찾으시는 페이지가 보이드로 사라졌습니다 — 이동되었거나, 볼트되었거나, 존재한 적이 없습니다. 아래에서 새 경로를 설정하세요.',
       ledeError:
         '예기치 않은 오류로 전송이 중단되었습니다. 처음으로 돌아가 다시 시도하세요.',
       homeCta: '처음으로 돌아가기',
@@ -159,7 +159,7 @@ export default {
       title404: 'この座標はどこにも通じていません',
       titleError: '亀裂が不安定になりました',
       lede404:
-        'お探しのページはボイドへ消えました — 移動、封印、あるいは最初から存在しません。下から新しい目的地を設定してください。',
+        'お探しのページはボイドへ消えました — 移動、ヴォルト入り、あるいは最初から存在しません。下から新しい目的地を設定してください。',
       ledeError:
         '予期しない障害により通信が中断されました。ホームに戻ってやり直してください。',
       homeCta: 'ホームに戻る',
@@ -180,7 +180,7 @@ export default {
       title404: '这些坐标通向虚无',
       titleError: '裂隙已失稳',
       lede404:
-        '你要找的页面已漂入虚空——被移动、被封存，或从未存在。请在下方设定新的航点。',
+        '你要找的页面已漂入虚空——被移动、已绝版，或从未存在。请在下方设定新的航点。',
       ledeError: '意外故障中断了传输。请返回首页后重试。',
       homeCta: '返回首页',
       chartCta: '打开星图',
@@ -200,7 +200,7 @@ export default {
       title404: '這些座標通往虛無',
       titleError: '裂隙已失穩',
       lede404:
-        '你要找的頁面已漂入虛空——被移動、被封存，或從未存在。請在下方設定新的航點。',
+        '你要找的頁面已漂入虛空——被移動、已絕版，或從未存在。請在下方設定新的航點。',
       ledeError: '意外故障中斷了傳輸。請返回首頁後重試。',
       homeCta: '返回首頁',
       chartCta: '開啟星圖',
@@ -220,7 +220,7 @@ export default {
       title404: 'Te współrzędne prowadzą donikąd',
       titleError: 'Szczelina uległa destabilizacji',
       lede404:
-        'Strona, której szukasz, zniknęła w Otchłani — przeniesiona, zamknięta lub nigdy nie istniała. Wyznacz nowy punkt trasy poniżej.',
+        'Strona, której szukasz, zniknęła w Otchłani — przeniesiona, w skarbcu lub nigdy nie istniała. Wyznacz nowy punkt trasy poniżej.',
       ledeError:
         'Nieoczekiwany błąd przerwał transmisję. Wróć na stronę główną i spróbuj ponownie.',
       homeCta: 'Wróć na stronę główną',
@@ -241,7 +241,7 @@ export default {
       title404: 'Queste coordinate non portano da nessuna parte',
       titleError: 'Una faglia si è destabilizzata',
       lede404:
-        'La pagina che cerchi si è dispersa nel Vuoto: spostata, sigillata o mai tracciata. Imposta una nuova rotta qui sotto.',
+        'La pagina che cerchi si è dispersa nel Vuoto: spostata, messa in caveau o mai tracciata. Imposta una nuova rotta qui sotto.',
       ledeError:
         'Un guasto imprevisto ha interrotto la trasmissione. Torna alla home e riprova.',
       homeCta: 'Torna alla home',
@@ -262,7 +262,7 @@ export default {
       title404: 'Ці координати ведуть у нікуди',
       titleError: 'Розлом дестабілізовано',
       lede404:
-        'Сторінка, яку ви шукаєте, зникла в Порожнечі — переміщена, закрита або ніколи не існувала. Задайте новий курс нижче.',
+        'Сторінка, яку ви шукаєте, зникла в Порожнечі — переміщена, у сховищі або ніколи не існувала. Задайте новий курс нижче.',
       ledeError:
         'Неочікуваний збій перервав передачу. Поверніться на головну та спробуйте ще раз.',
       homeCta: 'Повернутися на головну',

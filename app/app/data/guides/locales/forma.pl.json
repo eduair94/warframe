@@ -1,95 +1,114 @@
 {
   "slug": "forma",
-  "eyebrow": "Centrum Wiedzy · Źródła Forma",
-  "title": "Jak farmić Forma: Relikty, Crafting i Darmowe Nagrody",
-  "lede": "Farmuj plany Formy z reliktów, planuj zasoby rzemieślnicze i porównuj źródła gotowych Form. Poprawka 44.1.3 oferuje wszystkim graczom prezent za logowanie w postaci 2 gotowych Form i 100,000 Kuva do 31 grudnia 2026.",
+  "eyebrow": "Centrum wiedzy · Źródła Forma",
+  "title": "Jak farmić Forma: relikty, wytwarzanie i darmowe nagrody",
+  "lede": "Porównaj powtarzalne farmienie Forma z prezentami za logowanie i świątecznymi alertami dostępnymi w określonych terminach. Zanim zaplanujesz kolejne ulepszenie, sprawdź, czy nagrodą jest gotowa Forma, czy schemat.",
   "category": "farming",
   "readMins": 9,
-  "updated": "2026-10-23",
+  "updated": "2026-12-28",
   "stats": [
     {
       "num": "1",
-      "label": "wybór nagrody przez każdego gracza na otwarty relikt",
+      "label": "wybór nagrody na gracza za każdy otwarty relikt",
       "tone": "good"
     },
     {
       "num": "2×",
-      "label": "schematy w nagrodzie Niezwykłej (Uncommon) Formy",
+      "label": "schematy w nagrodzie Forma o rzadkości Uncommon",
       "tone": "alt"
     },
     {
       "num": "23 h",
-      "label": "czas budowy standardowej Formy w Odlewni",
+      "label": "czas budowy standardowej Forma w Foundry",
       "tone": "gold"
     },
     {
       "num": "2",
-      "label": "gotowe Formy w prezencie logowania do poprawki 44.1.3"
+      "label": "gotowe Forma w prezencie za logowanie z Hotfix 44.1.3"
     }
   ],
   "sections": [
     {
       "id": "why-zero",
-      "title": "Dlaczego możesz otwierać relikty i nie dostać żadnej Formy?",
+      "title": "Dlaczego możesz otwierać relikty i nie dostać żadnej Forma?",
       "blocks": [
         {
           "type": "p",
-          "text": "Nagroda w postaci Formy jest losowa. Kilka nieudanych otwarć może się zdarzyć nawet wtedy, gdy wybierzesz odpowiedni relikt i drużynę. Sprawdź faktyczną listę nagród: **nie każdy relikt zawiera Formę**, a schemat to nie to samo co gotowa Forma."
+          "text": "Nagroda Forma jest losowa. Kilka nieudanych otwarć z rzędu może się zdarzyć nawet przy odpowiednim relikcie i drużynie. Sprawdź faktyczną listę nagród: **nie każdy relikt zawiera Forma**, a schemat to nie to samo co gotowa Forma."
         },
         {
           "type": "list",
           "items": [
-            "**Sprawdź slot i ilość.** Schematy Form pojawiają się w Pospolitych (Common) i Niezwykłych (Uncommon) slotach nagród reliktów. Niezwykłe nagrody Formy dają dwa schematy, zgodnie z [Aktualizacją 36.1](https://www.warframe.com/en/patch-notes/pc/36-1-0). Sprawdź ilość na konkretnym otwieranym relikcie.",
-            "**Dopasuj rafinację do slotu.** Nienaruszony (Intact) sprzyja Pospolitej nagrodzie; rafinacja zwiększa szansę na Niezwykłą nagrodę. Sprawdź slot nagrody przed wydaniem Śladów Pustki (Void Traces).",
-            "**Skorzystaj z drużyny, jeśli chcesz mieć większy wybór.** Uprawnieni gracze mogą wybierać spośród nagród ujawnionych przez członków drużyny. Te dodatkowe losowania pomagają tylko wtedy, gdy ktoś z drużyny otworzy relikt z nagrodą, której chcesz; publiczny dobieracz składu nie gwarantuje Formy."
+            "**Sprawdź slot i liczbę.** Forma Blueprints pojawiają się w slotach nagród Common i Uncommon w reliktach. Nagrody Forma w slocie Uncommon dają dwa schematy, zgodnie z [Update 36.1](https://www.warframe.com/en/patch-notes/pc/36-1-0). Sprawdź liczbę przy konkretnym relikcie, który otwierasz.",
+            "**Dopasuj rafinację do slotu.** Intact sprzyja nagrodzie Common; rafinacja zwiększa szansę na nagrodę Uncommon. Sprawdź slot nagrody, zanim wydasz Void Traces.",
+            "**Graj w drużynie, gdy chcesz mieć większy wybór.** Uprawnieni gracze mogą wybierać spośród nagród odsłoniętych przez towarzyszy. Te dodatkowe losowania pomagają tylko wtedy, gdy ktoś z drużyny otworzy relikt z nagrodą, której chcesz; publiczne dobieranie graczy nie gwarantuje Forma."
           ]
         },
         {
           "type": "info",
           "title": "Praktyczny punkt wyjścia",
-          "text": "Skorzystaj z [wyszukiwarki reliktów Formy](/forma-relics), aby znaleźć odpowiedni relikt i miejsca jego farmienia. Zachowaj relikt ze slotem Pospolitej Formy jako Nienaruszony (Intact), dołącz do szczeliny, którą możesz bez problemu ukończyć, i zacznij wytwarzanie, gdy zdobędziesz schemat."
+          "text": "Skorzystaj z [wyszukiwarki reliktów z Forma](/forma-relics), aby znaleźć odpowiedni relikt i miejsca jego farmienia. Relikt z Forma w slocie Common pozostaw jako Intact, dołącz do szczeliny, którą jesteś w stanie niezawodnie ukończyć, i rozpocznij wytwarzanie, gdy masz schemat."
+        }
+      ]
+    },
+    {
+      "id": "holiday-alerts-2026",
+      "title": "Świąteczny alert z Forma: od 26 grudnia do 3 stycznia",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "[Oficjalne ogłoszenie świąteczne](https://www.warframe.com/en/news/warframe-over-the-holidays) wymienia **gotową Forma** wśród nagród Gift of the Lotus w Origin System od **26 grudnia 2026 o 11 a.m. ET do 3 stycznia 2027 o 11 a.m. ET (16:00 UTC)**. Ukończ odpowiedni alert w tym okresie; to nagroda za alert, a nie automatyczny prezent za logowanie."
+        },
+        {
+          "type": "warn",
+          "title": "Okno na zdobycie Umbra Forma już się zamknęło",
+          "text": "Pierwsza świąteczna fala oferowała **gotową Umbra Forma** i zakończyła się **26 grudnia o 11 a.m. ET**. Druga fala zawiera zamiast niej standardową gotową Forma. Nie myl tych dwóch wariantów i nie planuj niczego pod zakończoną pierwszą falę."
+        },
+        {
+          "type": "tip",
+          "text": "Sprawdź w Navigation, czy alert jest dostępny i jakie ma wymagania. Po upływie podanego terminu korzystaj z [wyszukiwarki reliktów z Forma](/forma-relics) i opisanych niżej metod wytwarzania, aby mieć stałe źródło zaopatrzenia."
         }
       ]
     },
     {
       "id": "arsenal-retuning",
-      "title": "Poprawka 44.1.3: dwie darmowe gotowe Formy",
+      "title": "Hotfix 44.1.3: dwie darmowe gotowe Forma",
       "blocks": [
         {
           "type": "p",
-          "text": "**Zaloguj się po poprawce 44.1.3, aby otrzymać 2 gotowe Formy i 100,000 Kuva.** [Wiadomość Arsenal Retuning](https://www.warframe.com/en/patch-notes/pc/44-1-3) jest dostępna dla wszystkich graczy do **31 grudnia 2026 o godzinie 23:59 ET**. Sprawdź swoją skrzynkę odbiorczą po zalogowaniu; jest to jednorazowa nagroda."
+          "text": "**Zaloguj się po Hotfix 44.1.3, aby otrzymać 2 gotowe Forma i 100,000 Kuva.** [Wiadomość Arsenal Retuning w skrzynce](https://www.warframe.com/en/patch-notes/pc/44-1-3) jest dostępna dla wszystkich graczy do **31 grudnia 2026 o 11:59 p.m. ET**. Po zalogowaniu sprawdź skrzynkę odbiorczą; to nagroda jednorazowa."
         },
         {
           "type": "info",
-          "text": "Ten prezent jest niezależny od wcześniejszej nagrody za logowanie (Banshee) poniżej. Otrzymanie Banshee nie wyklucza możliwości otrzymania prezentu z poprawki 44.1.3. Opublikowane informacje o łatce określają **2 gotowe Formy**, zastępując wcześniejsze ogłoszenie o jednej Formie w warsztacie dla programistów."
+          "text": "Ten prezent jest niezależny od wcześniejszej nagrody za logowanie z Banshee opisanej niżej. Otrzymanie Banshee nie wyklucza cię z prezentu z Hotfix 44.1.3. Opublikowane informacje o poprawce podają **2 gotowe Forma**, co zastępuje wcześniejszą zapowiedź jednej sztuki z warsztatu deweloperów."
         }
       ]
     },
     {
       "id": "free-forma-2026",
-      "title": "Wcześniejsza nagroda Banshee: pozostałe uprawnienia do Form",
+      "title": "Wcześniejsza nagroda z Banshee: kto nadal może odebrać Forma",
       "blocks": [
         {
           "type": "p",
-          "text": "**Bezpłatna rozdawajka Banshee zakończyła się 7 października 2026 o godzinie 23:59 ET**. Pierwotny okres logowania w ramach [Aktualizacji 44](https://www.warframe.com/en/patch-notes/pc/44-0-0) rozpoczął się 23 września o godzinie 11:30 czasu wschodniego i obejmował jedną zbudowaną Formę. To okno Banshee jest zamknięte; możliwość odebrania samej Formy ma późniejszy termin."
+          "text": "**Darmowe rozdawanie Banshee zakończyło się 7 października 2026 o 11:59 p.m. ET**. Pierwotny okres logowania z [Update 44](https://www.warframe.com/en/patch-notes/pc/44-0-0) rozpoczął się 23 września o 11:30 a.m. ET i obejmował jedną gotową Forma. Okno na Banshee jest już zamknięte; pozostała do odebrania Forma ma późniejszy termin."
         },
         {
           "type": "p",
-          "text": "**Możesz nadal ubiegać się o zbudowaną Formę do 31 grudnia 2026, jeśli nie otrzymałeś wiadomości z Banshee.** Zaloguj się do Warframe i sprawdź swoją skrzynkę odbiorczą i ekwipunek. Oficjalne uwagi dotyczące aktualizacji 44 wyraźnie zachowują tę możliwość odebrania samej Formy po wygaśnięciu Banshee. Tej wcześniejszej nagrody nie można odebrać dwukrotnie; oddzielny prezent z poprawką 44.1.3 pozostaje dostępny dla wszystkich graczy."
+          "text": "**Jeśli wiadomość z Banshee do ciebie nie dotarła, nadal możesz odebrać jedną gotową Forma do 31 grudnia 2026.** Zaloguj się do Warframe i sprawdź skrzynkę odbiorczą oraz ekwipunek. Oficjalne informacje o Update 44 wprost zachowują możliwość odebrania samej Forma po wygaśnięciu oferty Banshee. Tej wcześniejszej nagrody nie można odebrać dwukrotnie; osobny prezent z Hotfix 44.1.3 pozostaje dostępny dla wszystkich graczy."
         },
         {
           "type": "tip",
-          "text": "Gotowe Forma jest od razu gotowe do użycia. Nie potrzebujesz blueprintu, surowców do craftu ani czasu oczekiwania w Odlewni dla tej nagrody. Aby uzyskać powtarzalne źródło, przejdź do metod z reliktami i craftem poniżej."
+          "text": "Gotowa Forma nadaje się do natychmiastowego użycia. Przy tej nagrodzie nie potrzebujesz schematu ani surowców i nie musisz czekać na Foundry. Aby mieć stałe źródło zaopatrzenia, przejdź do opisanych niżej metod z reliktami i wytwarzaniem."
         }
       ]
     },
     {
       "id": "plague-star-2026",
-      "title": "Plague Star 2026 dobiegło końca: odnośnik do eventu",
+      "title": "Plague Star 2026 dobiegł końca: informacje o wydarzeniu",
       "blocks": [
         {
           "type": "p",
-          "text": "[Operation: Plague Star](https://www.warframe.com/en/news/operation-plague-star-2026) **zakończyła się 23 września 2026 r. o godzinie 10 a.m. ET (14:00 UTC)**. Jej zlecenie nie jest już aktualną ścieżką farmy Forma. Szczegóły wydarzenia poniżej mają charakter historyczny; skorzystaj z powyższej nagrody za logowanie lub z metod z reliktami i odlewnią dla swojej kolejnej Forma."
+          "text": "[Operation: Plague Star](https://www.warframe.com/en/news/operation-plague-star-2026) **zakończyła się 23 września 2026 o 10 a.m. ET (14:00 UTC)**. Jej bounty nie jest już aktualnym sposobem farmienia Forma. Poniższe szczegóły wydarzenia mają charakter historyczny; po kolejną Forma sięgnij przez opisaną wyżej nagrodę za logowanie albo relikty i Foundry."
         },
         {
           "type": "table",
@@ -97,7 +116,7 @@
             "columns": [
               "Poziom",
               "Wymagania",
-              "Bazowy Standing + bonus za ukończenie"
+              "Bazowy Standing + premia za ukończenie"
             ],
             "rows": [
               [
@@ -107,46 +126,46 @@
               ],
               [
                 "2",
-                "1 Fylaksjum Eidolona (Eidolon Phylaxis) + 1 Zarażony Katalizator (Infested Catalyst)",
+                "1 Eidolon Phylaxis + 1 Infested Catalyst",
                 "3200 + 75"
               ],
               [
                 "3",
-                "Materiały eksploatacyjne poziomu 2 + uprawnienie do Steel Path",
+                "Materiały zużywalne z poziomu 2 + dostęp do Steel Path",
                 "3800 + 100"
               ]
             ],
-            "note": "Historyczne nagrody ze zleceń z września 2026. Bonus za ukończenie był oddzielny od nagrody bazowej; te progi nie stanowią aktywnego rekomendowanego sposobu farmu."
+            "note": "Historyczne nagrody za bounty z września 2026. Premia za ukończenie była przyznawana osobno od nagrody bazowej; tych poziomów nie należy traktować jako aktualnej rekomendacji do farmienia."
           }
         },
         {
           "type": "p",
-          "text": "Ogłoszenie wymieniało **gotowe Umbra Forma**, trzy Sigile oraz skin Two-Handed Nikana Maligna wśród nowości u Nakak. Nie ustanowiło ono okna sklepu po evencie ani daty kolejnego eventu. Nie zakładaj, że zlecenie lub te zakupy pozostają dostępne po upływie terminu."
+          "text": "Ogłoszenie wymieniało wśród nowości u Nakak **gotową Umbra Forma**, trzy Sigils oraz Two-Handed Nikana Maligna Skin. Nie określało, czy po wydarzeniu sklep będzie nadal dostępny, ani kiedy odbędzie się następna edycja. Nie zakładaj, że bounty lub te zakupy są dostępne po upływie terminu."
         }
       ]
     },
     {
       "id": "relic-method",
-      "title": "Jak farmić schematy Form z reliktów",
+      "title": "Jak farmić Forma Blueprints z reliktów",
       "blocks": [
         {
           "type": "steps",
           "steps": [
             {
-              "h": "Wybierz relikt i jego rafinację",
-              "p": "Najpierw sprawdź jego slot nagrody Formy. Pozostaw relikty z Pospolitym slotem jako Nienaruszone (Intact), jeśli Twoim głównym celem jest Forma. W przypadku slotu Niezwykłego (Uncommon) rozważ lepszą szansę w stosunku do Śladów Pustki (Void Traces), które mogłiesz zużyć na inną nagrodę. Relikty wycofane (Vaulted), które już masz w ekwipunku, nadal można otwierać."
+              "h": "Wybierz relikt i poziom jego rafinacji",
+              "p": "Najpierw sprawdź, w którym slocie nagród znajduje się Forma. Jeśli zależy ci głównie na Forma, relikty z nią w slocie Common pozostaw jako Intact. W przypadku slotu Uncommon porównaj większą szansę z tym, na co jeszcze można przeznaczyć Void Traces. Relikty Vaulted, które już masz w ekwipunku, nadal można otwierać."
             },
             {
-              "h": "Otwórz relikt i uzyskaj uprawnienia do nagrody",
-              "p": "Wybierz pasującą Szczelinę Pustki (Void Fissure) i wyposaż relikt. Zbierz **10 Reagujących** przed ukończeniem misji lub interwału nagrody. Przynieś własny relikt i ukończ wymagania jego otwierania, aby móc wybrać spośród nagród odsłoniętych przez drużynę."
+              "h": "Otwórz relikt i spełnij warunki otrzymania nagrody",
+              "p": "Wybierz pasującą Void Fissure i wyposaż relikt. Zbierz **10 Reactant** przed ukończeniem misji lub końcem interwału z nagrodą. Zabierz własny relikt i spełnij warunki jego otwarcia, aby móc wybierać spośród nagród odsłoniętych przez drużynę."
             },
             {
-              "h": "Wybierz jedną nagrodę, a następnie powtórz",
-              "p": "Każdy uprawniony gracz wybiera **jedną nagrodę** spośród odsłoniętych opcji. Jeśli tą nagrodą jest zestaw dwóch schematów Formy, otrzymujesz dwa schematy. Nie otrzymujesz wszystkich czterech nagród drużyny, nawet jeśli każdy relikt odsłoni Formę."
+              "h": "Wybierz jedną nagrodę i powtórz",
+              "p": "Każdy uprawniony gracz wybiera **jedną nagrodę** spośród odsłoniętych. Jeśli jest to pakiet dwóch schematów Forma, otrzymujesz dwa schematy. Nie dostajesz wszystkich czterech nagród drużyny, nawet jeśli w każdym relikcie wypadnie Forma."
             },
             {
-              "h": "Porównaj misje pod kątem ukończonych otwarć",
-              "p": "Szybka szczelina typu Przechwycenie (Capture) lub Eksterminacja (Exterminate) może sprawdzić się podczas krótkich sesji. Nieskończone szczeliny pozwalają otwierać więcej reliktów bez wracania do Orbitera; wyposaż świeży relikt dla każdego interwału. Wybierz dostępną misję, którą Twoja drużyna sprawnie czyści, zbierając jednocześnie Reagenty. Tryb nieskończony nie automatycznie oznacza szybszego działania."
+              "h": "Porównuj misje według liczby otwartych reliktów",
+              "p": "Szybka szczelina Capture lub Exterminate dobrze sprawdza się przy krótkich sesjach. Szczeliny typu Endless pozwalają otwierać więcej reliktów bez powrotu na Orbiter; na każdy interwał wyposaż nowy relikt. Wybierz dostępną misję, którą twoja drużyna pewnie ukończy, zbierając Reactant. Endless nie zawsze oznacza szybciej."
             }
           ]
         },
@@ -155,142 +174,142 @@
           "table": {
             "columns": [
               "Rafinacja",
-              "Jeden Pospolity slot",
-              "Jeden Niezwykły slot",
-              "Ślady Pustki (Void Traces)"
+              "Jeden slot Common",
+              "Jeden slot Uncommon",
+              "Void Traces"
             ],
             "rows": [
               [
-                "Nienaruszony (Intact)",
+                "Intact",
                 "25.33%",
                 "11%",
                 "0"
               ],
               [
-                "Wyjątkowy (Exceptional)",
+                "Exceptional",
                 "23.33%",
                 "13%",
                 "25"
               ],
               [
-                "Nienaganny (Flawless)",
+                "Flawless",
                 "20%",
                 "17%",
                 "50"
               ],
               [
-                "Promienny (Radiant)",
+                "Radiant",
                 "16.67%",
                 "20%",
                 "100"
               ]
             ],
-            "note": "Prawdopodobieństwa per slot, a nie gwarancja drużyny. Jeśli relikt wymienia Formę w wielu slotach, weź pod uwagę każdą wymienioną nagrodę Formy oraz jej ilość."
+            "note": "Prawdopodobieństwa dla pojedynczego slotu, a nie gwarancja dla drużyny. Jeśli relikt ma Forma w kilku slotach, uwzględnij każdą wymienioną nagrodę Forma i jej liczbę."
           }
         },
         {
           "type": "p",
-          "text": "[Oficjalne tabele dropów na PC](https://www.warframe.com/droptables) zawierają poszczególne nagrody z reliktów i prawdopodobieństwa. [Wyszukiwarka reliktów Formy](/forma-relics) pomaga zlokalizować węzły farmienia; sprawdź podgląd nagród w grze przed zużyciem reliktu. Informacje o podstawach rafinacji i szczelin znajdziesz w sekcji [Relikty i Ślady Pustki](/guides/relics)."
+          "text": "[Oficjalne tabele dropów na PC](https://www.warframe.com/droptables) zawierają nagrody i prawdopodobieństwa dla poszczególnych reliktów. [Wyszukiwarka reliktów z Forma](/forma-relics) pomaga znaleźć węzły do farmienia; przed zużyciem reliktu sprawdź podgląd nagród w grze. Podstawy rafinacji i szczelin znajdziesz w poradniku [Relikty i Void Traces](/guides/relics)."
         }
       ]
     },
     {
       "id": "no-relics",
-      "title": "Zdobywanie Formy bez otwierania reliktów",
+      "title": "Jak zdobyć Forma bez otwierania reliktów",
       "blocks": [
         {
           "type": "p",
-          "text": "Porównując nagrody, oddzielaj **gotowe Formy** od **schematów Form**. Gotowa Forma jest od razu gotowa do użycia; schemat nadal wymaga zasobów i czasu w Odlewni. Sprawdź również dokładny wariant: standardowa, Omni, Umbra i Stance Forma służą do różnych celów."
+          "text": "Porównując nagrody, rozróżniaj **gotową Forma** i **Forma Blueprints**. Gotowej Forma można użyć od razu; schemat wymaga jeszcze surowców i czasu w Foundry. Sprawdź też dokładny wariant: standardowa, Omni, Umbra i Stance Forma służą do różnych celów."
         },
         {
           "type": "table",
           "table": {
             "columns": [
-              "Trasa",
+              "Sposób",
               "Co sprawdzić",
-              "Kiedy to pomaga"
+              "Kiedy się przydaje"
             ],
             "rows": [
               [
-                "Rynek w grze (In-game Market)",
-                "Standardowy zestaw 3 Form jest wyceniony na 35 Platyny; sprawdź ostateczną cenę przed zakupem.",
-                "Potrzebujesz gotowej Formy natychmiast i masz na to zaplanowany budżet w Platynie."
+                "Market w grze",
+                "Standardowy 3 Forma Bundle jest wyceniony na 35 Platinum; przed zakupem sprawdź ostateczną cenę.",
+                "Potrzebujesz gotowej Forma od razu i masz na to przeznaczone Platinum."
               ],
               [
                 "Nightwave",
-                "Sprawdź obecną ścieżkę nagród pod kątem zestawu Form i jego aktualnej rangi.",
-                "I tak wykonujesz wyzwania; ranga nagrody z poprzedniego sezonu może się różnić."
+                "Sprawdź, czy w bieżącej ścieżce nagród jest Forma Bundle i na której randze.",
+                "I tak wykonujesz już wyzwania; w poprzednich sezonach ranga z tą nagrodą mogła być inna."
               ],
               [
                 "Sorties i inne pule nagród",
                 "Przeczytaj aktualną listę nagród i odróżnij losową szansę od gwarantowanej nagrody.",
-                "Zależy Ci również na innych nagrodach. Nie planuj określonej liczby rund wokół jednego szczęśliwego dropu."
+                "Zależy ci również na pozostałych nagrodach. Nie planuj stałej liczby przejść z myślą o szczęśliwym dropie."
               ],
               [
-                "Nagrody za logowanie i eventy",
-                "Prezent za logowanie do poprawki 44.1.3 zawiera 2 gotowe Formy i 100,000 Kuva do 31 grudnia 2026 o godzinie 23:59 ET. Wcześniej nieodebrana nagroda Banshee Forma podlega odrębnym uprawnieniom.",
-                "Odbierz kwalifikujący się jednorazowy prezent; użyj reliktów i craftu dla powtarzalnego źródła."
+                "Nagrody za logowanie i wydarzenia",
+                "Prezent za logowanie z Hotfix 44.1.3 zawiera 2 gotowe Forma i 100,000 Kuva i jest dostępny do 31 grudnia 2026 o 11:59 p.m. ET. Wcześniejsza, nieodebrana Forma z nagrody Banshee ma osobne warunki otrzymania.",
+                "Odbierz jednorazowy prezent, do którego masz prawo; stałe zaopatrzenie zapewnią relikty i wytwarzanie."
               ]
             ],
-            "note": "Zestaw z Rynku został wprowadzony w Specters of the Rail. Nagrody sezonowe i asortymenty wydarzeń wymagają sprawdzenia ich aktualnego stanu w grze."
+            "note": "Pakiet w Market wprowadzono w Specters of the Rail. Nagrody sezonowe i asortyment wydarzeń trzeba sprawdzać na bieżąco w grze."
           }
         },
         {
           "type": "tip",
           "title": "Zaplanuj koszt przed zakupem",
-          "text": "Jeśli handlujesz w celu zdobycia Platyny, porównaj czas potrzebny na jej zarobienie z otwieraniem reliktów i czekaniem na Odlewnię. Zostaw sobie zapas na inne priorytety, takie jak sloty w ekwipunku. Nasz [poradnik dotyczący Platyny](/guides/platinum) omawia opcje handlu."
+          "text": "Jeśli zdobywasz Platinum przez handel, porównaj czas potrzebny na jego zarobienie z otwieraniem reliktów i czekaniem na Foundry. Zostaw zapas na inne priorytety, takie jak sloty w ekwipunku. Sposoby handlu opisuje nasz [poradnik o Platinum](/guides/platinum)."
         }
       ]
     },
     {
       "id": "bulk",
-      "title": "Jak zbudować użyteczny zapas Form",
+      "title": "Jak zbudować przydatny zapas Forma",
       "blocks": [
         {
           "type": "list",
           "items": [
-            "**Utrzymuj Odlewnię w stanie aktywności, gdy potrzebujesz zapasów.** Standardowa Forma zajmuje 23 godziny. Odebranie ukończonego przedmiotu i rozpoczęcie kolejnego craftingu o zwykłej porze logowania sprawia, że codzienna dostawa staje się realna; proces ten nie uruchamia się samoczynnie.",
-            "**Zapewnij schematy i zasoby z wyprzedzeniem przed kolejną budową.** Sam duży zapas schematów nie wytworzy użytecznej Formy. Sprawdź swoje zasoby wszystkich czterech materiałów rzemieślniczych przed dłuższą sesją z reliktami.",
-            "**Najpierw ukończ jeden zaplanowany loadout.** Zaplanuj polaryzacje, których faktycznie potrzebujesz, a następnie zbuduj zapas dla kolejnego przedmiotu. Wydawanie Formy na każdy nowo zdobyty broń może pozostawić Twój główny zestaw nieukończonym.",
-            "**Porównaj gotowe nagrody z craftem.** Prezent za logowanie lub zakup na Rynku mogą ominąć czas w Odlewni. Najpierw sprawdź kwalifikowalność, daty i koszt; jednorazowy prezent nie zastępuje zrównoważonego zapasu blueprintów i surowców."
+            "**Gdy potrzebujesz zapasów, nie pozwól Foundry stać bezczynnie.** Standardowa Forma powstaje 23 godziny. Jeśli odbierasz gotowy przedmiot i uruchamiasz kolejne wytwarzanie o swojej zwykłej porze logowania, możesz zyskiwać mniej więcej jedną sztukę dziennie; produkcja nie rozpocznie się sama.",
+            "**Gromadź schematy i surowce z wyprzedzeniem.** Sam duży zapas schematów nie daje Forma gotowej do użycia. Przed długą sesją z reliktami sprawdź, ile masz każdego z czterech surowców potrzebnych do wytwarzania.",
+            "**Najpierw dokończ jeden zaplanowany zestaw wyposażenia.** Policz polaryzacje, których faktycznie wymaga, a potem buduj zapas na kolejny przedmiot. Wydawanie Forma na każdą nowo zdobytą broń może sprawić, że główny zestaw pozostanie niedokończony.",
+            "**Porównaj gotowe nagrody z wytwarzaniem.** Prezent za logowanie lub zakup w Market pozwala pominąć czas w Foundry. Najpierw sprawdź warunki, terminy i koszt; jednorazowy prezent nie zastąpi stałego dopływu schematów i surowców."
           ]
         }
       ]
     },
     {
       "id": "build",
-      "title": "Przepis na wytwarzanie Formy i jak ją zastosować",
+      "title": "Przepis na Forma i sposób jej użycia",
       "blocks": [
         {
           "type": "p",
-          "text": "Każde wytworzenie standardowej Formy zużywa **jeden schemat Formy** oraz zasoby wymienione poniżej. [Dane przedmiotów programistów społeczności Warframe](https://github.com/WFCD/warframe-items/blob/master/data/json/Misc.json) rejestrują ten przepis; [Aktualizacja 27.3](https://www.warframe.com/en/patch-notes/pc/27-3-0) ustaliła 23-godzinny czas budowy."
+          "text": "Każde wytworzenie standardowej Forma zużywa **jeden Forma Blueprint** oraz poniższe surowce. Przepis ten podają [dane o przedmiotach od Warframe Community Developers](https://github.com/WFCD/warframe-items/blob/master/data/json/Misc.json); 23-godzinny czas budowy ustalono w [Update 27.3](https://www.warframe.com/en/patch-notes/pc/27-3-0)."
         },
         {
           "type": "table",
           "table": {
             "columns": [
               "Składnik lub koszt",
-              "Dla jednej Formy"
+              "Na jedną Forma"
             ],
             "rows": [
               [
-                "Kredyty",
-                "35 000"
+                "Credits",
+                "35,000"
               ],
               [
-                "Morfiki (Morphics)",
+                "Morphics",
                 "1"
               ],
               [
-                "Sensory Neurowe (Neural Sensors)",
+                "Neural Sensors",
                 "1"
               ],
               [
-                "Neurody (Neurodes)",
+                "Neurodes",
                 "1"
               ],
               [
-                "Komórka Orokin (Orokin Cell)",
+                "Orokin Cell",
                 "1"
               ],
               [
@@ -298,17 +317,17 @@
                 "23 godziny"
               ]
             ],
-            "note": "Dwa schematy Formy wymagają dwóch osobnych procesów wytwarzania i dwukrotności tych zasobów. Schemat jest zużywany podczas rzemiosła."
+            "note": "Dwa Forma Blueprints wymagają dwóch osobnych wytworzeń i dwukrotnie większej ilości tych surowców. Schemat zostaje zużyty podczas wytwarzania."
           }
         },
         {
           "type": "p",
-          "text": "Aby spolaryzować kwalifikujący się sprzęt, otwórz **Arsenał (Arsenal) → Ulepsz (Upgrade) → Akcje (Actions) → Spolaryzuj (Polarize)**. Ostrożnie wybierz slot i docelową polaryzację, a następnie przeanalizuj potwierdzenie. Standardowa Forma może dodać, zmienić lub usunąć polaryzację i resetuje rangę przedmiotu. Pasująca polaryzacja zmniejsza koszt normalnego Moda; sloty Aury (Aura) i Postawy (Stance) wpływają na pojemność w inny sposób."
+          "text": "Aby spolaryzować obsługiwane wyposażenie, otwórz **Arsenal → Upgrade → Actions → Polarize**. Starannie wybierz slot i docelową polaryzację, a następnie sprawdź okno potwierdzenia. Standardowa Forma może dodać, zmienić lub usunąć polaryzację i resetuje rangę przedmiotu. Pasująca polaryzacja zmniejsza koszt pojemności zwykłego Moda; sloty Aura i Stance wpływają na pojemność w inny sposób."
         },
         {
           "type": "warn",
-          "title": "Potwierdź polaryzację przed wydaniem Formy",
-          "text": "Zastosowanie Formy zużywa ją. Jeśli omyłkowo wybierzesz polaryzację, [FAQ dotyczące polaryzacji wsparcia Warframe](https://support.warframe.com/hc/en-us/articles/200240380-Polarization-and-Forma-FAQ) opisuje jednorazową usługę korekty na konto: zgłoś błąd natychmiast i unikaj ponownego polaryzowania tego przedmiotu w oczekiwaniu na Wsparcie. Następnie zresetuj rangę (relevel) w odpowiednich misjach; liczba potrzebnych runów zależy od Twojej konfiguracji."
+          "title": "Potwierdź polaryzację przed wydaniem Forma",
+          "text": "Użycie Forma ją zużywa. Jeśli przez pomyłkę wybierzesz złą polaryzację, [FAQ pomocy technicznej Warframe dotyczące polaryzacji](https://support.warframe.com/hc/en-us/articles/200240380-Polarization-and-Forma-FAQ) opisuje jednorazową na konto możliwość korekty: zgłoś błąd od razu i nie polaryzuj ponownie tego przedmiotu, czekając na odpowiedź pomocy technicznej. Potem podnieś rangę przedmiotu w odpowiednich misjach; liczba przejść zależy od twojego zestawu."
         }
       ]
     },
@@ -321,118 +340,122 @@
           "table": {
             "columns": [
               "Wariant",
-              "Główny cel",
+              "Główne zastosowanie",
               "Zanim ją wydasz"
             ],
             "rows": [
               [
                 "Standardowa Forma",
-                "Wybierz normalną polaryzację dla slotu na kwalifikującym się sprzęcie.",
-                "Zaplanuj Mod, który tam umieścisz, oraz inne konfiguracje, z których korzystasz."
+                "Wybór zwykłej polaryzacji dla slotu w obsługiwanym wyposażeniu.",
+                "Zaplanuj, jaki Mod tam trafi, i uwzględnij pozostałe konfiguracje, których używasz."
               ],
               [
                 "Omni Forma",
-                "Zastosuj uniwersalną polaryzację do slotu na Mod, z wyjątkiem dopasowania polaryzacji Umbra.",
-                "Dawniej Aura Forma; Aktualizacja 38.5 rozszerzyła jej działanie poza sloty Aury."
+                "Nadaje slotowi na Mod Universal Polarity, która nie obejmuje dopasowania do polaryzacji Umbra.",
+                "Dawniej Aura Forma; Update 38.5 rozszerzył jej działanie poza sloty Aura."
               ],
               [
                 "Umbra Forma",
-                "Zastosuj polaryzację Umbra dla kompatybilnych modów Umbral lub Sacrificial.",
+                "Nadaje polaryzację Umbra dla zgodnych Modów Umbral lub Sacrificial.",
                 "Zachowaj ją dla buildu, który korzysta z tych Modów."
               ],
               [
                 "Stance Forma",
-                "Nadaj slotowi postawy (Stance) broni białej Uniwersalną Polaryzację.",
-                "Przydatne przy zamianie postaw o różnych polaryzacjach."
+                "Nadaje slotowi Stance broni białej Universal Polarity.",
+                "Przydatna przy zamienianiu Modów Stance o różnych polaryzacjach."
               ]
             ]
           }
         },
         {
           "type": "p",
-          "text": "[Informacje o aktualizacji Techrot Encore](https://www.warframe.com/en/patch-notes/pc/38-5-0) wyjaśniają zmianę dotyczącą Omni Formy i wymieniają schematy Omni Form w pulach nagród Temporal Archimedea. Szukając wariantu, sprawdź dokładną nazwę przedmiotu i pulę nagród."
+          "text": "[Informacje o aktualizacji Techrot Encore](https://www.warframe.com/en/patch-notes/pc/38-5-0) wyjaśniają zmianę związaną z Omni Forma i wymieniają Omni Forma Blueprints w pulach nagród Temporal Archimedea. Szukając konkretnego wariantu, sprawdź dokładną nazwę przedmiotu i pulę nagród."
         }
       ]
     },
     {
       "id": "how-many",
-      "title": "Ile Form potrzebuje Twój build?",
+      "title": "Ile Forma wymaga twój build?",
       "blocks": [
         {
           "type": "p",
-          "text": "Nie ma uniwersalnej liczby Form dla broni czy Warframe'a. Zależy to od istniejących polaryzacji sprzętu, modów i rang, których zamierzasz używać, ulepszeń pojemności oraz tego, czy potrzebujesz kilku konfiguracji. Arkaniki (Arcanes) nie zużywą pojemności na Mody."
+          "text": "Nie ma uniwersalnej liczby Forma dla broni ani Warframe. Zależy ona od istniejących polaryzacji wyposażenia, Modów i ich rang, których chcesz użyć, ulepszeń pojemności oraz tego, czy potrzebujesz kilku konfiguracji. Arcanes nie zużywają pojemności na Mody."
         },
         {
           "type": "steps",
           "steps": [
             {
               "h": "Zaplanuj kompletny zestaw Modów",
-              "p": "Użyj rang Modów, które chcesz osiągnąć. Sprawdź, czy Reaktor (Reactor) lub Katalizator (Catalyst) oraz wymagane odblokowania slotów są już zainstalowane; Forma ich nie zastępuje."
+              "p": "Przyjmij rangi Modów, które zamierzasz osiągnąć. Sprawdź, czy masz już zainstalowany Reactor lub Catalyst i odblokowane wymagane sloty; Forma ich nie zastępuje."
             },
             {
-              "h": "Wybierz polaryzację, która rozwiązuje rzeczywisty problem z brakiem pojemności",
-              "p": "Priorytetowo traktuj Mod o dużym koszcie, który zamierzasz zatrzymać. Przed zmianą slotu sprawdź inne konfiguracje: polaryzacja pomagająca w jednym buildzie może ograniczać inny."
+              "h": "Wybierz polaryzację, która rozwiązuje rzeczywisty brak pojemności",
+              "p": "Zacznij od kosztownego Moda, którego zamierzasz używać na stałe. Przed zmianą slotu sprawdź pozostałe konfiguracje: polaryzacja, która pomaga w jednym buildzie, może ograniczać inny."
             },
             {
-              "h": "Zastosuj, zresetuj rangę i przetestuj przed dodaniem kolejnych",
-              "p": "Zatrzymaj się, gdy build pasuje i działa zgodnie z zamierzeniami. Niektóre elementy sprzętu mają specjalny przebieg progresji rang po użyciu Formy; sprawdź zasady danego przedmiotu niezależnie od jego natychmiastowych potrzeb na pojemność Modów."
+              "h": "Zastosuj, podnieś rangę i przetestuj, zanim dodasz kolejne",
+              "p": "Przestań, gdy build się mieści i działa zgodnie z założeniami. Część wyposażenia ma specjalną progresję rang po użyciu Forma; zasady dla takiego przedmiotu sprawdź niezależnie od jego bieżącego zapotrzebowania na pojemność."
             }
           ]
         },
         {
           "type": "p",
-          "text": "Więcej informacji na temat szerszego planu budowy znajdziesz w poradniku [Jak zbudować Warframe lub broń](/guides/builds). W przypadku braków materiałów rzemieślniczych skorzystaj z [poradnika farmienia zasobów](/guides/resources)."
+          "text": "Szerzej o planowaniu buildu przeczytasz w poradniku [Jak zbudować Warframe lub broń](/guides/builds). Jeśli brakuje ci materiałów do wytwarzania, skorzystaj z [poradnika o farmieniu surowców](/guides/resources)."
         }
       ]
     }
   ],
   "faqs": [
     {
-      "q": "Dlaczego otworzyłem kilka reliktów i nie dostałem żadnej Formy?",
-      "a": "Nagrody z reliktów są losowe, więc może zdarzyć się zła passa (dry streak). Sprawdź, czy Twój relikt zawiera Formę, przejrzyj jego slot nagrody i spełnij wymagania dotyczące otwierania. Drużyna zapewnia większą liczbę możliwych wyborów, ale nie gwarantuje Formy."
+      "q": "Kiedy kończy się świąteczny alert z gotową Forma?",
+      "a": "3 stycznia 2027 o 11 a.m. ET (16:00 UTC). Ukończ wcześniej alert w Origin System; okno na Umbra Forma zamknęło się 26 grudnia."
     },
     {
-      "q": "Czy powinienem uczynić relikty Formy Promiennymi (Radiant)?",
-      "a": "Najpierw sprawdź slot. Nienaruszony (Intact) sprzyja Pospolitej nagrodzie Formy; rafinacja zwiększa szansę na Niezwykłą nagrodę. Niezwykłe nagrody Formy zawierają dwa schematy. Porównaj korzyść z wymagającą się ilością Śladów Pustki (Void Traces)."
+      "q": "Dlaczego po otwarciu kilku reliktów nie mam żadnej Forma?",
+      "a": "Nagrody z reliktów są losowe, więc zła passa może się zdarzyć. Sprawdź, czy twój relikt zawiera Forma i w którym slocie, oraz spełnij warunki otwarcia. Drużyna daje większy wybór, ale nie gwarantuje Forma."
     },
     {
-      "q": "Czy pełna drużyna daje mi cztery Formy na rundę?",
-      "a": "Nie. Każdy uprawniony gracz wybiera jedną z odsłoniętych nagród. Nagroda w postaci dwóch schematów daje Ci dwa schematy, ale nie możesz zabrać wszystkich czterech nagród drużyny."
+      "q": "Czy relikty z Forma warto ulepszać do Radiant?",
+      "a": "Najpierw sprawdź slot. Intact sprzyja nagrodzie Forma w slocie Common; rafinacja zwiększa szansę na nagrodę Uncommon. Nagrody Forma w slocie Uncommon zawierają dwa schematy. Porównaj tę korzyść z liczbą wymaganych Void Traces."
     },
     {
-      "q": "Czy mogę zdobyć gotową Formę bez czekania na Odlewnię?",
-      "a": "Tak. Zaloguj się po poprawce 44.1.3, aby otrzymać 2 gotowe Formy i 100,000 Kuva przed 31 grudnia 2026 o godzinie 23:59 ET. Kwalifikują się wszyscy gracze, łącznie z tymi, którzy otrzymali Banshee. Oddzielnie gracze, którzy nie otrzymali wiadomości z Banshee z aktualizacji 44, mogą nadal ubiegać się o jej jedną Formę do 31 grudnia 2026; tej wcześniejszej nagrody nie można odebrać dwukrotnie. Rynek w grze sprzedaje również zbudowaną Formę. Plague Star dobiegło końca."
+      "q": "Czy pełna drużyna daje mi cztery Forma na rundę?",
+      "a": "Nie. Każdy uprawniony gracz wybiera jedną z odsłoniętych nagród. Nagroda z dwoma schematami daje ci dwa schematy, ale nie możesz zabrać wszystkich czterech nagród drużyny."
     },
     {
-      "q": "Jak długo trwa wytwarzanie Formy?",
-      "a": "Standardowa Forma zajmuje 23 godziny. Każde wytwarzanie zużywa jeden schemat, 35 000 Kredytów, jeden Morfik (Morphics), jeden Sensor Nerwowy (Neural Sensor), jeden Neurod (Neurodes) oraz jedną Komórkę Orokin (Orokin Cell). Odbierz ukończoną Formę przed rozpoczęciem kolejnego craftingu."
+      "q": "Czy można zdobyć gotową Forma bez czekania na Foundry?",
+      "a": "Tak. Zaloguj się po Hotfix 44.1.3 przed 31 grudnia 2026 o 11:59 p.m. ET, aby otrzymać 2 gotowe Forma i 100,000 Kuva. Kwalifikują się wszyscy gracze, także ci, którzy otrzymali Banshee. Niezależnie od tego gracze, do których nie dotarła wiadomość z Banshee z Update 44, mogą nadal odebrać związaną z nią jedną Forma do 31 grudnia 2026; tej wcześniejszej nagrody nie można odebrać dwukrotnie. Gotową Forma sprzedaje też Market w grze. Plague Star już się zakończył."
+    },
+    {
+      "q": "Ile trwa wytwarzanie Forma?",
+      "a": "Standardowa Forma powstaje 23 godziny. Każde wytworzenie zużywa jeden schemat, 35,000 Credits, jeden Morphics, jeden Neural Sensors, jeden Neurodes i jeden Orokin Cell. Odbierz gotową Forma, zanim rozpoczniesz kolejne wytwarzanie."
     },
     {
       "q": "Czy Omni Forma to to samo co Umbra Forma?",
-      "a": "Nie. Omni Forma, wcześniej nazywana Aura Formą, zapewnia Uniwersalną Polaryzację, która wyklucza dopasowanie Umbra. Umbra Forma nakłada dedykowaną polaryzację Umbra. Wybierz wariant odpowiedni dla Modów, które faktycznie zamierzasz wyposażyć."
+      "a": "Nie. Omni Forma, dawniej zwana Aura Forma, daje Universal Polarity, która nie obejmuje dopasowania do Umbra. Umbra Forma nadaje osobną polaryzację Umbra. Wybierz wariant odpowiedni do Modów, których faktycznie zamierzasz użyć."
     },
     {
-      "q": "Ile Form powinienem włożyć w build?",
-      "a": "Użyj liczby potrzebnej dla wybranych przez Ciebie Modów i konfiguracji. Najpierw zaplanuj pojemność i polaryzacje, a następnie zresetuj rangę i przetestuj po każdym zastosowaniu. Nie ma stałej liczby, której potrzebuje każdy build."
+      "q": "Ile Forma należy włożyć w build?",
+      "a": "Tyle, ile wymagają wybrane Mody i konfiguracje. Najpierw zaplanuj pojemność i polaryzacje, a po każdym użyciu podnieś rangę i przetestuj. Nie ma stałej liczby odpowiedniej dla każdego buildu."
     }
   ],
   "related": [
     {
-      "label": "Które relikty dają Formę?",
+      "label": "Z których reliktów wypada Forma?",
       "to": "/forma-relics",
-      "note": "Znajdź nagrody w postaci Form i miejsca ich farmienia z reliktów.",
+      "note": "Znajdź nagrody Forma i miejsca farmienia reliktów, które je zawierają.",
       "icon": "cube-outline"
     },
     {
-      "label": "Relikty i Ślady Pustki",
+      "label": "Relikty i Void Traces",
       "to": "/guides/relics",
-      "note": "Otwieranie reliktów, ich rafinacja i wybieranie nagród.",
+      "note": "Otwieranie reliktów, ich rafinacja i wybór nagród.",
       "icon": "cube-scan"
     },
     {
-      "label": "Jak zarabiać Platynę",
+      "label": "Jak zarobić Platinum",
       "to": "/guides/platinum",
-      "note": "Opcje handlu przy planowaniu budżetu na gotową Formę.",
+      "note": "Możliwości handlu, gdy planujesz budżet na gotową Forma.",
       "icon": "currency-usd"
     },
     {
@@ -444,23 +467,27 @@
     {
       "label": "Jak zbudować Warframe lub broń",
       "to": "/guides/builds",
-      "note": "Zaplanuj Mody i pojemność przed wydaniem Formy.",
+      "note": "Zaplanuj Mody i pojemność przed wydaniem Forma.",
       "icon": "wrench-outline"
     },
     {
       "label": "Farmienie reliktów",
       "to": "/relic-farming",
-      "note": "Zlokalizuj relikty potrzebne do Twojej kolejnej sesji otwierania.",
+      "note": "Znajdź relikty potrzebne na następną sesję ich otwierania.",
       "icon": "map-marker-outline"
     },
     {
-      "label": "Farmienie zasobów",
+      "label": "Farmienie surowców",
       "to": "/guides/resources",
-      "note": "Przygotuj materiały do kolejnego rzemiosła w Odlewni.",
+      "note": "Przygotuj materiały do kolejnego wytwarzania w Foundry.",
       "icon": "database-outline"
     }
   ],
   "sources": [
+    {
+      "label": "Warframe — Warframe Over the Holidays (December 24, 2026)",
+      "href": "https://www.warframe.com/en/news/warframe-over-the-holidays"
+    },
     {
       "label": "Warframe — Hotfix 44.1.3: Arsenal Retuning login gift (October 22, 2026)",
       "href": "https://www.warframe.com/en/patch-notes/pc/44-1-3"

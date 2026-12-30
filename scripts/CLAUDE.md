@@ -14,7 +14,7 @@ Backend/build tooling. Not the `sync_*.ts` importers (those live at repo root an
 - **`gen-repo-index.mjs`** — regenerates `docs/repo-map.md` (routes, endpoints, services, i18n
   sizes) from source. `npm run repo:index` writes it; `npm run repo:index:check` (CI gate) fails
   if it's stale. Run the writer after adding a route/endpoint/page/service/i18n module.
-- **i18n tooling** — `tr-file.mjs` (fill missing locale keys via Gemini), `i18n-gaps.mjs`,
+- **i18n tooling** — `tr-file.mjs` (fill missing locale keys, `--engine claude`), `i18n-gaps.mjs`,
   `i18n-verify.mjs`, `dump-i18n-en.mjs`, `seo-i18n-gen.mjs`, `translate-*.mjs`. Frontend i18n
   build (`build-locales.mts`, `i18n-check.mts`) lives under `app/scripts/`, not here.
 - **`enrich-tools.ts`** — enriches the community-tools directory (whois/github/screenshots).
@@ -41,7 +41,9 @@ Backend/build tooling. Not the `sync_*.ts` importers (those live at repo root an
 
 - Node scripts are `.mjs` (ESM) or `.mts`/`.ts` run via `ts-node`/`tsx`. `app/` is
   `type: module`; the repo root is CommonJS — `.mjs` is safe in both.
-- Gemini scripts need `GEMINI_API_KEY` / `@google/genai` (already a devDependency).
+- Translate with `--engine claude` (`tr-file.mjs`, `translate-guides.mjs`; the Claude CLI on the plan login, no key). The
+  Gemini key answers 403. `--engine free` (Google) writes wrong trading words: never for labels. The words of each
+  language live in `lib/game-glossary.mjs`. After a change in `farmIndex.ts` run `translate-farm-index.mjs`.
 - `translate-guides.mjs` defaults to one worker and spaces API requests at least 13 seconds
   apart, including retries. `TRANSLATE_INTERVAL_MS` can increase that interval. A daily quota
   or access error stops unstarted jobs while preserving completed snapshots; a transient 503

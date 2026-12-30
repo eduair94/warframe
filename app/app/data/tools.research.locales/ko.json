@@ -3614,5 +3614,87 @@
     "dataConfidence": "high",
     "youtube": [],
     "otherReviews": []
+  },
+  "tenno-market": {
+    "slug": "tenno-market",
+    "oneLiner": "무엇을 팔지 결정할 때 쓰는 무료 Warframe.market 도우미로, 실시간 가격, 마진, 성유물 가치, 시장 동향, ducat 효율을 브라우저 탭 하나에서 확인할 수 있습니다.",
+    "overview": "TennoMarket은 무엇을 팔지 결정할 때 Warframe.market과 스프레드시트를 번갈아 오가는 일을 대신하기 위해 만든 1인 사이드 프로젝트입니다. Warframe.market의 공개 가격을 WFCD 드롭 데이터 및 WarframeStatus 월드 스테이트 데이터와 결합해 아이템, 성유물, 시장, ducat을 둘러볼 수 있는 화면으로 보여 줍니다. 공개 페이지에 따르면 시장 데이터는 15분마다 자동으로 갱신되며 핵심 도구는 계정 없이 사용할 수 있습니다.",
+    "keyFeatures": [
+      "성유물 Advisor는 실제 드롭 확률을 사용해 온전한 성유물의 예상 platinum 가치 순위를 매깁니다",
+      "실시간 구매가와 판매가, 마진, 가격 기록을 제공하는 거래 가능 아이템 목록",
+      "가치가 가장 높고 거래가 가장 활발한 아이템의 시장 개요",
+      "Prime 부품을 팔지 분해할지 결정하기 위한 ducat 효율 비교",
+      "Void Trader, Nightwave, Sortie, Steel Path의 실시간 월드 스테이트 요약",
+      "핵심 도구는 계정 없이 웹에서 무료로 이용 가능",
+      "선택 사항인 관심 목록, 가격 알림, 인벤토리 보관함",
+      "가격, 성유물, Ducat 조회용 Discord 봇 명령어"
+    ],
+    "bestFor": "쌓여 있는 거래 가능 아이템을 정리하면서 Warframe.market 가격과 스프레드시트 방식의 판매 판단을 한곳에서 원하는 플레이어.",
+    "pros": [
+      "자주 하는 여러 판매 확인 작업을 웹 앱 하나에 통합",
+      "Warframe.market, WFCD, WarframeStatus의 공개 데이터 사용",
+      "핵심 도구는 설치나 계정이 필요 없음",
+      "팔지 보관할지, 팔지 ducat으로 바꿀지에 대한 실용적인 판단에 명확히 초점",
+      "사이트 밖에서 빠르게 조회할 수 있는 Discord 봇 포함"
+    ],
+    "cons": [
+      "비교적 최근에 시작한 1인 프로젝트로, 아직 독립적인 커뮤니티 피드백이 제한적",
+      "시장 데이터는 모든 주문을 즉시 반영하지 않고 15분마다 갱신",
+      "관심 목록, 알림, 인벤토리 보관함은 계정 필요"
+    ],
+    "sentimentSummary": "TennoMarket은 비교적 새로운 독립 프로젝트이므로 뚜렷한 합의를 이룰 만큼의 공개 커뮤니티 피드백이 아직 없습니다. 이 항목은 운영 중인 사이트와 제작자의 공개 설명을 바탕으로 작성했습니다. 목적이 뚜렷한 작업 흐름은 유망하지만, 거래자는 주문을 등록하기 전에 Warframe.market에서 최종 가격을 확인해야 합니다.",
+    "safety": {
+      "rating": "safe",
+      "notes": "핵심 도구는 브라우저에서 작동하고 공개 커뮤니티 데이터를 사용하며, Warframe이나 Warframe.market 로그인이 필요하지 않습니다. 선택 사항인 Tenno Market 계정을 만들면 저장 기능을 사용할 수 있습니다. 다른 서드파티 시장 도우미와 마찬가지로, 거래를 마치기 전에 Warframe.market에서 실시간 주문을 확인하세요."
+    },
+    "tier": "situational",
+    "tierReason": "판매 계획과 ducat 관련 결정에 유용하고 목적이 뚜렷한 도우미입니다. 아직 새로운 도구이므로, 독립적인 커뮤니티 피드백이 더 쌓일 때까지는 순위를 보수적으로 유지합니다.",
+    "dataConfidence": "medium",
+    "reddit": [
+      {
+        "title": "Made a free Warframe.market tool site, would appreciate some eyes on it",
+        "url": "https://www.reddit.com/r/Warframe/comments/1v40y5x/made_a_free_warframemarket_tool_site_would/",
+        "subreddit": "Warframe",
+        "sentiment": "positive"
+      }
+    ],
+    "youtube": [],
+    "trustpilot": null,
+    "otherReviews": []
+  },
+  "tipsycontent-checklist": {
+    "slug": "tipsycontent-checklist",
+    "oneLiner": "Warframe의 일일, 주간, 순환 과제를 위한 브라우저 체크리스트로, 알아보기 쉬운 UTC 초기화 타이머가 함께 제공됩니다.",
+    "overview": "TipsyContent의 Warframe Checklist는 반복되는 성장 숙제를 한곳에 모아 줍니다. 일일, 주간, 기타 순환 과제를 구분하고, 일일 및 주간 초기화 카운트다운을 보여 주며, 포르마 제작, Syndicate 평판, Nightwave, 두 가지 Duviri Circuit, Archon Hunts, Netracells, Baro Ki'Teer, 상인 교환 같은 항목의 알림을 다룹니다.",
+    "keyFeatures": [
+      "UTC 기준 일일 및 주간 초기화 카운트다운",
+      "일일, 주간, 기타 과제별로 나뉜 열",
+      "각 반복 활동을 위한 완료 체크 기능",
+      "Nightwave, Circuit, Archon Hunts, Netracells, Baro, Syndicates, 제작까지 지원",
+      "각 알림의 용도를 알려 주는 짧은 과제 설명"
+    ],
+    "bestFor": "Warframe의 수많은 일일 및 주간 반복 활동을 가벼운 알림판 하나로 관리하고 싶은 플레이어.",
+    "pros": [
+      "설치 없이 브라우저에서 작동",
+      "반복되는 성장 과제를 폭넓게 지원",
+      "초기화 타이머로 주기를 바로 파악 가능",
+      "단순한 체크리스트 구성이라 한눈에 훑어보기 편함"
+    ],
+    "cons": [
+      "체크리스트 완료는 직접 표시해야 하며 게임 데이터로 확인되지 않음",
+      "새로 추가되거나 변경된 로테이션은 사이트에서 과제 목록을 최신 상태로 유지해야 반영됨"
+    ],
+    "sentimentSummary": "이 항목은 실제 도구 자체를 바탕으로 작성되었습니다. 더 폭넓은 평가를 내리기에는 아직 독립적인 커뮤니티 피드백이 충분하지 않습니다.",
+    "safety": {
+      "rating": "safe",
+      "notes": "이 체크리스트는 브라우저 기반 알림 도구이며 Warframe 클라이언트나 Warframe 계정에 접근할 필요가 없습니다."
+    },
+    "tier": "situational",
+    "tierReason": "여러 반복 활동을 동시에 챙겨야 하는 플레이어에게 유용한 편의 도구지만, 게임 내 알림만으로 루틴을 충분히 관리할 수 있다면 필요하지 않습니다.",
+    "dataConfidence": "medium",
+    "reddit": [],
+    "youtube": [],
+    "trustpilot": null,
+    "otherReviews": []
   }
 }

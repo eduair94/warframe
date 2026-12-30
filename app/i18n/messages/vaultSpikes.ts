@@ -67,7 +67,7 @@ export default {
       hero: {
         title: 'Primes vedados que vuelven a {climbing}.',
         titleClimbing: 'subir',
-        lede: "Sigue los cambios de precio de los objetos Prime en la bóveda con nuestro historial diario del mercado. Compara los movimientos recientes con los anuncios actuales y la disponibilidad en Prime Resurgence. Las reliquias existentes pueden seguir proporcionando piezas Prime, y estar en la bóveda no garantiza que los precios suban.",
+        lede: "Sigue los cambios de precio de los objetos Prime vedados con nuestro historial diario del mercado. Compara los movimientos recientes con los anuncios actuales y la disponibilidad en Prime Resurgence. Las reliquias existentes pueden seguir proporcionando piezas Prime, y que un objeto esté vedado no garantiza que su precio suba.",
         dealLabel: 'Mayor pico de la bóveda · {window}',
         dealSub: '{price}p · vol {vol}',
       },
@@ -124,8 +124,8 @@ export default {
       hero: {
         title: 'Primes vedados que voltam a {climbing}.',
         titleClimbing: 'subir',
-        lede: "Acompanhe as mudanças de preço dos itens Prime no Cofre usando nosso histórico diário de mercado. Compare os movimentos recentes com os anúncios atuais e a disponibilidade na Prime Resurgence. As relíquias existentes ainda podem fornecer peças Prime, e estar no Cofre não garante que os preços subam.",
-        dealLabel: 'Maior pico do cofre · {window}',
+        lede: "Acompanhe as mudanças de preço dos itens Prime vedados usando nosso histórico diário de mercado. Compare os movimentos recentes com os anúncios atuais e a disponibilidade na Prime Resurgence. As relíquias existentes ainda podem fornecer peças Prime, e estar vedado não garante que os preços subam.",
+        dealLabel: 'Maior pico entre os vedados · {window}',
         dealSub: '{price}p · vol {vol}',
       },
       stats: {
@@ -172,31 +172,31 @@ export default {
         spikeTracked: 'pico {window} · {days} dias monitorados',
       },
       disclaimer:
-        'A variação é medida na nossa própria série diária de preços (preço médio de comércio, recorrendo à ordem de venda). «Vedado» reflete a marca de disponibilidade atual do item; um item recém-vedado precisa de alguns dias de histórico antes que seu pico apareça aqui — a cobertura cresce a cada dia que a sincronização é executada.',
+        'A variação é medida na nossa própria série diária de preços (preço médio de negociação, recorrendo à ordem de venda). “Vedado” reflete o indicador de disponibilidade atual do item; um item recém-vedado precisa de alguns dias de histórico antes que seu pico apareça aqui — a cobertura cresce a cada dia que a sincronização é executada.',
     },
   },
   de: {
     vaultSpikes: {
-      eyebrow: 'Warframe Market · Feed der Vault-Anstiege',
+      eyebrow: 'Warframe Market · Feed der Preissprünge im Tresor',
       hero: {
-        title: 'Gevaultete Primes, die wieder {climbing}.',
+        title: 'Primes im Tresor, die wieder {climbing}.',
         titleClimbing: 'steigen',
-        lede: "Verfolge Preisänderungen von Prime-Gegenständen im Vault anhand unserer täglichen Markthistorie. Vergleiche die jüngste Entwicklung mit aktuellen Verkaufsangeboten und der Verfügbarkeit in Prime Resurgence. Vorhandene Relikte können weiterhin Prime-Teile liefern; der Vault-Status garantiert keine steigenden Preise.",
-        dealLabel: 'Größter Vault-Anstieg · {window}',
+        lede: "Verfolge Preisänderungen von Prime-Gegenständen im Tresor anhand unserer täglichen Markthistorie. Vergleiche die jüngste Entwicklung mit aktuellen Verkaufsangeboten und der Verfügbarkeit in Prime Resurgence. Vorhandene Relikte können weiterhin Prime-Teile liefern; der Tresor-Status garantiert keine steigenden Preise.",
+        dealLabel: 'Größter Preissprung im Tresor · {window}',
         dealSub: '{price}p · vol {vol}',
       },
       stats: {
-        vaultedTracked: 'gevaultet erfasst',
+        vaultedTracked: 'im Tresor erfasst',
         climbingNow: 'steigen jetzt',
         biggestSpike: 'größter Anstieg',
         avgSpike: 'ø Anstieg',
       },
       filters: {
-        search: 'Objekt suchen',
+        search: 'Gegenstand suchen',
         window: 'Zeitraum',
         filter: 'Filter',
         onlyClimbing: 'Nur steigende',
-        count: '{n} Objekt | {n} Objekte',
+        count: '{n} Gegenstand | {n} Gegenstände',
       },
       categories: {
         All: 'Alle',
@@ -211,16 +211,16 @@ export default {
         Other: 'Sonstige',
       },
       loadError: 'Analysedaten konnten nicht geladen werden. Der Markt-Dienst wacht vielleicht gerade auf — versuche es neu zu laden.',
-      empty: "Gerade steigt kein gevaultetes Objekt — entweder sind die Preise flach oder der Verlauf sammelt sich noch an. Deaktiviere 'Nur steigende', um alle gevaulteten Objekte zu sehen.",
+      empty: "Gerade steigt kein Gegenstand im Tresor — entweder stagnieren die Preise oder der Verlauf sammelt sich noch an. Deaktiviere 'Nur steigende', um alle Gegenstände im Tresor zu sehen.",
       table: {
-        item: 'Objekt',
+        item: 'Gegenstand',
         price: 'Preis',
         vsLow: 'vs Tief',
         vol: 'Vol',
         history: 'Verlauf',
       },
       row: {
-        vaulted: 'GEVAULTET',
+        vaulted: 'IM TRESOR',
         tracked: '{n}d erfasst',
       },
       card: {
@@ -229,21 +229,21 @@ export default {
         spikeTracked: 'Anstieg {window} · {days} Tage erfasst',
       },
       disclaimer:
-        'Die Änderung wird auf unserer eigenen täglichen Preisreihe gemessen (durchschnittlicher Handelspreis, ersatzweise die Verkaufsorder). „Gevaultet“ spiegelt die aktuelle Verfügbarkeitsmarkierung des Objekts wider; ein frisch gevaultetes Objekt braucht einige Tage Verlauf, bevor sein Anstieg hier erscheint — die Abdeckung wächst mit jedem Tag, an dem die Synchronisierung läuft.',
+        'Die Änderung wird auf unserer eigenen täglichen Preisreihe gemessen (durchschnittlicher Handelspreis, ersatzweise der Verkaufspreis). „Im Tresor“ spiegelt die aktuelle Verfügbarkeitsmarkierung des Gegenstands wider; ein frisch in den Tresor gewanderter Gegenstand braucht einige Tage Verlauf, bevor sein Anstieg hier erscheint — die Abdeckung wächst mit jedem Tag, an dem die Synchronisierung läuft.',
     },
   },
   fr: {
     vaultSpikes: {
-      eyebrow: 'Warframe Market · Fil des pics du Vault',
+      eyebrow: 'Warframe Market · Fil des pics au coffre',
       hero: {
-        title: 'Les Primes vaultés qui {climbing} à nouveau.',
+        title: 'Les Primes au coffre qui {climbing} à nouveau.',
         titleClimbing: 'remontent',
-        lede: "Suivez l'évolution des prix des objets Prime du Vault grâce à notre historique quotidien du marché. Comparez les mouvements récents aux annonces actuelles et à la disponibilité dans Prime Resurgence. Les reliques existantes peuvent toujours fournir des pièces Prime, et le statut Vault ne garantit pas une hausse des prix.",
-        dealLabel: 'Plus gros pic du Vault · {window}',
+        lede: "Suivez l'évolution des prix des objets Prime au coffre grâce à notre historique quotidien du marché. Comparez les mouvements récents aux annonces actuelles et à la disponibilité dans Prime Resurgence. Les reliques existantes peuvent toujours fournir des pièces Prime, et le statut « au coffre » ne garantit pas une hausse des prix.",
+        dealLabel: 'Plus gros pic au coffre · {window}',
         dealSub: '{price}p · vol {vol}',
       },
       stats: {
-        vaultedTracked: 'vaultés suivis',
+        vaultedTracked: 'au coffre suivis',
         climbingNow: 'en hausse',
         biggestSpike: 'plus gros pic',
         avgSpike: 'pic moy.',
@@ -258,7 +258,7 @@ export default {
       categories: {
         All: 'Tous',
         Warframe: 'Warframe',
-        Primary: 'Primaire',
+        Primary: 'Principale',
         Secondary: 'Secondaire',
         Melee: 'Mêlée',
         Mod: 'Mod',
@@ -268,16 +268,16 @@ export default {
         Other: 'Autres',
       },
       loadError: 'Impossible de charger les analyses. Le service de marché est peut-être en train de démarrer — essaie de rafraîchir.',
-      empty: "Aucun objet vaulté n'est en hausse pour le moment — soit les prix sont plats, soit l'historique s'accumule encore. Désactive 'En hausse uniquement' pour voir tous les objets vaultés.",
+      empty: "Aucun objet au coffre n'est en hausse pour le moment — soit les prix sont plats, soit l'historique s'accumule encore. Désactive 'En hausse uniquement' pour voir tous les objets au coffre.",
       table: {
         item: 'Objet',
         price: 'Prix',
-        vsLow: 'vs Bas',
+        vsLow: 'vs min.',
         vol: 'Vol',
         history: 'Historique',
       },
       row: {
-        vaulted: 'VAULTÉ',
+        vaulted: 'AU COFFRE',
         tracked: '{n}j suivis',
       },
       card: {
@@ -286,18 +286,18 @@ export default {
         spikeTracked: 'pic {window} · {days} jours suivis',
       },
       disclaimer:
-        "La variation est mesurée sur notre propre série de prix quotidiens (prix d'échange moyen, à défaut l'ordre de vente). « Vaulté » reflète l'indicateur de disponibilité actuel de l'objet ; un objet fraîchement vaulté a besoin de quelques jours d'historique avant que son pic n'apparaisse ici — la couverture grandit chaque jour où la synchronisation s'exécute.",
+        "La variation est mesurée sur notre propre série de prix quotidiens (prix d'échange moyen, à défaut le prix de vente). « Au coffre » reflète l'indicateur de disponibilité actuel de l'objet ; un objet récemment mis au coffre a besoin de quelques jours d'historique avant que son pic n'apparaisse ici — la couverture grandit chaque jour où la synchronisation s'exécute.",
     },
   },
   ru: {
     vaultSpikes: {
-      eyebrow: 'Warframe Market · Лента скачков хранилища',
+      eyebrow: 'Warframe Market · Скачки цен в хранилище',
       hero: {
-        title: 'Primes из хранилища, которые снова {climbing}.',
+        title: 'Prime из хранилища, которые снова {climbing}.',
         titleClimbing: 'растут',
         lede: "Отслеживайте изменения цен на предметы Prime из Хранилища по нашей ежедневной истории рынка. Сравнивайте недавнюю динамику с текущими объявлениями и доступностью в Prime Resurgence. Из уже имеющихся реликвий по-прежнему можно получать детали Prime, а нахождение в Хранилище не гарантирует роста цен.",
-        dealLabel: 'Крупнейший скачок хранилища · {window}',
-        dealSub: '{price}p · vol {vol}',
+        dealLabel: 'Крупнейший скачок в хранилище · {window}',
+        dealSub: '{price}p · объём {vol}',
       },
       stats: {
         vaultedTracked: 'отслежено в хранилище',
@@ -310,7 +310,7 @@ export default {
         window: 'Период',
         filter: 'Фильтр',
         onlyClimbing: 'Только растущие',
-        count: '{n} предмет | {n} предметов',
+        count: '{n} предмет | {n} предмета | {n} предметов',
       },
       categories: {
         All: 'Все',
@@ -330,7 +330,7 @@ export default {
         item: 'Предмет',
         price: 'Цена',
         vsLow: 'vs мин.',
-        vol: 'Vol',
+        vol: 'Объём',
         history: 'История',
       },
       row: {
@@ -338,7 +338,7 @@ export default {
         tracked: '{n}д отслеж.',
       },
       card: {
-        sub: '{price}p · vol {vol}',
+        sub: '{price}p · объём {vol}',
         change: 'изменение',
         spikeTracked: 'скачок {window} · {days} дн. отслеж.',
       },
@@ -352,9 +352,9 @@ export default {
       hero: {
         title: '다시 {climbing} 볼트된 Prime.',
         titleClimbing: '오르는',
-        lede: "일별 시장 기록으로 프라임 볼트에 들어간 아이템의 가격 변화를 추적하세요. 최근 동향을 현재 판매 목록 및 프라임 리서전스에서의 획득 가능 여부와 비교하세요. 기존 성유물에서도 여전히 프라임 부품을 얻을 수 있으며, 프라임 볼트에 들어갔다고 가격 상승이 보장되지는 않습니다.",
+        lede: "일별 시장 기록으로 볼트된 Prime 아이템의 가격 변화를 추적하세요. 최근 동향을 현재 판매 목록 및 Prime Resurgence에서의 획득 가능 여부와 비교하세요. 기존 성유물에서도 여전히 Prime 부품을 얻을 수 있으며, 볼트되었다고 가격 상승이 보장되지는 않습니다.",
         dealLabel: '최대 볼트 급등 · {window}',
-        dealSub: '{price}p · vol {vol}',
+        dealSub: '{price}p · 거래량 {vol}',
       },
       stats: {
         vaultedTracked: '볼트 추적 중',
@@ -387,7 +387,7 @@ export default {
         item: '아이템',
         price: '가격',
         vsLow: '최저 대비',
-        vol: 'Vol',
+        vol: '거래량',
         history: '기록',
       },
       row: {
@@ -395,7 +395,7 @@ export default {
         tracked: '{n}일 추적',
       },
       card: {
-        sub: '{price}p · vol {vol}',
+        sub: '{price}p · 거래량 {vol}',
         change: '변동',
         spikeTracked: '{window} 급등 · {days}일 추적',
       },
@@ -409,12 +409,12 @@ export default {
       hero: {
         title: '再び{climbing}ヴォルト入りPrime。',
         titleClimbing: '上昇する',
-        lede: "日々の市場履歴を使い、Prime Vault入りしたアイテムの価格変動を追跡できます。最近の値動きと現在の出品、Prime Resurgenceでの入手可否を比較しましょう。既存のレリックからもPrimeパーツは入手できるため、Vault入りしているだけで値上がりが保証されるわけではありません。",
+        lede: "日々の市場履歴を使い、ヴォルト入りしたPrimeアイテムの価格変動を追跡できます。最近の値動きと現在の出品、Prime Resurgenceでの入手可否を比較しましょう。既存のレリックからもPrimeパーツは入手できるため、ヴォルト入りしているだけで値上がりが保証されるわけではありません。",
         dealLabel: '最大のヴォルト急騰 · {window}',
-        dealSub: '{price}p · vol {vol}',
+        dealSub: '{price}p · 取引量 {vol}',
       },
       stats: {
-        vaultedTracked: 'ヴォルト追跡中',
+        vaultedTracked: 'ヴォルト入り追跡数',
         climbingNow: '上昇中',
         biggestSpike: '最大の急騰',
         avgSpike: '平均急騰',
@@ -444,7 +444,7 @@ export default {
         item: 'アイテム',
         price: '価格',
         vsLow: '最安値比',
-        vol: 'Vol',
+        vol: '取引量',
         history: '履歴',
       },
       row: {
@@ -452,7 +452,7 @@ export default {
         tracked: '{n}日追跡',
       },
       card: {
-        sub: '{price}p · vol {vol}',
+        sub: '{price}p · 取引量 {vol}',
         change: '変動',
         spikeTracked: '{window}の急騰 · {days}日追跡',
       },
@@ -466,9 +466,9 @@ export default {
       hero: {
         title: '重新{climbing}的绝版 Prime。',
         titleClimbing: '上涨',
-        lede: "利用每日市场历史记录追踪已入库Prime物品的价格变化。将近期走势与当前挂单及Prime Resurgence的供应情况进行比较。现有遗物仍可产出Prime部件，入库并不保证价格上涨。",
+        lede: "利用每日市场历史记录追踪绝版 Prime 物品的价格变化。将近期走势与当前挂单及 Prime 重生的供应情况进行比较。现有遗物仍可产出 Prime 部件，绝版并不保证价格上涨。",
         dealLabel: '最大绝版飙升 · {window}',
-        dealSub: '{price}p · vol {vol}',
+        dealSub: '{price}p · 成交量 {vol}',
       },
       stats: {
         vaultedTracked: '绝版追踪中',
@@ -490,7 +490,7 @@ export default {
         Secondary: '次要武器',
         Melee: '近战',
         Mod: 'Mod',
-        Sentinel: '哨兵',
+        Sentinel: '守护',
         Companion: '伙伴',
         Arcane: '赋能',
         Other: '其他',
@@ -500,8 +500,8 @@ export default {
       table: {
         item: '物品',
         price: '价格',
-        vsLow: '较最低',
-        vol: 'Vol',
+        vsLow: '较低点',
+        vol: '成交量',
         history: '历史',
       },
       row: {
@@ -509,12 +509,12 @@ export default {
         tracked: '已追踪 {n} 天',
       },
       card: {
-        sub: '{price}p · vol {vol}',
+        sub: '{price}p · 成交量 {vol}',
         change: '变化',
         spikeTracked: '{window} 飙升 · 已追踪 {days} 天',
       },
       disclaimer:
-        '变化基于我们自己的每日价格序列（平均成交价，缺失时使用卖单价）测算。“绝版”反映物品当前的可获取标记；刚绝版的物品需要积累几天的历史，其飙升才会在此显示 — 每天同步运行，覆盖范围都会增长。',
+        '变化基于我们自己的每日价格序列（平均成交价，缺失时使用卖价）测算。“绝版”反映物品当前的可获取标记；刚绝版的物品需要积累几天的历史，其飙升才会在此显示 — 每天同步运行，覆盖范围都会增长。',
     },
   },
   "zh-hant": {
@@ -523,9 +523,9 @@ export default {
       hero: {
         title: '重新{climbing}的絕版 Prime。',
         titleClimbing: '上漲',
-        lede: "利用每日市場歷史紀錄追蹤已入庫 Prime 物品的價格變化。將近期走勢與當前掛單及 Prime Resurgence 的供應情況進行比較。現有遺物仍可產出 Prime 部件，入庫並不保證價格上漲。",
+        lede: "利用每日市場歷史紀錄追蹤絕版 Prime 物品的價格變化。將近期走勢與當前掛單及 Prime 重生的供應情況進行比較。現有遺物仍可產出 Prime 部件，絕版並不保證價格上漲。",
         dealLabel: '最大絕版飆升 · {window}',
-        dealSub: '{price}p · vol {vol}',
+        dealSub: '{price}p · 量 {vol}',
       },
       stats: {
         vaultedTracked: '絕版追蹤中',
@@ -546,8 +546,8 @@ export default {
         Primary: '主要武器',
         Secondary: '次要武器',
         Melee: '近戰',
-        Mod: 'Mod',
-        Sentinel: '哨兵',
+        Mod: '模組',
+        Sentinel: '守護',
         Companion: '夥伴',
         Arcane: '賦能',
         Other: '其他',
@@ -557,8 +557,8 @@ export default {
       table: {
         item: '物品',
         price: '價格',
-        vsLow: '較最低',
-        vol: 'Vol',
+        vsLow: '距低點',
+        vol: '量',
         history: '歷史',
       },
       row: {
@@ -566,22 +566,22 @@ export default {
         tracked: '已追蹤 {n} 天',
       },
       card: {
-        sub: '{price}p · vol {vol}',
+        sub: '{price}p · 量 {vol}',
         change: '變化',
         spikeTracked: '{window} 飆升 · 已追蹤 {days} 天',
       },
       disclaimer:
-        '變化基於我們自己的每日價格序列（平均成交價，缺失時使用賣單價）計算。「絕版」反映物品目前的可取得標記；剛絕版的物品需要累積幾天的歷史，其飆升才會在此顯示 — 每天同步執行，涵蓋範圍都會增長。',
+        '變化基於我們自己的每日價格序列（平均成交價，缺失時使用賣價）計算。「絕版」反映物品目前的可取得標記；剛絕版的物品需要累積幾天的歷史，其飆升才會在此顯示 — 每天同步執行，涵蓋範圍都會增長。',
     },
   },
   pl: {
     vaultSpikes: {
-      eyebrow: 'Warframe Market · Kanał skoków skarbca',
+      eyebrow: 'Warframe Market · Skoki cen w skarbcu',
       hero: {
         title: 'Prime ze skarbca, które znowu {climbing}.',
         titleClimbing: 'rosną',
         lede: "Śledź zmiany cen przedmiotów Prime ze Skarbca na podstawie naszej codziennej historii rynku. Porównaj ostatnie zmiany z aktualnymi ogłoszeniami i dostępnością w Prime Resurgence. Posiadane relikty nadal mogą dostarczać części Prime, a umieszczenie przedmiotu w Skarbcu nie gwarantuje wzrostu cen.",
-        dealLabel: 'Największy skok skarbca · {window}',
+        dealLabel: 'Największy skok w skarbcu · {window}',
         dealSub: '{price}p · vol {vol}',
       },
       stats: {
@@ -595,13 +595,13 @@ export default {
         window: 'Okno',
         filter: 'Filtr',
         onlyClimbing: 'Tylko rosnące',
-        count: '{n} przedmiot | {n} przedmiotów',
+        count: '{n} przedmiot | {n} przedmioty | {n} przedmiotów',
       },
       categories: {
         All: 'Wszystkie',
         Warframe: 'Warframe',
-        Primary: 'Podstawowa',
-        Secondary: 'Drugorzędna',
+        Primary: 'Główna',
+        Secondary: 'Boczna',
         Melee: 'Biała broń',
         Mod: 'Mod',
         Sentinel: 'Strażnik',
@@ -636,8 +636,8 @@ export default {
       eyebrow: 'Warframe Market · Feed dei picchi del caveau',
       hero: {
         title: 'Prime nel caveau che {climbing} di nuovo.',
-        titleClimbing: 'risalgono',
-        lede: "Segui le variazioni di prezzo degli oggetti Prime nel Vault con il nostro storico giornaliero del mercato. Confronta i movimenti recenti con gli annunci attuali e la disponibilità in Prime Resurgence. Le reliquie esistenti possono ancora fornire parti Prime, e lo stato Vault non garantisce un aumento dei prezzi.",
+        titleClimbing: 'salgono',
+        lede: "Segui le variazioni di prezzo degli oggetti Prime in caveau con il nostro storico giornaliero del mercato. Confronta i movimenti recenti con gli annunci attuali e la disponibilità in Prime Resurgence. Le reliquie esistenti possono ancora fornire parti Prime, e il fatto di essere in caveau non garantisce un aumento dei prezzi.",
         dealLabel: 'Picco maggiore del caveau · {window}',
         dealSub: '{price}p · vol {vol}',
       },
@@ -690,13 +690,13 @@ export default {
   },
   uk: {
     vaultSpikes: {
-      eyebrow: 'Warframe Market · Стрічка стрибків сховища',
+      eyebrow: 'Warframe Market · Стрічка стрибків цін у сховищі',
       hero: {
         title: 'Prime зі сховища, що знову {climbing}.',
         titleClimbing: 'зростають',
         lede: "Відстежуйте зміни цін на предмети Prime зі Сховища за нашою щоденною історією ринку. Порівнюйте нещодавню динаміку з поточними оголошеннями та доступністю в Prime Resurgence. З наявних реліквій і далі можна отримувати деталі Prime, а перебування у Сховищі не гарантує зростання цін.",
-        dealLabel: 'Найбільший стрибок сховища · {window}',
-        dealSub: '{price}p · vol {vol}',
+        dealLabel: 'Найбільший стрибок ціни у сховищі · {window}',
+        dealSub: '{price}p · обс. {vol}',
       },
       stats: {
         vaultedTracked: 'відстежено у сховищі',
@@ -708,8 +708,8 @@ export default {
         search: 'Шукати предмет',
         window: 'Період',
         filter: 'Фільтр',
-        onlyClimbing: 'Лише зростаючі',
-        count: '{n} предмет | {n} предметів',
+        onlyClimbing: 'Лише ті, що дорожчають',
+        count: '{n} предмет | {n} предмети | {n} предметів',
       },
       categories: {
         All: 'Усі',
@@ -720,16 +720,16 @@ export default {
         Mod: 'Мод',
         Sentinel: 'Вартовий',
         Companion: 'Компаньйон',
-        Arcane: 'Містифікатор',
+        Arcane: 'Аркана',
         Other: 'Інше',
       },
       loadError: 'Не вдалося завантажити аналітику. Сервіс ринку, можливо, ще прокидається — спробуйте оновити.',
-      empty: "Зараз жоден предмет зі сховища не зростає — або ціни стабільні, або історія ще накопичується. Вимкніть 'Лише зростаючі', щоб побачити всі предмети зі сховища.",
+      empty: "Зараз жоден предмет у сховищі не дорожчає — або ціни стабільні, або історія ще накопичується. Вимкніть «Лише ті, що дорожчають», щоб побачити всі предмети у сховищі.",
       table: {
         item: 'Предмет',
         price: 'Ціна',
         vsLow: 'vs мін.',
-        vol: 'Vol',
+        vol: 'Обсяг',
         history: 'Історія',
       },
       row: {
@@ -737,12 +737,12 @@ export default {
         tracked: '{n}д відстеж.',
       },
       card: {
-        sub: '{price}p · vol {vol}',
+        sub: '{price}p · обс. {vol}',
         change: 'зміна',
         spikeTracked: 'стрибок {window} · {days} дн. відстеж.',
       },
       disclaimer:
-        "Зміна вимірюється за нашою власною щоденною серією цін (середня ціна угоди, за відсутності — ордер на продаж). «У сховищі» відображає поточну позначку доступності предмета; нещодавно прибраному до сховища предмету потрібно кілька днів історії, перш ніж його стрибок з'явиться тут — охоплення зростає щодня, коли працює синхронізація.",
+        "Зміна вимірюється за нашою власною щоденною серією цін (середня ціна угоди, за відсутності — ціна продажу). «У сховищі» відображає поточну позначку доступності предмета; предмету, який нещодавно потрапив у сховище, потрібно кілька днів історії, перш ніж його стрибок з'явиться тут — охоплення зростає щодня, коли працює синхронізація.",
     },
   },
 }

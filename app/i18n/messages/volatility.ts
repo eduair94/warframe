@@ -78,7 +78,7 @@ export default {
         title: 'Lo {stable}, lo {wild}.',
         titleStable: 'estable',
         titleWild: 'volátil',
-        lede: 'Un índice de volatilidad construido a partir de nuestro propio historial diario de precios — el coeficiente de variación del precio de comercio de cada objeto. warframe.market no calcula tal métrica. Baja volatilidad significa un precio en el que puedes confiar para mantener o farmear; alta volatilidad significa mercados inestables y ricos en arbitraje donde el timing paga.',
+        lede: 'Un índice de volatilidad construido a partir de nuestro propio historial diario de precios — el coeficiente de variación del precio de comercio de cada objeto. warframe.market no calcula tal métrica. Baja volatilidad significa un precio en el que puedes confiar para mantener o farmear; alta volatilidad significa mercados inestables y ricos en arbitraje donde elegir bien el momento da ganancias.',
         dealLabel: 'Más volátil',
         cv: '% cv',
         dealSub: '{price}p · vol {vol}',
@@ -135,7 +135,7 @@ export default {
         priceHistory: 'Historial de precios · {days} días rastreados',
       },
       disclaimer:
-        'La volatilidad es el coeficiente de variación (desviación estándar ÷ media, como %) de nuestra propia serie diaria de precios — precio de comercio promedio, recurriendo a la orden de venta. Los objetos necesitan al menos 3 puntos de historial para ser evaluados; el tablero de estabilidad también requiere una semana de seguimiento. La cobertura crece cada día que se ejecuta la sincronización.',
+        'La volatilidad es el coeficiente de variación (desviación estándar ÷ media, como %) de nuestra propia serie diaria de precios — precio promedio de intercambio, recurriendo a la orden de venta. Los objetos necesitan al menos 3 puntos de historial para ser evaluados; el tablero de estabilidad también requiere una semana de seguimiento. La cobertura crece cada día que se ejecuta la sincronización.',
     },
   },
   pt: {
@@ -145,7 +145,7 @@ export default {
         title: 'O {stable}, o {wild}.',
         titleStable: 'estável',
         titleWild: 'volátil',
-        lede: 'Um índice de volatilidade construído a partir do nosso próprio histórico diário de preços — o coeficiente de variação do preço de comércio de cada item. O warframe.market não calcula tal métrica. Baixa volatilidade significa um preço no qual você pode confiar para manter ou farmar; alta volatilidade significa mercados instáveis e ricos em arbitragem onde o timing compensa.',
+        lede: 'Um índice de volatilidade construído a partir do nosso próprio histórico diário de preços — o coeficiente de variação do preço de negociação de cada item. O warframe.market não calcula tal métrica. Baixa volatilidade significa um preço no qual você pode confiar para manter ou farmar; alta volatilidade significa mercados instáveis e ricos em arbitragem onde o timing compensa.',
         dealLabel: 'Mais volátil',
         cv: '% cv',
         dealSub: '{price}p · vol {vol}',
@@ -202,7 +202,7 @@ export default {
         priceHistory: 'Histórico de preços · {days} dias monitorados',
       },
       disclaimer:
-        'A volatilidade é o coeficiente de variação (desvio padrão ÷ média, como %) da nossa própria série diária de preços — preço médio de comércio, recorrendo à ordem de venda. Os itens precisam de pelo menos 3 pontos de histórico para serem avaliados; o quadro de estabilidade também exige uma semana de monitoramento. A cobertura cresce a cada dia em que a sincronização é executada.',
+        'A volatilidade é o coeficiente de variação (desvio padrão ÷ média, em %) da nossa própria série diária de preços — preço médio de negociação ou, na falta dele, o preço de venda. Os itens precisam de pelo menos 3 pontos de histórico para serem avaliados; o quadro de estabilidade também exige uma semana de monitoramento. A cobertura cresce a cada dia em que a sincronização é executada.',
     },
   },
   de: {
@@ -212,23 +212,23 @@ export default {
         title: 'Was {stable}, was {wild} ist.',
         titleStable: 'stabil',
         titleWild: 'volatil',
-        lede: 'Ein Volatilitätsindex, erstellt aus unserem eigenen täglichen Preisverlauf — der Variationskoeffizient des Handelspreises jedes Objekts. warframe.market berechnet keine solche Kennzahl. Niedrige Volatilität bedeutet einen Preis, auf den du dich verlassen kannst, um ihn zu halten oder darauf zu farmen; hohe Volatilität bedeutet schwankende, arbitragereiche Märkte, in denen Timing sich auszahlt.',
+        lede: 'Ein Volatilitätsindex, erstellt aus unserem eigenen täglichen Preisverlauf — der Variationskoeffizient des Handelspreises jedes Gegenstands. warframe.market berechnet keine solche Kennzahl. Niedrige Volatilität bedeutet einen Preis, auf den du dich beim Halten oder Farmen verlassen kannst; hohe Volatilität bedeutet schwankende, arbitragereiche Märkte, in denen Timing sich auszahlt.',
         dealLabel: 'Am volatilsten',
         cv: '% cv',
         dealSub: '{price}p · vol {vol}',
       },
       stats: {
-        scored: 'bewertete Objekte',
+        scored: 'bewertete Gegenstände',
         mostVolatile: 'am volatilsten',
         mostStable: 'am stabilsten',
         history: 'Tage Verlauf',
       },
       filters: {
-        search: 'Objekt suchen',
+        search: 'Gegenstand suchen',
         board: 'Rangliste',
         boardVolatile: 'Am volatilsten',
         boardStable: 'Am stabilsten',
-        count: '{n} Objekt | {n} Objekte',
+        count: '{n} Gegenstand | {n} Gegenstände',
       },
       categories: {
         All: 'Alle',
@@ -249,7 +249,7 @@ export default {
       },
       loadError: 'Analysen konnten nicht geladen werden. Der Markt-Dienst wacht möglicherweise gerade auf — versuche es mit einer Aktualisierung.',
       empty: {
-        noHistory: 'Noch nicht genug Preisverlauf — die Volatilität füllt sich, während sich die täglichen Snapshots ansammeln.',
+        noHistory: 'Noch nicht genug Preisverlauf — die Volatilitätswerte ergänzen sich, sobald sich mehr tägliche Snapshots ansammeln.',
         noMatch: 'Keine Objekte passen zu diesen Filtern. Erweitere die Suche oder setze die Kategorie zurück.',
       },
       table: {
@@ -261,7 +261,7 @@ export default {
         history: 'Verlauf',
       },
       row: {
-        vaulted: 'VAULTED',
+        vaulted: 'IM TRESOR',
         tracked: '{days}T erfasst',
       },
       card: {
@@ -300,7 +300,7 @@ export default {
       categories: {
         All: 'Tous',
         Warframe: 'Warframe',
-        Primary: 'Primaire',
+        Primary: 'Principale',
         Secondary: 'Secondaire',
         Melee: 'Mêlée',
         Mod: 'Mod',
@@ -328,7 +328,7 @@ export default {
         history: 'Historique',
       },
       row: {
-        vaulted: 'VAULTÉ',
+        vaulted: 'AU COFFRE',
         tracked: '{days}j suivis',
       },
       card: {
@@ -346,10 +346,10 @@ export default {
         title: 'Что {stable}, а что {wild}.',
         titleStable: 'стабильно',
         titleWild: 'изменчиво',
-        lede: 'Индекс волатильности, построенный на основе нашей собственной ежедневной истории цен — коэффициент вариации торговой цены каждого предмета. warframe.market не рассчитывает такой показатель. Низкая волатильность означает цену, на которую можно положиться, чтобы удерживать её или фармить под неё; высокая волатильность означает нестабильные, богатые арбитражем рынки, где важен тайминг.',
+        lede: 'Индекс волатильности, построенный на основе нашей собственной ежедневной истории цен — коэффициент вариации торговой цены каждого предмета. warframe.market не рассчитывает такой показатель. Низкая волатильность означает, что цена надёжно держится и на неё можно рассчитывать при фарме; высокая волатильность означает нестабильные, богатые арбитражем рынки, где важен тайминг.',
         dealLabel: 'Самые волатильные',
         cv: '% cv',
-        dealSub: '{price}p · vol {vol}',
+        dealSub: '{price}p · объём {vol}',
       },
       stats: {
         scored: 'предметов оценено',
@@ -362,7 +362,7 @@ export default {
         board: 'Рейтинг',
         boardVolatile: 'Самые волатильные',
         boardStable: 'Самые стабильные',
-        count: '{n} предмет | {n} предметов',
+        count: '{n} предмет | {n} предмета | {n} предметов',
       },
       categories: {
         All: 'Все',
@@ -391,11 +391,11 @@ export default {
         price: 'Цена',
         volatility: 'Волатильность',
         trend: 'Тренд',
-        vol: 'Vol',
+        vol: 'Объём',
         history: 'История',
       },
       row: {
-        vaulted: 'В ВОЛТЕ',
+        vaulted: 'В ХРАНИЛИЩЕ',
         tracked: '{days}д отслежено',
       },
       card: {
@@ -403,7 +403,7 @@ export default {
         priceHistory: 'История цен · отслежено дней: {days}',
       },
       disclaimer:
-        'Волатильность — это коэффициент вариации (стандартное отклонение ÷ среднее, в %) нашей собственной ежедневной серии цен — средняя торговая цена, с откатом к ордеру на продажу. Предметам нужно не менее 3 точек истории, чтобы быть оценёнными; рейтинг стабильности также требует недели отслеживания. Охват растёт с каждым днём работы синхронизации.',
+        'Волатильность — это коэффициент вариации (стандартное отклонение ÷ среднее, в %) нашей собственной ежедневной серии цен — средняя цена сделок, а если её нет — цена продажи. Предметам нужно не менее 3 точек истории, чтобы быть оценёнными; рейтинг стабильности также требует недели отслеживания. Охват растёт с каждым днём работы синхронизации.',
     },
   },
   ko: {
@@ -413,10 +413,10 @@ export default {
         title: '{stable} 것, {wild} 것.',
         titleStable: '안정적인',
         titleWild: '변동적인',
-        lede: '우리 자체의 일일 가격 기록으로 구축한 변동성 지수 — 각 아이템 거래 가격의 변동 계수입니다. warframe.market은 이런 지표를 계산하지 않습니다. 낮은 변동성은 유지하거나 파밍 대상으로 믿을 수 있는 가격을 의미하며, 높은 변동성은 타이밍이 이익이 되는 출렁이고 차익 거래가 풍부한 시장을 의미합니다.',
+        lede: '우리 자체의 일일 가격 기록으로 구축한 변동성 지수 — 각 아이템 거래 가격의 변동 계수입니다. warframe.market은 이런 지표를 계산하지 않습니다. 변동성이 낮으면 보유하거나 파밍할 때 믿을 수 있는 가격이라는 뜻이고, 변동성이 높으면 가격이 출렁이고 차익 거래 기회가 많아 타이밍이 이익을 좌우하는 시장이라는 뜻입니다.',
         dealLabel: '가장 변동적',
         cv: '% cv',
-        dealSub: '{price}p · vol {vol}',
+        dealSub: '{price}p · 거래량 {vol}',
       },
       stats: {
         scored: '평가된 아이템',
@@ -458,7 +458,7 @@ export default {
         price: '가격',
         volatility: '변동성',
         trend: '추세',
-        vol: 'Vol',
+        vol: '거래량',
         history: '기록',
       },
       row: {
@@ -483,7 +483,7 @@ export default {
         lede: '独自の日次価格履歴から構築したボラティリティ指数 — 各アイテムの取引価格の変動係数です。warframe.market はこのような指標を算出しません。低いボラティリティは、維持やファーミングの目安として信頼できる価格を意味し、高いボラティリティは、タイミングが利益を生む、変動が激しく裁定機会の多い市場を意味します。',
         dealLabel: '最も変動的',
         cv: '% cv',
-        dealSub: '{price}p · vol {vol}',
+        dealSub: '{price}p · 取引量 {vol}',
       },
       stats: {
         scored: '評価済みアイテム',
@@ -525,11 +525,11 @@ export default {
         price: '価格',
         volatility: 'ボラティリティ',
         trend: 'トレンド',
-        vol: 'Vol',
+        vol: '出来高',
         history: '履歴',
       },
       row: {
-        vaulted: 'ヴォルト',
+        vaulted: 'ヴォルト入り',
         tracked: '{days}日追跡',
       },
       card: {
@@ -547,10 +547,10 @@ export default {
         title: '哪些{stable}，哪些{wild}。',
         titleStable: '稳定',
         titleWild: '剧烈波动',
-        lede: '基于我们自己的每日价格历史构建的波动性指数——每件物品交易价格的变异系数。warframe.market 并不计算此类指标。低波动性意味着价格可靠，可用于持有或作为搬砖目标；高波动性意味着行情起伏、套利机会丰富的市场，把握时机就能获利。',
+        lede: '基于我们自己的每日价格历史构建的波动性指数——每件物品交易价格的变异系数。warframe.market 并不计算此类指标。低波动性意味着价格可靠，可用于持有或作为刷取目标；高波动性意味着行情起伏、套利机会丰富的市场，把握时机就能获利。',
         dealLabel: '波动最大',
         cv: '% cv',
-        dealSub: '{price}p · vol {vol}',
+        dealSub: '{price}p · 成交量 {vol}',
       },
       stats: {
         scored: '已评估物品',
@@ -617,7 +617,7 @@ export default {
         lede: '基於我們自己的每日價格歷史建構的波動性指數——每件物品交易價格的變異係數。warframe.market 並不計算此類指標。低波動性意味著價格可靠，可用於持有或作為刷取目標；高波動性意味著行情起伏、套利機會豐富的市場，把握時機就能獲利。',
         dealLabel: '波動最大',
         cv: '% cv',
-        dealSub: '{price}p · vol {vol}',
+        dealSub: '{price}p · 量 {vol}',
       },
       stats: {
         scored: '已評估物品',
@@ -638,7 +638,7 @@ export default {
         Primary: '主武器',
         Secondary: '副武器',
         Melee: '近戰',
-        Mod: 'Mod',
+        Mod: '模組',
         Sentinel: '哨兵',
         Companion: '同伴',
         Arcane: '賦能',
@@ -651,7 +651,7 @@ export default {
       },
       loadError: '無法載入分析資料。市場服務可能正在喚醒——請嘗試重新整理。',
       empty: {
-        noHistory: '價格歷史尚不足——隨著每日快照的累積，波動性會逐漸填充。',
+        noHistory: '價格歷史尚不足——波動性數據會隨每日快照累積而逐漸補齊。',
         noMatch: '沒有物品符合這些篩選條件。請擴大搜尋範圍或重設分類。',
       },
       table: {
@@ -659,7 +659,7 @@ export default {
         price: '價格',
         volatility: '波動性',
         trend: '趨勢',
-        vol: 'Vol',
+        vol: '成交量',
         history: '歷史',
       },
       row: {
@@ -671,7 +671,7 @@ export default {
         priceHistory: '價格歷史 · 已追蹤 {days} 天',
       },
       disclaimer:
-        '波動性是我們自己每日價格序列的變異係數（標準差 ÷ 平均值，以 % 表示）——採用平均交易價格，若無則回退到出售訂單。物品需要至少 3 個歷史資料點才能被評估；穩定性榜單還需要一週的追蹤。覆蓋範圍會隨著每天同步的執行而增長。',
+        '波動性是我們自己每日價格序列的變異係數（標準差 ÷ 平均值，以 % 表示）——採用平均交易價格，若無則改用賣單價格。物品需要至少 3 個歷史資料點才能被評分；穩定性榜單還需要追蹤滿一週。覆蓋範圍會隨著每天同步的執行而增長。',
     },
   },
   pl: {
@@ -681,7 +681,7 @@ export default {
         title: 'Co {stable}, a co {wild}.',
         titleStable: 'stabilne',
         titleWild: 'zmienne',
-        lede: 'Indeks zmienności zbudowany z naszej własnej dziennej historii cen — współczynnik zmienności ceny handlowej każdego przedmiotu. warframe.market nie oblicza takiej metryki. Niska zmienność oznacza cenę, na której możesz polegać, by ją utrzymać lub pod nią farmić; wysoka zmienność oznacza rozchwiane, bogate w arbitraż rynki, gdzie liczy się wyczucie czasu.',
+        lede: 'Indeks zmienności zbudowany z naszej własnej dziennej historii cen — współczynnik zmienności ceny handlowej każdego przedmiotu. warframe.market nie oblicza takiej metryki. Niska zmienność oznacza cenę, na której możesz polegać, trzymając przedmiot lub go farmiąc; wysoka zmienność oznacza rozchwiane, bogate w arbitraż rynki, gdzie liczy się wyczucie czasu.',
         dealLabel: 'Najbardziej zmienne',
         cv: '% cv',
         dealSub: '{price}p · vol {vol}',
@@ -697,18 +697,18 @@ export default {
         board: 'Ranking',
         boardVolatile: 'Najbardziej zmienne',
         boardStable: 'Najbardziej stabilne',
-        count: '{n} przedmiot | {n} przedmiotów',
+        count: '{n} przedmiot | {n} przedmioty | {n} przedmiotów',
       },
       categories: {
         All: 'Wszystkie',
         Warframe: 'Warframe',
-        Primary: 'Podstawowa',
-        Secondary: 'Drugorzędna',
+        Primary: 'Główna',
+        Secondary: 'Boczna',
         Melee: 'Biała broń',
         Mod: 'Mod',
         Sentinel: 'Strażnik',
         Companion: 'Towarzysz',
-        Arcane: 'Arcane',
+        Arcane: 'Arkana',
         Other: 'Inne',
       },
       level: {
@@ -730,7 +730,7 @@ export default {
         history: 'Historia',
       },
       row: {
-        vaulted: 'VAULTED',
+        vaulted: 'W SKARBCU',
         tracked: 'śledzone {days}d',
       },
       card: {
@@ -738,7 +738,7 @@ export default {
         priceHistory: 'Historia cen · śledzone {days} dni',
       },
       disclaimer:
-        'Zmienność to współczynnik zmienności (odchylenie standardowe ÷ średnia, w %) naszej własnej dziennej serii cen — średnia cena handlowa, w razie braku zlecenie sprzedaży. Przedmioty potrzebują co najmniej 3 punktów historii, aby zostały ocenione; ranking stabilności wymaga dodatkowo tygodnia śledzenia. Pokrycie rośnie każdego dnia, gdy działa synchronizacja.',
+        'Zmienność to współczynnik zmienności (odchylenie standardowe ÷ średnia, w %) naszej własnej dziennej serii cen — średniej ceny transakcyjnej, a w razie jej braku ceny ze zlecenia sprzedaży. Przedmioty potrzebują co najmniej 3 punktów historii, aby zostać ocenione; ranking stabilności wymaga dodatkowo tygodnia śledzenia. Pokrycie rośnie z każdym dniem działania synchronizacji.',
     },
   },
   it: {
@@ -748,7 +748,7 @@ export default {
         title: 'Cosa è {stable}, cosa è {wild}.',
         titleStable: 'stabile',
         titleWild: 'volatile',
-        lede: 'Un indice di volatilità costruito dal nostro storico giornaliero dei prezzi — il coefficiente di variazione del prezzo di scambio di ogni oggetto. warframe.market non calcola una metrica del genere. Bassa volatilità significa un prezzo su cui puoi contare per mantenerlo o su cui farmare; alta volatilità significa mercati instabili e ricchi di arbitraggio dove il tempismo paga.',
+        lede: "Un indice di volatilità costruito dal nostro storico giornaliero dei prezzi — il coefficiente di variazione del prezzo di scambio di ogni oggetto. warframe.market non calcola una metrica del genere. Bassa volatilità significa un prezzo affidabile, che tu voglia tenere l'oggetto o farmarlo; alta volatilità significa mercati instabili e ricchi di arbitraggio dove il tempismo paga.",
         dealLabel: 'Più volatile',
         cv: '% cv',
         dealSub: '{price}p · vol {vol}',
@@ -797,7 +797,7 @@ export default {
         history: 'Storico',
       },
       row: {
-        vaulted: 'VAULTED',
+        vaulted: 'IN CAVEAU',
         tracked: '{days}g tracciati',
       },
       card: {
@@ -815,10 +815,10 @@ export default {
         title: 'Що {stable}, а що {wild}.',
         titleStable: 'стабільне',
         titleWild: 'мінливе',
-        lede: 'Індекс волатильності, побудований на основі нашої власної щоденної історії цін — коефіцієнт варіації торгової ціни кожного предмета. warframe.market не обчислює такого показника. Низька волатильність означає ціну, на яку можна покластися, щоб утримувати її або фармити під неї; висока волатильність означає нестабільні, багаті на арбітраж ринки, де важливий тайминг.',
+        lede: 'Індекс волатильності, побудований на основі нашої власної щоденної історії цін — коефіцієнт варіації ціни угод кожного предмета. warframe.market не обчислює такого показника. Низька волатильність означає ціну, на яку можна покластися, тримаючи предмет чи фармлячи його; висока волатильність означає нестабільні, багаті на арбітраж ринки, де важливо вгадати момент.',
         dealLabel: 'Найволатильніші',
         cv: '% cv',
-        dealSub: '{price}p · vol {vol}',
+        dealSub: '{price}p · обс. {vol}',
       },
       stats: {
         scored: 'предметів оцінено',
@@ -831,7 +831,7 @@ export default {
         board: 'Рейтинг',
         boardVolatile: 'Найволатильніші',
         boardStable: 'Найстабільніші',
-        count: '{n} предмет | {n} предметів',
+        count: '{n} предмет | {n} предмети | {n} предметів',
       },
       categories: {
         All: 'Усі',
@@ -840,7 +840,7 @@ export default {
         Secondary: 'Вторинна',
         Melee: 'Ближній бій',
         Mod: 'Мод',
-        Sentinel: 'Страж',
+        Sentinel: 'Вартовий',
         Companion: 'Компаньйон',
         Arcane: 'Містифікатор',
         Other: 'Інше',
@@ -852,7 +852,7 @@ export default {
       },
       loadError: 'Не вдалося завантажити аналітику. Сервіс ринку, можливо, прокидається — спробуйте оновити.',
       empty: {
-        noHistory: 'Поки що недостатньо історії цін — волатильність заповнюється в міру накопичення щоденних знімків.',
+        noHistory: "Поки що недостатньо історії цін — дані про волатильність з'являться в міру накопичення щоденних знімків.",
         noMatch: 'Жоден предмет не відповідає цим фільтрам. Розширте пошук або скиньте категорію.',
       },
       table: {
@@ -860,11 +860,11 @@ export default {
         price: 'Ціна',
         volatility: 'Волатильність',
         trend: 'Тренд',
-        vol: 'Vol',
+        vol: 'Обсяг',
         history: 'Історія',
       },
       row: {
-        vaulted: 'У ВОЛТІ',
+        vaulted: 'У СХОВИЩІ',
         tracked: '{days}д відстежено',
       },
       card: {
@@ -872,7 +872,7 @@ export default {
         priceHistory: 'Історія цін · відстежено днів: {days}',
       },
       disclaimer:
-        'Волатильність — це коефіцієнт варіації (стандартне відхилення ÷ середнє, у %) нашої власної щоденної серії цін — середня торгова ціна, з відкатом до ордера на продаж. Предметам потрібно щонайменше 3 точки історії, щоб бути оціненими; рейтинг стабільності також вимагає тижня відстеження. Охоплення зростає щодня, коли працює синхронізація.',
+        'Волатильність — це коефіцієнт варіації (стандартне відхилення ÷ середнє, у %) нашого власного щоденного ряду цін — середньої ціни угод, а якщо її немає, ціни продажу. Щоб отримати оцінку, предмету потрібно щонайменше 3 точки історії; рейтинг стабільності також вимагає тижня відстеження. Охоплення зростає щодня, коли працює синхронізація.',
     },
   },
 }

@@ -1,8 +1,8 @@
 {
   "slug": "platinum",
-  "eyebrow": "Centrum Wiedzy · Platinum",
-  "title": "Jak zarabiać Platinum (Free-to-Play)",
-  "lede": "Platinum to waluta premium, za którą nigdy nie musisz płacić. Wszystko, co wyfarmujesz, można sprzedać innym graczom — oto dokładnie, co się sprzedaje, jak działa handel i jak bezpiecznie zarobić swoje pierwsze plat.",
+  "eyebrow": "Centrum wiedzy · Platyna",
+  "title": "Jak zdobywać platynę (Free-to-Play)",
+  "lede": "Zdobywaj platynę, sprzedając innym graczom przedmioty, którymi można handlować. Poznaj wymagania handlu, dowiedz się, jak wyceniać niezbudowane zestawy Prime i zbędne mody oraz jak sprawdzić ofertę przed jej przyjęciem.",
   "category": "farming",
   "readMins": 11,
   "stats": [
@@ -12,38 +12,38 @@
       "tone": "good"
     },
     {
-      "num": "= MR",
-      "label": "Dozwolone transakcje na 24h",
+      "num": "MR",
+      "label": "Podstawa dziennego limitu wymian",
       "tone": "alt"
     },
     {
       "num": "$0",
-      "label": "Wymagane, aby zacząć zarabiać plat",
+      "label": "Potrzebne, by zacząć zarabiać platynę",
       "tone": "good"
     },
     {
-      "num": "10k+",
-      "label": "Zarabianie plat jako F2P jest realistyczne",
+      "num": "6",
+      "label": "Miejsca po każdej stronie w jednej wymianie",
       "tone": "gold"
     }
   ],
   "sections": [
     {
       "id": "free-plat-basics",
-      "title": "Nigdy nie musisz płacić za Platinum",
+      "title": "Nigdy nie musisz płacić za platynę",
       "blocks": [
         {
           "type": "p",
-          "text": "Platinum (plat) to waluta premium w Warframe, ale oto sekret, który zna każdy weteran: można się nią w pełni **wymieniać między graczami**. Części Prime, mody, Riveny, Arcanes — prawie wszystko, co wyfarmujesz, można sprzedać innym graczom za plat. Cała ekonomia opiera się na przedmiotach, które zdobywasz za darmo. Dowiedz się, co warto sprzedawać i gdzie, a nigdy nie będziesz musiał otwierać portfela. Gracze rutynowo zdobywają **tysiące plat całkowicie free-to-play**."
+          "text": "Możesz zdobywać **platynę bez kupowania jej**, wymieniając się z innymi graczami przedmiotami, którymi można handlować. Należą do nich na przykład schematy Prime, komponenty broni i wiele modów; nie każdy wyfarmiony przedmiot da się sprzedać. Zanim zaplanujesz farmienie, sprawdź w oknie handlu, czy dany przedmiot można wymieniać."
         },
         {
           "type": "info",
           "title": "Jedyny haczyk",
-          "text": "Około 50 platinum, z którymi zaczyna każde nowe konto — plus wszelkie platinum wygrane w **rozdaniach lub promocjach** — to **'Personal Platinum'**: nie można nim handlować i jest oznaczone małą ikoną kłódki. Tylko platinum, które **zarobisz poprzez handel** lub **kupisz** (nawet ze zniżką), może być przekazywane dalej. Twoje pierwsze *prawdziwe* plat pochodzi więc ze sprzedaży przedmiotów, a nie z tego pakietu startowego."
+          "text": "Platyną startową i promocyjną nie można handlować. Kupiona platyna może krążyć między graczami w ramach wymian, więc sprzedaż przedmiotu, którym można handlować, to sposób na zdobycie platyny nadającej się do handlu. Rozdanie organizowane przez gracza z użyciem takiej platyny to coś innego niż waluta promocyjna przyznawana przez Digital Extremes."
         },
         {
           "type": "p",
-          "text": "Ten poradnik opisuje cały proces: co się sprzedaje, jak dokładnie działa handel, zasady dotyczące Mastery i podatków, bezpieczne pierwsze transakcje dla początkujących oraz jak nie dać się oszukać. Wyceń wszystko na bieżąco na podstawie realnego rynku za pomocą [screenera rynkowego](/screener), [zmian cen](/movers) i [podglądu zleceń na żywo](/live)."
+          "text": "Ten poradnik obejmuje cały proces: co się sprzedaje, jak naprawdę działa handel, zasady dotyczące Mastery Rank i podatku, bezpieczne pierwsze sprzedaże dla początkujących oraz jak nie dać się oszukać. Na bieżąco wyceniaj wszystko według aktualnego rynku za pomocą [skanera rynku](/screener), [zmian cen](/movers) i [ofert na żywo](/live)."
         }
       ]
     },
@@ -53,80 +53,85 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Kilka barier stoi między Tobą a handlem. Żadna nie jest trudna — przejdziesz je wszystkie w jedno popołudnie."
+          "text": "Sprawdź te wymagania, zanim skontaktujesz się z kupującym. Na kontach PC i z Cross Platform Save włącz [TennoGuard 2FA](https://www.warframe.com/en/2fa-faq) w zarządzaniu kontem."
         },
         {
           "type": "kv",
           "kv": [
             {
-              "k": "Wymóg odblokowania",
-              "v": "Mastery Rank 2 — ukończ kilka testów MR"
+              "k": "Wymaganie do odblokowania",
+              "v": "Mastery Rank 2 lub wyższy oraz spełnienie wymagań dotyczących uwierzytelniania konta"
             },
             {
-              "k": "Dzienny limit handlu",
-              "v": "Równy Twojej randze Mastery Rank (MR2 = 2 transakcje/dzień, MR15 = 15 itd.)"
+              "k": "Dzienny limit wymian",
+              "v": "Zależy od Mastery Rank; Founders otrzymują dwie dodatkowe wymiany dziennie. Pozostały limit sprawdzisz w grze."
             },
             {
-              "k": "Co liczy się jako transakcja",
-              "v": "Jedna transakcja — do pięciu przedmiotów z każdej strony — liczy się jako pojedyncza wymiana, więc łącz przedmioty w pakiety, aby oszczędzać sloty"
+              "k": "Co liczy się jako wymiana",
+              "v": "Do sześciu miejsc po każdej stronie w jednej transakcji; oferta platyny zajmuje jedno miejsce"
             },
             {
-              "k": "Podatek handlowy",
-              "v": "Credits, płacone przez OBU graczy, skalowane według rzadkości przedmiotu"
+              "k": "Podatek od handlu",
+              "v": "Kredyty, płacone przez OBU graczy, zależnie od rzadkości przedmiotu"
             },
             {
-              "k": "Gdzie handlować",
-              "v": "Trading Post w Twoim klanowym Dojo lub Maroo's Bazaar (przekaźnik na Marsie)"
+              "k": "Gdzie się handluje",
+              "v": "Trading Post w Dojo twojego klanu lub Maroo's Bazaar (przekaźnik na Marsie)"
             }
           ]
         },
         {
           "type": "p",
-          "text": "Dzienny limit ma największe znaczenie, gdy Twój Mastery Rank jest niski, więc na początku planuj większe transakcje wokół niego — wraz ze wzrostem MR, ten limit przestaje być problemem. Każda wymiana pobiera również **podatek w Credits** od obu stron: tanie części Prime kosztują kilka tysięcy Credits, podczas gdy [Riveny](/guides/riven) i inne rzadkie przedmioty kosztują najwięcej. Utrzymuj zapas Credits — jeśli Ci ich brakuje, zobacz [poradnik o Credits](/guides/credits)."
+          "text": "Obaj gracze potrzebują kredytów na podatek od otrzymywanych przedmiotów; klan może doliczyć własny podatek. Przed potwierdzeniem sprawdź wyświetlaną kwotę. Zachowaj zapas dzięki [poradnikowi o kredytach](/guides/credits), zwłaszcza przy kosztownych wymianach modów, takich jak [mody Riven](/guides/riven)."
         },
         {
           "type": "tip",
-          "title": "Brak klanu? Żaden problem",
-          "text": "Nie potrzebujesz nikogo innego. Odbierz darmowy **Clan Key** z rynku w grze, załóż jednoosobowy klan typu 'Ghost' i zbuduj **Trading Post** we własnym Dojo. Albo pomiń klany całkowicie i handluj na **Maroo's Bazaar**, publicznym hubie na Marsie, gdzie każdy może rozstawić swoje stoisko handlowe."
+          "title": "Nie masz klanu? Żaden problem",
+          "text": "Możesz korzystać z Trading Post w Dojo innego gracza bez dołączania do jego klanu albo handlować w **Maroo's Bazaar**. W Bazaar użyj Gear → Set up shop lub podejdź do istniejącego sklepu. Założenie własnego Dojo wymaga budowy i surowców; nie jest potrzebne do pierwszej wymiany."
+        },
+        {
+          "type": "info",
+          "title": "Handel między platformami",
+          "text": "Aby handlować między platformami, włącz Cross Platform Play. **Nie można wymieniać platyny między Nintendo Switch a innymi platformami**. Przed umówieniem wymiany sprawdź wymagania dotyczące konta w [oficjalnym przewodniku Cross Platform](https://www.warframe.com/en/crossprogression)."
         }
       ]
     },
     {
       "id": "how-to-sell",
-      "title": "Jak naprawdę działa sprzedaż: warframe.market + Trade Chat",
+      "title": "Jak naprawdę wygląda sprzedaż: warframe.market + Trade Chat",
       "blocks": [
         {
           "type": "p",
-          "text": "Dwa kanały obsługują prawie cały handel między graczami. **warframe.market** to darmowa strona społecznościowa (niestworzona przez DE), na której gracze publikują oferty kupna i sprzedaży — to de facto cennik dla całej gry, wymieniony w naszym [katalogu narzędzi społecznościowych](/tools). W grze **Trade Chat** to kanał regionalny, na którym ludzie publikują oferty `WTS` (chcę sprzedać) i `WTB` (chcę kupić) w czasie rzeczywistym."
+          "text": "Niemal cały handel między graczami odbywa się dwoma kanałami. **warframe.market** to darmowa strona społeczności (nie tworzy jej DE), na której gracze wystawiają oferty kupna i sprzedaży — to faktyczny cennik całej gry, ujęty w naszym [spisie narzędzi społeczności](/tools). **Trade Chat** w grze to regionalny kanał, na którym gracze na żywo publikują ogłoszenia `WTS` (chcę sprzedać) i `WTB` (chcę kupić)."
         },
         {
           "type": "steps",
           "steps": [
             {
               "h": "Sprawdź cenę",
-              "p": "Wyszukaj swój przedmiot na warframe.market i posortuj według ceny. Zignoruj pojedyncze, zaniżone oferty — grupa najtańszych sprzedawców *online* to rzeczywista cena rynkowa. Zweryfikuj trend na [screenerze](/screener) i w [zakładce zmian cen](/movers)."
+              "p": "Wyszukaj swój przedmiot na warframe.market i posortuj oferty według ceny. Zignoruj pojedynczą, rażąco niską ofertę — prawdziwą cenę rynkową wyznacza grupa najtańszych sprzedawców będących *online*. Porównaj trend w [skanerze](/screener) i [zmianach cen](/movers)."
             },
             {
-              "h": "Opublikuj ofertę lub odpowiedz na nią",
-              "p": "Wystaw swój przedmiot jako ofertę sprzedaży lub przejrzyj istniejące oferty kupna i wybierz kupującego. Strona wygeneruje dla Ciebie gotową do wklejenia wiadomość szeptu w grze."
+              "h": "Wystaw ofertę lub odpowiedz na nią",
+              "p": "Wystaw przedmiot jako ofertę sprzedaży albo przejrzyj istniejące oferty kupna i wybierz kupującego. Strona wygeneruje gotową prywatną wiadomość do wklejenia w grze."
             },
             {
-              "h": "Wyślij szept w grze",
-              "p": "Wyślij prywatną wiadomość — użytkownicy o oznaczeniu 'online in game' odpowiadają najszybciej, więc filtruj według nich. Na Trade Chat napisz zwięzłe 'WTS [Item] 20p' i czekaj na odpowiedzi."
+              "h": "Napisz w grze",
+              "p": "Wyślij prywatną wiadomość — użytkownicy ze statusem 'online in game' odpowiadają najszybciej, więc filtruj właśnie ich. W Trade Chat napisz krótko 'WTS [Item] 20p' i czekaj na odpowiedzi."
             },
             {
               "h": "Zaproś i spotkaj się",
-              "p": "Zaproś ich do swojego Dojo lub na Maroo's Bazaar (albo zaakceptuj ich zaproszenie), a następnie podejdź do Trading Post, aby rozpocząć wymianę."
+              "p": "Zaproś drugą osobę do swojego Dojo lub Maroo's Bazaar (albo przyjmij jej zaproszenie), a potem podejdź do Trading Post, aby otworzyć wymianę."
             },
             {
-              "h": "Potwierdź ostrożnie",
-              "p": "Obie strony umieszczają przedmioty i plat w tym samym oknie, a następnie OBIE potwierdzają transakcję. Przeczytaj ponownie dokładną nazwę przedmiotu i ilość plat przed zaakceptowaniem — jeśli cokolwiek się zmieniło, wycofaj się. Jeśli wszystko zrobisz dobrze, plat trafi do Ciebie natychmiast."
+              "h": "Potwierdź uważnie",
+              "p": "Obie strony umieszczają przedmioty i platynę w tym samym oknie, a następnie OBIE potwierdzają. Przed akceptacją jeszcze raz sprawdź dokładny przedmiot i ilość platyny — jeśli coś się zmieniło, wycofaj się. Jeśli wszystko pójdzie dobrze, platyna trafi do ciebie natychmiast."
             }
           ]
         },
         {
           "type": "info",
-          "text": "Sprzedaż o odpowiedniej porze ma znaczenie — najwięcej kupujących jest podczas wieczornego szczytu w Twoim regionie. [Narzędzie najlepszego czasu na handel](/timing) pokazuje godziny, w których dany przedmiot rzeczywiście się sprzedaje."
+          "text": "Pora sprzedaży ma znaczenie — kupujących jest najwięcej w godzinach wieczornego szczytu w twoim regionie. [Narzędzie do wyboru najlepszej pory handlu](/timing) pokazuje, w jakich godzinach dany przedmiot faktycznie się sprzedaje."
         }
       ]
     },
@@ -136,7 +141,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Nie wszystko zasługuje na slot handlowy. Oto hierarchia od początkującego do weterana pokazująca, za co inni gracze płacą prawdziwym plat, uporządkowana mniej więcej według tego, jak *pewnie* się sprzedaje. Gdy masz pełny zestaw części, sprawdź, czy lepiej sprzedać je osobno, czy w zestawie, korzystając z [kalkulatora zestawów vs części](/comparison)."
+          "text": "Zacznij od posiadanych już przedmiotów, którymi można handlować, a potem porównaj popyt, zanim poświęcisz czas na dalsze farmienie. Zestaw Prime to komplet **niezbudowanych schematów i komponentów**, a nie wytworzony Warframe czy broń. Porównaj cenę kompletu ze sprzedażą osobno w [kalkulatorze zestaw kontra części](/comparison)."
         },
         {
           "type": "table",
@@ -144,163 +149,163 @@
             "columns": [
               "Co",
               "Skąd pochodzi",
-              "Przybliżona wartość",
+              "Orientacyjna wartość",
               "Uwagi"
             ],
             "rows": [
               [
                 "Części Prime",
                 "Otwieranie Void Relics",
-                "~5 do 100+ plat za sztukę",
-                "Podstawowe źródło dochodu F2P; części wycofane z gry (vaulted) dają największy zysk"
+                "~5 do 100+ platyny za sztukę",
+                "Sprawdź aktualny popyt; status Vaulted nie gwarantuje wyższej ceny"
               ],
               [
                 "Zestawy Prime",
-                "Złożenie pełnego zestawu części",
-                "Suma części, często + marża",
+                "Zebranie wszystkich wymaganych niezbudowanych schematów i komponentów",
+                "Porównaj aktualne ceny kompletu i części",
                 "Kupujący płacą za wygodę jednego zakupu"
               ],
               [
                 "Rzadkie mody",
                 "Nightmare, Corrupted (Vaults), wydarzenia, mody Primed od Baro",
-                "~10 do setek plat",
-                "Mała ilość, wysoka wartość na slot handlowy"
+                "~10 do setek platyny",
+                "Zajmują mało miejsca, duża wartość na miejsce w wymianie"
               ],
               [
                 "Mody Riven",
-                "Sorties, Duviri's Circuit, Riven Slivers",
-                "20 do tysięcy plat",
-                "Najwyższy sufit finansowy w grze, ale to czysty hazard"
+                "Sorties, Circuit w Duviri, Riven Slivers",
+                "od 20 do tysięcy platyny",
+                "Najwyższy pułap w grze, ale to czysty hazard"
               ],
               [
                 "Arcanes",
-                "Eidolons, Netracells, Profit-Taker, wydarzenia",
-                "~5 do setek plat",
-                "Stały popyt; nagłe wzrosty cen przedmiotów z mety"
+                "Sprawdź konkretny arcane w [poradniku o Arcanes](/guides/arcanes)",
+                "~5 do setek platyny",
+                "Stały popyt; ceny tych z mety skaczą"
               ],
               [
                 "Rzeźby i gwiazdy Ayatan",
-                "Polowania Ayatan, sorties, bounties",
-                "Od kilku do kilkudziesięciu plat",
+                "Polowania Ayatan, Sorties, Bounties",
+                "Od kilku do kilkudziesięciu platyny",
                 "Kupujący chcą ich dla Endo"
               ],
               [
-                "Converted Liches i bronie",
+                "Nawróceni przeciwnicy",
                 "Kuva Liches / Sisters of Parvos",
                 "Bardzo zróżnicowana",
-                "Zaawansowane — tylko Converted (nie Vanquished) mogą być przedmiotem handlu"
+                "Dla zaawansowanych: przed umówieniem przekazania sprawdź, czy jest ono możliwe, oraz wymagania dotyczące Dojo"
               ]
             ],
-            "note": "Ceny stale się wahają — zawsze potwierdzaj je na żywo na screenerze lub podglądzie zleceń przed wystawieniem."
+            "note": "To przykładowe przedziały, a nie bieżące wyceny ani gwarantowany dochód. Porównaj aktualne oferty i ostatnie sprzedaże dokładnie tego przedmiotu i rangi; samo wystawienie nie gwarantuje znalezienia kupca."
           }
         },
         {
           "type": "tip",
-          "text": "Części Prime o niskim popycie ('prime junk') często sprzedają się u **Baro Ki'Teer za dukaty** za więcej, niż jakikolwiek gracz zapłaci w plat. Wybierz najlepsze opcje pod kątem stosunku dukatów do części za pomocą [kalkulatora dukatów](/ducats) i użyj narzędzia [wartość reliktu: otwórz lub sprzedaj](/relics-value), aby poznać oczekiwaną wartość reliktu przed jego otwarciem."
+          "text": "Dukaty i platyna służą do czego innego. Użyj [kalkulatora dukatów](/ducats), aby porównać sprzedaż graczowi z wymianą odpowiednich przedmiotów Prime w kiosku w Relay na zakupy u Baro. Dukaty nie są dochodem w platynie. Skorzystaj z narzędzia [wartość reliktu: otworzyć czy sprzedać](/relics-value), aby porównać otwarcie reliktu z jego sprzedażą."
         }
       ]
     },
     {
       "id": "first-100",
-      "title": "Twoje pierwsze 100 Plat (bezpieczne dla początkujących)",
+      "title": "Twoje pierwsze 100 platyny (bezpiecznie dla początkujących)",
       "blocks": [
         {
           "type": "p",
-          "text": "Nowe konto, zero plat, świeży MR2? Oto najbezpieczniejsza ścieżka do Twojego pierwszego pakietu na sprzedaż — bez hazardu, bez ryzyka."
+          "text": "Zacznij od zbędnych przedmiotów i małych wymian. To, czy zdobędziesz 100 platyny, zależy od twoich dropów, czasu na grę, cen i znalezienia kupców; to cel, a nie obiecana wypłata."
         },
         {
           "type": "steps",
           "ordered": true,
           "steps": [
             {
-              "h": "Farmuj i otwieraj Void Relics",
-              "p": "Uruchamiaj misje Void Fissure, aby otwierać relikty — z każdego może wypaść część Prime warta plat. Zacznij od [poradnika o reliktach](/guides/relics) oraz zestawienia [które relikty opłacają się najbardziej na misję](/relic-farming)."
+              "h": "Farm i otwieraj Void Relics",
+              "p": "Rozgrywaj misje Void Fissure, aby otwierać relikty — z każdego może wypaść część Prime warta platynę. Zacznij od [poradnika o reliktach](/guides/relics) i zestawienia [które relikty najbardziej opłacają się w przeliczeniu na przebieg](/relic-farming)."
             },
             {
-              "h": "Sprzedaj części Prime, których nie potrzebujesz",
-              "p": "Sprawdź każdą część na warframe.market. Nawet pospolite części przynoszą kilka plat; pożądana może być warta 20–50p. Pozwól, aby narzędzie [otwórz lub sprzedaj](/relics-value) pomogło Ci podjąć trudne decyzje."
+              "h": "Sprzedaj niepotrzebne części Prime",
+              "p": "Sprawdź każdą część na warframe.market. Nawet pospolite części są warte kilka platyny, a pożądana może kosztować 20–50p. Bliskie przypadki rozstrzygnie narzędzie [otworzyć czy sprzedać](/relics-value)."
             },
             {
-              "h": "Pozbądź się duplikatów i rzadkich modów",
-              "p": "Będziesz zbierać mody, które już posiadasz. Rzadkie duplikaty oraz te z Nightmare i Corrupted dobrze się sprzedają; zwykłe mody lepiej rozpuścić na Endo. Nigdy nie sprzedawaj moda bez uprzedniego sprawdzenia jego ceny rynkowej."
+              "h": "Pozbądź się zduplikowanych i rzadkich modów",
+              "p": "Będą ci wypadać mody, które już masz. Duplikaty rzadkich modów oraz Nightmare i Corrupted się sprzedają; pospolite lepiej rozłożyć na Endo. Nigdy nie sprzedawaj moda bez sprawdzenia jego ceny rynkowej."
             },
             {
-              "h": "Zachowaj prime junk dla Baro",
-              "p": "Odłóż części Prime o niskiej wartości plat, aby sprzedać je za [dukaty u Baro Ki'Teer](/ducats), zamiast zapychać swoje ograniczone sloty handlowe."
+              "h": "Zachowaj tanie części Prime dla Baro",
+              "p": "Odłóż części Prime warte mało platyny, aby wymienić je na [dukaty dla Baro Ki'Teer](/ducats), zamiast zapychać nimi ograniczone miejsca w wymianach."
             },
             {
-              "h": "Inwestuj ponownie w sloty, nie w przedmioty kosmetyczne",
-              "p": "Przeznacz swoje pierwsze plat na **sloty** na Warframe i bronie oraz okazjonalnie na **Orokin Reactor/Catalyst** — to najbardziej wartościowe zakupy dla gracza F2P. Przedmioty kosmetyczne mogą poczekać."
+              "h": "Inwestuj w sloty, nie w kosmetykę",
+              "p": "Pierwszą platynę wydaj na **sloty** na Warframe i broń oraz od czasu do czasu na **Orokin Reactor/Catalyst** — to najbardziej opłacalne zakupy dla graczy F2P. Kosmetyka może poczekać."
             }
           ]
         },
         {
           "type": "warn",
-          "text": "Zanim sprzedasz coś, czego nie znasz, sprawdź to. Nowi gracze oddawali przedmioty warte setki plat za ułamek ich wartości — zobacz sekcję o oszustwach poniżej."
+          "text": "Zanim sprzedasz coś, czego nie znasz, sprawdź cenę. Zdarzało się, że nowi gracze oddawali przedmioty warte setki platyny za ułamek ich wartości — zobacz sekcję o oszustwach poniżej."
         }
       ]
     },
     {
       "id": "relic-engine",
-      "title": "Silnik Prime i reliktów (Twoja pensja F2P)",
+      "title": "Pętla Prime i reliktów",
       "blocks": [
         {
           "type": "p",
-          "text": "Jeśli masz opanować tylko jedno źródło plat, niech to będzie **otwieranie reliktów**. Void Relics wypadają z misji na całej mapie gwiezdnej, a otwieranie ich na Void Fissures przynosi części Prime — najbardziej płynny towar w ekonomii gry. Jest to nieskończenie powtarzalne, nie wiąże się z hazardem opartym na szczęściu i skaluje się wraz z Twoim sprzętem."
+          "text": "Void Fissures to powtarzalne źródło przedmiotów Prime, ale nagroda jest losowa. Niektóre nagrody z reliktów to schematy Forma, a nie części Prime, którymi można handlować. Traktuj wartość oczekiwaną jako porównanie dla wielu przebiegów, a nie obietnicę dotyczącą następnego reliktu."
         },
         {
           "type": "list",
           "items": [
-            "**Farmuj, a następnie ulepszaj** relikty za pomocą Void Traces, aby zwiększyć szanse na cenny drop — pełny opis znajdziesz w [poradniku o reliktach](/guides/relics).",
-            "**Otwieraj w drużynie**: w czteroosobowej szczelinie każdy otwiera relikt i wszyscy wybieracie spośród czterech nagród na stole — uruchamiajcie ten *sam* relikt ze swoimi towarzyszami, aby zwiększyć szanse na konkretną część, której potrzebujecie.",
-            "**Sprzedaj część lub zestaw**: złożone zestawy Prime zazwyczaj osiągają wyższą cenę niż pojedyncze części — [kalkulator zestawów vs części](/comparison) wykona obliczenia za Ciebie.",
-            "**Poluj na wycofane (vaulted) przedmioty Prime**: kiedy DE wycofuje dany przedmiot Prime, jego części przestają wypadać, a ceny rosną. Śledź je na [trackerze wycofanych przedmiotów](/vaulted) i łap [rosnące ceny wycofanych Prime](/vault-spikes)."
+            "**Najpierw farm, potem ulepszaj** relikty za pomocą Void Traces, aby zwiększyć szansę na cenny drop — pełny opis znajdziesz w [poradniku o reliktach](/guides/relics).",
+            "**Otwieraj w drużynie**: w czteroosobowej misji fissure każdy otwiera relikt i wszyscy wybierają spośród czterech dostępnych nagród — użyjcie *tego samego* reliktu, aby zwiększyć szansę na konkretną część, której chcesz.",
+            "**Porównaj komplet ze sprzedażą osobno**: nie buduj części i sprawdź [kalkulator zestaw kontra części](/comparison); wyższa cena za zestaw nie jest gwarantowana.",
+            "**Zrozum mechanizm Vaulted**: posiadane relikty nadal można otwierać i wymieniać po ich usunięciu z tabel dropów misji. Porównaj dostępne dane w [trackerze Vaulted](/vaulted) i [skokach cen po trafieniu do Vault](/vault-spikes), ale nie zakładaj, że brak informacji o statusie Vaulted oznacza, że przedmiot jest dostępny albo że ceny muszą wzrosnąć."
           ]
         },
         {
           "type": "tip",
-          "text": "Ceny mocno się wahają wokół premier nowych **Prime Access** i powrotów w ramach **Prime Resurgence**. Strony [zmian cen](/movers) i [zmienności](/volatility) pokazują, co zyskuje na wartości, dzięki czemu możesz sprzedawać w trakcie wzrostów, a nie po nich."
+          "text": "Ceny mocno się wahają przy premierach nowych **Prime Access** i powrotach z Vault w ramach **Prime Resurgence**. Strony [zmian cen](/movers) i [zmienności](/volatility) pokazują, co drożeje, dzięki czemu możesz sprzedać w trakcie skoku, a nie po nim."
         }
       ]
     },
     {
       "id": "big-ticket",
-      "title": "Riveny, Arcanes i wartościowe przedmioty",
+      "title": "Mody Riven, Arcanes i drogie przedmioty",
       "blocks": [
         {
           "type": "p",
-          "text": "Gdy już poczujesz się pewnie, to właśnie w segmencie high-end gromadzi się najwięcej plat. **[Mody Riven](/guides/riven)** to mody do broni o losowych statystykach z najwyższym sufitem cenowym w grze — god-roll dla popularnej broni może sprzedać się za tysiące plat. Są one również czystym hazardem: ich losowanie (rolling) zużywa [kuva](/guides/kuva), a większość podejść daje bezużyteczne statystyki. Zawsze wyceń moda za pomocą [estymatora wartości Rivenów](/riven-value) przed sprzedażą lub ponownym losowaniem."
+          "text": "Gdy już nabierzesz wprawy, to właśnie na najwyższej półce platyna naprawdę się gromadzi. **[Mody Riven](/guides/riven)** to losowe mody do broni o najwyższym pułapie cenowym w grze — świetny roll do popularnej broni może kosztować tysiące platyny. To także czysty hazard: przerzucanie ich pochłania [kuva](/guides/kuva), a większość rolli jest bezwartościowa. Przed sprzedażą lub przerzuceniem zawsze wyceń moda w [narzędziu do wyceny Riven](/riven-value)."
         },
         {
           "type": "p",
-          "text": "**Arcanes** (z polowań na Eidolony, Netracells, Profit-Taker i wydarzeń) cieszą się stałym popytem, a te z mety gwałtownie zyskują na wartości. **Rzeźby Ayatan oraz gwiazdy Amber/Cyan** są wymieniane z graczami polującymi na [Endo](/endo). A gdy wejdziesz głębiej w grę, **converted Kuva Liches i Sisters of Parvos** — wraz z ich charakterystycznymi broniami — stają się dochodowym, choć wymagającym uwagi rynkiem."
+          "text": "W przypadku **Arcanes** sprawdź źródło konkretnego przedmiotu i możliwość handlu nim w [poradniku o Arcanes](/guides/arcanes). Rzeźby i gwiazdy Ayatan mogą przydać się graczom szukającym [Endo](/endo). Handel nawróconymi przeciwnikami to osobny, zaawansowany system; nie wystawiaj zbudowanej broni Kuva ani Tenet jak zwykłej broni, którą można handlować."
         },
         {
           "type": "warn",
-          "text": "Riveny to kasyno. Nigdy nie inwestuj całych swoich oszczędności w losowanie jednego Rivena z nadzieją na główną wygraną — ustal budżet kuva, sprzedawaj przyzwoite statystyki zamiast gonić za perfekcją i traktuj każdą dużą wygraną jako bonus. [Poradnik o Rivenach](/guides/riven) opisuje, jak prawidłowo oceniać wylosowane statystyki."
+          "text": "Mody Riven to kasyno. Nigdy nie wydawaj wszystkich oszczędności na przerzucanie jednego moda w nadziei na jackpot — ustal budżet kuva, sprzedawaj przyzwoite rolle zamiast gonić za ideałem i traktuj każdą dużą wygraną jako bonus. [Poradnik o Riven](/guides/riven) wyjaśnia, jak poprawnie oceniać rolle."
         }
       ]
     },
     {
       "id": "pricing-timing",
-      "title": "Wyceń dobrze, sprzedaj szybko",
+      "title": "Dobrze wyceń, szybko sprzedaj",
       "blocks": [
         {
           "type": "p",
-          "text": "Różnica między plat, które wisi w nieskończoność, a plat, które zarabiasz dzisiaj, to wycena. Przebij ofertę najtańszego sprzedawcy **online** o niewielką kwotę, a Twój przedmiot szybko się sprzeda; wyrównaj do najwyższej ceny, a będzie zalegać. Szybki obrót jest lepszy niż wyciskanie każdego ostatniego plat z jednej transakcji."
+          "text": "Porównaj oferty graczy online dla dokładnie tego przedmiotu i rangi, a potem sprawdź statystyki ostatnich zrealizowanych sprzedaży, jeśli są dostępne. Niższa cena może przyciągnąć kupców, ale żadna nie gwarantuje szybkiej sprzedaży. Zdecyduj, czy czekanie na lepszą ofertę jest warte twojego czasu."
         },
         {
           "type": "list",
           "items": [
-            "**Sprawdzaj na żywo, nie stare dane.** Ceny zmieniają się codziennie — sprawdź [screener](/screener), [zmiany cen](/movers) i [podgląd zleceń na żywo](/live) tuż przed wystawieniem oferty.",
-            "**Sprzedawaj, gdy jest popyt.** Wzrosty cen wycofanych Prime, nowe ramy z mety i świeże Prime Access podnoszą ceny — strony [wzrostów cen wycofanych przedmiotów](/vault-spikes) oraz [zmienności](/volatility) informują o nich.",
-            "**Wybierz dobry czas na wystawienie.** Publikuj oferty podczas wieczornego szczytu w Twoim regionie; [narzędzie czasu handlu](/timing) pokazuje aktywne godziny dla danego przedmiotu.",
-            "**Wykorzystuj różnice cenowe (flipowanie).** Kupuj taniej, sprzedawaj po cenie rynkowej — [wyszukiwarka okazji](/flip) wskazuje największe luki między kupnem a sprzedażą."
+            "**Korzystaj z aktualnych danych.** Ceny zmieniają się codziennie — tuż przed wystawieniem sprawdź [skaner](/screener), [zmiany cen](/movers) i [oferty na żywo](/live).",
+            "**Sprzedawaj, gdy jest popyt.** Skoki cen Vaulted Prime, nowe frame'y w mecie i świeży Prime Access podbijają ceny — strony [skoków cen Vaulted](/vault-spikes) i [zmienności](/volatility) je sygnalizują.",
+            "**Wybierz porę wystawienia.** Wystawiaj w wieczornym szczycie swojego regionu; [narzędzie czasowe](/timing) pokazuje godziny aktywności dla przedmiotu.",
+            "**Zarabiaj na różnicach cen.** Kupuj poniżej wartości, sprzedawaj po cenie rynkowej — [wyszukiwarka flipów](/flip) pokazuje największe różnice między kupnem a sprzedażą."
           ]
         },
         {
           "type": "tip",
-          "text": "Śledź to, co posiadasz, i ustawiaj alerty cenowe za pomocą [portfolio i listy obserwowanych](/portfolio), aby sprzedawać blisko szczytu cenowego zamiast zgadywać."
+          "text": "Śledź to, co masz, i ustawiaj alerty cenowe w [portfolio i liście obserwowanych](/portfolio), aby sprzedawać blisko szczytu, zamiast zgadywać."
         }
       ]
     },
@@ -310,30 +315,30 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Handel w Warframe jest bezpieczny *z założenia* — okno wymiany pokazuje dokładnie, co oferuje każda ze stron, i obie muszą to potwierdzić — ale nowi gracze wciąż tracą wartościowe przedmioty przez sztuczki socjotechniczne, a nie błędy gry. Klasyczne oszustwo: ktoś oferuje zaniżoną cenę za przedmiot, którego wartości nie znasz."
+          "text": "Handel w Warframe jest bezpieczny *z założenia* — okno wymiany pokazuje dokładnie, co oferuje każda strona, i obie muszą potwierdzić — ale nowi gracze nadal tracą cenne przedmioty przez sztuczki socjotechniczne, a nie błędy gry. Klasyczny przekręt: ktoś proponuje zaniżoną cenę za przedmiot, którego wartości nie znasz."
         },
         {
           "type": "list",
           "items": [
-            "**Najpierw sprawdź cenę każdego przedmiotu.** Nowy gracz niedawno oddał **Legendary Core** (warty bez problemu ponad 100p, często kilkaset) za zaledwie 20p, ponieważ nie znał jego wartości. W razie wątpliwości sprawdź warframe.market przed zaakceptowaniem czegokolwiek.",
-            "**Nigdy nie zgadzaj się na 'transakcje na zaufanie'.** Każdy, kto prosi Cię o przekazanie przedmiotów najpierw i 'zaufanie', że zapłaci później, próbuje Cię oszukać. Wszystkie przedmioty i plat trafiają do **tego samego** okna wymiany w tym samym czasie.",
-            "**Przeczytaj ekran końcowego potwierdzenia.** Oszuści podmieniają ofertę w ostatniej sekundzie — dając mniej plat lub inny przedmiot. Przeczytaj ponownie dokładną nazwę przedmiotu i ilość przed drugim potwierdzeniem.",
-            "**Ignoruj 'pośredników' i transakcje poza platformą.** Sprzedaż za prawdziwe pieniądze, handel kontami i korzystanie z zewnętrznych 'pośredników' są niezgodne z zasadami i stanowią częstą metodę oszustwa."
+            "**Najpierw sprawdź cenę każdego przedmiotu.** Zanim przyjmiesz wymianę, porównaj dokładnie ten przedmiot i rangę z kilkoma aktualnymi ofertami. Nieznany przedmiot wymaga sprawdzenia ceny, a nie natychmiastowej sprzedaży.",
+            "**Nigdy nie zgadzaj się na 'trust trades'.** Każdy, kto prosi, byś najpierw oddał przedmioty i 'zaufał', że zapłaci później, próbuje cię oszukać. Wszystkie przedmioty i platyna trafiają do **tego samego** okna wymiany w tym samym czasie.",
+            "**Przeczytaj ostatni ekran potwierdzenia.** Oszuści podmieniają ofertę w ostatniej chwili — mniej platyny albo inny przedmiot. Przed drugim potwierdzeniem jeszcze raz sprawdź dokładny przedmiot i ilość.",
+            "**Ignoruj 'pośredników' i umowy poza grą.** Sprzedaż za prawdziwe pieniądze, handel kontami i zewnętrzni 'pośrednicy' są niezgodni z zasadami i często służą do oszustw."
           ]
         },
         {
           "type": "warn",
-          "text": "Wsparcie DE może czasami cofnąć przypadkowy **zakup**, ale zazwyczaj **nie** cofa niekorzystnych transakcji między graczami. Okno wymiany to Twoja jedyna ochrona — korzystaj z niego ostrożnie."
+          "text": "Wsparcie DE może czasem cofnąć przypadkowy **zakup**, ale zazwyczaj **nie** cofa niekorzystnej wymiany między graczami. Okno wymiany to twoja jedyna ochrona — korzystaj z niego uważnie."
         }
       ]
     },
     {
       "id": "realistic-expectations",
-      "title": "Realne Plat/godzinę i na co je wydawać",
+      "title": "Realny zarobek platyny na godzinę i na co ją wydać",
       "blocks": [
         {
           "type": "p",
-          "text": "Miej realistyczne oczekiwania. Dochód z plat ma charakter nieregularny — farmujesz przedmioty przez kilka sesji, a potem sprzedajesz je falami. Przybliżone realne przedziały:"
+          "text": "Zestawiaj zrealizowane sprzedaże z całym czasem poświęconym na farmienie, wystawianie i handel. Same ceny ofertowe nie pozwalają określić zarobku na godzinę."
         },
         {
           "type": "table",
@@ -341,68 +346,68 @@
             "columns": [
               "Metoda",
               "Wysiłek / umiejętności",
-              "Przybliżony zwrot"
+              "Co ogranicza zysk"
             ],
             "rows": [
               [
                 "Otwieranie reliktów → sprzedaż części",
-                "Niski, przyjazny dla początkujących",
-                "Stabilny, kilkadziesiąt plat na skupioną sesję"
+                "Niskie, przyjazne dla początkujących",
+                "Losowe nagrody i czas na znalezienie kupca"
               ],
               [
                 "Flipowanie zestawów Prime",
-                "Średni — wymagana znajomość cen, kupuj tanio",
-                "Wyższy, skaluje się wraz ze znajomością rynku"
+                "Średnie — znaj ceny, kupuj tanio",
+                "Kapitał zamrożony w niesprzedanych zestawach; różnice cen mogą zmaleć"
               ],
               [
-                "Rerollowanie i sprzedaż Rivenów",
+                "Przerzucanie i sprzedaż modów Riven",
                 "Wysokie ryzyko, wysokie umiejętności",
-                "Niestabilny — duże wygrane, wiele niepowodzeń"
+                "Kuva wydana na rolle, które mogą nie znaleźć kupca"
               ],
               [
-                "Sprzedaż Arcane / Liczy",
-                "Średnio-wysoki, wymaga postępu w grze",
-                "Solidny, gdy możesz już farmować źródło"
+                "Sprzedaż arcanes / liczy",
+                "Średnie lub wysokie, wymaga postępów w grze",
+                "Postępy w grze, spełnienie wymagań i popyt na konkretny przedmiot"
               ]
             ],
-            "note": "Liczby są szacunkowe i stale się zmieniają — traktuj plat jako produkt uboczny grania, a nie pensję."
+            "note": "Porównuj metody na podstawie własnych zrealizowanych sprzedaży; żadna nie daje stałego zarobku na godzinę."
           }
         },
         {
           "type": "p",
-          "text": "Na co warto je wydawać? Wiki i weterani są zgodni: najpierw **sloty w ekwipunku** oraz **Orokin Reactors/Catalysts** — sloty można zdobyć właściwie tylko za plat, a obie te rzeczy są permanentne — a potem przedmioty kosmetyczne, jeśli sprawiają Ci przyjemność. Wszystko inne można wyfarmować. Zarządzaj swoimi zasobami i alertami w [portfolio](/portfolio)."
+          "text": "Pomyśl o slotach w ekwipunku, gdy brak miejsca hamuje twoje postępy, a inne zakupy porównaj z nagrodami dostępnymi w grze. Zachowaj rezerwę, zamiast od razu wydawać wszystko po każdej sprzedaży. Zarządzaj swoimi zasobami w [portfolio](/portfolio)."
         }
       ]
     }
   ],
   "faqs": [
     {
-      "q": "Jak zarobić platinum w Warframe bez wydawania pieniędzy?",
-      "a": "Farmuj przedmioty, którymi można handlować — głównie części Prime z Void Relics, a także rzadkie mody, Riveny i Arcanes — i sprzedawaj je innym graczom za plat na warframe.market lub na Trade Chat. Gra jest całkowicie free-to-play; cała ekonomia opiera się na wyfarmowanych przedmiotach, a gracze regularnie zdobywają tysiące plat bez wydawania ani grosza. Zacznij od [pętli otwierania reliktów](/relic-farming)."
+      "q": "Jak zdobywać platynę w Warframe bez wydawania pieniędzy?",
+      "a": "Sprzedawaj innym graczom zbędne przedmioty, którymi można handlować. Porównaj aktualne ceny, sprawdź wymagania handlu, a potem przeprowadź wymianę przez interfejs handlu w grze. [Poradnik o farmieniu reliktów](/relic-farming) pomoże ci wybrać, od czego zacząć; zarobki zależą od nagród i kupców."
     },
     {
       "q": "Jaki Mastery Rank jest potrzebny do handlu w Warframe?",
-      "a": "Handel odblokowuje się na **Mastery Rank 2**, co wymaga zaliczenia zaledwie kilku testów MR. Następnie Twój dzienny limit transakcji jest równy Twojemu Mastery Rank — MR2 pozwala na 2 transakcje dziennie, MR10 na 10 i tak dalej. Pojedyncza transakcja może zawierać wiele przedmiotów (do pięciu z każdej strony), więc dobrze wykorzystaj każdy slot, gdy Twój MR jest niski."
+      "a": "Potrzebujesz **Mastery Rank 2 lub wyższego**. Konta PC i z Cross Platform Save wymagają też TennoGuard 2FA. Jedna transakcja ma **sześć miejsc po każdej stronie**, a oferta platyny zajmuje jedno z nich. Pozostały dzienny limit sprawdzisz w grze."
     },
     {
-      "q": "Czy darmowe startowe platinum podlega wymianie?",
-      "a": "Nie. Około 50 startowych platinum, plus wszelkie platinum wygrane w **rozdaniach lub promocjach**, to **'Personal Platinum'** — zablokowane i niemożliwe do przekazania (pokazuje małą ikonę kłódki). Platinum, które **kupisz** (nawet ze zniżką) lub **zarobisz poprzez handel** z innymi graczami, może być przekazywane dalej. Twoje pierwsze plat zdatne do handlu pochodzi więc ze sprzedaży przedmiotów."
+      "q": "Czy darmową platyną startową można handlować?",
+      "a": "Nie. Platyną startową i promocyjną nie można handlować. Platynę zdobytą w wymianach między graczami, która spełnia warunki, można przekazywać dalej; różni się ona od waluty promocyjnej przyznanej na konto."
     },
     {
-      "q": "Co sprzedaje się za największą ilość platinum?",
-      "a": "[Mody Riven](/riven-value) mają najwyższy sufit cenowy — god-roll może być wart tysiące plat — a za nimi plasują się rzadkie Arcanes, wycofane zestawy Prime i rzadkie mody. Jednak dla stabilnego dochodu to zwykłe [części Prime z reliktów](/relics-value) są najpewniejszym źródłem zarobku. Części Prime o niskiej wartości są często warte więcej, gdy sprzedasz je Baro za [dukaty](/ducats)."
+      "q": "Co sprzedaje się za najwięcej platyny?",
+      "a": "Najwyższy pułap mają [mody Riven](/riven-value) — świetny roll może być wart tysiące platyny — a dalej rzadkie arcanes, zestawy Prime ze statusem Vaulted i rzadkie mody. Jeśli jednak zależy ci na pewnym dochodzie, najstabilniej zarabia się na zwykłych [częściach Prime z reliktów](/relics-value). Części Prime o niskiej wartości często lepiej wymienić u Baro na [dukaty](/ducats)."
     },
     {
-      "q": "Czy potrzebujesz klanu, aby handlować w Warframe?",
-      "a": "Nie. Możesz handlować na **Maroo's Bazaar**, publicznym przekaźniku na Marsie, bez żadnego klanu, lub stworzyć własny, darmowy jednoosobowy klan i zbudować Trading Post w swoim Dojo. Obie opcje działają świetnie — Maroo's Bazaar pozwala również na rozstawienie stoiska sprzedażowego, które kupujący mogą przeglądać."
+      "q": "Czy do handlu w Warframe potrzebny jest klan?",
+      "a": "Nie. Skorzystaj z Trading Post w Dojo innego gracza lub z **Maroo's Bazaar**. Nie musisz budować własnego Dojo, aby zacząć handlować."
     },
     {
-      "q": "Jak uniknąć oszustwa podczas handlu?",
-      "a": "Zawsze sprawdź cenę przedmiotu na warframe.market przed sprzedażą, nigdy nie zgadzaj się na 'transakcje na zaufanie', w których najpierw oddajesz przedmioty, i dokładnie czytaj ekran potwierdzenia transakcji pod kątem podmian w ostatniej sekundzie. Okno wymiany wymaga potwierdzenia od obu stron, więc nic nie opuści Twojego ekwipunku bez Twojej zgody — a DE zazwyczaj nie cofa niekorzystnych transakcji między graczami."
+      "q": "Jak nie dać się oszukać podczas handlu?",
+      "a": "Zawsze sprawdzaj cenę przedmiotu na warframe.market przed sprzedażą, nigdy nie zgadzaj się na 'trust trades', w których najpierw oddajesz przedmioty, i ponownie czytaj ekran potwierdzenia, by wychwycić podmiany w ostatniej chwili. Okno wymiany wymaga potwierdzenia obu stron, więc nic nie opuści twojego ekwipunku bez twojej zgody — a DE zazwyczaj nie cofa niekorzystnych wymian między graczami."
     },
     {
-      "q": "Ile platinum można zarobić na godzinę w Warframe?",
-      "a": "To zależy od wielu czynników i dochód ma charakter nieregularny, a nie stałej stawki. Nowy gracz otwierający relikty może zarobić kilkadziesiąt plat na skupioną sesję; doświadczeni gracze flipujący zestawy, Riveny lub Arcanes zarabiają znacznie więcej. Traktuj plat jako produkt uboczny grania w grę, którą lubisz, a nie jako pracę."
+      "q": "Ile platyny można zdobyć na godzinę w Warframe?",
+      "a": "Nie ma stałej stawki platyny na godzinę. Na wynik wpływają nagrody, ceny, oczekiwanie na kupców i limity wymian. Zanim ocenisz metodę farmienia, zapisuj zrealizowane sprzedaże i całkowity czas, łącznie z wystawianiem i handlem."
     }
   ],
   "videos": [
@@ -429,6 +434,22 @@
   ],
   "sources": [
     {
+      "label": "Warframe Support — Trading FAQ & Safe Trading Tips",
+      "href": "https://support.warframe.com/hc/en-us/articles/37999066923533-Trading-FAQ-Safe-Trading-Tips"
+    },
+    {
+      "label": "Warframe — TennoGuard 2FA FAQ",
+      "href": "https://www.warframe.com/en/2fa-faq"
+    },
+    {
+      "label": "Warframe — Cross Platform Guide",
+      "href": "https://www.warframe.com/en/crossprogression"
+    },
+    {
+      "label": "Warframe — Relic Hunting 101",
+      "href": "https://www.warframe.com/en/news/reliktjagd-fur-anfanger"
+    },
+    {
       "label": "r/Warframe — Finally reached 10k plat as a F2P player",
       "href": "https://reddit.com/r/Warframe/comments/1tqyo3m/finally_reached_10k_plat_as_a_f2p_player/"
     },
@@ -443,38 +464,42 @@
     {
       "label": "Warframe Wiki — Trading",
       "href": "https://wiki.warframe.com/w/Trading"
+    },
+    {
+      "label": "Warframe community forums — Warframe, Trading, and You! (six trade slots)",
+      "href": "https://forums.warframe.com/topic/1216131-warframe-trading-and-you/"
     }
   ],
   "related": [
     {
-      "label": "Relics & Void Traces",
+      "label": "Relikty i Void Traces",
       "to": "/guides/relics",
       "icon": "diamond-stone",
-      "note": "Otwieraj relikty dla części Prime, które sprzedasz"
+      "note": "Otwieraj relikty, by zdobyć części Prime na sprzedaż"
     },
     {
-      "label": "Riven Mods",
+      "label": "Mody Riven",
       "to": "/guides/riven",
       "icon": "dice-multiple",
-      "note": "Przedmioty o najwyższym suficie cenowym plat w grze"
+      "note": "Przedmioty o najwyższym pułapie cen w platynie w całej grze"
     },
     {
-      "label": "Farming Credits",
+      "label": "Farmienie kredytów",
       "to": "/guides/credits",
       "icon": "cash-multiple",
-      "note": "Potrzebujesz Credits, aby opłacić podatek handlowy"
+      "note": "Potrzebujesz kredytów na podatek od handlu"
     },
     {
-      "label": "Wartość reliktu: otwórz lub sprzedaj",
+      "label": "Wartość reliktu: otworzyć czy sprzedać",
       "to": "/relics-value",
       "icon": "calculator-variant",
-      "note": "Oczekiwana wartość plat na relikt przed jego otwarciem"
+      "note": "Oczekiwana platyna z reliktu, zanim go otworzysz"
     },
     {
-      "label": "Kalkulator zestawów vs części",
+      "label": "Kalkulator zestaw kontra części",
       "to": "/comparison",
       "icon": "scale-balance",
-      "note": "Sprzedać złożony zestaw czy pojedyncze części?"
+      "note": "Porównaj niezbudowany zestaw ze sprzedażą części osobno"
     },
     {
       "label": "FAQ społeczności",
@@ -483,5 +508,5 @@
       "note": "Szybkie odpowiedzi na częste pytania Tenno"
     }
   ],
-  "updated": "2026-07-18"
+  "updated": "2026-12-02"
 }

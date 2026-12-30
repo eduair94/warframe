@@ -4,6 +4,7 @@
     :model-value="modelValue"
     mandatory
     class="sss"
+    role="group"
     :aria-label="t('starSystems.choose')"
     @update:model-value="emit('update:modelValue', $event)"
   >

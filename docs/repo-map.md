@@ -208,43 +208,45 @@ One-shot data importers run via `npm run <name>` / cron. They populate Mongo.
 
 ## i18n modules (`app/i18n/messages/`) — token traps
 
-52 locale modules. **Large ones — read narrowly (offset/limit or grep a key), never whole:**
+54 locale modules. **Large ones — read narrowly (offset/limit or grep a key), never whole:**
 
 | Module | Size |
 | --- | --- |
 | `app/i18n/messages/communityTools.ts` | 164 KB |
-| `app/i18n/messages/baro.ts` | 152 KB |
-| `app/i18n/messages/assistant.ts` | 137 KB |
-| `app/i18n/messages/account.ts` | 120 KB |
-| `app/i18n/messages/endo.ts` | 114 KB |
-| `app/i18n/messages/relicsValue.ts` | 97 KB |
-| `app/i18n/messages/foundry.ts` | 90 KB |
-| `app/i18n/messages/guidesChrome.ts` | 90 KB |
-| `app/i18n/messages/live.ts` | 61 KB |
+| `app/i18n/messages/baro.ts` | 153 KB |
+| `app/i18n/messages/assistant.ts` | 138 KB |
+| `app/i18n/messages/account.ts` | 121 KB |
+| `app/i18n/messages/endo.ts` | 115 KB |
+| `app/i18n/messages/relicsValue.ts` | 98 KB |
+| `app/i18n/messages/foundry.ts` | 91 KB |
+| `app/i18n/messages/guidesChrome.ts` | 86 KB |
+| `app/i18n/messages/live.ts` | 62 KB |
 | `app/i18n/messages/setDetail.ts` | 60 KB |
 | `app/i18n/messages/privacy.ts` | 60 KB |
-| `app/i18n/messages/access.ts` | 57 KB |
-| `app/i18n/messages/starChart3d.ts` | 53 KB |
+| `app/i18n/messages/access.ts` | 58 KB |
+| `app/i18n/messages/starChart3d.ts` | 54 KB |
 | `app/i18n/messages/adFree.ts` | 52 KB |
 | `app/i18n/messages/terms.ts` | 52 KB |
-| `app/i18n/messages/vault.ts` | 51 KB |
-| `app/i18n/messages/flip.ts` | 51 KB |
-| `app/i18n/messages/componentsMisc.ts` | 49 KB |
-| `app/i18n/messages/goals.ts` | 49 KB |
+| `app/i18n/messages/vault.ts` | 52 KB |
+| `app/i18n/messages/flip.ts` | 52 KB |
+| `app/i18n/messages/goals.ts` | 50 KB |
+| `app/i18n/messages/componentsMisc.ts` | 50 KB |
 | `app/i18n/messages/ledger.ts` | 48 KB |
-| `app/i18n/messages/relicLedger.ts` | 47 KB |
-| `app/i18n/messages/relicFarming.ts` | 47 KB |
+| `app/i18n/messages/relicLedger.ts` | 48 KB |
+| `app/i18n/messages/relicFarming.ts` | 48 KB |
 | `app/i18n/messages/portfolio.ts` | 47 KB |
 | `app/i18n/messages/home.ts` | 45 KB |
 | `app/i18n/messages/nav.ts` | 45 KB |
 | `app/i18n/messages/rivenValue.ts` | 44 KB |
 | `app/i18n/messages/vaultedWorth.ts` | 42 KB |
-| `app/i18n/messages/comparison.ts` | 41 KB |
+| `app/i18n/messages/comparison.ts` | 42 KB |
 | `app/i18n/messages/developers.ts` | 39 KB |
-| `app/i18n/messages/circuit.ts` | 37 KB |
+| `app/i18n/messages/formaRelics.ts` | 39 KB |
+| `app/i18n/messages/circuit.ts` | 38 KB |
+| `app/i18n/messages/starChart.ts` | 37 KB |
 | `app/i18n/messages/volatility.ts` | 37 KB |
 | `app/i18n/messages/timing.ts` | 37 KB |
-| `app/i18n/messages/starChart.ts` | 37 KB |
+| `app/i18n/messages/itemTags.ts` | 37 KB |
 | `app/i18n/messages/screener.ts` | 34 KB |
 | `app/i18n/messages/vaultSpikes.ts` | 33 KB |
 | `app/i18n/messages/movers.ts` | 33 KB |

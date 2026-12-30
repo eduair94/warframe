@@ -151,13 +151,13 @@ test('the actual SDK sends once and preserves daily-quota metadata for the gate'
 test('the actual translation function requests JSON through the shared request gate', async () => {
   const source = readFileSync(new URL('../translate-guides.mjs', import.meta.url), 'utf8')
   const file = ts.createSourceFile('translate-guides.mjs', source, ts.ScriptTarget.Latest, true)
-  const batch = file.statements.find((node) => ts.isFunctionDeclaration(node) && node.name?.text === 'translateBatch')
-  const context = { exports: {}, MODEL: 'test-fixture-model', parseArray: JSON.parse, assertTranslationNotEcho }
-  runInNewContext(`exports.translateBatch = ${batch.getText(file)}`, context)
+  const batch = file.statements.find((node) => ts.isFunctionDeclaration(node) && node.name?.text === 'askGemini')
+  const context = { exports: {}, MODEL: 'test-fixture-model', parseArray: JSON.parse }
+  runInNewContext(`exports.askGemini = ${batch.getText(file)}`, context)
   let request, starts = 0
   const ai = { models: { generateContent: async (options) => { request = options; return { text: '["translated fixture"]' } } } }
   const requests = { request: async (send) => { starts++; return send() } }
-  assert.deepEqual(await context.exports.translateBatch(ai, requests, ['Blueprint reward'], 'Japanese'), ['translated fixture'])
+  assert.deepEqual(await context.exports.askGemini(ai, requests, ['Translate to Japanese.'], ['Blueprint reward']), ['translated fixture'])
   assert.equal(starts, 1)
   assert.equal(request.model, 'test-fixture-model')
   assert.equal(request.config.responseMimeType, 'application/json')
@@ -174,7 +174,7 @@ test('the actual translation function requests JSON through the shared request g
   }
   try {
     const sdk = new GoogleGenAI({ apiKey: 'test-fixture-key' })
-    assert.deepEqual(await context.exports.translateBatch(sdk, requests, ['Blueprint reward'], 'Japanese'), ['translated fixture'])
+    assert.deepEqual(await context.exports.askGemini(sdk, requests, ['Translate to Japanese.'], ['Blueprint reward']), ['translated fixture'])
   } finally { globalThis.fetch = originalFetch }
 })
 
@@ -207,16 +207,16 @@ test('actual guide translation rejects an English provider echo before a locale 
   const source = readFileSync(new URL('../translate-guides.mjs', import.meta.url), 'utf8')
   const file = ts.createSourceFile('translate-guides.mjs', source, ts.ScriptTarget.Latest, true)
   const functions = file.statements.filter((node) => ts.isFunctionDeclaration(node)
-    && ['collect', 'parseArray', 'translateBatch', 'translateGuide'].includes(node.name?.text))
+    && ['collect', 'parseArray', 'rulesFor', 'askGemini', 'translateBatch', 'translateGuide'].includes(node.name?.text))
   const context = { exports: {}, MODEL: 'fixture', LANGS: { ja: 'Japanese' }, assertTranslationNotEcho }
-  runInNewContext(`${functions.map((node) => node.getText(file)).join('\n')}\nexports.translateGuide = translateGuide`, context)
+  runInNewContext(`${functions.map((node) => node.getText(file)).join('\n')}\nexports.translateGuide = translateGuide; exports.askGemini = askGemini`, context)
   const guide = { title: 'Mods', sections: [{ blocks: proseFixture.map((text) => ({ type: 'p', text })) }] }
   const ai = { models: { generateContent: async ({ contents }) => ({ text: contents.split('\nInput:\n')[1] }) } }
   const requests = { request: async (send) => send() }
   const original = { title: '既存の翻訳' }
   let snapshot = original
   await assert.rejects(async () => {
-    const candidate = await context.exports.translateGuide(ai, requests, guide, 'ja')
+    const candidate = await context.exports.translateGuide((rules, strings) => context.exports.askGemini(ai, requests, rules, strings), guide, 'ja')
     snapshot = candidate
   }, /source echo for Japanese: 5\/5/)
   assert.equal(snapshot, original)

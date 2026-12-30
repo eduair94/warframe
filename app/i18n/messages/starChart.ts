@@ -20,6 +20,7 @@ export default {
         button3d: "Open the 3D map",
         dealLabel: "Richest world",
       },
+      missionDetails: "details",
       units: {
         perDrop: "p/drop",
         perDropBest: "p/drop best",
@@ -43,7 +44,7 @@ export default {
       },
       a11y: {
         chart: "Interactive star chart",
-        planet: "{planet}: best run {value} platinum. {count} missions.",
+        planet: "{planet} {value}p, best run. {count} missions.",
       },
       panel: {
         idle: "Select a world to see what's worth farming.",
@@ -95,13 +96,13 @@ export default {
       },
       a11y: {
         chart: "Mapa estelar interactivo",
-        planet: "{planet}: mejor misión {value} platino. {count} misiones.",
+        planet: "{planet} {value}p, mejor misión. {count} misiones.",
       },
       panel: {
         idle: "Selecciona un mundo para ver qué vale la pena farmear.",
         missions: "{count} misión | {count} misiones",
         wiki: "wiki",
-        interactiveMap: "mapa interactivo de {title}",
+        interactiveMap: "Mapa interactivo de {title}",
       },
       node: {
         event: "evento",
@@ -114,11 +115,12 @@ export default {
       },
       disclaimer: "p/drop esperado = Σ (probabilidad de drop × valor realizable) en toda la tabla de recompensas de una misión. El valor realizable usa el precio de venta promedio de 48h de cada drop, ponderado por su volumen de comercio de 48h (liquidez) — así los drops sobrevalorados que nadie compra no inflan el valor de una misión. Las probabilidades de drop provienen de datos de la comunidad; los precios y el volumen son del Warframe Market. Las recompensas no comerciables (Forma, recursos, créditos) cuentan como cero.",
       forma: {
-        toggle: 'Reliquias de Forma',
-        note: 'Resaltando {n} mundos que sueltan una reliquia de Forma. Los atenuados no tienen ninguna.',
-        listLink: 'Ver todas las reliquias de Forma',
-        nodeTip: 'Suelta una reliquia que contiene un Plano de Forma',
+        toggle: "Reliquias de Forma",
+        note: "Resaltando {n} mundos que sueltan una reliquia de Forma. Los atenuados no tienen ninguna.",
+        listLink: "Ver todas las reliquias de Forma",
+        nodeTip: "Suelta una reliquia que contiene un Plano de Forma",
       },
+      missionDetails: "detalles",
     },
   },
   pt: {
@@ -153,7 +155,7 @@ export default {
       },
       a11y: {
         chart: "Mapa estelar interativo",
-        planet: "{planet}: melhor missão {value} platina. {count} missões.",
+        planet: "{planet} {value}p, melhor missão. {count} missões.",
       },
       panel: {
         idle: "Selecione um mundo para ver o que vale a pena farmar.",
@@ -172,11 +174,12 @@ export default {
       },
       disclaimer: "p/drop esperado = Σ (chance de drop × valor realizável) em toda a tabela de recompensas de uma missão. O valor realizável usa o preço médio de venda de 48h de cada drop, ponderado pelo seu volume de comércio de 48h (liquidez) — assim os drops supervalorizados que ninguém compra não inflam o valor de uma missão. As chances de drop vêm de dados da comunidade; os preços e o volume são do Warframe Market. As recompensas não comercializáveis (Forma, recursos, créditos) contam como zero.",
       forma: {
-        toggle: 'Relíquias com Forma',
-        note: 'Destacando {n} mundos que dropam uma relíquia com Forma. Os mundos apagados não têm nenhuma.',
-        listLink: 'Listar todas as relíquias com Forma',
-        nodeTip: 'Dropa uma relíquia que contém um Diagrama de Forma',
+        toggle: "Relíquias com Forma",
+        note: "Destacando {n} mundos que dropam uma relíquia com Forma. Os mundos apagados não têm nenhuma.",
+        listLink: "Listar todas as relíquias com Forma",
+        nodeTip: "Dropa uma relíquia que contém um Diagrama de Forma",
       },
+      missionDetails: "detalhes",
     },
   },
   de: {
@@ -191,7 +194,7 @@ export default {
       units: {
         perDrop: "p/drop",
         perDropBest: "bester p/drop",
-        vol: "vol",
+        vol: "Vol.",
       },
       stats: {
         worldsCharted: "kartierte Welten",
@@ -211,13 +214,13 @@ export default {
       },
       a11y: {
         chart: "Interaktive Sternenkarte",
-        planet: "{planet}: beste Runde {value} Platin. {count} Missionen.",
+        planet: "{planet} {value}p, beste Runde. {count} Missionen.",
       },
       panel: {
         idle: "Wähle eine Welt, um zu sehen, was sich zu farmen lohnt.",
         missions: "{count} Mission | {count} Missionen",
-        wiki: "wiki",
-        interactiveMap: "interaktive Karte von {title}",
+        wiki: "Wiki",
+        interactiveMap: "Interaktive Karte von {title}",
       },
       node: {
         event: "Event",
@@ -230,11 +233,12 @@ export default {
       },
       disclaimer: "Erwarteter p/drop = Σ (Drop-Chance × realisierbarer Wert) über die gesamte Belohnungstabelle einer Mission. Der realisierbare Wert nutzt den 48-Stunden-Durchschnittsverkaufspreis jedes Drops, gewichtet nach seinem 48-Stunden-Handelsvolumen (Liquidität) — so blähen überteuerte Drops, die niemand tatsächlich kauft, den Wert einer Mission nicht auf. Die Drop-Chancen stammen aus Community-Drop-Daten; Preise und Volumen kommen vom Warframe Market. Nicht handelbare Belohnungen (Forma, Ressourcen, Credits) zählen als null.",
       forma: {
-        toggle: 'Forma-Relikte',
-        note: '{n} Welten mit Forma-Relikt-Drop sind hervorgehoben. Abgedunkelte Welten haben keins.',
-        listLink: 'Alle Forma-Relikte auflisten',
-        nodeTip: 'Dropt ein Relikt mit Forma-Blaupause',
+        toggle: "Forma-Relikte",
+        note: "{n} Welten mit Forma-Relikt-Drop sind hervorgehoben. Abgedunkelte Welten haben keins.",
+        listLink: "Alle Forma-Relikte auflisten",
+        nodeTip: "Dropt ein Relikt mit Forma-Blaupause",
       },
+      missionDetails: "Details",
     },
   },
   fr: {
@@ -242,7 +246,7 @@ export default {
       hero: {
         title: "Où est vraiment le {plat}.",
         titlePlat: "platine",
-        lede: "Chaque planète de la carte stellaire, illuminée par ce que vaut sa meilleure mission en ce moment — les chances de drop du Void, évaluées face au Warframe Market d'aujourd'hui. Plus un monde brille, plus une seule récompense rapporte de platine. Choisissez-en un pour voir les missions qui valent votre temps.",
+        lede: "Chaque planète de la carte stellaire, illuminée par ce que vaut sa meilleure mission en ce moment — les chances de drop du Void, évaluées aux prix actuels du Warframe Market. Plus un monde brille, plus une seule récompense rapporte de platine. Choisissez-en un pour voir les missions qui en valent la peine.",
         button3d: "Ouvrir la carte 3D",
         dealLabel: "Monde le plus riche",
       },
@@ -269,13 +273,13 @@ export default {
       },
       a11y: {
         chart: "Carte stellaire interactive",
-        planet: "{planet} : meilleure partie {value} platine. {count} missions.",
+        planet: "{planet} {value}p, meilleure partie. {count} missions.",
       },
       panel: {
         idle: "Sélectionnez un monde pour voir ce qui vaut la peine d'être farmé.",
         missions: "{count} mission | {count} missions",
         wiki: "wiki",
-        interactiveMap: "carte interactive de {title}",
+        interactiveMap: "Carte interactive de {title}",
       },
       node: {
         event: "événement",
@@ -288,11 +292,12 @@ export default {
       },
       disclaimer: "p/drop attendu = Σ (chance de drop × valeur réalisable) sur toute la table de récompenses d'une mission. La valeur réalisable utilise le prix de vente moyen sur 48 h de chaque drop, pondéré par son volume d'échange sur 48 h (liquidité) — ainsi les drops surévalués que personne n'achète vraiment ne gonflent pas la valeur d'une mission. Les chances de drop proviennent des données de la communauté ; les prix et le volume viennent du Warframe Market. Les récompenses non échangeables (Forma, ressources, crédits) comptent pour zéro.",
       forma: {
-        toggle: 'Reliques Forma',
-        note: '{n} mondes qui drop une relique Forma sont mis en évidence. Les mondes grisés n\'en ont aucune.',
-        listLink: 'Lister toutes les reliques Forma',
-        nodeTip: 'Drop une relique contenant un Schéma de Forma',
+        toggle: "Reliques Forma",
+        note: "{n} mondes qui drop une relique Forma sont mis en évidence. Les mondes grisés n'en ont aucune.",
+        listLink: "Lister toutes les reliques Forma",
+        nodeTip: "Drop une relique contenant un Schéma de Forma",
       },
+      missionDetails: "détails",
     },
   },
   ru: {
@@ -300,17 +305,17 @@ export default {
       hero: {
         title: "Где на самом деле {plat}.",
         titlePlat: "платина",
-        lede: "Каждая планета звёздной карты, освещённая тем, сколько стоит её лучшая миссия прямо сейчас — шансы дропа из Void, оценённые по актуальному Warframe Market. Чем ярче горит мир, тем больше платины приносит одна награда. Выберите планету, чтобы увидеть миссии, достойные вашего времени.",
+        lede: "Каждая планета звёздной карты подсвечена по тому, сколько сейчас стоит её лучшая миссия: шансы дропа из Бездны и актуальные цены Warframe Market. Чем ярче горит мир, тем больше платины приносит одна награда. Выберите планету, чтобы увидеть миссии, достойные вашего времени.",
         button3d: "Открыть 3D-карту",
         dealLabel: "Богатейший мир",
       },
       units: {
         perDrop: "p/drop",
         perDropBest: "лучший p/drop",
-        vol: "vol",
+        vol: "об.",
       },
       stats: {
-        worldsCharted: "миров нанесено",
+        worldsCharted: "миров на карте",
         bestDrop: "лучший дроп (p)",
         missionsPriced: "миссий оценено",
         topFarmNode: "лучший узел для фарма",
@@ -327,13 +332,13 @@ export default {
       },
       a11y: {
         chart: "Интерактивная звёздная карта",
-        planet: "{planet}: лучший забег {value} платины. {count} миссий.",
+        planet: "{planet} {value}p, лучший забег. Миссий: {count}.",
       },
       panel: {
         idle: "Выберите мир, чтобы увидеть, что стоит фармить.",
-        missions: "{count} миссия | {count} миссий",
-        wiki: "wiki",
-        interactiveMap: "интерактивная карта: {title}",
+        missions: "{count} миссия | {count} миссии | {count} миссий",
+        wiki: "вики",
+        interactiveMap: "Интерактивная карта: {title}",
       },
       node: {
         event: "событие",
@@ -346,11 +351,12 @@ export default {
       },
       disclaimer: "Ожидаемый p/drop = Σ (шанс дропа × реализуемая ценность) по всей таблице наград миссии. Реализуемая ценность использует среднюю цену продажи каждого дропа за 48 ч, взвешенную по его торговому объёму за 48 ч (ликвидность) — так переоценённые дропы, которые никто на самом деле не покупает, не раздувают ценность миссии. Шансы дропа берутся из данных сообщества; цены и объём — из Warframe Market. Непродаваемые награды (Forma, ресурсы, кредиты) считаются как ноль.",
       forma: {
-        toggle: 'Реликвии с Формой',
-        note: 'Подсвечено миров с дропом реликвии с Формой: {n}. В затемнённых мирах их нет.',
-        listLink: 'Все реликвии с Формой',
-        nodeTip: 'Выпадает реликвия, содержащая чертёж Формы',
+        toggle: "Реликвии с Формой",
+        note: "Подсвечено миров с дропом реликвии с Формой: {n}. В затемнённых мирах их нет.",
+        listLink: "Все реликвии с Формой",
+        nodeTip: "Выпадает реликвия, содержащая чертёж Формы",
       },
+      missionDetails: "подробнее",
     },
   },
   ko: {
@@ -365,7 +371,7 @@ export default {
       units: {
         perDrop: "p/drop",
         perDropBest: "최고 p/drop",
-        vol: "vol",
+        vol: "거래량",
       },
       stats: {
         worldsCharted: "기록된 행성",
@@ -385,12 +391,12 @@ export default {
       },
       a11y: {
         chart: "인터랙티브 스타 차트",
-        planet: "{planet}: 최고 판 {value} 플래티넘. 임무 {count}개.",
+        planet: "{planet} {value}p, 한 판 최고. 임무 {count}개.",
       },
       panel: {
         idle: "파밍할 가치가 있는 것을 보려면 행성을 선택하세요.",
         missions: "{count}개 임무 | {count}개 임무",
-        wiki: "wiki",
+        wiki: "위키",
         interactiveMap: "{title} 인터랙티브 지도",
       },
       node: {
@@ -399,16 +405,17 @@ export default {
       find: {
         eyebrow: "역방향 검색",
         title: "어디서 파밍하지…?",
-        searchLabel: "Prime 부품, 렐릭 또는 아이템 검색",
+        searchLabel: "Prime 부품, 성유물 또는 아이템 검색",
         guideButton: "Warframe 파밍 가이드",
       },
       disclaimer: "예상 p/drop = Σ (드랍 확률 × 실현 가능 가치), 임무의 전체 보상 테이블 기준. 실현 가능 가치는 각 드랍의 48시간 평균 판매가를 48시간 거래량(유동성)으로 가중한 값입니다 — 그래서 아무도 실제로 사지 않는 고평가 드랍이 임무 가치를 부풀리지 않습니다. 드랍 확률은 커뮤니티 드랍 데이터에서, 가격과 거래량은 Warframe Market에서 가져옵니다. 거래 불가 보상(Forma, 자원, 크레딧)은 0으로 계산합니다.",
       forma: {
-        toggle: '포르마 유물',
-        note: '포르마 유물을 드롭하는 행성 {n}곳을 강조 표시합니다. 흐리게 표시된 행성에는 없습니다.',
-        listLink: '모든 포르마 유물 보기',
-        nodeTip: '포르마 설계도가 든 유물 드롭',
+        toggle: "포르마 성유물",
+        note: "포르마 성유물을 드롭하는 행성 {n}곳을 강조 표시합니다. 흐리게 표시된 행성에는 없습니다.",
+        listLink: "모든 포르마 성유물 보기",
+        nodeTip: "포르마 설계도가 든 성유물 드롭",
       },
+      missionDetails: "상세",
     },
   },
   ja: {
@@ -423,7 +430,7 @@ export default {
       units: {
         perDrop: "p/drop",
         perDropBest: "最高 p/drop",
-        vol: "vol",
+        vol: "取引量",
       },
       stats: {
         worldsCharted: "記録された惑星",
@@ -443,7 +450,7 @@ export default {
       },
       a11y: {
         chart: "インタラクティブなスターチャート",
-        planet: "{planet}: 最高周回 {value} プラチナ。ミッション{count}件。",
+        planet: "{planet} {value}p、最高周回。ミッション{count}件。",
       },
       panel: {
         idle: "周回する価値があるものを見るには惑星を選択してください。",
@@ -462,11 +469,12 @@ export default {
       },
       disclaimer: "期待 p/drop = Σ (ドロップ確率 × 実現可能価値)、ミッションの報酬テーブル全体で算出。実現可能価値は各ドロップの48時間平均販売価格を、48時間の取引量(流動性)で加重した値です — そのため、誰も実際には買わない過大評価のドロップがミッションの価値を水増しすることはありません。ドロップ確率はコミュニティのドロップデータから、価格と取引量はWarframe Marketから取得しています。取引不可の報酬(Forma、リソース、クレジット)はゼロとして計算します。",
       forma: {
-        toggle: 'Formaレリック',
-        note: 'Formaレリックがドロップする {n} 個の星を強調表示中。暗い星にはありません。',
-        listLink: '全Formaレリックを一覧表示',
-        nodeTip: 'Forma設計図を含むレリックがドロップ',
+        toggle: "Formaレリック",
+        note: "Formaレリックがドロップする {n} 個の星を強調表示中。暗い星にはありません。",
+        listLink: "全Formaレリックを一覧表示",
+        nodeTip: "Forma設計図を含むレリックがドロップ",
       },
+      missionDetails: "詳細",
     },
   },
   'zh-hans': {
@@ -474,14 +482,14 @@ export default {
       hero: {
         title: "{plat}究竟在哪里。",
         titlePlat: "白金",
-        lede: "星图上的每一颗行星，都由它当前最有价值的任务点亮 — Void 的掉落几率，按今日 Warframe Market 的行情计价。世界燃烧得越亮，单次奖励返还的白金就越多。选择一颗，查看值得你花时间的任务。",
+        lede: "星图上的每一颗行星，都由它当前最有价值的任务点亮 — Void 的掉落几率，按今日 Warframe Market 的行情计价。星球越亮，单次奖励返还的白金就越多。选择一颗，查看值得你花时间的任务。",
         button3d: "打开 3D 地图",
-        dealLabel: "最富有的世界",
+        dealLabel: "最赚钱的星球",
       },
       units: {
         perDrop: "p/drop",
         perDropBest: "最佳 p/drop",
-        vol: "vol",
+        vol: "交易量",
       },
       stats: {
         worldsCharted: "已绘制世界",
@@ -501,7 +509,7 @@ export default {
       },
       a11y: {
         chart: "交互式星图",
-        planet: "{planet}：最佳单场 {value} 白金。{count} 个任务。",
+        planet: "{planet} {value}p，最佳单场。{count} 个任务。",
       },
       panel: {
         idle: "选择一个世界，查看有什么值得刷取。",
@@ -520,11 +528,12 @@ export default {
       },
       disclaimer: "预期 p/drop = Σ (掉落几率 × 可变现价值)，覆盖任务的整个奖励表。可变现价值采用每个掉落的 48 小时平均售价，并按其 48 小时交易量(流动性)加权 — 这样一来，没人真正购买的高价掉落不会虚增任务价值。掉落几率来自社区掉落数据；价格和交易量来自 Warframe Market。不可交易的奖励(Forma、资源、现金)按零计算。",
       forma: {
-        toggle: 'Forma 遗物',
-        note: '已高亮 {n} 个掉落 Forma 遗物的星球。变暗的星球没有。',
-        listLink: '列出所有 Forma 遗物',
-        nodeTip: '掉落含 Forma 蓝图的遗物',
+        toggle: "Forma 遗物",
+        note: "已高亮 {n} 个掉落 Forma 遗物的星球。变暗的星球没有。",
+        listLink: "列出所有 Forma 遗物",
+        nodeTip: "掉落含 Forma 蓝图的遗物",
       },
+      missionDetails: "详情",
     },
   },
   'zh-hant': {
@@ -534,12 +543,12 @@ export default {
         titlePlat: "白金",
         lede: "星圖上的每一顆行星，都由它當前最有價值的任務點亮 — Void 的掉落機率，按今日 Warframe Market 的行情計價。世界燃燒得越亮，單次獎勵返還的白金就越多。選擇一顆，查看值得你花時間的任務。",
         button3d: "開啟 3D 地圖",
-        dealLabel: "最富有的世界",
+        dealLabel: "收益最高的世界",
       },
       units: {
-        perDrop: "p/drop",
-        perDropBest: "最佳 p/drop",
-        vol: "vol",
+        perDrop: "白金/掉落",
+        perDropBest: "最佳 白金/掉落",
+        vol: "交易量",
       },
       stats: {
         worldsCharted: "已繪製世界",
@@ -553,13 +562,13 @@ export default {
         sub: "執行掉落同步以填充地圖，然後重新載入。",
       },
       legend: {
-        sparse: "稀疏",
+        sparse: "貧乏",
         rich: "豐富 (白金 / 場)",
         hint: "輝光 = 最佳任務價值 · 連線 = Solar Rail 星際航道",
       },
       a11y: {
         chart: "互動式星圖",
-        planet: "{planet}：最佳單場 {value} 白金。{count} 個任務。",
+        planet: "{planet} {value}p，最佳單場。{count} 個任務。",
       },
       panel: {
         idle: "選擇一個世界，查看有什麼值得刷取。",
@@ -576,13 +585,14 @@ export default {
         searchLabel: "搜尋任意 Prime 部件、遺物或物品",
         guideButton: "Warframe 刷取指南",
       },
-      disclaimer: "預期 p/drop = Σ (掉落機率 × 可變現價值)，涵蓋任務的整個獎勵表。可變現價值採用每個掉落的 48 小時平均售價，並按其 48 小時交易量(流動性)加權 — 這樣一來，沒人真正購買的高價掉落不會虛增任務價值。掉落機率來自社群掉落資料；價格和交易量來自 Warframe Market。不可交易的獎勵(Forma、資源、現金)按零計算。",
+      disclaimer: "預期 白金/掉落 = Σ (掉落機率 × 可變現價值)，涵蓋任務的整個獎勵表。可變現價值採用每個掉落的 48 小時平均售價，並按其 48 小時交易量(流動性)加權 — 這樣一來，沒人真正購買的高價掉落不會虛增任務價值。掉落機率來自社群掉落資料；價格和交易量來自 Warframe Market。不可交易的獎勵(Forma、資源、現金)按零計算。",
       forma: {
-        toggle: 'Forma 遺物',
-        note: '已標示 {n} 個會掉落 Forma 遺物的星球。變暗的星球沒有。',
-        listLink: '列出所有 Forma 遺物',
-        nodeTip: '掉落含 Forma 藍圖的遺物',
+        toggle: "Forma 遺物",
+        note: "已標示 {n} 個會掉落 Forma 遺物的星球。變暗的星球沒有。",
+        listLink: "列出所有 Forma 遺物",
+        nodeTip: "掉落含 Forma 藍圖的遺物",
       },
+      missionDetails: "詳情",
     },
   },
   pl: {
@@ -590,14 +600,14 @@ export default {
       hero: {
         title: "Gdzie naprawdę jest {plat}.",
         titlePlat: "platyna",
-        lede: "Każda planeta na mapie gwiezdnej, rozświetlona wartością swojej najlepszej misji w tej chwili — szanse na drop z Void, wycenione według dzisiejszego Warframe Market. Im jaśniej płonie świat, tym więcej platyny zwraca pojedyncza nagroda. Wybierz jedną, by zobaczyć misje warte twojego czasu.",
+        lede: "Każda planeta na mapie gwiezdnej, rozświetlona wartością swojej najlepszej misji w tej chwili — szanse na drop z Void, wycenione według dzisiejszego Warframe Market. Im jaśniej płonie świat, tym więcej platyny zwraca pojedyncza nagroda. Wybierz świat, by zobaczyć misje warte twojego czasu.",
         button3d: "Otwórz mapę 3D",
         dealLabel: "Najbogatszy świat",
       },
       units: {
         perDrop: "p/drop",
         perDropBest: "najlepszy p/drop",
-        vol: "vol",
+        vol: "wol.",
       },
       stats: {
         worldsCharted: "zmapowane światy",
@@ -612,16 +622,16 @@ export default {
       },
       legend: {
         sparse: "ubogi",
-        rich: "bogaty (platyna / bieg)",
+        rich: "bogaty (platyna / run)",
         hint: "poświata = najlepsza wartość misji · linie = połączenia Kolei Słonecznej",
       },
       a11y: {
         chart: "Interaktywna mapa gwiezdna",
-        planet: "{planet}: najlepszy bieg {value} platyny. {count} misji.",
+        planet: "{planet} {value}p, najlepszy run. Misje: {count}.",
       },
       panel: {
         idle: "Wybierz świat, aby zobaczyć, co warto farmić.",
-        missions: "{count} misja | {count} misji",
+        missions: "{count} misja | {count} misje | {count} misji",
         wiki: "wiki",
         interactiveMap: "interaktywna mapa: {title}",
       },
@@ -636,11 +646,12 @@ export default {
       },
       disclaimer: "Oczekiwany p/drop = Σ (szansa na drop × wartość możliwa do zrealizowania) w całej tabeli nagród misji. Wartość możliwa do zrealizowania korzysta ze średniej ceny sprzedaży każdego dropu z 48 h, ważonej jego wolumenem handlu z 48 h (płynność) — dzięki temu zawyżone dropy, których nikt naprawdę nie kupuje, nie zawyżają wartości misji. Szanse na drop pochodzą z danych społeczności; ceny i wolumen są z Warframe Market. Nagrody niehandlowe (Forma, surowce, kredyty) liczą się jako zero.",
       forma: {
-        toggle: 'Relikty z Formą',
-        note: 'Wyróżnione światy z dropem reliktu z Formą: {n}. Przyciemnione go nie mają.',
-        listLink: 'Lista wszystkich reliktów z Formą',
-        nodeTip: 'Daje relikt zawierający Schemat Formy',
+        toggle: "Relikty z Formą",
+        note: "Wyróżnione światy z dropem reliktu z Formą: {n}. Przyciemnione go nie mają.",
+        listLink: "Lista wszystkich reliktów z Formą",
+        nodeTip: "Daje relikt zawierający Schemat Formy",
       },
+      missionDetails: "szczegóły",
     },
   },
   it: {
@@ -675,7 +686,7 @@ export default {
       },
       a11y: {
         chart: "Mappa stellare interattiva",
-        planet: "{planet}: miglior run {value} platino. {count} missioni.",
+        planet: "{planet} {value}p, miglior run. {count} missioni.",
       },
       panel: {
         idle: "Seleziona un mondo per vedere cosa vale la pena farmare.",
@@ -692,13 +703,14 @@ export default {
         searchLabel: "Cerca qualsiasi parte Prime, reliquia od oggetto",
         guideButton: "Guida al farming di Warframe",
       },
-      disclaimer: "p/drop atteso = Σ (probabilità di drop × valore realizzabile) sull'intera tabella delle ricompense di una missione. Il valore realizzabile usa il prezzo medio di vendita a 48h di ciascun drop, ponderato per il suo volume di scambi a 48h (liquidità) — così i drop sopravvalutati che nessuno compra davvero non gonfiano il valore di una missione. Le probabilità di drop provengono dai dati della community; i prezzi e il volume sono dal Warframe Market. Le ricompense non scambiabili (Forma, risorse, crediti) contano come zero.",
+      disclaimer: "p/drop atteso = Σ (probabilità di drop × valore realizzabile) sull'intera tabella delle ricompense di una missione. Il valore realizzabile usa il prezzo medio di vendita a 48h di ciascun drop, ponderato per il suo volume di scambi a 48h (liquidità) — così i drop sopravvalutati che nessuno compra davvero non gonfiano il valore di una missione. Le probabilità di drop provengono dai dati della community; i prezzi e il volume provengono da Warframe Market. Le ricompense non scambiabili (Forma, risorse, crediti) contano come zero.",
       forma: {
-        toggle: 'Reliquie Forma',
-        note: '{n} mondi evidenziati droppano una reliquia con Forma. Quelli oscurati non ne hanno.',
-        listLink: 'Elenca tutte le reliquie Forma',
-        nodeTip: 'Droppa una reliquia che contiene un Progetto Forma',
+        toggle: "Reliquie Forma",
+        note: "{n} mondi evidenziati droppano una reliquia con Forma. Quelli oscurati non ne hanno.",
+        listLink: "Elenca tutte le reliquie Forma",
+        nodeTip: "Droppa una reliquia che contiene un Progetto Forma",
       },
+      missionDetails: "dettagli",
     },
   },
   uk: {
@@ -711,13 +723,13 @@ export default {
         dealLabel: "Найбагатший світ",
       },
       units: {
-        perDrop: "p/drop",
-        perDropBest: "найкращий p/drop",
-        vol: "vol",
+        perDrop: "пл./дроп",
+        perDropBest: "найкращі пл./дроп",
+        vol: "об.",
       },
       stats: {
         worldsCharted: "світів нанесено",
-        bestDrop: "найкращий дроп (p)",
+        bestDrop: "найкращий дроп (пл.)",
         missionsPriced: "місій оцінено",
         topFarmNode: "найкращий вузол для фарму",
       },
@@ -733,12 +745,12 @@ export default {
       },
       a11y: {
         chart: "Інтерактивна зоряна карта",
-        planet: "{planet}: найкращий забіг {value} платини. {count} місій.",
+        planet: "{planet} {value}p, найкращий забіг. Місій: {count}.",
       },
       panel: {
         idle: "Оберіть світ, щоб побачити, що варто фармити.",
-        missions: "{count} місія | {count} місій",
-        wiki: "wiki",
+        missions: "{count} місія | {count} місії | {count} місій",
+        wiki: "вікі",
         interactiveMap: "інтерактивна карта: {title}",
       },
       node: {
@@ -750,13 +762,14 @@ export default {
         searchLabel: "Шукайте будь-яку частину Prime, реліквію чи предмет",
         guideButton: "Гайд із фарму Warframe",
       },
-      disclaimer: "Очікуваний p/drop = Σ (шанс дропу × реалізовувана цінність) по всій таблиці нагород місії. Реалізовувана цінність використовує середню ціну продажу кожного дропу за 48 год, зважену за його торговим обсягом за 48 год (ліквідність) — тож переоцінені дропи, які насправді ніхто не купує, не роздувають цінність місії. Шанси дропу беруться з даних спільноти; ціни та обсяг — з Warframe Market. Непродавані нагороди (Forma, ресурси, кредити) рахуються як нуль.",
+      disclaimer: "Очікувана пл./дроп = Σ (шанс дропу × реалізовувана цінність) по всій таблиці нагород місії. Реалізовувана цінність використовує середню ціну продажу кожного дропу за 48 год, зважену за його торговим обсягом за 48 год (ліквідність) — тож переоцінені дропи, які насправді ніхто не купує, не роздувають цінність місії. Шанси дропу беруться з даних спільноти; ціни та обсяг — з Warframe Market. Нагороди, якими не можна торгувати (Forma, ресурси, кредити), рахуються як нуль.",
       forma: {
-        toggle: 'Реліквії з Forma',
-        note: 'Підсвічено світи з дропом реліквій з Forma: {n}. На затемнених таких немає.',
-        listLink: 'Список усіх реліквій з Forma',
-        nodeTip: 'Тут випадає реліквія з кресленням Forma',
+        toggle: "Реліквії з Forma",
+        note: "Підсвічено світи з дропом реліквій з Forma: {n}. На затемнених таких немає.",
+        listLink: "Список усіх реліквій з Forma",
+        nodeTip: "Тут випадає реліквія з кресленням Forma",
       },
+      missionDetails: "деталі",
     },
   },
 }

@@ -12,8 +12,9 @@
 //   node scripts/translate-guides.mjs                       # missing / outdated guides × 12 locales
 //   node scripts/translate-guides.mjs --slug credits --locales es
 //   node scripts/translate-guides.mjs --force               # re-translate everything
+//   node scripts/translate-guides.mjs --engine claude       # Claude CLI on the plan login, no API key
 //
-// Env: GEMINI_API_KEY (required), GEMINI_MODEL (default gemini-flash-latest).
+// Env (engine gemini): GEMINI_API_KEY (required), GEMINI_MODEL (default gemini-flash-latest).
 // TRANSLATE_CONCURRENCY defaults to 1; TRANSLATE_INTERVAL_MS can increase the
 // shared 13-second minimum request spacing. Daily quota/auth errors stop queued jobs.
 
@@ -23,6 +24,7 @@ import { dirname, join } from 'node:path'
 import { extractGuideJson, validateGuide, translationNeedsRefresh } from './lib/guide-quality.mjs'
 import { createTranslationRequestGate, runTranslationJobs } from './lib/translation-requests.mjs'
 import { assertTranslationNotEcho } from './lib/translation-echo.mjs'
+import { translateNumbered } from './lib/claude-engine.mjs'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const GUIDES_DIR = join(__dirname, '..', 'app', 'app', 'data', 'guides')
@@ -40,6 +42,7 @@ const arg = (name) => { const i = argv.indexOf(name); return i >= 0 ? argv[i + 1
 const FORCE = argv.includes('--force')
 const ONLY_SLUG = arg('--slug')
 const ONLY_LOCALES = (arg('--locales') || '').split(',').map((s) => s.trim()).filter(Boolean)
+const ENGINE = arg('--engine') || 'gemini'
 const MODEL = process.env.GEMINI_MODEL || 'gemini-flash-latest'
 const CONCURRENCY = Number(process.env.TRANSLATE_CONCURRENCY || 1)
 const INTERVAL_MS = Number(process.env.TRANSLATE_INTERVAL_MS || 13_000)
@@ -85,16 +88,9 @@ function collect(g) {
   return { strings, setters }
 }
 
-function parseArray(text) {
-  let t = String(text || '').trim().replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim()
-  const a = t.indexOf('['), b = t.lastIndexOf(']')
-  if (a > 0 || b < t.length - 1) t = t.slice(a, b + 1)
-  return JSON.parse(t)
-}
-
-async function translateBatch(ai, requests, strings, langName) {
-  const prompt = [
-    `Translate each string in this JSON array from English to ${langName}. Context: a Warframe (video game) strategy/farming guide website.`,
+function rulesFor(langName) {
+  return [
+    `Translate each text from English to ${langName}. Context: a Warframe (video game) strategy/farming guide website.`,
     `Rules:`,
     `- Translate descriptive guide titles, eyebrows and section headings too. Only actual game proper names stay in English; a whole descriptive heading is not a proper name.`,
     `- Keep Warframe game proper nouns in English: Warframe/frame/weapon/item/mod/node/faction/mission names (e.g. Höllvania, Kuva, Steel Path, Prime, Orokin, Profit-Taker, The Index, Chroma, Necramech, Wukong, Secura Lecta, Eidolon, Railjack, Fortuna, Deimos).`,
@@ -102,34 +98,27 @@ async function translateBatch(ai, requests, strings, langName) {
     `- Preserve markdown links exactly as [visible text](/route): translate ONLY the visible text, keep the URL/route unchanged.`,
     `- Keep inline \`code\`, {placeholders}, numbers, and units unchanged.`,
     `- In this game "farm/farming" means grinding for loot — NOT agriculture. Translate it with the gaming sense (or keep "farming").`,
-    `- Return ONLY a JSON array of the SAME length and order, each element the translation of the corresponding input. No commentary.`,
-    ``,
-    `Input:`,
-    JSON.stringify(strings),
-  ].join('\n')
-  const res = await requests.request(() => ai.models.generateContent({
-    model: MODEL,
-    contents: prompt,
-    config: {
-      temperature: 0.3,
-      responseMimeType: 'application/json',
-      responseSchema: { type: 'ARRAY', items: { type: 'STRING' } },
-      httpOptions: { timeout: 180_000 },
-    },
-  }))
-  const translated = parseArray(res.text)
+  ]
+}
+
+// A translation keeps the destinations of its links; the loader of the site refuses one that moved them.
+const linksOf = (text) => [...text.matchAll(/\]\(([^)]+)\)/g)].map((match) => match[1]).sort().join(' ')
+const sameLinks = (source, translated) => linksOf(source) === linksOf(translated)
+
+async function translateBatch(translate, strings, langName) {
+  const translated = await translate(rulesFor(langName), strings)
   assertTranslationNotEcho(strings, translated, langName)
   return translated
 }
 
-async function translateGuide(ai, requests, guideObj, locale) {
+async function translateGuide(translate, guideObj, locale) {
   const clone = JSON.parse(JSON.stringify(guideObj))
   const { strings, setters } = collect(clone)
   if (!strings.length) return clone
-  let out = await translateBatch(ai, requests, strings, LANGS[locale])
+  let out = await translateBatch(translate, strings, LANGS[locale])
   if (!Array.isArray(out) || out.length !== strings.length) {
     // one retry
-    out = await translateBatch(ai, requests, strings, LANGS[locale])
+    out = await translateBatch(translate, strings, LANGS[locale])
     if (!Array.isArray(out) || out.length !== strings.length) {
       throw new Error(`length mismatch (${Array.isArray(out) ? out.length : 'n/a'} vs ${strings.length})`)
     }
@@ -138,13 +127,45 @@ async function translateGuide(ai, requests, guideObj, locale) {
   return clone
 }
 
-async function main() {
+function parseArray(text) {
+  let t = String(text || '').trim().replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim()
+  const a = t.indexOf('['), b = t.lastIndexOf(']')
+  if (a > 0 || b < t.length - 1) t = t.slice(a, b + 1)
+  return JSON.parse(t)
+}
+
+async function askGemini(ai, requests, rules, strings) {
+  const res = await requests.request(() => ai.models.generateContent({
+    model: MODEL,
+    contents: [
+      ...rules,
+      '- Return ONLY a JSON array of the SAME length and order, each element the translation of the corresponding input. No commentary.',
+      '',
+      'Input:',
+      JSON.stringify(strings),
+    ].join('\n'),
+    config: {
+      temperature: 0.3,
+      responseMimeType: 'application/json',
+      responseSchema: { type: 'ARRAY', items: { type: 'STRING' } },
+      httpOptions: { timeout: 180_000 },
+    },
+  }))
+  return parseArray(res.text)
+}
+
+async function geminiTranslator(requests) {
   if (!process.env.GEMINI_API_KEY) { console.error('FATAL: GEMINI_API_KEY not set'); process.exit(1) }
-  if (!existsSync(OUT_DIR)) mkdirSync(OUT_DIR, { recursive: true })
   const { GoogleGenAI } = await import('@google/genai')
   // Leave SDK retryOptions unset: its opt-in retry wrapper discards the quota
   // response body. Our shared gate needs those details and owns paced retries.
   const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY })
+  return (rules, strings) => askGemini(ai, requests, rules, strings)
+}
+
+async function main() {
+  if (!['gemini', 'claude'].includes(ENGINE)) throw new Error(`unknown engine ${ENGINE}`)
+  if (!existsSync(OUT_DIR)) mkdirSync(OUT_DIR, { recursive: true })
   const requests = createTranslationRequestGate({ intervalMs: INTERVAL_MS })
 
   const guides = listGuides()
@@ -162,14 +183,18 @@ async function main() {
       jobs.push({ slug: g.slug, loc, en, outPath })
     }
   }
-  console.log(`translate-guides: model=${MODEL} guides=${guides.length} locales=${LOCALES.length} jobs=${jobs.length} conc=${CONCURRENCY} interval=${INTERVAL_MS}ms`)
+  console.log(`translate-guides: engine=${ENGINE} guides=${guides.length} locales=${LOCALES.length} jobs=${jobs.length} conc=${CONCURRENCY} interval=${INTERVAL_MS}ms`)
 
+  if (!jobs.length) return
+
+  const translate = ENGINE === 'claude' ? (rules, strings) => translateNumbered(rules, strings, { accept: sameLinks }) : await geminiTranslator(requests)
   let ok = 0, fail = 0, skipped = 0
   const res = await runTranslationJobs(jobs, CONCURRENCY, async (job) => {
-    const localized = await translateGuide(ai, requests, job.en, job.loc)
+    const localized = await translateGuide(translate, job.en, job.loc)
     const errors = validateGuide(localized, job.slug)
     if (errors.length) throw new Error(errors.join('; '))
     writeFileSync(job.outPath, JSON.stringify(localized, null, 2), 'utf8')
+    console.log(`  saved ${job.slug}.${job.loc}`)
     return { slug: job.slug, loc: job.loc }
   }, requests)
   for (let i = 0; i < res.length; i++) {

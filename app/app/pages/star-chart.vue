@@ -132,7 +132,7 @@
             <path v-else :d="`M${p.x} ${p.y - p.r}L${p.x + p.r} ${p.y}L${p.x} ${p.y + p.r}L${p.x - p.r} ${p.y}Z`" class="sc-planet__zone" />
             <circle :cx="p.x" :cy="p.y" :r="p.r + 6" class="sc-planet__ring" />
             <text :x="p.x" :y="p.y + p.r + 4" class="sc-planet__label" :font-size="map.font" text-anchor="middle">
-              <tspan v-for="(line, i) in p.lines" :key="i" :x="p.x" dy="1em">{{ line }}</tspan>
+              <tspan v-for="(line, i) in p.lines" :key="i" :x="p.x" dy="1em">{{ line + ' ' }}</tspan>
               <tspan v-if="!narrow" :x="p.x" dy="1.05em" class="sc-planet__plat">{{ fmtPlat(p.value) }}p</tspan>
             </text>
           </g>
@@ -193,7 +193,7 @@
                 <NuxtLink
                   :to="localePath('/mission/' + missionSlug(selectedData.planet, node.location))"
                   class="sc-node__details"
-                >details →</NuxtLink>
+                >{{ t('starChart.missionDetails') }} →</NuxtLink>
                 <div v-for="rot in node.rotations" :key="rot.rotation || 'flat'" class="sc-rot">
                   <div class="sc-rot__head" v-if="rot.rotation">
                     <span class="sc-rot__badge" :data-rot="rot.rotation">{{ rot.rotation }}</span>

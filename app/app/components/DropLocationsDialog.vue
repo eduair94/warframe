@@ -39,7 +39,7 @@
           <span v-if="signal.note" class="dld__flag" :class="{ 'is-warn': signal.overpriced }">⚠ {{ signal.note }}</span>
           <span v-if="lastTrade" class="dld__last">{{ t('dropDialog.market.lastTrade', { price: fmtP(lastTrade.avg_price), time: fromNow(lastTrade.datetime) }) }}</span>
           <div v-if="marketItem.tags && marketItem.tags.length" class="dld__tags">
-            <span v-for="(t, ti) in marketItem.tags.slice(0, 4)" :key="ti" class="dld__tag">{{ fmtTag(t) }}</span>
+            <span v-for="tag in marketItem.tags.slice(0, 4)" :key="tag" class="dld__tag">{{ tagName(tag) }}</span>
           </div>
           <a
             v-if="wmUrl"
@@ -246,6 +246,7 @@ const emit = defineEmits<{ (e: 'update:modelValue', value: boolean): void }>()
 useReturnFocus(() => props.modelValue)
 
 const { t } = useI18n()
+const { tagName } = useItemTag()
 const localePath = useLocalePath()
 // The dialog is opened from 10 different pages; every event it sends is stamped
 // with the host page's `tool` by the event layer, so no source prop is needed.
@@ -387,9 +388,6 @@ function fromNow(d: any): string {
   if (!d) return ''
   const t = dayjs(d)
   return t.isValid() ? t.fromNow() : ''
-}
-function fmtTag(t: string): string {
-  return (t || '').replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase())
 }
 
 function rarityColor(rarity: string): string {

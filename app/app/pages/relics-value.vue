@@ -182,7 +182,7 @@
                       <span v-if="row.vaulted" class="an-badge an-badge--vault">{{ t('relicsValue.tags.vaultedBadge') }}</span>
                       <span v-else-if="row.resurgence" class="an-badge an-badge--resurgence" :title="t('relicsValue.tags.resurgenceTitle')">{{ t('relicsValue.tags.resurgence') }}</span>
                       <small class="an-sub">
-                        {{ row.tier }} · {{ row.rewards.length }} drops
+                        {{ row.tier }} · {{ t('relicFarming.row.drops', { n: row.rewards.length }) }}
                         <template v-if="dropMix(row).vaulted"> · <span class="an-vtag">{{ t('relicsValue.tags.vaultedCount', { n: dropMix(row).vaulted }) }}</span></template>
                       </small>
                     </span>
@@ -217,7 +217,7 @@
                 <td class="an-num">
                   <span class="an-topdrop">{{ localItemName(topDrop(row)) }}</span>
                   <span v-if="rewardVaulted(topDrop(row))" class="an-vtag">{{ t('relicsValue.tags.vaulted') }}</span>
-                  <small class="an-sub">{{ fmtPlat(topDrop(row).price) }}p · vol {{ fmtPlat(topDrop(row).volume || 0) }}</small>
+                  <small class="an-sub">{{ fmtPlat(topDrop(row).price) }}p · {{ t('relicsValue.dialog.volShort') }} {{ fmtPlat(topDrop(row).volume || 0) }}</small>
                 </td>
                 <td class="an-num">{{ fmtPlat(row.relic.volume) }}</td>
                 <td class="an-actions">
@@ -255,7 +255,7 @@
                   <span v-else-if="row.resurgence" class="an-badge an-badge--resurgence" :title="t('relicsValue.tags.resurgenceTitle')">{{ t('relicsValue.tags.resurgence') }}</span>
                 </div>
                 <small class="an-sub">
-                  {{ row.tier }} · {{ row.rewards.length }} drops · vol {{ fmtPlat(row.relic.volume) }}
+                  {{ row.tier }} · {{ t('relicFarming.row.drops', { n: row.rewards.length }) }} · {{ t('relicsValue.dialog.volShort') }} {{ fmtPlat(row.relic.volume) }}
                   <template v-if="dropMix(row).vaulted"> · <span class="an-vtag">{{ t('relicsValue.tags.vaultedCount', { n: dropMix(row).vaulted }) }}</span></template>
                 </small>
               </div>

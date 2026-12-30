@@ -30,7 +30,7 @@
       <div class="obk__body">
         <!-- Current headline market (the synced aggregates), separate from the
              per-order lists below — "apart from the current data". -->
-        <section class="obk__market" aria-label="Current market">
+        <section class="obk__market" :aria-label="t('components.orderBook.current.title')">
           <div class="obk__mstat is-buy">
             <span class="obk__mlbl">{{ t('components.orderBook.current.topBid') }}</span>
             <span class="obk__mval">{{ priceOrDash(mkt.buy, fmtPlat) }}</span>
