@@ -113,10 +113,15 @@ export function priceOrDash(price: number | null | undefined, format: (n: number
   return Number(price) > 0 ? `${format(Number(price))}p` : '—'
 }
 
-/** Cheapest seller minus best buyer; null when one side is missing, because there is nothing to compare. */
+/**
+ * Cheapest seller minus best buyer; null when there is nothing to compare: one side is missing, or the buyer pays more
+ * than the seller asks. That second case is two different things under one name (a maxed arcane wanted at 600p, a rank 0
+ * one for sale at 125p; a filled and an empty Ayatan), and "−475p" is no difference anybody can use.
+ */
 export function spreadOf(market: MarketData | null | undefined): number | null {
   if (!(Number(market?.sell) > 0 && Number(market?.buy) > 0)) return null
-  return Number(market?.diff) || 0
+  const diff = Number(market?.diff) || 0
+  return diff < 0 ? null : diff
 }
 
 /** The spread as text, or a dash. A spread of zero is a real one. */

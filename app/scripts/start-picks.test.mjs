@@ -25,6 +25,7 @@ test('a spread needs a seller and a buyer', () => {
   assert.equal(spreadOf({ sell: 60, buy: 0, diff: 60 }), null)
   assert.equal(spreadOf({ sell: 0, buy: 10, diff: 0 }), null)
   assert.equal(spreadOf(undefined), null)
+  assert.equal(spreadOf({ sell: 125, buy: 600, diff: -475 }), null, 'a maxed arcane against a rank 0 one')
   assert.equal(spreadText({ sell: 60, buy: 0, diff: 60 }, String), '—')
   assert.equal(spreadText({ sell: 10, buy: 10, diff: 0 }, String), '0p')
   assert.equal(spreadText({ sell: 12, buy: 10, diff: 2 }, String), '2p')

@@ -65,5 +65,8 @@ function onImgError(e: Event) {
 .sp__note { flex: none; color: var(--gold-ink); font-variant-numeric: tabular-nums; }
 @media (width < 1000px) { .sp { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (width < 760px) { .sp { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (width < 480px) { .sp { grid-template-columns: minmax(0, 1fr); gap: 8px; } }
+@media (width < 480px) {
+  .sp { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .sp > :nth-child(n + 13) { display: none; }
+}
 </style>

@@ -5,7 +5,7 @@ import relativeTime from 'dayjs/plugin/relativeTime.js'
 import * as vue from 'vue'
 import { renderToString } from 'vue/server-renderer'
 import dropDialog from '../i18n/messages/dropDialog.ts'
-import { buildItemIndex, marketSignal, priceOrDash, resolveMarketItem } from '../app/utils/marketLookup.ts'
+import { buildItemIndex, marketSignal, priceOrDash, resolveMarketItem, spreadText } from '../app/utils/marketLookup.ts'
 import { loadSsrComponent } from './helpers/ssr-component.mjs'
 
 const NOT_TRADED = dropDialog.es.dropDialog.market.notTraded
@@ -29,7 +29,7 @@ async function loadDialog(store) {
 async function render(store) {
   const app = vue.createSSRApp(await loadDialog(store), { modelValue: true, itemName: 'Continuity', urlName: 'continuity' })
   app.component('VDialog', { inheritAttrs: false, setup: (_, { slots }) => () => slots.default() })
-  app.config.globalProperties.priceOrDash = priceOrDash // Nuxt imports it for the template
+  Object.assign(app.config.globalProperties, { priceOrDash, spreadText }) // Nuxt imports them for the template
   app.component('VIcon', { render: () => null })
   app.component('NuxtLink', { render: () => null })
   return renderToString(app)

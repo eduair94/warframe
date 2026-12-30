@@ -402,6 +402,7 @@ html { scroll-padding-block: 72px 96px; }
 .v-btn-group .v-btn {
   border-radius: 0 !important;
   color: #b6bcd0 !important;
+  background: transparent !important;
   font-family: var(--font-hud) !important;
   letter-spacing: 0.04em;
   /* A group that wraps gets `height: auto`, which left 18 px buttons on the set page. */

@@ -10,8 +10,8 @@ export interface StartPick {
   note?: string
 }
 
-/** Twelve fill whole rows in four, three, two and one columns. */
-export const START_PICKS = 12
+/** Fills whole rows in four, three and two columns; a phone shows the first twelve. */
+export const START_PICKS = 24
 
 /** The items people buy the most, among those somebody sells right now. */
 export function mostSold(items: WarframeItem[], count = START_PICKS): WarframeItem[] {

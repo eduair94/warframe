@@ -113,7 +113,7 @@
               <th class="an-num">{{ t('mission.col.value') }}</th>
             </tr></thead>
             <tbody>
-              <tr v-for="row in filteredRows" :key="row.slug">
+              <tr v-for="row in paged" :key="row.slug">
                 <td class="col-name"><nuxt-link :to="localePath('/mission/' + row.slug)" class="ms-link">{{ row.location }}</nuxt-link></td>
                 <td :data-label="t('mission.col.planet')">{{ row.planet }}</td>
                 <td :data-label="t('mission.col.type')">{{ row.missionType || (row.gameMode !== 'Normal' ? row.gameMode : '—') }}</td>
@@ -124,6 +124,20 @@
             </tbody>
           </table>
         </div>
+        <!-- The links of the other pages, for readers without JavaScript. -->
+        <client-only>
+          <template #fallback>
+            <SeoFallbackTable
+              :caption="t('mission.hubTitle')"
+              :name-label="t('mission.col.node')"
+              :columns="[t('mission.col.planet'), t('mission.col.value')]"
+              :rows="fallbackRows"
+            />
+          </template>
+          <div v-if="filteredRows.length > perPage" class="an-pager">
+            <v-pagination v-model="page" :length="pageCount" :total-visible="mobile ? 5 : 9" color="#d4af5a" @update:model-value="onPageChange"></v-pagination>
+          </div>
+        </client-only>
       </div>
     </template>
 
@@ -132,6 +146,7 @@
 </template>
 
 <script setup lang="ts">
+import { useDisplay } from 'vuetify'
 import { fetchMarketData } from '~/utils/market-fetch'
 import { missionNote } from '~/data/missionNotes'
 
@@ -150,6 +165,8 @@ const localePath = useLocalePath()
 const base = useApiBase() as string
 const { localName } = useLocalizedName()
 const { itemThumb } = useItemThumb()
+const { mobile } = useDisplay()
+const { trackAction } = useAnalytics()
 
 const slug = computed(() => route.params.slug as string | undefined)
 
@@ -171,6 +188,23 @@ const filteredRows = computed(() => {
     [r.location, r.planet, r.missionType, r.gameMode, r.faction].join(' ').toLowerCase().includes(s),
   )
 })
+// All 450 rows at once were 68,000 px of cards on a phone.
+const perPage = 50
+const page = ref(1)
+const pageCount = computed(() => Math.max(1, Math.ceil(filteredRows.value.length / perPage)))
+const paged = computed(() => filteredRows.value.slice((page.value - 1) * perPage, page.value * perPage))
+watch(filteredRows, () => { page.value = 1 })
+const fallbackRows = computed(() =>
+  rows.value.slice(perPage).map((r) => ({
+    key: r.slug,
+    href: localePath('/mission/' + r.slug),
+    name: r.location,
+    cells: [r.planet, priceOrDash(r.bestValue, fmtPlat)],
+  })),
+)
+function onPageChange(p: number) {
+  trackAction('page_change', { page: p, results_count: filteredRows.value.length })
+}
 
 // Detail
 const { data: detail, error: detailErr } = await useAsyncData<Detail | null>(
@@ -263,7 +297,7 @@ onMounted(() => {
 .ms-h3 { font-family: var(--font-display); color: var(--gold-ink); font-size: 1.1rem; margin: 24px 0 12px; }
 .ms-rot__lbl { color: var(--energy); font-family: var(--font-hud); font-size: 0.85rem; margin: 12px 0 6px; }
 .ms-list { list-style: none; margin: 0; padding: 0; }
-.ms-row { display: grid; grid-template-columns: 34px 1fr auto auto; align-items: center; gap: 12px; padding: 6px 0; border-bottom: 1px solid var(--line); }
+.ms-row { display: grid; grid-template-columns: auto 1fr auto auto; align-items: center; gap: 12px; padding: 6px 0; border-bottom: 1px solid var(--line); }
 .ms-row__name { background: none; border: none; color: var(--ink); text-align: left; cursor: pointer; font: inherit; padding: 0; min-height: 44px; }
 .ms-row__name:hover { color: var(--energy-hi, #7af0ea); }
 .ms-row__chance { color: var(--ink-dim); font-family: var(--font-hud); }
