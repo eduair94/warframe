@@ -180,8 +180,9 @@ const refreshCatalogue = (force = false, onRequest = false) => {
   if ((!currentNeedsCatalogue.value && !onRequest) || refreshing) return
   if (!force && Date.now() - lastRefreshAt < REFRESH_MIN_GAP_MS) return
   refreshing = true
-  // The button shows its own wait; any other try starts over as "loading".
-  if (!onRequest) items.failed = false
+  // A page just opened starts over as "loading". A try on the page being read does not: the button shows its
+  // own wait, and the poll would swap the notice, and move the page, every two minutes of an outage.
+  if (force && !onRequest) items.failed = false
   lastRefreshAt = Date.now()
   fetchMarketData<WarframeItem[]>(catalogueUrl, CATALOGUE_FETCH)
     .then((list) => {

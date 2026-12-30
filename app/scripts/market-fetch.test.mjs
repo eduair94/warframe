@@ -211,6 +211,20 @@ test('reading a guide or tool never polls the market, and returning to prices re
   await f.answer([])
 })
 
+test('without prices, the notice stays still during the poll and starts over on another page', async () => {
+  const f = await mountCatalogue('index___es')
+  await f.answer([])
+  assert.equal(f.store.failed, true)
+  f.advance(120_000)
+  f.events.poll()
+  assert.deepEqual([f.pending.length, f.store.failed], [1, true])
+  await f.answer([])
+  await f.navigate('live___es')
+  assert.deepEqual([f.pending.length, f.store.failed], [1, false])
+  await f.answer([{ item_name: 'Example' }])
+  assert.equal(f.store.failed, false)
+})
+
 test('mission pages ship item names without the catalogue, and fetch prices only when a dialog asks', async () => {
   for (const [name, catalogue, names] of [
     ['mission-slug___pl', false, true], ['circuit___pl', false, false], ['account___pl', false, false], ['terms___en', false, false], ['portfolio___pl', true, true], ['relic-relic___pl', true, true], [undefined, true, true],
