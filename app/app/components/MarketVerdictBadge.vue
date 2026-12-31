@@ -36,6 +36,10 @@ function wake() {
   // The tooltip hears the next pointers itself; it was not there for the first.
   if (!woken.value) woken.value = open.value = true
 }
+// The feed can stop with the pointer on the badge: the tooltip goes, and must not come back by itself.
+watch(v, (verdict) => {
+  if (!verdict) woken.value = open.value = false
+})
 
 const ICONS: Record<string, string> = {
   buy: 'mdi-trending-down',

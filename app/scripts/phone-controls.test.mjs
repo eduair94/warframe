@@ -21,11 +21,13 @@ test('on a phone the page selector is short, so its arrows stay on the screen', 
 test('the cards of a phone list draw their icons as plain marks', () => {
   // VIcon is three components: forty cards with three icons were almost half of the components of a page.
   let lists = 0
-  const icons = node => (node.tag === 'v-icon' ? 1 : 0) + (node.children ?? []).reduce((sum, child) => sum + icons(child), 0)
+  // An icon that opens a tooltip takes its handlers with v-bind, and only a few cards have one.
+  const opensTooltip = node => node.props.some(prop => prop.name === 'bind' && !prop.arg)
+  const icons = node => (node.tag === 'v-icon' && !opensTooltip(node) ? 1 : 0) + (node.children ?? []).reduce((sum, child) => sum + icons(child), 0)
   for (const name of readdirSync(pages, { recursive: true }).map(String).filter(name => name.endsWith('.vue'))) {
     const walk = node => {
-      const loop = node.props?.find(prop => prop.name === 'for')?.exp?.content ?? ''
-      if (/ in \w*[pP]aged$/.test(loop) && node.props.some(prop => prop.name === 'class' && /^an-card\b/.test(prop.value?.content ?? ''))) {
+      const loop = node.props?.find(prop => prop.name === 'for')?.exp?.content
+      if (loop && node.props.some(prop => prop.name === 'class' && /^an-card\b/.test(prop.value?.content ?? ''))) {
         lists++
         assert.equal(icons(node), 0, `${name}: ${loop}`)
       }

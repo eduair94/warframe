@@ -258,7 +258,7 @@
                     <div class="an-card__name">{{ nameFor(row) }}</div>
                     <small class="an-sub">{{ t('ledger.positions.held') }} {{ row.qty }}</small>
                   </div>
-                  <v-icon color="var(--teal)">mdi-chevron-right</v-icon>
+                  <i class="mdi mdi-chevron-right v-icon notranslate v-icon--size-default" style="color: var(--teal)" aria-hidden="true" />
                 </nuxt-link>
                 <div class="an-card__verdict">
                   <span class="pill" :class="row.realized > 0 ? 'pill--good' : row.realized < 0 ? 'pill--alt' : 'pill--even'">
