@@ -322,10 +322,10 @@
             </div>
             <div class="st-cardactions">
               <button type="button" class="st-cardbtn" @click="openDrops(row.node)">
-                <v-icon size="16">mdi-map-marker-radius-outline</v-icon> {{ t('setDetail.actions.drops') }}
+                <i class="mdi mdi-map-marker-radius-outline v-icon notranslate" style="font-size: 16px" aria-hidden="true" /> {{ t('setDetail.actions.drops') }}
               </button>
               <button type="button" class="st-cardbtn" @click="toggle(row.node.url_name)">
-                <v-icon size="16">{{ expanded.has(row.node.url_name) ? 'mdi-chevron-up' : 'mdi-chevron-down' }}</v-icon>
+                <i class="mdi v-icon notranslate" :class="expanded.has(row.node.url_name) ? 'mdi-chevron-up' : 'mdi-chevron-down'" style="font-size: 16px" aria-hidden="true" />
                 {{ expanded.has(row.node.url_name) ? t('setDetail.actions.collapse') : t('setDetail.actions.expand') }}
               </button>
               <a
@@ -335,7 +335,7 @@
                 rel="noopener"
                 @click="trackMarketOpen(row.node.url_name, { source: 'part_card', is_set: row.isSet })"
               >
-                <v-icon size="16">mdi-open-in-new</v-icon> {{ t('setDetail.actions.market') }}
+                <i class="mdi mdi-open-in-new v-icon notranslate" style="font-size: 16px" aria-hidden="true" /> {{ t('setDetail.actions.market') }}
               </a>
             </div>
           </div>

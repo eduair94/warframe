@@ -229,7 +229,7 @@
                     :title="t('relicsValue.table.view', { name: localName('items', row.url_name, row.relicName) })"
                     :aria-label="t('relicsValue.table.view', { name: localName('items', row.url_name, row.relicName) })"
                   >
-                    <v-icon size="20">mdi-arrow-right-circle</v-icon>
+                    <i class="mdi mdi-arrow-right-circle v-icon notranslate" style="font-size: 20px" aria-hidden="true" />
                   </nuxt-link>
                 </td>
               </tr>
@@ -261,7 +261,7 @@
                   <template v-if="dropMix(row).vaulted"> · <span class="an-vtag">{{ t('relicsValue.tags.vaultedCount', { n: dropMix(row).vaulted }) }}</span></template>
                 </small>
               </div>
-              <v-icon color="var(--teal)">mdi-diamond-stone</v-icon>
+              <i class="mdi mdi-diamond-stone v-icon notranslate v-icon--size-default" style="color: var(--teal)" aria-hidden="true" />
             </div>
             <div class="an-card__verdict">
               <span class="pill" :class="verdict(row).cls">

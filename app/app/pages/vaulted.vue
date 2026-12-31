@@ -106,7 +106,7 @@
                 <div class="an-card__name">{{ localItemName(row) }}<span v-if="isFullSet(row)" class="an-badge">{{ t('vaultedPage.row.set') }}</span></div>
                 <small class="an-sub">{{ t('vaultedPage.row.catVol', { cat: t('vaultedPage.categories.' + categoryOf(row.tags)), vol: fmtPlat(row.market.volume) }) }}</small>
               </div>
-              <v-icon color="var(--teal)">mdi-open-in-new</v-icon>
+              <i class="mdi mdi-open-in-new v-icon notranslate v-icon--size-default" style="color: var(--teal)" aria-hidden="true" />
             </div>
             <div class="an-card__blocks">
               <div class="an-block an-block--full">

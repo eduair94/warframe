@@ -162,10 +162,10 @@
             </div>
             <div class="an-card__actions">
               <button type="button" class="an-cardbtn" @click="openDrops(row)">
-                <v-icon size="16">mdi-map-marker-radius-outline</v-icon> {{ t('flip.actions.dropsWiki') }}
+                <i class="mdi mdi-map-marker-radius-outline v-icon notranslate" style="font-size: 16px" aria-hidden="true" /> {{ t('flip.actions.dropsWiki') }}
               </button>
               <a class="an-cardbtn" :href="mkt(row.url_name)" target="_blank" rel="noopener" @click="onMarketOpen(row, 'mobile_card', idx)">
-                <v-icon size="16">mdi-open-in-new</v-icon> {{ t('flip.actions.market') }}
+                <i class="mdi mdi-open-in-new v-icon notranslate" style="font-size: 16px" aria-hidden="true" /> {{ t('flip.actions.market') }}
               </a>
             </div>
           </div>

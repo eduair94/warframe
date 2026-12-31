@@ -99,7 +99,7 @@
                 <div class="an-card__name">{{ localItemName(row) }}<span v-if="row.url_name === topDealUrl" class="an-badge">{{ t('ducatsPage.row.best') }}</span></div>
                 <small class="an-sub">{{ t('ducatsPage.row.vol', { vol: fmtPlat(row.market.volume) }) }}</small>
               </div>
-              <v-icon color="var(--teal)">mdi-open-in-new</v-icon>
+              <i class="mdi mdi-open-in-new v-icon notranslate v-icon--size-default" style="color: var(--teal)" aria-hidden="true" />
             </div>
             <div class="an-card__blocks">
               <div class="an-block">

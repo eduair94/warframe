@@ -369,7 +369,7 @@
                         <small class="an-sub">{{ shortDate(row.at) }} · {{ row.qty }} × {{ fmtPlat(row.price) }}p</small>
                       </div>
                       <button class="le-del" :aria-label="t('ledger.log.delete')" @click="remove(row)">
-                        <v-icon size="18">mdi-trash-can-outline</v-icon>
+                        <i class="mdi mdi-trash-can-outline v-icon notranslate" style="font-size: 18px" aria-hidden="true" />
                       </button>
                     </div>
                     <div class="an-card__verdict">

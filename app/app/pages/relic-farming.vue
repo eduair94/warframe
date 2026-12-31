@@ -209,7 +209,7 @@
                       </span>
                     </nuxt-link>
                     <button class="an-drops" :title="t('relicFarming.row.farmTip')" @click="openDrops(row)">
-                      <v-icon size="18">mdi-map-marker-radius-outline</v-icon>
+                      <i class="mdi mdi-map-marker-radius-outline v-icon notranslate" style="font-size: 18px" aria-hidden="true" />
                     </button>
                   </div>
                 </td>
@@ -256,9 +256,9 @@
                 </small>
               </div>
               <button class="an-drops" :title="t('relicFarming.row.farmTip')" @click.prevent.stop="openDrops(row)">
-                <v-icon size="20">mdi-map-marker-radius-outline</v-icon>
+                <i class="mdi mdi-map-marker-radius-outline v-icon notranslate" style="font-size: 20px" aria-hidden="true" />
               </button>
-              <v-icon color="var(--teal)">mdi-chevron-right</v-icon>
+              <i class="mdi mdi-chevron-right v-icon notranslate v-icon--size-default" style="color: var(--teal)" aria-hidden="true" />
             </div>
             <div class="an-card__verdict">
               <span class="pill pill--good">

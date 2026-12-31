@@ -148,7 +148,7 @@
                 </td>
                 <td>
                   <span class="fr-forma" :class="f.count === 2 ? 'fr-forma--2' : 'fr-forma--1'">
-                    <v-icon size="15">mdi-vector-triangle</v-icon>
+                    <i class="mdi mdi-vector-triangle v-icon notranslate" style="font-size: 15px" aria-hidden="true" />
                     {{ f.count }}× Forma
                     <small>{{ tagName(f.rarity.toLowerCase()) }}</small>
                   </span>
@@ -159,7 +159,7 @@
                 </td>
                 <td class="col-drops">
                   <button class="an-drops" :title="t('relicFarming.row.farmTip')" @click="openDrops(f.row)">
-                    <v-icon size="18">mdi-map-marker-radius-outline</v-icon>
+                    <i class="mdi mdi-map-marker-radius-outline v-icon notranslate" style="font-size: 18px" aria-hidden="true" />
                     <span>{{ t('formaRelics.table.nodes') }}</span>
                   </button>
                 </td>
@@ -183,11 +183,11 @@
             </div>
             <div class="an-card__row">
               <span class="fr-forma" :class="f.count === 2 ? 'fr-forma--2' : 'fr-forma--1'">
-                <v-icon size="15">mdi-vector-triangle</v-icon> {{ f.count }}× Forma <small>{{ tagName(f.rarity.toLowerCase()) }}</small>
+                <i class="mdi mdi-vector-triangle v-icon notranslate" style="font-size: 15px" aria-hidden="true" /> {{ f.count }}× Forma <small>{{ tagName(f.rarity.toLowerCase()) }}</small>
               </span>
               <span class="fr-odds">{{ t('formaRelics.table.odds') }}: {{ fmtPct(f.intactChance) }}%</span>
               <button class="an-drops" @click="openDrops(f.row)">
-                <v-icon size="18">mdi-map-marker-radius-outline</v-icon><span>{{ t('relicsValue.dialog.dropsTitle') }}</span>
+                <i class="mdi mdi-map-marker-radius-outline v-icon notranslate" style="font-size: 18px" aria-hidden="true" /><span>{{ t('relicsValue.dialog.dropsTitle') }}</span>
               </button>
             </div>
           </div>

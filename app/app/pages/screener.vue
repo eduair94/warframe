@@ -117,7 +117,7 @@
                 <div class="an-card__name">{{ localItemName(row) }}<span v-if="row.vaulted" class="an-badge">{{ t('screener.row.vaulted') }}</span></div>
                 <small class="an-sub">{{ t('screener.row.avgVol', { price: fmtPlat(row.market.avg_price), vol: fmtPlat(row.market.volume) }) }}</small>
               </div>
-              <v-icon color="var(--teal)">mdi-open-in-new</v-icon>
+              <i class="mdi mdi-open-in-new v-icon notranslate v-icon--size-default" style="color: var(--teal)" aria-hidden="true" />
             </div>
             <div class="an-card__blocks">
               <div class="an-block">

@@ -224,7 +224,7 @@
                   {{ t('comparison.row.volSuffix', { vol: fmtPlat(row.set.volume) }) }}
                 </small>
               </div>
-              <v-icon color="var(--energy)">mdi-chevron-right</v-icon>
+              <i class="mdi mdi-chevron-right v-icon notranslate v-icon--size-default" style="color: var(--energy)" aria-hidden="true" />
             </div>
             <div class="an-card__verdict">
               <span class="pill" :class="verdict(row).cls">

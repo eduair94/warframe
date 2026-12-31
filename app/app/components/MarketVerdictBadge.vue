@@ -1,20 +1,19 @@
 <template>
-  <v-tooltip v-if="v" location="bottom">
-    <template #activator="{ props: tip }">
-      <span v-bind="tip" class="mvb" :class="'mvb--' + v.verdict">
-        <v-icon size="14" :color="iconColor">{{ icon }}</v-icon>
-        <strong>{{ label }}</strong>
-        <span v-if="!compact && dealText" class="mvb__deal">{{ dealText }}</span>
-        <span class="mvb__conf" :style="{ opacity: confOpacity }" :title="t('components.verdict.confidence')">●</span>
-      </span>
-    </template>
-    <div class="mvb__tip">
-      <div><strong>{{ label }}</strong> — {{ v.reason }}</div>
-      <div>{{ t('components.verdict.tip.fairValue', { value: round(v.fv) }) }}</div>
-      <div>{{ t('components.verdict.tip.bestSellBuy', { sell: round(v.bestSell), buy: round(v.bestBuy) }) }}</div>
-      <div>{{ t('components.verdict.tip.flipConfidence', { margin: round(v.flipMargin), conf: Math.round(v.confidence * 100) }) }}</div>
-    </div>
-  </v-tooltip>
+  <span v-if="v" ref="badge" class="mvb" :class="'mvb--' + v.verdict" @mouseenter="wake">
+    <i class="mdi v-icon notranslate" :class="icon" :style="{ fontSize: '14px', color: iconColor }" aria-hidden="true" />
+    <strong>{{ label }}</strong>
+    <span v-if="!compact && dealText" class="mvb__deal">{{ dealText }}</span>
+    <span class="mvb__conf" :style="{ opacity: confOpacity }" :title="t('components.verdict.confidence')">●</span>
+    <!-- Made with the first pointer over the badge: a list shows 40 badges, and a phone never opens one of these. -->
+    <v-tooltip v-if="woken" v-model="open" :activator="badge" location="bottom">
+      <div class="mvb__tip">
+        <div><strong>{{ label }}</strong> — {{ v.reason }}</div>
+        <div>{{ t('components.verdict.tip.fairValue', { value: round(v.fv) }) }}</div>
+        <div>{{ t('components.verdict.tip.bestSellBuy', { sell: round(v.bestSell), buy: round(v.bestBuy) }) }}</div>
+        <div>{{ t('components.verdict.tip.flipConfidence', { margin: round(v.flipMargin), conf: Math.round(v.confidence * 100) }) }}</div>
+      </div>
+    </v-tooltip>
+  </span>
   <span v-else class="mvb mvb--hold"><strong>—</strong></span>
 </template>
 
@@ -29,6 +28,14 @@ const props = withDefaults(
 const { t } = useI18n()
 
 const v = computed(() => props.verdict)
+
+const badge = ref<HTMLElement>()
+const woken = ref(false)
+const open = ref(false)
+function wake() {
+  // The tooltip hears the next pointers itself; it was not there for the first.
+  if (!woken.value) woken.value = open.value = true
+}
 
 const ICONS: Record<string, string> = {
   buy: 'mdi-trending-down',

@@ -97,7 +97,8 @@
             </div>
 
             <v-expand-transition>
-              <div v-show="showAdv" class="an-adv">
+              <!-- Nobody sees these thirteen controls until they open them: they are made then. -->
+              <div v-if="showAdv" class="an-adv">
                 <!-- Settings: pricing model -->
                 <div class="an-adv__section">{{ t('endo.filters.pricingModel') }}</div>
                 <div class="an-adv__settings">
@@ -205,7 +206,7 @@
                         ? t('endo.row.buyNowLossTitle', { n: fmtPlat(-row.eval.best.instantProfit), buyin: fmtPlat(row.eval.best.buyIn) })
                         : t('endo.row.buyNowOkTitle', { buyin: fmtPlat(row.eval.best.buyIn) })"
                     >
-                      <v-icon size="11">{{ instantIsLoss(row) ? 'mdi-alert' : 'mdi-flash' }}</v-icon>
+                      <i class="mdi v-icon notranslate" :class="instantIsLoss(row) ? 'mdi-alert' : 'mdi-flash'" style="font-size: 11px" aria-hidden="true" />
                       {{ t('endo.row.buyNow', { p: fmtPlat(instantAsk(row)) }) }}
                     </small>
                   </td>
@@ -226,10 +227,10 @@
                     </span>
                   </td>
                   <td class="col-act">
-                    <a class="an-copy" :href="wikiHref(row.item_name)" target="_blank" rel="noopener" title="Warframe Wiki" @click="trackWiki(row.item_name)"><v-icon size="16">mdi-book-open-variant</v-icon></a>
-                    <button class="an-copy" :title="t('endo.actions.whereDrops')" @click="openDrops(row)"><v-icon size="16">mdi-map-marker-radius-outline</v-icon></button>
+                    <a class="an-copy" :href="wikiHref(row.item_name)" target="_blank" rel="noopener" title="Warframe Wiki" @click="trackWiki(row.item_name)"><i class="mdi mdi-book-open-variant v-icon notranslate" style="font-size: 16px" aria-hidden="true" /></a>
+                    <button class="an-copy" :title="t('endo.actions.whereDrops')" @click="openDrops(row)"><i class="mdi mdi-map-marker-radius-outline v-icon notranslate" style="font-size: 16px" aria-hidden="true" /></button>
                     <button class="an-copy" :class="{ 'is-copied': copiedKey === 'f:' + row.url_name, 'is-warn': showInstant(row) && instantIsLoss(row) }" :title="whisperTitle(row)" @click="copyFlipWhisper(row)">
-                      <v-icon size="16">{{ copiedKey === 'f:' + row.url_name ? 'mdi-check' : 'mdi-content-copy' }}</v-icon>
+                      <i class="mdi v-icon notranslate" :class="copiedKey === 'f:' + row.url_name ? 'mdi-check' : 'mdi-content-copy'" style="font-size: 16px" aria-hidden="true" />
                     </button>
                   </td>
                 </tr>
@@ -246,7 +247,7 @@
                   <div class="an-card__name">{{ localItemName(row) }}<span v-if="row.url_name === topFlipUrl" class="an-badge">{{ t('endo.row.top') }}</span></div>
                   <small class="an-sub">{{ t('endo.row.modSub', { rarity: rarityLabel(row.eval.rarity), max: row.eval.maxRank, endo: fmtEndo(row.eval.endoToMax) }) }}</small>
                 </div>
-                <v-icon color="var(--teal)">mdi-open-in-new</v-icon>
+                <i class="mdi mdi-open-in-new v-icon notranslate v-icon--size-default" style="color: var(--teal)" aria-hidden="true" />
               </a>
               <div class="an-card__verdict">
                 <span class="pill pill--good">{{ fmtNum(row.eval.best.platPer1kEndo) }} <b>{{ t('endo.card.platPer1k') }}</b></span>
@@ -271,10 +272,10 @@
                 </div>
               </div>
               <div class="an-card__acts">
-                <a class="an-copy" :href="wikiHref(row.item_name)" target="_blank" rel="noopener" aria-label="Warframe Wiki" @click="trackWiki(row.item_name)"><v-icon size="16">mdi-book-open-variant</v-icon></a>
-                <button class="an-copy" :aria-label="t('endo.actions.whereDrops')" @click="openDrops(row)"><v-icon size="16">mdi-map-marker-radius-outline</v-icon></button>
+                <a class="an-copy" :href="wikiHref(row.item_name)" target="_blank" rel="noopener" aria-label="Warframe Wiki" @click="trackWiki(row.item_name)"><i class="mdi mdi-book-open-variant v-icon notranslate" style="font-size: 16px" aria-hidden="true" /></a>
+                <button class="an-copy" :aria-label="t('endo.actions.whereDrops')" @click="openDrops(row)"><i class="mdi mdi-map-marker-radius-outline v-icon notranslate" style="font-size: 16px" aria-hidden="true" /></button>
                 <button class="an-copybtn" :class="{ 'is-copied': copiedKey === 'f:' + row.url_name, 'is-warn': showInstant(row) && instantIsLoss(row) }" :title="whisperTitle(row)" @click="copyFlipWhisper(row)">
-                  <v-icon size="16">{{ copiedKey === 'f:' + row.url_name ? 'mdi-check' : 'mdi-content-copy' }}</v-icon>
+                  <i class="mdi v-icon notranslate" :class="copiedKey === 'f:' + row.url_name ? 'mdi-check' : 'mdi-content-copy'" style="font-size: 16px" aria-hidden="true" />
                   {{ copiedKey === 'f:' + row.url_name ? t('endo.actions.copiedWhisper') : t('endo.actions.copyWhisper') }}
                 </button>
               </div>
@@ -355,9 +356,9 @@
                   <td class="an-num an-strong">{{ fmtNum(row.endoPerPlat) }}</td>
                   <td class="an-num">{{ row.volume != null ? fmtPlat(row.volume) : '—' }}</td>
                   <td class="col-act">
-                    <a class="an-copy" :href="row.link" target="_blank" rel="noopener" :title="t('endo.actions.openMarket')" @click="trackSourceOpen(row, 'action')"><v-icon size="16">mdi-open-in-new</v-icon></a>
+                    <a class="an-copy" :href="row.link" target="_blank" rel="noopener" :title="t('endo.actions.openMarket')" @click="trackSourceOpen(row, 'action')"><i class="mdi mdi-open-in-new v-icon notranslate" style="font-size: 16px" aria-hidden="true" /></a>
                     <button class="an-copy" :class="{ 'is-copied': copiedKey === 's:' + row.kind + row.name }" :title="t('endo.actions.copyWtbShort')" @click="copySourceWhisper(row)">
-                      <v-icon size="16">{{ copiedKey === 's:' + row.kind + row.name ? 'mdi-check' : 'mdi-content-copy' }}</v-icon>
+                      <i class="mdi v-icon notranslate" :class="copiedKey === 's:' + row.kind + row.name ? 'mdi-check' : 'mdi-content-copy'" style="font-size: 16px" aria-hidden="true" />
                     </button>
                   </td>
                 </tr>
@@ -373,7 +374,7 @@
                   <div class="an-card__name">{{ row.name }}<span v-if="row === topSource" class="an-badge">{{ t('endo.row.top') }}</span></div>
                   <small class="an-sub">{{ row.sub }}</small>
                 </div>
-                <v-icon color="var(--teal)">mdi-open-in-new</v-icon>
+                <i class="mdi mdi-open-in-new v-icon notranslate v-icon--size-default" style="color: var(--teal)" aria-hidden="true" />
               </a>
               <div class="an-card__blocks">
                 <div class="an-block">
@@ -384,7 +385,7 @@
                 </div>
               </div>
               <button class="an-copybtn" :class="{ 'is-copied': copiedKey === 's:' + row.kind + row.name }" @click="copySourceWhisper(row)">
-                <v-icon size="16">{{ copiedKey === 's:' + row.kind + row.name ? 'mdi-check' : 'mdi-content-copy' }}</v-icon>
+                <i class="mdi v-icon notranslate" :class="copiedKey === 's:' + row.kind + row.name ? 'mdi-check' : 'mdi-content-copy'" style="font-size: 16px" aria-hidden="true" />
                 {{ copiedKey === 's:' + row.kind + row.name ? t('endo.actions.copiedWhisper') : t('endo.actions.copyWhisper') }}
               </button>
             </div>
