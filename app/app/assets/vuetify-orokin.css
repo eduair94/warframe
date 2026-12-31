@@ -420,10 +420,19 @@ html { scroll-padding-block: 72px 96px; }
     flex: 1 0 auto;
     min-height: 36px;
   }
-  /* Vuetify counts how many pages fit; 9 px between them cost a phone two of them. */
+  /* First, last, current, two gaps and two arrows: seven squares that share the width of the phone. */
   .v-pagination__prev,
   .v-pagination__item,
-  .v-pagination__next { margin: 2px; }
+  .v-pagination__next {
+    flex: 0 1 48px;
+    min-width: 0;
+    margin: 2px;
+  }
+  .v-pagination__list .v-btn {
+    width: 100%;
+    min-width: 0;
+    padding: 0;
+  }
 }
 /* Vuetify writes this size at 10 px, which is too small to read. */
 .v-btn.v-btn--size-x-small { font-size: 0.75rem; }

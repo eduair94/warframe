@@ -129,6 +129,8 @@ describe("REST", () => {
   });
 
   it("limits a visitor by address, whatever X-Forwarded-For says", async () => {
+    // The minute stands still, so the count cannot start again halfway.
+    const clock = jest.spyOn(Date, "now").mockReturnValue(Date.now());
     const statuses: number[] = [];
     for (let n = 0; n <= LIMITS.visitor.perMinute; n++) {
       statuses.push(
@@ -137,6 +139,7 @@ describe("REST", () => {
     }
     expect(statuses.pop()).toBe(429);
     expect(new Set(statuses)).toEqual(new Set([200]));
+    clock.mockRestore();
   });
 
   it("gives the key of a supporter more calls than the key of another account", async () => {
@@ -198,10 +201,12 @@ describe("MCP over HTTP", () => {
   });
 
   it("ends the taste of a visitor with the way to an account", async () => {
+    const clock = jest.spyOn(Date, "now").mockReturnValue(Date.now());
     const batch = Array.from({ length: 5 }, () => tool("market_status"));
     const headers = { "cf-connecting-ip": "198.51.100.8" };
     let last = "";
     for (let n = 0; n < 5; n++) last = JSON.stringify(await (await call("/mcp", { method: "POST", headers, body: batch })).json());
     expect(last).toMatch(/Too many calls in one minute/);
+    clock.mockRestore();
   });
 });

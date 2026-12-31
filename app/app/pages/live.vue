@@ -232,7 +232,7 @@
           <v-pagination
             v-model="page"
             :length="pageCount"
-            :total-visible="isMobile ? undefined : 9"
+            :total-visible="$vuetify.display.xs ? 3 : isMobile ? 5 : 9"
             color="#d4af5a"
             @update:model-value="onPageChange"
           />

@@ -386,7 +386,7 @@
                 </div>
 
                 <div v-if="logRows.length > perPage" class="an-pager">
-                  <v-pagination v-model="page" :length="pageCount" :total-visible="isMobile ? undefined : 9" color="#d4af5a" @update:model-value="onPage"></v-pagination>
+                  <v-pagination v-model="page" :length="pageCount" :total-visible="$vuetify.display.xs ? 3 : isMobile ? 5 : 9" color="#d4af5a" @update:model-value="onPage"></v-pagination>
                 </div>
               </div>
             </v-expand-transition>
