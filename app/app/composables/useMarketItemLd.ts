@@ -1,15 +1,9 @@
 import type { MaybeRefOrGetter } from 'vue'
 
 /**
- * Product JSON-LD for a single-item market page (/set/<item>, /relic/<item>).
- *
- * Deliberately NOT an Offer with `priceCurrency` — platinum is an in-game
- * currency, not an ISO 4217 code, and claiming otherwise would be invalid
- * (and could read as misleading) structured data for Google Merchant-style
- * price rich results. Instead the platinum price rides as a plain
- * `additionalProperty` PropertyValue: still real, valid schema.org that AI
- * answer engines (GEO) can cite ("X Prime Set is worth ~140 platinum"),
- * without pretending to be a real-money offer.
+ * Set, relic and Baro pages report in-game prices. Google requires an offer,
+ * review or rating for product snippets. These pages provide none of those.
+ * Describe the page and keep its platinum figure as a separate measurement.
  */
 interface MarketItemLdInput {
   name: MaybeRefOrGetter<string>
@@ -30,7 +24,7 @@ export function useMarketItemLd(input: MarketItemLdInput): void {
 
     const node: Record<string, unknown> = {
       '@context': 'https://schema.org',
-      '@type': 'Product',
+      '@type': 'ItemPage',
       name,
       description: toValue(input.description) || undefined,
       url: origin + route.path,
@@ -41,7 +35,7 @@ export function useMarketItemLd(input: MarketItemLdInput): void {
 
     const plat = toValue(input.plat)
     if (typeof plat === 'number' && plat > 0) {
-      node.additionalProperty = {
+      node.mentions = {
         '@type': 'PropertyValue',
         name: toValue(input.platLabel) || 'Platinum price (Warframe Market)',
         value: Math.round(plat * 100) / 100,

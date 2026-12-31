@@ -27,6 +27,41 @@ const messages = Object.fromEntries(locales.map(code => [code, {
 const i18n = createI18n({ legacy: false, locale: 'en', messages })
 const { t, locale } = i18n.global
 
+test('market pages describe the item and its platinum value without claiming a retail offer', async () => {
+  const source = await readFile(new URL('../app/composables/useMarketItemLd.ts', import.meta.url), 'utf8')
+  const route = { path: '' }
+  let render
+  const context = {
+    exports: {}, toValue: vue.toValue, useRoute: () => route,
+    useSiteOrigin: () => 'https://tennoledger.com', useHead: fn => { render = fn },
+  }
+  runInNewContext(compile(source), context)
+  const name = vue.ref('')
+  const plat = vue.ref()
+  context.exports.useMarketItemLd({ name, description: () => name.value + ' details', plat, platLabel: 'Platinum', image: 'https://example.org/item.webp' })
+  assert.equal(render().script, undefined)
+
+  for (const [path, item] of [
+    ['/set/ash_prime_set', 'Ash Prime Set'],
+    ['/es/relic/axi_a1_relic', 'Reliquia Axi A1'],
+    ['/baro/primed_continuity', 'Primed Continuity'],
+  ]) {
+    route.path = path
+    name.value = item
+    plat.value = 12.345
+    const node = JSON.parse(render().script[0].innerHTML)
+    assert.equal(node['@type'], 'ItemPage')
+    assert.equal(node.name, item)
+    assert.equal(node.url, 'https://tennoledger.com' + path)
+    assert.equal(node.description, item + ' details')
+    assert.equal(node.image, 'https://example.org/item.webp')
+    assert.deepEqual(node.mentions, { '@type': 'PropertyValue', name: 'Platinum', value: 12.35 })
+    for (const key of ['offers', 'review', 'aggregateRating']) assert.equal(node[key], undefined)
+    plat.value = undefined
+    assert.equal(JSON.parse(render().script[0].innerHTML).mentions, undefined)
+  }
+})
+
 async function page(filename) {
   const result = parse(await readFile(new URL('../app/pages/' + filename + '.vue', import.meta.url), 'utf8'))
   assert.deepEqual(result.errors, [])
