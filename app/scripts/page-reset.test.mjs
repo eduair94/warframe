@@ -2,13 +2,16 @@ import assert from 'node:assert/strict'
 import { readdir, readFile } from 'node:fs/promises'
 import { registerHooks } from 'node:module'
 import test from 'node:test'
-import { computed, nextTick, ref, shallowReactive } from 'vue'
+import { computed, nextTick, reactive, ref, shallowReactive } from 'vue'
 
 registerHooks({
   resolve: (specifier, context, next) => specifier === '~/stores/items'
     ? { url: 'data:text/javascript,export const useItemsStore = () => globalThis.testItems', shortCircuit: true }
-    : next(specifier, context),
+    : specifier === '~/stores/translations'
+      ? { url: 'data:text/javascript,export const useTranslationsStore = () => globalThis.testNames', shortCircuit: true }
+      : next(specifier, context),
 })
+const names = globalThis.testNames = reactive({ maps: {} })
 const { usePageReset } = await import('../app/composables/usePageReset.ts')
 
 test('a filter goes back to the first page; a refresh of the catalogue keeps the reader where they were', async () => {
@@ -26,6 +29,24 @@ test('a filter goes back to the first page; a refresh of the catalogue keeps the
   await nextTick()
   assert.equal(page.value, 4, 'the last page there is')
   min.value = 1
+  await nextTick()
+  assert.equal(page.value, 1)
+})
+
+test('the translated names arrive while the reader searches: they stay on their page', async () => {
+  globalThis.testItems = shallowReactive({ allItems: Array.from({ length: 100 }, (_, i) => `relic ${i}`) })
+  const search = ref('relic'), page = ref(1)
+  const filtered = computed(() => testItems.allItems.filter(name => (names.maps['items:ru']?.[name] ?? name).includes(search.value)))
+  usePageReset(filtered, page, computed(() => Math.max(1, Math.ceil(filtered.value.length / 10))))
+
+  page.value = 2
+  for (const map of [{ 'relic 0': 'реликвия' }, { 'relic 1': 'реликвия' }]) {
+    names.maps['items:ru'] = map
+    await nextTick()
+    assert.equal(filtered.value.length, 99)
+    assert.equal(page.value, 2)
+  }
+  search.value = 'relic 1'
   await nextTick()
   assert.equal(page.value, 1)
 })
