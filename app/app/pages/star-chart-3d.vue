@@ -821,14 +821,14 @@ onBeforeUnmount(() => {
 
 <style scoped>
 .sc3 {
-  color: #eef1f8;
+  color: var(--ink);
 }
 .an-eyebrow {
   font-family: 'Rajdhani', sans-serif;
   text-transform: uppercase;
   letter-spacing: 0.22em;
   font-size: 0.75rem;
-  color: #8f95ab;
+  color: var(--slate);
 }
 
 /* ---- full-bleed map shell ---- */
@@ -843,7 +843,7 @@ onBeforeUnmount(() => {
   overflow: hidden;
 }
 .sc3-map:focus-visible {
-  box-shadow: inset 0 0 0 2px #35d6d0;
+  box-shadow: inset 0 0 0 2px var(--energy);
 }
 
 /* ---- HUD ---- */
@@ -919,7 +919,7 @@ onBeforeUnmount(() => {
   font-size: 0.82rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #7ff0eb;
+  color: var(--energy-ink);
   text-decoration: none;
 }
 .sc3-2d:hover {
@@ -939,7 +939,7 @@ onBeforeUnmount(() => {
   font-size: 0.78rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #e7cf95;
+  color: var(--gold-ink);
   clip-path: polygon(7px 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%, 0 7px);
 }
 .sc3-guide-btn:hover {
@@ -958,16 +958,16 @@ onBeforeUnmount(() => {
   font-size: 0.78rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #7ff0eb;
+  color: var(--energy-ink);
   clip-path: polygon(7px 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%, 0 7px);
 }
 .sc3-forma-btn:hover {
   background: rgba(79, 179, 191, 0.16);
 }
 .sc3-forma-btn.is-on {
-  background: #e7cf95;
-  color: #17130a;
-  border-color: #e7cf95;
+  background: var(--gold-ink);
+  color: var(--on-gold);
+  border-color: var(--gold-ink);
 }
 .sc3-forma-note {
   pointer-events: auto;
@@ -985,10 +985,10 @@ onBeforeUnmount(() => {
   clip-path: polygon(7px 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%, 0 7px);
 }
 .sc3-forma-note b {
-  color: #e7cf95;
+  color: var(--gold-ink);
 }
 .sc3-forma-note__link {
-  color: #7ff0eb;
+  color: var(--energy-ink);
   text-decoration: none;
   white-space: nowrap;
 }
@@ -997,10 +997,10 @@ onBeforeUnmount(() => {
 }
 .sc3-reward.is-forma {
   background: rgba(231, 207, 149, 0.08);
-  box-shadow: inset 2px 0 0 #e7cf95;
+  box-shadow: inset 2px 0 0 var(--gold-ink);
 }
 .sc3-reward.is-forma .sc3-reward__name {
-  color: #e7cf95;
+  color: var(--gold-ink);
 }
 
 .sc3-stats {
@@ -1027,17 +1027,17 @@ onBeforeUnmount(() => {
   line-height: 1.05;
 }
 .sc3-stat__num.is-gold {
-  color: #e7cf95;
+  color: var(--gold-ink);
 }
 .sc3-stat__num.is-teal {
-  color: #35d6d0;
+  color: var(--energy);
 }
 .sc3-stat__lbl {
   font-family: 'Rajdhani', sans-serif;
   text-transform: uppercase;
   letter-spacing: 0.08em;
   font-size: 0.75rem;
-  color: #8f95ab;
+  color: var(--slate);
 }
 
 .sc3-search {
@@ -1075,12 +1075,12 @@ onBeforeUnmount(() => {
   font-size: 0.75rem;
   text-transform: uppercase;
   letter-spacing: 0.07em;
-  color: #8f95ab;
+  color: var(--slate);
 }
 .sc3-legend__bar {
   width: 74px;
   height: 7px;
-  background: linear-gradient(90deg, #5a6178, #9a8f6a, #c8a85c, #e7cf95);
+  background: linear-gradient(90deg, #5a6178, #9a8f6a, var(--orokin), var(--gold-ink));
   border-radius: 2px;
 }
 
@@ -1109,11 +1109,11 @@ onBeforeUnmount(() => {
   white-space: nowrap;
 }
 .sc3-controls__item .v-icon {
-  color: #c8a85c;
+  color: var(--orokin);
 }
 .sc3-controls__item em {
   font-style: normal;
-  color: #e7cf95;
+  color: var(--gold-ink);
   font-weight: 700;
 }
 .sc3-controls__sep {
@@ -1145,13 +1145,13 @@ onBeforeUnmount(() => {
   background: none;
   border: none;
   cursor: pointer;
-  color: #c8a85c;
+  color: var(--orokin);
   padding: 6px 10px;
   display: grid;
   place-items: center;
 }
 .sc3-dock__arrow:hover {
-  color: #e7cf95;
+  color: var(--gold-ink);
   background: rgba(200, 168, 92, 0.08);
 }
 .sc3-dock__name {
@@ -1175,7 +1175,7 @@ onBeforeUnmount(() => {
   gap: 6px;
 }
 .sc3-dock__name:hover {
-  color: #e7cf95;
+  color: var(--gold-ink);
 }
 .sc3-dock__row {
   display: flex;
@@ -1185,7 +1185,7 @@ onBeforeUnmount(() => {
   font-family: 'Rajdhani', sans-serif;
 }
 .sc3-dock__val {
-  color: #e7cf95;
+  color: var(--gold-ink);
   font-weight: 700;
 }
 
@@ -1198,7 +1198,7 @@ onBeforeUnmount(() => {
   align-items: center;
   justify-content: center;
   gap: 10px;
-  color: #b6bcd0;
+  color: var(--silver);
   font-family: 'Rajdhani', sans-serif;
   background: rgba(5, 6, 13, 0.55);
   pointer-events: auto;
@@ -1210,13 +1210,13 @@ onBeforeUnmount(() => {
 }
 .sc3-load span {
   font-size: 0.84rem;
-  color: #8f95ab;
+  color: var(--slate);
 }
 .sc3-load__orbit {
   width: 52px;
   height: 52px;
   border: 2px solid rgba(200, 168, 92, 0.25);
-  border-top-color: #c8a85c;
+  border-top-color: var(--orokin);
   border-radius: 50%;
   animation: sc3-spin 0.9s linear infinite;
 }
@@ -1252,12 +1252,12 @@ onBeforeUnmount(() => {
 .sc3-panel__title {
   font-family: 'Cinzel', serif;
   font-size: 1.35rem;
-  color: #e7cf95;
+  color: var(--gold-ink);
   margin: 0;
   line-height: 1.1;
 }
 .sc3-panel__title--item {
-  color: #7ff0eb;
+  color: var(--energy-ink);
   font-size: 1.05rem;
 }
 .sc3-panel__best {
@@ -1269,12 +1269,12 @@ onBeforeUnmount(() => {
   font-family: 'Rajdhani', sans-serif;
   font-weight: 700;
   font-size: 1.35rem;
-  color: #e7cf95;
+  color: var(--gold-ink);
 }
 .sc3-panel__best small {
   display: block;
   font-size: 0.75rem;
-  color: #8f95ab;
+  color: var(--slate);
   text-transform: uppercase;
   letter-spacing: 0.1em;
 }
@@ -1284,7 +1284,7 @@ onBeforeUnmount(() => {
 .sc3-panel__focus {
   font-family: 'Rajdhani', sans-serif;
   font-size: 0.75rem;
-  color: #7ff0eb;
+  color: var(--energy-ink);
   margin-top: 3px;
 }
 .sc3-panel__focus strong {
@@ -1302,15 +1302,15 @@ onBeforeUnmount(() => {
   letter-spacing: 0.08em;
 }
 .sc3-panel__wiki a {
-  color: #8f95ab;
+  color: var(--slate);
   text-decoration: none;
 }
 .sc3-panel__wiki a:hover {
-  color: #e7cf95;
+  color: var(--gold-ink);
   text-decoration: underline;
 }
 .sc3-panel__wiki .sc3-panel__wiki-map {
-  color: #7ff0eb;
+  color: var(--energy-ink);
 }
 .sc3-panel__wiki .sc3-panel__wiki-map:hover {
   color: #aef6f2;
@@ -1355,7 +1355,7 @@ onBeforeUnmount(() => {
 .sc3-node__name {
   display: block;
   font-weight: 600;
-  color: #eef1f8;
+  color: var(--ink);
   font-size: 0.94rem;
 }
 .sc3-node__mode {
@@ -1363,7 +1363,7 @@ onBeforeUnmount(() => {
   text-transform: uppercase;
   letter-spacing: 0.06em;
   font-size: 0.75rem;
-  color: #8f95ab;
+  color: var(--slate);
 }
 .sc3-node__val {
   font-family: 'Rajdhani', sans-serif;
@@ -1373,20 +1373,20 @@ onBeforeUnmount(() => {
 }
 .sc3-node__val small {
   font-size: 0.75rem;
-  color: #8f95ab;
+  color: var(--slate);
   margin-left: 1px;
 }
 .sc3-node__val.is-gold {
-  color: #e7cf95;
+  color: var(--gold-ink);
 }
 .sc3-node__val.is-mid {
-  color: #c8a85c;
+  color: var(--orokin);
 }
 .sc3-node__val.is-low {
-  color: #8f95ab;
+  color: var(--slate);
 }
 .sc3-node__chev {
-  color: #8f95ab !important;
+  color: var(--slate) !important;
 }
 .sc3-node__body {
   padding: 2px 8px 10px;
@@ -1399,7 +1399,7 @@ onBeforeUnmount(() => {
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: #7ff0eb;
+  color: var(--energy-ink);
   text-decoration: none;
 }
 .sc3-node__details:hover {
@@ -1429,7 +1429,7 @@ onBeforeUnmount(() => {
   background: #6fae9b;
 }
 .sc3-rot__badge[data-rot='B'] {
-  background: #c8a85c;
+  background: var(--orokin);
 }
 .sc3-rot__badge[data-rot='C'] {
   background: #cf7b57;
@@ -1440,7 +1440,7 @@ onBeforeUnmount(() => {
 .sc3-rot__val {
   font-family: 'Rajdhani', sans-serif;
   font-size: 0.75rem;
-  color: #8f95ab;
+  color: var(--slate);
   text-transform: uppercase;
   letter-spacing: 0.06em;
 }
@@ -1456,10 +1456,10 @@ onBeforeUnmount(() => {
 }
 .sc3-reward.is-focus {
   background: rgba(53, 214, 208, 0.08);
-  box-shadow: inset 2px 0 0 #35d6d0;
+  box-shadow: inset 2px 0 0 var(--energy);
 }
 .sc3-reward.is-focus .sc3-reward__name {
-  color: #7ff0eb;
+  color: var(--energy-ink);
 }
 .sc3-reward__thumb {
   width: 28px;
@@ -1471,7 +1471,7 @@ onBeforeUnmount(() => {
   border: none;
   text-align: left;
   cursor: pointer;
-  color: #dfe3f0;
+  color: var(--pearl);
   font-size: 0.86rem;
   padding: 0;
   min-width: 0;
@@ -1480,7 +1480,7 @@ onBeforeUnmount(() => {
   white-space: nowrap;
 }
 .sc3-reward__name:hover {
-  color: #35d6d0;
+  color: var(--energy);
   text-decoration: underline;
 }
 .sc3-reward__chance {
@@ -1488,7 +1488,7 @@ onBeforeUnmount(() => {
   align-items: center;
   gap: 5px;
   font-size: 0.8rem;
-  color: #b6bcd0;
+  color: var(--silver);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
@@ -1502,13 +1502,13 @@ onBeforeUnmount(() => {
 .sc3-reward__price {
   font-family: 'Rajdhani', sans-serif;
   font-weight: 600;
-  color: #e7cf95;
+  color: var(--gold-ink);
   font-size: 0.86rem;
 }
 .sc3-reward__vol {
   font-family: 'Rajdhani', sans-serif;
   font-size: 0.75rem;
-  color: #8f95ab;
+  color: var(--slate);
   text-transform: uppercase;
   letter-spacing: 0.04em;
   white-space: nowrap;
@@ -1541,7 +1541,7 @@ onBeforeUnmount(() => {
   font-family: 'Rajdhani', sans-serif;
   font-weight: 700;
   font-size: 0.9rem;
-  color: #7ff0eb;
+  color: var(--energy-ink);
   text-transform: uppercase;
   letter-spacing: 0.05em;
 }
@@ -1550,7 +1550,7 @@ onBeforeUnmount(() => {
 }
 .sc3-hit__node {
   font-size: 0.82rem;
-  color: #b6bcd0;
+  color: var(--silver);
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -1561,7 +1561,7 @@ onBeforeUnmount(() => {
   align-items: center;
   gap: 5px;
   font-size: 0.82rem;
-  color: #dfe3f0;
+  color: var(--pearl);
   font-variant-numeric: tabular-nums;
 }
 
@@ -1598,7 +1598,7 @@ onBeforeUnmount(() => {
   margin: 0;
 }
 .sc3-fallback__link {
-  color: #7ff0eb;
+  color: var(--energy-ink);
 }
 .sc3-fallback__list {
   list-style: none;
@@ -1607,14 +1607,14 @@ onBeforeUnmount(() => {
   max-width: 560px;
   text-align: left;
   font-size: 0.88rem;
-  color: #b6bcd0;
+  color: var(--silver);
 }
 .sc3-fallback__list li {
   padding: 4px 0;
   border-bottom: 1px solid rgba(255, 255, 255, 0.06);
 }
 .sc3-fallback__list strong {
-  color: #e7cf95;
+  color: var(--gold-ink);
 }
 
 /* ---- about ---- */
@@ -1629,12 +1629,12 @@ onBeforeUnmount(() => {
   margin: 4px 0 10px;
 }
 .sc3-about p {
-  color: #b6bcd0;
+  color: var(--silver);
   line-height: 1.65;
   font-size: 0.96rem;
 }
 .sc3-about a {
-  color: #7ff0eb;
+  color: var(--energy-ink);
 }
 .sc3-disclaimer {
   margin-top: 16px;

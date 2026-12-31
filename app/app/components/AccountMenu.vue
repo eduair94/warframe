@@ -155,19 +155,19 @@ async function onSignOut() {
   border: 1px solid rgba(200, 168, 92, 0.55);
 }
 .acct__avatar.is-supporter {
-  border: 2px solid #e7cf95;
+  border: 2px solid var(--gold-ink);
   box-shadow: 0 0 8px rgba(231, 207, 149, 0.7);
 }
 .acct__supporter {
   margin-top: 4px;
-  color: #e7cf95;
+  color: var(--gold-ink);
   font-size: 0.85rem;
 }
 .acct__initials {
   font-family: 'Rajdhani', sans-serif;
   font-weight: 700;
   font-size: 0.82rem;
-  color: #e7cf95;
+  color: var(--gold-ink);
   letter-spacing: 0.04em;
 }
 .acct__dot {
@@ -180,12 +180,12 @@ async function onSignOut() {
   box-shadow: 0 0 6px currentColor;
 }
 .acct__dot--syncing {
-  background: #35d6d0;
-  color: #35d6d0;
+  background: var(--energy);
+  color: var(--energy);
 }
 .acct__dot--error {
-  background: #d98a8a;
-  color: #d98a8a;
+  background: var(--rose);
+  color: var(--rose);
 }
 .acct__dot--off {
   background: #6f7593;
@@ -201,13 +201,13 @@ async function onSignOut() {
 }
 .acct__name {
   font-family: 'Cinzel', serif;
-  color: #e7cf95;
+  color: var(--gold-ink);
   font-size: 0.98rem;
   line-height: 1.2;
 }
 .acct__email {
   font-family: 'Rajdhani', sans-serif;
-  color: #8f95ab;
+  color: var(--slate);
   font-size: 0.78rem;
   word-break: break-all;
   margin-top: 2px;
@@ -221,13 +221,13 @@ async function onSignOut() {
   text-transform: uppercase;
   letter-spacing: 0.1em;
   font-size: 0.75rem;
-  color: #8f95ab;
+  color: var(--slate);
 }
 .acct__sync--idle {
-  color: #35d6d0;
+  color: var(--energy);
 }
 .acct__sync--error {
-  color: #d98a8a;
+  color: var(--rose);
 }
 .acct__divider {
   border-color: rgba(200, 168, 92, 0.2) !important;
@@ -240,7 +240,7 @@ async function onSignOut() {
   color: #c3c8dc;
 }
 .acct__list :deep(.v-list-item .v-icon) {
-  color: #8f95ab;
+  color: var(--slate);
 }
 .acct__list :deep(.v-list-item:hover) {
   background: rgba(200, 168, 92, 0.1);

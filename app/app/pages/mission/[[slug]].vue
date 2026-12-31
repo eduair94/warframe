@@ -309,7 +309,7 @@ onMounted(() => {
 .ms-list { list-style: none; margin: 0; padding: 0; }
 .ms-row { display: grid; grid-template-columns: auto 1fr auto auto; align-items: center; gap: 12px; padding: 6px 0; border-bottom: 1px solid var(--line); }
 .ms-row__name { background: none; border: none; color: var(--ink); text-align: left; cursor: pointer; font: inherit; padding: 0; min-height: 44px; }
-.ms-row__name:hover { color: var(--energy-hi, #7af0ea); }
+.ms-row__name:hover { color: var(--energy-hi, var(--energy-hi)); }
 .ms-row__chance { color: var(--ink-dim); font-family: var(--font-hud); }
 .ms-row__plat { color: var(--gold-ink); font-family: var(--font-hud); min-width: 56px; text-align: right; }
 .ms-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; }
@@ -322,6 +322,6 @@ onMounted(() => {
 .ms-foot { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 24px; padding: 16px 30px 20px; border-top: 1px solid var(--orokin-line); }
 .ms-foot__wiki { color: var(--energy); text-decoration: none; font-family: var(--font-hud); }
 .ms-link, .ms-link:visited { color: var(--gold-ink); text-decoration: none; }
-.ms-link:hover { color: var(--energy-hi, #7af0ea); }
+.ms-link:hover { color: var(--energy-hi, var(--energy-hi)); }
 .ms-state { text-align: center; padding: 48px 16px; }
 </style>

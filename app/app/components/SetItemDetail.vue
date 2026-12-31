@@ -144,7 +144,7 @@ const trendLabel = computed(() => {
   text-transform: uppercase;
   letter-spacing: 0.16em;
   font-size: 0.75rem;
-  color: var(--ink-dim, #9ba1b9);
+  color: var(--ink-dim, var(--ink-dim));
   margin-bottom: 7px;
 }
 .sid__cols {
@@ -175,17 +175,17 @@ const trendLabel = computed(() => {
   text-transform: uppercase;
   letter-spacing: 0.06em;
   font-size: 0.75rem;
-  color: var(--ink-dim, #9ba1b9);
+  color: var(--ink-dim, var(--ink-dim));
 }
 .sid__basis-val {
   font-variant-numeric: tabular-nums;
   font-weight: 700;
   font-size: 0.98rem;
-  color: var(--ink, #eef1f8);
+  color: var(--ink, var(--ink));
 }
 .sid__basis-sub {
   font-size: 0.75rem;
-  color: var(--ink-dim, #9ba1b9);
+  color: var(--ink-dim, var(--ink-dim));
 }
 
 /* Key/value blocks */
@@ -199,16 +199,16 @@ const trendLabel = computed(() => {
   justify-content: space-between;
   gap: 12px;
   font-size: 0.82rem;
-  color: var(--ink-dim, #9ba1b9);
+  color: var(--ink-dim, var(--ink-dim));
 }
 .sid__row b {
-  color: var(--ink, #eef1f8);
+  color: var(--ink, var(--ink));
   font-variant-numeric: tabular-nums;
 }
 .sid__none {
   margin: 0;
   font-size: 0.8rem;
-  color: var(--ink-dim, #9ba1b9);
+  color: var(--ink-dim, var(--ink-dim));
   font-style: italic;
 }
 
@@ -223,7 +223,7 @@ const trendLabel = computed(() => {
   text-transform: uppercase;
   letter-spacing: 0.08em;
   font-size: 0.75rem;
-  color: var(--ink-dim, #9ba1b9);
+  color: var(--ink-dim, var(--ink-dim));
   margin-bottom: 3px;
 }
 .sid__lvl {
@@ -232,10 +232,10 @@ const trendLabel = computed(() => {
   gap: 8px;
   font-size: 0.8rem;
   font-variant-numeric: tabular-nums;
-  color: var(--ink, #eef1f8);
+  color: var(--ink, var(--ink));
 }
 .sid__lvl span {
-  color: var(--ink-dim, #9ba1b9);
+  color: var(--ink-dim, var(--ink-dim));
 }
 
 /* History */
@@ -253,15 +253,15 @@ const trendLabel = computed(() => {
 }
 .sid__histmeta small {
   font-size: 0.75rem;
-  color: var(--ink-dim, #9ba1b9);
+  color: var(--ink-dim, var(--ink-dim));
 }
 .up {
-  color: var(--energy, #35d6d0);
+  color: var(--energy, var(--energy));
 }
 .down {
-  color: var(--rose, #d98a8a);
+  color: var(--rose, var(--rose));
 }
 .flat {
-  color: var(--ink-dim, #9ba1b9);
+  color: var(--ink-dim, var(--ink-dim));
 }
 </style>

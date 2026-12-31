@@ -126,7 +126,7 @@ onBeforeUnmount(() => {
 .ad-slot__link {
   display: inline-block;
   padding: 4px 6px;
-  color: var(--gold-ink, #e7cf95);
+  color: var(--gold-ink, var(--gold-ink));
 }
 .ad-slot .adsbygoogle {
   grid-area: 2 / 1;

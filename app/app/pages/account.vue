@@ -618,7 +618,7 @@ onMounted(async () => {
   font-family: 'Rajdhani', sans-serif;
   font-weight: 700;
   font-size: 1.05rem;
-  color: #e7cf95;
+  color: var(--gold-ink);
   letter-spacing: 0.04em;
 }
 .ac-id__who {
@@ -642,11 +642,11 @@ onMounted(async () => {
 }
 .ac-id__sync--idle,
 .ac-state--idle {
-  color: #35d6d0;
+  color: var(--energy);
 }
 .ac-id__sync--error,
 .ac-state--error {
-  color: #d98a8a;
+  color: var(--rose);
 }
 
 /* Hidden file input — the styled button owns the interaction. */
@@ -674,7 +674,7 @@ onMounted(async () => {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.12em;
-  color: #c8a85c;
+  color: var(--orokin);
   margin-bottom: 8px;
 }
 .ac-set__help {
@@ -696,7 +696,7 @@ onMounted(async () => {
 .ac-switch :deep(.v-label) {
   font-family: 'Rajdhani', sans-serif;
   font-size: 0.82rem;
-  color: #b6bcd0;
+  color: var(--silver);
   opacity: 1;
 }
 
@@ -726,7 +726,7 @@ onMounted(async () => {
 }
 .ac-confirm__warn {
   font-family: 'Rajdhani', sans-serif;
-  color: #d98a8a;
+  color: var(--rose);
   font-size: 0.88rem;
   line-height: 1.5;
   margin: 0;

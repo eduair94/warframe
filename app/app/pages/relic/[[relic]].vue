@@ -1078,7 +1078,7 @@ onMounted(() => {
   width: 3px;
 }
 .rl-drop.r-rare::before {
-  background: #e7cf95;
+  background: var(--gold-ink);
 }
 .rl-drop.r-uncommon::before {
   background: #b6c0cc;
@@ -1122,7 +1122,7 @@ onMounted(() => {
 .rl-drop__name a {
   font-weight: 600;
   font-size: 0.95rem;
-  color: #dfe3f0;
+  color: var(--pearl);
   text-decoration: none;
 }
 .rl-drop__name a:hover {
@@ -1148,7 +1148,7 @@ onMounted(() => {
   font-weight: 600;
 }
 .r-rare .rl-rar {
-  color: #e7cf95;
+  color: var(--gold-ink);
 }
 .r-uncommon .rl-rar {
   color: #b6c0cc;
@@ -1183,7 +1183,7 @@ onMounted(() => {
   font-variant-numeric: tabular-nums;
 }
 .r-rare .rl-big {
-  color: #e7cf95;
+  color: var(--gold-ink);
 }
 .rl-big span {
   font-size: 0.75rem;
@@ -1211,7 +1211,7 @@ onMounted(() => {
   transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .r-rare .rl-bar-fill {
-  background: linear-gradient(90deg, rgba(231, 207, 149, 0.55), #e7cf95);
+  background: linear-gradient(90deg, rgba(231, 207, 149, 0.55), var(--gold-ink));
 }
 .r-uncommon .rl-bar-fill {
   background: linear-gradient(90deg, rgba(182, 192, 204, 0.5), #b6c0cc);

@@ -12,5 +12,5 @@ const localePath = useLocalePath()
 </script>
 
 <style scoped>
-.terms-note { color: #e7cf95; }
+.terms-note { color: var(--gold-ink); }
 </style>

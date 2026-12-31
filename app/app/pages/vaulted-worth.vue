@@ -454,11 +454,11 @@ onMounted(() => finishLoading())
 </script>
 
 <style scoped>
-.an-hero__deal-plat.is-up { color: #4caf7d; }
+.an-hero__deal-plat.is-up { color: var(--gain); }
 .an-stat__num.is-bad { color: #e57373; }
 .an-spark { display: inline-flex; align-items: center; vertical-align: middle; }
 .an-spark--wide :deep(svg) { width: 100%; height: 34px; }
-.vw-reason { display: block; color: #9aa0b4; font-size: 0.75rem; line-height: 1.35; margin-top: 2px; }
+.vw-reason { display: block; color: var(--ash); font-size: 0.75rem; line-height: 1.35; margin-top: 2px; }
 .vw-reason--card { margin: 2px 0 8px; font-size: 0.82rem; }
 
 /* Verdict pills reuse the shared .pill base from analytics.css (min-width,
@@ -466,5 +466,5 @@ onMounted(() => finishLoading())
    local base .pill override used to leak (wrong display mode left min-width
    + the ::before diamond active), making WATCH render as a plain boxed
    button instead of the shared compact pill. */
-.pill--watch { background: rgba(200, 168, 92, 0.16); color: #e7cf95; border-color: rgba(200, 168, 92, 0.45); }
+.pill--watch { background: rgba(200, 168, 92, 0.16); color: var(--gold-ink); border-color: rgba(200, 168, 92, 0.45); }
 </style>

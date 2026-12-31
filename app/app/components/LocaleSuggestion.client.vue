@@ -122,7 +122,7 @@ function decline() {
 .locale-suggest__text {
   font-family: 'Rajdhani', sans-serif;
   font-size: 1rem;
-  color: #eef1f8;
+  color: var(--ink);
 }
 /* The snackbar hands its own light text to the button: 2.1:1 on gold. */
 .locale-suggest__yes { color: #17131f !important; }

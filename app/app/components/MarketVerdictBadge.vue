@@ -73,11 +73,11 @@ function round(n: number): number {
 }
 .mvb--buy {
   background: rgba(76, 175, 125, 0.16);
-  color: #4caf7d;
+  color: var(--gain);
 }
 .mvb--sell {
   background: rgba(212, 175, 90, 0.16);
-  color: #d4af5a;
+  color: var(--gold);
 }
 .mvb--fair {
   background: rgba(138, 162, 162, 0.12);

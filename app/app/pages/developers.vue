@@ -181,7 +181,7 @@ onMounted(() => {
 .dv-note,
 .dv-list {
   margin: 14px 0 0;
-  color: #b6bcd0;
+  color: var(--silver);
   font-family: 'Rajdhani', sans-serif;
   line-height: 1.6;
 }
@@ -200,7 +200,7 @@ onMounted(() => {
   white-space: normal;
 }
 .dv-table code {
-  color: #7af0ea;
+  color: var(--energy-hi);
   font-size: 0.84rem;
   overflow-wrap: anywhere;
 }

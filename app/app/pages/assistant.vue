@@ -121,7 +121,7 @@ onMounted(() => {
   padding: 14px 16px;
   border: 1px solid var(--orokin-dim);
   border-radius: 6px;
-  color: #cdd2e4;
+  color: var(--mist);
   font-size: 1.05rem;
   line-height: 1.5;
 }

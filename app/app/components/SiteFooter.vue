@@ -116,7 +116,7 @@ const { data: onTrustpilot } = useFetch('/api/site-reviews', {
 }
 .foot__link,
 .foot__mail :deep(a) {
-  color: #cdd2e4;
+  color: var(--mist);
   text-decoration: none;
   text-underline-offset: 4px;
 }

@@ -56,13 +56,13 @@ function select() {
   min-height: 34px;
   max-width: 100%;
   padding: 6px 12px;
-  color: #e7cf95;
+  color: var(--gold-ink);
   font: 700 0.9rem/1.15 'Rajdhani', sans-serif;
   letter-spacing: 0.02em;
   text-transform: none;
 }
 .market-watch.v-btn :deep(.v-btn__content) { white-space: normal; }
-.market-watch--saved.v-btn { color: #35d6d0; }
+.market-watch--saved.v-btn { color: var(--energy); }
 @media (max-width: 700px) {
   .market-watch.v-btn { min-height: 44px; }
 }

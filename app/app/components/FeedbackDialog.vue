@@ -164,7 +164,7 @@ async function send() {
 .fb-error {
   min-height: 1.5em;
   margin: 10px 0 0;
-  color: #d98a8a;
+  color: var(--rose);
   font-family: 'Rajdhani', sans-serif;
 }
 .fb-thanks {
@@ -178,6 +178,6 @@ async function send() {
   margin: 10px 0 6px;
   font-family: 'Cinzel', serif;
   font-size: 1.05rem;
-  color: #e7cf95;
+  color: var(--gold-ink);
 }
 </style>

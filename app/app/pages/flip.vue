@@ -490,6 +490,6 @@ onMounted(() => {
 }
 .an-cardbtn:hover {
   background: rgba(200, 168, 92, 0.12);
-  color: #e7cf95;
+  color: var(--gold-ink);
 }
 </style>

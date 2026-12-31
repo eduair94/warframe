@@ -43,6 +43,17 @@
   --ink: #eef1f8;
   --ink-dim: #9ba1b9;
   --line: rgba(255, 255, 255, 0.06);
+  /* Greys of the text, from bright to quiet. */
+  --pearl: #dfe3f0;
+  --mist: #cdd2e4;
+  --silver: #b6bcd0;
+  --ash: #9aa0b4;
+  --slate: #8f95ab;
+  --gold: #d4af5a;
+  --on-gold: #17130a;
+  --energy-ink: #7ff0eb;
+  --teal: #4fb3bf;
+  --gain: #4caf7d;
   --font-display: 'Cinzel', 'Trajan Pro', 'Georgia', serif;
   --font-hud: 'Rajdhani', 'Oxanium', 'Segoe UI', sans-serif;
 }
@@ -252,7 +263,7 @@ html { scroll-padding-block: 72px 96px; }
 /* Multi-sort priority badge */
 .v-data-table-header__sort-badge {
   background: var(--orokin) !important;
-  color: #17130a !important;
+  color: var(--on-gold) !important;
   border: none !important;
 }
 /* Footer / rows-per-page */
@@ -281,7 +292,7 @@ html { scroll-padding-block: 72px 96px; }
 }
 .v-pagination .v-pagination__item--is-active .v-btn {
   background: var(--orokin) !important;
-  color: #17130a !important;
+  color: var(--on-gold) !important;
   font-weight: 700;
 }
 .v-pagination .v-pagination__item--is-active .v-btn__overlay {
@@ -401,7 +412,7 @@ html { scroll-padding-block: 72px 96px; }
 .v-btn-toggle .v-btn,
 .v-btn-group .v-btn {
   border-radius: 0 !important;
-  color: #b6bcd0 !important;
+  color: var(--silver) !important;
   background: transparent !important;
   font-family: var(--font-hud) !important;
   letter-spacing: 0.04em;

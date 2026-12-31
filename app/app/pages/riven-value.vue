@@ -534,12 +534,12 @@ onMounted(() => {
   font-size: 0.75rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: #9aa0b4;
+  color: var(--ash);
 }
 .rv-meta__val {
   font-weight: 700;
   font-variant-numeric: tabular-nums;
-  color: #d4af5a;
+  color: var(--gold);
 }
 .rv-estimator {
   padding: 8px 24px 20px;
@@ -549,7 +549,7 @@ onMounted(() => {
   text-transform: uppercase;
   letter-spacing: 0.1em;
   font-size: 0.82rem;
-  color: #4fb3bf;
+  color: var(--teal);
   font-weight: 700;
   margin: 10px 0 12px;
 }
@@ -563,7 +563,7 @@ onMounted(() => {
   margin-bottom: 8px;
 }
 .rv-pos {
-  color: #4caf7d;
+  color: var(--gain);
 }
 .rv-neg {
   color: #e57373;
@@ -588,9 +588,9 @@ onMounted(() => {
   background: rgba(255, 255, 255, 0.1);
 }
 .rv-chip--on {
-  background: #4caf7d !important;
+  background: var(--gain) !important;
   color: #10241a !important;
-  border-color: #4caf7d !important;
+  border-color: var(--gain) !important;
 }
 .rv-chip--neg.rv-chip--on {
   background: #e57373 !important;
@@ -614,7 +614,7 @@ onMounted(() => {
   font-size: 2.4rem;
   font-weight: 800;
   line-height: 1;
-  color: #d4af5a;
+  color: var(--gold);
   font-variant-numeric: tabular-nums;
 }
 .rv-estimate__num span {
@@ -627,7 +627,7 @@ onMounted(() => {
 }
 .rv-estimate__note {
   display: block;
-  color: #9aa0b4;
+  color: var(--ash);
   font-weight: 400;
   font-size: 0.78rem;
   margin-top: 2px;
@@ -638,12 +638,12 @@ onMounted(() => {
   font-size: 0.9rem;
 }
 .rv-deal {
-  color: #4caf7d;
+  color: var(--gain);
   font-weight: 700;
   margin-left: 6px;
 }
 .rv-estimate__empty {
-  color: #9aa0b4;
+  color: var(--ash);
 }
 .rv-listhead {
   display: flex;
@@ -689,7 +689,7 @@ onMounted(() => {
   height: 40px;
   font-size: 1.2rem;
 }
-.rv-grade--s { background: #d4af5a; color: #17131f; }
+.rv-grade--s { background: var(--gold); color: #17131f; }
 .rv-grade--a { background: rgba(76, 175, 125, 0.9); color: #10241a; }
 .rv-grade--b { background: rgba(79, 179, 191, 0.85); color: #08222a; }
 .rv-grade--c { background: rgba(255, 255, 255, 0.14); color: #cfd3e0; }
@@ -700,9 +700,9 @@ onMounted(() => {
   font-weight: 700;
   font-size: 0.8rem;
 }
-.rv-status--ingame { color: #4caf7d; }
-.rv-status--online { color: #4fb3bf; }
-.rv-status--offline { color: #9aa0b4; }
+.rv-status--ingame { color: var(--gain); }
+.rv-status--online { color: var(--teal); }
+.rv-status--offline { color: var(--ash); }
 .rv-table .col-name {
   min-width: 220px;
 }

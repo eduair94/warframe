@@ -203,7 +203,7 @@ onMounted(() => finishLoading())
 .ct-guide-cta:hover { background: rgba(200, 168, 92, 0.12); }
 .ct-plats { display: flex; flex-wrap: wrap; gap: 4px; justify-content: flex-end; }
 .ct-plat.an-chip { font-size: 0.75rem !important; padding: 1px 7px !important; }
-.ct-card__desc { color: #cdd2e4; font-size: 0.88rem; line-height: 1.5; margin: 0; flex: 1; }
+.ct-card__desc { color: var(--mist); font-size: 0.88rem; line-height: 1.5; margin: 0; flex: 1; }
 .ct-meta { display: flex; flex-wrap: wrap; gap: 4px 12px; font-family: var(--font-hud); font-size: 0.75rem; color: var(--ink-dim); }
 .ct-meta__i.is-alt { color: var(--energy); }
 .ct-meta__i.is-stale { color: var(--rose); }

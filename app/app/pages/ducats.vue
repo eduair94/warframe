@@ -348,5 +348,5 @@ onMounted(() => {
 </script>
 
 <style scoped>
-.ducats-baro { display: inline-block; margin-top: 14px; color: #e7cf95; font-weight: 600; text-underline-offset: 4px; }
+.ducats-baro { display: inline-block; margin-top: 14px; color: var(--gold-ink); font-weight: 600; text-underline-offset: 4px; }
 </style>

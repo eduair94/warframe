@@ -177,7 +177,7 @@ function play() {
   font-family: var(--font-hud, 'Rajdhani', sans-serif);
   font-size: 0.75rem;
   letter-spacing: 0.04em;
-  color: var(--orokin, #c8a85c);
+  color: var(--orokin, var(--orokin));
   text-transform: uppercase;
 }
 .yt__frame {

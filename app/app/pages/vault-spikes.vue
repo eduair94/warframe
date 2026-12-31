@@ -374,11 +374,11 @@ onMounted(() => {
   padding-top: 2px;
 }
 .an-switch :deep(.v-label) {
-  color: #b6bcd0;
+  color: var(--silver);
   font-size: 0.86rem;
 }
 .an-hero__deal-plat.is-up {
-  color: #4caf7d;
+  color: var(--gain);
 }
 .an-hero__deal-plat.is-down {
   color: #e57373;

@@ -56,7 +56,7 @@ useReturnFocus(open)
   background: linear-gradient(180deg, #14162a 0%, #0c0d18 100%);
   border: 1px solid var(--vd-line);
   clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px);
-  color: #eef1f8;
+  color: var(--ink);
   display: flex;
   flex-direction: column;
   max-height: 92vh;
@@ -97,7 +97,7 @@ useReturnFocus(open)
 .vd__title {
   font-family: 'Cinzel', serif;
   font-size: 1.24rem;
-  color: #e7cf95;
+  color: var(--gold-ink);
   line-height: 1.15;
   margin: 0;
 }
@@ -109,11 +109,11 @@ useReturnFocus(open)
   margin: -8px -10px -8px 0;
   border: 0;
   background: none;
-  color: #8f95ab;
+  color: var(--slate);
   flex: none;
 }
 .vd__close:hover {
-  color: #e7cf95;
+  color: var(--gold-ink);
 }
 .vd__body {
   padding: 18px 20px 6px;
@@ -133,7 +133,7 @@ useReturnFocus(open)
   padding: 14px 20px;
   margin-top: 10px;
   border-top: 1px solid var(--vd-rule);
-  color: #8f95ab;
+  color: var(--slate);
   font-family: 'Rajdhani', sans-serif;
   font-size: 0.76rem;
   line-height: 1.4;

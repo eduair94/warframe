@@ -76,16 +76,16 @@ watch(() => props.channel, (on) => { if (on) url.value = '' })
 }
 .ch__state {
   margin-left: 6px;
-  color: #35d6d0;
+  color: var(--energy);
 }
 .ch__state.is-off {
-  color: #d98a8a;
+  color: var(--rose);
 }
 .ch__target {
   display: flex;
   align-items: center;
   gap: 6px;
-  color: #eef1f8;
+  color: var(--ink);
   font-family: 'Rajdhani', sans-serif;
 }
 .ch__target span {
@@ -102,10 +102,10 @@ watch(() => props.channel, (on) => { if (on) url.value = '' })
   font-size: 0.88rem;
 }
 .ch__say.is-ok {
-  color: #35d6d0;
+  color: var(--energy);
 }
 .ch__say.is-bad {
-  color: #d98a8a;
+  color: var(--rose);
 }
 .ch__say:empty {
   margin: 0 0 10px;

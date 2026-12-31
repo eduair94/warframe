@@ -193,7 +193,7 @@ onBeforeUnmount(() => document.removeEventListener('visibilitychange', onVisible
   margin: 24px 0 10px;
   font-family: 'Cinzel', serif;
   font-size: 1rem;
-  color: #e7cf95;
+  color: var(--gold-ink);
 }
 .ch-body {
   color: var(--ink-dim);
@@ -208,10 +208,10 @@ onBeforeUnmount(() => document.removeEventListener('visibilitychange', onVisible
   font-size: 0.86rem;
 }
 .ch-delivery.is-sent {
-  color: #35d6d0;
+  color: var(--energy);
 }
 .ch-delivery.is-failed {
-  color: #d98a8a;
+  color: var(--rose);
 }
 @media (max-width: 960px) {
   .ch-grid {

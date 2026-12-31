@@ -64,7 +64,7 @@ defineProps<{
 .seo-fallback-table {
   width: 100%;
   border-collapse: collapse;
-  color: #dfe3f0;
+  color: var(--pearl);
   font-family: 'Rajdhani', sans-serif;
   font-size: 0.95rem;
 }
@@ -78,15 +78,15 @@ defineProps<{
   text-align: left;
 }
 .seo-fallback-table th {
-  color: #c8a85c;
+  color: var(--orokin);
   font-weight: 700;
 }
 .seo-fallback-table .seo-fallback-detail {
   display: inline-block;
   margin-inline-start: 12px;
-  color: #35d6d0;
+  color: var(--energy);
 }
 .seo-fallback-table a {
-  color: #e7cf95;
+  color: var(--gold-ink);
 }
 </style>

@@ -99,8 +99,8 @@ const summary = computed(() => {
   gap: 16px;
 }
 .site-reviews__head > div:first-child { flex: 1 1 320px; min-width: 0; }
-.site-reviews h2 { margin: 0; color: #e7cf95; font: 400 1.05rem/1.25 var(--font-display); }
-.site-reviews__head p { margin: 4px 0 0; color: #b6bcd0; font-size: 0.9rem; line-height: 1.5; }
+.site-reviews h2 { margin: 0; color: var(--gold-ink); font: 400 1.05rem/1.25 var(--font-display); }
+.site-reviews__head p { margin: 4px 0 0; color: var(--silver); font-size: 0.9rem; line-height: 1.5; }
 .site-reviews__actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .site-reviews__actions .v-btn { min-height: 44px; height: auto; padding-block: 8px; max-width: 100%; }
 .site-reviews__actions :deep(.v-btn__content) { white-space: normal; }
@@ -118,7 +118,7 @@ const summary = computed(() => {
   background: #0d0f1b;
   border: 1px solid rgba(255, 255, 255, 0.09);
 }
-.site-review__stars { display: inline-flex; color: #c8a85c; }
+.site-review__stars { display: inline-flex; color: var(--orokin); }
 .site-review blockquote {
   display: -webkit-box;
   overflow: hidden;
@@ -142,7 +142,7 @@ const summary = computed(() => {
   font-size: 0.85rem;
 }
 .site-review__author { min-width: 0; overflow-wrap: anywhere; }
-.site-review a { padding-block: 6px; color: #c8a85c; }
+.site-review a { padding-block: 6px; color: var(--orokin); }
 /* On phones the row is swiped; the arrows would take a third of its width. */
 @media (max-width: 599px) {
   .site-reviews__list :deep(:is(.v-slide-group__prev, .v-slide-group__next)) { display: none; }

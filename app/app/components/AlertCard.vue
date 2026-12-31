@@ -97,7 +97,7 @@ const atLow = computed(() => props.entry.pctFromAtl != null && props.entry.pctFr
   border-radius: 12px;
 }
 .alert-card--low {
-  border-color: #4caf7d;
+  border-color: var(--gain);
 }
 .alert-card__top {
   display: flex;

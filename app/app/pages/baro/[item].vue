@@ -169,7 +169,7 @@ useMarketItemLd({
 .bi-one { grid-template-columns: minmax(0, 1fr); }
 .bi-block { display: block; }
 .bi-dates { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
-.bi-dates li { padding: 4px 10px; border: 1px solid var(--line); color: #dfe3f0; font: 600 0.9rem/1.4 var(--font-hud); }
+.bi-dates li { padding: 4px 10px; border: 1px solid var(--line); color: var(--pearl); font: 600 0.9rem/1.4 var(--font-hud); }
 .bi-dates li:first-child { border-color: rgba(53, 214, 208, 0.5); color: var(--energy); }
 @media (width < 700px) {
   .bi-actions .v-btn { min-height: 44px; }

@@ -180,13 +180,13 @@ onMounted(() => finishLoading())
 .cr-filter { display: flex; flex-wrap: wrap; gap: 8px; padding: 4px 30px 8px; }
 .cr-chip {
   font-family: var(--font-hud); font-weight: 600; letter-spacing: 0.04em; font-size: 0.8rem;
-  text-transform: uppercase; color: #b6bcd0; background: rgba(0, 0, 0, 0.25);
+  text-transform: uppercase; color: var(--silver); background: rgba(0, 0, 0, 0.25);
   border: 1px solid var(--line); padding: 6px 14px; cursor: pointer;
   clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
   transition: color 0.15s, background 0.15s, border-color 0.15s;
 }
 .cr-chip:hover { color: var(--gold-ink); border-color: var(--orokin-line); }
-.cr-chip.is-on { color: #17130a; background: var(--orokin); border-color: var(--orokin); font-weight: 700; }
+.cr-chip.is-on { color: var(--on-gold); background: var(--orokin); border-color: var(--orokin); font-weight: 700; }
 
 .cr-featgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 18px; }
 .cr-feat { display: flex; flex-direction: column; overflow: hidden; padding: 0; }
@@ -194,7 +194,7 @@ onMounted(() => finishLoading())
 .cr-feat__head, .cr-card__head { display: flex; align-items: baseline; gap: 9px; flex-wrap: wrap; }
 .cr-name { font-family: var(--font-display); color: var(--ink); font-size: 1.12rem; margin: 0; }
 .cr-handle { font-family: var(--font-hud); color: var(--orokin); font-size: 0.82rem; letter-spacing: 0.02em; }
-.cr-blurb { color: #cdd2e4; font-size: 0.9rem; line-height: 1.55; margin: 0; flex: 1; }
+.cr-blurb { color: var(--mist); font-size: 0.9rem; line-height: 1.55; margin: 0; flex: 1; }
 .cr-tags { display: flex; flex-wrap: wrap; gap: 5px; }
 .cr-tag {
   font-family: var(--font-hud); font-size: 0.75rem; letter-spacing: 0.04em; text-transform: uppercase;
@@ -203,7 +203,7 @@ onMounted(() => finishLoading())
 }
 .cr-visit {
   align-self: flex-start; margin-top: 2px; font-family: var(--font-hud); font-weight: 700;
-  letter-spacing: 0.06em; text-transform: uppercase; font-size: 0.8rem; color: #17130a;
+  letter-spacing: 0.06em; text-transform: uppercase; font-size: 0.8rem; color: var(--on-gold);
   background: var(--orokin); text-decoration: none; padding: 8px 16px;
   clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
   transition: background 0.15s;

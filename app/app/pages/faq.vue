@@ -192,13 +192,13 @@ onMounted(() => finishLoading())
 .fq-cats { display: flex; flex-wrap: wrap; gap: 8px; }
 .cr-chip {
   font-family: var(--font-hud); font-weight: 600; letter-spacing: 0.03em; font-size: 0.8rem;
-  color: #b6bcd0; background: rgba(0, 0, 0, 0.25); border: 1px solid var(--line);
+  color: var(--silver); background: rgba(0, 0, 0, 0.25); border: 1px solid var(--line);
   padding: 6px 13px; cursor: pointer;
   clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
   transition: color 0.15s, background 0.15s, border-color 0.15s;
 }
 .cr-chip:hover { color: var(--gold-ink); border-color: var(--orokin-line); }
-.cr-chip.is-on { color: #17130a; background: var(--orokin); border-color: var(--orokin); font-weight: 700; }
+.cr-chip.is-on { color: var(--on-gold); background: var(--orokin); border-color: var(--orokin); font-weight: 700; }
 .cr-chip__n { opacity: 0.85; font-size: 0.86em; }
 .cr-chip.is-on .cr-chip__n { opacity: 0.8; }
 
@@ -220,7 +220,7 @@ onMounted(() => finishLoading())
 .ga-faq__q::-webkit-details-marker { display: none; }
 .ga-faq__q::after { content: '+'; position: absolute; right: 18px; top: 12px; color: var(--orokin); font-size: 1.3rem; }
 .ga-faq__item[open] .ga-faq__q::after { content: '−'; }
-.ga-faq__a { padding: 0 18px 16px; color: #cdd2e4; line-height: 1.65; font-size: 0.95rem; }
+.ga-faq__a { padding: 0 18px 16px; color: var(--mist); line-height: 1.65; font-size: 0.95rem; }
 .ga-faq__a :deep(.ga-inline) { color: var(--gold-ink); text-decoration: none; border-bottom: 1px solid rgba(200, 168, 92, 0.4); }
 .ga-faq__a :deep(.ga-inline:hover) { color: #f4e2b4; }
 .ga-faq__a :deep(strong) { color: var(--gold-ink); }
@@ -229,7 +229,7 @@ onMounted(() => finishLoading())
 .fq-cta { padding: 6px 30px 30px; }
 .fq-cta__btn {
   display: inline-flex; font-family: var(--font-hud); font-weight: 700; letter-spacing: 0.06em;
-  text-transform: uppercase; font-size: 0.9rem; color: #17130a; background: var(--orokin);
+  text-transform: uppercase; font-size: 0.9rem; color: var(--on-gold); background: var(--orokin);
   text-decoration: none; padding: 12px 22px;
   clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
 }

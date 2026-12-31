@@ -83,7 +83,7 @@ async function onInstallClick() {
   background: linear-gradient(180deg, #14162a 0%, #0c0d18 100%);
   border: 1px solid rgba(200, 168, 92, 0.4);
   padding: 22px 24px;
-  color: #dfe3f0;
+  color: var(--pearl);
 }
 .pwa-ios__head {
   display: flex;
@@ -91,14 +91,14 @@ async function onInstallClick() {
   gap: 12px;
   font-family: 'Cinzel', serif;
   font-size: 1.15rem;
-  color: #e7cf95;
+  color: var(--gold-ink);
   margin-bottom: 14px;
 }
 .pwa-ios__node {
   flex: 0 0 auto;
   width: 12px;
   height: 12px;
-  background: #c8a85c;
+  background: var(--orokin);
   transform: rotate(45deg);
   box-shadow: 0 0 10px rgba(200, 168, 92, 0.6);
 }
@@ -114,7 +114,7 @@ async function onInstallClick() {
   line-height: 1.4;
 }
 .pwa-ios__steps strong {
-  color: #e7cf95;
+  color: var(--gold-ink);
 }
 .pwa-ios__close {
   width: 100%;
@@ -126,11 +126,11 @@ async function onInstallClick() {
   font-size: 0.8rem;
   cursor: pointer;
   padding: 10px 14px;
-  background: #c8a85c;
-  color: #17130a;
+  background: var(--orokin);
+  color: var(--on-gold);
   clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
 }
 .pwa-ios__close:hover {
-  background: #e7cf95;
+  background: var(--gold-ink);
 }
 </style>

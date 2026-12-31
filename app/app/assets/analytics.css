@@ -304,7 +304,7 @@
 }
 .an-refine__lbl {
   margin-bottom: 6px;
-  color: #9aa0b4;
+  color: var(--ash);
   font-size: 0.8rem;
 }
 .an-refine .v-btn-toggle {
@@ -330,7 +330,7 @@
   margin: 0 !important;
   padding: 0 14px !important;
   background: rgba(255, 255, 255, 0.04) !important;
-  color: #cdd2e4 !important;
+  color: var(--mist) !important;
   border: 1px solid rgba(255, 255, 255, 0.14) !important;
   border-radius: 6px !important;
   font-family: var(--font-hud) !important;
@@ -345,7 +345,7 @@
 }
 .an-cats .v-chip.an-chip--on {
   background: var(--orokin) !important;
-  color: #17130a !important;
+  color: var(--on-gold) !important;
   border-color: var(--orokin) !important;
   font-weight: 700;
 }
@@ -356,7 +356,7 @@
 .ct-warn { font-size: 0.78rem; line-height: 1.4; padding: 7px 10px; clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px); }
 .ct-warn--rmt { background: rgba(217, 138, 138, 0.14); border: 1px solid rgba(217, 138, 138, 0.5); color: #f0d2d2; }
 .ct-warn--partial { background: rgba(200, 168, 92, 0.1); border: 1px solid var(--orokin-line); color: #ece4d0; }
-.ct-visit { flex: 1; text-align: center; font-family: var(--font-hud); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; font-size: 0.82rem; color: #17130a; background: var(--orokin); text-decoration: none; padding: 9px 14px; clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px); }
+.ct-visit { flex: 1; text-align: center; font-family: var(--font-hud); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; font-size: 0.82rem; color: var(--on-gold); background: var(--orokin); text-decoration: none; padding: 9px 14px; clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px); }
 .ct-visit:hover { background: var(--gold-ink); }
 .ct-sub { font-family: var(--font-hud); font-size: 0.82rem; color: var(--gold-ink); text-decoration: none; padding: 9px 12px; border: 1px solid var(--orokin-line); }
 .ct-sub:hover { background: rgba(200, 168, 92, 0.12); }
@@ -693,7 +693,7 @@
   gap: 4px;
   font-family: var(--font-hud);
   background: var(--orokin);
-  color: #17130a;
+  color: var(--on-gold);
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.1em;
@@ -864,7 +864,7 @@
 }
 .an-pager .v-pagination__item--active {
   background: var(--orokin) !important;
-  color: #17130a !important;
+  color: var(--on-gold) !important;
 }
 
 .an-disclaimer {

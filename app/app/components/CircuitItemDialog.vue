@@ -77,7 +77,7 @@ function download() {
   background: linear-gradient(180deg, #14162a 0%, #0c0d18 100%);
   border: 1px solid rgba(200, 168, 92, 0.32);
   clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
-  color: #eef1f8;
+  color: var(--ink);
   padding: 18px 20px 20px;
 }
 .cid__head {
@@ -90,7 +90,7 @@ function download() {
   font-family: 'Cinzel', serif;
   font-size: 1.35rem;
   line-height: 1.2;
-  color: #e7cf95;
+  color: var(--gold-ink);
   overflow-wrap: anywhere;
 }
 .cid__close {
@@ -104,12 +104,12 @@ function download() {
   border: 1px solid rgba(255, 255, 255, 0.12);
 }
 .cid__now {
-  color: #35d6d0;
+  color: var(--energy);
   font-weight: 600;
   margin: 10px 0 0;
 }
 .cid__back {
-  color: #dfe3f0;
+  color: var(--pearl);
   margin: 6px 0 16px;
 }
 .cid__actions {
@@ -128,7 +128,7 @@ function download() {
   font-size: 1rem;
   text-align: center;
   text-decoration: none;
-  color: #e7cf95;
+  color: var(--gold-ink);
   background: rgba(200, 168, 92, 0.06);
   border: 1px solid rgba(200, 168, 92, 0.4);
 }
@@ -137,6 +137,6 @@ function download() {
   background: #d4af55;
 }
 .cid__btn:hover {
-  border-color: #e7cf95;
+  border-color: var(--gold-ink);
 }
 </style>

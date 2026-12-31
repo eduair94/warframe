@@ -916,7 +916,7 @@ onMounted(() => {
 }
 .va-iconbtn {
   flex: none;
-  color: #4fb3bf;
+  color: var(--teal);
   background: transparent;
   border: 1px solid rgba(79, 179, 191, 0.35);
   width: 30px;
@@ -975,7 +975,7 @@ onMounted(() => {
 
 .an-badge--vault {
   background: rgba(138, 143, 163, 0.18);
-  color: #b6bcd0;
+  color: var(--silver);
   border: 1px solid rgba(138, 143, 163, 0.4);
 }
 

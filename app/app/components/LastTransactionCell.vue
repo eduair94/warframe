@@ -61,6 +61,6 @@ export default defineComponent({
   font: inherit;
   cursor: pointer;
   text-decoration: underline;
-  color: #e7cf95;
+  color: var(--gold-ink);
 }
 </style>

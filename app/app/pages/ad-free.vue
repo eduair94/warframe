@@ -203,18 +203,18 @@ function onReturn(event: PageTransitionEvent) {
 <style scoped>
 .af-alert { margin: 16px 30px 0; }
 .af-row { padding: 16px 18px 24px; margin: 0; }
-.af-box { height: 100%; padding: 20px; color: #cdd2e4; line-height: 1.6; }
+.af-box { height: 100%; padding: 20px; color: var(--mist); line-height: 1.6; }
 .af-title { font-family: var(--font-display); font-size: 1.15rem; color: var(--gold-ink); margin: 0 0 8px; }
 .af-facts { padding-left: 20px; margin-bottom: 16px; }
 .af-facts li { margin-bottom: 8px; overflow-wrap: anywhere; }
 .af-amounts { width: 100%; margin: 14px 0; }
 .af-amounts .v-btn { flex: 1; }
 .af-pay { margin-bottom: 12px; color: #14162a !important; font-weight: 700; }
-.af-pay--second { color: #e7cf95 !important; }
+.af-pay--second { color: var(--gold-ink) !important; }
 .af-perks { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
 .af-perks li { display: grid; grid-template-columns: 24px 1fr; gap: 12px; }
 .af-active { margin: 0; }
-.af-link { color: #e7cf95; }
+.af-link { color: var(--gold-ink); }
 @media (max-width: 600px) {
   .af-alert { margin-inline: 14px; }
   .af-row { padding-inline: 4px; }

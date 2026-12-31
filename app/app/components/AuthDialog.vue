@@ -186,13 +186,13 @@ async function onMagic() {
   flex: none;
 }
 .auth__primary {
-  background: #c8a85c;
-  color: #17130a;
+  background: var(--orokin);
+  color: var(--on-gold);
   border: none;
   margin-top: 12px;
 }
 .auth__primary:hover:not(:disabled) {
-  background: #e7cf95;
+  background: var(--gold-ink);
 }
 .auth__google:disabled,
 .auth__primary:disabled {
@@ -218,7 +218,7 @@ async function onMagic() {
   background: rgba(200, 168, 92, 0.2);
 }
 .auth__hint {
-  color: #8f95ab;
+  color: var(--slate);
   font-family: 'Rajdhani', sans-serif;
   font-size: 0.8rem;
   margin: 10px 0 0;
@@ -230,7 +230,7 @@ async function onMagic() {
 }
 .auth__sent-title {
   font-family: 'Cinzel', serif;
-  color: #e7cf95;
+  color: var(--gold-ink);
   font-size: 1.05rem;
   margin: 10px 0 6px;
 }
@@ -244,7 +244,7 @@ async function onMagic() {
 .auth__ghost {
   background: transparent;
   border: 1px solid rgba(200, 168, 92, 0.4);
-  color: #c8a85c;
+  color: var(--orokin);
   font-family: 'Rajdhani', sans-serif;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -257,7 +257,7 @@ async function onMagic() {
   background: rgba(200, 168, 92, 0.14);
 }
 .auth__error {
-  color: #d98a8a;
+  color: var(--rose);
   font-family: 'Rajdhani', sans-serif;
   font-size: 0.86rem;
   margin: 14px 0 0;

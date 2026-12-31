@@ -1241,7 +1241,7 @@ onMounted(() => {
   align-items: center;
   gap: 4px;
   font-size: 0.76rem;
-  color: #9aa0b4;
+  color: var(--ash);
 }
 .an-dir__toggle :deep(.v-btn-toggle) {
   border: 1px solid rgba(255, 255, 255, 0.12);
@@ -1254,7 +1254,7 @@ onMounted(() => {
   font-weight: 600;
 }
 .endo-guide-link {
-  color: #e7cf95;
+  color: var(--gold-ink);
   text-decoration: none;
   font-weight: 600;
   white-space: nowrap;
@@ -1295,7 +1295,7 @@ onMounted(() => {
   min-width: 200px;
 }
 .an-advbtn {
-  color: #d4af5a;
+  color: var(--gold);
   flex: 0 0 auto;
 }
 .col-act {
@@ -1311,7 +1311,7 @@ onMounted(() => {
   height: 30px;
   border-radius: 6px;
   border: 1px solid rgba(79, 179, 191, 0.3);
-  color: #4fb3bf;
+  color: var(--teal);
   background: transparent;
   cursor: pointer;
   transition: all 0.14s ease;
@@ -1319,12 +1319,12 @@ onMounted(() => {
   vertical-align: middle;
 }
 .an-copy:hover {
-  color: #d4af5a;
+  color: var(--gold);
   border-color: rgba(212, 175, 90, 0.5);
   background: rgba(212, 175, 90, 0.08);
 }
 .an-copy.is-copied {
-  color: #4caf7d;
+  color: var(--gain);
   border-color: rgba(76, 175, 125, 0.6);
 }
 /* Whisper button warns when buying instantly (the price it copies) is a loss. */
@@ -1339,7 +1339,7 @@ onMounted(() => {
   align-items: center;
   gap: 3px;
   font-size: 0.75rem;
-  color: #4fb3bf;
+  color: var(--teal);
   letter-spacing: 0.02em;
   white-space: nowrap;
 }
@@ -1351,7 +1351,7 @@ onMounted(() => {
 }
 /* Mobile flip block's "buy now" (instant) row: cyan by default, amber on loss. */
 .an-block__row--instant b {
-  color: #4fb3bf;
+  color: var(--teal);
 }
 .an-block__row .is-loss {
   color: #e0a35a !important;
@@ -1359,7 +1359,7 @@ onMounted(() => {
 .an-set__help {
   font-size: 0.75rem;
   line-height: 1.35;
-  color: #8f95ab;
+  color: var(--slate);
   max-width: 300px;
   margin-top: 2px;
 }
@@ -1386,7 +1386,7 @@ onMounted(() => {
   padding: 5px 12px;
   border-radius: 7px;
   border: 1px solid rgba(79, 179, 191, 0.3);
-  color: #4fb3bf;
+  color: var(--teal);
   background: transparent;
   font-size: 0.78rem;
   font-weight: 600;
@@ -1395,7 +1395,7 @@ onMounted(() => {
   justify-content: center;
 }
 .an-copybtn.is-copied {
-  color: #4caf7d;
+  color: var(--gain);
   border-color: rgba(76, 175, 125, 0.6);
 }
 .an-filter-facets {
@@ -1429,7 +1429,7 @@ onMounted(() => {
 /* Visible keyboard focus for the interactive controls (quality floor). */
 .an-copy:focus-visible,
 .an-copybtn:focus-visible {
-  outline: 2px solid #4fb3bf;
+  outline: 2px solid var(--teal);
   outline-offset: 2px;
   color: #f4e2b4;
 }
@@ -1446,7 +1446,7 @@ onMounted(() => {
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: #d4af5a;
+  color: var(--gold);
   margin: 4px 0 8px;
 }
 .an-adv__settings {
@@ -1468,7 +1468,7 @@ onMounted(() => {
   font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.02em;
-  color: #9aa0b4;
+  color: var(--ash);
 }
 /* Keep the switch's control row the same height as the toggle so both settings
    groups align. */
@@ -1515,7 +1515,7 @@ onMounted(() => {
 }
 .an-adv__lbl {
   font-size: 0.75rem;
-  color: #9aa0b4;
+  color: var(--ash);
   text-transform: uppercase;
   letter-spacing: 0.04em;
 }
@@ -1532,9 +1532,9 @@ onMounted(() => {
   margin-right: 4px;
   border: 1px solid transparent;
 }
-.kind--sculpture { color: #d4af5a; background: rgba(212, 175, 90, 0.14); border-color: rgba(212, 175, 90, 0.4); }
+.kind--sculpture { color: var(--gold); background: rgba(212, 175, 90, 0.14); border-color: rgba(212, 175, 90, 0.4); }
 .kind--riven { color: #c4b0ee; background: rgba(159, 122, 234, 0.16); border-color: rgba(159, 122, 234, 0.42); }
-.kind--mod { color: #4fb3bf; background: rgba(79, 179, 191, 0.14); border-color: rgba(79, 179, 191, 0.4); }
+.kind--mod { color: var(--teal); background: rgba(79, 179, 191, 0.14); border-color: rgba(79, 179, 191, 0.4); }
 /* Demand meter */
 /* Verdict row: lay the plat/1k pill and the demand meter on one spaced line so
    the meter doesn't butt up against the pill (the global rule only sets margin). */
@@ -1567,8 +1567,8 @@ onMounted(() => {
   border-radius: 3px;
   background: currentColor;
 }
-.dem--high { color: #4caf7d; }
-.dem--med { color: #d4af5a; }
+.dem--high { color: var(--gain); }
+.dem--med { color: var(--gold); }
 .dem--low { color: #d98a4f; }
 .dem--dead { color: #8a8fa3; }
 .an-toggles {
@@ -1580,11 +1580,11 @@ onMounted(() => {
 }
 .an-toggle :deep(.v-label) {
   font-size: 0.8rem;
-  color: #b6bcd0;
+  color: var(--silver);
   opacity: 1;
 }
 .an-hidden {
-  color: #9aa0b4;
+  color: var(--ash);
   margin-left: 6px;
   font-size: 0.92em;
 }

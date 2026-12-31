@@ -137,7 +137,7 @@ onMounted(load)
   min-width: 0;
   overflow-wrap: anywhere;
   font-family: 'Rajdhani', sans-serif;
-  color: #eef1f8;
+  color: var(--ink);
 }
 .ak-key__text span,
 .ak-key__sub {

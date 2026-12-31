@@ -403,7 +403,7 @@ onMounted(() => finishLoading())
 }
 .ga-toc__list li { counter-increment: toc; break-inside: avoid; margin-bottom: 7px; }
 .ga-toc__list a {
-  color: #cdd2e4; text-decoration: none; font-size: 0.92rem; line-height: 1.4;
+  color: var(--mist); text-decoration: none; font-size: 0.92rem; line-height: 1.4;
   display: flex; gap: 8px;
 }
 .ga-toc__list a::before {
@@ -435,12 +435,12 @@ onMounted(() => finishLoading())
   font-family: var(--font-display); font-size: 1.42rem; color: var(--gold-ink);
   margin: 24px 0 14px; letter-spacing: 0.01em; line-height: 1.2;
 }
-.ga-p { color: #cdd2e4; line-height: 1.72; font-size: 0.99rem; margin: 0 0 15px; max-width: 76ch; }
+.ga-p { color: var(--mist); line-height: 1.72; font-size: 0.99rem; margin: 0 0 15px; max-width: 76ch; }
 
 .ga-ul, .ga-ol { margin: 0 0 16px; padding-left: 4px; max-width: 76ch; list-style: none; }
 .ga-ul li, .ga-ol li {
   position: relative; padding-left: 24px; margin-bottom: 9px;
-  color: #cdd2e4; line-height: 1.6; font-size: 0.96rem;
+  color: var(--mist); line-height: 1.6; font-size: 0.96rem;
 }
 .ga-ul li::before {
   content: ''; position: absolute; left: 4px; top: 9px; width: 7px; height: 7px;
@@ -459,12 +459,12 @@ onMounted(() => finishLoading())
 .ga-steps li::before {
   content: counter(gs); position: absolute; left: 0; top: 0; width: 40px; height: 40px;
   display: flex; align-items: center; justify-content: center;
-  font-family: var(--font-hud); font-weight: 700; font-size: 1.15rem; color: #17130a;
+  font-family: var(--font-hud); font-weight: 700; font-size: 1.15rem; color: var(--on-gold);
   background: var(--orokin);
   clip-path: polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px);
 }
 .ga-step__h { font-family: var(--font-hud); font-weight: 700; letter-spacing: 0.03em; color: var(--gold-ink); font-size: 1.02rem; margin-bottom: 3px; padding-top: 7px; }
-.ga-steps p { color: #cdd2e4; line-height: 1.62; font-size: 0.95rem; margin: 0; max-width: 72ch; }
+.ga-steps p { color: var(--mist); line-height: 1.62; font-size: 0.95rem; margin: 0; max-width: 72ch; }
 
 /* ── Callouts ───────────────────────────────────────────────────────── */
 .ga-call {
@@ -492,7 +492,7 @@ onMounted(() => finishLoading())
 .ga-kv__row { display: flex; gap: 0; border-bottom: 1px solid var(--line); }
 .ga-kv__row:last-child { border-bottom: 0; }
 .ga-kv__k { flex: 0 0 40%; max-width: 260px; padding: 10px 16px; background: rgba(200, 168, 92, 0.06); font-family: var(--font-hud); font-weight: 600; letter-spacing: 0.02em; color: var(--gold-ink); font-size: 0.9rem; }
-.ga-kv__v { flex: 1; padding: 10px 16px; color: #cdd2e4; font-size: 0.94rem; line-height: 1.55; }
+.ga-kv__v { flex: 1; padding: 10px 16px; color: var(--mist); font-size: 0.94rem; line-height: 1.55; }
 
 /* ── Tables (reuse .an-table) ───────────────────────────────────────── */
 .ga-tablewrap { margin: 4px 0 8px; }
@@ -532,7 +532,7 @@ onMounted(() => finishLoading())
 .ga-faq__q::-webkit-details-marker { display: none; }
 .ga-faq__q::after { content: '+'; position: absolute; right: 18px; top: 12px; color: var(--orokin); font-size: 1.3rem; }
 .ga-faq__item[open] .ga-faq__q::after { content: '−'; }
-.ga-faq__a { padding: 0 18px 16px; color: #cdd2e4; line-height: 1.65; font-size: 0.95rem; }
+.ga-faq__a { padding: 0 18px 16px; color: var(--mist); line-height: 1.65; font-size: 0.95rem; }
 
 /* ── Sources ────────────────────────────────────────────────────────── */
 .ga-section--related { padding-bottom: 20px; }

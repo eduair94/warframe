@@ -1255,7 +1255,7 @@ onMounted(() => {
   letter-spacing: 0.1em;
   text-transform: uppercase;
   text-decoration: none;
-  color: #cdd2e4;
+  color: var(--mist);
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid var(--line);
   clip-path: polygon(7px 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%, 0 7px);
@@ -1267,7 +1267,7 @@ onMounted(() => {
 }
 .fo-tab--on {
   background: var(--orokin);
-  color: #17130a;
+  color: var(--on-gold);
   border-color: var(--orokin);
   font-weight: 700;
 }
@@ -1314,7 +1314,6 @@ onMounted(() => {
 .fo-help a {
   color: var(--energy);
   text-underline-offset: 3px;
-  white-space: nowrap;
 }
 .fo-help a:hover {
   color: var(--energy-hi);
@@ -1464,11 +1463,11 @@ onMounted(() => {
 }
 .fo-btn--gold {
   background: var(--orokin);
-  color: #17130a;
+  color: var(--on-gold);
 }
 .fo-btn--gold:hover {
   background: var(--gold-ink);
-  color: #17130a;
+  color: var(--on-gold);
 }
 .fo-data__acts {
   display: flex;
@@ -1591,12 +1590,12 @@ onMounted(() => {
 .fo-mr {
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid var(--line);
-  color: #cdd2e4;
+  color: var(--mist);
 }
 .fo-vault {
   background: rgba(138, 143, 163, 0.16);
   border: 1px solid rgba(138, 143, 163, 0.4);
-  color: #b6bcd0;
+  color: var(--silver);
 }
 .fo-founder {
   background: rgba(159, 122, 234, 0.16);
@@ -1650,7 +1649,7 @@ onMounted(() => {
   font-size: 0.78rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: #cdd2e4;
+  color: var(--mist);
   opacity: 1;
 }
 .fo-price {
@@ -1703,7 +1702,7 @@ onMounted(() => {
 }
 .fo-comp.is-full {
   border-color: rgba(200, 168, 92, 0.55);
-  color: #17130a;
+  color: var(--on-gold);
   font-weight: 700;
 }
 .fo-comp__n {

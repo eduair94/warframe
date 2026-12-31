@@ -715,7 +715,7 @@ onMounted(() => {
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #17130a;
+  color: var(--on-gold);
   background: var(--orokin);
   border: 1px solid var(--orokin);
   clip-path: polygon(7px 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%, 0 7px);

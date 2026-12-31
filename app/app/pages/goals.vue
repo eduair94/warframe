@@ -1131,7 +1131,7 @@ onMounted(() => {
 }
 .an-badge--vault {
   background: rgba(138, 143, 163, 0.18);
-  color: #b6bcd0;
+  color: var(--silver);
   border: 1px solid rgba(138, 143, 163, 0.4);
 }
 /* Prime Resurgence (Varzia) relic — obtainable, but not from a fissure run. */

@@ -416,7 +416,7 @@ onMounted(() => finishLoading())
   letter-spacing: 0.04em;
   text-transform: uppercase;
   text-decoration: none;
-  color: #e7cf95;
+  color: var(--gold-ink);
   border: 1px solid rgba(212, 175, 90, 0.45);
   background: rgba(212, 175, 90, 0.08);
   padding: 8px 14px;
@@ -428,7 +428,7 @@ onMounted(() => finishLoading())
   color: #fff2cf;
 }
 .fr-cta--map {
-  color: #7ff0eb;
+  color: var(--energy-ink);
   border-color: rgba(79, 179, 191, 0.5);
   background: rgba(79, 179, 191, 0.08);
 }
@@ -445,7 +445,7 @@ onMounted(() => finishLoading())
   font-family: 'Rajdhani', sans-serif;
   font-weight: 700;
   font-size: 0.9rem;
-  color: #e7cf95;
+  color: var(--gold-ink);
   white-space: nowrap;
 }
 .fr-forma small {
@@ -453,13 +453,13 @@ onMounted(() => finishLoading())
   font-weight: 700;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: #9aa0b4;
+  color: var(--ash);
 }
 .fr-forma--2 {
-  color: #7ff0eb;
+  color: var(--energy-ink);
 }
 .fr-forma--2 small {
-  color: #4fb3bf;
+  color: var(--teal);
 }
 .fr-forma .v-icon {
   color: currentColor;
@@ -467,7 +467,7 @@ onMounted(() => finishLoading())
 
 .fr-odds {
   font-variant-numeric: tabular-nums;
-  color: #b6bcd0;
+  color: var(--silver);
   font-size: 0.84rem;
 }
 
@@ -489,7 +489,7 @@ onMounted(() => finishLoading())
   border: 1px solid rgba(76, 175, 125, 0.4);
 }
 .fr-status--vaulted {
-  color: #b6bcd0;
+  color: var(--silver);
   background: rgba(138, 143, 163, 0.16);
   border: 1px solid rgba(138, 143, 163, 0.4);
 }
@@ -504,7 +504,7 @@ onMounted(() => finishLoading())
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  color: #4fb3bf;
+  color: var(--teal);
   background: transparent;
   border: 1px solid rgba(79, 179, 191, 0.35);
   border-radius: 6px;
@@ -518,7 +518,7 @@ onMounted(() => finishLoading())
   transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
 }
 .an-drops:hover {
-  color: #d4af5a;
+  color: var(--gold);
   border-color: rgba(212, 175, 90, 0.5);
   background: rgba(212, 175, 90, 0.08);
 }
@@ -538,18 +538,18 @@ onMounted(() => finishLoading())
 }
 .an-toggle :deep(.v-label) {
   font-size: 0.8rem;
-  color: #b6bcd0;
+  color: var(--silver);
   opacity: 1;
 }
 .an-hidden {
-  color: #9aa0b4;
+  color: var(--ash);
   font-size: 0.92em;
 }
 
 .fr-note {
   margin: 26px 4px 8px;
   border: 1px solid rgba(212, 175, 90, 0.22);
-  border-left: 2px solid #d4af5a;
+  border-left: 2px solid var(--gold);
   background: rgba(255, 255, 255, 0.015);
   padding: 16px 18px;
 }
@@ -564,7 +564,7 @@ onMounted(() => finishLoading())
   margin-bottom: 6px;
 }
 .fr-note__list b {
-  color: #e7cf95;
+  color: var(--gold-ink);
 }
 
 /* mobile card extras */

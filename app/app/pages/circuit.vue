@@ -260,15 +260,15 @@ onBeforeUnmount(() => {
   text-transform: uppercase;
   letter-spacing: 0.12em;
   font-size: 0.75rem;
-  color: #9aa0b4;
+  color: var(--ash);
 }
 .cir-reset__date {
-  color: #e7cf95;
+  color: var(--gold-ink);
   font-weight: 700;
   letter-spacing: 0.02em;
 }
 .cir-reset__in {
-  color: #35d6d0;
+  color: var(--energy);
   font-weight: 600;
 }
 
@@ -291,7 +291,7 @@ onBeforeUnmount(() => {
   align-items: center;
   gap: 8px;
   font-family: 'Cinzel', serif;
-  color: #e7cf95;
+  color: var(--gold-ink);
   font-size: 1.05rem;
   margin-bottom: 12px;
 }
@@ -303,7 +303,7 @@ onBeforeUnmount(() => {
   font-size: 0.75rem;
   padding: 2px 8px;
   background: rgba(255, 255, 255, 0.08);
-  color: #b6bcd0;
+  color: var(--silver);
   clip-path: polygon(4px 0, 100% 0, 100% calc(100% - 4px), calc(100% - 4px) 100%, 0 100%, 0 4px);
 }
 .cir-now__tag--sp {
@@ -313,7 +313,7 @@ onBeforeUnmount(() => {
 .cir-now__group {
   margin-left: auto;
   font-family: 'Rajdhani', sans-serif;
-  color: #9aa0b4;
+  color: var(--ash);
   font-size: 0.82rem;
 }
 .cir-chips {
@@ -327,14 +327,14 @@ onBeforeUnmount(() => {
   font-size: 0.92rem;
   min-height: 40px;
   padding: 6px 12px;
-  color: #eef1f8;
+  color: var(--ink);
   background: rgba(53, 214, 208, 0.1);
   border: 1px solid rgba(53, 214, 208, 0.3);
   clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
 }
 .cir-chip:hover,
 .cir-chip:focus-visible {
-  border-color: #e7cf95;
+  border-color: var(--gold-ink);
 }
 .cir-chip--sp {
   background: rgba(200, 168, 92, 0.12);
@@ -342,7 +342,7 @@ onBeforeUnmount(() => {
   color: #f4e2b4;
 }
 .cir-now__note {
-  color: #9aa0b4;
+  color: var(--ash);
   font-size: 0.82rem;
   line-height: 1.5;
   margin: 12px 0 0;
@@ -356,11 +356,11 @@ onBeforeUnmount(() => {
 .cir-sec__title {
   font-family: 'Cinzel', serif;
   font-size: 1.35rem;
-  color: #e7cf95;
+  color: var(--gold-ink);
   margin: 20px 0 4px;
 }
 .cir-sec__sub {
-  color: #9aa0b4;
+  color: var(--ash);
   font-size: 0.9rem;
   margin: 0 0 14px;
   max-width: 72ch;
@@ -368,7 +368,7 @@ onBeforeUnmount(() => {
 .cir-table .cir-grp {
   font-family: 'Rajdhani', sans-serif;
   font-weight: 700;
-  color: #c8a85c;
+  color: var(--orokin);
 }
 @media (min-width: 960px) {
   .cir-table .cir-grp {
@@ -381,7 +381,7 @@ onBeforeUnmount(() => {
   gap: 8px;
   margin: 0;
   padding: 0 30px 16px;
-  color: #35d6d0;
+  color: var(--energy);
   font-size: 0.92rem;
 }
 .cir-inline {
@@ -391,12 +391,12 @@ onBeforeUnmount(() => {
   border: 0;
   min-height: 32px;
   margin: 2px 6px 2px 0;
-  color: #dfe3f0;
+  color: var(--pearl);
   text-decoration: underline dotted rgba(200, 168, 92, 0.7);
   text-underline-offset: 4px;
 }
 .cir-inline:hover {
-  color: #e7cf95;
+  color: var(--gold-ink);
 }
 .cir-inline:not(:last-child)::after {
   content: '·';
@@ -405,21 +405,21 @@ onBeforeUnmount(() => {
 }
 .cir-when {
   font-family: 'Rajdhani', sans-serif;
-  color: #9aa0b4;
+  color: var(--ash);
   white-space: nowrap;
 }
 .cir-when__day {
   display: block;
-  color: #dfe3f0;
+  color: var(--pearl);
 }
 .cir-table tr.is-now {
   background: rgba(53, 214, 208, 0.08) !important;
 }
 .cir-table tr.is-now .cir-grp {
-  color: #35d6d0;
+  color: var(--energy);
 }
 .cir-table tr.is-now .cir-when {
-  color: #35d6d0;
+  color: var(--energy);
   font-weight: 700;
 }
 
@@ -436,7 +436,7 @@ onBeforeUnmount(() => {
   letter-spacing: 0.04em;
   text-transform: uppercase;
   font-size: 0.86rem;
-  color: #e7cf95;
+  color: var(--gold-ink);
   text-decoration: none;
 }
 .cir-link:hover {

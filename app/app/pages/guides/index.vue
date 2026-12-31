@@ -227,7 +227,7 @@ onMounted(() => finishLoading())
   clip-path: polygon(5px 0, 100% 0, 100% calc(100% - 5px), calc(100% - 5px) 100%, 0 100%, 0 5px);
 }
 .gh-card__title { font-family: var(--font-display); color: var(--ink); font-size: 1.08rem; margin: 0; line-height: 1.25; }
-.gh-card__blurb { color: #cdd2e4; font-size: 0.88rem; line-height: 1.5; margin: 0; flex: 1; }
+.gh-card__blurb { color: var(--mist); font-size: 0.88rem; line-height: 1.5; margin: 0; flex: 1; }
 .gh-card__foot { display: flex; justify-content: space-between; align-items: center; margin-top: 4px; }
 .gh-card__read { font-family: var(--font-hud); font-size: 0.76rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-dim); }
 .gh-card__arrow { color: var(--orokin); font-family: var(--font-hud); font-size: 1.1rem; }

@@ -1440,8 +1440,8 @@ onBeforeUnmount(() => {
 .rd-banner__node-icon { transform: rotate(-45deg); color: #ff4500; }
 .rd-banner__text { flex: 1; min-width: 0; }
 .rd-banner__eyebrow { font-family: 'Rajdhani', sans-serif; text-transform: uppercase; letter-spacing: 0.18em; font-size: 0.75rem; color: #ff4500; margin-bottom: 3px; }
-.rd-banner__title { font-family: 'Cinzel', serif; color: #e7cf95; font-size: 1.05rem; line-height: 1.25; font-weight: 400; margin: 0; }
-.rd-banner__sub { color: #b6bcd0; font-size: 0.86rem; margin-top: 4px; line-height: 1.5; }
+.rd-banner__title { font-family: 'Cinzel', serif; color: var(--gold-ink); font-size: 1.05rem; line-height: 1.25; font-weight: 400; margin: 0; }
+.rd-banner__sub { color: var(--silver); font-size: 0.86rem; margin-top: 4px; line-height: 1.5; }
 .rd-banner__cta.v-btn {
   flex: 0 0 auto;
   font-family: 'Rajdhani', sans-serif !important;
@@ -1449,8 +1449,8 @@ onBeforeUnmount(() => {
   letter-spacing: 0.06em;
   text-transform: uppercase;
   font-size: 0.82rem !important;
-  color: #17130a !important;
-  background: #c8a85c !important;
+  color: var(--on-gold) !important;
+  background: var(--orokin) !important;
   min-height: var(--control-size);
   height: auto;
   padding-block: 8px;
@@ -1459,7 +1459,7 @@ onBeforeUnmount(() => {
   box-shadow: none;
 }
 .rd-banner__cta :deep(.v-btn__content) { white-space: normal; text-align: center; }
-.rd-banner__cta.v-btn:hover { background: #e7cf95 !important; }
+.rd-banner__cta.v-btn:hover { background: var(--gold-ink) !important; }
 @media (max-width: 700px) {
   .rd-banner { flex-wrap: wrap; }
   .rd-banner__cta.v-btn { width: 100%; }
@@ -1489,7 +1489,7 @@ onBeforeUnmount(() => {
 .rank-grid :deep(.v-table__wrapper) { background: transparent; }
 .rank-grid :deep(th) {
   background: #14162a !important;
-  color: #8f95ab !important;
+  color: var(--slate) !important;
   font-family: 'Rajdhani', sans-serif;
   font-size: 0.75rem;
   letter-spacing: 0.08em;
@@ -1497,7 +1497,7 @@ onBeforeUnmount(() => {
 }
 .rank-grid :deep(td) {
   background: #0d0f1b !important;
-  color: #eef1f8 !important;
+  color: var(--ink) !important;
   border-color: rgba(255, 255, 255, 0.07) !important;
 }
 .rank-grid :deep(tbody tr:hover td) { background: rgba(53, 214, 208, 0.035) !important; }
@@ -1507,7 +1507,7 @@ onBeforeUnmount(() => {
   min-width: 30px;
   height: 24px;
   padding: 0 7px;
-  color: #e7cf95;
+  color: var(--gold-ink);
   border: 1px solid rgba(200, 168, 92, 0.38);
   background: rgba(200, 168, 92, 0.06);
 }

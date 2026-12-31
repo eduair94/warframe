@@ -341,7 +341,7 @@ useHead(() => {
 .ba-table { padding: 10px 0 0; }
 .ba-one { grid-template-columns: minmax(0, 1fr); }
 .ba-block { display: block; }
-.ba-tips { margin: 0; padding-left: 20px; color: #dfe3f0; line-height: 1.6; }
+.ba-tips { margin: 0; padding-left: 20px; color: var(--pearl); line-height: 1.6; }
 .ba-tips li + li { margin-top: 6px; }
 .ba-plan { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: 14px; margin-bottom: 8px; }
 .ba-plan output { color: var(--energy); font-size: 1.1rem; }

@@ -88,7 +88,7 @@ const lastY = computed(() => (points.value.length ? (points.value[points.value.l
   --spark: var(--ink-dim, #9ba1b9);
 }
 .spark--empty {
-  color: var(--ink-dim, #9ba1b9);
+  color: var(--ink-dim, var(--ink-dim));
   font-size: 0.8rem;
   line-height: 1;
 }

@@ -326,7 +326,7 @@ function fmtChanceRange(src: GuideDropSource): string {
   max-height: 86vh;
   background: linear-gradient(180deg, #10111f, #0a0b15);
   border: 1px solid rgba(200, 168, 92, 0.3);
-  color: #eef1f8;
+  color: var(--ink);
   overflow: hidden;
 }
 @media (max-width: 959px) {
@@ -340,7 +340,7 @@ function fmtChanceRange(src: GuideDropSource): string {
   text-transform: uppercase;
   letter-spacing: 0.22em;
   font-size: 0.75rem;
-  color: #8f95ab;
+  color: var(--slate);
 }
 .wg-head {
   display: flex;
@@ -357,7 +357,7 @@ function fmtChanceRange(src: GuideDropSource): string {
 .wg-back {
   background: none;
   border: 1px solid rgba(200, 168, 92, 0.3);
-  color: #c8a85c;
+  color: var(--orokin);
   cursor: pointer;
   width: 34px;
   height: 34px;
@@ -366,12 +366,12 @@ function fmtChanceRange(src: GuideDropSource): string {
   flex: none;
 }
 .wg-back:hover {
-  color: #e7cf95;
+  color: var(--gold-ink);
 }
 .wg-title {
   font-family: 'Cinzel', serif;
   font-size: 1.4rem;
-  color: #e7cf95;
+  color: var(--gold-ink);
   margin: 0;
   line-height: 1.1;
   overflow: hidden;
@@ -389,14 +389,14 @@ function fmtChanceRange(src: GuideDropSource): string {
   justify-content: center;
   gap: 12px;
   padding: 60px 20px;
-  color: #b6bcd0;
+  color: var(--silver);
   font-family: 'Rajdhani', sans-serif;
 }
 .wg-state__orbit {
   width: 46px;
   height: 46px;
   border: 2px solid rgba(200, 168, 92, 0.25);
-  border-top-color: #c8a85c;
+  border-top-color: var(--orokin);
   border-radius: 50%;
   animation: wg-spin 0.9s linear infinite;
 }
@@ -432,11 +432,11 @@ function fmtChanceRange(src: GuideDropSource): string {
   font-size: 0.78rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #8f95ab;
+  color: var(--slate);
 }
 .wg-tab.is-active {
   color: #0c0d18;
-  background: #c8a85c;
+  background: var(--orokin);
 }
 .wg-list {
   list-style: none;
@@ -468,15 +468,15 @@ function fmtChanceRange(src: GuideDropSource): string {
 }
 .wg-row__price {
   font-family: 'Rajdhani', sans-serif;
-  color: #e7cf95;
+  color: var(--gold-ink);
   font-size: 0.82rem;
 }
 .wg-row__chev {
-  color: #8f95ab;
+  color: var(--slate);
 }
 .wg-empty {
   padding: 26px 8px;
-  color: #8f95ab;
+  color: var(--slate);
   font-family: 'Rajdhani', sans-serif;
 }
 .wg-source-note {
@@ -499,7 +499,7 @@ function fmtChanceRange(src: GuideDropSource): string {
 }
 .wg-badge--prime {
   border-color: rgba(231, 207, 149, 0.55);
-  color: #e7cf95;
+  color: var(--gold-ink);
 }
 .wg-badge--vaulted {
   border-color: rgba(224, 163, 163, 0.5);
@@ -510,7 +510,7 @@ function fmtChanceRange(src: GuideDropSource): string {
   font-size: 0.78rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: #7ff0eb;
+  color: var(--energy-ink);
   text-decoration: none;
 }
 .wg-wiki:hover {
@@ -526,7 +526,7 @@ function fmtChanceRange(src: GuideDropSource): string {
   margin-bottom: 10px;
 }
 .wg-desc {
-  color: #b6bcd0;
+  color: var(--silver);
   font-size: 0.9rem;
   line-height: 1.55;
   margin: 0 0 12px;
@@ -543,7 +543,7 @@ function fmtChanceRange(src: GuideDropSource): string {
   margin-bottom: 10px;
 }
 .wg-buyline strong {
-  color: #e7cf95;
+  color: var(--gold-ink);
 }
 .wg-setlink {
   display: inline-flex;
@@ -557,7 +557,7 @@ function fmtChanceRange(src: GuideDropSource): string {
   letter-spacing: 0.06em;
   text-transform: uppercase;
   text-decoration: none;
-  color: #7ff0eb;
+  color: var(--energy-ink);
   border: 1px solid rgba(53, 214, 208, 0.4);
   background: rgba(53, 214, 208, 0.06);
   clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
@@ -572,7 +572,7 @@ function fmtChanceRange(src: GuideDropSource): string {
   margin-bottom: 12px;
 }
 .wg-note--muted {
-  color: #8f95ab;
+  color: var(--slate);
 }
 .wg-comp {
   margin-bottom: 14px;
@@ -597,7 +597,7 @@ function fmtChanceRange(src: GuideDropSource): string {
 .wg-comp__price {
   font-family: 'Rajdhani', sans-serif;
   font-size: 0.82rem;
-  color: #e7cf95;
+  color: var(--gold-ink);
 }
 .wg-sources {
   display: flex;
@@ -607,7 +607,7 @@ function fmtChanceRange(src: GuideDropSource): string {
 }
 .wg-sources--none {
   font-size: 0.82rem;
-  color: #8f95ab;
+  color: var(--slate);
 }
 .wg-chip {
   display: inline-flex;
@@ -624,7 +624,7 @@ function fmtChanceRange(src: GuideDropSource): string {
 }
 .wg-chip em {
   font-style: normal;
-  color: #8f95ab;
+  color: var(--slate);
   font-size: 0.75rem;
 }
 button.wg-chip {
@@ -632,14 +632,14 @@ button.wg-chip {
 }
 .wg-chip--relic {
   border-color: rgba(53, 214, 208, 0.45);
-  color: #7ff0eb;
+  color: var(--energy-ink);
 }
 .wg-chip--relic:hover {
   background: rgba(53, 214, 208, 0.1);
 }
 .wg-chip--planet {
   border-color: rgba(231, 207, 149, 0.45);
-  color: #e7cf95;
+  color: var(--gold-ink);
 }
 .wg-chip--planet:hover {
   background: rgba(231, 207, 149, 0.08);

@@ -20,7 +20,7 @@ const { t } = useI18n()
   margin: 0;
   padding: 12px 44px 12px 14px;
   overflow-x: auto;
-  color: #cdd2e4;
+  color: var(--mist);
   font: 0.8rem/1.6 ui-monospace, Consolas, monospace;
   white-space: pre-wrap;
   overflow-wrap: anywhere;

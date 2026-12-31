@@ -363,7 +363,7 @@ onMounted(() => {
 
 <style scoped>
 .an-hero__deal-plat.is-up {
-  color: #4caf7d;
+  color: var(--gain);
 }
 .an-hero__deal-plat.is-down {
   color: #e57373;

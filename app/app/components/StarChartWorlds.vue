@@ -34,20 +34,20 @@ const { t } = useI18n()
 
 <style scoped>
 .scw { padding: 14px; }
-.scw__hint { margin: 0 0 10px; color: var(--ink-soft, #b6bcd0); font-family: 'Rajdhani', sans-serif; font-size: 1rem; }
+.scw__hint { margin: 0 0 10px; color: var(--ink-soft, var(--silver)); font-family: 'Rajdhani', sans-serif; font-size: 1rem; }
 .scw__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
 .scw__btn {
   display: flex; align-items: center; gap: 10px;
   width: 100%; height: 100%; min-height: 44px; padding: 6px 12px;
   border: 1px solid rgba(200, 168, 92, 0.2);
   background: rgba(16, 18, 34, 0.7);
-  color: #dfe3f0; text-align: start; cursor: pointer;
+  color: var(--pearl); text-align: start; cursor: pointer;
   font-family: 'Rajdhani', sans-serif; font-size: 0.95rem; font-weight: 600; line-height: 1.15;
 }
 .scw__btn:hover { border-color: rgba(200, 168, 92, 0.55); }
 .scw__btn.is-on { border-color: var(--energy); background: rgba(53, 214, 208, 0.1); }
 .scw__pic { flex: none; width: 40px; height: 40px; object-fit: contain; }
 .scw__name { flex: 1; min-width: 0; overflow-wrap: break-word; }
-.scw__val { flex: none; color: var(--orokin-hi, #e7cf95); font-variant-numeric: tabular-nums; }
+.scw__val { flex: none; color: var(--orokin-hi, var(--gold-ink)); font-variant-numeric: tabular-nums; }
 .scw__val small { margin-inline-start: 1px; font-size: 0.75rem; }
 </style>

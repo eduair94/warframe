@@ -43,8 +43,8 @@ onMounted(() => {
 .tp-row { padding: 16px 18px 8px; margin: 0; }
 .tp-box { height: 100%; padding: 20px; }
 .tp-title { font-family: var(--font-display); font-size: 1.15rem; color: var(--gold-ink); margin: 0 0 8px; }
-.tp-text { color: #cdd2e4; line-height: 1.7; margin: 0; overflow-wrap: anywhere; }
-.tp-end { padding: 8px 30px 24px; margin: 0; color: #cdd2e4; }
+.tp-text { color: var(--mist); line-height: 1.7; margin: 0; overflow-wrap: anywhere; }
+.tp-end { padding: 8px 30px 24px; margin: 0; color: var(--mist); }
 .tp-end :deep(a) { color: var(--gold-ink); }
 @media (max-width: 600px) {
   .tp-row { padding-inline: 4px; }

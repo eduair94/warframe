@@ -742,8 +742,8 @@ function finishLoading(attempt = 0) {
   vertical-align: middle;
 }
 .live-dot.is-on {
-  background: #4caf7d;
-  box-shadow: 0 0 6px #4caf7d;
+  background: var(--gain);
+  box-shadow: 0 0 6px var(--gain);
 }
 .live-state {
   font-size: 0.92em;
@@ -810,7 +810,7 @@ function finishLoading(attempt = 0) {
   display: inline-block;
   min-width: 6ch;
   font-variant-numeric: tabular-nums;
-  color: #e7cf95;
+  color: var(--gold-ink);
 }
 .live-pulse__sep {
   opacity: 0.4;
@@ -839,7 +839,7 @@ function finishLoading(attempt = 0) {
   color: #c9d4d4;
 }
 .ticker-item strong {
-  color: #e7cf95;
+  color: var(--gold-ink);
   margin-left: 4px;
 }
 .ticker-tag {
@@ -851,11 +851,11 @@ function finishLoading(attempt = 0) {
 }
 .ticker-item.buy .ticker-tag {
   background: rgba(76, 175, 125, 0.2);
-  color: #4caf7d;
+  color: var(--gain);
 }
 .ticker-item.sell .ticker-tag {
   background: rgba(212, 175, 90, 0.2);
-  color: #d4af5a;
+  color: var(--gold);
 }
 /* Order-book detail dialog */
 .clickable {
@@ -891,11 +891,11 @@ function finishLoading(attempt = 0) {
 .ob-head__name {
   font-size: 16px;
   font-weight: 700;
-  color: #e7cf95;
+  color: var(--gold-ink);
 }
 .ob-head__link {
   font-size: 12px;
-  color: #4fb3bf;
+  color: var(--teal);
   text-decoration: none;
 }
 .ob-advice {
@@ -917,10 +917,10 @@ function finishLoading(attempt = 0) {
   margin-right: 8px;
 }
 .ob-advice__lbl.buy {
-  color: #4caf7d;
+  color: var(--gain);
 }
 .ob-advice__lbl.sell {
-  color: #d4af5a;
+  color: var(--gold);
 }
 .ob-advice__meta {
   font-size: 12px;
@@ -952,10 +952,10 @@ function finishLoading(attempt = 0) {
   margin-left: 4px;
 }
 .ob-col__title.sell {
-  color: #d4af5a;
+  color: var(--gold);
 }
 .ob-col__title.buy {
-  color: #4caf7d;
+  color: var(--gain);
 }
 .ob-order {
   display: flex;
@@ -976,10 +976,10 @@ function finishLoading(attempt = 0) {
   background: #667;
 }
 .ob-status.ingame {
-  background: #4caf7d;
+  background: var(--gain);
 }
 .ob-status.online {
-  background: #d4af5a;
+  background: var(--gold);
 }
 .ob-name {
   flex: 1;
@@ -997,7 +997,7 @@ function finishLoading(attempt = 0) {
   opacity: 0.8;
 }
 .ob-plat {
-  color: #e7cf95;
+  color: var(--gold-ink);
 }
 .ob-empty {
   padding: 8px 6px;
@@ -1037,7 +1037,7 @@ function finishLoading(attempt = 0) {
 .ob-copy {
   margin-left: 6px;
   background: rgba(79, 179, 191, 0.15);
-  color: #4fb3bf;
+  color: var(--teal);
   border: none;
   border-radius: 4px;
   min-width: 22px;

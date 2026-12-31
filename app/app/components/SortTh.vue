@@ -27,6 +27,6 @@ const emit = defineEmits<{ sort: [] }>()
   color: inherit;
 }
 .sort-th__btn:hover,
-.is-sorted .sort-th__btn { color: #e7cf95; }
+.is-sorted .sort-th__btn { color: var(--gold-ink); }
 .sort-th__mark { margin-left: 4px; font-size: 0.8em; }
 </style>

@@ -329,7 +329,7 @@ function fmtInt(n: any): string {
   background: linear-gradient(180deg, #14162a 0%, #0c0d18 100%);
   border: 1px solid rgba(200, 168, 92, 0.32);
   clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px);
-  color: #eef1f8;
+  color: var(--ink);
   display: flex;
   flex-direction: column;
   max-height: 86vh;
@@ -348,7 +348,7 @@ function fmtInt(n: any): string {
 .obk__node {
   width: 11px;
   height: 11px;
-  background: #c8a85c;
+  background: var(--orokin);
   transform: rotate(45deg);
   box-shadow: 0 0 12px rgba(200, 168, 92, 0.7);
   flex: none;
@@ -368,20 +368,20 @@ function fmtInt(n: any): string {
   text-transform: uppercase;
   letter-spacing: 0.2em;
   font-size: 0.75rem;
-  color: #8f95ab;
+  color: var(--slate);
 }
 .obk__title {
   font-family: 'Cinzel', serif;
   font-size: 1.24rem;
   line-height: 1.15;
-  color: #e7cf95;
+  color: var(--gold-ink);
   margin: 2px 0 0;
   overflow-wrap: anywhere;
 }
 .obk__sub {
   font-family: 'Rajdhani', sans-serif;
   font-size: 0.75rem;
-  color: #8f95ab;
+  color: var(--slate);
   margin-top: 3px;
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -397,7 +397,7 @@ function fmtInt(n: any): string {
   place-items: center;
   transition: color 0.15s ease, border-color 0.15s ease;
 }
-.obk__close:hover { color: #e7cf95; border-color: rgba(200, 168, 92, 0.5); }
+.obk__close:hover { color: var(--gold-ink); border-color: rgba(200, 168, 92, 0.5); }
 
 .obk__body { padding: 16px 20px; overflow-y: auto; overflow-x: hidden; }
 
@@ -413,23 +413,23 @@ function fmtInt(n: any): string {
 .obk__mstat { display: flex; flex-direction: column; min-width: 0; }
 .obk__mlbl {
   font-family: 'Rajdhani', sans-serif; text-transform: uppercase;
-  letter-spacing: 0.1em; font-size: 0.75rem; color: #8f95ab;
+  letter-spacing: 0.1em; font-size: 0.75rem; color: var(--slate);
 }
-.obk__mval { font-variant-numeric: tabular-nums; color: #eef1f8; font-size: 0.98rem; font-weight: 600; }
-.obk__mstat.is-buy .obk__mval { color: #e7cf95; }
+.obk__mval { font-variant-numeric: tabular-nums; color: var(--ink); font-size: 0.98rem; font-weight: 600; }
+.obk__mstat.is-buy .obk__mval { color: var(--gold-ink); }
 .obk__mstat.is-sell .obk__mval { color: #7fd8df; }
 .obk__mval.is-thin { color: #e0a3a3; }
 
 /* States */
 .obk__state {
-  font-family: 'Rajdhani', sans-serif; font-size: 0.9rem; color: #8f95ab;
+  font-family: 'Rajdhani', sans-serif; font-size: 0.9rem; color: var(--slate);
   display: flex; align-items: center; gap: 12px; padding: 20px 2px;
 }
 .obk__retry {
   font-family: 'Rajdhani', sans-serif; text-transform: uppercase; letter-spacing: 0.06em;
-  color: #17130a; background: #c8a85c; border: none; padding: 4px 14px; font-weight: 700; cursor: pointer;
+  color: var(--on-gold); background: var(--orokin); border: none; padding: 4px 14px; font-weight: 700; cursor: pointer;
 }
-.obk__retry:hover { background: #e7cf95; }
+.obk__retry:hover { background: var(--gold-ink); }
 
 /* Two-column order lists */
 .obk__cols {
@@ -445,15 +445,15 @@ function fmtInt(n: any): string {
   background: rgba(255, 255, 255, 0.014);
   border-radius: 4px;
 }
-.obk__side--sell { border-left: 2px solid #4fb3bf; }
-.obk__side--buy { border-left: 2px solid #c8a85c; }
+.obk__side--sell { border-left: 2px solid var(--teal); }
+.obk__side--buy { border-left: 2px solid var(--orokin); }
 .obk__side-head { display: flex; flex-direction: column; margin-bottom: 8px; }
 .obk__side-title {
   font-family: 'Rajdhani', sans-serif; text-transform: uppercase;
   letter-spacing: 0.09em; font-size: 0.75rem; font-weight: 700;
 }
 .obk__side--sell .obk__side-title { color: #7fd8df; }
-.obk__side--buy .obk__side-title { color: #e7cf95; }
+.obk__side--buy .obk__side-title { color: var(--gold-ink); }
 .obk__side-hint { font-size: 0.75rem; color: var(--ink-dim); }
 
 .obk__list { list-style: none; padding: 0; margin: 0; }
@@ -466,10 +466,10 @@ function fmtInt(n: any): string {
   border-bottom: 1px solid rgba(255, 255, 255, 0.05);
 }
 .obk__row:last-child { border-bottom: none; }
-.obk__price { font-variant-numeric: tabular-nums; font-weight: 700; font-size: 0.98rem; color: #eef1f8; }
+.obk__price { font-variant-numeric: tabular-nums; font-weight: 700; font-size: 0.98rem; color: var(--ink); }
 .obk__price small { font-size: 0.75rem; color: #9aa0b8; margin-left: 1px; }
 .obk__qty {
-  font-variant-numeric: tabular-nums; font-size: 0.75rem; color: #8f95ab;
+  font-variant-numeric: tabular-nums; font-size: 0.75rem; color: var(--slate);
 }
 .obk__trader { display: inline-flex; align-items: center; gap: 5px; min-width: 0; }
 .obk__pres { width: 8px; height: 8px; border-radius: 50%; flex: none; background: #6f758c; }
@@ -495,7 +495,7 @@ function fmtInt(n: any): string {
 .obk__side--buy .obk__wbtn:hover { background: rgba(200, 168, 92, 0.24); color: #fff; }
 
 .obk__none {
-  font-family: 'Rajdhani', sans-serif; font-size: 0.84rem; color: #8f95ab;
+  font-family: 'Rajdhani', sans-serif; font-size: 0.84rem; color: var(--slate);
   font-style: italic; margin: 4px 0;
 }
 .obk__flag {
@@ -517,11 +517,11 @@ function fmtInt(n: any): string {
 }
 .obk__link {
   display: inline-flex; align-items: center; gap: 6px;
-  color: #8f95ab; font-family: 'Rajdhani', sans-serif;
+  color: var(--slate); font-family: 'Rajdhani', sans-serif;
   text-transform: uppercase; letter-spacing: 0.07em;
   font-size: 0.78rem; text-decoration: none;
 }
-.obk__link:hover { color: #35d6d0; }
+.obk__link:hover { color: var(--energy); }
 
 @media (max-width: 560px) {
   .obk__cols { grid-template-columns: 1fr; }

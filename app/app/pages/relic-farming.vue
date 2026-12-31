@@ -594,7 +594,7 @@ onMounted(() => {
 }
 .an-drops {
   flex: none;
-  color: #4fb3bf;
+  color: var(--teal);
   background: transparent;
   border: 1px solid rgba(79, 179, 191, 0.35);
   border-radius: 6px;
@@ -606,7 +606,7 @@ onMounted(() => {
   transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
 }
 .an-drops:hover {
-  color: #d4af5a;
+  color: var(--gold);
   border-color: rgba(212, 175, 90, 0.5);
   background: rgba(212, 175, 90, 0.08);
 }
@@ -621,7 +621,7 @@ onMounted(() => {
 }
 .an-toggle :deep(.v-label) {
   font-size: 0.8rem;
-  color: #b6bcd0;
+  color: var(--silver);
   opacity: 1;
 }
 /* Verdict row: keep the plat/hr pill and the demand meter on one tidy line so
@@ -649,7 +649,7 @@ onMounted(() => {
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: #b6bcd0;
+  color: var(--silver);
   background: rgba(138, 143, 163, 0.16);
   border: 1px solid rgba(138, 143, 163, 0.38);
   border-radius: 4px;
@@ -671,10 +671,10 @@ onMounted(() => {
   background: currentColor;
 }
 .dem--high {
-  color: #4caf7d;
+  color: var(--gain);
 }
 .dem--med {
-  color: #d4af5a;
+  color: var(--gold);
 }
 .dem--low {
   color: #d98a4f;
@@ -684,7 +684,7 @@ onMounted(() => {
 }
 .an-badge--vault {
   background: rgba(138, 143, 163, 0.18);
-  color: #b6bcd0;
+  color: var(--silver);
   border: 1px solid rgba(138, 143, 163, 0.4);
 }
 /* Prime Resurgence (Varzia) relic — obtainable, but not from a fissure run. */
@@ -700,12 +700,12 @@ onMounted(() => {
 }
 .an-mins__lbl {
   font-size: 0.75rem;
-  color: #9aa0b4;
+  color: var(--ash);
   margin-bottom: 2px;
   white-space: nowrap;
 }
 .an-mins__lbl b {
-  color: #d4af5a;
+  color: var(--gold);
   font-weight: 700;
 }
 .an-mins__slider {
@@ -724,7 +724,7 @@ onMounted(() => {
   white-space: nowrap;
 }
 .an-hidden {
-  color: #9aa0b4;
+  color: var(--ash);
   margin-left: 6px;
   font-size: 0.92em;
 }

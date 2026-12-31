@@ -18,11 +18,11 @@ const { viewer, salesOpen } = useAdFree()
   margin: 0;
   padding: 18px 26px;
   text-align: center;
-  color: #b6bcd0;
+  color: var(--silver);
 }
 .ad-free-note a {
   display: inline-block;
   padding: 4px 6px;
-  color: #e7cf95;
+  color: var(--gold-ink);
 }
 </style>

@@ -182,7 +182,7 @@ export default defineComponent({
   display: flex;
   align-items: center;
   gap: 6px;
-  color: #9ba1b9;
+  color: var(--ink-dim);
   font-size: 0.85rem;
   padding: 12px 0;
 }
@@ -200,17 +200,17 @@ export default defineComponent({
   font-size: 0.85rem;
 }
 .trend-up {
-  color: #35d6d0;
+  color: var(--energy);
 }
 .trend-down {
   color: #e39a9a;
 }
 .trend-flat {
-  color: #9ba1b9;
+  color: var(--ink-dim);
 }
 .range-label {
   font-size: 0.75rem;
-  color: #9ba1b9;
+  color: var(--ink-dim);
 }
 .chart-svg {
   width: 100%;
@@ -222,19 +222,19 @@ export default defineComponent({
   stroke-width: 1;
 }
 .mark {
-  stroke: #35d6d0;
+  stroke: var(--energy);
   stroke-width: 1;
   stroke-dasharray: 3 3;
 }
 .price-line {
   fill: none;
-  stroke: #d4af5a;
+  stroke: var(--gold);
   stroke-width: 2;
   stroke-linejoin: round;
   stroke-linecap: round;
 }
 .endpoint {
-  fill: #d4af5a;
+  fill: var(--gold);
 }
 .table-fallback {
   margin-top: 6px;
@@ -242,6 +242,6 @@ export default defineComponent({
 }
 .table-fallback summary {
   cursor: pointer;
-  color: #e7cf95;
+  color: var(--gold-ink);
 }
 </style>
