@@ -137,6 +137,9 @@ export class HttpService implements IHttpClient {
           ? (requestConfig.headers as any).toJSON()
           : (requestConfig.headers ?? {});
         requestConfig.headers = new AxiosHeaders(wfmRequestHeaders(current));
+        // axios-retry re-sends the same config object: hand back the previous
+        // attempt's lane first, or its in-flight count would never drop.
+        this.settleLane(requestConfig, 'transport');
         await this.wfmLimiter.acquire();
         if (this.wfmPool) {
           const lease = await this.wfmPool.lease();

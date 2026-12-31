@@ -313,9 +313,9 @@ export function createWfmEgressPool(env: NodeJS.ProcessEnv = process.env): WfmEg
   const laneRps = parseFloat(env.WFM_LANE_RPS || '0.5');
   return new WfmEgressPool(configured, {
     laneRps: Number.isFinite(laneRps) && laneRps > 0 ? laneRps : 0.5,
-    challengeQuarantineMs: parseInt(env.WFM_LANE_CHALLENGE_QUARANTINE_MS || '900000', 10),
-    failureQuarantineMs: parseInt(env.WFM_LANE_FAILURE_QUARANTINE_MS || '600000', 10),
-    failureLimit: parseInt(env.WFM_LANE_FAILURE_LIMIT || '5', 10),
+    challengeQuarantineMs: parseInt(env.WFM_LANE_CHALLENGE_QUARANTINE_MS || '900000', 10) || 900_000,
+    failureQuarantineMs: parseInt(env.WFM_LANE_FAILURE_QUARANTINE_MS || '600000', 10) || 600_000,
+    failureLimit: parseInt(env.WFM_LANE_FAILURE_LIMIT || '5', 10) || 5,
   });
 }
 
