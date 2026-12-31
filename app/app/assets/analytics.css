@@ -326,7 +326,8 @@
 .an-cats .v-slide-group__content { gap: 8px; }
 .an-refine .an-cats { margin-top: 0; }
 .an-cats .v-chip {
-  height: 36px !important;
+  height: auto !important;
+  min-height: 36px;
   margin: 0 !important;
   padding: 0 14px !important;
   background: rgba(255, 255, 255, 0.04) !important;
@@ -350,7 +351,7 @@
   font-weight: 700;
 }
 @media (width < 768px) {
-  .an-cats .v-chip { height: 40px !important; }
+  .an-cats .v-chip { min-height: 40px; }
 }
 /* Buttons and notices of the tool directory, shared by its list and its detail pages. */
 .ct-warn { font-size: 0.78rem; line-height: 1.4; padding: 7px 10px; clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px); }
