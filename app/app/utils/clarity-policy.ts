@@ -30,13 +30,27 @@ export interface ClarityVisit {
   automated: boolean
   path: string
   search: string
+  referrer?: string
+}
+
+/** Both tags can read the current address and the referring document's address. */
+export function hasPrivateQuery(address = ''): boolean {
+  const start = address.indexOf('?')
+  if (start < 0) return false
+  const query = new URLSearchParams(address.slice(start + 1).replaceAll('?', '&'))
+  for (const [key, value] of query) {
+    if (/^(?:magic|oobCode|apiKey|token|code)$/i.test(key)) return true
+    // Firebase can wrap an entire sign-in URL inside either of these fields.
+    if (/^(?:link|deep_link_id)$/i.test(key) && value.includes('?')) return true
+  }
+  return false
 }
 
 export function mayRecord(visit: ClarityVisit): boolean {
   if (!/^[a-z\d]{6,32}$/i.test(visit.projectId)) return false
   if (visit.automated || visit.globalPrivacyControl === true) return false
   // E-mail sign-in links carry their one-time code in the URL, which Clarity records.
-  if (/[?&](?:oobCode|apiKey|token|code)=/i.test(visit.search)) return false
+  if (hasPrivateQuery(visit.search) || hasPrivateQuery(visit.referrer)) return false
   if (/(?:^|\/)account\/?$/.test(visit.path)) return false
   return !needsConsent(visit.timeZone)
 }

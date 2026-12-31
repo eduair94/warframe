@@ -25,6 +25,12 @@ test('no project, bots, Global Privacy Control, the account page and sign-in lin
   assert.equal(mayRecord({ ...visit, search: '?mode=signIn&oobCode=x' }), false)
 })
 
+test('the next document does not record a sign-in referrer', () => {
+  assert.equal(mayRecord({ ...visit, referrer: 'https://tennoledger.com/ru/account?magic=1&oobCode=example' }), false)
+  assert.equal(mayRecord({ ...visit, referrer: 'https://tennoledger.com/?utm_source=guide' }), true)
+  assert.equal(mayRecord({ ...visit, search: '?%6fobCode=example' }), false)
+})
+
 test('Clarity receives outcome names only, and its failures stay contained', () => {
   const calls = []
   globalThis.window = { dataLayer: [], clarity: (...args) => calls.push(args) }

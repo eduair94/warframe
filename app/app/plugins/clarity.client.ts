@@ -21,7 +21,8 @@ export default defineNuxtPlugin((nuxtApp) => {
     globalPrivacyControl: (navigator as Navigator & { globalPrivacyControl?: boolean }).globalPrivacyControl,
     automated: isAutomatedBrowser(navigator),
     path: window.location.pathname,
-    search: window.location.search
+    search: window.location.search,
+    referrer: document.referrer
   })
   // A sign-in link keeps this whole page load out: its URL would travel as the referrer.
   if (!allowed()) return

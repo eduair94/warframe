@@ -22,6 +22,7 @@
  */
 import { toolFromPath, trackEvent, setUserProperties, flushPendingEvents } from '~/composables/useAnalytics'
 import { isLocalCopy } from '~/utils/local-copy'
+import { hasPrivateQuery } from '~/utils/clarity-policy'
 
 /** Outbound hosts we care enough about to label instead of lumping as "other". */
 const DOMAIN_LABELS: Array<[RegExp, string]> = [
@@ -46,7 +47,8 @@ export default defineNuxtPlugin((nuxtApp) => {
   if (!import.meta.client) return
   // Builds tried on a developer's machine sent 110 sessions to the live property on
   // 2026-12-29 and 30, more than organic search did. Without the tag nothing leaves.
-  if (isLocalCopy(window.location.hostname)) return
+  // The tag also reads document.referrer on automatic events. It stays fixed for this document.
+  if (isLocalCopy(window.location.hostname) || hasPrivateQuery(document.referrer)) return
 
   const router = useRouter()
   const { initialize } = useGtag()
@@ -70,7 +72,8 @@ export default defineNuxtPlugin((nuxtApp) => {
   const INTERACTION_EVENTS = ['pointerdown', 'keydown', 'touchstart', 'scroll'] as const
   let gtagBooted = false
   const bootGtag = () => {
-    if (gtagBooted) return
+    // The account page clears the sign-in link asynchronously. Keep the listeners until then.
+    if (gtagBooted || hasPrivateQuery(window.location.search)) return
     try {
       // initialize() calls useHead internally, so timer/DOM callbacks must
       // restore the Nuxt context too, not only capture the composable early.
@@ -104,7 +107,8 @@ export default defineNuxtPlugin((nuxtApp) => {
     lastPath = path
     trackEvent('page_view', {
       page_path: path,
-      page_location: window.location.href,
+      // A page view can enter the buffer before sign-in finishes.
+      page_location: hasPrivateQuery(window.location.search) ? window.location.origin + path : window.location.href,
       page_title: document.title,
       page_referrer: document.referrer || undefined,
       tool: toolFromPath(path),
