@@ -31,12 +31,14 @@ const LOCALES = ONLY.length ? ONLY : Object.keys(LANGS)
 // Every text under a key of the allowlist, with the translation the previous run left in the same place. A key may
 // name its parent list ("otherReviews.snippet"), so the quotes of another list keep their language.
 function collect(node, before, parent, found) {
-  if (Array.isArray(node)) return node.forEach((item, i) => collect(item, before?.[i], parent, found))
+  // Entries are matched by position: when a list grew or shrank its old translations could be of another entry.
+  const same = (list, old) => Array.isArray(old) && old.length === list.length ? old : undefined
+  if (Array.isArray(node)) return node.forEach((item, i) => collect(item, same(node, before)?.[i], parent, found))
   if (!node || typeof node !== 'object') return
   for (const [key, value] of Object.entries(node)) {
     const listed = KEYS.has(key) || KEYS.has(`${parent}.${key}`)
     const add = (text, known, set) => { if (typeof text === 'string' && text.trim()) found.push({ text, known, set }) }
-    if (listed && Array.isArray(value)) value.forEach((text, i) => add(text, before?.[key]?.[i], (translated) => { value[i] = translated }))
+    if (listed && Array.isArray(value)) value.forEach((text, i) => add(text, same(value, before?.[key])?.[i], (translated) => { value[i] = translated }))
     else if (listed) add(value, before?.[key], (translated) => { node[key] = translated })
     if (value && typeof value === 'object') collect(value, before?.[key], key, found)
   }

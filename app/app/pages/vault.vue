@@ -148,7 +148,7 @@
               hide-details
               :label="t('vault.filters.sortBy')"
               class="an-field"
-              style="flex: 0 1 200px"
+              style="flex: 1 1 240px"
               @update:model-value="onSort"
             ></v-select>
             <v-select
@@ -160,7 +160,7 @@
               hide-details
               :label="t('vault.filters.basis')"
               class="an-field"
-              style="flex: 0 1 190px"
+              style="flex: 1 1 240px"
             ></v-select>
             <v-btn variant="text" size="small" color="#4fb3bf" prepend-icon="mdi-download-outline" class="va-csv" @click="exportCsv">
               {{ t('vault.filters.export') }}
@@ -372,7 +372,7 @@
         </div>
 
         <div v-if="filtered.length > perPage" class="an-pager">
-          <v-pagination v-model="page" :length="pageCount" :total-visible="isMobile ? 5 : 9" color="#d4af5a" @update:model-value="onPage"></v-pagination>
+          <v-pagination v-model="page" :length="pageCount" :total-visible="isMobile ? undefined : 9" color="#d4af5a" @update:model-value="onPage"></v-pagination>
         </div>
       </div>
 
@@ -853,7 +853,7 @@ onMounted(() => {
   flex: 0 0 96px;
 }
 .va-num--wide {
-  flex: 0 0 140px;
+  flex: 0 0 212px;
 }
 .va-addbtn {
   clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
@@ -985,7 +985,7 @@ onMounted(() => {
   }
   .va-num,
   .va-num--wide {
-    flex: 1 1 110px;
+    flex: 1 1 170px;
   }
 }
 </style>

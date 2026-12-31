@@ -554,7 +554,7 @@
             <v-pagination
               v-model="page"
               :length="pageCount"
-              :total-visible="isMobile ? 5 : 9"
+              :total-visible="isMobile ? undefined : 9"
               color="#d4af5a"
               @update:model-value="onPage"
             ></v-pagination>

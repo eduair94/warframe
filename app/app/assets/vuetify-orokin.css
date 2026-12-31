@@ -408,6 +408,23 @@ html { scroll-padding-block: 72px 96px; }
   /* A group that wraps gets `height: auto`, which left 18 px buttons on the set page. */
   min-height: 32px;
 }
+/* A group is as wide as its words, and in Polish or Russian that is wider than a phone: the last buttons were
+   cut off and nobody could press them. There it breaks into rows. */
+@media (max-width: 599.98px) {
+  .v-btn-toggle.v-btn-group--horizontal {
+    flex-wrap: wrap;
+    max-width: 100%;
+    height: auto;
+  }
+  .v-btn-toggle.v-btn-group--horizontal > .v-btn {
+    flex: 1 0 auto;
+    min-height: 36px;
+  }
+  /* Vuetify counts how many pages fit; 9 px between them cost a phone two of them. */
+  .v-pagination__prev,
+  .v-pagination__item,
+  .v-pagination__next { margin: 2px; }
+}
 /* Vuetify writes this size at 10 px, which is too small to read. */
 .v-btn.v-btn--size-x-small { font-size: 0.75rem; }
 .v-btn-toggle .v-btn--active,

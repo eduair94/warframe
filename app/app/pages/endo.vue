@@ -286,7 +286,7 @@
           </div>
 
           <div v-if="flipFiltered.length > perPage" class="an-pager">
-            <v-pagination v-model="page" :length="flipPageCount" :total-visible="isMobile ? 5 : 9" color="#d4af5a" @update:model-value="onPageChange"></v-pagination>
+            <v-pagination v-model="page" :length="flipPageCount" :total-visible="isMobile ? undefined : 9" color="#d4af5a" @update:model-value="onPageChange"></v-pagination>
           </div>
         </template>
 
@@ -395,7 +395,7 @@
           </div>
 
           <div v-if="sourceFiltered.length > perPage" class="an-pager">
-            <v-pagination v-model="page" :length="sourcePageCount" :total-visible="isMobile ? 5 : 9" color="#d4af5a" @update:model-value="onPageChange"></v-pagination>
+            <v-pagination v-model="page" :length="sourcePageCount" :total-visible="isMobile ? undefined : 9" color="#d4af5a" @update:model-value="onPageChange"></v-pagination>
           </div>
         </template>
       </client-only>

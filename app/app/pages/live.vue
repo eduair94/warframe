@@ -232,7 +232,7 @@
           <v-pagination
             v-model="page"
             :length="pageCount"
-            :total-visible="isMobile ? 5 : 9"
+            :total-visible="isMobile ? undefined : 9"
             color="#d4af5a"
             @update:model-value="onPageChange"
           />
@@ -1026,7 +1026,7 @@ function finishLoading(attempt = 0) {
   min-width: 180px;
 }
 .vol-field {
-  max-width: 108px;
+  max-width: 136px;
 }
 .mode-toggle {
   flex: 0 0 auto;
