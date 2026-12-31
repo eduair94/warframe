@@ -27,7 +27,7 @@ $ErrorActionPreference = 'Continue'
 $mutex = New-Object System.Threading.Mutex($false, 'Global\WarframeEgressTunnel')
 if (-not $mutex.WaitOne(0)) { exit 0 }   # already running
 
-$Ssh        = Join-Path $env:WINDIR 'System32\OpenSSH\ssh.exe'
+$Ssh        = Join-Path $env:ProgramFiles 'OpenSSH\ssh.exe'
 $Log        = Join-Path $PSScriptRoot 'tunnel.log'
 $KnownHosts = Join-Path $PSScriptRoot 'known_hosts'
 $Common = @(
