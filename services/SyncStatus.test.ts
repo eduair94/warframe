@@ -38,7 +38,18 @@ describe('summarizeSyncStatus', () => {
       last_error_at: null,
       due: 12,
       oldest_age_s: 7200,
+      lanes: null,
     });
+  });
+
+  it('counts healthy lanes of a pooled egress', () => {
+    const s = summarizeSyncStatus(doc({
+      lanes: [
+        { id: 'ip1', egress: 'http://10.0.0.1:8800', healthy: true, inFlight: 1, latencyMs: 1600, ok: 40, failed: 1, challenges: 0, lastError: null },
+        { id: 'home', egress: 'socks5h://127.0.0.1:27030', healthy: false, inFlight: 0, latencyMs: 50000, ok: 9, failed: 3, challenges: 1, lastError: 'challenge' },
+      ],
+    }), NOW);
+    expect(s.lanes).toEqual({ healthy: 1, total: 2 });
   });
 
   it('is idle when nothing is due', () => {

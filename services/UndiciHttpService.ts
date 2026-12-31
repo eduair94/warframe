@@ -27,6 +27,7 @@ import { IHttpClient, IHttpRequestOptions } from '../interfaces/http.interface';
 import { HeaderService } from './HeaderService';
 import { ProxyManagerAdapter } from './ProxyManagerAdapter';
 import { createSocksConnector } from './SocksConnector';
+import { WfmLaneLease, WfmLaneResult, sharedWfmEgressPool } from './WfmEgressPool';
 import { wfmRequestHeaders } from './WfmIdentity';
 import { proxyLabel, readWfmProxyUrl } from './WfmProxy';
 import {
@@ -85,6 +86,13 @@ export const WFM_TLS_OPTIONS: Readonly<{ ALPNProtocols: string[] }> = Object.fre
   ALPNProtocols: ['h2', 'http/1.1'],
 });
 
+/** A warframe.market refusal, before the caller decides how to end the attempt. */
+interface WfmRefusal {
+  kind: WfmLaneResult | 'forbidden';
+  nonRetryable: boolean;
+  message: string;
+}
+
 /**
  * Inactivity limit for one warframe.market request (undici's default is 5 min).
  * A slow-walked egress can take ~60 s to answer; past this the attempt fails and
@@ -110,8 +118,15 @@ export class UndiciHttpService implements IHttpClient {
   /** Proxy manager for rotation */
   private readonly proxyManager: ProxyManagerAdapter;
 
-  /** Fixed, explicitly configured WFM egress; never rotated or silently bypassed. */
+  /**
+   * Fixed, explicitly configured WFM egress (single-egress mode). Used when no
+   * lane pool is configured; see services/WfmEgressPool.ts for the multi-lane
+   * mode, which keeps this URL as its last lane.
+   */
   private readonly wfmProxyUrl = readWfmProxyUrl();
+
+  /** Lane pool (WFM_LANE_PROXIES / WFM_LANE_INSTANTPROXIES), or null for one egress. */
+  private readonly wfmPool = sharedWfmEgressPool();
 
   /** Per-request inactivity limit for warframe.market (see wfmRequestTimeoutMs). */
   private readonly wfmTimeoutMs = wfmRequestTimeoutMs();
@@ -398,12 +413,25 @@ export class UndiciHttpService implements IHttpClient {
     for (let attempt = 1; attempt <= maxRetries; attempt++) {
       let proxy: string | null = null;
       let dispatcher: Dispatcher | undefined;
+      const attemptStartedAt = Date.now();
+      let lease: WfmLaneLease | null = null;
+      /** Hand the lane back once, whatever way this attempt ends. */
+      const settle = (result: WfmLaneResult) => {
+        lease?.release(result);
+        lease = null;
+      };
       try {
         // Every attempt (retries included) takes a warframe.market slot, so no
         // amount of concurrency or retrying can exceed the process's RPS budget.
-        if (wfm) await this.config.wfmLimiter.acquire();
+        if (wfm) {
+          await this.config.wfmLimiter.acquire();
+          if (this.wfmPool) {
+            lease = await this.wfmPool.lease();
+            await lease.lane.limiter.acquire();
+          }
+        }
 
-        proxy = (wfm && this.wfmProxyUrl) || this.getUsableProxy();
+        proxy = lease?.lane.url ?? ((wfm && this.wfmProxyUrl) || this.getUsableProxy());
         dispatcher = this.createDispatcher(proxy, wfm);
         const headers = this.getRequestHeaders(options.headers, wfm);
         this.maybeLogStats(proxy);
@@ -424,7 +452,10 @@ export class UndiciHttpService implements IHttpClient {
         }
 
         if (wfm && (response.statusCode === 403 || response.statusCode === 429)) {
-          this.handleWfmRefusal(response, await response.body.text().catch(() => ''), proxy);
+          const refusal = this.handleWfmRefusal(response, await response.body.text().catch(() => ''), proxy);
+          // A plain 403 is the endpoint's fault, not the lane's.
+          settle(refusal.kind === 'forbidden' ? 'success' : refusal.kind);
+          if (refusal.nonRetryable) throw new WfmNonRetryableError(refusal.message, response.statusCode);
         }
 
         // Handle retryable status codes
@@ -438,6 +469,8 @@ export class UndiciHttpService implements IHttpClient {
           if (proxy) {
             this.recordProxyFailure(proxy);
           }
+          // A 5xx is the lane's problem, not warframe.market's identity.
+          if (response.statusCode >= 500) settle('transport');
           // Reset session on block/rotation (D10) - previously only wired on
           // the axios path, so undici (the client every sync script uses)
           // kept reusing the same session id/counter after a block.
@@ -458,7 +491,11 @@ export class UndiciHttpService implements IHttpClient {
           throw new Error(`HTTP ${response.statusCode}`);
         }
 
-        if (wfm) this.config.wfmLimiter.succeeded();
+        if (wfm) {
+          this.config.wfmLimiter.succeeded();
+          if (lease) this.wfmPool?.noteLatency(lease.lane, Date.now() - attemptStartedAt);
+          settle('success');
+        }
 
         // Decompress and parse response
         const contentEncoding = response.headers['content-encoding'] as string | undefined;
@@ -501,6 +538,8 @@ export class UndiciHttpService implements IHttpClient {
           await sleep(delay);
         }
       } finally {
+        // A throw (transport error, parse error) still hands the lane back.
+        settle('transport');
         // Each attempt owns its Agent. Error/refusal paths may leave an unread
         // response body: close() would wait for it, keeping the proxy channel
         // alive indefinitely. Destroy also releases those incomplete streams.
@@ -524,19 +563,27 @@ export class UndiciHttpService implements IHttpClient {
     response: { statusCode: number; headers: Record<string, unknown> },
     body: string,
     proxy: string | null
-  ): void {
+  ): WfmRefusal {
     const { statusCode, headers } = response;
     if (isCloudflareChallenge(statusCode, headers, body)) {
       if (proxy) this.recordProxyFailure(proxy);
-      this.config.wfmLimiter.tripBlocked();
+      // With other lanes up, only this lane is parked (the caller's lease
+      // quarantines it). With one lane left, the process-wide breaker opens.
+      if (!this.wfmPool || this.wfmPool.healthyCount() <= 1) this.config.wfmLimiter.tripBlocked();
       const until = new Date(this.config.wfmLimiter.blockedUntilMs()).toISOString();
-      console.log(`⛔ warframe.market Cloudflare challenge (${statusCode}) - pausing all requests until ${until}`);
-      throw new WfmNonRetryableError(`Cloudflare challenge from warframe.market (${statusCode})`, statusCode);
+      console.log(`⛔ warframe.market Cloudflare challenge (${statusCode}) - ` +
+        (this.wfmPool && this.wfmPool.healthyCount() > 1 ? `lane ${proxyLabel(proxy)} parked` : `pausing all requests until ${until}`));
+      return {
+        kind: 'challenge',
+        nonRetryable: true,
+        message: `Cloudflare challenge from warframe.market (${statusCode})`,
+      };
     }
     if (statusCode === 403) {
-      throw new WfmNonRetryableError(`HTTP 403 from warframe.market: ${body.slice(0, 80).trim()}`, 403);
+      return { kind: 'forbidden', nonRetryable: true, message: `HTTP 403 from warframe.market: ${body.slice(0, 80).trim()}` };
     }
     this.config.wfmLimiter.rateLimited(parseRetryAfterMs(headers['retry-after']));
+    return { kind: 'rate-limit', nonRetryable: false, message: `HTTP 429 from warframe.market` };
   }
 
   /**
@@ -558,9 +605,21 @@ export class UndiciHttpService implements IHttpClient {
     for (let attempt = 1; attempt <= maxRetries; attempt++) {
       let proxy: string | null = null;
       let dispatcher: Dispatcher | undefined;
+      const attemptStartedAt = Date.now();
+      let lease: WfmLaneLease | null = null;
+      const settle = (result: WfmLaneResult) => {
+        lease?.release(result);
+        lease = null;
+      };
       try {
-        if (wfm) await this.config.wfmLimiter.acquire();
-        proxy = (wfm && this.wfmProxyUrl) || this.getUsableProxy();
+        if (wfm) {
+          await this.config.wfmLimiter.acquire();
+          if (this.wfmPool) {
+            lease = await this.wfmPool.lease();
+            await lease.lane.limiter.acquire();
+          }
+        }
+        proxy = lease?.lane.url ?? ((wfm && this.wfmProxyUrl) || this.getUsableProxy());
         dispatcher = this.createDispatcher(proxy, wfm);
         const headers = this.getRequestHeaders({
           'Content-Type': 'application/json',
@@ -577,11 +636,14 @@ export class UndiciHttpService implements IHttpClient {
         });
 
         if (wfm && (response.statusCode === 403 || response.statusCode === 429)) {
-          this.handleWfmRefusal(response, await response.body.text().catch(() => ''), proxy);
+          const refusal = this.handleWfmRefusal(response, await response.body.text().catch(() => ''), proxy);
+          settle(refusal.kind === 'forbidden' ? 'success' : refusal.kind);
+          if (refusal.nonRetryable) throw new WfmNonRetryableError(refusal.message, response.statusCode);
         }
 
         if (response.statusCode === 403 || response.statusCode === 429 || response.statusCode >= 500) {
           if (proxy) this.recordProxyFailure(proxy);
+          if (response.statusCode >= 500) settle('transport');
           if (!wfm) AntiDetection.resetSession();
           if (attempt < maxRetries) {
             await sleep(this.getRetryDelay(attempt, response.statusCode));
@@ -594,7 +656,11 @@ export class UndiciHttpService implements IHttpClient {
           throw new Error(`HTTP ${response.statusCode}`);
         }
 
-        if (wfm) this.config.wfmLimiter.succeeded();
+        if (wfm) {
+          this.config.wfmLimiter.succeeded();
+          if (lease) this.wfmPool?.noteLatency(lease.lane, Date.now() - attemptStartedAt);
+          settle('success');
+        }
         if (proxy && proxy !== this.wfmProxyUrl) {
           ProxyRotation.recordProxyPerformance(proxy, true);
         }
@@ -615,6 +681,7 @@ export class UndiciHttpService implements IHttpClient {
           await sleep(base / 2 + Math.random() * (base / 2));
         }
       } finally {
+        settle('transport');
         await dispatcher?.destroy().catch(() => {});
       }
     }

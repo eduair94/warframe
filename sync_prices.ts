@@ -16,6 +16,8 @@
  *    age (liquid 2 h, active 6 h, empty 24 h). Nothing due = no requests;
  *  - the request rate is capped by WFM_MAX_RPS (services/WfmRateLimiter.ts),
  *    and every request carries the honest identity (services/WfmIdentity.ts);
+ *  - requests spread over egress lanes when more than one is configured
+ *    (services/WfmEgressPool.ts), each lane paced on its own;
  *  - a heartbeat in `warframe-sync-status` lets /health say why prices stop.
  */
 import "./env";
@@ -27,6 +29,7 @@ import { parkIfWfmSyncOffHost } from "./services/WfmSyncGuard";
 import { PriceRefreshScheduler, RefreshOutcome, readPriceRefreshPolicy } from "./services/PriceRefreshScheduler";
 import { wfmRateLimiter } from "./services/WfmRateLimiter";
 import { proxyLabel, readWfmProxyUrl } from "./services/WfmProxy";
+import { sharedWfmEgressPool } from "./services/WfmEgressPool";
 import { WFM_CLIENT_VERSION } from "./services/WfmIdentity";
 import { createStatisticsStore, STATISTICS_COLLECTION, StoredStatistics } from "./services/StatisticsStore";
 import { slugsOnSale } from "./services/baro/catalogue";
@@ -39,8 +42,10 @@ const int = (value: string | undefined, fallback: number, min: number): number =
 };
 
 // Throughput is capped by the limiter (WFM_MAX_RPS), not by concurrency: a few
-// workers keep that budget busy. Was 50 with proxy rotation until 2026-10-02.
-const CONCURRENCY = int(process.env.CONCURRENCY, 4, 1);
+// workers keep that budget busy. Was 50 with proxy rotation until 2026-10-02;
+// with egress lanes (services/WfmEgressPool.ts) each lane needs a few in flight.
+const LANE_COUNT = sharedWfmEgressPool()?.size ?? 0;
+const CONCURRENCY = int(process.env.CONCURRENCY, LANE_COUNT ? LANE_COUNT * 3 : 4, 1);
 /** `/v2/orders/recent` is refreshed upstream once a minute; polling faster gains nothing. */
 const FEED_INTERVAL_MS = int(process.env.PRICE_FEED_INTERVAL_S, 60, 60) * 1000;
 const RELOAD_INTERVAL_MS = int(process.env.PRICE_CATALOGUE_RELOAD_MIN, 30, 5) * 60_000;
@@ -94,7 +99,9 @@ async function main() {
 
   const policy = readPriceRefreshPolicy();
   const budgetRps = parseFloat(process.env.WFM_MAX_RPS || "0.5");
+  const lanes = sharedWfmEgressPool();
   log("🚀", `Incremental price sync v${WFM_CLIENT_VERSION} | budget ${budgetRps} req/s | ${CONCURRENCY} workers | ` +
+    (lanes ? `${lanes.size} egress lanes | ` : "") +
     `liquid ${policy.liquidMaxAgeMs / 60_000}m, active ${policy.activeMaxAgeMs / 60_000}m, ` +
     `idle ${policy.idleMaxAgeMs / 60_000}m, hot every ${policy.hotMinIntervalMs / 60_000}m`);
 
@@ -148,6 +155,7 @@ async function main() {
         total: snap.total, due: snap.due, hot: snap.hot, never: snap.never,
         oldestAgeS: snap.oldestAgeMs === null ? null : Math.round(snap.oldestAgeMs / 1000),
       },
+      lanes: lanes?.snapshot(),
     };
     await mongoose.connection.db!
       .collection<{ _id: string }>(SYNC_STATUS_COLLECTION)
@@ -251,9 +259,13 @@ async function main() {
       try {
         const { snap, blocked } = await writeStatus();
         const oldest = snap.oldestAgeMs === null ? "-" : `${(snap.oldestAgeMs / 3_600_000).toFixed(1)}h`;
+        const laneLine = lanes
+          ? ` | lanes ${lanes.healthyCount()}/${lanes.size} healthy` +
+            lanes.snapshot().filter((lane) => !lane.healthy).map((lane) => `, ${lane.id} down (${lane.lastError})`).join("")
+          : "";
         log("📈", `last min: saved ${window.saved}, skipped ${window.skipped}, failed ${window.failed}, ` +
           `removed ${window.removed}, feed news ${window.feedNew} | queue: due ${snap.due}, hot ${snap.hot}, ` +
-          `new ${snap.never}, oldest ${oldest}` +
+          `new ${snap.never}, oldest ${oldest}` + laneLine +
           (blocked ? ` | ⛔ warframe.market challenge, paused until ${new Date(blocked).toISOString()}` : ""));
       } catch (error: any) {
         log("⚠️", `Status write failed: ${error?.message || error}`);

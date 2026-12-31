@@ -373,6 +373,37 @@ gsearch works, but warframe.market answers it slowly: 40–100 s per request,
 sometimes a 502, against under 2 s from a residential IP. It also challenges
 any non-honest User-Agent from that IP. That is about 3 items a minute.
 
+### Egress lanes: several addresses at once (2026-12-31)
+
+One address capped the sync at the address's own budget and its own latency.
+Since 2026-12-31 warframe.market traffic spreads over **lanes**
+(`services/WfmEgressPool.ts`): one proxy per lane, one budget per lane, and a
+lane that gets challenged is parked alone. The honest User-Agent, the endpoints
+and the scheduler do not change.
+
+Measured before the change: through gsearch one request took 40–90 s; through
+one InstantProxies endpoint 1.6 s, 120 of 120 requests at 0.6 req/s with no 429
+and no challenge. After the change the sync does about 2.0 starts/s over 4
+InstantProxies addresses, each at 0.5 req/s; the home egress stays as the last
+lane (its answers take 1-3 s from the home PC, 40-90 s while it falls through
+to the slow server).
+
+Config lives in the sync host's `.env` only (the API host keeps one egress):
+
+```dotenv
+WFM_LANE_INSTANTPROXIES=true     # lanes from INSTANTPROXIES_USER/PASS + INSTANTPROXIES2_*
+WFM_LANE_TARGET=4                # addresses to pick, spread over both orders
+WFM_LANE_RPS=0.5                 # per address, well under the documented 3 req/s
+WFM_PROXY_URL=socks5h://127.0.0.1:27030   # stays the LAST lane and the fallback
+```
+
+`/health.prices_sync.lanes` reports `healthy`/`total`; the sync's own status
+line lists every parked lane with its reason. To go back to one address: unset
+`WFM_LANE_PROXIES` and `WFM_LANE_INSTANTPROXIES` and restart the sync — the
+single egress behaviour is the default. `WFM_MAX_RPS` stays the per-process
+ceiling and equals the sum of the lane budgets (4 x 0.5 = 2.0), so the host
+total stays under the documented 3 req/s.
+
 ### Home PC egress (2026-11-20, the owner's choice)
 
 To get full speed while a clean server is found, the sync host prefers a

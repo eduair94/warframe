@@ -37,6 +37,16 @@ export interface SyncStatusReport {
   lastErrorAt: Date | null;
   /** Scheduler state (services/PriceRefreshScheduler.ts snapshot). */
   queue: { total: number; due: number; hot: number; never: number; oldestAgeS: number | null };
+  /**
+   * Egress lanes when more than one is configured (services/WfmEgressPool.ts):
+   * one proxy each, its own budget. `healthy` false = quarantined after
+   * failures or a challenge. Credential-free labels only.
+   */
+  lanes?: Array<{
+    id: string; egress: string; healthy: boolean; inFlight: number;
+    latencyMs: number; ok: number; failed: number; challenges: number;
+    lastError: string | null;
+  }>;
 }
 
 export type SyncState = 'syncing' | 'idle' | 'blocked' | 'stalled' | 'unknown';
@@ -53,6 +63,8 @@ export interface PricesSyncHealth {
   last_error_at: string | null;
   due: number | null;
   oldest_age_s: number | null;
+  /** Healthy/total egress lanes; null when the sync runs on a single egress. */
+  lanes: { healthy: number; total: number } | null;
 }
 
 /** A heartbeat older than this means the process is dead, hung or cannot reach the database. */
@@ -69,7 +81,7 @@ export function summarizeSyncStatus(doc: Partial<SyncStatusReport> | null | unde
   if (!doc || !doc.heartbeatAt) {
     return {
       state: 'unknown', heartbeat_age_s: null, host: null, egress: null, blocked_until: null,
-      last_saved_at: null, last_error: null, last_error_at: null, due: null, oldest_age_s: null,
+      last_saved_at: null, last_error: null, last_error_at: null, due: null, oldest_age_s: null, lanes: null,
     };
   }
   const heartbeat = new Date(doc.heartbeatAt as any).getTime();
@@ -90,6 +102,9 @@ export function summarizeSyncStatus(doc: Partial<SyncStatusReport> | null | unde
     last_error_at: iso(doc.lastErrorAt),
     due: doc.queue?.due ?? null,
     oldest_age_s: doc.queue?.oldestAgeS ?? null,
+    lanes: doc.lanes?.length
+      ? { healthy: doc.lanes.filter((lane) => lane.healthy).length, total: doc.lanes.length }
+      : null,
   };
 }
 

@@ -18,6 +18,7 @@ import { HeaderService } from './HeaderService';
 import { sleep } from '../Express/config';
 import { AntiDetection, ProxyRotation } from '../anti-detection';
 import { ProxyAgent } from 'proxy-agent';
+import { WfmLaneLease, WfmLaneResult, sharedWfmEgressPool } from './WfmEgressPool';
 import { wfmRequestHeaders } from './WfmIdentity';
 import { proxyLabel, readWfmProxyUrl } from './WfmProxy';
 import {
@@ -84,6 +85,13 @@ export class HttpService implements IHttpClient {
     ? new ProxyAgent({ getProxyForUrl: () => this.wfmProxyUrl! })
     : null;
 
+  /** Lane pool (services/WfmEgressPool.ts); takes precedence over the single egress. */
+  private readonly wfmPool = sharedWfmEgressPool();
+  /** One cached proxy agent per lane URL, built on first use. */
+  private readonly laneAgents = new Map<string, ProxyAgent>();
+  /** Lease and start time of the warframe.market request being sent, by axios config. */
+  private readonly laneLeases = new WeakMap<object, { lease: WfmLaneLease; startedAt: number }>();
+
   /**
    * Creates a new HttpService instance
    * 
@@ -130,9 +138,18 @@ export class HttpService implements IHttpClient {
           : (requestConfig.headers ?? {});
         requestConfig.headers = new AxiosHeaders(wfmRequestHeaders(current));
         await this.wfmLimiter.acquire();
+        if (this.wfmPool) {
+          const lease = await this.wfmPool.lease();
+          await lease.lane.limiter.acquire();
+          this.laneLeases.set(requestConfig, { lease, startedAt: Date.now() });
+          const agent = this.laneAgent(lease.lane.url);
+          requestConfig.httpAgent = agent;
+          requestConfig.httpsAgent = agent;
+          requestConfig.proxy = false;
+        }
         // Explicit WFM egress takes precedence over PROXY_LESS/pool settings.
         // A failed tunnel must fail the request, never fall back to the blocked host.
-        if (this.wfmProxyAgent) {
+        if (!this.wfmPool && this.wfmProxyAgent) {
           requestConfig.httpAgent = this.wfmProxyAgent;
           requestConfig.httpsAgent = this.wfmProxyAgent;
           requestConfig.proxy = false;
@@ -141,20 +158,52 @@ export class HttpService implements IHttpClient {
       return requestConfig;
     });
     this.axiosInstance.interceptors.response.use((response) => {
-      if (isWfmUrl(this.axiosInstance.getUri(response.config))) this.wfmLimiter.succeeded();
+      if (isWfmUrl(this.axiosInstance.getUri(response.config))) {
+        this.wfmLimiter.succeeded();
+        this.settleLane(response.config, 'success');
+      }
       return response;
     }, (error: AxiosError) => {
       const res = error.response;
       if (res && error.config && isWfmUrl(this.axiosInstance.getUri(error.config))) {
         const body = typeof res.data === 'string' ? res.data : undefined;
         if (isCloudflareChallenge(res.status, res.headers as Record<string, unknown>, body)) {
-          this.wfmLimiter.tripBlocked();
+          if (!this.wfmPool || this.wfmPool.healthyCount() <= 1) this.wfmLimiter.tripBlocked();
+          this.settleLane(error.config, 'challenge');
         } else if (res.status === 429) {
           this.wfmLimiter.rateLimited(parseRetryAfterMs(res.headers['retry-after']));
+          this.settleLane(error.config, 'rate-limit');
+        } else if (res.status >= 500) {
+          this.settleLane(error.config, 'transport');
+        } else {
+          // A plain 403 is the endpoint's fault, not the lane's.
+          this.settleLane(error.config, 'success');
         }
+      } else if (error.config) {
+        // No response: connection, proxy or timeout failure.
+        this.settleLane(error.config, 'transport');
       }
       return Promise.reject(error);
     });
+  }
+
+  /** Cached proxy agent for a lane URL (proxy-agent caches inside one instance). */
+  private laneAgent(url: string): ProxyAgent {
+    let agent = this.laneAgents.get(url);
+    if (!agent) {
+      agent = new ProxyAgent({ getProxyForUrl: () => url });
+      this.laneAgents.set(url, agent);
+    }
+    return agent;
+  }
+
+  /** Hands the lane of a finished request back, once, with its outcome. */
+  private settleLane(config: any, result: WfmLaneResult): void {
+    const held = this.laneLeases.get(config);
+    if (!held) return;
+    this.laneLeases.delete(config);
+    if (result === 'success') this.wfmPool?.noteLatency(held.lease.lane, Date.now() - held.startedAt);
+    held.lease.release(result);
   }
 
   /**

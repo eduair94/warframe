@@ -2,6 +2,7 @@
  * @fileoverview UndiciHttpService behaviour against warframe.market blocks
  */
 
+import { resetSharedWfmEgressPool } from './WfmEgressPool';
 import { describe, it, expect, jest, beforeEach, afterEach } from '@jest/globals';
 import { createServer } from 'node:http';
 import { AddressInfo } from 'node:net';

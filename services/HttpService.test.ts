@@ -2,6 +2,7 @@
  * @fileoverview HttpService (axios path, used by the API server) against warframe.market blocks
  */
 
+import { resetSharedWfmEgressPool } from './WfmEgressPool';
 import { describe, it, expect, jest, beforeEach, afterEach } from '@jest/globals';
 import { AxiosError } from 'axios';
 import { SocksClient } from 'socks';
@@ -29,7 +30,7 @@ function makeService(limiter: WfmRateLimiter) {
 
 describe('HttpService - warframe.market protection', () => {
   const originalProxy = process.env.WFM_PROXY_URL;
-  beforeEach(() => { delete process.env.WFM_PROXY_URL; });
+  beforeEach(() => { delete process.env.WFM_PROXY_URL; resetSharedWfmEgressPool(); });
   afterEach(() => {
     if (originalProxy === undefined) delete process.env.WFM_PROXY_URL;
     else process.env.WFM_PROXY_URL = originalProxy;

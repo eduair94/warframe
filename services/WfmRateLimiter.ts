@@ -53,6 +53,8 @@ export class WfmRateLimiter {
   private readonly cooldownMs: number;
   private readonly now: () => number;
   private readonly sleep: (ms: number) => Promise<void>;
+  /** Request starts per second this limiter hands out (before any 429 penalty). */
+  readonly rps: number;
   /** Earliest time the next request may start. */
   private nextSlot = 0;
   /** Breaker: no request may start before this time. */
@@ -62,6 +64,7 @@ export class WfmRateLimiter {
 
   constructor(opts: WfmRateLimiterOptions) {
     const rps = Number.isFinite(opts.maxRps) && opts.maxRps > MIN_RPS ? opts.maxRps : MIN_RPS;
+    this.rps = rps;
     this.intervalMs = 1000 / rps;
     this.cooldownMs = Math.max(0, opts.cooldownMs);
     this.now = opts.now ?? (() => Date.now());
@@ -106,6 +109,16 @@ export class WfmRateLimiter {
   /** A successful warframe.market response: give back part of any 429 slowdown. */
   succeeded(): void {
     this.penalty = Math.max(1, this.penalty * PENALTY_DECAY);
+  }
+
+  /** Earliest time this limiter would let the next request start (epoch ms). */
+  nextSlotMs(): number {
+    return Math.max(this.nextSlot, this.blockedUntil);
+  }
+
+  /** Current start spacing including any 429 penalty, ms. */
+  get interval(): number {
+    return this.intervalMs;
   }
 
   isBlocked(): boolean {
