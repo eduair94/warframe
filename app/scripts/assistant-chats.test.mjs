@@ -1,7 +1,10 @@
 // The saved chats: limits, copies that become one, the account, and what the model reads of them.
 import assert from 'node:assert/strict'
 import test from 'node:test'
+import { createSSRApp, ref, shallowRef, watch } from 'vue'
+import { renderToString } from 'vue/server-renderer'
 import { loadApp } from './helpers/load-ts.mjs'
+import { loadSsrComponent } from './helpers/ssr-component.mjs'
 
 const { memoryChatStore } = await loadApp('utils/assistant/chat-db.ts')
 const { createAssistantChats } = await loadApp('utils/assistant/chat-sync.ts')
@@ -116,7 +119,7 @@ function fakeAccount() {
       rows.delete(id)
       gone.set(id, clock)
     },
-    clear: async () => rows.clear(),
+    clear: async () => { rows.clear(); return true },
     image: async (_owner, id) => images.get(id) ?? null,
     putImage: async (_owner, id, data) => images.set(id, data),
   }
@@ -127,7 +130,7 @@ const device = account => createAssistantChats({ store: memoryChatStore(), api: 
 test('a clear waiting for sync cannot reach the next account', async () => {
   const { api } = fakeAccount()
   const cleared = []
-  api.clear = async owner => cleared.push(owner)
+  api.clear = async owner => { cleared.push(owner); return true }
   const phone = device({ api })
   await phone.setOwner('first')
   const pending = Promise.withResolvers()
@@ -148,7 +151,7 @@ test('finishing an old account clear keeps the new local history', async () => {
   const { api } = fakeAccount()
   const pending = Promise.withResolvers()
   const sent = Promise.withResolvers()
-  api.clear = async owner => { sent.resolve(owner); await pending.promise }
+  api.clear = async owner => { sent.resolve(owner); await pending.promise; return true }
   const phone = device({ api })
   await phone.setOwner('first')
   const clearing = phone.clear('first')
@@ -160,6 +163,163 @@ test('finishing an old account clear keeps the new local history', async () => {
   assert.equal((await phone.open(saved.id))?.id, saved.id)
   await phone.clear('')
   assert.equal(await phone.open(saved.id), null)
+})
+
+test('the previous history stops accepting actions before the next account loads', async () => {
+  const phone = device(fakeAccount())
+  await phone.setOwner('first')
+  const saved = await phone.save(chatOf(turnOf('first only', 'answer')))
+  assert.equal(phone.chats.value[0].id, saved.id)
+  const switching = phone.setOwner('second')
+  assert.deepEqual(phone.chats.value, [])
+  await switching
+  assert.deepEqual(phone.chats.value, [])
+  await phone.setOwner('first')
+  assert.equal((await phone.open(saved.id)).id, saved.id)
+})
+
+test('reconnecting the same account cannot revive a queued clear', async () => {
+  const { api } = fakeAccount()
+  const cleared = []
+  api.clear = async owner => { cleared.push(owner); return true }
+  const phone = device({ api })
+  await phone.setOwner('first')
+  const pending = Promise.withResolvers()
+  const started = Promise.withResolvers()
+  const list = api.list
+  api.list = async () => { api.list = list; started.resolve(); return pending.promise }
+  const syncing = phone.sync()
+  await started.promise
+  const clearing = phone.clear('first')
+  const leaving = phone.setOwner('')
+  const saved = await phone.save(chatOf(turnOf('after disconnect', 'answer')))
+  const returning = phone.setOwner('first')
+  pending.resolve([])
+  await Promise.all([syncing, leaving, returning])
+  assert.deepEqual(cleared, [])
+  assert.equal(await clearing, false)
+  assert.equal((await phone.open(saved.id)).id, saved.id)
+})
+
+test('a local chat saved while the account is clearing survives a reconnect', async () => {
+  const { api } = fakeAccount()
+  const pending = Promise.withResolvers()
+  const sent = Promise.withResolvers()
+  api.clear = async () => { sent.resolve(); await pending.promise; return true }
+  const phone = device({ api })
+  await phone.setOwner('first')
+  const clearing = phone.clear('first')
+  await sent.promise
+  const leaving = phone.setOwner('')
+  const saved = await phone.save(chatOf(turnOf('new chat', 'answer')))
+  const returning = phone.setOwner('first')
+  await new Promise(setImmediate)
+  assert.equal(phone.chats.value[0].id, saved.id)
+  pending.resolve()
+  await Promise.all([leaving, returning])
+  assert.equal((await phone.open(saved.id))?.id, saved.id)
+  assert.equal(await clearing, false)
+})
+
+test('a later chat is not part of an earlier clear', async () => {
+  const { api } = fakeAccount()
+  const sent = Promise.withResolvers()
+  const pending = Promise.withResolvers()
+  api.clear = async () => { sent.resolve(); await pending.promise; return true }
+  const store = memoryChatStore()
+  store.putImage = async () => { throw new Error('full disk') }
+  const phone = createAssistantChats({ store, api, now })
+  await phone.setOwner('first')
+  const old = await phone.save(chatOf(turnOf('old', 'answer')))
+  const clearing = phone.clear('first')
+  await sent.promise
+  const image = { id: newChatId(), width: 1, height: 1 }
+  const data = 'data:image/webp;base64,AAAA'
+  phone.attach([{ ...image, data }])
+  const saved = await phone.save(chatOf({ ...turnOf('new', 'answer'), images: [image] }))
+  pending.resolve()
+  await clearing
+  assert.equal(await phone.open(old.id), null)
+  assert.equal((await phone.open(saved.id))?.id, saved.id)
+  await phone.upload(saved.id)
+  assert.equal(await api.image('first', image.id), data)
+})
+
+test('a queued account clear stops when sync has already uploaded a new chat', async () => {
+  const account = fakeAccount()
+  const phone = device(account)
+  await phone.setOwner('first')
+  const old = await phone.save(chatOf(turnOf('old', 'answer')))
+  await phone.upload(old.id)
+  const pending = Promise.withResolvers()
+  const started = Promise.withResolvers()
+  const { list } = account.api
+  account.api.list = async owner => {
+    const rows = await list(owner)
+    account.api.list = list
+    started.resolve()
+    await pending.promise
+    return rows
+  }
+  const syncing = phone.sync()
+  await started.promise
+  const clearing = phone.clear('first')
+  const saved = await phone.save(chatOf(turnOf('after confirmation', 'answer')))
+  const uploading = phone.upload(saved.id)
+  pending.resolve()
+  await Promise.all([syncing, uploading])
+  await phone.sync()
+  assert.equal((await phone.open(saved.id))?.id, saved.id)
+  assert.equal((await phone.open(old.id))?.id, old.id)
+  assert.equal(await clearing, false)
+  await phone.clear('first')
+  assert.equal(account.rows.size, 0)
+  assert.deepEqual(phone.chats.value, [])
+})
+
+test('two confirmations for the same list do not send two account deletions', async () => {
+  const { api } = fakeAccount()
+  const cleared = []
+  api.clear = async owner => { cleared.push(owner); return true }
+  const phone = device({ api })
+  await phone.setOwner('first')
+  await phone.save(chatOf(turnOf('saved', 'answer')))
+  await Promise.all([phone.clear('first'), phone.clear('first')])
+  assert.deepEqual(cleared, ['first'])
+})
+
+test('the confirmation names the deletion target even after a failed save', async () => {
+  const account = ref('first')
+  const list = ref([summaryOf(chatOf(turnOf('saved', 'answer')))])
+  const cleared = []
+  const history = await loadSsrComponent(new URL('../app/components/AssistantHistory.vue', import.meta.url), {
+    ref, shallowRef, watch, onBeforeUnmount: () => {},
+    useI18n: () => ({ locale: ref('en'), t: key => key }),
+    useAssistant: () => ({
+      list, chat: ref(blankChat(clock)),
+      home: ref('nowhere'), account, clear: async () => cleared.push(account.value),
+    }),
+  })
+  const state = history.setup({}, { emit() {}, expose() {} })
+  const render = () => {
+    const app = createSSRApp({ ...history, setup: () => state })
+    for (const name of ['VBtn', 'VTextField', 'VAlert', 'VSwitch']) app.component(name, { render: () => null })
+    return renderToString(app)
+  }
+  state.confirming.value = true
+  assert.match(await render(), /assistant.history.clearAccount/)
+  account.value = ''
+  await state.clearAll()
+  assert.deepEqual(cleared, [])
+  state.confirming.value = true
+  assert.match(await render(), /assistant.history.clearHere/)
+  list.value = []
+  list.value = [summaryOf(chatOf(turnOf('new', 'answer')))]
+  await state.clearAll()
+  assert.deepEqual(cleared, [])
+  state.confirming.value = true
+  await state.clearAll()
+  assert.deepEqual(cleared, [''])
 })
 
 test('two devices with the same account show the same chats', async () => {

@@ -44,8 +44,8 @@ export const assistantSites = (): string[] =>
 
 /** The chats of the account, on the API host. `token` is asked again on every call: it lasts one hour. */
 function accountApi(base: string, token: () => Promise<string>): ChatApi {
-  async function call<T>(owner: string, path = '', options: { method?: 'PUT' | 'DELETE', body?: object } = {}): Promise<T> {
-    const bearer = await token()
+  type Options = { method?: 'PUT' | 'DELETE', body?: object }
+  async function request<T>(bearer: string, owner: string, path: string, options: Options): Promise<T> {
     if (!bearer) throw Object.assign(new Error('signed out'), { statusCode: 401 })
     const answer = await $fetch<{ data?: T }>(`${base}${ASSISTANT.account}${path}`, {
       ...options,
@@ -54,6 +54,8 @@ function accountApi(base: string, token: () => Promise<string>): ChatApi {
     })
     return (answer?.data ?? answer) as T
   }
+  const call = async <T>(owner: string, path = '', options: Options = {}) =>
+    request<T>(await token(), owner, path, options)
   const missing = (error: { statusCode?: number }) => {
     if (error?.statusCode === 404) return null
     throw error
@@ -63,7 +65,12 @@ function accountApi(base: string, token: () => Promise<string>): ChatApi {
     get: (owner, id) => call<{ chat: unknown, rev: number }>(owner, `/${id}`).catch(missing),
     put: (owner, chat) => call(owner, `/${chat.id}`, { method: 'PUT', body: chat }),
     remove: (owner, id) => call(owner, `/${id}`, { method: 'DELETE' }),
-    clear: owner => call(owner, '', { method: 'DELETE' }),
+    clear: async (owner, canSend) => {
+      const bearer = await token()
+      if (!canSend()) return false
+      await request(bearer, owner, '', { method: 'DELETE' })
+      return true
+    },
     image: (owner, id) => call<string>(owner, `/images/${id}`).catch(missing),
     putImage: (owner, id, data) => call(owner, `/images/${id}`, { method: 'PUT', body: { data } }),
   }
@@ -153,14 +160,16 @@ function createAssistant() {
   }
   catch { /* an old browser: its tabs meet when they save */ }
 
+  let activeStore: AssistantChats | undefined
   const store: Promise<AssistantChats> = openChatStore(`${ASSISTANT.storage}-assistant`).then(async (db) => {
     const chats = createAssistantChats({ store: db, api: accountApi(api, token), announce: () => channel?.postMessage('') })
+    activeStore = chats
     watch(chats.chats, value => (list.value = value), { flush: 'sync' })
     watch(chats.home, value => (home.value = value), { immediate: true, flush: 'sync' })
     watch(chats.noRoom, (full) => {
       if (full) problem.value = 'noRoom'
     })
-    await chats.refresh()
+    if (!account.value) await chats.refresh()
     return chats
   })
   if (channel) channel.onmessage = () => void store.then(chats => chats.refresh())
@@ -259,8 +268,11 @@ function createAssistant() {
   /** On sign-out, or when the account no longer keeps them, its chat leaves the screen. */
   watch(account, (now, before) => {
     if (before) newChat()
-    void store.then(chats => chats.setOwner(now)).catch(() => {})
-  })
+    else listed = '' // The open local chat stays on screen while it joins the account.
+    void activeStore?.setOwner(now).catch(() => {
+      if (account.value === now) problem.value = 'open'
+    })
+  }, { flush: 'sync' })
 
   function setSync(on: boolean) {
     sync.value = on
@@ -533,9 +545,8 @@ function createAssistant() {
     remove: async (id: string) => (await store).remove(id),
     clear: async () => {
       const confirmed = account.value
-      const chats = await store
-      if (confirmed !== account.value) return
-      if (await chats.clear(confirmed) && confirmed === account.value) newChat()
+      const open = chat.value.id
+      if (await activeStore?.clear(confirmed) && confirmed === account.value && chat.value.id === open) newChat()
     },
     image: async (id: string) => (await store).image(id),
   }

@@ -71,7 +71,7 @@
           {{ t('assistant.history.clear') }}
         </v-btn>
         <div v-else class="history__confirm" role="alert">
-          <p>{{ t(home === 'account' ? 'assistant.history.clearAccount' : 'assistant.history.clearHere', { count: list.length }) }}</p>
+          <p>{{ t(account ? 'assistant.history.clearAccount' : 'assistant.history.clearHere', { count: list.length }) }}</p>
           <v-btn size="small" variant="outlined" @click="clearAll">{{ t('assistant.history.clearYes') }}</v-btn>
           <v-btn size="small" variant="text" @click="confirming = false">{{ t('assistant.history.clearNo') }}</v-btn>
         </div>
@@ -99,7 +99,8 @@ const editing = ref('')
 const name = ref('')
 const failed = ref(false)
 const confirming = ref(false)
-watch(account, () => { confirming.value = false }, { flush: 'sync' })
+const historyIds = () => list.value.map(row => row.id).sort().join(',')
+watch([account, historyIds], () => { confirming.value = false }, { flush: 'sync' })
 
 const when = (at: number) => {
   const date = new Date(at)

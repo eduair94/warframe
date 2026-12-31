@@ -37,7 +37,8 @@ export interface ChatApi {
     chat: AssistantChat
   ): Promise<{ goneAt: number } | { rev: number, chat?: unknown }>
   remove(owner: string, id: string): Promise<unknown>
-  clear(owner: string): Promise<unknown>
+  /** False if the confirmation expired while waiting for the session token. */
+  clear(owner: string, canSend: () => boolean): Promise<boolean>
   image(owner: string, id: string): Promise<string | null>
   putImage(owner: string, id: string, data: string): Promise<unknown>
 }
@@ -69,6 +70,8 @@ export function createAssistantChats({
     uid ? 'account' : store.persistent ? 'browser' : 'nowhere'
   const home: Ref<ChatHome> = ref(homeOf(''))
   let owner = ''
+  /** Leaving and returning to the same account cancels its earlier confirmations too. */
+  let session = 0
   /** False until the session is known: until then nobody's account is shown. */
   let settled = false
   /** What the account last listed: chats from another device, before opening them here. */
@@ -93,7 +96,9 @@ export function createAssistantChats({
   const listed = (head: ChatHead) => head.owner === owner && !head.deletedAt
 
   async function refresh() {
+    const started = session
     const heads = await store.heads().catch(() => [] as ChatHead[])
+    if (session !== started) return
     const rows = new Map<string, ChatSummary>()
     const hidden = new Set(heads.filter(head => head.deletedAt).map(head => head.id))
     for (const [id, row] of remote) if (!hidden.has(id)) rows.set(id, summaryOf(row))
@@ -269,6 +274,10 @@ export function createAssistantChats({
   async function setOwner(uid: string) {
     if (settled && owner === uid) return
     settled = true
+    if (uid !== owner) {
+      session++
+      chats.value = []
+    }
     if (owner) pictures.clear()
     owner = uid
     remote = new Map()
@@ -407,29 +416,35 @@ export function createAssistantChats({
     }
   }
 
-  async function clear(account: string) {
-    // A sync can hold the queue until after sign-out or a change of account.
-    if (owner !== account) return false
-    if (account) await inLine(async () => {
-      if (owner === account) await api.clear(account)
-    })
-    if (owner !== account) return false
-    remote = new Map()
-    /** Marked, not deleted: a tab with one open can't write it back whole. */
-    for (const head of await store.heads()) {
-      if (owner !== account) return false
-      if (head.owner !== account) continue
-      await store.update(head.id, (record) => {
-        if (owner !== account || record?.owner !== account) return undefined
-        const { chat: _, ...current } = record
-        return { ...current, dirty: true, deletedAt: now(), images: [] }
-      })
+  function clear(account: string) {
+    const confirmed = session
+    const current = () => owner === account && session === confirmed
+    const targets = new Set(chats.value.map(row => row.id))
+    // The account endpoint clears everything. A sync ahead of us may have added another chat.
+    const canSend = () => current() && chats.value.length === targets.size && chats.value.every(row => targets.has(row.id))
+    async function erase() {
+      if (account && (!canSend() || !(await api.clear(account, canSend)))) return false
+      if (!current()) return false
+      remote = new Map()
+      // Only the conversations on screen at confirmation. A later chat can already be on disk.
+      const removedImages = new Set<string>()
+      for (const id of targets) {
+        if (!current()) return false
+        await store.update(id, (record) => {
+          if (!current() || record?.owner !== account || record.deletedAt) return undefined
+          for (const image of record.images ?? []) removedImages.add(image)
+          const { chat: _, ...saved } = record
+          return { ...saved, dirty: true, deletedAt: now(), images: [] }
+        })
+      }
+      if (!current()) return false
+      for (const image of removedImages) pictures.delete(image)
+      await sweepImages(store, now())
+      if (!current()) return false
+      await changed()
+      return current()
     }
-    if (owner !== account) return false
-    pictures.clear()
-    await sweepImages(store, now())
-    await changed()
-    return owner === account
+    return account ? inLine(erase) : erase()
   }
 
   return {

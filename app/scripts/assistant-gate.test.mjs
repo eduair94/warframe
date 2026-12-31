@@ -163,3 +163,31 @@ test('the events say how it is used, never what was asked', () => {
   for (const [name, params] of track) assert.deepEqual(Object.keys(params).filter(key => key !== 'tool').sort(), allowed[name], name)
   assert.ok(!/four|five|suggestion|secret|u1/.test(JSON.stringify(track)))
 })
+
+test('a clear waiting for a token expires when sync turns off and back on', async () => {
+  const cleared = []
+  globalThis.$fetch = async (url, { method, headers }) => {
+    if (method === 'DELETE') cleared.push([url, headers['x-chat-owner']])
+    return { data: method === 'PUT' ? { rev: 1 } : [] }
+  }
+  const { useAssistant: freshAssistant } = await loadApp('composables/useAssistant.ts?clear')
+  auth.profile = { uid: 'first' }
+  const history = freshAssistant()
+  await history.start()
+  history.setSync(true)
+  await new Promise(setImmediate)
+  const started = Promise.withResolvers()
+  const pending = Promise.withResolvers()
+  const getToken = auth.getIdToken
+  auth.getIdToken = () => { started.resolve(); return pending.promise }
+  const clearing = history.clear()
+  await started.promise
+  history.setSync(false)
+  history.setSync(true)
+  auth.getIdToken = getToken
+  pending.resolve('session-token')
+  await clearing
+  assert.deepEqual(cleared, [])
+  await history.clear()
+  assert.deepEqual(cleared, [[`${API}/me/chats`, 'first']])
+})
