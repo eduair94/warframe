@@ -28,6 +28,13 @@ This **is** the frontend (`srcDir: 'app'` in `nuxt.config.ts`). Ignore `app/page
   A few legacy pages (`/portfolio`, `/set`) are still on the old plain design.
 - **Data comes from the API**, base URL configured in `nuxt.config.ts` (internal base for SSR).
   Market data flows through `useItemsStore`; don't refetch per component.
+- **The document never carries the catalogue.** The server draws the rows, `useOpeningView` sends only those, and
+  the browser asks for the data later. Own endpoint: `useLateData`. Wrap the tool in `<MarketTool :ready :failed kept>`:
+  it keeps the rows of the server until the data is here. Without prices show a wait or "—", never a 0.
+- **What repeats in every row is a plain element with Vuetify's classes**, not a component (home table).
+- **Colours are the variables of `vuetify-orokin.css`** (`var(--x)`, `rgba(var(--x-rgb), a)`). A Vuetify `color` prop
+  with text on it needs the hex value: Vuetify works out the colour of the text from it.
+- **Back closes dialogs by itself** (`plugins/back-closes-dialog.client.ts`): no history code in a component.
 - **i18n**: display names localized via `useLocalizedName`; English `item_name`/`url_name` stays
   the canonical key. UI strings live in `app/i18n/` — see `app/i18n/CLAUDE.md`.
 - After adding a page, run `npm run repo:index` (repo root) so the route map stays current.
