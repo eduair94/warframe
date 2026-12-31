@@ -148,9 +148,11 @@
           <p>{{ t('starChart3d.loading') }}</p>
         </div>
         <div v-else-if="!planets.length" class="sc3-load">
-          <v-icon color="var(--orokin)" size="38">mdi-orbit</v-icon>
-          <p>{{ t('starChart3d.empty.title') }}</p>
-          <span>{{ t('starChart3d.empty.hint') }}</span>
+          <CatalogueEmpty>
+            <v-icon color="var(--orokin)" size="38">mdi-orbit</v-icon>
+            <p>{{ t('starChart3d.empty.title') }}</p>
+            <span>{{ t('starChart3d.empty.hint') }}</span>
+          </CatalogueEmpty>
         </div>
 
         <!-- ============ Detail panel: world or item ============ -->
@@ -711,6 +713,11 @@ function applyQuery() {
   queryReady = true
 }
 
+// The worlds wait for the prices, which can come after the drops.
+watch(() => planets.value.length, (count) => {
+  if (count && !queryReady) applyQuery()
+}, { flush: 'post' })
+
 watch([selected, findItem, formaMode, system], () => {
   if (!queryReady) return
   // merge into the existing query so unrelated params (utm, locale…) survive
@@ -800,7 +807,6 @@ onMounted(async () => {
     bleedObs.observe(mapEl.value.parentElement)
   }
   await load()
-  applyQuery()
 })
 
 onBeforeUnmount(() => {

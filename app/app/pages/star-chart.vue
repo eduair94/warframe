@@ -58,9 +58,11 @@
 
     <!-- First-run empty -->
     <div v-else-if="!planets.length" class="sc-empty">
-      <v-icon color="var(--orokin)" size="40">mdi-orbit</v-icon>
-      <p>{{ t('starChart.empty.title') }}</p>
-      <span>{{ t('starChart.empty.sub') }}</span>
+      <CatalogueEmpty>
+        <v-icon color="var(--orokin)" size="40">mdi-orbit</v-icon>
+        <p>{{ t('starChart.empty.title') }}</p>
+        <span>{{ t('starChart.empty.sub') }}</span>
+      </CatalogueEmpty>
     </div>
 
     <div v-else class="sc-main">
