@@ -76,6 +76,7 @@
 }
 .market-search .market-submit:hover { background: #ffe1a2 !important; }
 .market-popular {
+  flex-wrap: wrap;
   min-height: 38px;
   margin-top: 12px;
   font: 600 0.98rem/1.25 var(--font-hud);
@@ -88,9 +89,7 @@
   background-color: #0c2430;
   border: 1px solid #2b5660;
   border-radius: 20px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  text-align: start;
   transition: border-color 150ms, background-color 150ms;
 }
 .market-popular button:hover { border-color: var(--energy); background-color: #163746; }
