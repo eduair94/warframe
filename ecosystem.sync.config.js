@@ -25,6 +25,11 @@ const env = (rps) => ({
   WFM_MAX_RPS: String(rps),
   PROXY_LESS: "true",
   WFM_PROXY_URL: process.env.WFM_PROXY_URL || "",
+  // Egress lanes (services/WfmEgressPool.ts); empty values are ignored.
+  WFM_LANE_PROXIES: process.env.WFM_LANE_PROXIES || "",
+  WFM_LANE_INSTANTPROXIES: process.env.WFM_LANE_INSTANTPROXIES || "",
+  WFM_LANE_TARGET: process.env.WFM_LANE_TARGET || "",
+  WFM_LANE_RPS: process.env.WFM_LANE_RPS || "",
   WFM_SYNC_ENABLED: "true",
 });
 const app = (name, script, rps, extra = {}) => ({
