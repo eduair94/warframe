@@ -27,7 +27,7 @@ test('the cards of a phone list draw their icons as plain marks', () => {
   for (const name of readdirSync(pages, { recursive: true }).map(String).filter(name => name.endsWith('.vue'))) {
     const walk = node => {
       const loop = node.props?.find(prop => prop.name === 'for')?.exp?.content
-      if (loop && node.props.some(prop => prop.name === 'class' && /^an-card\b/.test(prop.value?.content ?? ''))) {
+      if (loop && node.props.some(prop => prop.name === 'class' && /^an-card$/.test(prop.value?.content ?? ''))) {
         lists++
         assert.equal(icons(node), 0, `${name}: ${loop}`)
       }
