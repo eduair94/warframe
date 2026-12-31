@@ -19,10 +19,11 @@ import { compile, declarations, locales, createLocalizedRouting } from './helper
 
 const page = parse(await readFile(new URL('../app/pages/index.vue', import.meta.url), 'utf8')).descriptor
 const elements = node => [node, ...(node.children ?? []).flatMap(elements)]
-const buttons = elements(parseHtml(page.template.content)).filter(node => node.tag === 'v-btn'
+const buttons = elements(parseHtml(page.template.content)).filter(node => node.tag === 'NuxtLink'
+  && node.props.some(prop => prop.type === 6 && prop.name === 'class' && prop.value.content.split(' ').includes('v-btn'))
   && node.props.some(prop => prop.type === 7 && prop.name === 'bind' && prop.arg?.content === 'to'))
 assert.equal(buttons.length, 2)
-const source = '<div>' + buttons.map(node => node.loc.source.slice(0, node.loc.source.indexOf('>') + 1) + 'Link</v-btn>').join('') + '</div>'
+const source = '<div>' + buttons.map(node => node.loc.source.slice(0, node.loc.source.indexOf('>') + 1) + 'Link</NuxtLink>').join('') + '</div>'
 const compiled = compileTemplate({ source, filename: 'index.vue', id: 'home-links', ssr: true, ssrCssVars: [] })
 assert.deepEqual(compiled.errors, [])
 const context = { exports: {}, require: name => {
@@ -42,7 +43,7 @@ for (const locale of locales) {
     for (const item of fixtures) {
       const app = vue.createSSRApp({ ssrRender: context.exports.ssrRender, setup: () => ({ item, localePath, trackAction: () => {} }) })
       app.use(router)
-      app.component('VBtn', { props: ['to'], setup: (props, { slots }) => () => vue.h(RouterLink, { to: props.to }, slots) })
+      app.component('NuxtLink', RouterLink)
       const html = await renderer.renderToString(app)
       const anchors = elements(parseHtml(html)).filter(node => node.tag === 'a')
       assert.equal(anchors.length, item.path ? 1 : 0)

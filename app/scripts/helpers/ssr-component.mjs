@@ -38,5 +38,5 @@ export const marketTool = {
   ...await loadSsrComponent(new URL('../../app/components/MarketTool.vue', import.meta.url), {
     ref: vue.ref, onMounted: vue.onMounted, useI18n: () => ({ t: key => key }),
   }),
-  components: { VProgressLinear: { setup: () => () => { throw new Error('the bar is only for the browser') } } },
+  components: Object.fromEntries(['VProgressLinear', 'VBtn'].map(tag => [tag, { setup: () => () => { throw new Error(tag + ' is only for the browser') } }])),
 }
