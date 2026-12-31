@@ -23,7 +23,7 @@
 
       <PrimeResurgenceLinks />
 
-      <MarketTool :waiting="!itemsStore.settled && !!fallbackRows.length">
+      <MarketTool :ready="!!itemsStore.allItems.length" :failed="itemsStore.failed" :kept="!!fallbackRows.length" :retrying="itemsStore.requested" @retry="itemsStore.requestCatalogue()">
         <template #fallback>
           <p v-if="!fallbackRows.length" class="an-empty">{{ t('vaultedPage.empty') }}</p>
           <SeoFallbackTable
@@ -202,7 +202,7 @@ const filtered = computed<any[]>(() => {
 // why): top 150 vaulted items by price — the same default sort the live table
 // opens on. `filtered` comes from the items store (`itemsStore.allItems`),
 // which is populated during SSR.
-const fallbackRows = useOpeningView('vaulted', () => itemsStore.settled, () =>
+const fallbackRows = useOpeningView('vaulted', () => !!itemsStore.allItems.length, () =>
   filtered.value.slice(0, 150).map((row) => ({
     key: row.url_name,
     href: isFullSet(row) ? localePath('/set/' + row.url_name) : mkt(row.url_name),

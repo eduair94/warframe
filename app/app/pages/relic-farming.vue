@@ -23,11 +23,11 @@
             </nuxt-link>
             <div class="an-hero__deal-sub">{{ t('relicFarming.hero.dealSub', { refinement: refinementLabel.toLowerCase() }) }}</div>
           </div>
-          <div v-else-if="!settled" class="an-hero__hold" aria-hidden="true"></div>
+          <div v-else-if="!ready" class="an-hero__hold" aria-hidden="true"></div>
         </client-only>
       </header>
 
-      <MarketTool :waiting="!settled">
+      <MarketTool :ready="ready" :failed="loadError" :kept="!!fallbackRows.length" @retry="retry">
         <template #fallback>
           <SeoFallbackTable
             :caption="t('relicFarming.eyebrow')"
@@ -327,7 +327,7 @@ const base = useApiBase()
 // SSR fetch — preserve old asyncData try/catch -> loadError intent. Distinct
 // key ('relic-farming') so the cache doesn't collide with relics-value.vue's
 // 'relics-ev' key, even though both hit the same /relics_ev endpoint.
-const { data, failed: loadError, settled, arrived } = useLateData(() => fetchMarketData<{ relics: RelicRow[] }>(`${base}/relics_ev`))
+const { data, failed: loadError, ready, arrived, retry } = useLateData(() => fetchMarketData<{ relics: RelicRow[] }>(`${base}/relics_ev`))
 await arrived
 const relics = computed<RelicRow[]>(() => data.value?.relics ?? [])
 
@@ -501,7 +501,7 @@ const filtered = computed<any[]>(() => {
 // default-filtered, default-sorted `filtered` list (currently-dropping,
 // full-data, demand-gated relics ranked by plat/hour) the live board renders,
 // fed by the SSR-safe /relics_ev useAsyncData fetch above.
-const fallbackRows = useOpeningView('relic-farming', () => settled.value, () =>
+const fallbackRows = useOpeningView('relic-farming', () => ready.value, () =>
   filtered.value.slice(0, 150).map((row) => ({
     key: row.url_name,
     href: localePath('/relic/' + row.url_name),

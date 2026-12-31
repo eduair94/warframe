@@ -294,7 +294,7 @@ const { pickerProps, meantItem } = useCataloguePicker()
 const allSets = computed(() => items.allRelics)
 
 const relicSlug = computed(() => route.params.relic as string | undefined)
-const startPicks = useOpeningView('relic-picks', () => items.settled, () =>
+const startPicks = useOpeningView('relic-picks', () => !!items.allItems.length, () =>
   relicSlug.value ? [] : mostSold(allSets.value).map((r) => ({
     id: r.url_name as string,
     name: localItemName(r),

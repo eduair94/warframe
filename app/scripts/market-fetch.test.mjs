@@ -390,7 +390,9 @@ test('late data: the server waits, a page just opened does not, a move inside th
   const moved = await run({ isServer: false, hydrating: false }, () => [1])
   assert.deepEqual([moved.late.data.value, moved.late.failed.value], [[1], false])
   const down = await run({ isServer: false, hydrating: false }, () => { throw new Error('502') })
-  assert.deepEqual([down.late.settled.value, down.late.failed.value], [true, true])
+  assert.deepEqual([down.late.settled.value, down.late.ready.value, down.late.failed.value], [true, false, true])
+  await down.late.retry()
+  assert.equal(down.calls(), 2, 'the reader can ask again')
 })
 
 /** The store itself, holding what the document of the Spanish home brought, with an API that waits to be answered. */

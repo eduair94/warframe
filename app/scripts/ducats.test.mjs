@@ -93,7 +93,7 @@ test('SSR includes one localized heading and lede before the real fallback table
         return {
           t,
           localePath: (path) => path,
-          itemsStore: { settled: true },
+          itemsStore: { allItems: [{}] },
           fallbackRows: [{ key: 'blade', href: 'https://warframe.market/items/nami_skyla_prime_blade', name: 'Nami Skyla Prime Blade', cells: ['25p', 65, '2.6', 62] }],
         }
       },

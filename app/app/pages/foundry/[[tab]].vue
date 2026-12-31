@@ -6,7 +6,7 @@
      the account when signed in — see composables/useUserData.ts. -->
 <template>
   <div class="an fo">
-    <MarketTool :waiting="loading || !marketStore.settled">
+    <MarketTool :ready="!loading && marketStore.settled">
       <template #fallback>
         <div class="an-console">
           <header class="an-hero">

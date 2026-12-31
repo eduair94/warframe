@@ -59,7 +59,7 @@ export interface FormaRelic {
 export function useFormaRelics(options: { server?: boolean } = {}) {
   const base = useApiBase()
 
-  const { data, failed: loadError, settled } = useLateData(
+  const { data, failed: loadError, ready, retry } = useLateData(
     () => fetchMarketData<{ relics: RelicRow[] }>(`${base}/relics_ev`),
     options,
   )
@@ -111,7 +111,8 @@ export function useFormaRelics(options: { server?: boolean } = {}) {
 
   return {
     loadError,
-    settled,
+    ready,
+    retry,
     formaRelics,
     formaKeysDropping,
     formaKeysAll,

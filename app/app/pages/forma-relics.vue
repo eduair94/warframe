@@ -25,7 +25,7 @@
         </div>
       </header>
 
-      <MarketTool :waiting="!settled">
+      <MarketTool :ready="ready" :failed="loadError" :kept="!!fallbackRows.length" @retry="retry">
         <template #fallback>
           <SeoFallbackTable
             :caption="t('formaRelics.caption')"
@@ -237,7 +237,7 @@ const localePath = useLocalePath()
 const { mobile } = useDisplay()
 const isMobile = computed(() => mobile.value)
 
-const { formaRelics, loadError, settled } = useFormaRelics()
+const { formaRelics, loadError, ready, retry } = useFormaRelics()
 
 // UI state
 const search = ref('')
@@ -306,7 +306,7 @@ const filtered = computed<FormaRelic[]>(() => {
 // SSR-only crawlable snapshot for <SeoFallbackTable> (see that component for
 // why): top 150 of the same default-filtered, default-sorted `filtered` list
 // the live board renders, fed by useFormaRelics' SSR-safe useAsyncData fetch.
-const fallbackRows = useOpeningView('forma-relics', () => settled.value, () =>
+const fallbackRows = useOpeningView('forma-relics', () => ready.value, () =>
   filtered.value.slice(0, 40).map((f) => ({
     key: f.row.url_name,
     href: localePath('/relic/' + f.row.url_name),

@@ -24,7 +24,7 @@
         </client-only>
       </header>
 
-      <MarketTool :waiting="!store.settled && !!fallbackRows.length">
+      <MarketTool :ready="!!store.allItems.length" :failed="store.failed" :kept="!!fallbackRows.length" :retrying="store.requested" @retry="store.requestCatalogue()">
         <template #fallback>
           <SeoFallbackTable
             :caption="t('screener.eyebrow')"
@@ -282,7 +282,7 @@ const filtered = computed<any[]>(() => {
 
 // SSR-only crawlable snapshot for <SeoFallbackTable> (see that component for
 // why): top 40 of the already-filtered/sorted screener (discount desc by default).
-const fallbackRows = useOpeningView('screener', () => store.settled, () =>
+const fallbackRows = useOpeningView('screener', () => !!store.allItems.length, () =>
   filtered.value.slice(0, 40).map((row) => ({
     key: row.url_name,
     href: row.url_name.endsWith('_set') ? localePath('/set/' + row.url_name) : mkt(row.url_name),

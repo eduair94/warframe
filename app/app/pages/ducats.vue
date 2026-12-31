@@ -23,7 +23,7 @@
         </client-only>
       </header>
 
-      <MarketTool :waiting="!itemsStore.settled && !!fallbackRows.length">
+      <MarketTool :ready="!!itemsStore.allItems.length" :failed="itemsStore.failed" :kept="!!fallbackRows.length" :retrying="itemsStore.requested" @retry="itemsStore.requestCatalogue()">
         <template #fallback>
           <SeoFallbackTable
             :caption="t('ducatsPage.eyebrow')"
@@ -234,7 +234,7 @@ const filtered = computed<any[]>(() => {
 // SSR-only crawlable snapshot for <SeoFallbackTable> (see that component for
 // why): top 40 of the same filtered+sorted list the live table renders
 // (default sort: ducat efficiency, descending).
-const fallbackRows = useOpeningView('ducats', () => itemsStore.settled, () =>
+const fallbackRows = useOpeningView('ducats', () => !!itemsStore.allItems.length, () =>
   filtered.value.slice(0, 40).map((row) => ({
     key: row.url_name,
     href: mkt(row.url_name),

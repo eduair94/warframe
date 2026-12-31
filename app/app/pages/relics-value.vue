@@ -21,11 +21,11 @@
             </nuxt-link>
             <div class="an-hero__deal-sub">{{ t('relicsValue.hero.dealSub', { refinement: refinementLabel.toLowerCase() }) }}</div>
           </div>
-          <div v-else-if="!settled" class="an-hero__hold" aria-hidden="true"></div>
+          <div v-else-if="!ready" class="an-hero__hold" aria-hidden="true"></div>
         </client-only>
       </header>
 
-      <MarketTool :waiting="!settled">
+      <MarketTool :ready="ready" :failed="loadError" :kept="!!fallbackRows.length" @retry="retry">
         <template #fallback>
           <SeoFallbackTable
             :caption="t('relicsValue.hero.eyebrow')"
@@ -336,7 +336,7 @@ const base = useApiBase()
 const { mobile } = useDisplay()
 const isMobile = computed(() => mobile.value)
 
-const { data, failed: loadError, settled, arrived } = useLateData(() => fetchMarketData<any>(`${base}/relics_ev`))
+const { data, failed: loadError, ready, arrived, retry } = useLateData(() => fetchMarketData<any>(`${base}/relics_ev`))
 await arrived
 const relics = computed<any[]>(() => (data.value && data.value.relics) || [])
 
@@ -538,7 +538,7 @@ function setSort(key: SortKey) {
 }
 // SSR-only crawlable snapshot for <SeoFallbackTable> (see that component for
 // why): top 150 of the already-filtered/sorted board (EV desc by default).
-const fallbackRows = useOpeningView('relics-value', () => settled.value, () =>
+const fallbackRows = useOpeningView('relics-value', () => ready.value, () =>
   filtered.value.slice(0, 40).map((row) => ({
     key: row.url_name,
     href: localePath('/relic/' + row.url_name),

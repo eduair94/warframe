@@ -20,11 +20,11 @@
             </a>
             <div class="an-hero__deal-sub">{{ t('volatility.hero.dealSub', { price: fmtPlat(priceOf(topDeal)), vol: fmtPlat(topDeal.volume) }) }}</div>
           </div>
-          <div v-else-if="!settled" class="an-hero__hold" aria-hidden="true"></div>
+          <div v-else-if="!ready" class="an-hero__hold" aria-hidden="true"></div>
         </client-only>
       </header>
 
-      <MarketTool :waiting="!settled">
+      <MarketTool :ready="ready" :failed="loadError" :kept="!!fallbackRows.length" @retry="retry">
         <template #fallback>
           <SeoFallbackTable
             :caption="t('volatility.hero.title', { stable: t('volatility.hero.titleStable'), wild: t('volatility.hero.titleWild') })"
@@ -163,7 +163,7 @@ const { t } = useI18n()
 const localePath = useLocalePath()
 const { localItemName } = useLocalizedName()
 
-const { items, meta, loadError, settled } = await useLateMarketAnalytics('volatility')
+const { items, meta, loadError, ready, retry } = await useLateMarketAnalytics('volatility')
 
 const { mobile } = useDisplay()
 
@@ -250,7 +250,7 @@ const filtered = computed<any[]>(() => {
 // SSR-only crawlable snapshot for <SeoFallbackTable> (see that component for
 // why): top 150 of the same most-volatile-first list the live table opens on.
 // `items` (and so `filtered`) comes from useAsyncData, populated during SSR.
-const fallbackRows = useOpeningView('volatility', () => settled.value, () =>
+const fallbackRows = useOpeningView('volatility', () => ready.value, () =>
   filtered.value.slice(0, 150).map((row) => ({
     key: row.url_name,
     href: row.url_name.endsWith('_set') ? localePath('/set/' + row.url_name) : mkt(row.url_name),

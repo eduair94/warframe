@@ -35,11 +35,11 @@
             <a class="an-hero__deal-name" :href="topSource.link" target="_blank" rel="noopener" @click="trackSourceOpen(topSource, 'hero')">{{ topSource.name }} →</a>
             <div class="an-hero__deal-sub">{{ t('endo.hero.srcDealSub', { endo: fmtEndo(topSource.endo), plat: fmtPlat(topSource.plat) }) }}</div>
           </div>
-          <div v-else-if="!settled" class="an-hero__hold" aria-hidden="true"></div>
+          <div v-else-if="!ready" class="an-hero__hold" aria-hidden="true"></div>
         </client-only>
       </header>
 
-      <MarketTool :waiting="!settled">
+      <MarketTool :ready="ready" :failed="loadError" :kept="!!opening.rows.length" @retry="retry">
         <template #fallback>
           <p v-if="opening.empty" class="an-empty" :role="opening.empty === 'endo.flip.loadError' ? 'alert' : undefined">{{ t(opening.empty) }}</p>
           <SeoFallbackTable
@@ -493,7 +493,7 @@ const { mobile } = useDisplay()
 const isMobile = computed(() => mobile.value)
 const store = useItemsStore()
 
-const { data: flipData, failed: loadError, settled: flipSettled, arrived: flipArrived } = useLateData(() =>
+const { data: flipData, failed: loadError, ready: flipReady, arrived: flipArrived, retry } = useLateData(() =>
   fetchMarketData<{ mods: EndoFlipRow[] }>(`${apiBase}/endo_flip`),
 )
 const { data: rivenData, settled: rivensSettled, arrived: rivensArrived } = useLateData(() =>
@@ -501,7 +501,7 @@ const { data: rivenData, settled: rivensSettled, arrived: rivensArrived } = useL
 )
 await Promise.all([flipArrived, rivensArrived])
 // The sources take the sculptures from the catalogue.
-const settled = computed(() => flipSettled.value && rivensSettled.value && store.settled)
+const ready = computed(() => flipReady.value && rivensSettled.value && store.settled)
 
 // ---- shared UI state ----
 const direction = ref<'flip' | 'sources'>('flip')
@@ -947,7 +947,7 @@ function firstRows() {
   }))
 }
 /** Its first rows, or the message that says why there is none. */
-const opening = useOpeningView('endo', () => settled.value, () => {
+const opening = useOpeningView('endo', () => ready.value, () => {
   const flip = direction.value === 'flip'
   const rows = firstRows()
   let empty = ''

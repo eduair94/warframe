@@ -61,7 +61,7 @@ for (const [page, namespace, slots] of pages) {
       const rows = hasData ? [{ key: 'test', href: 'https://warframe.market/items/bronco_prime_barrel', name: 'Bronco Prime Barrel', cells: ['1p', '25', '37'] }] : []
       const app = vue.createSSRApp({ ssrRender, setup: () => {
         const { t } = useI18n({ useScope: 'local', messages })
-        return { t, fallbackRows: rows, timeframeLabel: '7d', settled: true, store: { settled: true }, itemsStore: { settled: true } }
+        return { t, fallbackRows: rows, timeframeLabel: '7d', ready: true, loadError: false, retry() {}, store: { allItems: [{}] }, itemsStore: { allItems: [{}] } }
       } })
       app.use(i18n)
       // Match Nuxt's server boundary; only the fallback is rendered before hydration.

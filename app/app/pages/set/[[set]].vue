@@ -436,7 +436,7 @@ const allSetsLocalized = computed(() =>
 )
 
 const setSlug = computed(() => route.params.set as string | undefined)
-const startPicks = useOpeningView('set-picks', () => items.settled, () =>
+const startPicks = useOpeningView('set-picks', () => !!items.allItems.length, () =>
   setSlug.value ? [] : mostSold(allSets.value).map((s) => ({
     id: s.url_name as string,
     name: localItemName(s),

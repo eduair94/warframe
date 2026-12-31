@@ -29,7 +29,7 @@
         </client-only>
       </header>
 
-      <MarketTool :waiting="!itemsStore.settled && !!fallbackRows.length">
+      <MarketTool :ready="!!itemsStore.allItems.length" :failed="itemsStore.failed" :kept="!!fallbackRows.length" :retrying="itemsStore.requested" @retry="itemsStore.requestCatalogue()">
         <template #fallback>
           <SeoFallbackTable
             :caption="t('flip.hero.eyebrow')"
@@ -314,7 +314,7 @@ const filtered = computed<any[]>(() => {
 // SSR-only crawlable snapshot for <SeoFallbackTable> (see that component for
 // why): top 40 of the same filtered+sorted list the live table renders
 // (default sort: opportunity score, descending).
-const fallbackRows = useOpeningView('flip', () => itemsStore.settled, () =>
+const fallbackRows = useOpeningView('flip', () => !!itemsStore.allItems.length, () =>
   filtered.value.slice(0, 40).map((row) => ({
     key: row.url_name,
     href: row.url_name.endsWith('_set') ? localePath('/set/' + row.url_name) : mkt(row.url_name),

@@ -155,7 +155,7 @@ for (const locale of locales) {
       const refinementLabel = labelContext.exports.label.value
       const app = vue.createSSRApp({ ssrRender, setup: () => ({
         t: useI18n({ useScope: 'local', messages: farmingMessages }).t,
-        fallbackRows: scope.fallbackRows, refinementLabel, settled: true,
+        fallbackRows: scope.fallbackRows, refinementLabel, ready: true, loadError: false, retry() {},
       }) })
       app.use(i18n)
       app.use(router)

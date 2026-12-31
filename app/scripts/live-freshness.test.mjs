@@ -464,7 +464,7 @@ for (const locale of Object.keys(messages)) {
     const i18n = createI18n({ legacy: false, locale, messages })
     const app = vue.createSSRApp({ ssrRender: pageRender, setup: () => {
       const { t } = useI18n({ useScope: 'local', messages })
-      return { ...f.state, t, store: { settled: true }, fallbackRows: [{ key: 'a', name: 'Retained Item', href: '/items/a', cells: ['90p', '100p', '110p', '100'] }] }
+      return { ...f.state, t, store: { allItems: [{}] }, fallbackRows: [{ key: 'a', name: 'Retained Item', href: '/items/a', cells: ['90p', '100p', '110p', '100'] }] }
     } })
     app.use(i18n)
     // Match Nuxt's server boundary explicitly. Rendering the default slot or

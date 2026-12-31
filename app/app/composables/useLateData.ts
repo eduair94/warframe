@@ -8,8 +8,10 @@ export function useLateData<T>(load: () => Promise<T | null>, { server = true } 
   const nuxtApp = useNuxtApp()
   const data = shallowRef<T | null>(null)
   const failed = ref(false)
-  const settled = computed(() => failed.value || data.value !== null)
+  const ready = computed(() => data.value !== null)
+  const settled = computed(() => failed.value || ready.value)
   const read = async () => {
+    failed.value = false
     data.value = await load().catch(() => null)
     failed.value = data.value === null
   }
@@ -19,5 +21,5 @@ export function useLateData<T>(load: () => Promise<T | null>, { server = true } 
     arrived = read()
     onServerPrefetch(() => arrived)
   }
-  return { data, failed, settled, arrived }
+  return { data, failed, ready, settled, arrived, retry: read }
 }

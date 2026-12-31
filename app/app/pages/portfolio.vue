@@ -175,7 +175,7 @@ const lightItems = computed<any[]>(() =>
     thumb: i.thumb,
   })),
 )
-const categoryOptions = useOpeningView<string[]>('portfolio-categories', () => itemsStore.settled, () => categoryOptionsFor(allItems.value))
+const categoryOptions = useOpeningView<string[]>('portfolio-categories', () => !!itemsStore.allItems.length, () => categoryOptionsFor(allItems.value))
 // Step 2 is scoped to the chosen chip (Baymard "search within category").
 const searchItems = computed<any[]>(() =>
   category.value === 'All'

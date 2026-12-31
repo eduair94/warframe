@@ -20,11 +20,11 @@
             </a>
             <div class="an-hero__deal-sub">+{{ topDeal.pctFromAtl.toFixed(0) }}% {{ t('timing.hero.dealSub', { days: topDeal.dataDays }) }}</div>
           </div>
-          <div v-else-if="!settled" class="an-hero__hold" aria-hidden="true"></div>
+          <div v-else-if="!ready" class="an-hero__hold" aria-hidden="true"></div>
         </client-only>
       </header>
 
-      <MarketTool :waiting="!settled">
+      <MarketTool :ready="ready" :failed="loadError" :kept="!!fallbackRows.length" @retry="retry">
         <template #fallback>
           <SeoFallbackTable
             :caption="t('timing.eyebrow')"
@@ -172,7 +172,7 @@ import { useDisplay } from 'vuetify'
 const { t } = useI18n()
 const { localItemName } = useLocalizedName()
 
-const { items, meta, loadError, settled } = await useLateMarketAnalytics('timing')
+const { items, meta, loadError, ready, retry } = await useLateMarketAnalytics('timing')
 
 const { mobile } = useDisplay()
 const isMobile = computed(() => mobile.value)
@@ -263,7 +263,7 @@ const filtered = computed<any[]>(() => {
 // SSR-only crawlable snapshot for <SeoFallbackTable> (see that component for
 // why): top 150 of the already-filtered/sorted board (closest-to-low first by
 // default, matching the live table's opening sort).
-const fallbackRows = useOpeningView('timing', () => settled.value, () =>
+const fallbackRows = useOpeningView('timing', () => ready.value, () =>
   filtered.value.slice(0, 40).map((row) => ({
     key: row.url_name,
     href: mkt(row.url_name),

@@ -15,7 +15,7 @@
           </div>
         </header>
 
-      <MarketTool :waiting="!store.settled && !!fallbackRows.length">
+      <MarketTool :ready="!!store.allItems.length" :failed="store.failed" :kept="!!fallbackRows.length" :retrying="store.requested" @retry="store.requestCatalogue()">
         <template #fallback>
           <SeoFallbackTable
             :caption="t('live.eyebrow')"
@@ -448,7 +448,7 @@ usePageReset(filtered, page, pageCount)
 // default-filtered, default-sorted `filtered` list the live table renders,
 // via the same live-or-static formatters — on SSR the live socket hasn't
 // connected yet, so these fall through to the static daily-sync numbers.
-const fallbackRows = useOpeningView('live', () => store.settled, () =>
+const fallbackRows = useOpeningView('live', () => !!store.allItems.length, () =>
   filtered.value.slice(0, 150).map((row) => ({
     key: row.url_name,
     href: mkt(row.url_name),

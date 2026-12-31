@@ -22,11 +22,11 @@
             </a>
             <div class="an-hero__deal-sub">{{ t('movers.hero.dealSub', { price: fmtPlat(priceOf(topDeal)), vol: fmtPlat(topDeal.volume) }) }}</div>
           </div>
-          <div v-else-if="!settled" class="an-hero__hold" aria-hidden="true"></div>
+          <div v-else-if="!ready" class="an-hero__hold" aria-hidden="true"></div>
         </client-only>
       </header>
 
-      <MarketTool :waiting="!settled">
+      <MarketTool :ready="ready" :failed="loadError" :kept="!!fallbackRows.length" @retry="retry">
         <template #fallback>
           <SeoFallbackTable
             :caption="t('movers.eyebrow')"
@@ -166,7 +166,7 @@ const { t } = useI18n()
 const localePath = useLocalePath()
 const { localItemName } = useLocalizedName()
 
-const { items, meta, loadError, settled } = await useLateMarketAnalytics('movers')
+const { items, meta, loadError, ready, retry } = await useLateMarketAnalytics('movers')
 
 const { mobile } = useDisplay()
 const isMobile = computed(() => mobile.value)
@@ -266,7 +266,7 @@ const filtered = computed<any[]>(() => {
 // until enough daily history accumulates); volume is the one metric this
 // page's board options guarantee is always populated (same robust choice
 // index.vue's fallback makes for the home table).
-const fallbackRows = useOpeningView('movers', () => settled.value, () =>
+const fallbackRows = useOpeningView('movers', () => ready.value, () =>
   items.value
     .slice()
     .sort((a, b) => (b.volume || 0) - (a.volume || 0))

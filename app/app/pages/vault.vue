@@ -1,7 +1,7 @@
 <template>
   <div class="an va">
     <!-- Without the prices every holding would be worth 0p. -->
-    <MarketTool :waiting="!itemsStore.settled && hasHoldings">
+    <MarketTool :ready="itemsStore.settled || !hasHoldings">
       <template #fallback>
         <!-- The vault lives in localStorage, so the server has nothing to render
              for a specific player. Ship the static explainer instead of an
