@@ -10,7 +10,7 @@ const LAYERS = '.v-dialog.v-overlay--active, .v-navigation-drawer--temporary.v-n
 /** The browser answers in a few milliseconds. If it never did, the page could not be left. */
 const ANSWER_MS = 1000
 
-export default defineNuxtPlugin(() => {
+export default defineNuxtPlugin((nuxtApp) => {
   const router = useRouter()
   /** The entry of the layer is the current one. */
   let onTop = false
@@ -70,7 +70,8 @@ export default defineNuxtPlugin(() => {
   })
   router.afterEach(() => { setTimeout(sync) })
 
-  onNuxtReady(() => {
+  // Not onNuxtReady: it waits until the browser is idle, and on a phone the first touch comes before that.
+  nuxtApp.hooks.hookOnce('app:suspense:resolve', () => {
     // Loaded again with a layer open: the layer is gone and its entry is not.
     onTop = !!window.history.state?.layer
     delete router.options.history.state.layer

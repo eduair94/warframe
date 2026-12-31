@@ -64,7 +64,9 @@ async function visit(entries, ...paths) {
   await settle()
   let ready
   runInNewContext(code, {
-    exports: {}, defineNuxtPlugin: run => run(), useRouter: () => router, onNuxtReady: (fn) => { ready = fn },
+    exports: {}, useRouter: () => router,
+    // Only this moment: to wait for an idle browser lost the first touch on a phone.
+    defineNuxtPlugin: run => run({ hooks: { hookOnce: (name, fn) => { if (name === 'app:suspense:resolve') ready = fn } } }),
     window, document, setTimeout, clearTimeout, MutationObserver: class { constructor(fn) { seen = fn } observe() {} },
     KeyboardEvent: class { constructor(type, init) { Object.assign(this, { type, ...init }) } },
   })
