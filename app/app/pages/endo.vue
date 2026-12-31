@@ -912,7 +912,8 @@ const sourceStats = computed(() => {
   }
 })
 
-usePageReset([flipFiltered, sourceFiltered, direction], page, computed(() => (direction.value === 'flip' ? flipPageCount : sourcePageCount).value))
+const shownRows = computed<unknown[]>(() => (direction.value === 'flip' ? flipFiltered : sourceFiltered).value)
+usePageReset([shownRows, direction], page, computed(() => (direction.value === 'flip' ? flipPageCount : sourcePageCount).value))
 
 // SSR-only crawlable snapshot for <SeoFallbackTable> (see that component for
 // why). The page has two independent ledgers gated by `direction` (default

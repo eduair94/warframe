@@ -320,11 +320,14 @@ test('the star chart says that it is loading until its drops and their prices ar
   const map = use()
   const loaded = map.load()
   assert.equal(map.loading.value, true)
-  drops({ nodes: [], planets: [] })
+  drops({ planets: [{ planet: 'Ceres', nodes: [{ location: 'Kiste', gameMode: 'Defense', rotations: [] }] }] })
   await loaded
-  assert.equal(map.loading.value, true, 'without the prices every world is worth nothing')
+  assert.equal(map.loading.value, true)
+  assert.deepEqual([map.planets.value.length, map.richest.value], [0, null], 'without the prices every world is worth nothing')
   items.settled = true
-  assert.equal(map.loading.value, false)
+  assert.deepEqual([map.loading.value, map.richest.value], [false, null], 'the prices did not come')
+  items.allItems = [{ item_name: 'Forma', market: {} }]
+  assert.deepEqual([map.loading.value, map.richest.value.planet], [false, 'Ceres'])
 })
 
 test('a page with rows of its own draws no picture from the store before it is up', async () => {

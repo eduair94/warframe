@@ -33,9 +33,9 @@
     </header>
 
     <div class="sc-stats">
-      <div class="sc-stat"><div class="sc-stat__num">{{ stats.planets }}</div><div class="sc-stat__lbl">{{ t('starChart.stats.worldsCharted') }}</div></div>
-      <div class="sc-stat"><div class="sc-stat__num is-gold">{{ fmtPlat(stats.topValue) }}</div><div class="sc-stat__lbl">{{ t('starChart.stats.bestDrop') }}</div></div>
-      <div class="sc-stat"><div class="sc-stat__num is-teal">{{ stats.nodes }}</div><div class="sc-stat__lbl">{{ t('starChart.stats.missionsPriced') }}</div></div>
+      <div class="sc-stat"><div class="sc-stat__num">{{ planets.length ? stats.planets : '—' }}</div><div class="sc-stat__lbl">{{ t('starChart.stats.worldsCharted') }}</div></div>
+      <div class="sc-stat"><div class="sc-stat__num is-gold">{{ planets.length ? fmtPlat(stats.topValue) : '—' }}</div><div class="sc-stat__lbl">{{ t('starChart.stats.bestDrop') }}</div></div>
+      <div class="sc-stat"><div class="sc-stat__num is-teal">{{ planets.length ? stats.nodes : '—' }}</div><div class="sc-stat__lbl">{{ t('starChart.stats.missionsPriced') }}</div></div>
       <div class="sc-stat">
         <div class="sc-stat__num">{{ stats.topNode ? stats.topNode.location : '—' }}</div>
         <div class="sc-stat__lbl">{{ t('starChart.stats.topFarmNode') }}</div>

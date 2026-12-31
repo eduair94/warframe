@@ -52,7 +52,6 @@ export function useDropMap() {
   const base = useApiBase()
 
   const reading = ref(true)
-  // Without the prices every world is worth nothing, and the first of the list is any of them.
   const loading = computed(() => reading.value || !items.settled)
   const rawPlanets = ref<any[]>([])
 
@@ -92,8 +91,9 @@ export function useDropMap() {
     })
   }
 
+  // Without the prices every world is worth nothing, and the best one is any of them: no worlds until then.
   const planets = computed<DropPlanet[]>(() =>
-    rawPlanets.value.map((p) => {
+    (items.allItems.length ? rawPlanets.value : []).map((p) => {
       const nodes = (p.nodes || []).map((n: any) => {
         const rotations = (n.rotations || []).map((rot: any) => {
           const value = (rot.rewards || []).reduce(

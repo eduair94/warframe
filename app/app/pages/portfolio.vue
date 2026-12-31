@@ -94,7 +94,7 @@
       <section v-else class="pf-list">
         <div class="d-flex align-center justify-space-between mb-2">
           <span class="text-caption text-medium-emphasis">{{ t('portfolio.watching', { n: watchlist.length }) }}</span>
-          <span class="text-subtitle-2">{{ t('portfolio.totalValue') }} <strong>{{ itemsStore.settled ? totalValue.toFixed(0) + 'p' : '…' }}</strong></span>
+          <span class="text-subtitle-2">{{ t('portfolio.totalValue') }} <strong>{{ allItems.length ? totalValue.toFixed(0) + 'p' : itemsStore.failed ? '—' : '…' }}</strong></span>
         </div>
         <v-row data-tour="alerts-list" dense>
           <v-col v-for="entry in enrichedWatchlist" :key="entry.url_name" cols="12" sm="6" md="4">

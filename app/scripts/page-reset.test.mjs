@@ -64,6 +64,32 @@ test('a list that does not come from the catalogue still goes back after a refre
   assert.equal(page.value, 1)
 })
 
+test('the rows come after the page: the number in the address stays, whatever comes first', async () => {
+  const rows = n => Array.from({ length: n }, (_, i) => i)
+  for (const several of [false, true]) {
+    const store = globalThis.testItems = shallowReactive({ allItems: [] })
+    const late = ref([]), min = ref(0), kind = ref('a'), page = ref(3)
+    const filtered = computed(() => store.allItems.length < 0 ? [] : late.value.filter(i => i >= min.value))
+    usePageReset(several ? [filtered, kind] : filtered, page, computed(() => Math.max(1, Math.ceil(filtered.value.length / 10))))
+    store.allItems = [1]
+    await nextTick()
+    assert.equal(page.value, 3, 'the catalogue came first')
+    late.value = rows(160)
+    await nextTick()
+    assert.equal(page.value, 3)
+    min.value = 200
+    await nextTick()
+    assert.equal(page.value, 1, 'a filter without matches')
+    if (!several) continue
+    min.value = 0
+    await nextTick()
+    page.value = 2
+    kind.value = 'b'
+    await nextTick()
+    assert.equal(page.value, 1, 'another list')
+  }
+})
+
 test('no table resets its page each time its rows are computed', async () => {
   const dir = new URL('../app/pages/', import.meta.url)
   for (const file of (await readdir(dir)).filter(name => name.endsWith('.vue'))) {
