@@ -1,4 +1,6 @@
 import assert from 'node:assert/strict'
+import { once } from 'node:events'
+import { createServer, request } from 'node:http'
 import { test } from 'node:test'
 import { tsImport } from 'tsx/esm/api'
 import * as vue from 'vue'
@@ -38,25 +40,51 @@ test('loaded messages keep the visitor language', async () => {
   assert.match(html, new RegExp(errorMessages.es.error404.homeCta))
 })
 
-test('an address that is no text is a 404 at once; every readable one passes', async () => {
-  globalThis.defineEventHandler = (handler) => handler
-  globalThis.createError = (fields) => Object.assign(new Error('refused'), fields)
-  const moved = []
-  globalThis.sendRedirect = (event, to, code) => { moved.push([event.path, code, to]); return 'moved' }
+/** Asks the real middleware, below the real h3: it decodes `event.path` before a middleware sees it. */
+async function askMiddleware(t) {
+  const { createApp, createError, defineEventHandler, sendRedirect, toNodeListener } = await import('h3')
+  Object.assign(globalThis, { createError, defineEventHandler, sendRedirect })
   globalThis.tidyAddress = (await tsImport('../server/utils/tidy-address.ts', import.meta.url)).tidyAddress
   const { default: handler } = await import('../server/middleware/bad-address.ts')
-  const check = (event) => handler({ method: 'GET', ...event })
-  for (const path of ['/set/%FF', '/%E0%A4%A']) assert.throws(() => check({ path }), { statusCode: 404 })
+  const app = createApp({ onError: () => {} })
+  app.use(handler)
+  app.use(defineEventHandler(() => 'page'))
+  const server = createServer(toNodeListener(app)).listen(0, '127.0.0.1')
+  await once(server, 'listening')
+  t.after(() => server.close())
+  // http.request sends the path as written; fetch would tidy it first.
+  return async (path, method = 'GET') => {
+    const [response] = await once(request({ port: server.address().port, host: '127.0.0.1', path, method, agent: false }).end(), 'response')
+    response.resume()
+    return [response.statusCode, response.headers.location].filter(Boolean).join(' ')
+  }
+}
+
+test('an address that is no text, or the path of a picture, is a 404 at once; every readable one passes', async (t) => {
+  const ask = await askMiddleware(t)
+  for (const path of ['/set/%FF', '/%E0%A4%A']) assert.equal(await ask(path), '404', path)
   // The path of a picture of warframe.market is no page of ours, below whatever page a crawler found it.
   for (const path of ['/ja/items/images/en/thumbs/heat.49a8.128x128.png', '/set/sub_icons/weapon/prime_head_128x128.png']) {
-    assert.throws(() => check({ path }), { statusCode: 404 })
+    assert.equal(await ask(path), '404', path)
   }
-  for (const path of ['/set/saryn_prime_set', '/es/gu%C3%ADa?q=%FF', '/', '/zh-hans/set/https:%2F%2Fwarframe.market%2Fitems%2FAsh', '/_ipx/w_200/https://warframe.market/a.png', '/Circuit', '/?next=//ES/x']) {
-    assert.equal(check({ path }), undefined, path)
+  for (const path of ['/set/saryn_prime_set', '/es/gu%C3%ADa?q=%FF', '/', '/zh-hans/set/https:%2F%2Fwarframe.market%2Fitems%2FAsh', '/_ipx/w_200/https://warframe.market/a.png', '/Circuit', '/?next=//ES/x', '/%09/evil.test', '/%5Cevil.test', '/%2Fevil.test']) {
+    assert.equal(await ask(path), '200', path)
   }
-  assert.deepEqual(moved, [])
+})
 
-  for (const path of ['//circuit', '/ZH-HANS/circuit?a=1&b=??', '/Es', '///RU//set/x', '//evil.test/a', '/\\\\evil.test', '//\\evil.test']) assert.equal(check({ path }), 'moved', path)
-  assert.deepEqual(moved.map(([, code, to]) => `${code} ${to}`), ['301 /circuit', '301 /zh-hans/circuit?a=1&b=??', '301 /es', '301 /ru//set/x', '301 /evil.test/a', '301 /evil.test', '301 /evil.test'])
-  assert.equal(check({ path: '//circuit', method: 'POST' }), undefined)
+test('an address with only its form wrong moves to the right one, and never to another site', async (t) => {
+  const ask = await askMiddleware(t)
+  const moves = {
+    '//circuit': '/circuit', '/ZH-HANS/circuit?a=1&b=??': '/zh-hans/circuit?a=1&b=??', '/Es': '/es', '/Es?a=/B': '/es?a=/B', '///RU//set/x': '/ru//set/x',
+    '//evil.test/a': '/evil.test/a', '/\\\\evil.test': '/evil.test', '//\\evil.test': '/evil.test',
+    // A tab, a backslash or a line break stays escaped: decoded, a browser reads the first two as `//evil.test`.
+    '//%09/evil.test': '/%09/evil.test', '//%09%5Cevil.test': '/%09%5Cevil.test', '//%5Cevil.test': '/%5Cevil.test', '//%0A/x': '/%0A/x',
+    '/RU/set/%D0%9B': '/ru/set/%D0%9B', '//%E4%BD%A0': '/%E4%BD%A0', '/ES/a%3Fb': '/es/a%3Fb',
+  }
+  for (const [from, to] of Object.entries(moves)) {
+    assert.equal(await ask(from), `301 ${to}`, from)
+    assert.equal(new URL(to, 'https://tennoledger.com').host, 'tennoledger.com', to)
+  }
+  assert.equal(await ask('//circuit', 'POST'), '200')
+  for (const raw of ['//\t/evil.test', '//\u4f60']) assert.equal(tidyAddress(raw), raw, 'left alone')
 })
