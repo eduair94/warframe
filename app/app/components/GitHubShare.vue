@@ -153,7 +153,7 @@ export default {
 }
 
 .github-card {
-  background: linear-gradient(135deg, #1f1f2f 0%, #2c2c54 100%);
+  background: linear-gradient(135deg, var(--ink-dark) 0%, #2c2c54 100%);
 }
 
 .gap-2 > * {

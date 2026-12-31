@@ -152,11 +152,11 @@ async function onSignOut() {
   position: relative;
 }
 .acct__avatar {
-  border: 1px solid rgba(200, 168, 92, 0.55);
+  border: 1px solid rgba(var(--orokin-rgb), 0.55);
 }
 .acct__avatar.is-supporter {
   border: 2px solid var(--gold-ink);
-  box-shadow: 0 0 8px rgba(231, 207, 149, 0.7);
+  box-shadow: 0 0 8px rgba(var(--gold-ink-rgb), 0.7);
 }
 .acct__supporter {
   margin-top: 4px;
@@ -192,8 +192,8 @@ async function onSignOut() {
   color: var(--ink-dim);
 }
 .acct__list {
-  background: #12142a !important;
-  border: 1px solid rgba(200, 168, 92, 0.28);
+  background: var(--hull) !important;
+  border: 1px solid rgba(var(--orokin-rgb), 0.28);
   min-width: 238px;
 }
 .acct__head {
@@ -230,19 +230,19 @@ async function onSignOut() {
   color: var(--rose);
 }
 .acct__divider {
-  border-color: rgba(200, 168, 92, 0.2) !important;
+  border-color: rgba(var(--orokin-rgb), 0.2) !important;
 }
 .acct__list :deep(.v-list-item-title) {
   font-family: 'Rajdhani', sans-serif;
   font-weight: 600;
   letter-spacing: 0.04em;
   font-size: 0.94rem;
-  color: #c3c8dc;
+  color: var(--cloud);
 }
 .acct__list :deep(.v-list-item .v-icon) {
   color: var(--slate);
 }
 .acct__list :deep(.v-list-item:hover) {
-  background: rgba(200, 168, 92, 0.1);
+  background: rgba(var(--orokin-rgb), 0.1);
 }
 </style>

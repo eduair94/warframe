@@ -42,7 +42,7 @@
             </button>
           </div>
           <div v-if="formaMode" class="sc3-forma-note">
-            <v-icon size="13" color="#e7cf95">mdi-star-four-points</v-icon>
+            <v-icon size="13" color="var(--gold-ink)">mdi-star-four-points</v-icon>
             <i18n-t keypath="starChart3d.forma.note" tag="span">
               <template #n><b>{{ formaPlanets.size }}</b></template>
             </i18n-t>
@@ -148,7 +148,7 @@
           <p>{{ t('starChart3d.loading') }}</p>
         </div>
         <div v-else-if="!planets.length" class="sc3-load">
-          <v-icon color="#c8a85c" size="38">mdi-orbit</v-icon>
+          <v-icon color="var(--orokin)" size="38">mdi-orbit</v-icon>
           <p>{{ t('starChart3d.empty.title') }}</p>
           <span>{{ t('starChart3d.empty.hint') }}</span>
         </div>
@@ -163,7 +163,7 @@
                   <div class="an-eyebrow">{{ t('starChart3d.panel.missionsCount', { n: selectedData.nodeCount }, selectedData.nodeCount) }}</div>
                   <h2 class="sc3-panel__title">{{ selectedData.planet }}</h2>
                   <div v-if="focusItem" class="sc3-panel__focus">
-                    <v-icon size="12" color="#7ff0eb">mdi-diamond-stone</v-icon>
+                    <v-icon size="12" color="var(--energy-ink)">mdi-diamond-stone</v-icon>
                     <i18n-t keypath="starChart3d.panel.showingSources" tag="span">
                       <template #item><strong>{{ focusItem }}</strong></template>
                     </i18n-t>
@@ -209,8 +209,8 @@
                     <span class="sc3-node__id">
                       <span class="sc3-node__name">
                         {{ node.location }}
-                        <v-icon v-if="focusItem && nodeHasFocusItem(node)" size="11" color="#7ff0eb" class="sc3-node__mark">mdi-diamond-stone</v-icon>
-                        <v-icon v-if="formaMode && nodeHasForma(node)" size="12" color="#e7cf95" class="sc3-node__mark" :title="t('starChart3d.forma.nodeTip')">mdi-vector-triangle</v-icon>
+                        <v-icon v-if="focusItem && nodeHasFocusItem(node)" size="11" color="var(--energy-ink)" class="sc3-node__mark">mdi-diamond-stone</v-icon>
+                        <v-icon v-if="formaMode && nodeHasForma(node)" size="12" color="var(--gold-ink)" class="sc3-node__mark" :title="t('starChart3d.forma.nodeTip')">mdi-vector-triangle</v-icon>
                       </span>
                       <span class="sc3-node__mode">{{ node.gameMode }}<template v-if="node.isEvent"> · {{ t('starChart3d.panel.event') }}</template></span>
                     </span>
@@ -277,7 +277,7 @@
                 </v-btn>
               </div>
               <div class="sc3-item-actions">
-                <v-btn size="small" variant="outlined" color="#7ff0eb" @click="openDrops(findItem)">{{ t('starChart3d.panel.fullDropData') }}</v-btn>
+                <v-btn size="small" variant="outlined" color="var(--energy-ink)" @click="openDrops(findItem)">{{ t('starChart3d.panel.fullDropData') }}</v-btn>
               </div>
               <ul class="sc3-nodes">
                 <li v-for="(hit, i) in itemHits.hits" :key="i" class="sc3-hit">
@@ -299,7 +299,7 @@
 
       <!-- WebGL fallback -->
       <div v-if="unsupported" class="sc3-fallback">
-        <v-icon color="#c8a85c" size="40">mdi-video-3d-off</v-icon>
+        <v-icon color="var(--orokin)" size="40">mdi-video-3d-off</v-icon>
         <p>{{ t('starChart3d.fallback.text') }}</p>
         <NuxtLink :to="localePath('/star-chart')" class="sc3-fallback__link">{{ t('starChart3d.fallback.link') }}</NuxtLink>
         <ul v-if="planets.length" class="sc3-fallback__list">
@@ -338,7 +338,7 @@ import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { parseStarSystem, sortByOrbit, starSystemOf, worldPicture, type StarSystem } from '~/utils/starSystems'
 
 const { loading, planets, planetsByName, maxValue, stats, load, rewardMeta, sortedRewards } = useDropMap()
-const { rewardIsForma } = useFormaRelics()
+const { rewardIsForma } = useFormaRelics({ server: false })
 const { itemThumb } = useItemThumb()
 const { mobile } = useDisplay()
 const route = useRoute()
@@ -751,13 +751,6 @@ function valueClass(v: number): string {
   return 'is-low'
 }
 
-function rarityColor(rarity: string): string {
-  const r = (rarity || '').toLowerCase()
-  if (r === 'legendary') return '#35d6d0'
-  if (r === 'rare') return '#e7cf95'
-  if (r === 'uncommon') return '#b6c0cc'
-  return '#c08457'
-}
 
 function fmtPlat(n: number): string {
   const v = Number(n) || 0
@@ -857,7 +850,7 @@ onBeforeUnmount(() => {
   position: absolute;
   width: 46px;
   height: 46px;
-  border: 1px solid rgba(200, 168, 92, 0.5);
+  border: 1px solid rgba(var(--orokin-rgb), 0.5);
 }
 .sc3-hud__corner--tl {
   top: 10px;
@@ -892,7 +885,7 @@ onBeforeUnmount(() => {
   font-weight: 700;
   font-size: clamp(1.4rem, 3.2vw, 2.2rem);
   line-height: 1.05;
-  color: #f2ead6;
+  color: var(--ivory);
   margin: 2px 0 4px;
   text-shadow: 0 2px 18px rgba(3, 4, 10, 0.9);
 }
@@ -903,7 +896,7 @@ onBeforeUnmount(() => {
 .sc3-tau-note {
   max-width: 400px;
   margin: 0 0 8px;
-  color: #cfd4e4;
+  color: var(--moon);
   font-family: 'Rajdhani', sans-serif;
   font-size: 0.95rem;
   text-shadow: 0 1px 8px rgba(3, 4, 10, 0.95);
@@ -923,15 +916,15 @@ onBeforeUnmount(() => {
   text-decoration: none;
 }
 .sc3-2d:hover {
-  color: #aef6f2;
+  color: var(--energy-pale);
   text-decoration: underline;
 }
 .sc3-guide-btn {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  background: rgba(200, 168, 92, 0.08);
-  border: 1px solid rgba(200, 168, 92, 0.45);
+  background: rgba(var(--orokin-rgb), 0.08);
+  border: 1px solid rgba(var(--orokin-rgb), 0.45);
   cursor: pointer;
   padding: 4px 12px;
   font-family: 'Rajdhani', sans-serif;
@@ -943,14 +936,14 @@ onBeforeUnmount(() => {
   clip-path: polygon(7px 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%, 0 7px);
 }
 .sc3-guide-btn:hover {
-  background: rgba(200, 168, 92, 0.16);
+  background: rgba(var(--orokin-rgb), 0.16);
 }
 .sc3-forma-btn {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  background: rgba(79, 179, 191, 0.08);
-  border: 1px solid rgba(79, 179, 191, 0.45);
+  background: rgba(var(--teal-rgb), 0.08);
+  border: 1px solid rgba(var(--teal-rgb), 0.45);
   cursor: pointer;
   padding: 4px 12px;
   font-family: 'Rajdhani', sans-serif;
@@ -962,7 +955,7 @@ onBeforeUnmount(() => {
   clip-path: polygon(7px 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%, 0 7px);
 }
 .sc3-forma-btn:hover {
-  background: rgba(79, 179, 191, 0.16);
+  background: rgba(var(--teal-rgb), 0.16);
 }
 .sc3-forma-btn.is-on {
   background: var(--gold-ink);
@@ -980,7 +973,7 @@ onBeforeUnmount(() => {
   font-size: 0.76rem;
   color: #cbd0e0;
   background: rgba(10, 11, 20, 0.7);
-  border: 1px solid rgba(212, 175, 90, 0.3);
+  border: 1px solid rgba(var(--gold-rgb), 0.3);
   padding: 5px 10px;
   clip-path: polygon(7px 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%, 0 7px);
 }
@@ -996,7 +989,7 @@ onBeforeUnmount(() => {
   text-decoration: underline;
 }
 .sc3-reward.is-forma {
-  background: rgba(231, 207, 149, 0.08);
+  background: rgba(var(--gold-ink-rgb), 0.08);
   box-shadow: inset 2px 0 0 var(--gold-ink);
 }
 .sc3-reward.is-forma .sc3-reward__name {
@@ -1011,7 +1004,7 @@ onBeforeUnmount(() => {
   gap: 18px;
   /* read-only chip — stays pointer-events:none so orbiting works across it */
   background: rgba(10, 11, 20, 0.55);
-  border: 1px solid rgba(200, 168, 92, 0.22);
+  border: 1px solid rgba(var(--orokin-rgb), 0.22);
   padding: 8px 14px;
   clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
 }
@@ -1097,9 +1090,9 @@ onBeforeUnmount(() => {
   font-size: 0.75rem;
   text-transform: uppercase;
   letter-spacing: 0.07em;
-  color: #9aa0b8;
+  color: var(--haze);
   background: rgba(10, 11, 20, 0.62);
-  border: 1px solid rgba(200, 168, 92, 0.22);
+  border: 1px solid rgba(var(--orokin-rgb), 0.22);
   clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
 }
 .sc3-controls__item {
@@ -1119,7 +1112,7 @@ onBeforeUnmount(() => {
 .sc3-controls__sep {
   width: 1px;
   height: 14px;
-  background: rgba(200, 168, 92, 0.3);
+  background: rgba(var(--orokin-rgb), 0.3);
 }
 
 /* world-to-world navigator dock */
@@ -1132,7 +1125,7 @@ onBeforeUnmount(() => {
   align-items: stretch;
   pointer-events: auto;
   background: rgba(10, 11, 20, 0.72);
-  border: 1px solid rgba(200, 168, 92, 0.35);
+  border: 1px solid rgba(var(--orokin-rgb), 0.35);
   clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
 }
 .sc3-dock__pic {
@@ -1152,13 +1145,13 @@ onBeforeUnmount(() => {
 }
 .sc3-dock__arrow:hover {
   color: var(--gold-ink);
-  background: rgba(200, 168, 92, 0.08);
+  background: rgba(var(--orokin-rgb), 0.08);
 }
 .sc3-dock__name {
   background: none;
   border: none;
-  border-left: 1px solid rgba(200, 168, 92, 0.25);
-  border-right: 1px solid rgba(200, 168, 92, 0.25);
+  border-left: 1px solid rgba(var(--orokin-rgb), 0.25);
+  border-right: 1px solid rgba(var(--orokin-rgb), 0.25);
   cursor: pointer;
   min-width: 172px;
   white-space: nowrap;
@@ -1168,7 +1161,7 @@ onBeforeUnmount(() => {
   font-size: 0.88rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #f2ead6;
+  color: var(--ivory);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1205,7 +1198,7 @@ onBeforeUnmount(() => {
 }
 .sc3-load p {
   font-size: 1.05rem;
-  color: #cfd4e4;
+  color: var(--moon);
   margin: 0;
 }
 .sc3-load span {
@@ -1215,7 +1208,7 @@ onBeforeUnmount(() => {
 .sc3-load__orbit {
   width: 52px;
   height: 52px;
-  border: 2px solid rgba(200, 168, 92, 0.25);
+  border: 2px solid rgba(var(--orokin-rgb), 0.25);
   border-top-color: var(--orokin);
   border-radius: 50%;
   animation: sc3-spin 0.9s linear infinite;
@@ -1237,7 +1230,7 @@ onBeforeUnmount(() => {
   flex-direction: column;
   pointer-events: auto;
   background: linear-gradient(180deg, rgba(12, 13, 24, 0.92), rgba(8, 9, 17, 0.96));
-  border: 1px solid rgba(200, 168, 92, 0.28);
+  border: 1px solid rgba(var(--orokin-rgb), 0.28);
   clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
   backdrop-filter: blur(4px);
 }
@@ -1247,7 +1240,7 @@ onBeforeUnmount(() => {
   justify-content: space-between;
   gap: 10px;
   padding: 14px 14px 10px 16px;
-  border-bottom: 1px solid rgba(200, 168, 92, 0.18);
+  border-bottom: 1px solid rgba(var(--orokin-rgb), 0.18);
 }
 .sc3-panel__title {
   font-family: 'Cinzel', serif;
@@ -1288,7 +1281,7 @@ onBeforeUnmount(() => {
   margin-top: 3px;
 }
 .sc3-panel__focus strong {
-  color: #aef6f2;
+  color: var(--energy-pale);
 }
 .sc3-panel__wiki {
   display: flex;
@@ -1313,7 +1306,7 @@ onBeforeUnmount(() => {
   color: var(--energy-ink);
 }
 .sc3-panel__wiki .sc3-panel__wiki-map:hover {
-  color: #aef6f2;
+  color: var(--energy-pale);
 }
 .sc3-node__mark {
   vertical-align: 1px;
@@ -1346,7 +1339,7 @@ onBeforeUnmount(() => {
   color: inherit;
 }
 .sc3-node__head:hover {
-  background: rgba(200, 168, 92, 0.05);
+  background: rgba(var(--orokin-rgb), 0.05);
 }
 .sc3-node__id {
   flex: 1;
@@ -1403,7 +1396,7 @@ onBeforeUnmount(() => {
   text-decoration: none;
 }
 .sc3-node__details:hover {
-  color: #aef6f2;
+  color: var(--energy-pale);
   text-decoration: underline;
 }
 .sc3-rot {
@@ -1423,16 +1416,16 @@ onBeforeUnmount(() => {
   height: 18px;
   display: grid;
   place-items: center;
-  color: #0c0d18;
+  color: var(--night);
 }
 .sc3-rot__badge[data-rot='A'] {
-  background: #6fae9b;
+  background: var(--rotation-a);
 }
 .sc3-rot__badge[data-rot='B'] {
   background: var(--orokin);
 }
 .sc3-rot__badge[data-rot='C'] {
-  background: #cf7b57;
+  background: var(--rotation-c);
 }
 .sc3-rot__badge[data-rot='D'] {
   background: #9a7bcf;
@@ -1455,7 +1448,7 @@ onBeforeUnmount(() => {
   opacity: 0.75;
 }
 .sc3-reward.is-focus {
-  background: rgba(53, 214, 208, 0.08);
+  background: rgba(var(--energy-rgb), 0.08);
   box-shadow: inset 2px 0 0 var(--energy);
 }
 .sc3-reward.is-focus .sc3-reward__name {
@@ -1514,7 +1507,7 @@ onBeforeUnmount(() => {
   white-space: nowrap;
 }
 .sc3-reward__vol.is-thin {
-  color: #e0a3a3;
+  color: var(--rose-pale);
 }
 .sc3-dot {
   width: 8px;
@@ -1594,7 +1587,7 @@ onBeforeUnmount(() => {
 .sc3-fallback p {
   font-family: 'Rajdhani', sans-serif;
   font-size: 1.05rem;
-  color: #cfd4e4;
+  color: var(--moon);
   margin: 0;
 }
 .sc3-fallback__link {
@@ -1625,7 +1618,7 @@ onBeforeUnmount(() => {
 .sc3-about__title {
   font-family: 'Cinzel', serif;
   font-size: 1.45rem;
-  color: #f2ead6;
+  color: var(--ivory);
   margin: 4px 0 10px;
 }
 .sc3-about p {
@@ -1729,7 +1722,7 @@ onBeforeUnmount(() => {
     border-left: none;
     border-right: none;
     border-bottom: none;
-    border-top: 1px solid rgba(200, 168, 92, 0.35);
+    border-top: 1px solid rgba(var(--orokin-rgb), 0.35);
   }
   .sc3-slide-enter-from,
   .sc3-slide-leave-to {

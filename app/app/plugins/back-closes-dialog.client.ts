@@ -1,23 +1,91 @@
 /**
  * "Back" with a dialog or the menu open closes it and stays on the page, as in any app of the phone.
  *
- * Vuetify does this too, but not when the page to go back to wrote its address with `replace`, and the page a
- * visitor arrives at always did: open a detail on the second page, press "Back", and the page was gone.
+ * An open layer is an entry of the history on top of its page, with the same address. Without it "Back" has
+ * nothing to take out: for somebody who came straight from a search, it left the site. The entry goes away with
+ * the layer, so the next "Back" is the one of the page. vue-router never learns about it: for the router an entry
+ * with the same address is one more visit, with its guards and its page view.
  */
 const LAYERS = '.v-dialog.v-overlay--active, .v-navigation-drawer--temporary.v-navigation-drawer--active'
+/** The browser answers in a few milliseconds. If it never did, the page could not be left. */
+const ANSWER_MS = 1000
 
 export default defineNuxtPlugin(() => {
   const router = useRouter()
-  let back = false
-  // Not `popstate`: the browser calls the router's own listener first, and the guards run before ours. This one
-  // is called together with the router, and not when the router undoes a "Back" that was refused.
-  router.options.history.listen(() => { back = true })
-  router.beforeEach((to, from) => {
-    if (!back || to.path === from.path || !document.querySelector(LAYERS)) return
+  /** The entry of the layer is the current one. */
+  let onTop = false
+  /** Our own step back, on its way. */
+  let leaving: Promise<void> | undefined
+  let arrived: (() => void) | undefined
+
+  function takeOut() {
+    leaving ??= new Promise<void>((resolve) => {
+      const timer = setTimeout(() => arrived?.(), ANSWER_MS)
+      arrived = () => {
+        clearTimeout(timer)
+        onTop = false
+        leaving = arrived = undefined
+        resolve()
+      }
+      window.history.back()
+    })
+    return leaving
+  }
+
+  async function sync() {
+    await leaving
+    const open = !!document.querySelector(LAYERS)
+    if (open === onTop) return
+    if (!open) return takeOut()
+    window.history.pushState({ ...window.history.state, layer: true }, '')
+    onTop = true
+  }
+
+  // On the way down, before the router and Vuetify hear of it.
+  window.addEventListener('popstate', (event) => {
+    if (arrived) {
+      event.stopImmediatePropagation()
+      return arrived()
+    }
+    const wasOnTop = onTop
+    onTop = !!event.state?.layer
+    // "Forward" to the entry of a layer that is closed.
+    if (onTop) {
+      event.stopImmediatePropagation()
+      return void sync()
+    }
+    // Several pages at once, from the list of the button: that one is for the router.
+    if (!wasOnTop || event.state?.position !== router.options.history.state.position) return
+    event.stopImmediatePropagation()
     // Each one already closes, and gives the focus back, with this key.
     const target = document.activeElement ?? document.body
     target.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))
-    return false
+    // One that stays, or another one under it, needs its entry again.
+    setTimeout(sync)
+  }, true)
+
+  // The next page takes the place of the layer.
+  router.beforeEach(async () => {
+    if (onTop) await takeOut()
   })
-  router.afterEach(() => { back = false })
+  router.afterEach(() => { setTimeout(sync) })
+
+  onNuxtReady(() => {
+    // Loaded again with a layer open: the layer is gone and its entry is not.
+    onTop = !!window.history.state?.layer
+    delete router.options.history.state.layer
+    void sync()
+    // Vuetify adds the box of the dialogs with the first one.
+    const watcher = new MutationObserver(() => {
+      attach()
+      void sync()
+    })
+    function attach() {
+      watcher.observe(document.body, { childList: true })
+      for (const box of document.querySelectorAll('.v-overlay-container, #site-navigation')) {
+        watcher.observe(box, { subtree: box.id !== 'site-navigation', childList: box.id !== 'site-navigation', attributeFilter: ['class'] })
+      }
+    }
+    attach()
+  })
 })

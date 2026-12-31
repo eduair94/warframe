@@ -51,8 +51,8 @@
 .an-console {
   position: relative;
   background:
-    radial-gradient(120% 90% at 100% 0%, rgba(200, 168, 92, 0.08) 0%, transparent 45%),
-    linear-gradient(180deg, #14162a 0%, #0b0c14 100%);
+    radial-gradient(120% 90% at 100% 0%, rgba(var(--orokin-rgb), 0.08) 0%, transparent 45%),
+    linear-gradient(180deg, var(--deep) 0%, #0b0c14 100%);
   border: 1px solid var(--orokin-line);
   clip-path: polygon(
     18px 0, 100% 0, 100% calc(100% - 18px),
@@ -71,7 +71,7 @@
   height: 7px;
   background: var(--orokin);
   transform: rotate(45deg);
-  box-shadow: 0 0 8px rgba(200, 168, 92, 0.6);
+  box-shadow: 0 0 8px rgba(var(--orokin-rgb), 0.6);
   z-index: 3;
 }
 
@@ -153,7 +153,7 @@
 .an-note {
   margin: 0;
   padding: 0 30px 22px;
-  color: #b4b9ca;
+  color: var(--pewter);
   font-size: 0.92rem;
   line-height: 1.55;
 }
@@ -161,7 +161,7 @@
 /* Hero "relic" card — the featured verdict, framed like an Orokin reliquary */
 .an-hero__deal {
   position: relative;
-  background: linear-gradient(160deg, rgba(200, 168, 92, 0.12), rgba(200, 168, 92, 0.02));
+  background: linear-gradient(160deg, rgba(var(--orokin-rgb), 0.12), rgba(var(--orokin-rgb), 0.02));
   border: 1px solid var(--orokin-line);
   clip-path: polygon(
     14px 0, 100% 0, 100% calc(100% - 14px),
@@ -191,7 +191,7 @@
   color: var(--gold-ink);
   margin: 6px 0 2px;
   font-variant-numeric: tabular-nums;
-  text-shadow: 0 0 18px rgba(200, 168, 92, 0.25);
+  text-shadow: 0 0 18px rgba(var(--orokin-rgb), 0.25);
 }
 .an-hero__deal-plat span {
   font-size: 1.1rem;
@@ -341,7 +341,7 @@
   transition: background 0.15s ease, color 0.15s ease;
 }
 .an-cats .v-chip:hover {
-  background: rgba(200, 168, 92, 0.12) !important;
+  background: rgba(var(--orokin-rgb), 0.12) !important;
   color: var(--gold-ink) !important;
 }
 .an-cats .v-chip.an-chip--on {
@@ -355,12 +355,12 @@
 }
 /* Buttons and notices of the tool directory, shared by its list and its detail pages. */
 .ct-warn { font-size: 0.78rem; line-height: 1.4; padding: 7px 10px; clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px); }
-.ct-warn--rmt { background: rgba(217, 138, 138, 0.14); border: 1px solid rgba(217, 138, 138, 0.5); color: #f0d2d2; }
-.ct-warn--partial { background: rgba(200, 168, 92, 0.1); border: 1px solid var(--orokin-line); color: #ece4d0; }
+.ct-warn--rmt { background: rgba(var(--rose-rgb), 0.14); border: 1px solid rgba(var(--rose-rgb), 0.5); color: #f0d2d2; }
+.ct-warn--partial { background: rgba(var(--orokin-rgb), 0.1); border: 1px solid var(--orokin-line); color: var(--parchment); }
 .ct-visit { flex: 1; text-align: center; font-family: var(--font-hud); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; font-size: 0.82rem; color: var(--on-gold); background: var(--orokin); text-decoration: none; padding: 9px 14px; clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px); }
 .ct-visit:hover { background: var(--gold-ink); }
 .ct-sub { font-family: var(--font-hud); font-size: 0.82rem; color: var(--gold-ink); text-decoration: none; padding: 9px 12px; border: 1px solid var(--orokin-line); }
-.ct-sub:hover { background: rgba(200, 168, 92, 0.12); }
+.ct-sub:hover { background: rgba(var(--orokin-rgb), 0.12); }
 
 /* Base inline pill for any background-highlighted label (tier / verified /
    safety / platform badges). Framework-level so no chip ever renders cramped:
@@ -478,19 +478,19 @@
   background-color: transparent;
 }
 .an-table tbody tr:hover {
-  background: rgba(200, 168, 92, 0.05);
+  background: rgba(var(--orokin-rgb), 0.05);
 }
 .an-table tbody tr.is-top {
-  background: rgba(200, 168, 92, 0.08);
+  background: rgba(var(--orokin-rgb), 0.08);
 }
 .an-table tbody tr.is-top td.col-name {
   color: var(--gold-ink);
 }
 .an-table td.grp-a {
-  background: rgba(53, 214, 208, 0.05);
+  background: rgba(var(--energy-rgb), 0.05);
 }
 .an-table td.grp-b {
-  background: rgba(200, 168, 92, 0.05);
+  background: rgba(var(--orokin-rgb), 0.05);
 }
 
 /* Content tables (`.is-cards`) hold prose, not dense numbers. Let their cells
@@ -562,7 +562,7 @@
   /* First cell = the card's title: gold, larger, no label. */
   .an-table.is-cards td.col-name {
     border-top: 0;
-    background: rgba(200, 168, 92, 0.08);
+    background: rgba(var(--orokin-rgb), 0.08);
     font-family: var(--font-display);
     color: var(--gold-ink);
     font-size: 1.02rem;
@@ -571,7 +571,7 @@
     display: none;
   }
   .an-table.is-cards tr.is-top td.col-name {
-    background: rgba(200, 168, 92, 0.18);
+    background: rgba(var(--orokin-rgb), 0.18);
   }
 }
 
@@ -739,14 +739,14 @@
   font-variant-numeric: tabular-nums;
 }
 .pill--good {
-  background: rgba(53, 214, 208, 0.14);
+  background: rgba(var(--energy-rgb), 0.14);
   color: var(--energy-hi);
-  border-color: rgba(53, 214, 208, 0.45);
+  border-color: rgba(var(--energy-rgb), 0.45);
 }
 .pill--alt {
-  background: rgba(200, 168, 92, 0.14);
+  background: rgba(var(--orokin-rgb), 0.14);
   color: var(--gold-ink);
-  border-color: rgba(200, 168, 92, 0.45);
+  border-color: rgba(var(--orokin-rgb), 0.45);
 }
 .pill--even {
   background: rgba(255, 255, 255, 0.05);
@@ -777,7 +777,7 @@
 }
 .an-card.is-top {
   border-color: var(--orokin-line);
-  background: linear-gradient(160deg, rgba(200, 168, 92, 0.08), var(--voidglass));
+  background: linear-gradient(160deg, rgba(var(--orokin-rgb), 0.08), var(--voidglass));
 }
 .an-card.is-top::before {
   content: '';
@@ -874,8 +874,8 @@
 .an-disclaimer.v-alert {
   font-family: var(--font-hud);
   letter-spacing: 0.02em;
-  background: rgba(53, 214, 208, 0.08) !important;
-  border: 1px solid rgba(53, 214, 208, 0.3) !important;
+  background: rgba(var(--energy-rgb), 0.08) !important;
+  border: 1px solid rgba(var(--energy-rgb), 0.3) !important;
   color: var(--ink) !important;
   border-radius: 0 !important;
 }

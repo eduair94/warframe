@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
-import { packAnalytics, unpackAnalytics } from '../app/utils/analytics-rows.ts'
+import { MARKET_ROWS, packAnalytics, unpackAnalytics } from '../app/utils/analytics-rows.ts'
 
 const ALL = ['url_name', 'item_name', 'thumb', 'tags', 'vaulted', 'sell', 'volume', 'avg_price', 'dataDays', 'change24h', 'change7d',
   'change30d', 'volatility', 'trend', 'atl', 'ath', 'pctFromAtl', 'pctFromAth', 'spark']
@@ -28,7 +28,9 @@ test('missing values, no answer and the filter', () => {
 
 for (const page of ['movers', 'timing', 'vault-spikes', 'volatility', 'vaulted-worth']) test(`${page}: asks for every field it reads`, () => {
   const source = readFileSync(new URL(`../app/pages/${page}.vue`, import.meta.url), 'utf8')
-  const list = source.match(/useMarketAnalytics\('[^']+', \[([^\]]+)\]/)[1].match(/\w+/g)
+  // The list of a page that ships its rows after the document is in MARKET_ROWS.
+  const late = source.match(/useLateMarketAnalytics\('([^']+)'\)/)?.[1]
+  const list = late ? MARKET_ROWS[late] : source.match(/useMarketAnalytics\('[^']+', \[([^\]]+)\]/)[1].match(/\w+/g)
   const rest = source.replace(/useMarketAnalytics\([^\]]+\]/, '')
   // A field is read as `row.field`, or by name when the page picks the period (`row[changeKey]`).
   const read = ALL.filter((field) => new RegExp(`\\b(?:row|r|a|b|topDeal)\\??\\.${field}\\b|'${field}'`).test(rest))

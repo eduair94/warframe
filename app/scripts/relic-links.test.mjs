@@ -10,6 +10,7 @@ import * as routerApi from 'vue-router'
 import { createI18n, useI18n } from 'vue-i18n'
 import farmingMessages from '../i18n/messages/relicFarming.ts'
 import { compile, declarations, locales, createLocalizedRouting } from './helpers/locale-routing.mjs'
+import { marketTool } from './helpers/ssr-component.mjs'
 
 const read = path => readFile(new URL(path, import.meta.url), 'utf8')
 const routePaths = ['/relics-value', '/relic-farming', '/forma-relics', '/relic/:relic?', '/guides/forma', '/star-chart-3d']
@@ -49,7 +50,7 @@ const fallbackHelpers = fallbackContext.exports
 const row = { url_name: 'lith_h7_relic', relicName: 'Lith H7', tier: 'Lith', relic: { volume: 4 }, rewards: [] }
 const forma = { row, count: 2, intactChance: 11, rarity: 'Uncommon', status: 'dropping' }
 function pageScope(filename, localePath) {
-  const context = { exports: {}, computed: vue.computed, useLocalePath: () => localePath,
+  const context = { exports: {}, computed: vue.computed, useOpeningView: (key, settled, view) => vue.computed(view), useLocalePath: () => localePath,
     filtered: vue.ref(filename === 'forma-relics.vue' ? [forma] : [row]),
     fmtPlat: String, fmtPct: String, statusLabel: String,
     ev: () => 2, evRaw: () => 3, relicSellNow: () => 1, platPerHour: () => 30,
@@ -154,13 +155,14 @@ for (const locale of locales) {
       const refinementLabel = labelContext.exports.label.value
       const app = vue.createSSRApp({ ssrRender, setup: () => ({
         t: useI18n({ useScope: 'local', messages: farmingMessages }).t,
-        fallbackRows: scope.fallbackRows, refinementLabel,
+        fallbackRows: scope.fallbackRows, refinementLabel, settled: true,
       }) })
       app.use(i18n)
       app.use(router)
       // Nuxt's server boundary renders only fallback slots. Throwing widgets
       // catch accidental promotion of data-dependent UI into the SSR hero.
       app.component('ClientOnly', { setup: (_, { slots }) => () => slots.fallback?.() ?? vue.h('span') })
+      app.component('MarketTool', marketTool)
       app.component('SeoFallbackTable', { props: ['caption', 'nameLabel', 'columns', 'rows'], setup: () => fallbackHelpers, ssrRender: fallbackRender })
       for (const tag of new Set([...descriptor.template.content.matchAll(/<(v-[a-z-]+|nuxt-link|DropLocationsDialog)/g)].map(match => match[1]))) {
         app.component(tag, { setup: () => () => { throw new Error(`${tag} escaped its client boundary`) } })

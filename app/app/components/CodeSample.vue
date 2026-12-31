@@ -13,7 +13,7 @@ const { t } = useI18n()
 <style scoped>
 .code-sample {
   position: relative;
-  background: #080910;
+  background: var(--abyss);
   border: 1px solid rgba(255, 255, 255, 0.08);
 }
 .code-sample pre {

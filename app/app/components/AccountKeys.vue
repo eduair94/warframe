@@ -19,7 +19,7 @@
           :label="t('access.keys.name')"
           :placeholder="t('access.keys.nameExample')"
         />
-        <v-checkbox v-model="canWrite" density="compact" hide-details color="#e7cf95" :label="t('access.keys.write')" />
+        <v-checkbox v-model="canWrite" density="compact" hide-details color="var(--gold-ink)" :label="t('access.keys.write')" />
         <button type="submit" class="ac-btn ac-btn--gold" :disabled="busy || !name.trim()">
           <v-icon size="17">mdi-key-plus</v-icon>
           <span>{{ t('access.keys.create') }}</span>

@@ -11,6 +11,7 @@
           <p class="an-lede">{{ t('volatility.hero.lede') }}</p>
         </div>
         <client-only>
+          <template #fallback><div class="an-hero__hold" aria-hidden="true"></div></template>
           <div v-if="topDeal" class="an-hero__deal">
             <div class="an-hero__deal-label">{{ t('volatility.hero.dealLabel') }}</div>
             <div class="an-hero__deal-plat">{{ topDeal.volatility.toFixed(1) }}<span>{{ t('volatility.hero.cv') }}</span></div>
@@ -19,10 +20,11 @@
             </a>
             <div class="an-hero__deal-sub">{{ t('volatility.hero.dealSub', { price: fmtPlat(priceOf(topDeal)), vol: fmtPlat(topDeal.volume) }) }}</div>
           </div>
+          <div v-else-if="!settled" class="an-hero__hold" aria-hidden="true"></div>
         </client-only>
       </header>
 
-      <client-only>
+      <MarketTool :waiting="!settled">
         <template #fallback>
           <SeoFallbackTable
             :caption="t('volatility.hero.title', { stable: t('volatility.hero.titleStable'), wild: t('volatility.hero.titleWild') })"
@@ -137,9 +139,9 @@
         </div>
 
         <div v-if="filtered.length > perPage" class="an-pager">
-          <v-pagination v-model="page" :length="pageCount" :total-visible="$vuetify.display.xs ? 3 : mobile ? 5 : 9" color="#d4af5a" @update:model-value="onPageChange"></v-pagination>
+          <v-pagination v-model="page" :length="pageCount" :total-visible="$vuetify.display.xs ? 3 : mobile ? 5 : 9" color="var(--gold)" @update:model-value="onPageChange"></v-pagination>
         </div>
-      </client-only>
+      </MarketTool>
     </div>
 
     <client-only>
@@ -161,10 +163,7 @@ const { t } = useI18n()
 const localePath = useLocalePath()
 const { localItemName } = useLocalizedName()
 
-const { items, meta, loadError } = await useMarketAnalytics('market-analytics-volatility', [
-  'url_name', 'item_name', 'thumb', 'tags', 'vaulted', 'sell', 'avg_price', 'spark',
-  'volume', 'dataDays', 'change7d', 'volatility', 'trend'
-])
+const { items, meta, loadError, settled } = await useLateMarketAnalytics('volatility')
 
 const { mobile } = useDisplay()
 
@@ -251,7 +250,7 @@ const filtered = computed<any[]>(() => {
 // SSR-only crawlable snapshot for <SeoFallbackTable> (see that component for
 // why): top 150 of the same most-volatile-first list the live table opens on.
 // `items` (and so `filtered`) comes from useAsyncData, populated during SSR.
-const fallbackRows = computed(() =>
+const fallbackRows = useOpeningView('volatility', () => settled.value, () =>
   filtered.value.slice(0, 150).map((row) => ({
     key: row.url_name,
     href: row.url_name.endsWith('_set') ? localePath('/set/' + row.url_name) : mkt(row.url_name),
@@ -350,7 +349,7 @@ onMounted(() => {
 
 <style scoped>
 .an-stat__num.is-bad {
-  color: #e57373;
+  color: var(--loss);
 }
 .pill--bad {
   background: rgba(229, 115, 115, 0.14);

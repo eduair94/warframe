@@ -8,7 +8,7 @@ import * as vue from 'vue'
 import * as serverRenderer from 'vue/server-renderer'
 import { createI18n, useI18n } from 'vue-i18n'
 import ts from 'typescript'
-import { loadSsrComponent } from './helpers/ssr-component.mjs'
+import { loadSsrComponent, marketTool } from './helpers/ssr-component.mjs'
 import navMessages from '../i18n/messages/nav.ts'
 import worthMessages from '../i18n/messages/vaultedWorth.ts'
 import vaultedMessages from '../i18n/messages/vaultedPage.ts'
@@ -61,11 +61,12 @@ for (const [page, namespace, slots] of pages) {
       const rows = hasData ? [{ key: 'test', href: 'https://warframe.market/items/bronco_prime_barrel', name: 'Bronco Prime Barrel', cells: ['1p', '25', '37'] }] : []
       const app = vue.createSSRApp({ ssrRender, setup: () => {
         const { t } = useI18n({ useScope: 'local', messages })
-        return { t, fallbackRows: rows, timeframeLabel: '7d' }
+        return { t, fallbackRows: rows, timeframeLabel: '7d', settled: true, store: { settled: true }, itemsStore: { settled: true } }
       } })
       app.use(i18n)
       // Match Nuxt's server boundary; only the fallback is rendered before hydration.
       app.component('ClientOnly', { setup: (_, { slots }) => () => slots.fallback?.() ?? vue.h('span') })
+      app.component('MarketTool', marketTool)
       app.component('SeoFallbackTable', fallbackTable)
       for (const tag of new Set([...template.content.matchAll(/<(v-[a-z-]+|CatalogueEmpty)/g)].map(match => match[1]))) {
         app.component(tag, { setup: () => () => { throw new Error(`${tag} escaped its client boundary`) } })

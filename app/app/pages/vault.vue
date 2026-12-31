@@ -1,6 +1,7 @@
 <template>
   <div class="an va">
-    <client-only>
+    <!-- Without the prices every holding would be worth 0p. -->
+    <MarketTool :waiting="!itemsStore.settled && hasHoldings">
       <template #fallback>
         <!-- The vault lives in localStorage, so the server has nothing to render
              for a specific player. Ship the static explainer instead of an
@@ -82,7 +83,7 @@
               auto-select-first
               clearable
               :label="t('vault.add.item')"
-              :no-data-text="t('vault.add.noMatches')"
+              :no-data-text="t(itemsStore.settled ? 'vault.add.noMatches' : 'marketFreshness.loading')"
               placeholder="Ash Prime Set"
               persistent-placeholder
               class="an-search va-picker"
@@ -162,7 +163,7 @@
               class="an-field"
               style="flex: 1 1 240px"
             ></v-select>
-            <v-btn variant="text" size="small" color="#4fb3bf" prepend-icon="mdi-download-outline" class="va-csv" @click="exportCsv">
+            <v-btn variant="text" size="small" color="var(--teal)" prepend-icon="mdi-download-outline" class="va-csv" @click="exportCsv">
               {{ t('vault.filters.export') }}
             </v-btn>
           </div>
@@ -179,7 +180,7 @@
               hide-details
               density="compact"
               inset
-              color="#4fb3bf"
+              color="var(--teal)"
               :label="t('vault.filters.liquidityAdjust')"
               class="an-toggle"
             ></v-switch>
@@ -199,7 +200,7 @@
             v-if="watchlistSeeds.length"
             variant="outlined"
             size="small"
-            color="#d4af5a"
+            color="var(--gold)"
             prepend-icon="mdi-bookmark-multiple-outline"
             @click="importFromWatchlist"
           >{{ t('vault.empty.importWatchlist', { n: watchlistSeeds.length }, watchlistSeeds.length) }}</v-btn>
@@ -307,7 +308,7 @@
                 <small class="an-sub">{{ row.category }}</small>
               </div>
               <nuxt-link class="va-iconbtn" :to="localePath(marketDestination(row))" :title="t('vault.row.open')">
-                <v-icon size="20" color="#4fb3bf">mdi-chevron-right</v-icon>
+                <v-icon size="20" color="var(--teal)">mdi-chevron-right</v-icon>
               </nuxt-link>
             </div>
 
@@ -372,7 +373,7 @@
         </div>
 
         <div v-if="filtered.length > perPage" class="an-pager">
-          <v-pagination v-model="page" :length="pageCount" :total-visible="$vuetify.display.xs ? 3 : isMobile ? 5 : 9" color="#d4af5a" @update:model-value="onPage"></v-pagination>
+          <v-pagination v-model="page" :length="pageCount" :total-visible="$vuetify.display.xs ? 3 : isMobile ? 5 : 9" color="var(--gold)" @update:model-value="onPage"></v-pagination>
         </div>
       </div>
 
@@ -383,7 +384,7 @@
       </v-alert>
 
       <DropLocationsDialog v-model="dropsDialog" :item-name="dropsItem" :thumb="dropsThumb" />
-    </client-only>
+    </MarketTool>
   </div>
 </template>
 
@@ -893,7 +894,7 @@ onMounted(() => {
   border-bottom: 1px solid transparent;
 }
 .va-edit :deep(input:hover) {
-  border-bottom-color: rgba(200, 168, 92, 0.4);
+  border-bottom-color: rgba(var(--orokin-rgb), 0.4);
 }
 .va-edit :deep(input:focus) {
   border-bottom-color: var(--orokin);
@@ -917,7 +918,7 @@ onMounted(() => {
   flex: none;
   color: var(--teal);
   background: transparent;
-  border: 1px solid rgba(79, 179, 191, 0.35);
+  border: 1px solid rgba(var(--teal-rgb), 0.35);
   width: 30px;
   height: 30px;
   display: grid;
@@ -928,17 +929,17 @@ onMounted(() => {
 }
 .va-iconbtn:hover {
   color: var(--gold-ink);
-  border-color: rgba(212, 175, 90, 0.5);
-  background: rgba(212, 175, 90, 0.08);
+  border-color: rgba(var(--gold-rgb), 0.5);
+  background: rgba(var(--gold-rgb), 0.08);
 }
 .va-iconbtn--danger {
   color: var(--rose);
-  border-color: rgba(217, 138, 138, 0.35);
+  border-color: rgba(var(--rose-rgb), 0.35);
 }
 .va-iconbtn--danger:hover {
   color: #f0a8a8;
-  border-color: rgba(217, 138, 138, 0.6);
-  background: rgba(217, 138, 138, 0.1);
+  border-color: rgba(var(--rose-rgb), 0.6);
+  background: rgba(var(--rose-rgb), 0.1);
 }
 
 /* Mobile card verdict row + editors. */
@@ -973,9 +974,9 @@ onMounted(() => {
 }
 
 .an-badge--vault {
-  background: rgba(138, 143, 163, 0.18);
+  background: rgba(var(--steel-rgb), 0.18);
   color: var(--silver);
-  border: 1px solid rgba(138, 143, 163, 0.4);
+  border: 1px solid rgba(var(--steel-rgb), 0.4);
 }
 
 @media (max-width: 700px) {

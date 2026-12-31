@@ -113,7 +113,7 @@
               density="compact"
               hide-details
               inset
-              color="#35d6d0"
+              color="var(--energy)"
               :label="t('comparison.filters.onlyPartsCheaper')"
               @update:model-value="onFilterToggle('only_parts_cheaper', $event)"
             ></v-switch>
@@ -122,7 +122,7 @@
               density="compact"
               hide-details
               inset
-              color="#c8a85c"
+              color="var(--orokin)"
               :label="t('comparison.filters.onlyResellHigher')"
               @update:model-value="onFilterToggle('only_resell_higher', $event)"
             ></v-switch>
@@ -224,7 +224,7 @@
                   {{ t('comparison.row.volSuffix', { vol: fmtPlat(row.set.volume) }) }}
                 </small>
               </div>
-              <v-icon color="#35d6d0">mdi-chevron-right</v-icon>
+              <v-icon color="var(--energy)">mdi-chevron-right</v-icon>
             </div>
             <div class="an-card__verdict">
               <span class="pill" :class="verdict(row).cls">
@@ -251,7 +251,7 @@
         </div>
 
         <div v-if="filtered.length > perPage" class="an-pager">
-          <v-pagination v-model="page" :length="pageCount" :total-visible="$vuetify.display.xs ? 3 : mobile ? 5 : 9" color="#c8a85c" @update:model-value="onPageChange"></v-pagination>
+          <v-pagination v-model="page" :length="pageCount" :total-visible="$vuetify.display.xs ? 3 : mobile ? 5 : 9" color="var(--orokin)" @update:model-value="onPageChange"></v-pagination>
         </div>
       </client-only>
     </div>

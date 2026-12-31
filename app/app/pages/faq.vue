@@ -221,10 +221,10 @@ onMounted(() => finishLoading())
 .ga-faq__q::after { content: '+'; position: absolute; right: 18px; top: 12px; color: var(--orokin); font-size: 1.3rem; }
 .ga-faq__item[open] .ga-faq__q::after { content: '−'; }
 .ga-faq__a { padding: 0 18px 16px; color: var(--mist); line-height: 1.65; font-size: 0.95rem; }
-.ga-faq__a :deep(.ga-inline) { color: var(--gold-ink); text-decoration: none; border-bottom: 1px solid rgba(200, 168, 92, 0.4); }
-.ga-faq__a :deep(.ga-inline:hover) { color: #f4e2b4; }
+.ga-faq__a :deep(.ga-inline) { color: var(--gold-ink); text-decoration: none; border-bottom: 1px solid rgba(var(--orokin-rgb), 0.4); }
+.ga-faq__a :deep(.ga-inline:hover) { color: var(--gold-pale); }
 .ga-faq__a :deep(strong) { color: var(--gold-ink); }
-.ga-faq__a :deep(code) { font-family: var(--font-hud); background: rgba(53, 214, 208, 0.1); border: 1px solid rgba(53, 214, 208, 0.25); color: var(--energy-hi); padding: 1px 6px; }
+.ga-faq__a :deep(code) { font-family: var(--font-hud); background: rgba(var(--energy-rgb), 0.1); border: 1px solid rgba(var(--energy-rgb), 0.25); color: var(--energy-hi); padding: 1px 6px; }
 
 .fq-cta { padding: 6px 30px 30px; }
 .fq-cta__btn {

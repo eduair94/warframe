@@ -140,7 +140,7 @@
             />
           </template>
           <div v-if="filteredRows.length > perPage" class="an-pager">
-            <v-pagination v-model="page" :length="pageCount" :total-visible="$vuetify.display.xs ? 3 : mobile ? 5 : 9" color="#d4af5a" @update:model-value="onPageChange"></v-pagination>
+            <v-pagination v-model="page" :length="pageCount" :total-visible="$vuetify.display.xs ? 3 : mobile ? 5 : 9" color="var(--gold)" @update:model-value="onPageChange"></v-pagination>
           </div>
         </client-only>
       </div>
@@ -280,13 +280,6 @@ useHead(() => (shouldIndex.value ? {} : { meta: [{ name: 'robots', content: 'noi
 
 // Reused helpers
 function prettify(s?: string) { return prettifySlug(s) }
-function rarityColor(r: string): string {
-  const k = (r || '').toLowerCase()
-  if (k === 'legendary') return '#35d6d0'
-  if (k === 'rare') return '#e7cf95'
-  if (k === 'uncommon') return '#b6c0cc'
-  return '#c08457'
-}
 function fmtChance(v: number) { return v >= 10 ? v.toFixed(0) : v.toFixed(2) }
 function onImgError(e: Event) { (e.target as HTMLImageElement).src = THUMB_PLACEHOLDER }
 

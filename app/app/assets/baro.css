@@ -8,8 +8,8 @@
 .bk-panel {
   min-width: 0;
   padding: 18px 20px 20px;
-  background: linear-gradient(160deg, rgba(200, 168, 92, 0.06), rgba(0, 0, 0, 0.2));
-  border: 1px solid rgba(200, 168, 92, 0.24);
+  background: linear-gradient(160deg, rgba(var(--orokin-rgb), 0.06), rgba(0, 0, 0, 0.2));
+  border: 1px solid rgba(var(--orokin-rgb), 0.24);
 }
 .bk-panel--wide { grid-column: 1 / -1; }
 .bk-panel h2 {
@@ -20,7 +20,7 @@
 .bk-sub {
   margin: 0 0 12px;
   max-width: 90ch;
-  color: #b4b9ca;
+  color: var(--pewter);
   font-size: 0.92rem;
   line-height: 1.5;
 }

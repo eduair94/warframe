@@ -8,7 +8,7 @@
     @submit="send"
   >
     <div v-if="ticketId" ref="thanks" class="fb-thanks" tabindex="-1">
-      <v-icon size="34" color="#35d6d0">mdi-check-circle-outline</v-icon>
+      <v-icon size="34" color="var(--energy)">mdi-check-circle-outline</v-icon>
       <p class="fb-thanks__title">{{ t('feedback.thanks') }}</p>
       <p>{{ t('feedback.ticket', { id: ticketId }) }}</p>
       <p v-if="email">{{ t('feedback.answer', { email }) }}</p>
@@ -16,7 +16,7 @@
 
     <template v-else>
       <v-radio-group v-model="kind" inline hide-details class="fb-kind" :label="t('feedback.kindLabel')">
-        <v-radio v-for="one in FEEDBACK_KINDS" :key="one" :value="one" :label="t(`feedback.kinds.${one}`)" color="#e7cf95" />
+        <v-radio v-for="one in FEEDBACK_KINDS" :key="one" :value="one" :label="t(`feedback.kinds.${one}`)" color="var(--gold-ink)" />
       </v-radio-group>
       <v-textarea
         v-model="message"
@@ -46,7 +46,7 @@
         v-if="kind === 'bug'"
         v-model="withTech"
         class="fb-tech"
-        color="#e7cf95"
+        color="var(--gold-ink)"
         persistent-hint
         :label="t('feedback.tech')"
         :hint="t('feedback.techHint', { path })"
@@ -171,7 +171,7 @@ async function send() {
   padding: 10px 0 4px;
   outline: none;
   text-align: center;
-  color: #c3c8dc;
+  color: var(--cloud);
   overflow-wrap: anywhere;
 }
 .fb-thanks__title {

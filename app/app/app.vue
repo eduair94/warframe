@@ -129,16 +129,20 @@ const currentNeedsCatalogue = computed(() => routeNeedsCatalogue(route.name, rou
 // Bootstrap belongs to the initial route. Refreshes follow the current one.
 const needsCatalogue = currentNeedsCatalogue.value
 const firstRowsOnly = opensWithFirstRows(route.name, route.query)
-const ownRowsOnly = opensWithOwnRows(route.name)
+const wholeInside = shipsWholeCatalogue(route.name, route.query)
+// What the server draws the page with. Only the summary of it travels (see shipsWholeCatalogue).
+let whole: WarframeItem[] | undefined
 const { data } = await useAsyncData('app-items', async (): Promise<PackedCatalogue | null> => {
   if (!needsCatalogue) return null
   const list = await fetchMarketData<WarframeItem[]>(catalogueUrl, CATALOGUE_FETCH).catch(() => null)
   if (!list?.length) return null
-  if (!firstRowsOnly && !ownRowsOnly) return packCatalogue(list)
-  return { ...packCatalogue(ownRowsOnly ? [] : openingItems(list)), summary: { total: list.length, freshness: catalogueFreshness(list, Date.now()) } }
+  if (wholeInside) return packCatalogue(list)
+  if (!firstRowsOnly) whole = list
+  return { ...packCatalogue(firstRowsOnly ? openingItems(list) : []), summary: { total: list.length, freshness: catalogueFreshness(list, Date.now()) } }
 })
 const catalogue = unpackCatalogue(data.value)
 const summary = data.value?.summary
+if (whole) items.setItems(whole)
 if (summary) {
   items.setOpening(catalogue, summary)
 } else if (catalogue.length) {

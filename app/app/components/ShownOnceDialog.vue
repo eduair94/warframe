@@ -29,7 +29,7 @@ const { t } = useI18n()
 <style scoped src="~/assets/account-panels.css"></style>
 <style scoped>
 .so-text {
-  color: #c3c8dc;
+  color: var(--cloud);
   font-size: 0.92rem;
   line-height: 1.55;
   margin: 0 0 14px;

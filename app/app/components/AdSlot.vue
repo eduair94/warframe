@@ -121,7 +121,7 @@ onBeforeUnmount(() => {
   margin-bottom: 4px;
   font-size: 0.75rem;
   letter-spacing: 0.06em;
-  color: #9aa0b8;
+  color: var(--haze);
 }
 .ad-slot__link {
   display: inline-block;

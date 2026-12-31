@@ -9,7 +9,7 @@ import * as renderer from 'vue/server-renderer'
 import { createI18n, useI18n } from 'vue-i18n'
 import ts from 'typescript'
 import messages from '../i18n/messages/live.ts'
-import { loadSsrComponent } from './helpers/ssr-component.mjs'
+import { loadSsrComponent, marketTool } from './helpers/ssr-component.mjs'
 
 const compile = source => ts.transpileModule(source, {
   compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS },
@@ -311,7 +311,8 @@ const header = elements(tree, 'header').find(node => hasClass(node, 'an-hero'))
 const pulse = elements(tree, 'div').find(node => hasClass(node, 'live-pulse'))
 assert.ok(header && pulse, 'actual live header and pulse exist')
 test('actual AST exposes the hero to SSR and gates every verdict and advice on book freshness', () => {
-  const clientBoundaries = elements(tree, 'client-only')
+  assert.equal(elements(tree, 'client-only').length, 0)
+  const clientBoundaries = elements(tree, 'MarketTool')
   assert.equal(clientBoundaries.length, 1)
   assert.equal(elements(clientBoundaries[0], 'header').some(node => hasClass(node, 'an-hero')), false)
   const badges = elements(tree, 'MarketVerdictBadge')
@@ -463,12 +464,13 @@ for (const locale of Object.keys(messages)) {
     const i18n = createI18n({ legacy: false, locale, messages })
     const app = vue.createSSRApp({ ssrRender: pageRender, setup: () => {
       const { t } = useI18n({ useScope: 'local', messages })
-      return { ...f.state, t, fallbackRows: [{ key: 'a', name: 'Retained Item', href: '/items/a', cells: ['90p', '100p', '110p', '100'] }] }
+      return { ...f.state, t, store: { settled: true }, fallbackRows: [{ key: 'a', name: 'Retained Item', href: '/items/a', cells: ['90p', '100p', '110p', '100'] }] }
     } })
     app.use(i18n)
     // Match Nuxt's server boundary explicitly. Rendering the default slot or
     // allowing attributes to fall through would make this an invalid SSR test.
     app.component('ClientOnly', { inheritAttrs: false, setup: (_, { slots }) => () => slots.fallback?.() ?? vue.h('span') })
+    app.component('MarketTool', marketTool)
     app.component('SeoFallbackTable', fallbackTable)
     app.component('SortTh', sortHeader)
     const interactive = new Set([...page.template.content.matchAll(/<(v-[a-z-]+)/g)].map(match => match[1]))

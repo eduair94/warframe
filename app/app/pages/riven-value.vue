@@ -200,7 +200,7 @@
           </div>
 
           <div v-if="gradedAuctions.length > perPage" class="an-pager">
-            <v-pagination v-model="page" :length="pageCount" :total-visible="$vuetify.display.xs ? 3 : isMobile ? 5 : 9" color="#d4af5a"></v-pagination>
+            <v-pagination v-model="page" :length="pageCount" :total-visible="$vuetify.display.xs ? 3 : isMobile ? 5 : 9" color="var(--gold)"></v-pagination>
           </div>
         </template>
       </client-only>
@@ -566,7 +566,7 @@ onMounted(() => {
   color: var(--gain);
 }
 .rv-neg {
-  color: #e57373;
+  color: var(--loss);
 }
 .rv-chips {
   display: flex;
@@ -593,14 +593,14 @@ onMounted(() => {
   border-color: var(--gain) !important;
 }
 .rv-chip--neg.rv-chip--on {
-  background: #e57373 !important;
+  background: var(--loss) !important;
   color: #2a0f0f !important;
-  border-color: #e57373 !important;
+  border-color: var(--loss) !important;
 }
 .rv-estimate {
   margin-top: 16px;
-  background: rgba(212, 175, 90, 0.06);
-  border: 1px solid rgba(212, 175, 90, 0.35);
+  background: rgba(var(--gold-rgb), 0.06);
+  border: 1px solid rgba(var(--gold-rgb), 0.35);
   border-radius: 12px;
   padding: 16px 20px;
 }
@@ -666,7 +666,7 @@ onMounted(() => {
   white-space: nowrap;
 }
 .rv-attr--pos {
-  background: rgba(76, 175, 125, 0.16);
+  background: rgba(var(--gain-rgb), 0.16);
   color: #74d3a3;
 }
 .rv-attr--neg {
@@ -689,12 +689,12 @@ onMounted(() => {
   height: 40px;
   font-size: 1.2rem;
 }
-.rv-grade--s { background: var(--gold); color: #17131f; }
-.rv-grade--a { background: rgba(76, 175, 125, 0.9); color: #10241a; }
-.rv-grade--b { background: rgba(79, 179, 191, 0.85); color: #08222a; }
+.rv-grade--s { background: var(--gold); color: var(--on-accent); }
+.rv-grade--a { background: rgba(var(--gain-rgb), 0.9); color: #10241a; }
+.rv-grade--b { background: rgba(var(--teal-rgb), 0.85); color: #08222a; }
 .rv-grade--c { background: rgba(255, 255, 255, 0.14); color: #cfd3e0; }
 .rv-grade--d { background: rgba(224, 164, 88, 0.2); color: #e0a458; }
-.rv-grade--f { background: rgba(229, 115, 115, 0.2); color: #e57373; }
+.rv-grade--f { background: rgba(229, 115, 115, 0.2); color: var(--loss); }
 .rv-status {
   text-transform: capitalize;
   font-weight: 700;

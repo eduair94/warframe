@@ -148,7 +148,7 @@
         </div>
 
         <div v-if="filtered.length > perPage" class="an-pager">
-          <v-pagination v-model="page" :length="pageCount" :total-visible="$vuetify.display.xs ? 3 : isMobile ? 5 : 9" color="#d4af5a" @update:model-value="onPageChange"></v-pagination>
+          <v-pagination v-model="page" :length="pageCount" :total-visible="$vuetify.display.xs ? 3 : isMobile ? 5 : 9" color="var(--gold)" @update:model-value="onPageChange"></v-pagination>
         </div>
       </client-only>
     </div>
@@ -455,7 +455,7 @@ onMounted(() => finishLoading())
 
 <style scoped>
 .an-hero__deal-plat.is-up { color: var(--gain); }
-.an-stat__num.is-bad { color: #e57373; }
+.an-stat__num.is-bad { color: var(--loss); }
 .an-spark { display: inline-flex; align-items: center; vertical-align: middle; }
 .an-spark--wide :deep(svg) { width: 100%; height: 34px; }
 .vw-reason { display: block; color: var(--ash); font-size: 0.75rem; line-height: 1.35; margin-top: 2px; }
@@ -466,5 +466,5 @@ onMounted(() => finishLoading())
    local base .pill override used to leak (wrong display mode left min-width
    + the ::before diamond active), making WATCH render as a plain boxed
    button instead of the shared compact pill. */
-.pill--watch { background: rgba(200, 168, 92, 0.16); color: var(--gold-ink); border-color: rgba(200, 168, 92, 0.45); }
+.pill--watch { background: rgba(var(--orokin-rgb), 0.16); color: var(--gold-ink); border-color: rgba(var(--orokin-rgb), 0.45); }
 </style>

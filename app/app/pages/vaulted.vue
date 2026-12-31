@@ -23,7 +23,7 @@
 
       <PrimeResurgenceLinks />
 
-      <client-only>
+      <MarketTool :waiting="!itemsStore.settled && !!fallbackRows.length">
         <template #fallback>
           <p v-if="!fallbackRows.length" class="an-empty">{{ t('vaultedPage.empty') }}</p>
           <SeoFallbackTable
@@ -51,7 +51,7 @@
             <v-chip v-for="c in categoryOptions" :key="c" :value="c" role="button" :aria-pressed="category === c" size="small">{{ t('vaultedPage.categories.' + c) }}</v-chip>
           </v-chip-group>
           <div class="an-toggles">
-            <v-switch v-model="setsOnly" density="compact" hide-details inset color="#4caf7d" :label="t('vaultedPage.filters.setsOnly')" @update:model-value="onToggle('sets_only', $event)"></v-switch>
+            <v-switch v-model="setsOnly" density="compact" hide-details inset color="var(--gain)" :label="t('vaultedPage.filters.setsOnly')" @update:model-value="onToggle('sets_only', $event)"></v-switch>
           </div>
           <div class="an-count">{{ t('vaultedPage.filters.count', { n: filtered.length }, filtered.length) }}</div>
         </section>
@@ -106,7 +106,7 @@
                 <div class="an-card__name">{{ localItemName(row) }}<span v-if="isFullSet(row)" class="an-badge">{{ t('vaultedPage.row.set') }}</span></div>
                 <small class="an-sub">{{ t('vaultedPage.row.catVol', { cat: t('vaultedPage.categories.' + categoryOf(row.tags)), vol: fmtPlat(row.market.volume) }) }}</small>
               </div>
-              <v-icon color="#4fb3bf">mdi-open-in-new</v-icon>
+              <v-icon color="var(--teal)">mdi-open-in-new</v-icon>
             </div>
             <div class="an-card__blocks">
               <div class="an-block an-block--full">
@@ -119,9 +119,9 @@
         </div>
 
         <div v-if="filtered.length > perPage" class="an-pager">
-          <v-pagination v-model="page" :length="pageCount" :total-visible="$vuetify.display.xs ? 3 : isMobile ? 5 : 9" color="#d4af5a" @update:model-value="onPageChange"></v-pagination>
+          <v-pagination v-model="page" :length="pageCount" :total-visible="$vuetify.display.xs ? 3 : isMobile ? 5 : 9" color="var(--gold)" @update:model-value="onPageChange"></v-pagination>
         </div>
-      </client-only>
+      </MarketTool>
     </div>
 
     <client-only>
@@ -202,7 +202,7 @@ const filtered = computed<any[]>(() => {
 // why): top 150 vaulted items by price — the same default sort the live table
 // opens on. `filtered` comes from the items store (`itemsStore.allItems`),
 // which is populated during SSR.
-const fallbackRows = computed(() =>
+const fallbackRows = useOpeningView('vaulted', () => itemsStore.settled, () =>
   filtered.value.slice(0, 150).map((row) => ({
     key: row.url_name,
     href: isFullSet(row) ? localePath('/set/' + row.url_name) : mkt(row.url_name),

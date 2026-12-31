@@ -46,7 +46,7 @@
           </li>
           <!-- A dedication, in the owner's own words: the same in every language. -->
           <li lang="en">
-            Made with <v-icon size="14" color="#d98a8a" aria-label="love" role="img">mdi-heart</v-icon> by
+            Made with <v-icon size="14" color="var(--rose)" aria-label="love" role="img">mdi-heart</v-icon> by
             <a class="foot__link" href="https://www.linkedin.com/in/eduardo-airaudo/" target="_blank" rel="noopener noreferrer">Eduardo Airaudo</a>
             thinking about you T 💜
           </li>

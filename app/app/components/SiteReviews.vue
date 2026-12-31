@@ -87,8 +87,8 @@ const summary = computed(() => {
 .site-reviews {
   margin: 0 0 20px;
   padding: 20px;
-  background: linear-gradient(180deg, #14162a 0%, #0e0f1c 100%);
-  border: 1px solid rgba(200, 168, 92, 0.28);
+  background: linear-gradient(180deg, var(--deep) 0%, var(--dusk) 100%);
+  border: 1px solid rgba(var(--orokin-rgb), 0.28);
   clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
 }
 .site-reviews__head {
@@ -115,7 +115,7 @@ const summary = computed(() => {
   width: min(320px, 66vw);
   white-space: normal;
   padding: 16px;
-  background: #0d0f1b;
+  background: var(--pit);
   border: 1px solid rgba(255, 255, 255, 0.09);
 }
 .site-review__stars { display: inline-flex; color: var(--orokin); }

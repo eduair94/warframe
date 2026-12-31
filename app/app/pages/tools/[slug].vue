@@ -20,11 +20,11 @@
           <p class="td-oneliner">{{ research?.oneLiner || desc }}</p>
           <!-- Facts, not controls: people tapped these when they looked like buttons. -->
           <ul class="td-badges">
-            <li v-if="tool.self"><v-icon size="18" color="#e7cf95" aria-hidden="true">mdi-star-four-points</v-icon>{{ t('toolDetail.self.thisSite') }}</li>
-            <li><v-icon size="18" color="#e7cf95" aria-hidden="true">mdi-medal-outline</v-icon>{{ tierLabel }}</li>
-            <li v-if="tool.verified"><v-icon size="18" color="#35d6d0" aria-hidden="true">mdi-check-decagram</v-icon>{{ t('communityTools.verified') }}</li>
+            <li v-if="tool.self"><v-icon size="18" color="var(--gold-ink)" aria-hidden="true">mdi-star-four-points</v-icon>{{ t('toolDetail.self.thisSite') }}</li>
+            <li><v-icon size="18" color="var(--gold-ink)" aria-hidden="true">mdi-medal-outline</v-icon>{{ tierLabel }}</li>
+            <li v-if="tool.verified"><v-icon size="18" color="var(--energy)" aria-hidden="true">mdi-check-decagram</v-icon>{{ t('communityTools.verified') }}</li>
             <li class="td-safety" :class="'is-' + (research?.safety.rating || 'safe')"><v-icon size="18" aria-hidden="true">mdi-shield-half-full</v-icon>{{ safetyLabel }}</li>
-            <li v-if="tool.platforms.length"><v-icon size="18" color="#9ba1b9" aria-hidden="true">mdi-devices</v-icon>{{ tool.platforms.map((p) => t('communityTools.platform.' + p)).join(', ') }}</li>
+            <li v-if="tool.platforms.length"><v-icon size="18" color="var(--ink-dim)" aria-hidden="true">mdi-devices</v-icon>{{ tool.platforms.map((p) => t('communityTools.platform.' + p)).join(', ') }}</li>
           </ul>
           <div class="td-hero__actions">
             <a class="ct-visit" :href="tool.url" target="_blank" rel="noopener nofollow" @click="onVisit">{{ stores.find(store => store.url === tool?.url)?.name || t('communityTools.visit') }}</a>
@@ -364,17 +364,17 @@ onMounted(() => finishLoading())
 .td-hero__actions .ct-visit { flex: 0 0 auto; }
 .td-warn { margin-top: 14px; }
 
-.td-verdict__tier.is-essential { background: var(--energy) !important; color: #06201f !important; }
+.td-verdict__tier.is-essential { background: var(--energy) !important; color: var(--on-energy) !important; }
 .td-verdict__tier.is-recommended { background: var(--orokin) !important; color: var(--on-gold) !important; }
-.td-verdict__tier.is-avoid { background: rgba(217,138,138,0.2) !important; color: #f0d2d2 !important; }
+.td-verdict__tier.is-avoid { background: rgba(var(--rose-rgb), 0.2) !important; color: #f0d2d2 !important; }
 .td-badges { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0 0 16px; padding: 0; list-style: none; color: var(--mist); font-family: var(--font-hud); font-size: 1rem; }
 .td-badges li { display: inline-flex; align-items: center; gap: 6px; }
 .td-safety.is-safe { color: var(--energy); }
 .td-safety.is-caution { color: var(--orokin); }
 .td-safety.is-risky { color: var(--rose); }
 
-.td-selfref { margin: 0 30px 8px; padding: 16px 18px; display: flex; flex-direction: column; gap: 8px; background: rgba(79, 179, 191, 0.06); border: 1px solid rgba(79, 179, 191, 0.32); border-left: 3px solid var(--energy); clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px); }
-.td-selfref.is-enhancer { background: rgba(200, 168, 92, 0.07); border-color: var(--orokin-line); border-left-color: var(--orokin); }
+.td-selfref { margin: 0 30px 8px; padding: 16px 18px; display: flex; flex-direction: column; gap: 8px; background: rgba(var(--teal-rgb), 0.06); border: 1px solid rgba(var(--teal-rgb), 0.32); border-left: 3px solid var(--energy); clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px); }
+.td-selfref.is-enhancer { background: rgba(var(--orokin-rgb), 0.07); border-color: var(--orokin-line); border-left-color: var(--orokin); }
 .td-selfref__label { font-family: var(--font-hud); text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.75rem; color: var(--energy); }
 .td-selfref.is-enhancer .td-selfref__label { color: var(--gold-ink); }
 .td-selfref__body { color: var(--pearl); font-size: 0.94rem; line-height: 1.55; }
@@ -425,7 +425,7 @@ onMounted(() => finishLoading())
 .td-verdict__reason { color: var(--mist); font-size: 0.9rem; line-height: 1.55; margin: 0; }
 .td-safetybox { padding: 16px; }
 .td-safetybox.is-caution { border-color: var(--orokin-line); }
-.td-safetybox.is-risky { border-color: rgba(217, 138, 138, 0.5); }
+.td-safetybox.is-risky { border-color: rgba(var(--rose-rgb), 0.5); }
 .td-safety__rating { font-family: var(--font-display); font-size: 1.05rem; margin-bottom: 6px; }
 .td-safetybox.is-safe .td-safety__rating { color: var(--energy); }
 .td-safetybox.is-caution .td-safety__rating { color: var(--orokin); }

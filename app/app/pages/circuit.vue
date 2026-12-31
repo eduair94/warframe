@@ -280,8 +280,8 @@ onBeforeUnmount(() => {
   padding: 8px 30px 18px;
 }
 .cir-now__col {
-  background: linear-gradient(160deg, rgba(200, 168, 92, 0.07), rgba(0, 0, 0, 0.22));
-  border: 1px solid rgba(200, 168, 92, 0.22);
+  background: linear-gradient(160deg, rgba(var(--orokin-rgb), 0.07), rgba(0, 0, 0, 0.22));
+  border: 1px solid rgba(var(--orokin-rgb), 0.22);
   clip-path: polygon(13px 0, 100% 0, 100% calc(100% - 13px), calc(100% - 13px) 100%, 0 100%, 0 13px);
   padding: 16px 18px;
 }
@@ -307,7 +307,7 @@ onBeforeUnmount(() => {
   clip-path: polygon(4px 0, 100% 0, 100% calc(100% - 4px), calc(100% - 4px) 100%, 0 100%, 0 4px);
 }
 .cir-now__tag--sp {
-  background: rgba(217, 138, 138, 0.18);
+  background: rgba(var(--rose-rgb), 0.18);
   color: #e6a3a3;
 }
 .cir-now__group {
@@ -328,8 +328,8 @@ onBeforeUnmount(() => {
   min-height: 40px;
   padding: 6px 12px;
   color: var(--ink);
-  background: rgba(53, 214, 208, 0.1);
-  border: 1px solid rgba(53, 214, 208, 0.3);
+  background: rgba(var(--energy-rgb), 0.1);
+  border: 1px solid rgba(var(--energy-rgb), 0.3);
   clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
 }
 .cir-chip:hover,
@@ -337,9 +337,9 @@ onBeforeUnmount(() => {
   border-color: var(--gold-ink);
 }
 .cir-chip--sp {
-  background: rgba(200, 168, 92, 0.12);
-  border-color: rgba(200, 168, 92, 0.4);
-  color: #f4e2b4;
+  background: rgba(var(--orokin-rgb), 0.12);
+  border-color: rgba(var(--orokin-rgb), 0.4);
+  color: var(--gold-pale);
 }
 .cir-now__note {
   color: var(--ash);
@@ -392,7 +392,7 @@ onBeforeUnmount(() => {
   min-height: 32px;
   margin: 2px 6px 2px 0;
   color: var(--pearl);
-  text-decoration: underline dotted rgba(200, 168, 92, 0.7);
+  text-decoration: underline dotted rgba(var(--orokin-rgb), 0.7);
   text-underline-offset: 4px;
 }
 .cir-inline:hover {
@@ -413,7 +413,7 @@ onBeforeUnmount(() => {
   color: var(--pearl);
 }
 .cir-table tr.is-now {
-  background: rgba(53, 214, 208, 0.08) !important;
+  background: rgba(var(--energy-rgb), 0.08) !important;
 }
 .cir-table tr.is-now .cir-grp {
   color: var(--energy);
@@ -440,7 +440,7 @@ onBeforeUnmount(() => {
   text-decoration: none;
 }
 .cir-link:hover {
-  color: #f4e2b4;
+  color: var(--gold-pale);
 }
 
 @media (max-width: 640px) {

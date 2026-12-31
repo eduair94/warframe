@@ -326,8 +326,8 @@ function fmtInt(n: any): string {
 
 <style scoped>
 .obk {
-  background: linear-gradient(180deg, #14162a 0%, #0c0d18 100%);
-  border: 1px solid rgba(200, 168, 92, 0.32);
+  background: linear-gradient(180deg, var(--deep) 0%, var(--night) 100%);
+  border: 1px solid rgba(var(--orokin-rgb), 0.32);
   clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px);
   color: var(--ink);
   display: flex;
@@ -343,14 +343,14 @@ function fmtInt(n: any): string {
   align-items: center;
   gap: 12px;
   padding: 18px 20px 14px;
-  border-bottom: 1px solid rgba(200, 168, 92, 0.22);
+  border-bottom: 1px solid rgba(var(--orokin-rgb), 0.22);
 }
 .obk__node {
   width: 11px;
   height: 11px;
   background: var(--orokin);
   transform: rotate(45deg);
-  box-shadow: 0 0 12px rgba(200, 168, 92, 0.7);
+  box-shadow: 0 0 12px rgba(var(--orokin-rgb), 0.7);
   flex: none;
 }
 .obk__thumb {
@@ -359,7 +359,7 @@ function fmtInt(n: any): string {
   object-fit: contain;
   flex: none;
   background: rgba(0, 0, 0, 0.35);
-  border: 1px solid rgba(200, 168, 92, 0.28);
+  border: 1px solid rgba(var(--orokin-rgb), 0.28);
   clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
 }
 .obk__headtext { min-width: 0; flex: 1; }
@@ -388,7 +388,7 @@ function fmtInt(n: any): string {
 }
 .obk__close {
   flex: none;
-  color: #9aa0b8;
+  color: var(--haze);
   background: transparent;
   border: 1px solid rgba(255, 255, 255, 0.12);
   width: 34px;
@@ -397,7 +397,7 @@ function fmtInt(n: any): string {
   place-items: center;
   transition: color 0.15s ease, border-color 0.15s ease;
 }
-.obk__close:hover { color: var(--gold-ink); border-color: rgba(200, 168, 92, 0.5); }
+.obk__close:hover { color: var(--gold-ink); border-color: rgba(var(--orokin-rgb), 0.5); }
 
 .obk__body { padding: 16px 20px; overflow-y: auto; overflow-x: hidden; }
 
@@ -407,8 +407,8 @@ function fmtInt(n: any): string {
   grid-template-columns: repeat(auto-fit, minmax(78px, 1fr));
   gap: 8px 14px;
   padding: 12px 14px;
-  border: 1px solid rgba(200, 168, 92, 0.16);
-  background: rgba(200, 168, 92, 0.03);
+  border: 1px solid rgba(var(--orokin-rgb), 0.16);
+  background: rgba(var(--orokin-rgb), 0.03);
 }
 .obk__mstat { display: flex; flex-direction: column; min-width: 0; }
 .obk__mlbl {
@@ -417,8 +417,8 @@ function fmtInt(n: any): string {
 }
 .obk__mval { font-variant-numeric: tabular-nums; color: var(--ink); font-size: 0.98rem; font-weight: 600; }
 .obk__mstat.is-buy .obk__mval { color: var(--gold-ink); }
-.obk__mstat.is-sell .obk__mval { color: #7fd8df; }
-.obk__mval.is-thin { color: #e0a3a3; }
+.obk__mstat.is-sell .obk__mval { color: var(--selling); }
+.obk__mval.is-thin { color: var(--rose-pale); }
 
 /* States */
 .obk__state {
@@ -452,7 +452,7 @@ function fmtInt(n: any): string {
   font-family: 'Rajdhani', sans-serif; text-transform: uppercase;
   letter-spacing: 0.09em; font-size: 0.75rem; font-weight: 700;
 }
-.obk__side--sell .obk__side-title { color: #7fd8df; }
+.obk__side--sell .obk__side-title { color: var(--selling); }
 .obk__side--buy .obk__side-title { color: var(--gold-ink); }
 .obk__side-hint { font-size: 0.75rem; color: var(--ink-dim); }
 
@@ -467,16 +467,16 @@ function fmtInt(n: any): string {
 }
 .obk__row:last-child { border-bottom: none; }
 .obk__price { font-variant-numeric: tabular-nums; font-weight: 700; font-size: 0.98rem; color: var(--ink); }
-.obk__price small { font-size: 0.75rem; color: #9aa0b8; margin-left: 1px; }
+.obk__price small { font-size: 0.75rem; color: var(--haze); margin-left: 1px; }
 .obk__qty {
   font-variant-numeric: tabular-nums; font-size: 0.75rem; color: var(--slate);
 }
 .obk__trader { display: inline-flex; align-items: center; gap: 5px; min-width: 0; }
 .obk__pres { width: 8px; height: 8px; border-radius: 50%; flex: none; background: #6f758c; }
-.obk__pres.is-ingame { background: #7bd6a4; box-shadow: 0 0 6px rgba(123, 214, 164, 0.7); }
-.obk__pres.is-online { background: #d9b45a; }
+.obk__pres.is-ingame { background: var(--gain-hi); box-shadow: 0 0 6px rgba(123, 214, 164, 0.7); }
+.obk__pres.is-online { background: var(--online); }
 .obk__name {
-  font-size: 0.82rem; color: #cfd4e4;
+  font-size: 0.82rem; color: var(--moon);
   overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
 .obk__wbtn {
@@ -485,21 +485,21 @@ function fmtInt(n: any): string {
   display: inline-flex; align-items: center; gap: 4px;
   font-family: 'Rajdhani', sans-serif; text-transform: uppercase; letter-spacing: 0.05em;
   font-size: 0.75rem; font-weight: 700;
-  color: #cfe9e7; background: rgba(79, 179, 191, 0.1);
-  border: 1px solid rgba(79, 179, 191, 0.3); border-radius: 5px;
+  color: var(--energy-mist); background: rgba(var(--teal-rgb), 0.1);
+  border: 1px solid rgba(var(--teal-rgb), 0.3); border-radius: 5px;
   padding: 2px 9px; cursor: pointer; margin-top: 1px;
   transition: background 0.15s ease, color 0.15s ease;
 }
-.obk__side--buy .obk__wbtn { color: #f0dca6; background: rgba(200, 168, 92, 0.1); border-color: rgba(200, 168, 92, 0.32); }
-.obk__wbtn:hover { background: rgba(79, 179, 191, 0.22); color: #fff; }
-.obk__side--buy .obk__wbtn:hover { background: rgba(200, 168, 92, 0.24); color: #fff; }
+.obk__side--buy .obk__wbtn { color: #f0dca6; background: rgba(var(--orokin-rgb), 0.1); border-color: rgba(var(--orokin-rgb), 0.32); }
+.obk__wbtn:hover { background: rgba(var(--teal-rgb), 0.22); color: #fff; }
+.obk__side--buy .obk__wbtn:hover { background: rgba(var(--orokin-rgb), 0.24); color: #fff; }
 
 .obk__none {
   font-family: 'Rajdhani', sans-serif; font-size: 0.84rem; color: var(--slate);
   font-style: italic; margin: 4px 0;
 }
 .obk__flag {
-  font-family: 'Rajdhani', sans-serif; font-size: 0.75rem; color: #d9b45a;
+  font-family: 'Rajdhani', sans-serif; font-size: 0.75rem; color: var(--online);
   margin: 12px 2px 0; line-height: 1.4;
 }
 .obk__note {
@@ -509,7 +509,7 @@ function fmtInt(n: any): string {
 /* Footer */
 .obk__foot {
   padding: 13px 20px;
-  border-top: 1px solid rgba(200, 168, 92, 0.22);
+  border-top: 1px solid rgba(var(--orokin-rgb), 0.22);
   display: flex;
   align-items: center;
   gap: 8px 20px;

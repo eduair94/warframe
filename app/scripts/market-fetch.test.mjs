@@ -1,12 +1,12 @@
 import assert from 'node:assert/strict'
 import { afterEach, test } from 'node:test'
-import { readFile } from 'node:fs/promises'
+import { readdir, readFile } from 'node:fs/promises'
 import { runInNewContext } from 'node:vm'
 import { ofetch } from 'ofetch'
 import ts from 'typescript'
 import { parse } from '@vue/compiler-sfc'
 import { computed, reactive, shallowRef, ref, watch } from 'vue'
-import { catalogueAddress, opensWithFirstRows, opensWithOwnRows, packCatalogue, unpackCatalogue, routeNeedsCatalogue, routeNeedsItemNames } from '../app/utils/catalogue.ts'
+import { catalogueAddress, opensWithFirstRows, shipsWholeCatalogue, packCatalogue, unpackCatalogue, routeNeedsCatalogue, routeNeedsItemNames } from '../app/utils/catalogue.ts'
 import { packAnalytics } from '../app/utils/analytics-rows.ts'
 import { mostTraded, openingItems, popularPrimeSets } from '../app/utils/first-rows.ts'
 import { freshnessAt } from '../app/utils/market-freshness.ts'
@@ -98,7 +98,7 @@ async function loadAsyncDataHandler(relativePath, key, extra) {
     base: 'https://warframe.digitalshopuy.com',
     catalogueUrl: 'https://warframe.digitalshopuy.com/?schema=rank-prices-v1',
     needsCatalogue: true, CATALOGUE_FETCH: { retry: 2, retryDelay: 400, timeout: 25000 },
-    packCatalogue: (rows) => rows, packAnalytics: (rows) => rows, fields: [], keep: undefined, firstRowsOnly: false, ownRowsOnly: false, ...extra,
+    packCatalogue: (rows) => rows, packAnalytics: (rows) => rows, fields: [], keep: undefined, firstRowsOnly: false, wholeInside: true, whole: undefined, ...extra,
   }
   runInNewContext(compiled, context)
   return context.exports.load
@@ -169,7 +169,7 @@ async function mountCatalogue(name, initial = [], { summary, translations, ready
     useItemsStore: () => store, useRoute: () => route, useI18n: () => ({ locale: ref('es') }),
     useAnalytics: () => ({ trackAction: action => actions.push(action) }), useHead: () => {},
     useTranslationsStore: () => translations ?? { ensureScope: (...args) => scopes.push(args) },
-    useAsyncData: () => ({ data: ref({ ...packCatalogue(initial), summary }) }), opensWithFirstRows, opensWithOwnRows, onNuxtReady: ready,
+    useAsyncData: () => ({ data: ref({ ...packCatalogue(initial), summary }) }), opensWithFirstRows, shipsWholeCatalogue, onNuxtReady: ready,
     Date: class extends Date { static now() { return now } },
     useMarketClock: () => { events.clock = true },
     setInterval: fn => { events.poll = fn }, onMounted: fn => fn(), onBeforeUnmount: () => {},
@@ -232,7 +232,7 @@ test('the home carries only what it opens with, in the order of the catalogue', 
   assert.deepEqual([['index___es'], ['index___es', { q: 'ash' }], ['live___es'], [undefined]].map(args => opensWithFirstRows(...args)), [true, false, false, false])
   globalThis.window = {}
   useFetchAdapter(() => market)
-  const load = await loadAsyncDataHandler('../app/app.vue', 'app-items', { firstRowsOnly: true, openingItems, packCatalogue, catalogueFreshness: list => ({ status: 'seen ' + list.length }) })
+  const load = await loadAsyncDataHandler('../app/app.vue', 'app-items', { firstRowsOnly: true, wholeInside: false, openingItems, packCatalogue, catalogueFreshness: list => ({ status: 'seen ' + list.length }) })
   const sent = await load()
   assert.deepEqual([sent.rows.length, sent.summary.total, sent.summary.freshness.status], [53, 300, 'seen 300'])
 })
@@ -263,10 +263,10 @@ test('the document of the home has the names of its rows, not the whole dictiona
   assert.deepEqual(own(analytics(9)), { maps: big, loaded: { 'items:es': true } }, 'most of the market: the dictionary travels whole, once')
 })
 
-test('a page with rows of its own ships without the catalogue, and the browser brings it once the page is up', async () => {
+test('a page ships without the catalogue, and the browser brings it once the page is up', async () => {
   globalThis.window = {}
   useFetchAdapter(() => market)
-  const load = await loadAsyncDataHandler('../app/app.vue', 'app-items', { ownRowsOnly: true, openingItems, packCatalogue, catalogueFreshness: list => ({ status: 'seen ' + list.length }) })
+  const load = await loadAsyncDataHandler('../app/app.vue', 'app-items', { wholeInside: false, openingItems, packCatalogue, catalogueFreshness: list => ({ status: 'seen ' + list.length }) })
   const sent = await load()
   assert.deepEqual([sent.rows.length, sent.summary.total, sent.summary.freshness.status], [0, 300, 'seen 300'])
   let idle
@@ -279,19 +279,118 @@ test('a page with rows of its own ships without the catalogue, and the browser b
   assert.deepEqual([f.store.allItems.length, f.store.opening], [300, null])
 })
 
-test('every page that ships without the catalogue brings its own rows, and draws none from the store before it is up', async () => {
-  const pages = ['comparison', 'forma-relics', 'movers', 'relic-farming', 'relics-value', 'riven-value', 'timing', 'vault-spikes', 'vaulted-worth', 'volatility']
-  assert.deepEqual(pages.filter(page => !opensWithOwnRows(`${page}___ru`)), [])
-  for (const page of pages) {
-    const { template, scriptSetup } = parse(await readFile(new URL(`../app/pages/${page}.vue`, import.meta.url), 'utf8')).descriptor
-    assert.match(scriptSetup.content, /await useAsyncData\(|await useMarketAnalytics\(|await useFormaRelics\(|useFormaRelics\(/, page)
-    assert.doesNotMatch(scriptSetup.content, /useItemsStore|allItems|useDropMap/, page)
-    // Pictures come from the store when it is there: outside <client-only> the two renders would differ.
+const pageFiles = (await readdir(new URL('../app/pages/', import.meta.url), { recursive: true })).filter(file => file.endsWith('.vue')).map(file => file.replaceAll('\\', '/'))
+const readPage = async file => parse(await readFile(new URL('../app/pages/' + file, import.meta.url), 'utf8')).descriptor
+
+test('only a search on the home travels with the whole market', () => {
+  for (const file of pageFiles) {
+    const name = file.replace('.vue', '').replace(/\/?\[\[?|\]\]?/g, '-').replace(/-$/, '')
+    assert.equal(shipsWholeCatalogue(`${name}___ru`), false, name)
+    assert.equal(shipsWholeCatalogue(`${name}___ru`, { q: 'ash' }), name === 'index', name)
+  }
+})
+
+test('a page that reads the store shows, until the catalogue comes, what the server drew with it', async () => {
+  // The server draws nothing with it: the page is of the visitor, or says that it is loading.
+  const drawsNone = ['goals.vue', 'ledger.vue', 'vault.vue']
+  // The home has its first rows in the document; the star chart waits for its prices (next test).
+  const ownWay = ['index.vue', 'star-chart.vue']
+  const readers = []
+  for (const file of pageFiles) {
+    const { template, scriptSetup } = await readPage(file)
+    if (!/useItemsStore|allItems/.test(scriptSetup?.content ?? '')) continue
+    readers.push(file)
+    if (ownWay.includes(file)) continue
     const server = template.content.replace(/<client-only>[\s\S]*?<\/client-only>/g, '')
+    if (drawsNone.includes(file)) {
+      const drawn = server.replace(/<MarketTool[^>]*>[\s\S]*<\/template>\s*\n([\s\S]*)<\/MarketTool>/g, '')
+      assert.doesNotMatch(drawn, /allItems|allSets|itemThumb/, file)
+    } else assert.match(scriptSetup.content, /useOpeningView/, file)
+  }
+  assert.ok(readers.length > 12, readers.join())
+})
+
+test('the star chart says that it is loading until its drops and their prices are both there', async () => {
+  const items = reactive({ settled: false, allItems: [] })
+  let drops
+  const use = await composable('useDropMap', {
+    isServer: false, onMounted() {}, useItemsStore: () => items, useApiBase: () => '', dropMapCache: undefined,
+    $fetch: () => new Promise((resolve) => { drops = resolve }), require: () => ({ computed, ref, reactive, shallowRef, watch }),
+  })
+  const map = use()
+  const loaded = map.load()
+  assert.equal(map.loading.value, true)
+  drops({ nodes: [], planets: [] })
+  await loaded
+  assert.equal(map.loading.value, true, 'without the prices every world is worth nothing')
+  items.settled = true
+  assert.equal(map.loading.value, false)
+})
+
+test('a page with rows of its own draws no picture from the store before it is up', async () => {
+  for (const page of ['comparison', 'forma-relics', 'movers', 'relic-farming', 'relics-value', 'riven-value', 'timing', 'vault-spikes', 'vaulted-worth', 'volatility']) {
+    const { template, scriptSetup } = await readPage(page + '.vue')
+    assert.match(scriptSetup.content, /await useAsyncData\(|await useMarketAnalytics\(|await useLateMarketAnalytics\(|useLateData\(|useFormaRelics\(/, page)
+    assert.doesNotMatch(scriptSetup.content, /useItemsStore|allItems|useDropMap/, page)
+    // Outside the parts of the browser the two renders would differ.
+    const server = template.content.replace(/<client-only>[\s\S]*?<\/client-only>/g, '').replace(/<MarketTool[\s\S]*?<\/template>([\s\S]*)<\/MarketTool>/g, '')
     assert.doesNotMatch(server, /thumb/i, page)
     assert.equal(routeNeedsCatalogue(`${page}___ru`), true, `${page}: the freshness notice and the dialogs still get it`)
   }
-  for (const page of ['index', 'live', 'screener', 'flip', 'ducats', 'vaulted', 'endo', 'vault', 'set-set']) assert.equal(opensWithOwnRows(`${page}___ru`), false, page)
+})
+
+/** A composable of the app, run as on the server or as in the browser. */
+async function composable(name, scope) {
+  const source = await readFile(new URL(`../app/composables/${name}.ts`, import.meta.url), 'utf8')
+  const code = ts.transpileModule(source.replaceAll('import.meta.server', 'isServer').replaceAll('import.meta.client', '!isServer'), { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS } }).outputText
+  const context = { exports: {}, computed, shallowRef, ref, ...scope }
+  runInNewContext(code, context)
+  return context.exports[name]
+}
+
+test('the browser opens with what the server drew, and moves on when the data is there', async () => {
+  const sent = {}
+  const rendered = []
+  const common = { useState: (key, start) => sent[key] ??= ref(start()), useNuxtApp: () => ({ hook: (_, fn) => rendered.push(fn) }) }
+  const onServer = await composable('useOpeningView', { ...common, isServer: true })
+  let late
+  const drawn = onServer('live', () => true, () => late.map(n => n * 2))
+  // Declared after the call, as in a page.
+  late = [1, 2]
+  assert.deepEqual(drawn.value, [2, 4])
+  rendered[0]()
+  const inBrowser = await composable('useOpeningView', { ...common, isServer: false })
+  const rows = shallowRef([])
+  const shown = inBrowser('live', () => rows.value.length > 0, () => rows.value.map(n => n * 2))
+  assert.deepEqual(shown.value, [2, 4])
+  rows.value = [5]
+  assert.deepEqual(shown.value, [10])
+  rows.value = []
+  assert.deepEqual(inBrowser('other', () => false, () => ['now']).value, ['now'], 'the server sent nothing: what there is')
+})
+
+test('late data: the server waits, a page just opened does not, a move inside the site does', async () => {
+  const run = async (scope, load, options) => {
+    const waits = []
+    let ready
+    const use = await composable('useLateData', { useNuxtApp: () => ({ isHydrating: scope.hydrating }), onNuxtReady: (fn) => { ready = fn }, onServerPrefetch: fn => waits.push(fn), ...scope })
+    let calls = 0
+    const late = use(async () => { calls++; return load() }, options)
+    await late.arrived
+    return { late, waits, ready, calls: () => calls }
+  }
+  const server = await run({ isServer: true }, () => [1])
+  assert.deepEqual([server.late.data.value, server.late.settled.value, server.waits.length], [[1], true, 1])
+  const idle = await run({ isServer: true }, () => [1], { server: false })
+  assert.deepEqual([idle.calls(), idle.late.settled.value], [0, false])
+  const opened = await run({ isServer: false, hydrating: true }, () => [1])
+  assert.deepEqual([opened.calls(), opened.late.settled.value], [0, false])
+  await opened.ready()
+  assert.deepEqual([opened.late.data.value, opened.late.settled.value], [[1], true])
+  const moved = await run({ isServer: false, hydrating: false }, () => [1])
+  assert.deepEqual([moved.late.data.value, moved.late.failed.value], [[1], false])
+  const down = await run({ isServer: false, hydrating: false }, () => { throw new Error('502') })
+  assert.deepEqual([down.late.settled.value, down.late.failed.value], [true, true])
 })
 
 /** The store itself, holding what the document of the Spanish home brought, with an API that waits to be answered. */

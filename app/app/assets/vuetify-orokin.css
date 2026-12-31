@@ -54,6 +54,55 @@
   --energy-ink: #7ff0eb;
   --teal: #4fb3bf;
   --gain: #4caf7d;
+  /* Dark surfaces. */
+  --deep: #14162a;
+  --night: #0c0d18;
+  --hull: #12142a;
+  --dusk: #0e0f1c;
+  --abyss: #080910;
+  --pit: #0d0f1b;
+  /* More greys, from bright to quiet, and the text on a light surface. */
+  --moon: #cfd4e4;
+  --cloud: #c3c8dc;
+  --pewter: #b4b9ca;
+  --haze: #9aa0b8;
+  --steel: #8a8fa3;
+  --iron: #6f7796;
+  --ink-faint: #626884;
+  --ink-dark: #1f1f2f;
+  /* Warm, cold and violet text; the text on a button of that colour. */
+  --ivory: #f2ead6;
+  --parchment: #ece4d0;
+  --gold-pale: #f4e2b4;
+  --on-accent: #17131f;
+  --energy-pale: #aef6f2;
+  --energy-mist: #cfe9e7;
+  --on-energy: #06201f;
+  --violet-pale: #c4b0ee;
+  --violet-ink: #b79cf0;
+  /* What a figure says. */
+  --loss: #e57373;
+  --rose-pale: #e0a3a3;
+  --gain-hi: #7bd6a4;
+  --switch-on: #46c98a;
+  --selling: #7fd8df;
+  --caution: #e0a35a;
+  --online: #d9b45a;
+  --demand-low: #d98a4f;
+  --silver-tier: #b6c0cc;
+  --bronze-tier: #c08457;
+  --rotation-a: #6fae9b;
+  --rotation-c: #cf7b57;
+  /* The same colours for a transparency: rgba(var(--orokin-rgb), 0.2). */
+  --orokin-rgb: 200, 168, 92;
+  --gold-rgb: 212, 175, 90;
+  --gold-ink-rgb: 231, 207, 149;
+  --energy-rgb: 53, 214, 208;
+  --teal-rgb: 79, 179, 191;
+  --rose-rgb: 217, 138, 138;
+  --gain-rgb: 76, 175, 125;
+  --violet-rgb: 159, 122, 234;
+  --steel-rgb: 138, 143, 163;
   --font-display: 'Cinzel', 'Trajan Pro', 'Georgia', serif;
   --font-hud: 'Rajdhani', 'Oxanium', 'Segoe UI', sans-serif;
 }
@@ -86,7 +135,7 @@ html { scroll-padding-block: 72px 96px; }
 .fq-search:focus-within {
   outline: 2px solid var(--energy) !important;
   outline-offset: -2px !important;
-  box-shadow: inset 0 0 0 4px #080910 !important;
+  box-shadow: inset 0 0 0 4px var(--abyss) !important;
 }
 /* A link that is only text has no padding for the ring to sit on, and nothing cuts it: outside, clear of the letters. */
 :is(p, td, .v-footer li) a:focus-visible { outline-offset: 2px !important; box-shadow: none !important; }
@@ -175,7 +224,7 @@ html { scroll-padding-block: 72px 96px; }
    (teleported; scope by the .v-menu modifier on the overlay root)
    ------------------------------------------------------------------------- */
 .v-overlay.v-menu > .v-overlay__content {
-  background: #12142a !important;
+  background: var(--hull) !important;
   border: 1px solid var(--orokin-line) !important;
   border-radius: 0 !important;
   clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
@@ -248,7 +297,7 @@ html { scroll-padding-block: 72px 96px; }
   border-bottom: 1px solid var(--line) !important;
 }
 .v-table__wrapper > table > tbody > tr:hover {
-  background: rgba(200, 168, 92, 0.05) !important;
+  background: rgba(var(--orokin-rgb), 0.05) !important;
 }
 .v-table__wrapper > table > tbody > tr:nth-of-type(odd) {
   background-color: rgba(255, 255, 255, 0.015);
@@ -258,7 +307,7 @@ html { scroll-padding-block: 72px 96px; }
   font-weight: 600;
 }
 .v-table a:not(.v-btn):hover {
-  color: #f4e2b4 !important;
+  color: var(--gold-pale) !important;
 }
 /* Multi-sort priority badge */
 .v-data-table-header__sort-badge {
@@ -450,7 +499,7 @@ html { scroll-padding-block: 72px 96px; }
 .v-btn-toggle .v-btn--active,
 .v-btn-group .v-btn--active {
   background: var(--orokin) !important;
-  color: #17131f !important;
+  color: var(--on-accent) !important;
 }
 .v-btn-toggle .v-btn--active .v-btn__overlay,
 .v-btn-group .v-btn--active .v-btn__overlay {
@@ -467,7 +516,7 @@ html { scroll-padding-block: 72px 96px; }
 .v-overlay.v-dialog > .v-overlay__content > .v-card,
 .v-overlay.v-bottom-sheet > .v-overlay__content > .v-card,
 .v-overlay.v-dialog > .v-overlay__content > .v-sheet {
-  background: linear-gradient(180deg, #14162a 0%, #0e0f1c 100%) !important;
+  background: linear-gradient(180deg, var(--deep) 0%, var(--dusk) 100%) !important;
   border: 1px solid var(--orokin-line) !important;
   border-radius: 0 !important;
   color: var(--ink) !important;
@@ -489,7 +538,7 @@ html { scroll-padding-block: 72px 96px; }
    10. Tooltips — v-tooltip
    ------------------------------------------------------------------------- */
 .v-overlay.v-tooltip > .v-overlay__content {
-  background: #12142a !important;
+  background: var(--hull) !important;
   color: var(--ink) !important;
   border: 1px solid var(--orokin-line) !important;
   border-radius: 0 !important;
@@ -502,7 +551,7 @@ html { scroll-padding-block: 72px 96px; }
    11. Slider — v-slider
    ------------------------------------------------------------------------- */
 .v-slider .v-slider-track__background {
-  background: rgba(200, 168, 92, 0.22) !important;
+  background: rgba(var(--orokin-rgb), 0.22) !important;
 }
 .v-slider .v-slider-track__fill {
   background: var(--orokin) !important;
@@ -515,7 +564,7 @@ html { scroll-padding-block: 72px 96px; }
   background: var(--orokin) !important;
 }
 .v-slider .v-slider-thumb__label {
-  background: #12142a !important;
+  background: var(--hull) !important;
   color: var(--gold-ink) !important;
   border: 1px solid var(--orokin-line) !important;
   font-family: var(--font-hud) !important;

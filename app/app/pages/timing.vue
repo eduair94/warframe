@@ -11,6 +11,7 @@
           <p class="an-lede">{{ t('timing.hero.lede') }}</p>
         </div>
         <client-only>
+          <template #fallback><div class="an-hero__hold" aria-hidden="true"></div></template>
           <div v-if="topDeal" class="an-hero__deal">
             <div class="an-hero__deal-label">{{ t('timing.hero.dealLabel') }}</div>
             <div class="an-hero__deal-plat">{{ fmtPlat(priceOf(topDeal)) }}<span>p</span></div>
@@ -19,10 +20,11 @@
             </a>
             <div class="an-hero__deal-sub">+{{ topDeal.pctFromAtl.toFixed(0) }}% {{ t('timing.hero.dealSub', { days: topDeal.dataDays }) }}</div>
           </div>
+          <div v-else-if="!settled" class="an-hero__hold" aria-hidden="true"></div>
         </client-only>
       </header>
 
-      <client-only>
+      <MarketTool :waiting="!settled">
         <template #fallback>
           <SeoFallbackTable
             :caption="t('timing.eyebrow')"
@@ -147,9 +149,9 @@
         </div>
 
         <div v-if="filtered.length > perPage" class="an-pager">
-          <v-pagination v-model="page" :length="pageCount" :total-visible="$vuetify.display.xs ? 3 : isMobile ? 5 : 9" color="#d4af5a" @update:model-value="onPageChange"></v-pagination>
+          <v-pagination v-model="page" :length="pageCount" :total-visible="$vuetify.display.xs ? 3 : isMobile ? 5 : 9" color="var(--gold)" @update:model-value="onPageChange"></v-pagination>
         </div>
-      </client-only>
+      </MarketTool>
     </div>
 
     <client-only>
@@ -170,10 +172,7 @@ import { useDisplay } from 'vuetify'
 const { t } = useI18n()
 const { localItemName } = useLocalizedName()
 
-const { items, meta, loadError } = await useMarketAnalytics('timing-analytics', [
-  'url_name', 'item_name', 'thumb', 'tags', 'vaulted', 'sell', 'avg_price', 'spark',
-  'volume', 'dataDays', 'change7d', 'trend', 'atl', 'ath', 'pctFromAtl', 'pctFromAth'
-])
+const { items, meta, loadError, settled } = await useLateMarketAnalytics('timing')
 
 const { mobile } = useDisplay()
 const isMobile = computed(() => mobile.value)
@@ -264,7 +263,7 @@ const filtered = computed<any[]>(() => {
 // SSR-only crawlable snapshot for <SeoFallbackTable> (see that component for
 // why): top 150 of the already-filtered/sorted board (closest-to-low first by
 // default, matching the live table's opening sort).
-const fallbackRows = computed(() =>
+const fallbackRows = useOpeningView('timing', () => settled.value, () =>
   filtered.value.slice(0, 40).map((row) => ({
     key: row.url_name,
     href: mkt(row.url_name),

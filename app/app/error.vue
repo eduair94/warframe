@@ -248,8 +248,8 @@ onMounted(() => {
   overflow: hidden;
   color: var(--ink);
   background:
-    radial-gradient(120% 80% at 50% -10%, rgba(200, 168, 92, 0.07), transparent 55%),
-    radial-gradient(90% 60% at 90% 110%, rgba(53, 214, 208, 0.06), transparent 60%),
+    radial-gradient(120% 80% at 50% -10%, rgba(var(--orokin-rgb), 0.07), transparent 55%),
+    radial-gradient(90% 60% at 90% 110%, rgba(var(--energy-rgb), 0.06), transparent 60%),
     linear-gradient(180deg, var(--void) 0%, var(--void-2) 100%);
 }
 
@@ -263,8 +263,8 @@ onMounted(() => {
   aspect-ratio: 1;
   transform: translate(-50%, -50%);
   background:
-    radial-gradient(circle at 50% 50%, rgba(53, 214, 208, 0.14), transparent 42%),
-    radial-gradient(circle at 50% 50%, rgba(200, 168, 92, 0.1), transparent 62%);
+    radial-gradient(circle at 50% 50%, rgba(var(--energy-rgb), 0.14), transparent 42%),
+    radial-gradient(circle at 50% 50%, rgba(var(--orokin-rgb), 0.1), transparent 62%);
   filter: blur(14px);
   animation: nf-breathe 9s ease-in-out infinite;
   pointer-events: none;
@@ -283,18 +283,18 @@ onMounted(() => {
 .nf__sky {
   background-image:
     radial-gradient(1.6px 1.6px at 18% 24%, rgba(255, 255, 255, 0.75), transparent 60%),
-    radial-gradient(1.4px 1.4px at 72% 12%, rgba(231, 207, 149, 0.7), transparent 60%),
+    radial-gradient(1.4px 1.4px at 72% 12%, rgba(var(--gold-ink-rgb), 0.7), transparent 60%),
     radial-gradient(1.2px 1.2px at 42% 68%, rgba(255, 255, 255, 0.6), transparent 60%),
     radial-gradient(1.8px 1.8px at 88% 54%, rgba(122, 240, 234, 0.55), transparent 60%),
     radial-gradient(1.3px 1.3px at 28% 88%, rgba(255, 255, 255, 0.5), transparent 60%),
-    radial-gradient(1.5px 1.5px at 62% 40%, rgba(200, 168, 92, 0.6), transparent 60%);
+    radial-gradient(1.5px 1.5px at 62% 40%, rgba(var(--orokin-rgb), 0.6), transparent 60%);
   background-size: 420px 420px;
   animation: nf-sky 120s linear infinite;
 }
 .nf__sky--far {
   background-image:
     radial-gradient(1px 1px at 12% 52%, rgba(255, 255, 255, 0.4), transparent 60%),
-    radial-gradient(1px 1px at 55% 22%, rgba(200, 168, 92, 0.42), transparent 60%),
+    radial-gradient(1px 1px at 55% 22%, rgba(var(--orokin-rgb), 0.42), transparent 60%),
     radial-gradient(1px 1px at 82% 78%, rgba(255, 255, 255, 0.36), transparent 60%),
     radial-gradient(1px 1px at 33% 34%, rgba(122, 240, 234, 0.34), transparent 60%);
   background-size: 260px 260px;
@@ -348,7 +348,7 @@ onMounted(() => {
   padding: 40px 34px 34px;
   text-align: center;
   background:
-    radial-gradient(120% 90% at 100% 0%, rgba(200, 168, 92, 0.08) 0%, transparent 45%),
+    radial-gradient(120% 90% at 100% 0%, rgba(var(--orokin-rgb), 0.08) 0%, transparent 45%),
     linear-gradient(180deg, rgba(20, 22, 42, 0.86) 0%, rgba(11, 12, 20, 0.92) 100%);
   border: 1px solid var(--line);
   clip-path: polygon(
@@ -368,7 +368,7 @@ onMounted(() => {
   height: 7px;
   background: var(--orokin);
   transform: rotate(45deg);
-  box-shadow: 0 0 8px rgba(200, 168, 92, 0.6);
+  box-shadow: 0 0 8px rgba(var(--orokin-rgb), 0.6);
 }
 
 .nf__eyebrow {
@@ -406,20 +406,20 @@ onMounted(() => {
 .nf__ring--outer {
   inset: 0;
   border: 1px solid var(--line);
-  box-shadow: inset 0 0 44px rgba(200, 168, 92, 0.06);
+  box-shadow: inset 0 0 44px rgba(var(--orokin-rgb), 0.06);
   animation: nf-spin 48s linear infinite;
 }
 .nf__ring--mid {
   inset: 12%;
-  border: 1px dashed rgba(200, 168, 92, 0.26);
+  border: 1px dashed rgba(var(--orokin-rgb), 0.26);
   animation: nf-spin 66s linear infinite reverse;
 }
 .nf__ring--inner {
   inset: 26%;
-  border: 1px solid rgba(53, 214, 208, 0.32);
+  border: 1px solid rgba(var(--energy-rgb), 0.32);
   box-shadow:
-    0 0 30px rgba(53, 214, 208, 0.14),
-    inset 0 0 30px rgba(53, 214, 208, 0.1);
+    0 0 30px rgba(var(--energy-rgb), 0.14),
+    inset 0 0 30px rgba(var(--energy-rgb), 0.1);
   animation: nf-pulse 4.6s ease-in-out infinite;
 }
 .nf__node {
@@ -430,7 +430,7 @@ onMounted(() => {
   height: 9px;
   background: var(--orokin);
   transform: translate(-50%, -50%) rotate(45deg);
-  box-shadow: 0 0 10px rgba(200, 168, 92, 0.7);
+  box-shadow: 0 0 10px rgba(var(--orokin-rgb), 0.7);
 }
 .nf__node--n { top: 0; }
 .nf__node--s { top: 100%; }
@@ -446,8 +446,8 @@ onMounted(() => {
   letter-spacing: 0.02em;
   color: var(--gold-ink);
   text-shadow:
-    0 0 26px rgba(200, 168, 92, 0.35),
-    0 0 60px rgba(200, 168, 92, 0.16);
+    0 0 26px rgba(var(--orokin-rgb), 0.35),
+    0 0 60px rgba(var(--orokin-rgb), 0.16);
 }
 .nf__num::before,
 .nf__num::after {
@@ -516,12 +516,12 @@ onMounted(() => {
   border-color: var(--gold-ink);
 }
 .nf__btn--ghost {
-  background: rgba(53, 214, 208, 0.06);
+  background: rgba(var(--energy-rgb), 0.06);
   color: var(--energy-hi);
-  border: 1px solid rgba(53, 214, 208, 0.4);
+  border: 1px solid rgba(var(--energy-rgb), 0.4);
 }
 .nf__btn--ghost:hover {
-  background: rgba(53, 214, 208, 0.16);
+  background: rgba(var(--energy-rgb), 0.16);
   color: #fff;
 }
 
@@ -630,7 +630,7 @@ onMounted(() => {
   transition: opacity 0.15s ease;
 }
 .nf__chip:hover {
-  background: rgba(200, 168, 92, 0.12);
+  background: rgba(var(--orokin-rgb), 0.12);
   color: var(--gold-ink);
   border-color: var(--line);
 }
@@ -643,11 +643,11 @@ onMounted(() => {
 @keyframes nf-pulse {
   0%, 100% {
     opacity: 0.5;
-    box-shadow: 0 0 22px rgba(53, 214, 208, 0.1), inset 0 0 22px rgba(53, 214, 208, 0.07);
+    box-shadow: 0 0 22px rgba(var(--energy-rgb), 0.1), inset 0 0 22px rgba(var(--energy-rgb), 0.07);
   }
   50% {
     opacity: 1;
-    box-shadow: 0 0 46px rgba(53, 214, 208, 0.26), inset 0 0 40px rgba(53, 214, 208, 0.15);
+    box-shadow: 0 0 46px rgba(var(--energy-rgb), 0.26), inset 0 0 40px rgba(var(--energy-rgb), 0.15);
   }
 }
 @keyframes nf-breathe {

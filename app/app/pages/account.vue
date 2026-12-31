@@ -87,7 +87,7 @@
         <!-- No Firebase config on this deployment: say so calmly and leave the
              rest of the page (export / import / delete) fully usable. -->
         <div v-if="!auth.configured" class="ac-note">
-          <v-icon size="20" color="#8f95ab">mdi-cloud-off-outline</v-icon>
+          <v-icon size="20" color="var(--slate)">mdi-cloud-off-outline</v-icon>
           <span>{{ t('account.notConfigured') }}</span>
         </div>
         <div v-else class="ac-cta">
@@ -238,7 +238,7 @@
               hide-details
               density="compact"
               inset
-              color="#4fb3bf"
+              color="var(--teal)"
               :label="t('account.prefs.liquidity')"
               class="ac-switch"
             ></v-switch>
@@ -252,7 +252,7 @@
         <h2 class="ac-sec__title">{{ t('account.privacy.title') }}</h2>
         <p class="ac-privacy">{{ t('account.privacy.body') }}</p>
         <p class="ac-privacy ac-privacy--note">
-          <v-icon size="15" color="#8f95ab">mdi-shield-lock-outline</v-icon>
+          <v-icon size="15" color="var(--slate)">mdi-shield-lock-outline</v-icon>
           {{ t('account.privacy.notice') }}
         </p>
       </section>
@@ -611,7 +611,7 @@ onMounted(async () => {
   margin: 12px 0 10px;
 }
 .ac-id__avatar {
-  border: 1px solid rgba(200, 168, 92, 0.55);
+  border: 1px solid rgba(var(--orokin-rgb), 0.55);
   flex: none;
 }
 .ac-id__initials {
@@ -713,13 +713,13 @@ onMounted(async () => {
   display: flex;
   align-items: center;
   gap: 8px;
-  color: #9aa0b8;
+  color: var(--haze);
   margin: 0;
 }
 
 /* ---- Delete confirm */
 .ac-confirm__lede {
-  color: #c3c8dc;
+  color: var(--cloud);
   font-size: 0.9rem;
   line-height: 1.55;
   margin: 0 0 12px;
@@ -733,7 +733,7 @@ onMounted(async () => {
 }
 
 .ac-toast :deep(.v-snackbar__wrapper) {
-  border: 1px solid rgba(200, 168, 92, 0.32);
+  border: 1px solid rgba(var(--orokin-rgb), 0.32);
   border-radius: 0;
   font-family: 'Rajdhani', sans-serif;
   letter-spacing: 0.03em;

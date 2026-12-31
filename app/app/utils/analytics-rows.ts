@@ -29,6 +29,15 @@ export interface AnalyticsItem {
 }
 export type AnalyticsField = keyof AnalyticsItem
 
+const PRICED = ['url_name', 'item_name', 'thumb', 'tags', 'vaulted', 'sell', 'avg_price', 'spark', 'volume', 'dataDays'] as const
+
+/** The fields of the pages that list most of the market. Their rows stay out of the document (useLateMarketAnalytics). */
+export const MARKET_ROWS = {
+  movers: [...PRICED, 'change24h', 'change7d', 'change30d', 'trend'],
+  timing: [...PRICED, 'change7d', 'trend', 'atl', 'ath', 'pctFromAtl', 'pctFromAth'],
+  volatility: [...PRICED, 'change7d', 'volatility', 'trend']
+} as const satisfies Record<string, readonly AnalyticsField[]>
+
 export interface AnalyticsMeta { count: number; maxHistoryDays: number }
 export interface PackedAnalytics {
   meta: AnalyticsMeta

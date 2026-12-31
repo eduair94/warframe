@@ -77,7 +77,7 @@
               clearable
               prepend-inner-icon="mdi-magnify"
               :label="t('ledger.form.item')"
-              :no-data-text="t('ledger.form.noMatches')"
+              :no-data-text="t(itemsStore.settled ? 'ledger.form.noMatches' : 'marketFreshness.loading')"
               placeholder="Ash Prime Set"
               persistent-placeholder
               class="an-search le-item"
@@ -148,7 +148,7 @@
               hide-details
               density="compact"
               inset
-              color="#4fb3bf"
+              color="var(--teal)"
               :label="t('ledger.form.syncVault')"
               class="an-toggle"
               @update:model-value="onSyncVault"
@@ -158,11 +158,11 @@
 
           <div class="le-sync">
             <template v-if="auth.signedIn">
-              <v-icon size="15" color="#35d6d0">mdi-cloud-check-outline</v-icon>
+              <v-icon size="15" color="var(--energy)">mdi-cloud-check-outline</v-icon>
               <span>{{ t('ledger.sync.on') }}</span>
             </template>
             <template v-else>
-              <v-icon size="15" color="#8f95ab">mdi-cloud-off-outline</v-icon>
+              <v-icon size="15" color="var(--slate)">mdi-cloud-off-outline</v-icon>
               <span>{{ t('ledger.sync.cta') }}</span>
               <button class="le-signin" type="button" @click="openAuth">{{ t('ledger.sync.signIn') }}</button>
             </template>
@@ -258,7 +258,7 @@
                     <div class="an-card__name">{{ nameFor(row) }}</div>
                     <small class="an-sub">{{ t('ledger.positions.held') }} {{ row.qty }}</small>
                   </div>
-                  <v-icon color="#4fb3bf">mdi-chevron-right</v-icon>
+                  <v-icon color="var(--teal)">mdi-chevron-right</v-icon>
                 </nuxt-link>
                 <div class="an-card__verdict">
                   <span class="pill" :class="row.realized > 0 ? 'pill--good' : row.realized < 0 ? 'pill--alt' : 'pill--even'">
@@ -386,7 +386,7 @@
                 </div>
 
                 <div v-if="logRows.length > perPage" class="an-pager">
-                  <v-pagination v-model="page" :length="pageCount" :total-visible="$vuetify.display.xs ? 3 : isMobile ? 5 : 9" color="#d4af5a" @update:model-value="onPage"></v-pagination>
+                  <v-pagination v-model="page" :length="pageCount" :total-visible="$vuetify.display.xs ? 3 : isMobile ? 5 : 9" color="var(--gold)" @update:model-value="onPage"></v-pagination>
                 </div>
               </div>
             </v-expand-transition>
@@ -749,7 +749,7 @@ onMounted(() => {
 .le-signin {
   color: var(--gold-ink);
   background: transparent;
-  border: 1px solid rgba(200, 168, 92, 0.45);
+  border: 1px solid rgba(var(--orokin-rgb), 0.45);
   padding: 3px 12px;
   font-family: var(--font-hud);
   font-size: 0.75rem;
@@ -760,7 +760,7 @@ onMounted(() => {
   cursor: pointer;
 }
 .le-signin:hover {
-  background: rgba(200, 168, 92, 0.12);
+  background: rgba(var(--orokin-rgb), 0.12);
 }
 
 /* ---- Section headers ---------------------------------------------------- */
@@ -825,7 +825,7 @@ onMounted(() => {
 }
 .le-ghost:hover {
   color: var(--gold-ink);
-  border-color: rgba(200, 168, 92, 0.45);
+  border-color: rgba(var(--orokin-rgb), 0.45);
 }
 
 /* ---- Equity curve ------------------------------------------------------- */
@@ -845,7 +845,7 @@ onMounted(() => {
   border: 1px solid var(--line);
 }
 .le-chart__area {
-  fill: rgba(200, 168, 92, 0.13);
+  fill: rgba(var(--orokin-rgb), 0.13);
 }
 .le-chart__line {
   fill: none;
@@ -909,9 +909,9 @@ onMounted(() => {
   clip-path: polygon(4px 0, 100% 0, 100% calc(100% - 4px), calc(100% - 4px) 100%, 0 100%, 0 4px);
 }
 .le-side-tag.is-sell {
-  background: rgba(53, 214, 208, 0.14);
+  background: rgba(var(--energy-rgb), 0.14);
   color: var(--energy);
-  border: 1px solid rgba(53, 214, 208, 0.45);
+  border: 1px solid rgba(var(--energy-rgb), 0.45);
 }
 .le-side-tag.is-buy {
   background: rgba(255, 255, 255, 0.05);
@@ -931,8 +931,8 @@ onMounted(() => {
 }
 .le-del:hover {
   color: var(--rose);
-  border-color: rgba(217, 138, 138, 0.5);
-  background: rgba(217, 138, 138, 0.08);
+  border-color: rgba(var(--rose-rgb), 0.5);
+  background: rgba(var(--rose-rgb), 0.08);
 }
 .le-cardnote {
   margin-top: 10px;

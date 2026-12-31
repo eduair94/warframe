@@ -35,9 +35,9 @@ const freshness = computed(() => (items.opening
 .market-freshness {
   margin: 0 0 1rem;
   padding: 0.85rem 1rem;
-  border: 1px solid rgba(212, 175, 90, 0.35);
+  border: 1px solid rgba(var(--gold-rgb), 0.35);
   border-radius: 6px;
-  background: rgba(212, 175, 90, 0.06);
+  background: rgba(var(--gold-rgb), 0.06);
   color: #d2d6e0;
   line-height: 1.5;
 }

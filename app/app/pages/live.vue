@@ -15,7 +15,7 @@
           </div>
         </header>
 
-      <client-only>
+      <MarketTool :waiting="!store.settled && !!fallbackRows.length">
         <template #fallback>
           <SeoFallbackTable
             :caption="t('live.eyebrow')"
@@ -233,7 +233,7 @@
             v-model="page"
             :length="pageCount"
             :total-visible="$vuetify.display.xs ? 3 : isMobile ? 5 : 9"
-            color="#d4af5a"
+            color="var(--gold)"
             @update:model-value="onPageChange"
           />
         </div>
@@ -332,7 +332,7 @@
           <div class="ob-foot">{{ t('live.ob.foot') }}</div>
         </div>
       </v-dialog>
-      </client-only>
+      </MarketTool>
     </div>
   </div>
 </template>
@@ -448,7 +448,7 @@ usePageReset(filtered, page, pageCount)
 // default-filtered, default-sorted `filtered` list the live table renders,
 // via the same live-or-static formatters — on SSR the live socket hasn't
 // connected yet, so these fall through to the static daily-sync numbers.
-const fallbackRows = computed(() =>
+const fallbackRows = useOpeningView('live', () => store.settled, () =>
   filtered.value.slice(0, 150).map((row) => ({
     key: row.url_name,
     href: mkt(row.url_name),
@@ -738,7 +738,7 @@ function finishLoading(attempt = 0) {
   height: 8px;
   border-radius: 50%;
   margin-left: 6px;
-  background: #e57373;
+  background: var(--loss);
   vertical-align: middle;
 }
 .live-dot.is-on {
@@ -783,7 +783,7 @@ function finishLoading(attempt = 0) {
 }
 @keyframes rowflash {
   0% {
-    background: rgba(79, 179, 191, 0.2);
+    background: rgba(var(--teal-rgb), 0.2);
   }
   100% {
     background: transparent;
@@ -793,9 +793,9 @@ function finishLoading(attempt = 0) {
 .live-pulse {
   margin: 8px 0 4px;
   padding: 8px 12px;
-  border: 1px solid rgba(79, 179, 191, 0.18);
+  border: 1px solid rgba(var(--teal-rgb), 0.18);
   border-radius: 8px;
-  background: rgba(79, 179, 191, 0.05);
+  background: rgba(var(--teal-rgb), 0.05);
 }
 .live-pulse__stats {
   display: flex;
@@ -850,11 +850,11 @@ function finishLoading(attempt = 0) {
   margin-right: 4px;
 }
 .ticker-item.buy .ticker-tag {
-  background: rgba(76, 175, 125, 0.2);
+  background: rgba(var(--gain-rgb), 0.2);
   color: var(--gain);
 }
 .ticker-item.sell .ticker-tag {
-  background: rgba(212, 175, 90, 0.2);
+  background: rgba(var(--gold-rgb), 0.2);
   color: var(--gold);
 }
 /* Order-book detail dialog */
@@ -862,14 +862,14 @@ function finishLoading(attempt = 0) {
   cursor: pointer;
 }
 :deep(tr.clickable:hover) td {
-  background: rgba(79, 179, 191, 0.06);
+  background: rgba(var(--teal-rgb), 0.06);
 }
 .an-card.clickable:hover {
-  border-color: rgba(79, 179, 191, 0.35);
+  border-color: rgba(var(--teal-rgb), 0.35);
 }
 .order-book {
   background: #0d0f1a;
-  border: 1px solid rgba(79, 179, 191, 0.2);
+  border: 1px solid rgba(var(--teal-rgb), 0.2);
   border-radius: 10px;
   padding: 16px;
   color: #c9d4d4;
@@ -899,7 +899,7 @@ function finishLoading(attempt = 0) {
   text-decoration: none;
 }
 .ob-advice {
-  background: rgba(79, 179, 191, 0.05);
+  background: rgba(var(--teal-rgb), 0.05);
   border-radius: 8px;
   padding: 10px 12px;
   margin-bottom: 12px;
@@ -1036,7 +1036,7 @@ function finishLoading(attempt = 0) {
 }
 .ob-copy {
   margin-left: 6px;
-  background: rgba(79, 179, 191, 0.15);
+  background: rgba(var(--teal-rgb), 0.15);
   color: var(--teal);
   border: none;
   border-radius: 4px;
@@ -1048,6 +1048,6 @@ function finishLoading(attempt = 0) {
   flex: 0 0 auto;
 }
 .ob-copy:hover {
-  background: rgba(79, 179, 191, 0.32);
+  background: rgba(var(--teal-rgb), 0.32);
 }
 </style>

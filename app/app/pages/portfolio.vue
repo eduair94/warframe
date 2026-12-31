@@ -8,7 +8,7 @@
             <template #atl><strong>{{ t('portfolio.intro.atl') }}</strong></template>
           </i18n-t>
         </div>
-        <v-btn variant="outlined" color="#e7cf95" height="44" prepend-icon="mdi-help-circle-outline" @click="startTour">
+        <v-btn variant="outlined" color="var(--gold-ink)" height="44" prepend-icon="mdi-help-circle-outline" @click="startTour">
           {{ t('portfolio.replayTour') }}
         </v-btn>
       </header>
@@ -39,7 +39,7 @@
             item-value="url_name"
             return-object
             :label="t('portfolio.addLabel')"
-            :no-data-text="t('portfolio.noMatches')"
+            :no-data-text="t(itemsStore.settled ? 'portfolio.noMatches' : 'marketFreshness.loading')"
             placeholder="Ash Prime Set"
             persistent-placeholder
             class="an-search"
@@ -94,7 +94,7 @@
       <section v-else class="pf-list">
         <div class="d-flex align-center justify-space-between mb-2">
           <span class="text-caption text-medium-emphasis">{{ t('portfolio.watching', { n: watchlist.length }) }}</span>
-          <span class="text-subtitle-2">{{ t('portfolio.totalValue') }} <strong>{{ totalValue.toFixed(0) }}p</strong></span>
+          <span class="text-subtitle-2">{{ t('portfolio.totalValue') }} <strong>{{ itemsStore.settled ? totalValue.toFixed(0) + 'p' : '…' }}</strong></span>
         </div>
         <v-row data-tour="alerts-list" dense>
           <v-col v-for="entry in enrichedWatchlist" :key="entry.url_name" cols="12" sm="6" md="4">
@@ -175,7 +175,7 @@ const lightItems = computed<any[]>(() =>
     thumb: i.thumb,
   })),
 )
-const categoryOptions = computed<string[]>(() => categoryOptionsFor(allItems.value))
+const categoryOptions = useOpeningView<string[]>('portfolio-categories', () => itemsStore.settled, () => categoryOptionsFor(allItems.value))
 // Step 2 is scoped to the chosen chip (Baymard "search within category").
 const searchItems = computed<any[]>(() =>
   category.value === 'All'

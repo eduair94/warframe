@@ -81,7 +81,7 @@
         <!-- All-time-low alert (long-history signal warframe.market lacks). -->
         <v-switch
           v-model="atl"
-          color="#4caf7d"
+          color="var(--gain)"
           density="compact"
           hide-details
           inset

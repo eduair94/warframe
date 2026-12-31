@@ -33,7 +33,7 @@
       <v-chip v-if="entry.alertAbove != null" size="small" variant="tonal" color="warning" prepend-icon="mdi-arrow-up-bold">
         {{ entry.alertAbove }}p
       </v-chip>
-      <v-chip v-if="entry.alertAtl" size="small" variant="tonal" color="#4caf7d" prepend-icon="mdi-chart-line-variant">
+      <v-chip v-if="entry.alertAtl" size="small" variant="tonal" color="var(--gain)" prepend-icon="mdi-chart-line-variant">
         {{ t('portfolio.card.atl') }}
       </v-chip>
       <span v-if="!hasCondition" class="text-caption text-medium-emphasis alert-card__none">

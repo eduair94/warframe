@@ -51,7 +51,9 @@ export function useDropMap() {
   const items = useItemsStore()
   const base = useApiBase()
 
-  const loading = ref(true)
+  const reading = ref(true)
+  // Without the prices every world is worth nothing, and the first of the list is any of them.
+  const loading = computed(() => reading.value || !items.settled)
   const rawPlanets = ref<any[]>([])
 
   const itemIndex = computed(() => buildItemIndex(items.allItems as any[]))
@@ -149,14 +151,14 @@ export function useDropMap() {
   })
 
   async function load() {
-    loading.value = true
+    reading.value = true
     try {
       const res: any = await $fetch(`${base}/drops/map`)
       rawPlanets.value = (res && res.planets) || []
     } catch {
       rawPlanets.value = []
     } finally {
-      loading.value = false
+      reading.value = false
     }
   }
 

@@ -26,9 +26,9 @@
         <p>{{ t('guideDialog.loading') }}</p>
       </div>
       <div v-else-if="error" class="wg-state">
-        <v-icon color="#e0a3a3" size="34">mdi-alert-circle-outline</v-icon>
+        <v-icon color="var(--rose-pale)" size="34">mdi-alert-circle-outline</v-icon>
         <p>{{ t('guideDialog.loadError') }}</p>
-        <v-btn size="small" variant="outlined" color="#7ff0eb" @click="load">{{ t('guideDialog.retry') }}</v-btn>
+        <v-btn size="small" variant="outlined" color="var(--energy-ink)" @click="load">{{ t('guideDialog.retry') }}</v-btn>
       </div>
 
       <!-- ============ frame detail ============ -->
@@ -44,7 +44,7 @@
         <p v-if="detail.description" class="wg-desc">{{ detail.description }}</p>
 
         <div v-if="detail.isPrime && setPrice(detail)" class="wg-buyline">
-          <v-icon size="16" color="#e7cf95">mdi-cart-outline</v-icon>
+          <v-icon size="16" color="var(--gold-ink)">mdi-cart-outline</v-icon>
           <i18n-t keypath="guideDialog.detail.setBuyline" tag="span">
             <template #price><strong>{{ fmtPlat(setPrice(detail)) }}p</strong></template>
           </i18n-t>
@@ -56,11 +56,11 @@
         </NuxtLink>
         <template v-if="!detail.isPrime">
           <div v-if="detail.bpCost > 0" class="wg-buyline">
-            <v-icon size="16" color="#e7cf95">mdi-storefront-outline</v-icon>
+            <v-icon size="16" color="var(--gold-ink)">mdi-storefront-outline</v-icon>
             {{ t('guideDialog.detail.mainBlueprint', { credits: detail.bpCost.toLocaleString('en-US') }) }}
           </div>
           <div v-if="detail.marketCost > 0" class="wg-buyline">
-            <v-icon size="16" color="#e7cf95">mdi-alpha-p-circle-outline</v-icon>
+            <v-icon size="16" color="var(--gold-ink)">mdi-alpha-p-circle-outline</v-icon>
             {{ t('guideDialog.detail.fullyBuilt', { plat: detail.marketCost.toLocaleString('en-US') }) }}
           </div>
           <div class="wg-note wg-note--muted">
@@ -325,7 +325,7 @@ function fmtChanceRange(src: GuideDropSource): string {
   flex-direction: column;
   max-height: 86vh;
   background: linear-gradient(180deg, #10111f, #0a0b15);
-  border: 1px solid rgba(200, 168, 92, 0.3);
+  border: 1px solid rgba(var(--orokin-rgb), 0.3);
   color: var(--ink);
   overflow: hidden;
 }
@@ -347,7 +347,7 @@ function fmtChanceRange(src: GuideDropSource): string {
   align-items: center;
   gap: 12px;
   padding: 14px 12px 12px 18px;
-  border-bottom: 1px solid rgba(200, 168, 92, 0.2);
+  border-bottom: 1px solid rgba(var(--orokin-rgb), 0.2);
   flex: none;
 }
 .wg-head__text {
@@ -356,7 +356,7 @@ function fmtChanceRange(src: GuideDropSource): string {
 }
 .wg-back {
   background: none;
-  border: 1px solid rgba(200, 168, 92, 0.3);
+  border: 1px solid rgba(var(--orokin-rgb), 0.3);
   color: var(--orokin);
   cursor: pointer;
   width: 34px;
@@ -395,7 +395,7 @@ function fmtChanceRange(src: GuideDropSource): string {
 .wg-state__orbit {
   width: 46px;
   height: 46px;
-  border: 2px solid rgba(200, 168, 92, 0.25);
+  border: 2px solid rgba(var(--orokin-rgb), 0.25);
   border-top-color: var(--orokin);
   border-radius: 50%;
   animation: wg-spin 0.9s linear infinite;
@@ -420,7 +420,7 @@ function fmtChanceRange(src: GuideDropSource): string {
 }
 .wg-tabs {
   display: flex;
-  border: 1px solid rgba(200, 168, 92, 0.3);
+  border: 1px solid rgba(var(--orokin-rgb), 0.3);
 }
 .wg-tab {
   background: none;
@@ -435,7 +435,7 @@ function fmtChanceRange(src: GuideDropSource): string {
   color: var(--slate);
 }
 .wg-tab.is-active {
-  color: #0c0d18;
+  color: var(--night);
   background: var(--orokin);
 }
 .wg-list {
@@ -457,7 +457,7 @@ function fmtChanceRange(src: GuideDropSource): string {
   color: inherit;
 }
 .wg-row:hover {
-  background: rgba(200, 168, 92, 0.06);
+  background: rgba(var(--orokin-rgb), 0.06);
 }
 .wg-row__name {
   font-family: 'Rajdhani', sans-serif;
@@ -498,12 +498,12 @@ function fmtChanceRange(src: GuideDropSource): string {
   white-space: nowrap;
 }
 .wg-badge--prime {
-  border-color: rgba(231, 207, 149, 0.55);
+  border-color: rgba(var(--gold-ink-rgb), 0.55);
   color: var(--gold-ink);
 }
 .wg-badge--vaulted {
   border-color: rgba(224, 163, 163, 0.5);
-  color: #e0a3a3;
+  color: var(--rose-pale);
 }
 .wg-wiki {
   font-family: 'Rajdhani', sans-serif;
@@ -536,10 +536,10 @@ function fmtChanceRange(src: GuideDropSource): string {
   align-items: center;
   gap: 8px;
   font-size: 0.88rem;
-  color: #cfd4e4;
+  color: var(--moon);
   padding: 8px 12px;
-  border: 1px solid rgba(231, 207, 149, 0.25);
-  background: rgba(231, 207, 149, 0.05);
+  border: 1px solid rgba(var(--gold-ink-rgb), 0.25);
+  background: rgba(var(--gold-ink-rgb), 0.05);
   margin-bottom: 10px;
 }
 .wg-buyline strong {
@@ -558,17 +558,17 @@ function fmtChanceRange(src: GuideDropSource): string {
   text-transform: uppercase;
   text-decoration: none;
   color: var(--energy-ink);
-  border: 1px solid rgba(53, 214, 208, 0.4);
-  background: rgba(53, 214, 208, 0.06);
+  border: 1px solid rgba(var(--energy-rgb), 0.4);
+  background: rgba(var(--energy-rgb), 0.06);
   clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
 }
 .wg-setlink:hover {
-  color: #aef6f2;
-  background: rgba(53, 214, 208, 0.12);
+  color: var(--energy-pale);
+  background: rgba(var(--energy-rgb), 0.12);
 }
 .wg-note {
   font-size: 0.82rem;
-  color: #e0a3a3;
+  color: var(--rose-pale);
   margin-bottom: 12px;
 }
 .wg-note--muted {
@@ -582,7 +582,7 @@ function fmtChanceRange(src: GuideDropSource): string {
   align-items: baseline;
   justify-content: space-between;
   gap: 10px;
-  border-bottom: 1px solid rgba(200, 168, 92, 0.22);
+  border-bottom: 1px solid rgba(var(--orokin-rgb), 0.22);
   padding-bottom: 4px;
   margin-bottom: 8px;
 }
@@ -592,7 +592,7 @@ function fmtChanceRange(src: GuideDropSource): string {
   font-size: 0.95rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: #f2ead6;
+  color: var(--ivory);
 }
 .wg-comp__price {
   font-family: 'Rajdhani', sans-serif;
@@ -618,7 +618,7 @@ function fmtChanceRange(src: GuideDropSource): string {
   font-size: 0.8rem;
   padding: 4px 10px;
   border: 1px solid rgba(182, 192, 204, 0.25);
-  color: #cfd4e4;
+  color: var(--moon);
   background: rgba(255, 255, 255, 0.02);
   white-space: nowrap;
 }
@@ -631,24 +631,24 @@ button.wg-chip {
   cursor: pointer;
 }
 .wg-chip--relic {
-  border-color: rgba(53, 214, 208, 0.45);
+  border-color: rgba(var(--energy-rgb), 0.45);
   color: var(--energy-ink);
 }
 .wg-chip--relic:hover {
-  background: rgba(53, 214, 208, 0.1);
+  background: rgba(var(--energy-rgb), 0.1);
 }
 .wg-chip--planet {
-  border-color: rgba(231, 207, 149, 0.45);
+  border-color: rgba(var(--gold-ink-rgb), 0.45);
   color: var(--gold-ink);
 }
 .wg-chip--planet:hover {
-  background: rgba(231, 207, 149, 0.08);
+  background: rgba(var(--gold-ink-rgb), 0.08);
 }
 .wg-chip__vault {
   font-size: 0.75rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: #e0a3a3;
+  color: var(--rose-pale);
   border-left: 1px solid rgba(224, 163, 163, 0.4);
   padding-left: 6px;
 }

@@ -264,25 +264,13 @@ export function opensWithFirstRows(routeName: unknown, query: Record<string, unk
 }
 
 /**
- * Pages that bring their own rows and read the catalogue for one thing only: how fresh the prices are. The server
- * says that much, and the browser brings the catalogue for the dialogs once the page is up. Inside the document it
- * was 250 of the 284 KB of /comparison, all of them ahead of the first paint on a slow line.
+ * Only a search on the home (/?q=ash) travels with the whole market inside: the server draws what it found. Any other
+ * page is drawn by the server too, but its document takes the result (useOpeningView) and how fresh the prices are;
+ * the browser brings the catalogue once the page is up. Inside, it was 250 of the 300 KB of /screener, all of them
+ * ahead of the first paint on a slow line.
  */
-const OWN_ROWS_ROUTES = new Set([
-  'comparison',
-  'forma-relics',
-  'movers',
-  'relic-farming',
-  'relics-value',
-  'riven-value',
-  'timing',
-  'vault-spikes',
-  'vaulted-worth',
-  'volatility',
-])
-
-export function opensWithOwnRows(routeName: unknown): boolean {
-  return OWN_ROWS_ROUTES.has(baseRouteName(String(routeName)))
+export function shipsWholeCatalogue(routeName: unknown, query: Record<string, unknown> = {}): boolean {
+  return baseRouteName(String(routeName)) === 'index' && !!query.q
 }
 
 export function routeNeedsCatalogue(routeName: unknown, params: Record<string, unknown> = {}): boolean {

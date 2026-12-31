@@ -182,13 +182,13 @@ onMounted(() => finishLoading())
 <style scoped>
 .gh-hero-cta { text-align: left; min-width: 220px; }
 .gh-hero-cta__link { display: block; font-family: var(--font-display); font-size: 1.3rem; color: var(--gold-ink) !important; text-decoration: none; margin: 6px 0 6px; }
-.gh-hero-cta__link:hover { color: #f4e2b4 !important; }
+.gh-hero-cta__link:hover { color: var(--gold-pale) !important; }
 
 .gh-quick { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; padding: 18px 30px 6px; }
 .gh-quick__card {
   display: flex; align-items: center; gap: 12px; padding: 14px 16px; text-decoration: none;
-  background: linear-gradient(160deg, rgba(53, 214, 208, 0.06), rgba(0, 0, 0, 0.2));
-  border: 1px solid rgba(53, 214, 208, 0.28);
+  background: linear-gradient(160deg, rgba(var(--energy-rgb), 0.06), rgba(0, 0, 0, 0.2));
+  border: 1px solid rgba(var(--energy-rgb), 0.28);
   clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
   transition: border-color 0.15s ease, transform 0.15s ease;
 }
@@ -223,7 +223,7 @@ onMounted(() => finishLoading())
 .gh-card__icon { color: var(--orokin) !important; font-size: 28px !important; }
 .gh-card__badge {
   font-family: var(--font-hud); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
-  color: #06201f; background: var(--energy); padding: 2px 8px;
+  color: var(--on-energy); background: var(--energy); padding: 2px 8px;
   clip-path: polygon(5px 0, 100% 0, 100% calc(100% - 5px), calc(100% - 5px) 100%, 0 100%, 0 5px);
 }
 .gh-card__title { font-family: var(--font-display); color: var(--ink); font-size: 1.08rem; margin: 0; line-height: 1.25; }

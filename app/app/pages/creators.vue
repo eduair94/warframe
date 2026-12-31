@@ -198,7 +198,7 @@ onMounted(() => finishLoading())
 .cr-tags { display: flex; flex-wrap: wrap; gap: 5px; }
 .cr-tag {
   font-family: var(--font-hud); font-size: 0.75rem; letter-spacing: 0.04em; text-transform: uppercase;
-  color: var(--energy); background: rgba(53, 214, 208, 0.08); border: 1px solid rgba(53, 214, 208, 0.28);
+  color: var(--energy); background: rgba(var(--energy-rgb), 0.08); border: 1px solid rgba(var(--energy-rgb), 0.28);
   padding: 2px 8px;
 }
 .cr-visit {

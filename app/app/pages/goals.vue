@@ -83,7 +83,7 @@
               clearable
               prepend-inner-icon="mdi-target"
               :label="t('goals.picker.label')"
-              :no-data-text="t('goals.picker.noMatches')"
+              :no-data-text="t(itemsStore.settled ? 'goals.picker.noMatches' : 'marketFreshness.loading')"
               :menu-props="{ maxHeight: 360 }"
               placeholder="Ash Prime Set"
               persistent-placeholder
@@ -142,7 +142,7 @@
             </div>
 
             <div v-else-if="plan.error" class="go-state">
-              <v-icon size="20" color="#d98a8a">mdi-alert-circle-outline</v-icon>
+              <v-icon size="20" color="var(--rose)">mdi-alert-circle-outline</v-icon>
               <span>{{ t('goals.goal.error') }}</span>
               <button class="go-retry" @click="loadSet(plan.goal.url_name, true)">{{ t('goals.goal.retry') }}</button>
             </div>
@@ -266,7 +266,7 @@
               </section>
 
               <div v-else class="go-farm__done">
-                <v-icon size="18" color="#35d6d0">mdi-check-decagram-outline</v-icon>
+                <v-icon size="18" color="var(--energy)">mdi-check-decagram-outline</v-icon>
                 {{ t('goals.goal.complete') }}
               </div>
             </template>
@@ -276,7 +276,7 @@
           <section v-if="doneGoals.length" class="go-donelist">
             <div class="go-donelist__lbl">{{ t('goals.done.title') }}</div>
             <div v-for="goal in doneGoals" :key="goal.id" class="go-donerow">
-              <v-icon size="16" color="#35d6d0">mdi-check-circle-outline</v-icon>
+              <v-icon size="16" color="var(--energy)">mdi-check-circle-outline</v-icon>
               <nuxt-link class="go-donerow__name" :to="localePath('/set/' + goal.url_name)">{{ goalName(goal) }}</nuxt-link>
               <button class="go-undo" @click="reopen(goal)">{{ t('goals.done.undo') }}</button>
               <button class="go-icon go-icon--danger" :title="t('goals.done.remove')" :aria-label="t('goals.done.remove')" @click="removeGoal(goal)">
@@ -327,11 +327,12 @@ const setItems = computed<any[]>(() =>
 
 // Relic drop tables + prices, fetched ONCE for the whole page. Every goal's farm
 // plan is derived from this one payload rather than a request per goal.
-const { data: relicData, status: relicStatus } = await useAsyncData('goals-relics-ev', () =>
-  fetchMarketData<{ relics: RelicRow[] }>(`${base}/relics_ev`),
+const { data: relicData, settled: relicsSettled } = useLateData(
+  () => fetchMarketData<{ relics: RelicRow[] }>(`${base}/relics_ev`),
+  { server: false },
 )
 const relics = computed<RelicRow[]>(() => relicData.value?.relics ?? [])
-const relicsLoading = computed(() => relicStatus.value === 'pending')
+const relicsLoading = computed(() => !relicsSettled.value)
 
 // --------------------------------------------------------------- set bundles
 interface SetState {
@@ -820,13 +821,13 @@ onMounted(() => {
 .go-bar i {
   display: block;
   height: 100%;
-  background: linear-gradient(90deg, rgba(200, 168, 92, 0.55), var(--orokin));
-  box-shadow: 0 0 10px rgba(200, 168, 92, 0.45);
+  background: linear-gradient(90deg, rgba(var(--orokin-rgb), 0.55), var(--orokin));
+  box-shadow: 0 0 10px rgba(var(--orokin-rgb), 0.45);
   transition: width 0.25s ease;
 }
 .go-bar.is-full i {
-  background: linear-gradient(90deg, rgba(53, 214, 208, 0.5), var(--energy));
-  box-shadow: 0 0 10px rgba(53, 214, 208, 0.45);
+  background: linear-gradient(90deg, rgba(var(--energy-rgb), 0.5), var(--energy));
+  box-shadow: 0 0 10px rgba(var(--energy-rgb), 0.45);
 }
 
 /* ---- Square HUD icon buttons ------------------------------------------ */
@@ -834,7 +835,7 @@ onMounted(() => {
   flex: none;
   color: var(--energy);
   background: transparent;
-  border: 1px solid rgba(53, 214, 208, 0.35);
+  border: 1px solid rgba(var(--energy-rgb), 0.35);
   width: 30px;
   height: 30px;
   display: grid;
@@ -845,17 +846,17 @@ onMounted(() => {
 }
 .go-icon:hover {
   color: var(--gold-ink);
-  border-color: rgba(200, 168, 92, 0.5);
-  background: rgba(200, 168, 92, 0.08);
+  border-color: rgba(var(--orokin-rgb), 0.5);
+  background: rgba(var(--orokin-rgb), 0.08);
 }
 .go-icon--danger {
   color: var(--rose);
-  border-color: rgba(217, 138, 138, 0.35);
+  border-color: rgba(var(--rose-rgb), 0.35);
 }
 .go-icon--danger:hover {
   color: #f0a8a8;
-  border-color: rgba(217, 138, 138, 0.6);
-  background: rgba(217, 138, 138, 0.1);
+  border-color: rgba(var(--rose-rgb), 0.6);
+  background: rgba(var(--rose-rgb), 0.1);
 }
 .go-icon--map {
   align-self: center;
@@ -879,7 +880,7 @@ onMounted(() => {
   background: linear-gradient(
     90deg,
     rgba(255, 255, 255, 0.04) 0%,
-    rgba(200, 168, 92, 0.14) 50%,
+    rgba(var(--orokin-rgb), 0.14) 50%,
     rgba(255, 255, 255, 0.04) 100%
   );
   background-size: 220% 100%;
@@ -925,14 +926,14 @@ onMounted(() => {
   text-transform: uppercase;
   color: var(--energy);
   background: transparent;
-  border: 1px solid rgba(53, 214, 208, 0.4);
+  border: 1px solid rgba(var(--energy-rgb), 0.4);
   padding: 3px 12px;
   cursor: pointer;
   clip-path: polygon(5px 0, 100% 0, 100% calc(100% - 5px), calc(100% - 5px) 100%, 0 100%, 0 5px);
 }
 .go-retry:hover {
   color: var(--gold-ink);
-  border-color: rgba(200, 168, 92, 0.5);
+  border-color: rgba(var(--orokin-rgb), 0.5);
 }
 
 /* ---- Cost summary ------------------------------------------------------ */
@@ -944,7 +945,7 @@ onMounted(() => {
 }
 .go-blocks .an-block.is-pick {
   border-color: var(--orokin-line);
-  background: linear-gradient(160deg, rgba(200, 168, 92, 0.1), rgba(0, 0, 0, 0.25));
+  background: linear-gradient(160deg, rgba(var(--orokin-rgb), 0.1), rgba(0, 0, 0, 0.25));
 }
 .go-block__num {
   font-family: var(--font-hud);
@@ -1027,7 +1028,7 @@ onMounted(() => {
 }
 .go-qty__btn:hover:not(:disabled) {
   color: var(--gold-ink);
-  border-color: rgba(200, 168, 92, 0.5);
+  border-color: rgba(var(--orokin-rgb), 0.5);
 }
 .go-qty__btn:disabled {
   opacity: 0.3;
@@ -1118,8 +1119,8 @@ onMounted(() => {
   min-width: 0;
 }
 .go-cover {
-  background: rgba(53, 214, 208, 0.1);
-  border: 1px solid rgba(53, 214, 208, 0.28);
+  background: rgba(var(--energy-rgb), 0.1);
+  border: 1px solid rgba(var(--energy-rgb), 0.28);
   color: #cfe6e6;
   letter-spacing: 0.02em;
 }
@@ -1130,15 +1131,15 @@ onMounted(() => {
   margin-left: 5px;
 }
 .an-badge--vault {
-  background: rgba(138, 143, 163, 0.18);
+  background: rgba(var(--steel-rgb), 0.18);
   color: var(--silver);
-  border: 1px solid rgba(138, 143, 163, 0.4);
+  border: 1px solid rgba(var(--steel-rgb), 0.4);
 }
 /* Prime Resurgence (Varzia) relic — obtainable, but not from a fissure run. */
 .an-badge--resurgence {
-  background: rgba(159, 122, 234, 0.16);
-  color: #c4b0ee;
-  border: 1px solid rgba(159, 122, 234, 0.42);
+  background: rgba(var(--violet-rgb), 0.16);
+  color: var(--violet-pale);
+  border: 1px solid rgba(var(--violet-rgb), 0.42);
 }
 
 /* ---- Completed goals --------------------------------------------------- */
@@ -1227,7 +1228,7 @@ onMounted(() => {
   align-items: center;
   gap: 9px;
   padding: 6px 14px 6px 7px;
-  background: rgba(200, 168, 92, 0.08);
+  background: rgba(var(--orokin-rgb), 0.08);
   border: 1px solid var(--orokin-line);
   color: var(--gold-ink);
   font-family: var(--font-hud);
@@ -1239,7 +1240,7 @@ onMounted(() => {
   transition: background 0.15s ease, color 0.15s ease;
 }
 .go-sug:hover {
-  background: rgba(200, 168, 92, 0.2);
+  background: rgba(var(--orokin-rgb), 0.2);
   color: #fff;
 }
 .go-sug__thumb {

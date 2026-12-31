@@ -224,7 +224,7 @@ onMounted(() => finishLoading())
 <style scoped>
 .gh-hero-cta { text-align: left; min-width: 220px; }
 .gh-hero-cta__link { display: block; font-family: var(--font-display); font-size: 1.3rem; color: var(--gold-ink) !important; text-decoration: none; margin: 6px 0 6px; }
-.gh-hero-cta__link:hover { color: #f4e2b4 !important; }
+.gh-hero-cta__link:hover { color: var(--gold-pale) !important; }
 
 .gh-search-wrap { padding: 16px 30px 4px; }
 .fq-search {
@@ -244,7 +244,7 @@ onMounted(() => finishLoading())
   clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
 }
 .fh-chip:hover { color: var(--ink); border-color: var(--energy); }
-.fh-chip.is-on { color: #06201f; background: var(--energy); border-color: var(--energy); }
+.fh-chip.is-on { color: var(--on-energy); background: var(--energy); border-color: var(--energy); }
 
 .gh-section { padding: 8px 30px 10px; border-top: 1px solid rgba(255, 255, 255, 0.05); margin-top: 8px; }
 .fh-searchsec { border-top: 0; }
@@ -271,7 +271,7 @@ onMounted(() => finishLoading())
 .gh-card__arrow { color: var(--orokin); font-family: var(--font-hud); font-size: 1.1rem; }
 .gh-card__badge {
   font-family: var(--font-hud); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
-  color: #06201f; background: var(--energy); padding: 2px 8px;
+  color: var(--on-energy); background: var(--energy); padding: 2px 8px;
   clip-path: polygon(5px 0, 100% 0, 100% calc(100% - 5px), calc(100% - 5px) 100%, 0 100%, 0 5px);
 }
 

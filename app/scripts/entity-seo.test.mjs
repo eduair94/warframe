@@ -133,7 +133,7 @@ test('localized catalogues and entity snippets follow route and locale, with rea
 
 test('foundry SSR lists only public category counts and links to the localized mastery guide', async () => {
   const descriptor = await page('foundry/[[tab]]')
-  const fallback = descriptor.template.ast.children[0].children.find(node => node.tag === 'client-only')
+  const fallback = descriptor.template.ast.children[0].children.find(node => node.tag === 'MarketTool')
     .children.find(node => node.tag === 'template')
   const source = fallback.children.map(node => node.loc.source).join('')
   const template = compileTemplate({ filename: 'foundry.vue', source, ssr: true, ssrCssVars: [], id: 'foundry' })
@@ -147,7 +147,7 @@ test('foundry SSR lists only public category counts and links to the localized m
     '\nexports.scope = { CATEGORIES, masteryGuideTitle }'), bindings)
   const app = vue.createSSRApp({
     ssrRender: context.exports.ssrRender,
-    setup: () => ({ ...bindings.exports.scope, t, localePath, tab: '', items: [{}], counts: { warframes: 123 } }),
+    setup: () => ({ ...bindings.exports.scope, t, localePath, tab: '', counts: { warframes: 123 } }),
   })
   app.use(i18n).use(router).component('NuxtLink', RouterLink)
   const html = await renderer.renderToString(app)

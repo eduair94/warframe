@@ -56,15 +56,13 @@ export interface FormaRelic {
   status: FormaStatus
 }
 
-export function useFormaRelics() {
+export function useFormaRelics(options: { server?: boolean } = {}) {
   const base = useApiBase()
 
-  // Shared SSR fetch — the 'forma-relics-ev' key dedupes with any sibling call
-  // on the same page (distinct from relic-farming's 'relic-farming' key).
-  const { data, error } = useAsyncData('forma-relics-ev', () =>
-    fetchMarketData<{ relics: RelicRow[] }>(`${base}/relics_ev`),
+  const { data, failed: loadError, settled } = useLateData(
+    () => fetchMarketData<{ relics: RelicRow[] }>(`${base}/relics_ev`),
+    options,
   )
-  const loadError = computed(() => !!error.value)
   const rows = computed<RelicRow[]>(() => data.value?.relics ?? [])
 
   /** Every relic whose reward pool contains a Forma Blueprint. */
@@ -113,6 +111,7 @@ export function useFormaRelics() {
 
   return {
     loadError,
+    settled,
     formaRelics,
     formaKeysDropping,
     formaKeysAll,

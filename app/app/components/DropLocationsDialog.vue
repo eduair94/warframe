@@ -67,7 +67,7 @@
 
         <!-- Error -->
         <div v-else-if="error" class="dld__state dld__state--msg">
-          <v-icon color="#e0a3a3" size="34">mdi-alert-circle-outline</v-icon>
+          <v-icon color="var(--rose-pale)" size="34">mdi-alert-circle-outline</v-icon>
           <p>{{ t('dropDialog.state.error') }}</p>
           <button class="dld__retry" @click="onRetry">{{ t('dropDialog.state.retry') }}</button>
         </div>
@@ -390,13 +390,6 @@ function fromNow(d: any): string {
   return t.isValid() ? t.fromNow() : ''
 }
 
-function rarityColor(rarity: string): string {
-  const r = (rarity || '').toLowerCase()
-  if (r === 'legendary') return '#35d6d0'
-  if (r === 'rare') return '#e7cf95'
-  if (r === 'uncommon') return '#b6c0cc'
-  return '#c08457'
-}
 
 // Prices are asked for on every open; the drop locations of an item never change.
 watch(
@@ -411,8 +404,8 @@ watch(
 
 <style scoped>
 .dld {
-  background: linear-gradient(180deg, #14162a 0%, #0c0d18 100%);
-  border: 1px solid rgba(200, 168, 92, 0.32);
+  background: linear-gradient(180deg, var(--deep) 0%, var(--night) 100%);
+  border: 1px solid rgba(var(--orokin-rgb), 0.32);
   clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px);
   color: var(--ink);
   display: flex;
@@ -424,14 +417,14 @@ watch(
   align-items: center;
   gap: 12px;
   padding: 18px 20px 14px;
-  border-bottom: 1px solid rgba(200, 168, 92, 0.22);
+  border-bottom: 1px solid rgba(var(--orokin-rgb), 0.22);
 }
 .dld__node {
   width: 11px;
   height: 11px;
   background: var(--orokin);
   transform: rotate(45deg);
-  box-shadow: 0 0 12px rgba(200, 168, 92, 0.7);
+  box-shadow: 0 0 12px rgba(var(--orokin-rgb), 0.7);
   flex: none;
 }
 .dld__thumb {
@@ -440,7 +433,7 @@ watch(
   object-fit: contain;
   flex: none;
   background: rgba(0, 0, 0, 0.35);
-  border: 1px solid rgba(200, 168, 92, 0.28);
+  border: 1px solid rgba(var(--orokin-rgb), 0.28);
   clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
 }
 .dld__headtext { min-width: 0; flex: 1; }
@@ -461,7 +454,7 @@ watch(
 }
 .dld__close {
   flex: none;
-  color: #9aa0b8;
+  color: var(--haze);
   background: transparent;
   border: 1px solid rgba(255, 255, 255, 0.12);
   width: 34px;
@@ -470,12 +463,12 @@ watch(
   place-items: center;
   transition: color 0.15s ease, border-color 0.15s ease;
 }
-.dld__close:hover { color: var(--gold-ink); border-color: rgba(200, 168, 92, 0.5); }
+.dld__close:hover { color: var(--gold-ink); border-color: rgba(var(--orokin-rgb), 0.5); }
 
 .dld__market {
   padding: 12px 20px;
-  border-bottom: 1px solid rgba(200, 168, 92, 0.16);
-  background: rgba(200, 168, 92, 0.03);
+  border-bottom: 1px solid rgba(var(--orokin-rgb), 0.16);
+  background: rgba(var(--orokin-rgb), 0.03);
 }
 .dld__market-grid {
   display: grid;
@@ -488,7 +481,7 @@ watch(
   letter-spacing: 0.1em; font-size: 0.75rem; color: var(--slate);
 }
 .dld__mval { font-variant-numeric: tabular-nums; color: var(--ink); font-size: 0.98rem; font-weight: 600; }
-.dld__mval.is-thin { color: #e0a3a3; }
+.dld__mval.is-thin { color: var(--rose-pale); }
 .dld__market-foot {
   display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; margin-top: 10px;
 }
@@ -496,7 +489,7 @@ watch(
   font-family: 'Rajdhani', sans-serif; text-transform: uppercase; letter-spacing: 0.06em;
   font-size: 0.75rem; color: var(--orokin);
 }
-.dld__flag.is-warn { color: #e0a3a3; }
+.dld__flag.is-warn { color: var(--rose-pale); }
 .dld__last { font-size: 0.75rem; color: var(--slate); }
 .dld__tags { display: inline-flex; flex-wrap: wrap; gap: 5px; }
 .dld__tag {
@@ -517,7 +510,7 @@ watch(
 
 .dld__state { display: flex; flex-direction: column; gap: 12px; }
 .dld__state--msg { align-items: center; text-align: center; padding: 26px 8px; gap: 8px; }
-.dld__state--msg p { font-family: 'Rajdhani', sans-serif; font-size: 1.05rem; color: #cfd4e4; margin: 0; }
+.dld__state--msg p { font-family: 'Rajdhani', sans-serif; font-size: 1.05rem; color: var(--moon); margin: 0; }
 .dld__hint { font-size: 0.85rem; color: var(--slate); max-width: 34ch; }
 .dld__skel {
   height: 42px;
@@ -566,7 +559,7 @@ watch(
   padding: 9px 10px;
   border-bottom: 1px solid rgba(255,255,255,0.05);
 }
-.dld__row:hover { background: rgba(200, 168, 92, 0.05); }
+.dld__row:hover { background: rgba(var(--orokin-rgb), 0.05); }
 .dld__where { display: flex; flex-direction: column; min-width: 0; flex: 1; }
 .dld__where--link { text-decoration: none; cursor: pointer; border-radius: 6px; transition: background 120ms ease; }
 .dld__where--link:hover .dld__place { color: var(--energy-hi, #7af0ea); }
@@ -581,12 +574,12 @@ watch(
   width: 20px; height: 20px;
   display: grid; place-items: center;
   border-radius: 2px;
-  color: #0c0d18;
-  background: #6f7796;
+  color: var(--night);
+  background: var(--iron);
 }
-.dld__rot[data-rot='A'] { background: #6fae9b; }
+.dld__rot[data-rot='A'] { background: var(--rotation-a); }
 .dld__rot[data-rot='B'] { background: var(--orokin); }
-.dld__rot[data-rot='C'] { background: #cf7b57; }
+.dld__rot[data-rot='C'] { background: var(--rotation-c); }
 .dld__chance {
   display: inline-flex;
   align-items: center;
@@ -599,7 +592,7 @@ watch(
 .dld__dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex: none; }
 
 .dld__relic {
-  border: 1px solid rgba(200, 168, 92, 0.16);
+  border: 1px solid rgba(var(--orokin-rgb), 0.16);
   border-left: 2px solid var(--orokin);
   padding: 11px 13px;
   margin-bottom: 8px;
@@ -613,7 +606,7 @@ watch(
   object-fit: contain;
   flex: none;
   background: rgba(0, 0, 0, 0.35);
-  border: 1px solid rgba(200, 168, 92, 0.28);
+  border: 1px solid rgba(var(--orokin-rgb), 0.28);
   clip-path: polygon(5px 0, 100% 0, 100% calc(100% - 5px), calc(100% - 5px) 100%, 0 100%, 0 5px);
 }
 .dld__relic-name { font-family: 'Cinzel', serif; color: var(--gold-ink); font-size: 1.02rem; }
@@ -633,7 +626,7 @@ watch(
   border: 1px solid rgba(255, 255, 255, 0.06);
   text-align: center;
 }
-.dld__refcell.is-radiant { border-color: rgba(200, 168, 92, 0.4); background: rgba(200, 168, 92, 0.08); }
+.dld__refcell.is-radiant { border-color: rgba(var(--orokin-rgb), 0.4); background: rgba(var(--orokin-rgb), 0.08); }
 .dld__reflbl { font-size: 0.75rem; letter-spacing: 0.04em; text-transform: uppercase; color: #8a93ab; }
 .dld__refval { font-size: 0.9rem; font-weight: 700; color: #e8edf6; }
 .dld__farm { margin-top: 9px; }
@@ -651,9 +644,9 @@ watch(
 .dld__chip {
   display: inline-flex;
   flex-direction: column;
-  background: rgba(53, 214, 208, 0.06);
-  border: 1px solid rgba(53, 214, 208, 0.22);
-  color: #cfe9e7;
+  background: rgba(var(--energy-rgb), 0.06);
+  border: 1px solid rgba(var(--energy-rgb), 0.22);
+  color: var(--energy-mist);
   padding: 4px 9px;
   font-size: 0.86rem;
   line-height: 1.25;
@@ -663,7 +656,7 @@ watch(
 
 .dld__foot {
   padding: 12px 20px;
-  border-top: 1px solid rgba(200, 168, 92, 0.22);
+  border-top: 1px solid rgba(var(--orokin-rgb), 0.22);
   display: flex;
   align-items: center;
   gap: 18px;
@@ -682,5 +675,5 @@ watch(
 }
 .dld__source:hover { color: var(--energy); }
 .dld__source--wiki { color: var(--energy-ink); margin-right: auto; }
-.dld__source--wiki:hover { color: #aef6f2; }
+.dld__source--wiki:hover { color: var(--energy-pale); }
 </style>

@@ -53,7 +53,7 @@ useReturnFocus(open)
   --vd-node: #c8a85c;
   --vd-glow: rgba(200, 168, 92, 0.7);
   --vd-eyebrow: #8f95ab;
-  background: linear-gradient(180deg, #14162a 0%, #0c0d18 100%);
+  background: linear-gradient(180deg, var(--deep) 0%, var(--night) 100%);
   border: 1px solid var(--vd-line);
   clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px);
   color: var(--ink);

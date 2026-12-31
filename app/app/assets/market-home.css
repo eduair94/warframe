@@ -373,7 +373,7 @@
   max-width: 100%;
   padding: 4px 10px;
   color: var(--gold-ink);
-  border-color: rgba(200, 168, 92, 0.4);
+  border-color: rgba(var(--orokin-rgb), 0.4);
   background: #1f1e21;
   font: 600 0.925rem/1.2 var(--font-hud);
 }

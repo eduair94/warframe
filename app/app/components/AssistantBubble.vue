@@ -18,7 +18,7 @@
     <section v-if="open && !full" class="ask__panel" role="dialog" :aria-label="t('assistant.title')" @keydown.esc.stop="close">
       <LazyAssistantChat variant="panel" @close="close" @toggle="expanded = true" />
     </section>
-    <v-dialog v-model="full" fullscreen :close-on-back="false" :aria-label="t('assistant.title')">
+    <v-dialog v-model="full" fullscreen :aria-label="t('assistant.title')">
       <div class="ask__full">
         <LazyAssistantChat variant="full" :can-shrink="!smAndDown" @close="close" @toggle="expanded = false" />
       </div>
@@ -52,34 +52,13 @@ const button = useTemplateRef<{ $el: HTMLElement }>('button')
 const onOwnPage = computed(() => getRouteBaseName(route) === 'assistant')
 const full = computed({
   get: () => open.value && (expanded.value || smAndDown.value),
-  set: (on) => { if (!on) void close() },
+  // On a wide screen it goes back to the panel.
+  set: (on) => {
+    if (on) return
+    if (smAndDown.value) void close()
+    else expanded.value = false
+  },
 })
-
-/**
- * The whole screen is an entry of the history, as in a messaging app: "Back" closes it instead of taking
- * the person out of the site. The entry keeps the state of vue-router.
- */
-const ENTRY = 'assistantFull'
-let entry = false
-watch(full, (on) => {
-  if (on && !entry) {
-    window.history.pushState({ ...window.history.state, [ENTRY]: true }, '')
-    entry = true
-  }
-  else if (!on && entry) {
-    entry = false
-    // If a link of the chat already changed the page, the entry was left behind and stays as it is.
-    if (window.history.state?.[ENTRY]) window.history.back()
-  }
-})
-function onPopState(event: PopStateEvent) {
-  if (!entry || event.state?.[ENTRY]) return
-  entry = false
-  if (smAndDown.value) void close()
-  else expanded.value = false
-}
-onMounted(() => window.addEventListener('popstate', onPopState))
-onBeforeUnmount(() => window.removeEventListener('popstate', onPopState))
 
 function show() {
   open.value = true

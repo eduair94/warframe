@@ -20,6 +20,7 @@
           <p v-else class="an-lede">{{ t('endo.hero.ledeSources') }}</p>
         </div>
         <client-only>
+          <template #fallback><div class="an-hero__hold" aria-hidden="true"></div></template>
           <div v-if="direction === 'flip' && topFlip" class="an-hero__deal">
             <div class="an-hero__deal-label">{{ t('endo.hero.flipDealLabel') }}</div>
             <div class="an-hero__deal-plat">{{ fmtNum(topFlip.eval.best.platPer1kEndo) }}<span>p/1k</span></div>
@@ -34,24 +35,19 @@
             <a class="an-hero__deal-name" :href="topSource.link" target="_blank" rel="noopener" @click="trackSourceOpen(topSource, 'hero')">{{ topSource.name }} →</a>
             <div class="an-hero__deal-sub">{{ t('endo.hero.srcDealSub', { endo: fmtEndo(topSource.endo), plat: fmtPlat(topSource.plat) }) }}</div>
           </div>
+          <div v-else-if="!settled" class="an-hero__hold" aria-hidden="true"></div>
         </client-only>
       </header>
 
-      <client-only>
+      <MarketTool :waiting="!settled">
         <template #fallback>
-          <p v-if="direction === 'flip' && loadError" class="an-empty" role="alert">{{ t('endo.flip.loadError') }}</p>
-          <p v-else-if="direction === 'flip' ? !flipRows.length : !sourceRows.length" class="an-empty">
-            {{ t(direction === 'flip' ? 'endo.flip.emptyNoData' : 'endo.sources.emptyNoData') }}
-          </p>
-          <p v-else-if="!fallbackRows.length" class="an-empty">
-            {{ t(direction === 'flip' ? 'endo.flip.emptyNoMatch' : 'endo.sources.emptyNoMatch') }}
-          </p>
+          <p v-if="opening.empty" class="an-empty" :role="opening.empty === 'endo.flip.loadError' ? 'alert' : undefined">{{ t(opening.empty) }}</p>
           <SeoFallbackTable
             v-else
             :caption="t('endo.eyebrow')"
             :name-label="fallbackNameLabel"
             :columns="fallbackColumns"
-            :rows="fallbackRows"
+            :rows="opening.rows"
           />
         </template>
 
@@ -95,7 +91,7 @@
               <v-text-field v-model="search" density="compact" hide-details clearable prepend-inner-icon="mdi-magnify" :label="t('endo.filters.searchMod')" placeholder="Serration" persistent-placeholder class="an-search"></v-text-field>
               <div class="an-sortctl">
                 <v-select v-model="flipSortBy" :items="flipSortOptions" item-title="text" item-value="value" density="compact" hide-details :label="t('endo.filters.sortBy')" class="an-field" style="flex:1 1 190px" @update:model-value="onFlipSortSelect"></v-select>
-                <v-btn :icon="flipSortDir === 'desc' ? 'mdi-sort-descending' : 'mdi-sort-ascending'" size="small" variant="tonal" color="#d4af5a" :title="flipSortDir === 'desc' ? t('endo.filters.descending') : t('endo.filters.ascending')" @click="toggleFlipSortDir"></v-btn>
+                <v-btn :icon="flipSortDir === 'desc' ? 'mdi-sort-descending' : 'mdi-sort-ascending'" size="small" variant="tonal" color="var(--gold)" :title="flipSortDir === 'desc' ? t('endo.filters.descending') : t('endo.filters.ascending')" @click="toggleFlipSortDir"></v-btn>
               </div>
               <v-btn variant="text" size="small" class="an-advbtn" :append-icon="showAdv ? 'mdi-chevron-up' : 'mdi-tune-variant'" @click="toggleAdv">{{ t('endo.filters.filtersSettings') }}</v-btn>
             </div>
@@ -115,7 +111,7 @@
                   </div>
                   <div class="an-set">
                     <div class="an-set__lbl">{{ t('endo.filters.buyIn') }}</div>
-                    <v-switch v-model="buyViaBid" hide-details density="compact" inset color="#4fb3bf" :label="t('endo.filters.viaBuyOrder')" class="an-toggle an-set__switch" @update:model-value="onBuyViaBidChange"></v-switch>
+                    <v-switch v-model="buyViaBid" hide-details density="compact" inset color="var(--teal)" :label="t('endo.filters.viaBuyOrder')" class="an-toggle an-set__switch" @update:model-value="onBuyViaBidChange"></v-switch>
                     <div class="an-set__help">{{ t('endo.filters.buyInHelp') }}</div>
                   </div>
                 </div>
@@ -135,9 +131,9 @@
                   </v-chip-group>
                 </div>
                 <div class="an-toggles">
-                  <v-switch v-model="partialOnly" hide-details density="compact" inset color="#4fb3bf" :label="t('endo.filters.partialOnly')" class="an-toggle" @update:model-value="onPartialOnlyChange"></v-switch>
-                  <v-switch v-model="hideThin" hide-details density="compact" inset color="#4fb3bf" :label="t('endo.filters.hideThin')" class="an-toggle" @update:model-value="onHideThinChange"></v-switch>
-                  <v-btn variant="text" size="x-small" color="#9aa0b4" @click="resetFlipFilters">{{ t('endo.filters.reset') }}</v-btn>
+                  <v-switch v-model="partialOnly" hide-details density="compact" inset color="var(--teal)" :label="t('endo.filters.partialOnly')" class="an-toggle" @update:model-value="onPartialOnlyChange"></v-switch>
+                  <v-switch v-model="hideThin" hide-details density="compact" inset color="var(--teal)" :label="t('endo.filters.hideThin')" class="an-toggle" @update:model-value="onHideThinChange"></v-switch>
+                  <v-btn variant="text" size="x-small" color="var(--ash)" @click="resetFlipFilters">{{ t('endo.filters.reset') }}</v-btn>
                 </div>
               </div>
             </v-expand-transition>
@@ -250,7 +246,7 @@
                   <div class="an-card__name">{{ localItemName(row) }}<span v-if="row.url_name === topFlipUrl" class="an-badge">{{ t('endo.row.top') }}</span></div>
                   <small class="an-sub">{{ t('endo.row.modSub', { rarity: rarityLabel(row.eval.rarity), max: row.eval.maxRank, endo: fmtEndo(row.eval.endoToMax) }) }}</small>
                 </div>
-                <v-icon color="#4fb3bf">mdi-open-in-new</v-icon>
+                <v-icon color="var(--teal)">mdi-open-in-new</v-icon>
               </a>
               <div class="an-card__verdict">
                 <span class="pill pill--good">{{ fmtNum(row.eval.best.platPer1kEndo) }} <b>{{ t('endo.card.platPer1k') }}</b></span>
@@ -286,7 +282,7 @@
           </div>
 
           <div v-if="flipFiltered.length > perPage" class="an-pager">
-            <v-pagination v-model="page" :length="flipPageCount" :total-visible="$vuetify.display.xs ? 3 : isMobile ? 5 : 9" color="#d4af5a" @update:model-value="onPageChange"></v-pagination>
+            <v-pagination v-model="page" :length="flipPageCount" :total-visible="$vuetify.display.xs ? 3 : isMobile ? 5 : 9" color="var(--gold)" @update:model-value="onPageChange"></v-pagination>
           </div>
         </template>
 
@@ -316,7 +312,7 @@
               <v-text-field v-model="sourceSearch" density="compact" hide-details clearable prepend-inner-icon="mdi-magnify" :label="t('endo.sources.searchSource')" placeholder="Vallis" persistent-placeholder class="an-search"></v-text-field>
               <div class="an-sortctl">
                 <v-select v-model="srcSortBy" :items="sourceSortOptions" item-title="text" item-value="value" density="compact" hide-details :label="t('endo.filters.sortBy')" class="an-field" style="flex:1 1 190px" @update:model-value="onSrcSortSelect"></v-select>
-                <v-btn :icon="srcSortDir === 'desc' ? 'mdi-sort-descending' : 'mdi-sort-ascending'" size="small" variant="tonal" color="#d4af5a" :title="srcSortDir === 'desc' ? t('endo.filters.descending') : t('endo.filters.ascending')" @click="toggleSrcSortDir"></v-btn>
+                <v-btn :icon="srcSortDir === 'desc' ? 'mdi-sort-descending' : 'mdi-sort-ascending'" size="small" variant="tonal" color="var(--gold)" :title="srcSortDir === 'desc' ? t('endo.filters.descending') : t('endo.filters.ascending')" @click="toggleSrcSortDir"></v-btn>
               </div>
               <v-text-field v-model.number="minEpp" type="number" min="0" density="compact" hide-details clearable :label="t('endo.sources.minEpp')" placeholder="100" persistent-placeholder class="an-field" style="flex:0 1 150px"></v-text-field>
               <v-text-field v-model.number="maxCost" type="number" min="0" density="compact" hide-details clearable :label="t('endo.sources.maxCost')" placeholder="20" persistent-placeholder class="an-field" style="flex:0 1 140px"></v-text-field>
@@ -377,7 +373,7 @@
                   <div class="an-card__name">{{ row.name }}<span v-if="row === topSource" class="an-badge">{{ t('endo.row.top') }}</span></div>
                   <small class="an-sub">{{ row.sub }}</small>
                 </div>
-                <v-icon color="#4fb3bf">mdi-open-in-new</v-icon>
+                <v-icon color="var(--teal)">mdi-open-in-new</v-icon>
               </a>
               <div class="an-card__blocks">
                 <div class="an-block">
@@ -395,10 +391,10 @@
           </div>
 
           <div v-if="sourceFiltered.length > perPage" class="an-pager">
-            <v-pagination v-model="page" :length="sourcePageCount" :total-visible="$vuetify.display.xs ? 3 : isMobile ? 5 : 9" color="#d4af5a" @update:model-value="onPageChange"></v-pagination>
+            <v-pagination v-model="page" :length="sourcePageCount" :total-visible="$vuetify.display.xs ? 3 : isMobile ? 5 : 9" color="var(--gold)" @update:model-value="onPageChange"></v-pagination>
           </div>
         </template>
-      </client-only>
+      </MarketTool>
     </div>
 
     <client-only>
@@ -497,13 +493,15 @@ const { mobile } = useDisplay()
 const isMobile = computed(() => mobile.value)
 const store = useItemsStore()
 
-const { data: flipData, error } = await useAsyncData('endo-flip', () =>
+const { data: flipData, failed: loadError, settled: flipSettled, arrived: flipArrived } = useLateData(() =>
   fetchMarketData<{ mods: EndoFlipRow[] }>(`${apiBase}/endo_flip`),
 )
-const { data: rivenData } = await useAsyncData('endo-rivens', () =>
-  fetchMarketData<any[]>(`${apiBase}/rivens`).catch(() => []),
+const { data: rivenData, settled: rivensSettled, arrived: rivensArrived } = useLateData(() =>
+  fetchMarketData<any[]>(`${apiBase}/rivens`),
 )
-const loadError = computed(() => !!error.value)
+await Promise.all([flipArrived, rivensArrived])
+// The sources take the sculptures from the catalogue.
+const settled = computed(() => flipSettled.value && rivensSettled.value && store.settled)
 
 // ---- shared UI state ----
 const direction = ref<'flip' | 'sources'>('flip')
@@ -927,7 +925,7 @@ const fallbackColumns = computed(() =>
     ? [t('endo.table.buyAt'), t('endo.table.sellMaxed'), t('endo.table.profit'), t('endo.table.platPer1k')]
     : [t('endo.table.endo'), t('endo.table.cost'), t('endo.table.endoPerPlat')],
 )
-const fallbackRows = computed(() => {
+function firstRows() {
   if (direction.value === 'flip') {
     return flipFiltered.value.slice(0, 40).map((row) => ({
       key: row.url_name,
@@ -947,6 +945,16 @@ const fallbackRows = computed(() => {
     name: row.name,
     cells: [fmtEndo(row.endo), fmtPlat(row.plat) + 'p', fmtNum(row.endoPerPlat)],
   }))
+}
+/** Its first rows, or the message that says why there is none. */
+const opening = useOpeningView('endo', () => settled.value, () => {
+  const flip = direction.value === 'flip'
+  const rows = firstRows()
+  let empty = ''
+  if (flip && loadError.value) empty = 'endo.flip.loadError'
+  else if (!(flip ? flipRows : sourceRows).value.length) empty = flip ? 'endo.flip.emptyNoData' : 'endo.sources.emptyNoData'
+  else if (!rows.length) empty = flip ? 'endo.flip.emptyNoMatch' : 'endo.sources.emptyNoMatch'
+  return { empty, rows }
 })
 
 // ---- persist view / filters / sort in the URL query (survives reload) ----
@@ -1260,7 +1268,7 @@ onMounted(() => {
   white-space: nowrap;
 }
 .endo-guide-link:hover {
-  color: #f4e2b4;
+  color: var(--gold-pale);
 }
 /* Mobile: the direction-toggle bar was space-between + wrap, which left the
    segmented toggle and the freshness/guide row ragged with a big gap. Stack
@@ -1310,7 +1318,7 @@ onMounted(() => {
   width: 30px;
   height: 30px;
   border-radius: 6px;
-  border: 1px solid rgba(79, 179, 191, 0.3);
+  border: 1px solid rgba(var(--teal-rgb), 0.3);
   color: var(--teal);
   background: transparent;
   cursor: pointer;
@@ -1320,17 +1328,17 @@ onMounted(() => {
 }
 .an-copy:hover {
   color: var(--gold);
-  border-color: rgba(212, 175, 90, 0.5);
-  background: rgba(212, 175, 90, 0.08);
+  border-color: rgba(var(--gold-rgb), 0.5);
+  background: rgba(var(--gold-rgb), 0.08);
 }
 .an-copy.is-copied {
   color: var(--gain);
-  border-color: rgba(76, 175, 125, 0.6);
+  border-color: rgba(var(--gain-rgb), 0.6);
 }
 /* Whisper button warns when buying instantly (the price it copies) is a loss. */
 .an-copy.is-warn,
 .an-copybtn.is-warn {
-  color: #e0a35a;
+  color: var(--caution);
   border-color: rgba(224, 163, 90, 0.55);
 }
 /* Instant-buy price shown beside the modeled buy-order buy-in. */
@@ -1344,7 +1352,7 @@ onMounted(() => {
   white-space: nowrap;
 }
 .an-instant.is-loss {
-  color: #e0a35a;
+  color: var(--caution);
 }
 .an-instant .v-icon {
   opacity: 0.9;
@@ -1354,7 +1362,7 @@ onMounted(() => {
   color: var(--teal);
 }
 .an-block__row .is-loss {
-  color: #e0a35a !important;
+  color: var(--caution) !important;
 }
 .an-set__help {
   font-size: 0.75rem;
@@ -1385,7 +1393,7 @@ onMounted(() => {
   margin-top: 8px;
   padding: 5px 12px;
   border-radius: 7px;
-  border: 1px solid rgba(79, 179, 191, 0.3);
+  border: 1px solid rgba(var(--teal-rgb), 0.3);
   color: var(--teal);
   background: transparent;
   font-size: 0.78rem;
@@ -1396,7 +1404,7 @@ onMounted(() => {
 }
 .an-copybtn.is-copied {
   color: var(--gain);
-  border-color: rgba(76, 175, 125, 0.6);
+  border-color: rgba(var(--gain-rgb), 0.6);
 }
 .an-filter-facets {
   display: grid;
@@ -1413,7 +1421,7 @@ onMounted(() => {
 }
 .an-filter-facet__label {
   padding-top: 9px;
-  color: #b4b9ca;
+  color: var(--pewter);
   font-family: var(--font-hud);
   font-size: 0.75rem;
   font-weight: 600;
@@ -1431,7 +1439,7 @@ onMounted(() => {
 .an-copybtn:focus-visible {
   outline: 2px solid var(--teal);
   outline-offset: 2px;
-  color: #f4e2b4;
+  color: var(--gold-pale);
 }
 /* Advanced panel */
 .an-adv {
@@ -1532,9 +1540,9 @@ onMounted(() => {
   margin-right: 4px;
   border: 1px solid transparent;
 }
-.kind--sculpture { color: var(--gold); background: rgba(212, 175, 90, 0.14); border-color: rgba(212, 175, 90, 0.4); }
-.kind--riven { color: #c4b0ee; background: rgba(159, 122, 234, 0.16); border-color: rgba(159, 122, 234, 0.42); }
-.kind--mod { color: var(--teal); background: rgba(79, 179, 191, 0.14); border-color: rgba(79, 179, 191, 0.4); }
+.kind--sculpture { color: var(--gold); background: rgba(var(--gold-rgb), 0.14); border-color: rgba(var(--gold-rgb), 0.4); }
+.kind--riven { color: var(--violet-pale); background: rgba(var(--violet-rgb), 0.16); border-color: rgba(var(--violet-rgb), 0.42); }
+.kind--mod { color: var(--teal); background: rgba(var(--teal-rgb), 0.14); border-color: rgba(var(--teal-rgb), 0.4); }
 /* Demand meter */
 /* Verdict row: lay the plat/1k pill and the demand meter on one spaced line so
    the meter doesn't butt up against the pill (the global rule only sets margin). */
@@ -1569,8 +1577,8 @@ onMounted(() => {
 }
 .dem--high { color: var(--gain); }
 .dem--med { color: var(--gold); }
-.dem--low { color: #d98a4f; }
-.dem--dead { color: #8a8fa3; }
+.dem--low { color: var(--demand-low); }
+.dem--dead { color: var(--steel); }
 .an-toggles {
   display: flex;
   flex-wrap: wrap;

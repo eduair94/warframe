@@ -44,7 +44,7 @@
         <span class="rl-state__node" aria-hidden="true"></span>
         <p>{{ t('relicLedger.pickPrompt') }}</p>
         <CatalogueEmpty v-if="items.failed" />
-        <StartPicks v-else :picks="startPicks" :waiting="!allSets.length" :label="t('relicLedger.pickPrompt')" @pick="onStartPick" />
+        <StartPicks v-else :picks="startPicks" :waiting="!startPicks.length" :label="t('relicLedger.pickPrompt')" @pick="onStartPick" />
         <nuxt-link class="rl-state__link" :to="localePath('/relics-value')">{{ t('relicLedger.browseAll') }} →</nuxt-link>
       </div>
 
@@ -294,7 +294,7 @@ const { pickerProps, meantItem } = useCataloguePicker()
 const allSets = computed(() => items.allRelics)
 
 const relicSlug = computed(() => route.params.relic as string | undefined)
-const startPicks = computed(() =>
+const startPicks = useOpeningView('relic-picks', () => items.settled, () =>
   relicSlug.value ? [] : mostSold(allSets.value).map((r) => ({
     id: r.url_name as string,
     name: localItemName(r),
@@ -512,14 +512,6 @@ const liquidityLabel = computed(() => {
   return t('relicLedger.book.untraded')
 })
 
-// Rarity presentation
-function rarityColor(rarity: string): string {
-  const r = (rarity || '').toLowerCase()
-  if (r === 'legendary') return '#35d6d0'
-  if (r === 'rare') return '#e7cf95'
-  if (r === 'uncommon') return '#b6c0cc'
-  return '#c08457'
-}
 function rarityClass(r: RelicReward): string {
   return 'r-' + trueRarity(r).toLowerCase()
 }
@@ -681,7 +673,7 @@ onMounted(() => {
 .rl-crumbs__sep {
   width: 4px;
   height: 4px;
-  background: var(--ink-faint, #626884);
+  background: var(--ink-faint);
   transform: rotate(45deg);
 }
 .rl-controls {
@@ -723,7 +715,7 @@ onMounted(() => {
   height: 12px;
   background: var(--orokin);
   transform: rotate(45deg);
-  box-shadow: 0 0 12px rgba(200, 168, 92, 0.6);
+  box-shadow: 0 0 12px rgba(var(--orokin-rgb), 0.6);
 }
 .rl-state__link {
   color: var(--energy);
@@ -794,14 +786,14 @@ onMounted(() => {
   transform: translateY(-3px);
 }
 .rl-badge--vault {
-  background: rgba(138, 143, 163, 0.16);
+  background: rgba(var(--steel-rgb), 0.16);
   color: #c2c8dc;
-  border: 1px solid rgba(138, 143, 163, 0.42);
+  border: 1px solid rgba(var(--steel-rgb), 0.42);
 }
 .rl-badge--res {
-  background: rgba(159, 122, 234, 0.16);
-  color: #c4b0ee;
-  border: 1px solid rgba(159, 122, 234, 0.42);
+  background: rgba(var(--violet-rgb), 0.16);
+  color: var(--violet-pale);
+  border: 1px solid rgba(var(--violet-rgb), 0.42);
 }
 .rl-meta {
   font-family: var(--font-hud);
@@ -818,7 +810,7 @@ onMounted(() => {
 .rl-meta__dot {
   width: 4px;
   height: 4px;
-  background: var(--ink-faint, #626884);
+  background: var(--ink-faint);
   transform: rotate(45deg);
 }
 .rl-lede {
@@ -833,18 +825,18 @@ onMounted(() => {
 .rl-verdict {
   position: relative;
   border: 1px solid var(--orokin-line);
-  background: linear-gradient(160deg, rgba(200, 168, 92, 0.1), rgba(200, 168, 92, 0.02));
+  background: linear-gradient(160deg, rgba(var(--orokin-rgb), 0.1), rgba(var(--orokin-rgb), 0.02));
   clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px);
   padding: 20px 22px 18px;
   text-align: center;
 }
 .rl-verdict.is-keep {
-  background: linear-gradient(160deg, rgba(159, 122, 234, 0.16), rgba(159, 122, 234, 0.02));
-  border-color: rgba(159, 122, 234, 0.4);
+  background: linear-gradient(160deg, rgba(var(--violet-rgb), 0.16), rgba(var(--violet-rgb), 0.02));
+  border-color: rgba(var(--violet-rgb), 0.4);
 }
 .rl-verdict.is-crack {
-  background: linear-gradient(160deg, rgba(53, 214, 208, 0.1), rgba(53, 214, 208, 0.02));
-  border-color: rgba(53, 214, 208, 0.36);
+  background: linear-gradient(160deg, rgba(var(--energy-rgb), 0.1), rgba(var(--energy-rgb), 0.02));
+  border-color: rgba(var(--energy-rgb), 0.36);
 }
 .rl-verdict__lbl {
   font-family: var(--font-hud);
@@ -865,7 +857,7 @@ onMounted(() => {
   color: var(--energy-hi);
 }
 .rl-verdict.is-keep .rl-verdict__call {
-  color: #b79cf0;
+  color: var(--violet-ink);
 }
 .rl-verdict__because {
   font-size: 0.78rem;
@@ -917,7 +909,7 @@ onMounted(() => {
   background: var(--orokin);
 }
 .rl-pan--keep .rl-pan__glyph {
-  background: #b79cf0;
+  background: var(--violet-ink);
 }
 .rl-pan__tag {
   font-family: var(--font-hud);
@@ -934,7 +926,7 @@ onMounted(() => {
   color: var(--gold-ink);
 }
 .rl-pan--keep .rl-pan__tag {
-  color: #b79cf0;
+  color: var(--violet-ink);
 }
 .rl-pan__v {
   font-family: var(--font-display);
@@ -960,25 +952,25 @@ onMounted(() => {
   line-height: 1.4;
 }
 .rl-pan--crack.win {
-  border-color: rgba(53, 214, 208, 0.4);
-  background: rgba(53, 214, 208, 0.06);
+  border-color: rgba(var(--energy-rgb), 0.4);
+  background: rgba(var(--energy-rgb), 0.06);
 }
 .rl-pan--crack.win .rl-pan__v {
   color: var(--energy-hi);
 }
 .rl-pan--sell.win {
   border-color: var(--orokin-line);
-  background: rgba(200, 168, 92, 0.07);
+  background: rgba(var(--orokin-rgb), 0.07);
 }
 .rl-pan--sell.win .rl-pan__v {
   color: var(--gold-ink);
 }
 .rl-pan--keep.win {
-  border-color: rgba(159, 122, 234, 0.4);
-  background: rgba(159, 122, 234, 0.12);
+  border-color: rgba(var(--violet-rgb), 0.4);
+  background: rgba(var(--violet-rgb), 0.12);
 }
 .rl-pan--keep.win .rl-pan__v {
-  color: #b79cf0;
+  color: var(--violet-ink);
 }
 
 /* Bid-inflation flag */
@@ -987,7 +979,7 @@ onMounted(() => {
   font-family: var(--font-hud);
   font-size: 0.78rem;
   color: var(--gold-ink);
-  background: rgba(200, 168, 92, 0.06);
+  background: rgba(var(--orokin-rgb), 0.06);
   border: 1px solid var(--orokin-dim);
   border-left: 2px solid var(--orokin);
   padding: 9px 14px;
@@ -1087,7 +1079,7 @@ onMounted(() => {
   background: #c08457;
 }
 .rl-drop:hover {
-  background: rgba(200, 168, 92, 0.035);
+  background: rgba(var(--orokin-rgb), 0.035);
 }
 .rl-drop.is-forma {
   opacity: 0.72;
@@ -1162,15 +1154,15 @@ onMounted(() => {
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: #c2c8dc;
-  background: rgba(138, 143, 163, 0.16);
-  border: 1px solid rgba(138, 143, 163, 0.4);
+  background: rgba(var(--steel-rgb), 0.16);
+  border: 1px solid rgba(var(--steel-rgb), 0.4);
   border-radius: 3px;
   padding: 0 5px;
 }
 .rl-vtag--forma {
   color: var(--energy);
-  border-color: rgba(53, 214, 208, 0.4);
-  background: rgba(53, 214, 208, 0.06);
+  border-color: rgba(var(--energy-rgb), 0.4);
+  background: rgba(var(--energy-rgb), 0.06);
 }
 .rl-drop__chance {
   text-align: right;
@@ -1211,7 +1203,7 @@ onMounted(() => {
   transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .r-rare .rl-bar-fill {
-  background: linear-gradient(90deg, rgba(231, 207, 149, 0.55), var(--gold-ink));
+  background: linear-gradient(90deg, rgba(var(--gold-ink-rgb), 0.55), var(--gold-ink));
 }
 .r-uncommon .rl-bar-fill {
   background: linear-gradient(90deg, rgba(182, 192, 204, 0.5), #b6c0cc);
@@ -1255,7 +1247,7 @@ onMounted(() => {
   flex: none;
   color: var(--energy);
   background: transparent;
-  border: 1px solid rgba(53, 214, 208, 0.3);
+  border: 1px solid rgba(var(--energy-rgb), 0.3);
   border-radius: 6px;
   width: 30px;
   height: 30px;
@@ -1266,8 +1258,8 @@ onMounted(() => {
 }
 .rl-drop__drops:hover {
   color: var(--gold-ink);
-  border-color: rgba(212, 175, 90, 0.5);
-  background: rgba(212, 175, 90, 0.08);
+  border-color: rgba(var(--gold-rgb), 0.5);
+  background: rgba(var(--gold-rgb), 0.08);
 }
 .rl-odds-foot {
   display: flex;
@@ -1377,8 +1369,8 @@ onMounted(() => {
 }
 .rl-ref:hover {
   color: var(--energy-hi);
-  border-color: rgba(53, 214, 208, 0.4);
-  background: rgba(53, 214, 208, 0.04);
+  border-color: rgba(var(--energy-rgb), 0.4);
+  background: rgba(var(--energy-rgb), 0.04);
 }
 .rl-ref__ico {
   width: 13px;

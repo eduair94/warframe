@@ -24,7 +24,7 @@
         </client-only>
       </header>
 
-      <client-only>
+      <MarketTool :waiting="!store.settled && !!fallbackRows.length">
         <template #fallback>
           <SeoFallbackTable
             :caption="t('screener.eyebrow')"
@@ -63,8 +63,8 @@
             <v-chip v-for="c in categoryOptions" :key="c" :value="c" role="button" :aria-pressed="category === c" size="small">{{ t('screener.categories.' + c) }}</v-chip>
           </v-chip-group>
           <div class="an-toggles">
-            <v-switch v-model="onlyVaulted" density="compact" hide-details inset color="#4fb3bf" :label="t('screener.filters.onlyVaulted')" @update:model-value="onToggle('only_vaulted', $event)"></v-switch>
-            <v-switch v-model="onlyDucats" density="compact" hide-details inset color="#d4af5a" :label="t('screener.filters.onlyDucats')" @update:model-value="onToggle('only_ducats', $event)"></v-switch>
+            <v-switch v-model="onlyVaulted" density="compact" hide-details inset color="var(--teal)" :label="t('screener.filters.onlyVaulted')" @update:model-value="onToggle('only_vaulted', $event)"></v-switch>
+            <v-switch v-model="onlyDucats" density="compact" hide-details inset color="var(--gold)" :label="t('screener.filters.onlyDucats')" @update:model-value="onToggle('only_ducats', $event)"></v-switch>
           </div>
           <div class="an-count">{{ t('screener.filters.count', { n: filtered.length }, filtered.length) }}</div>
         </section>
@@ -117,7 +117,7 @@
                 <div class="an-card__name">{{ localItemName(row) }}<span v-if="row.vaulted" class="an-badge">{{ t('screener.row.vaulted') }}</span></div>
                 <small class="an-sub">{{ t('screener.row.avgVol', { price: fmtPlat(row.market.avg_price), vol: fmtPlat(row.market.volume) }) }}</small>
               </div>
-              <v-icon color="#4fb3bf">mdi-open-in-new</v-icon>
+              <v-icon color="var(--teal)">mdi-open-in-new</v-icon>
             </div>
             <div class="an-card__blocks">
               <div class="an-block">
@@ -135,9 +135,9 @@
         </div>
 
         <div v-if="filtered.length > perPage" class="an-pager">
-          <v-pagination v-model="page" :length="pageCount" :total-visible="$vuetify.display.xs ? 3 : mobile ? 5 : 9" color="#d4af5a" @update:model-value="onPageChange"></v-pagination>
+          <v-pagination v-model="page" :length="pageCount" :total-visible="$vuetify.display.xs ? 3 : mobile ? 5 : 9" color="var(--gold)" @update:model-value="onPageChange"></v-pagination>
         </div>
-      </client-only>
+      </MarketTool>
     </div>
 
     <client-only>
@@ -282,7 +282,7 @@ const filtered = computed<any[]>(() => {
 
 // SSR-only crawlable snapshot for <SeoFallbackTable> (see that component for
 // why): top 40 of the already-filtered/sorted screener (discount desc by default).
-const fallbackRows = computed(() =>
+const fallbackRows = useOpeningView('screener', () => store.settled, () =>
   filtered.value.slice(0, 40).map((row) => ({
     key: row.url_name,
     href: row.url_name.endsWith('_set') ? localePath('/set/' + row.url_name) : mkt(row.url_name),

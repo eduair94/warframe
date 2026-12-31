@@ -10,7 +10,7 @@ import { createI18n, useI18n } from 'vue-i18n'
 import ts from 'typescript'
 import ducats from '../i18n/messages/ducatsPage.ts'
 import baro from '../i18n/messages/baro.ts'
-import { loadSsrComponent } from './helpers/ssr-component.mjs'
+import { loadSsrComponent, marketTool } from './helpers/ssr-component.mjs'
 
 const messages = Object.fromEntries(Object.keys(ducats).map((code) => [code, { ...ducats[code], ...baro[code] }]))
 
@@ -93,6 +93,7 @@ test('SSR includes one localized heading and lede before the real fallback table
         return {
           t,
           localePath: (path) => path,
+          itemsStore: { settled: true },
           fallbackRows: [{ key: 'blade', href: 'https://warframe.market/items/nami_skyla_prime_blade', name: 'Nami Skyla Prime Blade', cells: ['25p', 65, '2.6', 62] }],
         }
       },
@@ -101,6 +102,7 @@ test('SSR includes one localized heading and lede before the real fallback table
     // Nuxt ClientOnly renders only its fallback slot before mounting. Using
     // that boundary here catches the original missing-heading regression.
     app.component('ClientOnly', { setup: (_, { slots }) => () => slots.fallback?.() ?? vue.h('span') })
+    app.component('MarketTool', marketTool)
     app.component('SeoFallbackTable', fallbackTable)
     app.component('NuxtLink', { props: ['to'], setup: (props, { slots }) => () => vue.h('a', { href: props.to }, slots.default()) })
     for (const tag of ['CatalogueEmpty', 'VTextField', 'VSelect', 'VChipGroup', 'VChip', 'VBtn', 'VIcon', 'VPagination', 'VAlert']) {

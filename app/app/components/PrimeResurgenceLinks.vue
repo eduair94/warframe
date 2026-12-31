@@ -22,6 +22,6 @@ const localePath = useLocalePath()
 .pr-links p { margin: 0 0 12px; color: var(--ink-dim); line-height: 1.5; }
 .pr-links__actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .pr-links__actions a { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 12px; border: 1px solid var(--orokin-line); color: var(--gold-ink); text-decoration: none; }
-.pr-links__actions a:hover { background: rgba(200, 168, 92, 0.12); }
+.pr-links__actions a:hover { background: rgba(var(--orokin-rgb), 0.12); }
 @media (max-width: 600px) { .pr-links { padding: 16px; } }
 </style>

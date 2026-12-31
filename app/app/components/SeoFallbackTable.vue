@@ -74,7 +74,7 @@ defineProps<{
 .seo-fallback-table th,
 .seo-fallback-table td {
   padding: 8px 10px;
-  border-bottom: 1px solid rgba(200, 168, 92, 0.18);
+  border-bottom: 1px solid rgba(var(--orokin-rgb), 0.18);
   text-align: left;
 }
 .seo-fallback-table th {

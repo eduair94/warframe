@@ -14,6 +14,7 @@
           </p>
         </div>
         <client-only>
+          <template #fallback><div class="an-hero__hold" aria-hidden="true"></div></template>
           <div v-if="topDeal" class="an-hero__deal">
             <div class="an-hero__deal-label">{{ t('relicFarming.hero.dealLabel') }}</div>
             <div class="an-hero__deal-plat">{{ fmtPlat(platPerHour(topDeal)) }}<span>p/hr</span></div>
@@ -22,10 +23,11 @@
             </nuxt-link>
             <div class="an-hero__deal-sub">{{ t('relicFarming.hero.dealSub', { refinement: refinementLabel.toLowerCase() }) }}</div>
           </div>
+          <div v-else-if="!settled" class="an-hero__hold" aria-hidden="true"></div>
         </client-only>
       </header>
 
-      <client-only>
+      <MarketTool :waiting="!settled">
         <template #fallback>
           <SeoFallbackTable
             :caption="t('relicFarming.eyebrow')"
@@ -88,7 +90,7 @@
                 :step="0.5"
                 thumb-label
                 hide-details
-                color="#d4af5a"
+                color="var(--gold)"
                 track-color="rgba(255,255,255,0.14)"
                 class="an-mins__slider"
                 :aria-label="t('relicFarming.filters.minutesAria')"
@@ -126,7 +128,7 @@
               hide-details
               density="compact"
               inset
-              color="#35d6d0"
+              color="var(--energy)"
               style="--sw: #35d6d0"
               :label="t('relicFarming.toggles.dropping')"
               class="an-toggle"
@@ -137,7 +139,7 @@
               hide-details
               density="compact"
               inset
-              color="#46c98a"
+              color="var(--switch-on)"
               style="--sw: #46c98a"
               :label="t('relicFarming.toggles.hideNoDemand')"
               class="an-toggle"
@@ -148,7 +150,7 @@
               hide-details
               density="compact"
               inset
-              color="#46c98a"
+              color="var(--switch-on)"
               style="--sw: #46c98a"
               :label="t('relicFarming.toggles.fullData')"
               class="an-toggle"
@@ -256,7 +258,7 @@
               <button class="an-drops" :title="t('relicFarming.row.farmTip')" @click.prevent.stop="openDrops(row)">
                 <v-icon size="20">mdi-map-marker-radius-outline</v-icon>
               </button>
-              <v-icon color="#4fb3bf">mdi-chevron-right</v-icon>
+              <v-icon color="var(--teal)">mdi-chevron-right</v-icon>
             </div>
             <div class="an-card__verdict">
               <span class="pill pill--good">
@@ -287,9 +289,9 @@
         </div>
 
         <div v-if="filtered.length > perPage" class="an-pager">
-          <v-pagination v-model="page" :length="pageCount" :total-visible="$vuetify.display.xs ? 3 : isMobile ? 5 : 9" color="#d4af5a" @update:model-value="onPage"></v-pagination>
+          <v-pagination v-model="page" :length="pageCount" :total-visible="$vuetify.display.xs ? 3 : isMobile ? 5 : 9" color="var(--gold)" @update:model-value="onPage"></v-pagination>
         </div>
-      </client-only>
+      </MarketTool>
     </div>
 
     <client-only>
@@ -325,10 +327,8 @@ const base = useApiBase()
 // SSR fetch — preserve old asyncData try/catch -> loadError intent. Distinct
 // key ('relic-farming') so the cache doesn't collide with relics-value.vue's
 // 'relics-ev' key, even though both hit the same /relics_ev endpoint.
-const { data, error } = await useAsyncData('relic-farming', () =>
-  fetchMarketData<{ relics: RelicRow[] }>(`${base}/relics_ev`),
-)
-const loadError = computed(() => !!error.value)
+const { data, failed: loadError, settled, arrived } = useLateData(() => fetchMarketData<{ relics: RelicRow[] }>(`${base}/relics_ev`))
+await arrived
 const relics = computed<RelicRow[]>(() => data.value?.relics ?? [])
 
 const { mobile } = useDisplay()
@@ -501,7 +501,7 @@ const filtered = computed<any[]>(() => {
 // default-filtered, default-sorted `filtered` list (currently-dropping,
 // full-data, demand-gated relics ranked by plat/hour) the live board renders,
 // fed by the SSR-safe /relics_ev useAsyncData fetch above.
-const fallbackRows = computed(() =>
+const fallbackRows = useOpeningView('relic-farming', () => settled.value, () =>
   filtered.value.slice(0, 150).map((row) => ({
     key: row.url_name,
     href: localePath('/relic/' + row.url_name),
@@ -596,7 +596,7 @@ onMounted(() => {
   flex: none;
   color: var(--teal);
   background: transparent;
-  border: 1px solid rgba(79, 179, 191, 0.35);
+  border: 1px solid rgba(var(--teal-rgb), 0.35);
   border-radius: 6px;
   width: 30px;
   height: 30px;
@@ -607,8 +607,8 @@ onMounted(() => {
 }
 .an-drops:hover {
   color: var(--gold);
-  border-color: rgba(212, 175, 90, 0.5);
-  background: rgba(212, 175, 90, 0.08);
+  border-color: rgba(var(--gold-rgb), 0.5);
+  background: rgba(var(--gold-rgb), 0.08);
 }
 .an-toggles {
   display: flex;
@@ -650,8 +650,8 @@ onMounted(() => {
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--silver);
-  background: rgba(138, 143, 163, 0.16);
-  border: 1px solid rgba(138, 143, 163, 0.38);
+  background: rgba(var(--steel-rgb), 0.16);
+  border: 1px solid rgba(var(--steel-rgb), 0.38);
   border-radius: 4px;
   padding: 1px 5px;
   vertical-align: middle;
@@ -677,21 +677,21 @@ onMounted(() => {
   color: var(--gold);
 }
 .dem--low {
-  color: #d98a4f;
+  color: var(--demand-low);
 }
 .dem--dead {
-  color: #8a8fa3;
+  color: var(--steel);
 }
 .an-badge--vault {
-  background: rgba(138, 143, 163, 0.18);
+  background: rgba(var(--steel-rgb), 0.18);
   color: var(--silver);
-  border: 1px solid rgba(138, 143, 163, 0.4);
+  border: 1px solid rgba(var(--steel-rgb), 0.4);
 }
 /* Prime Resurgence (Varzia) relic — obtainable, but not from a fissure run. */
 .an-badge--resurgence {
-  background: rgba(159, 122, 234, 0.16);
-  color: #c4b0ee;
-  border: 1px solid rgba(159, 122, 234, 0.42);
+  background: rgba(var(--violet-rgb), 0.16);
+  color: var(--violet-pale);
+  border: 1px solid rgba(var(--violet-rgb), 0.42);
 }
 .an-mins {
   flex: 1 1 220px;

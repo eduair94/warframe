@@ -549,19 +549,12 @@ function fmtPlatFine(n: any): string {
   const v = Number(n) || 0
   return v >= 10 ? Math.round(v).toLocaleString('en-US') : v.toFixed(1).replace(/\.0$/, '')
 }
-function rarityColor(rarity: string): string {
-  const r = (rarity || '').toLowerCase()
-  if (r === 'legendary') return '#35d6d0'
-  if (r === 'rare') return '#e7cf95'
-  if (r === 'uncommon') return '#b6c0cc'
-  return '#c08457'
-}
 </script>
 
 <style scoped>
 .rld {
-  background: linear-gradient(180deg, #14162a 0%, #0c0d18 100%);
-  border: 1px solid rgba(200, 168, 92, 0.32);
+  background: linear-gradient(180deg, var(--deep) 0%, var(--night) 100%);
+  border: 1px solid rgba(var(--orokin-rgb), 0.32);
   clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px);
   color: var(--ink);
   display: flex;
@@ -589,14 +582,14 @@ function rarityColor(rarity: string): string {
   align-items: center;
   gap: 12px;
   padding: 16px 20px;
-  border-bottom: 1px solid rgba(200, 168, 92, 0.22);
+  border-bottom: 1px solid rgba(var(--orokin-rgb), 0.22);
 }
 .rld__node {
   width: 11px;
   height: 11px;
   background: var(--orokin);
   transform: rotate(45deg);
-  box-shadow: 0 0 12px rgba(200, 168, 92, 0.7);
+  box-shadow: 0 0 12px rgba(var(--orokin-rgb), 0.7);
   flex: none;
 }
 .rld__thumb {
@@ -605,7 +598,7 @@ function rarityColor(rarity: string): string {
   object-fit: contain;
   flex: none;
   background: rgba(0, 0, 0, 0.35);
-  border: 1px solid rgba(200, 168, 92, 0.28);
+  border: 1px solid rgba(var(--orokin-rgb), 0.28);
   clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
 }
 .rld__headtext { min-width: 0; flex: 1; }
@@ -635,8 +628,8 @@ function rarityColor(rarity: string): string {
   padding: 2px 6px;
   border-radius: 3px;
 }
-.rld__badge--vault { background: rgba(138, 143, 163, 0.18); color: var(--silver); border: 1px solid rgba(138, 143, 163, 0.4); }
-.rld__badge--res { background: rgba(159, 122, 234, 0.16); color: #c4b0ee; border: 1px solid rgba(159, 122, 234, 0.42); }
+.rld__badge--vault { background: rgba(var(--steel-rgb), 0.18); color: var(--silver); border: 1px solid rgba(var(--steel-rgb), 0.4); }
+.rld__badge--res { background: rgba(var(--violet-rgb), 0.16); color: var(--violet-pale); border: 1px solid rgba(var(--violet-rgb), 0.42); }
 .rld__sub {
   font-family: 'Rajdhani', sans-serif;
   font-size: 0.8rem;
@@ -647,7 +640,7 @@ function rarityColor(rarity: string): string {
 }
 .rld__close {
   flex: none;
-  color: #9aa0b8;
+  color: var(--haze);
   background: transparent;
   border: 1px solid rgba(255, 255, 255, 0.12);
   width: 34px;
@@ -656,7 +649,7 @@ function rarityColor(rarity: string): string {
   place-items: center;
   transition: color 0.15s ease, border-color 0.15s ease;
 }
-.rld__close:hover { color: var(--gold-ink); border-color: rgba(200, 168, 92, 0.5); }
+.rld__close:hover { color: var(--gold-ink); border-color: rgba(var(--orokin-rgb), 0.5); }
 
 .rld__body { padding: 16px 20px; overflow-y: auto; overflow-x: hidden; }
 
@@ -666,7 +659,7 @@ function rarityColor(rarity: string): string {
   grid-template-columns: 1fr auto 1fr;
   align-items: stretch;
   gap: 8px;
-  border: 1px solid rgba(200, 168, 92, 0.2);
+  border: 1px solid rgba(var(--orokin-rgb), 0.2);
   background: rgba(255, 255, 255, 0.015);
   padding: 4px;
 }
@@ -680,10 +673,10 @@ function rarityColor(rarity: string): string {
   transition: background 0.2s ease, border-color 0.2s ease;
 }
 .rld__pan.is-win {
-  background: rgba(200, 168, 92, 0.08);
-  border-color: rgba(200, 168, 92, 0.32);
+  background: rgba(var(--orokin-rgb), 0.08);
+  border-color: rgba(var(--orokin-rgb), 0.32);
 }
-.rld__ledger.is-sell .rld__pan.is-win { background: rgba(79, 179, 191, 0.09); border-color: rgba(79, 179, 191, 0.34); }
+.rld__ledger.is-sell .rld__pan.is-win { background: rgba(var(--teal-rgb), 0.09); border-color: rgba(var(--teal-rgb), 0.34); }
 .rld__pan-lbl {
   font-family: 'Rajdhani', sans-serif;
   text-transform: uppercase;
@@ -699,9 +692,9 @@ function rarityColor(rarity: string): string {
   margin-top: 4px;
   font-variant-numeric: tabular-nums;
 }
-.rld__pan-val span { font-size: 0.9rem; color: #9aa0b8; margin-left: 2px; }
+.rld__pan-val span { font-size: 0.9rem; color: var(--haze); margin-left: 2px; }
 .rld__pan.is-win .rld__pan-val { color: var(--gold-ink); }
-.rld__ledger.is-sell .rld__pan.is-win .rld__pan-val { color: #7fd8df; }
+.rld__ledger.is-sell .rld__pan.is-win .rld__pan-val { color: var(--selling); }
 .rld__pan-note { font-size: 0.75rem; color: var(--ink-dim); margin-top: 5px; }
 .rld__vs {
   display: flex;
@@ -713,7 +706,7 @@ function rarityColor(rarity: string): string {
   min-width: 82px;
 }
 .rld__vs-mark {
-  width: 9px; height: 9px; background: #6f7796; transform: rotate(45deg); flex: none;
+  width: 9px; height: 9px; background: var(--iron); transform: rotate(45deg); flex: none;
 }
 .rld__vs-txt {
   font-family: 'Rajdhani', sans-serif;
@@ -722,7 +715,7 @@ function rarityColor(rarity: string): string {
   font-weight: 700;
   font-size: 0.86rem;
 }
-.rld__vs-txt.is-good { color: #7bd6a4; }
+.rld__vs-txt.is-good { color: var(--gain-hi); }
 .rld__vs-txt.is-alt { color: var(--teal); }
 .rld__vs-txt.is-even { color: var(--silver); }
 .rld__vs-amt { font-size: 0.75rem; color: var(--slate); text-align: center; }
@@ -751,14 +744,14 @@ function rarityColor(rarity: string): string {
   transition: background 0.15s ease, color 0.15s ease;
 }
 .rld__refine-btn:hover { color: var(--gold-ink); }
-.rld__refine-btn.is-on { background: rgba(212, 175, 90, 0.9); color: #17131f; }
+.rld__refine-btn.is-on { background: rgba(var(--gold-rgb), 0.9); color: var(--on-accent); }
 
 /* Where this relic drops — mission-node farm list */
 .rld__farm {
   margin-top: 16px;
   padding: 12px 14px;
-  border: 1px solid rgba(53, 214, 208, 0.18);
-  background: rgba(53, 214, 208, 0.03);
+  border: 1px solid rgba(var(--energy-rgb), 0.18);
+  background: rgba(var(--energy-rgb), 0.03);
 }
 .rld__farm .rld__sec-head { margin-bottom: 8px; }
 .rld__farm-state {
@@ -773,7 +766,7 @@ function rarityColor(rarity: string): string {
   padding: 7px 4px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.05);
 }
-.rld__node-row:hover { background: rgba(53, 214, 208, 0.045); }
+.rld__node-row:hover { background: rgba(var(--energy-rgb), 0.045); }
 .rld__node-where { display: flex; flex-direction: column; min-width: 0; flex: 1; text-decoration: none; }
 .rld__node-where--link { cursor: pointer; border-radius: 6px; transition: background 120ms ease; }
 .rld__node-where--link:hover .rld__node-place { color: #7af0ea; }
@@ -783,11 +776,11 @@ function rarityColor(rarity: string): string {
 .rld__node-rot {
   font-family: 'Rajdhani', sans-serif; font-weight: 700; font-size: 0.75rem;
   width: 19px; height: 19px; flex: none;
-  display: grid; place-items: center; border-radius: 2px; color: #0c0d18; background: #6f7796;
+  display: grid; place-items: center; border-radius: 2px; color: var(--night); background: var(--iron);
 }
-.rld__node-rot[data-rot='A'] { background: #6fae9b; }
+.rld__node-rot[data-rot='A'] { background: var(--rotation-a); }
 .rld__node-rot[data-rot='B'] { background: var(--orokin); }
-.rld__node-rot[data-rot='C'] { background: #cf7b57; }
+.rld__node-rot[data-rot='C'] { background: var(--rotation-c); }
 .rld__node-chance {
   font-variant-numeric: tabular-nums; color: var(--pearl); font-size: 0.86rem; white-space: nowrap; flex: none; min-width: 40px; text-align: right;
 }
@@ -798,7 +791,7 @@ function rarityColor(rarity: string): string {
   border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 4px; padding: 4px 12px; cursor: pointer;
   transition: color 0.15s ease, border-color 0.15s ease;
 }
-.rld__morebtn:hover { color: var(--energy-ink); border-color: rgba(53, 214, 208, 0.4); }
+.rld__morebtn:hover { color: var(--energy-ink); border-color: rgba(var(--energy-rgb), 0.4); }
 
 /* Market book */
 .rld__market {
@@ -807,8 +800,8 @@ function rarityColor(rarity: string): string {
   gap: 8px 14px;
   margin-top: 16px;
   padding: 12px 14px;
-  border: 1px solid rgba(200, 168, 92, 0.16);
-  background: rgba(200, 168, 92, 0.03);
+  border: 1px solid rgba(var(--orokin-rgb), 0.16);
+  background: rgba(var(--orokin-rgb), 0.03);
 }
 .rld__mstat { display: flex; flex-direction: column; min-width: 0; }
 .rld__mlbl {
@@ -817,11 +810,11 @@ function rarityColor(rarity: string): string {
 }
 .rld__mval { font-variant-numeric: tabular-nums; color: var(--ink); font-size: 0.98rem; font-weight: 600; }
 .rld__mstat.is-strong .rld__mval { color: var(--gold-ink); }
-.rld__mval.is-thin { color: #e0a3a3; }
+.rld__mval.is-thin { color: var(--rose-pale); }
 .rld__flag {
   font-family: 'Rajdhani', sans-serif;
   font-size: 0.75rem;
-  color: #d9b45a;
+  color: var(--online);
   margin: 9px 2px 0;
   line-height: 1.4;
 }
@@ -830,8 +823,8 @@ function rarityColor(rarity: string): string {
 .rld__bulk {
   margin-top: 16px;
   padding: 12px 14px;
-  border: 1px solid rgba(79, 179, 191, 0.18);
-  background: rgba(79, 179, 191, 0.03);
+  border: 1px solid rgba(var(--teal-rgb), 0.18);
+  background: rgba(var(--teal-rgb), 0.03);
 }
 .rld__bulk-head {
   display: flex;
@@ -846,11 +839,11 @@ function rarityColor(rarity: string): string {
   width: 26px; height: 26px; flex: none;
   display: grid; place-items: center;
   font-size: 1.1rem; line-height: 1;
-  color: #cfe9e7; background: rgba(79, 179, 191, 0.1);
-  border: 1px solid rgba(79, 179, 191, 0.3); border-radius: 6px;
+  color: var(--energy-mist); background: rgba(var(--teal-rgb), 0.1);
+  border: 1px solid rgba(var(--teal-rgb), 0.3); border-radius: 6px;
   cursor: pointer; transition: background 0.15s ease, color 0.15s ease;
 }
-.rld__qty-btn:hover:not(:disabled) { background: rgba(79, 179, 191, 0.22); color: #fff; }
+.rld__qty-btn:hover:not(:disabled) { background: rgba(var(--teal-rgb), 0.22); color: #fff; }
 .rld__qty-btn:disabled { opacity: 0.4; cursor: default; }
 .rld__qty-in {
   width: 58px; text-align: center;
@@ -895,12 +888,12 @@ function rarityColor(rarity: string): string {
   font-family: 'Cinzel', serif; font-size: 1.5rem; line-height: 1.1;
   color: var(--ink); margin-top: 3px; font-variant-numeric: tabular-nums;
 }
-.rld__quote-val span { font-size: 0.75rem; color: #9aa0b8; margin-left: 3px; }
-.rld__quote--sell .rld__quote-val { color: #7fd8df; }
+.rld__quote-val span { font-size: 0.75rem; color: var(--haze); margin-left: 3px; }
+.rld__quote--sell .rld__quote-val { color: var(--selling); }
 .rld__quote--buy .rld__quote-val { color: var(--gold-ink); }
 .rld__quote-val.is-none { font-family: 'Rajdhani', sans-serif; font-size: 0.9rem; color: var(--slate); font-style: italic; }
 .rld__quote-sub { font-size: 0.76rem; color: var(--silver); margin-top: 3px; font-variant-numeric: tabular-nums; }
-.rld__quote-warn { font-size: 0.75rem; color: #e0a35a; margin-top: 4px; }
+.rld__quote-warn { font-size: 0.75rem; color: var(--caution); margin-top: 4px; }
 .rld__quote-note { font-size: 0.75rem; color: var(--ink-dim); margin-top: 5px; }
 /* The one genuinely-wide element — the fill ladder — scrolls on its own axis
    so the dialog body never has to. */
@@ -908,7 +901,7 @@ function rarityColor(rarity: string): string {
 .rld__ladder { display: inline-flex; gap: 5px; white-space: nowrap; }
 .rld__rung {
   flex: none;
-  font-size: 0.75rem; font-variant-numeric: tabular-nums; color: #cfd4e4;
+  font-size: 0.75rem; font-variant-numeric: tabular-nums; color: var(--moon);
   background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 3px; padding: 2px 6px;
 }
@@ -933,11 +926,11 @@ function rarityColor(rarity: string): string {
   padding: 9px 6px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.05);
 }
-.rld__drop:hover { background: rgba(200, 168, 92, 0.045); }
+.rld__drop:hover { background: rgba(var(--orokin-rgb), 0.045); }
 .rld__drop-thumb {
   width: 34px; height: 34px; object-fit: contain; flex: none;
   background: rgba(0, 0, 0, 0.35);
-  border: 1px solid rgba(200, 168, 92, 0.22);
+  border: 1px solid rgba(var(--orokin-rgb), 0.22);
   clip-path: polygon(5px 0, 100% 0, 100% calc(100% - 5px), calc(100% - 5px) 100%, 0 100%, 0 5px);
 }
 .rld__drop-main { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 2px; }
@@ -950,8 +943,8 @@ a.rld__drop-name:hover { color: var(--energy-ink); text-decoration: underline; }
 .rld__vtag {
   display: inline-block; width: fit-content;
   font-size: 0.75rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
-  color: var(--silver); background: rgba(138, 143, 163, 0.16);
-  border: 1px solid rgba(138, 143, 163, 0.38); border-radius: 4px; padding: 0 5px;
+  color: var(--silver); background: rgba(var(--steel-rgb), 0.16);
+  border: 1px solid rgba(var(--steel-rgb), 0.38); border-radius: 4px; padding: 0 5px;
 }
 .rld__drop-meta {
   display: inline-flex; align-items: center; gap: 6px;
@@ -965,21 +958,21 @@ a.rld__drop-name:hover { color: var(--energy-ink); text-decoration: underline; }
   text-align: right; flex: none; display: flex; flex-direction: column;
   min-width: 62px;
 }
-.rld__contrib-val { font-variant-numeric: tabular-nums; color: #7bd6a4; font-size: 0.9rem; font-weight: 700; }
+.rld__contrib-val { font-variant-numeric: tabular-nums; color: var(--gain-hi); font-size: 0.9rem; font-weight: 700; }
 .rld__contrib-lbl { font-size: 0.75rem; color: var(--ink-dim); text-transform: uppercase; letter-spacing: 0.05em; }
 .rld__drop-drops {
   flex: none; color: var(--teal); background: transparent;
-  border: 1px solid rgba(79, 179, 191, 0.3);
+  border: 1px solid rgba(var(--teal-rgb), 0.3);
   border-radius: 6px; width: 30px; height: 30px;
   display: grid; place-items: center; cursor: pointer;
   transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
 }
-.rld__drop-drops:hover { color: var(--gold); border-color: rgba(212, 175, 90, 0.5); background: rgba(212, 175, 90, 0.08); }
+.rld__drop-drops:hover { color: var(--gold); border-color: rgba(var(--gold-rgb), 0.5); background: rgba(var(--gold-rgb), 0.08); }
 
 /* Footer links */
 .rld__foot {
   padding: 13px 20px;
-  border-top: 1px solid rgba(200, 168, 92, 0.22);
+  border-top: 1px solid rgba(var(--orokin-rgb), 0.22);
   display: flex;
   align-items: center;
   gap: 8px 20px;

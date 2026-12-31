@@ -35,7 +35,7 @@ const part = { ...set, url_name: 'nami_skyla_prime_blade', item_name: 'Nami Skyl
 
 function scopeFor(name, localePath) {
   const rows = name === 'comparison' ? [set] : [set, part]
-  const scope = { exports: {}, computed: vue.computed, useLocalePath: () => localePath,
+  const scope = { exports: {}, computed: vue.computed, useOpeningView: (key, settled, view) => vue.computed(view), useLocalePath: () => localePath,
     filtered: vue.ref(rows), items: vue.ref(rows), decorated: vue.ref(rows),
     changeKey: vue.ref('change7d'), fmtSignedPlat: String, fmtPlat: String, fmtQuote: String, fmtSignedPct: String, fmtVol: String, trendArrow: String,
     priceOf: row => row.price, num: (value, fallback = 0) => value ?? fallback, VERDICT_RANK: { buy: 3 },

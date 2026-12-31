@@ -377,15 +377,15 @@ async function startTour() {
 }
 .main {
   background:
-    radial-gradient(100% 55% at 50% 0%, rgba(200, 168, 92, 0.06), transparent 62%),
-    radial-gradient(80% 50% at 90% 100%, rgba(53, 214, 208, 0.05), transparent 60%),
-    linear-gradient(180deg, #0c0d17 0%, #080910 100%);
+    radial-gradient(100% 55% at 50% 0%, rgba(var(--orokin-rgb), 0.06), transparent 62%),
+    radial-gradient(80% 50% at 90% 100%, rgba(var(--energy-rgb), 0.05), transparent 60%),
+    linear-gradient(180deg, #0c0d17 0%, var(--abyss) 100%);
   min-height: 100vh;
 }
 /* Shared control geometry for the complete header, including the optional
    install and account actions. Its outer edges follow the market container. */
 .app-bar-orokin.v-app-bar {
-  border-bottom: 1px solid rgba(200, 168, 92, 0.3);
+  border-bottom: 1px solid rgba(var(--orokin-rgb), 0.3);
   box-shadow: none;
 }
 .app-bar-row {
@@ -429,7 +429,7 @@ async function startTour() {
 .app-bar-row .app-menu-btn,
 .app-bar-row .app-language-btn {
   color: var(--gold-ink) !important;
-  border-color: rgba(200, 168, 92, 0.36);
+  border-color: rgba(var(--orokin-rgb), 0.36);
 }
 .app-bar-row .app-language-btn {
   width: 64px;
@@ -442,7 +442,7 @@ async function startTour() {
 }
 .app-bar-row .v-btn:is(:hover, [aria-expanded="true"]) {
   border-color: var(--orokin);
-  background: rgba(200, 168, 92, 0.11);
+  background: rgba(var(--orokin-rgb), 0.11);
   box-shadow: none;
   transform: none;
 }
@@ -503,9 +503,9 @@ async function startTour() {
 
 /* driver.js popover → Orokin */
 .driver-popover.driverjs-theme {
-  background: #12142a;
+  background: var(--hull);
   color: var(--pearl);
-  border: 1px solid rgba(200, 168, 92, 0.45);
+  border: 1px solid rgba(var(--orokin-rgb), 0.45);
   border-radius: 0;
   box-shadow: 0 18px 44px rgba(0, 0, 0, 0.6);
 }
@@ -515,7 +515,7 @@ async function startTour() {
   font-size: 1.1rem;
 }
 .driver-popover.driverjs-theme .driver-popover-description {
-  color: #c3c8dc;
+  color: var(--cloud);
   font-family: 'Open Sans', sans-serif;
 }
 .driver-popover.driverjs-theme .driver-popover-progress-text {
@@ -540,10 +540,10 @@ async function startTour() {
   color: var(--slate);
 }
 .driver-popover.driverjs-theme .driver-popover-arrow-side-right.driver-popover-arrow {
-  border-right-color: #12142a;
+  border-right-color: var(--hull);
 }
 .driver-popover.driverjs-theme .driver-popover-arrow-side-bottom.driver-popover-arrow {
-  border-bottom-color: #12142a;
+  border-bottom-color: var(--hull);
 }
 ._hj_feedback_container {
   z-index: 1;
@@ -588,8 +588,8 @@ body .v-app-bar.v-app-bar--fixed {
 /* Primary navigation — Orokin voidglass bar (desktop), scrollable */
 .app-nav {
   position: relative;
-  background: linear-gradient(180deg, #14162a 0%, #0c0d18 100%);
-  border: 1px solid rgba(200, 168, 92, 0.28);
+  background: linear-gradient(180deg, var(--deep) 0%, var(--night) 100%);
+  border: 1px solid rgba(var(--orokin-rgb), 0.28);
   clip-path: polygon(
     14px 0, 100% 0, 100% calc(100% - 14px),
     calc(100% - 14px) 100%, 0 100%, 0 14px
@@ -661,7 +661,7 @@ body .v-app-bar.v-app-bar--fixed {
 }
 .app-nav__item:hover {
   color: var(--gold-ink) !important;
-  background: rgba(200, 168, 92, 0.12);
+  background: rgba(var(--orokin-rgb), 0.12);
 }
 .app-nav__item.nuxt-link-exact-active {
   color: var(--on-gold) !important;
@@ -680,21 +680,21 @@ body .v-app-bar.v-app-bar--fixed {
 
 /* ---- Mobile navigation drawer (Orokin void) --------------------------- */
 .nav-drawer {
-  border-right: 1px solid rgba(200, 168, 92, 0.28) !important;
+  border-right: 1px solid rgba(var(--orokin-rgb), 0.28) !important;
 }
 .nav-drawer__head {
   display: flex;
   align-items: center;
   gap: 12px;
   padding: 20px 18px 14px;
-  border-bottom: 1px solid rgba(200, 168, 92, 0.2);
+  border-bottom: 1px solid rgba(var(--orokin-rgb), 0.2);
 }
 .nav-drawer__node {
   width: 10px;
   height: 10px;
   background: var(--orokin);
   transform: rotate(45deg);
-  box-shadow: 0 0 10px rgba(200, 168, 92, 0.6);
+  box-shadow: 0 0 10px rgba(var(--orokin-rgb), 0.6);
 }
 .nav-drawer__eyebrow {
   font-family: 'Rajdhani', sans-serif;
@@ -720,7 +720,7 @@ body .v-app-bar.v-app-bar--fixed {
   padding: 14px 16px 6px !important;
 }
 .nav-drawer .v-list-item {
-  color: #c3c8dc !important;
+  color: var(--cloud) !important;
   border-radius: 0 !important;
   margin: 1px 6px !important;
   min-height: 44px;
@@ -739,10 +739,10 @@ body .v-app-bar.v-app-bar--fixed {
   color: var(--slate) !important;
 }
 .nav-drawer .v-list-item:hover {
-  background: rgba(200, 168, 92, 0.08) !important;
+  background: rgba(var(--orokin-rgb), 0.08) !important;
 }
 .nav-drawer .v-list-item--active {
-  background: rgba(200, 168, 92, 0.16) !important;
+  background: rgba(var(--orokin-rgb), 0.16) !important;
   box-shadow: inset 3px 0 0 var(--orokin);
 }
 .nav-drawer .v-list-item--active .v-icon,
@@ -760,7 +760,7 @@ body .v-app-bar.v-app-bar--fixed {
   font-size: 1rem;
 }
 .nav-drawer__divider {
-  border-color: rgba(200, 168, 92, 0.2) !important;
+  border-color: rgba(var(--orokin-rgb), 0.2) !important;
   margin: 8px 0;
 }
 
@@ -784,7 +784,7 @@ body .v-app-bar.v-app-bar--fixed {
   }
 }
 .money_table.v-data-table {
-  border: 1px solid rgba(200, 168, 92, 0.18);
+  border: 1px solid rgba(var(--orokin-rgb), 0.18);
 }
 .v-main .v-data-table > .v-data-table__wrapper > table > thead > tr > th {
   background: transparent !important;
@@ -792,7 +792,7 @@ body .v-app-bar.v-app-bar--fixed {
   font-family: 'Rajdhani', sans-serif;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  border-bottom: 1px solid rgba(200, 168, 92, 0.28) !important;
+  border-bottom: 1px solid rgba(var(--orokin-rgb), 0.28) !important;
 }
 .v-main .v-data-table > .v-data-table__wrapper > table > thead > tr > th .v-icon {
   color: var(--orokin) !important;
@@ -802,7 +802,7 @@ body .v-app-bar.v-app-bar--fixed {
   border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important;
 }
 .v-main .v-data-table > .v-data-table__wrapper > table > tbody > tr:hover {
-  background: rgba(200, 168, 92, 0.05) !important;
+  background: rgba(var(--orokin-rgb), 0.05) !important;
 }
 .v-main .v-data-table tbody tr:nth-of-type(odd) {
   background-color: rgba(255, 255, 255, 0.015);
@@ -812,19 +812,19 @@ body .v-app-bar.v-app-bar--fixed {
   font-weight: 600;
 }
 .v-main .v-data-table a:not(.v-btn):hover {
-  color: #f4e2b4 !important;
+  color: var(--gold-pale) !important;
 }
 .v-main .v-data-table__empty-wrapper,
 .v-main .v-data-table .v-data-footer {
-  color: #9aa0b8 !important;
-  border-color: rgba(200, 168, 92, 0.2) !important;
+  color: var(--haze) !important;
+  border-color: rgba(var(--orokin-rgb), 0.2) !important;
 }
 
 /* ---- Plain (uncoloured) content alerts → gold voidglass callout -------- */
 .v-main .v-alert:not(.an-disclaimer):not(.blue):not(.error):not(.success):not(.warning):not([class*='darken']) {
-  background: rgba(200, 168, 92, 0.1) !important;
-  border: 1px solid rgba(200, 168, 92, 0.3) !important;
-  color: #ece4d0 !important;
+  background: rgba(var(--orokin-rgb), 0.1) !important;
+  border: 1px solid rgba(var(--orokin-rgb), 0.3) !important;
+  color: var(--parchment) !important;
   border-radius: 0 !important;
 }
 
@@ -832,8 +832,8 @@ body .v-app-bar.v-app-bar--fixed {
 .v-main .v-alert.blue,
 .v-main .v-alert.info,
 .v-main .v-alert.blue[class*='darken'] {
-  background: rgba(53, 214, 208, 0.1) !important;
-  border: 1px solid rgba(53, 214, 208, 0.32) !important;
+  background: rgba(var(--energy-rgb), 0.1) !important;
+  border: 1px solid rgba(var(--energy-rgb), 0.32) !important;
   color: #dbe9ef !important;
   border-radius: 0 !important;
 }
@@ -842,8 +842,8 @@ body .v-app-bar.v-app-bar--fixed {
   color: var(--energy) !important;
 }
 .v-main .v-alert.error {
-  background: rgba(217, 138, 138, 0.12) !important;
-  border: 1px solid rgba(217, 138, 138, 0.42) !important;
+  background: rgba(var(--rose-rgb), 0.12) !important;
+  border: 1px solid rgba(var(--rose-rgb), 0.42) !important;
   color: #f2dcdc !important;
   border-radius: 0 !important;
 }
@@ -863,13 +863,13 @@ body .v-app-bar.v-app-bar--fixed {
   color: var(--slate) !important;
 }
 .v-main .v-input--selection-controls .v-label {
-  color: #c3c8dc !important;
+  color: var(--cloud) !important;
 }
 
 /* ---- Select / autocomplete / menu dropdowns → dark voidglass ----------- */
 .v-menu__content {
-  background: #12142a !important;
-  border: 1px solid rgba(200, 168, 92, 0.25) !important;
+  background: var(--hull) !important;
+  border: 1px solid rgba(var(--orokin-rgb), 0.25) !important;
   border-radius: 0 !important;
   box-shadow: 0 12px 34px rgba(0, 0, 0, 0.55) !important;
 }
@@ -885,7 +885,7 @@ body .v-app-bar.v-app-bar--fixed {
 .v-menu__content .v-list-item:hover,
 .v-menu__content .v-list-item--active,
 .v-menu__content .v-list-item--highlighted {
-  background: rgba(200, 168, 92, 0.14) !important;
+  background: rgba(var(--orokin-rgb), 0.14) !important;
   color: var(--gold-ink) !important;
 }
 .v-menu__content .v-list-item--active .v-list-item__title {
@@ -907,8 +907,8 @@ body .v-app-bar.v-app-bar--fixed {
 
 /* ---- Homepage / detail filter bars → Orokin ---------------------------- */
 .filter-container {
-  background: linear-gradient(180deg, #14162a 0%, #0e0f1c 100%) !important;
-  border: 1px solid rgba(200, 168, 92, 0.22);
+  background: linear-gradient(180deg, var(--deep) 0%, var(--dusk) 100%) !important;
+  border: 1px solid rgba(var(--orokin-rgb), 0.22);
   clip-path: polygon(
     14px 0, 100% 0, 100% calc(100% - 14px),
     calc(100% - 14px) 100%, 0 100%, 0 14px
@@ -916,7 +916,7 @@ body .v-app-bar.v-app-bar--fixed {
   padding: 18px 20px !important;
 }
 .filter-container .v-label {
-  color: #9aa0b8 !important;
+  color: var(--haze) !important;
   font-family: 'Rajdhani', sans-serif;
   letter-spacing: 0.05em;
 }
@@ -929,7 +929,7 @@ body .v-app-bar.v-app-bar--fixed {
   color: var(--ink) !important;
 }
 .filter-container .v-input__slot::before {
-  border-color: rgba(200, 168, 92, 0.3) !important;
+  border-color: rgba(var(--orokin-rgb), 0.3) !important;
 }
 .filter-container .v-input__slot::after {
   border-color: var(--orokin) !important;

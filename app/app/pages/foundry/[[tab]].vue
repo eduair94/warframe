@@ -6,7 +6,7 @@
      the account when signed in — see composables/useUserData.ts. -->
 <template>
   <div class="an fo">
-    <client-only>
+    <MarketTool :waiting="loading || !marketStore.settled">
       <template #fallback>
         <div class="an-console">
           <header class="an-hero">
@@ -20,7 +20,7 @@
             </div>
           </header>
           <!-- Public catalogue only. Saved progress is available after hydration. -->
-          <div v-if="!tab && items.length" class="an-stats">
+          <div v-if="!tab && counts.warframes" class="an-stats">
             <div v-for="category in CATEGORIES" :key="category" class="an-stat">
               <div class="an-stat__num">{{ counts[category] || 0 }}</div>
               <div class="an-stat__lbl">{{ t('foundry.cat.' + category) }}</div>
@@ -269,7 +269,7 @@
                 hide-details
                 density="compact"
                 inset
-                color="#4fb3bf"
+                color="var(--teal)"
                 :label="t('foundry.res.hideSatisfied')"
                 class="an-toggle"
                 @update:model-value="onToggle('hide_satisfied', $event)"
@@ -406,7 +406,7 @@
                 hide-details
                 density="compact"
                 inset
-                color="#4fb3bf"
+                color="var(--teal)"
                 :label="t('foundry.filters.hideMastered')"
                 class="an-toggle"
                 @update:model-value="onToggle('hide_mastered', $event)"
@@ -416,7 +416,7 @@
                 hide-details
                 density="compact"
                 inset
-                color="#4fb3bf"
+                color="var(--teal)"
                 :label="t('foundry.filters.hideBuilt')"
                 class="an-toggle"
                 @update:model-value="onToggle('hide_built', $event)"
@@ -426,7 +426,7 @@
                 hide-details
                 density="compact"
                 inset
-                color="#d4af5a"
+                color="var(--gold)"
                 :label="t('foundry.filters.showFounder')"
                 class="an-toggle"
                 @update:model-value="onToggle('show_founder', $event)"
@@ -473,7 +473,7 @@
                 <div class="fo-card__id">
                   <h3 class="fo-card__name">
                     {{ card.name }}
-                    <v-icon v-if="card.mastered" size="15" color="#4fb3bf">mdi-check-decagram</v-icon>
+                    <v-icon v-if="card.mastered" size="15" color="var(--teal)">mdi-check-decagram</v-icon>
                   </h3>
                   <div class="fo-card__meta">
                     <span class="an-chip fo-mr">{{ t('foundry.card.mr', { n: card.mr }) }}</span>
@@ -508,7 +508,7 @@
                   :label="t('foundry.card.built')"
                   density="compact"
                   hide-details
-                  color="#4fb3bf"
+                  color="var(--teal)"
                   class="fo-tick"
                   @update:model-value="setBuilt(card, $event)"
                 ></v-checkbox>
@@ -517,7 +517,7 @@
                   :label="t('foundry.card.mastered')"
                   density="compact"
                   hide-details
-                  color="#d4af5a"
+                  color="var(--gold)"
                   class="fo-tick"
                   @update:model-value="setMastered(card, $event)"
                 ></v-checkbox>
@@ -555,7 +555,7 @@
               v-model="page"
               :length="pageCount"
               :total-visible="$vuetify.display.xs ? 3 : isMobile ? 5 : 9"
-              color="#d4af5a"
+              color="var(--gold)"
               @update:model-value="onPage"
             ></v-pagination>
           </div>
@@ -614,7 +614,7 @@
       </v-dialog>
 
       <v-snackbar v-model="snack" :timeout="2800" color="#12142a">{{ snackMsg }}</v-snackbar>
-    </client-only>
+    </MarketTool>
   </div>
 </template>
 
@@ -694,16 +694,17 @@ const tab = computed<string>(() => {
 if (route.params.tab && !tab.value) await navigateTo(localePath('/foundry'), { redirectCode: 301, replace: true })
 
 // ---------------------------------------------------------------- data
-const { data: catalogueData, status: catalogueStatus } = await useAsyncData('foundry-catalogue', () =>
+const { data: catalogueData, settled: catalogueSettled, arrived } = useLateData(() =>
   $fetch<Catalogue>(`${base}/foundry/catalogue`),
 )
+await arrived
 // The market catalogue already contains the ask for each tradable item.
 const marketStore = useItemsStore()
 
 const items = computed<CatalogueItem[]>(() => catalogueData.value?.items ?? [])
 const resources = computed<CatalogueResource[]>(() => catalogueData.value?.resources ?? [])
-const counts = computed<Record<string, number>>(() => catalogueData.value?.counts ?? {})
-const loading = computed(() => catalogueStatus.value === 'pending')
+const counts = useOpeningView<Record<string, number>>('foundry-counts', () => catalogueSettled.value, () => catalogueData.value?.counts ?? {})
+const loading = computed(() => !catalogueSettled.value)
 const notReady = computed(() => !loading.value && !items.value.length)
 
 // One pass over ~900 items, reused by every tab — never a per-row scan.
@@ -1262,7 +1263,7 @@ onMounted(() => {
   transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
 .fo-tab:hover {
-  background: rgba(200, 168, 92, 0.12);
+  background: rgba(var(--orokin-rgb), 0.12);
   color: var(--gold-ink);
 }
 .fo-tab--on {
@@ -1336,7 +1337,7 @@ onMounted(() => {
   border: 1px solid transparent;
 }
 .fo-barrow:hover {
-  background: rgba(200, 168, 92, 0.06);
+  background: rgba(var(--orokin-rgb), 0.06);
   border-color: var(--orokin-line);
 }
 .fo-barrow__lbl {
@@ -1364,7 +1365,7 @@ onMounted(() => {
   display: block;
   height: 100%;
   background: linear-gradient(90deg, var(--orokin), var(--gold-ink));
-  box-shadow: 0 0 10px rgba(200, 168, 92, 0.35);
+  box-shadow: 0 0 10px rgba(var(--orokin-rgb), 0.35);
 }
 
 /* ---- Mini stat trio (plat panel) -------------------------------------- */
@@ -1451,14 +1452,14 @@ onMounted(() => {
   font-weight: 700;
   padding: 9px 16px;
   color: var(--gold-ink);
-  background: rgba(200, 168, 92, 0.08);
+  background: rgba(var(--orokin-rgb), 0.08);
   border: 1px solid var(--orokin-line);
   clip-path: polygon(7px 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%, 0 7px);
   cursor: pointer;
   transition: background 0.15s ease, color 0.15s ease;
 }
 .fo-btn:hover {
-  background: rgba(200, 168, 92, 0.18);
+  background: rgba(var(--orokin-rgb), 0.18);
   color: #fff3d6;
 }
 .fo-btn--gold {
@@ -1486,7 +1487,7 @@ onMounted(() => {
   gap: 12px 16px;
   margin-top: 18px;
   padding: 14px 16px;
-  background: linear-gradient(160deg, rgba(200, 168, 92, 0.12), rgba(200, 168, 92, 0.02));
+  background: linear-gradient(160deg, rgba(var(--orokin-rgb), 0.12), rgba(var(--orokin-rgb), 0.02));
   border: 1px solid var(--orokin-line);
   clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
 }
@@ -1547,8 +1548,8 @@ onMounted(() => {
   transition: border-color 0.15s ease, background 0.15s ease;
 }
 .fo-card.is-mastered {
-  background: linear-gradient(160deg, rgba(53, 214, 208, 0.1), var(--voidglass));
-  border-color: rgba(53, 214, 208, 0.34);
+  background: linear-gradient(160deg, rgba(var(--energy-rgb), 0.1), var(--voidglass));
+  border-color: rgba(var(--energy-rgb), 0.34);
 }
 .fo-card.is-hidden {
   opacity: 0.75;
@@ -1593,18 +1594,18 @@ onMounted(() => {
   color: var(--mist);
 }
 .fo-vault {
-  background: rgba(138, 143, 163, 0.16);
-  border: 1px solid rgba(138, 143, 163, 0.4);
+  background: rgba(var(--steel-rgb), 0.16);
+  border: 1px solid rgba(var(--steel-rgb), 0.4);
   color: var(--silver);
 }
 .fo-founder {
-  background: rgba(159, 122, 234, 0.16);
-  border: 1px solid rgba(159, 122, 234, 0.42);
-  color: #c4b0ee;
+  background: rgba(var(--violet-rgb), 0.16);
+  border: 1px solid rgba(var(--violet-rgb), 0.42);
+  color: var(--violet-pale);
 }
 .fo-hiddentag {
-  background: rgba(217, 138, 138, 0.14);
-  border: 1px solid rgba(217, 138, 138, 0.4);
+  background: rgba(var(--rose-rgb), 0.14);
+  border: 1px solid rgba(var(--rose-rgb), 0.4);
   color: var(--rose);
 }
 .fo-link {
@@ -1701,7 +1702,7 @@ onMounted(() => {
   color: var(--gold-ink);
 }
 .fo-comp.is-full {
-  border-color: rgba(200, 168, 92, 0.55);
+  border-color: rgba(var(--orokin-rgb), 0.55);
   color: var(--on-gold);
   font-weight: 700;
 }
@@ -1748,7 +1749,7 @@ onMounted(() => {
 
 /* ---- Import dialog ---------------------------------------------------- */
 .fo-dlg {
-  background: linear-gradient(180deg, #14162a 0%, #0c0d18 100%);
+  background: linear-gradient(180deg, var(--deep) 0%, var(--night) 100%);
   border: 1px solid var(--orokin-line);
   clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px);
   color: var(--ink);
@@ -1761,7 +1762,7 @@ onMounted(() => {
   align-items: center;
   gap: 12px;
   padding: 18px 20px 14px;
-  border-bottom: 1px solid rgba(200, 168, 92, 0.22);
+  border-bottom: 1px solid rgba(var(--orokin-rgb), 0.22);
 }
 .fo-dlg__node {
   width: 11px;
@@ -1769,7 +1770,7 @@ onMounted(() => {
   flex: none;
   background: var(--orokin);
   transform: rotate(45deg);
-  box-shadow: 0 0 12px rgba(200, 168, 92, 0.7);
+  box-shadow: 0 0 12px rgba(var(--orokin-rgb), 0.7);
 }
 .fo-dlg__headtext {
   flex: 1;
@@ -1829,7 +1830,7 @@ onMounted(() => {
   justify-content: flex-end;
   gap: 10px;
   padding: 12px 20px;
-  border-top: 1px solid rgba(200, 168, 92, 0.22);
+  border-top: 1px solid rgba(var(--orokin-rgb), 0.22);
 }
 
 /* ---- Narrow screens --------------------------------------------------- */

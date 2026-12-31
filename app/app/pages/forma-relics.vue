@@ -25,7 +25,7 @@
         </div>
       </header>
 
-      <client-only>
+      <MarketTool :waiting="!settled">
         <template #fallback>
           <SeoFallbackTable
             :caption="t('formaRelics.caption')"
@@ -95,7 +95,7 @@
               hide-details
               density="compact"
               inset
-              color="#4fb3bf"
+              color="var(--teal)"
               :label="t('relicFarming.toggles.dropping')"
               class="an-toggle"
               @update:model-value="onToggle('dropping_only', $event)"
@@ -105,7 +105,7 @@
               hide-details
               density="compact"
               inset
-              color="#d4af5a"
+              color="var(--gold)"
               :label="t('formaRelics.onlyDouble')"
               class="an-toggle"
               @update:model-value="onToggle('double_forma_only', $event)"
@@ -194,9 +194,9 @@
         </div>
 
         <div v-if="filtered.length > perPage" class="an-pager">
-          <v-pagination v-model="page" :length="pageCount" :total-visible="$vuetify.display.xs ? 3 : isMobile ? 5 : 9" color="#d4af5a" @update:model-value="onPage"></v-pagination>
+          <v-pagination v-model="page" :length="pageCount" :total-visible="$vuetify.display.xs ? 3 : isMobile ? 5 : 9" color="var(--gold)" @update:model-value="onPage"></v-pagination>
         </div>
-      </client-only>
+      </MarketTool>
 
       <!-- How to run them -->
       <section class="fr-note">
@@ -237,7 +237,7 @@ const localePath = useLocalePath()
 const { mobile } = useDisplay()
 const isMobile = computed(() => mobile.value)
 
-const { formaRelics, loadError } = useFormaRelics()
+const { formaRelics, loadError, settled } = useFormaRelics()
 
 // UI state
 const search = ref('')
@@ -306,7 +306,7 @@ const filtered = computed<FormaRelic[]>(() => {
 // SSR-only crawlable snapshot for <SeoFallbackTable> (see that component for
 // why): top 150 of the same default-filtered, default-sorted `filtered` list
 // the live board renders, fed by useFormaRelics' SSR-safe useAsyncData fetch.
-const fallbackRows = computed(() =>
+const fallbackRows = useOpeningView('forma-relics', () => settled.value, () =>
   filtered.value.slice(0, 40).map((f) => ({
     key: f.row.url_name,
     href: localePath('/relic/' + f.row.url_name),
@@ -417,24 +417,24 @@ onMounted(() => finishLoading())
   text-transform: uppercase;
   text-decoration: none;
   color: var(--gold-ink);
-  border: 1px solid rgba(212, 175, 90, 0.45);
-  background: rgba(212, 175, 90, 0.08);
+  border: 1px solid rgba(var(--gold-rgb), 0.45);
+  background: rgba(var(--gold-rgb), 0.08);
   padding: 8px 14px;
   clip-path: polygon(7px 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%, 0 7px);
   transition: background 0.15s ease, color 0.15s ease;
 }
 .fr-cta:hover {
-  background: rgba(212, 175, 90, 0.18);
+  background: rgba(var(--gold-rgb), 0.18);
   color: #fff2cf;
 }
 .fr-cta--map {
   color: var(--energy-ink);
-  border-color: rgba(79, 179, 191, 0.5);
-  background: rgba(79, 179, 191, 0.08);
+  border-color: rgba(var(--teal-rgb), 0.5);
+  background: rgba(var(--teal-rgb), 0.08);
 }
 .fr-cta--map:hover {
-  background: rgba(79, 179, 191, 0.18);
-  color: #aef6f2;
+  background: rgba(var(--teal-rgb), 0.18);
+  color: var(--energy-pale);
 }
 
 /* Forma reward badge */
@@ -485,18 +485,18 @@ onMounted(() => finishLoading())
 }
 .fr-status--dropping {
   color: #7fe0b0;
-  background: rgba(76, 175, 125, 0.14);
-  border: 1px solid rgba(76, 175, 125, 0.4);
+  background: rgba(var(--gain-rgb), 0.14);
+  border: 1px solid rgba(var(--gain-rgb), 0.4);
 }
 .fr-status--vaulted {
   color: var(--silver);
-  background: rgba(138, 143, 163, 0.16);
-  border: 1px solid rgba(138, 143, 163, 0.4);
+  background: rgba(var(--steel-rgb), 0.16);
+  border: 1px solid rgba(var(--steel-rgb), 0.4);
 }
 .fr-status--resurgence {
-  color: #c4b0ee;
-  background: rgba(159, 122, 234, 0.16);
-  border: 1px solid rgba(159, 122, 234, 0.42);
+  color: var(--violet-pale);
+  background: rgba(var(--violet-rgb), 0.16);
+  border: 1px solid rgba(var(--violet-rgb), 0.42);
 }
 
 /* drops button */
@@ -506,7 +506,7 @@ onMounted(() => finishLoading())
   gap: 6px;
   color: var(--teal);
   background: transparent;
-  border: 1px solid rgba(79, 179, 191, 0.35);
+  border: 1px solid rgba(var(--teal-rgb), 0.35);
   border-radius: 6px;
   padding: 5px 10px;
   font-family: 'Rajdhani', sans-serif;
@@ -519,8 +519,8 @@ onMounted(() => finishLoading())
 }
 .an-drops:hover {
   color: var(--gold);
-  border-color: rgba(212, 175, 90, 0.5);
-  background: rgba(212, 175, 90, 0.08);
+  border-color: rgba(var(--gold-rgb), 0.5);
+  background: rgba(var(--gold-rgb), 0.08);
 }
 .col-drops {
   text-align: right;
@@ -548,7 +548,7 @@ onMounted(() => finishLoading())
 
 .fr-note {
   margin: 26px 4px 8px;
-  border: 1px solid rgba(212, 175, 90, 0.22);
+  border: 1px solid rgba(var(--gold-rgb), 0.22);
   border-left: 2px solid var(--gold);
   background: rgba(255, 255, 255, 0.015);
   padding: 16px 18px;
@@ -556,7 +556,7 @@ onMounted(() => finishLoading())
 .fr-note__list {
   margin: 10px 0 14px;
   padding-left: 18px;
-  color: #cfd4e4;
+  color: var(--moon);
   line-height: 1.6;
   font-size: 0.94rem;
 }

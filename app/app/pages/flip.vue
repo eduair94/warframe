@@ -29,7 +29,7 @@
         </client-only>
       </header>
 
-      <client-only>
+      <MarketTool :waiting="!itemsStore.settled && !!fallbackRows.length">
         <template #fallback>
           <SeoFallbackTable
             :caption="t('flip.hero.eyebrow')"
@@ -68,7 +68,7 @@
             <v-chip v-for="c in categoryOptions" :key="c" :value="c" role="button" :aria-pressed="category === c" size="small">{{ catLabel(c) }}</v-chip>
           </v-chip-group>
           <div class="an-toggles">
-            <v-switch v-model="includeSpeculative" density="compact" hide-details inset color="#d4af5a" :label="t('flip.filters.includeSpeculative')" @update:model-value="onSpeculativeChange"></v-switch>
+            <v-switch v-model="includeSpeculative" density="compact" hide-details inset color="var(--gold)" :label="t('flip.filters.includeSpeculative')" @update:model-value="onSpeculativeChange"></v-switch>
           </div>
           <div class="an-count">{{ filtered.length === 1 ? t('flip.filters.matchOne', { n: filtered.length }) : t('flip.filters.matchMany', { n: filtered.length }) }}</div>
         </section>
@@ -117,10 +117,10 @@
                   </span>
                 </td>
                 <td class="an-actions">
-                  <v-btn icon size="small" color="#4fb3bf" variant="text" :aria-label="t('flip.actions.dropsAria', { name: localItemName(row) })" @click="openDrops(row)">
+                  <v-btn icon size="small" color="var(--teal)" variant="text" :aria-label="t('flip.actions.dropsAria', { name: localItemName(row) })" @click="openDrops(row)">
                     <v-icon>mdi-map-marker-radius-outline</v-icon>
                   </v-btn>
-                  <v-btn icon size="small" color="#d4af5a" variant="text" :href="mkt(row.url_name)" target="_blank" :aria-label="t('flip.actions.openAria', { name: localItemName(row) })" @click="onMarketOpen(row, 'row_button', idx)">
+                  <v-btn icon size="small" color="var(--gold)" variant="text" :href="mkt(row.url_name)" target="_blank" :aria-label="t('flip.actions.openAria', { name: localItemName(row) })" @click="onMarketOpen(row, 'row_button', idx)">
                     <v-icon>mdi-open-in-new</v-icon>
                   </v-btn>
                 </td>
@@ -172,9 +172,9 @@
         </div>
 
         <div v-if="filtered.length > perPage" class="an-pager">
-          <v-pagination v-model="page" :length="pageCount" :total-visible="$vuetify.display.xs ? 3 : isMobile ? 5 : 9" color="#d4af5a" @update:model-value="onPageChange"></v-pagination>
+          <v-pagination v-model="page" :length="pageCount" :total-visible="$vuetify.display.xs ? 3 : isMobile ? 5 : 9" color="var(--gold)" @update:model-value="onPageChange"></v-pagination>
         </div>
-      </client-only>
+      </MarketTool>
     </div>
 
     <client-only>
@@ -314,7 +314,7 @@ const filtered = computed<any[]>(() => {
 // SSR-only crawlable snapshot for <SeoFallbackTable> (see that component for
 // why): top 40 of the same filtered+sorted list the live table renders
 // (default sort: opportunity score, descending).
-const fallbackRows = computed(() =>
+const fallbackRows = useOpeningView('flip', () => itemsStore.settled, () =>
   filtered.value.slice(0, 40).map((row) => ({
     key: row.url_name,
     href: row.url_name.endsWith('_set') ? localePath('/set/' + row.url_name) : mkt(row.url_name),
@@ -480,16 +480,16 @@ onMounted(() => {
   letter-spacing: 0.05em;
   text-transform: uppercase;
   font-size: 0.78rem;
-  color: #cfd4e4;
+  color: var(--moon);
   text-decoration: none;
   background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(200, 168, 92, 0.28);
+  border: 1px solid rgba(var(--orokin-rgb), 0.28);
   clip-path: polygon(7px 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%, 0 7px);
   cursor: pointer;
   transition: background 0.15s ease, color 0.15s ease;
 }
 .an-cardbtn:hover {
-  background: rgba(200, 168, 92, 0.12);
+  background: rgba(var(--orokin-rgb), 0.12);
   color: var(--gold-ink);
 }
 </style>

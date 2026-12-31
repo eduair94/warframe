@@ -350,7 +350,7 @@ useHead(() => {
 .ba-search { max-width: 420px; }
 .ba-faq { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 28px; margin: 10px 0 0; }
 .ba-faq dt { color: var(--ink); font-weight: 700; }
-.ba-faq dd { margin: 4px 0 0; color: #b4b9ca; line-height: 1.55; }
+.ba-faq dd { margin: 4px 0 0; color: var(--pewter); line-height: 1.55; }
 @media (width < 960px) {
   .ba-videos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

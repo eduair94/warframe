@@ -32,3 +32,11 @@ export async function loadSsrComponent(url, globals = {}, modules = {}) {
   }
   return { ...execute(script.content).default, ssrRender: execute(template.code).ssrRender }
 }
+
+/** The boundary around the tool of a market page. The real one: on the server it draws its fallback, waiting or not. */
+export const marketTool = {
+  ...await loadSsrComponent(new URL('../../app/components/MarketTool.vue', import.meta.url), {
+    ref: vue.ref, onMounted: vue.onMounted, useI18n: () => ({ t: key => key }),
+  }),
+  components: { VProgressLinear: { setup: () => () => { throw new Error('the bar is only for the browser') } } },
+}

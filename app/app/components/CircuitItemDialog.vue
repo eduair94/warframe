@@ -74,8 +74,8 @@ function download() {
 
 <style scoped>
 .cid {
-  background: linear-gradient(180deg, #14162a 0%, #0c0d18 100%);
-  border: 1px solid rgba(200, 168, 92, 0.32);
+  background: linear-gradient(180deg, var(--deep) 0%, var(--night) 100%);
+  border: 1px solid rgba(var(--orokin-rgb), 0.32);
   clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
   color: var(--ink);
   padding: 18px 20px 20px;
@@ -99,7 +99,7 @@ function download() {
   height: 44px;
   display: grid;
   place-items: center;
-  color: #9aa0b8;
+  color: var(--haze);
   background: none;
   border: 1px solid rgba(255, 255, 255, 0.12);
 }
@@ -129,11 +129,11 @@ function download() {
   text-align: center;
   text-decoration: none;
   color: var(--gold-ink);
-  background: rgba(200, 168, 92, 0.06);
-  border: 1px solid rgba(200, 168, 92, 0.4);
+  background: rgba(var(--orokin-rgb), 0.06);
+  border: 1px solid rgba(var(--orokin-rgb), 0.4);
 }
 .cid__btn--gold {
-  color: #14162a;
+  color: var(--deep);
   background: #d4af55;
 }
 .cid__btn:hover {

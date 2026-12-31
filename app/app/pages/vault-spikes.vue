@@ -64,7 +64,7 @@
             </div>
             <div class="an-refine">
               <div class="an-refine__lbl">{{ t('vaultSpikes.filters.filter') }}</div>
-              <v-switch v-model="onlyClimbing" density="compact" inset hide-details color="#d4af5a" :label="t('vaultSpikes.filters.onlyClimbing')" class="an-switch"></v-switch>
+              <v-switch v-model="onlyClimbing" density="compact" inset hide-details color="var(--gold)" :label="t('vaultSpikes.filters.onlyClimbing')" class="an-switch"></v-switch>
             </div>
           </div>
           <v-chip-group v-model="category" mandatory column class="an-cats" selected-class="an-chip--on">
@@ -144,7 +144,7 @@
         </div>
 
         <div v-if="filtered.length > perPage" class="an-pager">
-          <v-pagination v-model="page" :length="pageCount" :total-visible="$vuetify.display.xs ? 3 : isMobile ? 5 : 9" color="#d4af5a" @update:model-value="onPageChange"></v-pagination>
+          <v-pagination v-model="page" :length="pageCount" :total-visible="$vuetify.display.xs ? 3 : isMobile ? 5 : 9" color="var(--gold)" @update:model-value="onPageChange"></v-pagination>
         </div>
       </client-only>
     </div>
@@ -381,10 +381,10 @@ onMounted(() => {
   color: var(--gain);
 }
 .an-hero__deal-plat.is-down {
-  color: #e57373;
+  color: var(--loss);
 }
 .an-stat__num.is-bad {
-  color: #e57373;
+  color: var(--loss);
 }
 .an-spark {
   display: inline-flex;

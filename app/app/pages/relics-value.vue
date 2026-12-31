@@ -12,6 +12,7 @@
           <p class="an-lede">{{ t('relicsValue.hero.lede') }}</p>
         </div>
         <client-only>
+          <template #fallback><div class="an-hero__hold" aria-hidden="true"></div></template>
           <div v-if="topDeal" class="an-hero__deal">
             <div class="an-hero__deal-label">{{ t('relicsValue.hero.dealLabel') }}</div>
             <div class="an-hero__deal-plat">{{ fmtPlat(ev(topDeal)) }}<span>p</span></div>
@@ -20,10 +21,11 @@
             </nuxt-link>
             <div class="an-hero__deal-sub">{{ t('relicsValue.hero.dealSub', { refinement: refinementLabel.toLowerCase() }) }}</div>
           </div>
+          <div v-else-if="!settled" class="an-hero__hold" aria-hidden="true"></div>
         </client-only>
       </header>
 
-      <client-only>
+      <MarketTool :waiting="!settled">
         <template #fallback>
           <SeoFallbackTable
             :caption="t('relicsValue.hero.eyebrow')"
@@ -105,7 +107,7 @@
               density="compact"
               hide-details
               inset
-              color="#46c98a"
+              color="var(--switch-on)"
               style="--sw: #46c98a"
               :label="t('relicsValue.filters.completeData')"
               @update:model-value="onToggle('complete_data', $event)"
@@ -115,7 +117,7 @@
               density="compact"
               hide-details
               inset
-              color="#46c98a"
+              color="var(--switch-on)"
               style="--sw: #46c98a"
               :label="t('relicsValue.filters.onlyWins')"
               @update:model-value="onToggle('only_wins', $event)"
@@ -125,7 +127,7 @@
               density="compact"
               hide-details
               inset
-              color="#35d6d0"
+              color="var(--energy)"
               style="--sw: #35d6d0"
               :label="t('relicsValue.filters.droppingOnly')"
               @update:model-value="onToggle('dropping_only', $event)"
@@ -259,7 +261,7 @@
                   <template v-if="dropMix(row).vaulted"> · <span class="an-vtag">{{ t('relicsValue.tags.vaultedCount', { n: dropMix(row).vaulted }) }}</span></template>
                 </small>
               </div>
-              <v-icon color="#4fb3bf">mdi-diamond-stone</v-icon>
+              <v-icon color="var(--teal)">mdi-diamond-stone</v-icon>
             </div>
             <div class="an-card__verdict">
               <span class="pill" :class="verdict(row).cls">
@@ -294,9 +296,9 @@
         </div>
 
         <div v-if="filtered.length > perPage" class="an-pager">
-          <v-pagination v-model="page" :length="pageCount" :total-visible="$vuetify.display.xs ? 3 : isMobile ? 5 : 9" color="#d4af5a" @update:model-value="onPageChange"></v-pagination>
+          <v-pagination v-model="page" :length="pageCount" :total-visible="$vuetify.display.xs ? 3 : isMobile ? 5 : 9" color="var(--gold)" @update:model-value="onPageChange"></v-pagination>
         </div>
-      </client-only>
+      </MarketTool>
     </div>
 
     <client-only>
@@ -334,12 +336,9 @@ const base = useApiBase()
 const { mobile } = useDisplay()
 const isMobile = computed(() => mobile.value)
 
-// SSR fetch — preserve old asyncData try/catch -> loadError intent.
-const { data, error } = await useAsyncData('relics-ev', () =>
-  fetchMarketData<any>(`${base}/relics_ev`),
-)
+const { data, failed: loadError, settled, arrived } = useLateData(() => fetchMarketData<any>(`${base}/relics_ev`))
+await arrived
 const relics = computed<any[]>(() => (data.value && data.value.relics) || [])
-const loadError = computed(() => !!error.value)
 
 // UI state — hydrated from the URL query so any filtered/sorted board is a
 // shareable, reload-safe link (see buildQuery + the query-sync watcher below).
@@ -539,7 +538,7 @@ function setSort(key: SortKey) {
 }
 // SSR-only crawlable snapshot for <SeoFallbackTable> (see that component for
 // why): top 150 of the already-filtered/sorted board (EV desc by default).
-const fallbackRows = computed(() =>
+const fallbackRows = useOpeningView('relics-value', () => settled.value, () =>
   filtered.value.slice(0, 40).map((row) => ({
     key: row.url_name,
     href: localePath('/relic/' + row.url_name),
@@ -710,7 +709,7 @@ onMounted(() => {
   flex: none;
   color: var(--teal);
   background: transparent;
-  border: 1px solid rgba(79, 179, 191, 0.35);
+  border: 1px solid rgba(var(--teal-rgb), 0.35);
   border-radius: 6px;
   width: 32px;
   height: 32px;
@@ -721,12 +720,12 @@ onMounted(() => {
 }
 .an-iconbtn:hover {
   color: var(--gold);
-  border-color: rgba(212, 175, 90, 0.5);
-  background: rgba(212, 175, 90, 0.08);
+  border-color: rgba(var(--gold-rgb), 0.5);
+  background: rgba(var(--gold-rgb), 0.08);
 }
 .an-iconbtn--go {
   color: var(--gold);
-  border-color: rgba(212, 175, 90, 0.4);
+  border-color: rgba(var(--gold-rgb), 0.4);
 }
 .an-iconbtn--go:hover {
   color: #f0d79a;
@@ -767,8 +766,8 @@ onMounted(() => {
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--silver);
-  background: rgba(138, 143, 163, 0.16);
-  border: 1px solid rgba(138, 143, 163, 0.38);
+  background: rgba(var(--steel-rgb), 0.16);
+  border: 1px solid rgba(var(--steel-rgb), 0.38);
   border-radius: 4px;
   padding: 1px 5px;
   vertical-align: middle;
@@ -794,21 +793,21 @@ onMounted(() => {
   color: var(--gold);
 }
 .dem--low {
-  color: #d98a4f;
+  color: var(--demand-low);
 }
 .dem--dead {
-  color: #8a8fa3;
+  color: var(--steel);
 }
 .an-badge--vault {
-  background: rgba(138, 143, 163, 0.18);
+  background: rgba(var(--steel-rgb), 0.18);
   color: var(--silver);
-  border: 1px solid rgba(138, 143, 163, 0.4);
+  border: 1px solid rgba(var(--steel-rgb), 0.4);
 }
 /* Prime Resurgence (Varzia) relic — obtainable, but not from a fissure run. */
 .an-badge--resurgence {
-  background: rgba(159, 122, 234, 0.16);
-  color: #c4b0ee;
-  border: 1px solid rgba(159, 122, 234, 0.42);
+  background: rgba(var(--violet-rgb), 0.16);
+  color: var(--violet-pale);
+  border: 1px solid rgba(var(--violet-rgb), 0.42);
 }
 /* Relic name is now a button (opens the details popup) but must read as the old
    link: strip native chrome, keep the flex thumb+text layout from .an-name. */

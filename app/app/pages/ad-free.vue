@@ -13,7 +13,7 @@
       <client-only>
         <v-alert v-if="notice" class="af-alert" :type="notice.type" variant="tonal" role="status">{{ notice.text }}</v-alert>
         <v-alert v-else-if="incomplete" class="af-alert" type="warning" variant="tonal">{{ say('partial') }}</v-alert>
-        <v-progress-linear v-if="busy === 'confirm'" indeterminate color="#e7cf95" :aria-label="t('adFree.checking')" />
+        <v-progress-linear v-if="busy === 'confirm'" indeterminate color="var(--gold-ink)" :aria-label="t('adFree.checking')" />
         <v-alert v-if="summary?.active" class="af-alert" type="success" variant="tonal">
           <p class="af-active">{{ summary.until ? t('adFree.activeUntil', { date: day(summary.until) }) : t('adFree.activeWaiting', { months: summary.waitingMonths }) }}</p>
           <NuxtLink :to="localePath('/account#alert-channels')" class="af-link">{{ t('adFree.weeklySetup') }}</NuxtLink>
@@ -26,7 +26,7 @@
             <h2 class="af-title">{{ t('adFree.perksTitle') }}</h2>
             <ul class="af-perks">
               <li v-for="perk in perks" :key="perk.key">
-                <v-icon size="20" color="#e7cf95" aria-hidden="true">{{ perk.icon }}</v-icon>
+                <v-icon size="20" color="var(--gold-ink)" aria-hidden="true">{{ perk.icon }}</v-icon>
                 <span>{{ t(`adFree.perks.${perk.key}`, perk.values) }}</span>
               </li>
             </ul>
@@ -209,7 +209,7 @@ function onReturn(event: PageTransitionEvent) {
 .af-facts li { margin-bottom: 8px; overflow-wrap: anywhere; }
 .af-amounts { width: 100%; margin: 14px 0; }
 .af-amounts .v-btn { flex: 1; }
-.af-pay { margin-bottom: 12px; color: #14162a !important; font-weight: 700; }
+.af-pay { margin-bottom: 12px; color: var(--deep) !important; font-weight: 700; }
 .af-pay--second { color: var(--gold-ink) !important; }
 .af-perks { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
 .af-perks li { display: grid; grid-template-columns: 24px 1fr; gap: 12px; }

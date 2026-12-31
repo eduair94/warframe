@@ -60,7 +60,7 @@
         <span class="st-state__node" aria-hidden="true"></span>
         <p>{{ t('setDetail.pickPrompt') }}</p>
         <CatalogueEmpty v-if="items.failed" />
-        <StartPicks v-else :picks="startPicks" :waiting="!allSets.length" :label="t('setDetail.pickPrompt')" @pick="onStartPick" />
+        <StartPicks v-else :picks="startPicks" :waiting="!startPicks.length" :label="t('setDetail.pickPrompt')" @pick="onStartPick" />
         <nuxt-link class="st-state__link" :to="localePath('/comparison')">
           {{ t('setDetail.browseAll') }} →
         </nuxt-link>
@@ -244,7 +244,7 @@
                     <v-btn
                       icon
                       size="small"
-                      color="#4fb3bf"
+                      color="var(--teal)"
                       variant="text"
                       :aria-label="t('setDetail.actions.dropsAria', { name: nameOf(row.node) })"
                       @click="openDrops(row.node)"
@@ -254,7 +254,7 @@
                     <v-btn
                       icon
                       size="small"
-                      color="#d4af5a"
+                      color="var(--gold)"
                       variant="text"
                       :aria-label="expanded.has(row.node.url_name) ? t('setDetail.actions.collapse') : t('setDetail.actions.expand')"
                       @click="toggle(row.node.url_name)"
@@ -436,7 +436,7 @@ const allSetsLocalized = computed(() =>
 )
 
 const setSlug = computed(() => route.params.set as string | undefined)
-const startPicks = computed(() =>
+const startPicks = useOpeningView('set-picks', () => items.settled, () =>
   setSlug.value ? [] : mostSold(allSets.value).map((s) => ({
     id: s.url_name as string,
     name: localItemName(s),
@@ -869,7 +869,7 @@ onMounted(() => {
 .st-crumbs__sep {
   width: 4px;
   height: 4px;
-  background: #626884;
+  background: var(--ink-faint);
   transform: rotate(45deg);
 }
 .st-controls {
@@ -905,7 +905,7 @@ onMounted(() => {
   font-size: 0.75rem;
   color: var(--energy);
   background: transparent;
-  border: 1px solid rgba(53, 214, 208, 0.32);
+  border: 1px solid rgba(var(--energy-rgb), 0.32);
   padding: 4px 12px;
   cursor: pointer;
   transition: color 0.15s ease, border-color 0.15s ease;
@@ -951,7 +951,7 @@ onMounted(() => {
   height: 12px;
   background: var(--orokin);
   transform: rotate(45deg);
-  box-shadow: 0 0 12px rgba(200, 168, 92, 0.6);
+  box-shadow: 0 0 12px rgba(var(--orokin-rgb), 0.6);
 }
 .st-state__link {
   color: var(--energy);
@@ -1001,7 +1001,7 @@ onMounted(() => {
   letter-spacing: 0.14em;
   font-size: 0.75rem;
   color: var(--rose);
-  border: 1px solid rgba(217, 138, 138, 0.4);
+  border: 1px solid rgba(var(--rose-rgb), 0.4);
   padding: 2px 8px;
   align-self: center;
 }
@@ -1010,7 +1010,7 @@ onMounted(() => {
 .st-verdict {
   border: 1px solid var(--orokin-line);
   border-left: 3px solid var(--orokin);
-  background: rgba(200, 168, 92, 0.05);
+  background: rgba(var(--orokin-rgb), 0.05);
   padding: 16px 20px;
 }
 #set-parts { scroll-margin-top: 80px; }
@@ -1024,10 +1024,10 @@ a.st-verdict:hover .st-verdict__head {
 }
 .st-verdict.is-parts {
   border-left-color: var(--energy);
-  background: rgba(53, 214, 208, 0.06);
+  background: rgba(var(--energy-rgb), 0.06);
 }
 .st-verdict.is-even {
-  border-left-color: #626884;
+  border-left-color: var(--ink-faint);
   background: rgba(255, 255, 255, 0.02);
 }
 .st-verdict__lbl,
@@ -1144,7 +1144,7 @@ a.st-verdict:hover .st-verdict__head {
 }
 .st-cardbtn:hover {
   color: var(--energy);
-  border-color: rgba(53, 214, 208, 0.4);
+  border-color: rgba(var(--energy-rgb), 0.4);
 }
 .st-detailcard {
   margin-top: 10px;

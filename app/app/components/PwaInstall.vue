@@ -57,13 +57,13 @@ async function onInstallClick() {
         <li>
           <i18n-t keypath="components.pwa.step1" tag="span">
             <template #share><strong>{{ t('components.pwa.shareLabel') }}</strong></template>
-            <template #icon><v-icon size="18" color="#4fb3bf">mdi-export-variant</v-icon></template>
+            <template #icon><v-icon size="18" color="var(--teal)">mdi-export-variant</v-icon></template>
           </i18n-t>
         </li>
         <li>
           <i18n-t keypath="components.pwa.step2" tag="span">
             <template #add><strong>{{ t('components.pwa.addToHome') }}</strong></template>
-            <template #icon><v-icon size="18" color="#4fb3bf">mdi-plus-box-outline</v-icon></template>
+            <template #icon><v-icon size="18" color="var(--teal)">mdi-plus-box-outline</v-icon></template>
           </i18n-t>
         </li>
         <li>
@@ -80,8 +80,8 @@ async function onInstallClick() {
 <style scoped>
 /* iOS dialog */
 .pwa-ios {
-  background: linear-gradient(180deg, #14162a 0%, #0c0d18 100%);
-  border: 1px solid rgba(200, 168, 92, 0.4);
+  background: linear-gradient(180deg, var(--deep) 0%, var(--night) 100%);
+  border: 1px solid rgba(var(--orokin-rgb), 0.4);
   padding: 22px 24px;
   color: var(--pearl);
 }
@@ -100,7 +100,7 @@ async function onInstallClick() {
   height: 12px;
   background: var(--orokin);
   transform: rotate(45deg);
-  box-shadow: 0 0 10px rgba(200, 168, 92, 0.6);
+  box-shadow: 0 0 10px rgba(var(--orokin-rgb), 0.6);
 }
 .pwa-ios__steps {
   margin: 0 0 18px;
@@ -110,7 +110,7 @@ async function onInstallClick() {
   gap: 12px;
   font-family: 'Rajdhani', sans-serif;
   font-size: 0.98rem;
-  color: #c3c8dc;
+  color: var(--cloud);
   line-height: 1.4;
 }
 .pwa-ios__steps strong {

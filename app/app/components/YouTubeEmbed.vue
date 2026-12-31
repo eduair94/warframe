@@ -93,7 +93,7 @@ function play() {
   width: 100%;
   aspect-ratio: 16 / 9;
   background: #000;
-  border: 1px solid var(--orokin-line, rgba(200, 168, 92, 0.32));
+  border: 1px solid var(--orokin-line, rgba(var(--orokin-rgb), 0.32));
   clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
   overflow: hidden;
 }

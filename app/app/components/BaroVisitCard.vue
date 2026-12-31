@@ -64,7 +64,7 @@ function download() {
 
 <style scoped>
 .bvc { width: 400px; max-width: 100%; }
-.bvc--here { border-color: rgba(53, 214, 208, 0.6); }
+.bvc--here { border-color: rgba(var(--energy-rgb), 0.6); }
 .bvc--here .bvc__count { color: var(--energy); }
 .bvc__unknown { margin: 8px 0; color: var(--gold-ink); font: 700 1.2rem/1.3 var(--font-hud); }
 .bvc__place { color: var(--ink); font: 700 1.1rem/1.3 var(--font-hud); }

@@ -6,7 +6,7 @@
         v-for="one in FEEDBACK_KINDS"
         :key="one"
         variant="outlined"
-        color="#e7cf95"
+        color="var(--gold-ink)"
         class="fl__button"
         :prepend-icon="one === 'bug' ? 'mdi-bug-outline' : 'mdi-lightbulb-on-outline'"
         @click="openFeedback(one, source)"

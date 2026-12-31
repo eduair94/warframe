@@ -1424,8 +1424,8 @@ onBeforeUnmount(() => {
   padding: 16px 20px;
   background:
     radial-gradient(120% 140% at 100% 0%, rgba(255, 69, 0, 0.09), transparent 55%),
-    linear-gradient(180deg, #14162a 0%, #0e0f1c 100%);
-  border: 1px solid rgba(200, 168, 92, 0.28);
+    linear-gradient(180deg, var(--deep) 0%, var(--dusk) 100%);
+  border: 1px solid rgba(var(--orokin-rgb), 0.28);
   clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
   transition: border-color 0.15s ease;
 }
@@ -1465,13 +1465,13 @@ onBeforeUnmount(() => {
   .rd-banner__cta.v-btn { width: 100%; }
 }
 .rank-detail-row td {
-  background: #0d0f1b !important;
+  background: var(--pit) !important;
   padding: 0 !important;
 }
 .rank-detail {
   padding: 14px 18px 18px;
-  border-top: 1px solid rgba(53, 214, 208, 0.18);
-  border-bottom: 1px solid rgba(200, 168, 92, 0.2);
+  border-top: 1px solid rgba(var(--energy-rgb), 0.18);
+  border-bottom: 1px solid rgba(var(--orokin-rgb), 0.2);
 }
 .rank-detail__state {
   min-height: 54px;
@@ -1481,14 +1481,14 @@ onBeforeUnmount(() => {
   gap: 10px;
   color: #aeb5c9;
 }
-.rank-detail__state--error { color: #e0a3a3; }
+.rank-detail__state--error { color: var(--rose-pale); }
 .rank-grid {
   background: transparent !important;
   font-variant-numeric: tabular-nums;
 }
 .rank-grid :deep(.v-table__wrapper) { background: transparent; }
 .rank-grid :deep(th) {
-  background: #14162a !important;
+  background: var(--deep) !important;
   color: var(--slate) !important;
   font-family: 'Rajdhani', sans-serif;
   font-size: 0.75rem;
@@ -1496,11 +1496,11 @@ onBeforeUnmount(() => {
   text-transform: uppercase;
 }
 .rank-grid :deep(td) {
-  background: #0d0f1b !important;
+  background: var(--pit) !important;
   color: var(--ink) !important;
   border-color: rgba(255, 255, 255, 0.07) !important;
 }
-.rank-grid :deep(tbody tr:hover td) { background: rgba(53, 214, 208, 0.035) !important; }
+.rank-grid :deep(tbody tr:hover td) { background: rgba(var(--energy-rgb), 0.035) !important; }
 .rank-badge {
   display: inline-grid;
   place-items: center;
@@ -1508,8 +1508,8 @@ onBeforeUnmount(() => {
   height: 24px;
   padding: 0 7px;
   color: var(--gold-ink);
-  border: 1px solid rgba(200, 168, 92, 0.38);
-  background: rgba(200, 168, 92, 0.06);
+  border: 1px solid rgba(var(--orokin-rgb), 0.38);
+  background: rgba(var(--orokin-rgb), 0.06);
 }
 .rank-badge--amber {
   color: #f2c66d;
@@ -1518,7 +1518,7 @@ onBeforeUnmount(() => {
 }
 .rank-badge--cyan {
   color: #7ce4e0;
-  border-color: rgba(53, 214, 208, 0.45);
-  background: rgba(53, 214, 208, 0.08);
+  border-color: rgba(var(--energy-rgb), 0.45);
+  background: rgba(var(--energy-rgb), 0.08);
 }
 </style>

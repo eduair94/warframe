@@ -16,8 +16,9 @@ interface ItemsState {
   locations: any[]
   fortex: Record<string, any>
   /**
-   * What the home shows until the catalogue arrives (see opensWithFirstRows). Apart from `items` on purpose:
-   * every other reader takes `items` for the whole market, and an empty one for "still loading".
+   * What the document says of the catalogue it left out (see shipsWholeCatalogue), and on the home its first rows.
+   * Apart from `items` on purpose: every other reader takes `items` for the whole market, and an empty one for
+   * "still loading".
    */
   opening: (CatalogueSummary & { items: WarframeItem[] }) | null
   /** Raised by requestCatalogue(); app.vue owns the fetch and lowers it once settled. */
@@ -38,6 +39,8 @@ export const useItemsStore = defineStore('items', {
   getters: {
     // old snake_case getter names -> camelCase (see SHARED CODE CONVENTIONS)
     allItems: (state): WarframeItem[] => state.items,
+    /** Nothing more to wait for: the catalogue is here, or it did not come. */
+    settled: (state): boolean => state.items.length > 0 || state.failed,
     allRelics: (state): WarframeItem[] =>
       state.items.filter((el) => el.tags.includes('relic')),
     allSets: (state): WarframeItem[] =>

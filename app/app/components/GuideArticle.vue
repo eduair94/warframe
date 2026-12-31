@@ -246,7 +246,7 @@ function cardLinkProps(link: GuideLink) {
 function scrollTo(id: string) {
   const el = document.getElementById(id)
   if (el) {
-    history.replaceState(null, '', `#${id}`)
+    history.replaceState(history.state, '', `#${id}`)
     el.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }
 }
@@ -355,13 +355,13 @@ onMounted(() => finishLoading())
 .ga :deep(.ga-inline) {
   color: var(--gold-ink);
   text-decoration: none;
-  border-bottom: 1px solid rgba(200, 168, 92, 0.4);
+  border-bottom: 1px solid rgba(var(--orokin-rgb), 0.4);
 }
-.ga :deep(.ga-inline:hover) { color: #f4e2b4; }
+.ga :deep(.ga-inline:hover) { color: var(--gold-pale); }
 .ga :deep(code) {
   font-family: var(--font-hud);
-  background: rgba(53, 214, 208, 0.1);
-  border: 1px solid rgba(53, 214, 208, 0.25);
+  background: rgba(var(--energy-rgb), 0.1);
+  border: 1px solid rgba(var(--energy-rgb), 0.25);
   color: var(--energy-hi);
   padding: 1px 6px;
   font-size: 0.9em;
@@ -473,11 +473,11 @@ onMounted(() => finishLoading())
   clip-path: polygon(11px 0, 100% 0, 100% calc(100% - 11px), calc(100% - 11px) 100%, 0 100%, 0 11px);
 }
 .ga-call__tag { font-family: var(--font-hud); font-weight: 700; letter-spacing: 0.1em; font-size: 0.75rem; white-space: nowrap; }
-.ga-call--tip { background: rgba(53, 214, 208, 0.08); border: 1px solid rgba(53, 214, 208, 0.3); color: #d7e6ea; }
+.ga-call--tip { background: rgba(var(--energy-rgb), 0.08); border: 1px solid rgba(var(--energy-rgb), 0.3); color: #d7e6ea; }
 .ga-call--tip .ga-call__tag { color: var(--energy); }
-.ga-call--warn { background: rgba(217, 138, 138, 0.1); border: 1px solid rgba(217, 138, 138, 0.4); color: #f0dada; }
+.ga-call--warn { background: rgba(var(--rose-rgb), 0.1); border: 1px solid rgba(var(--rose-rgb), 0.4); color: #f0dada; }
 .ga-call--warn .ga-call__tag { color: var(--rose); }
-.ga-call--info { background: rgba(200, 168, 92, 0.09); border: 1px solid var(--orokin-line); color: #ece4d0; }
+.ga-call--info { background: rgba(var(--orokin-rgb), 0.09); border: 1px solid var(--orokin-line); color: var(--parchment); }
 .ga-call--info .ga-call__tag { color: var(--orokin); }
 
 /* ── Quote ──────────────────────────────────────────────────────────── */
@@ -491,7 +491,7 @@ onMounted(() => finishLoading())
 .ga-kv { margin: 4px 0 18px; border: 1px solid var(--line); }
 .ga-kv__row { display: flex; gap: 0; border-bottom: 1px solid var(--line); }
 .ga-kv__row:last-child { border-bottom: 0; }
-.ga-kv__k { flex: 0 0 40%; max-width: 260px; padding: 10px 16px; background: rgba(200, 168, 92, 0.06); font-family: var(--font-hud); font-weight: 600; letter-spacing: 0.02em; color: var(--gold-ink); font-size: 0.9rem; }
+.ga-kv__k { flex: 0 0 40%; max-width: 260px; padding: 10px 16px; background: rgba(var(--orokin-rgb), 0.06); font-family: var(--font-hud); font-weight: 600; letter-spacing: 0.02em; color: var(--gold-ink); font-size: 0.9rem; }
 .ga-kv__v { flex: 1; padding: 10px 16px; color: var(--mist); font-size: 0.94rem; line-height: 1.55; }
 
 /* ── Tables (reuse .an-table) ───────────────────────────────────────── */
@@ -509,7 +509,7 @@ onMounted(() => finishLoading())
 .ga-linkgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; }
 .ga-linkcard {
   display: flex; align-items: center; gap: 12px; padding: 14px 16px; text-decoration: none;
-  background: linear-gradient(160deg, rgba(200, 168, 92, 0.07), rgba(0, 0, 0, 0.2));
+  background: linear-gradient(160deg, rgba(var(--orokin-rgb), 0.07), rgba(0, 0, 0, 0.2));
   border: 1px solid var(--orokin-line);
   clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
   transition: border-color 0.15s ease, transform 0.15s ease;

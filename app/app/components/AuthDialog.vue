@@ -11,13 +11,13 @@
     <!-- Accounts not configured for this deployment: say so plainly rather
          than showing controls that can only fail. -->
     <div v-if="!auth.configured" class="auth__state">
-      <v-icon size="20" color="#8f95ab">mdi-cloud-off-outline</v-icon>
+      <v-icon size="20" color="var(--slate)">mdi-cloud-off-outline</v-icon>
       <span>{{ t('auth.notConfigured') }}</span>
     </div>
 
     <template v-else-if="sent">
       <div class="auth__sent" role="status">
-        <v-icon size="34" color="#35d6d0">mdi-email-fast-outline</v-icon>
+        <v-icon size="34" color="var(--energy)">mdi-email-fast-outline</v-icon>
         <div class="auth__sent-title">{{ t('auth.sentTitle') }}</div>
         <p class="auth__sent-body">{{ t('auth.sentBody', { email: auth.pendingEmail || email }) }}</p>
         <button class="auth__ghost" @click="sent = false">{{ t('auth.useAnother') }}</button>
@@ -62,7 +62,7 @@
     <p v-if="errorText" class="auth__error" role="alert">{{ errorText }}</p>
 
     <template #note>
-      <v-icon size="15" color="#8f95ab">mdi-shield-lock-outline</v-icon>
+      <v-icon size="15" color="var(--slate)">mdi-shield-lock-outline</v-icon>
       <span>{{ t('auth.privacy') }} <TermsNote /></span>
     </template>
   </VoidDialog>
@@ -138,7 +138,7 @@ async function onMagic() {
 
 <style scoped>
 .auth__lede {
-  color: #c3c8dc;
+  color: var(--cloud);
   font-size: 0.9rem;
   line-height: 1.55;
   margin: 0 0 18px;
@@ -151,7 +151,7 @@ async function onMagic() {
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.07);
   clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
-  color: #9aa0b8;
+  color: var(--haze);
   font-family: 'Rajdhani', sans-serif;
   font-size: 0.94rem;
 }
@@ -174,7 +174,7 @@ async function onMagic() {
 }
 .auth__google {
   background: #ffffff;
-  color: #1f1f2f;
+  color: var(--ink-dark);
   border: none;
 }
 .auth__google:hover:not(:disabled) {
@@ -215,7 +215,7 @@ async function onMagic() {
   content: '';
   flex: 1;
   height: 1px;
-  background: rgba(200, 168, 92, 0.2);
+  background: rgba(var(--orokin-rgb), 0.2);
 }
 .auth__hint {
   color: var(--slate);
@@ -235,7 +235,7 @@ async function onMagic() {
   margin: 10px 0 6px;
 }
 .auth__sent-body {
-  color: #c3c8dc;
+  color: var(--cloud);
   font-size: 0.9rem;
   line-height: 1.55;
   margin: 0 0 14px;
@@ -243,7 +243,7 @@ async function onMagic() {
 }
 .auth__ghost {
   background: transparent;
-  border: 1px solid rgba(200, 168, 92, 0.4);
+  border: 1px solid rgba(var(--orokin-rgb), 0.4);
   color: var(--orokin);
   font-family: 'Rajdhani', sans-serif;
   text-transform: uppercase;
@@ -254,7 +254,7 @@ async function onMagic() {
   clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
 }
 .auth__ghost:hover {
-  background: rgba(200, 168, 92, 0.14);
+  background: rgba(var(--orokin-rgb), 0.14);
 }
 .auth__error {
   color: var(--rose);

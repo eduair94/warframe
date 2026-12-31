@@ -11,6 +11,7 @@
           <p class="an-lede">{{ t('movers.hero.lede') }}</p>
         </div>
         <client-only>
+          <template #fallback><div class="an-hero__hold" aria-hidden="true"></div></template>
           <div v-if="topDeal" class="an-hero__deal">
             <div class="an-hero__deal-label">{{ t('movers.hero.dealLabel', { tf: timeframeLabel }) }}</div>
             <div class="an-hero__deal-plat" :class="topDeal[changeKey] >= 0 ? 'is-up' : 'is-down'">
@@ -21,10 +22,11 @@
             </a>
             <div class="an-hero__deal-sub">{{ t('movers.hero.dealSub', { price: fmtPlat(priceOf(topDeal)), vol: fmtPlat(topDeal.volume) }) }}</div>
           </div>
+          <div v-else-if="!settled" class="an-hero__hold" aria-hidden="true"></div>
         </client-only>
       </header>
 
-      <client-only>
+      <MarketTool :waiting="!settled">
         <template #fallback>
           <SeoFallbackTable
             :caption="t('movers.eyebrow')"
@@ -140,9 +142,9 @@
         </div>
 
         <div v-if="filtered.length > perPage" class="an-pager">
-          <v-pagination v-model="page" :length="pageCount" :total-visible="$vuetify.display.xs ? 3 : isMobile ? 5 : 9" color="#d4af5a" @update:model-value="onPageChange"></v-pagination>
+          <v-pagination v-model="page" :length="pageCount" :total-visible="$vuetify.display.xs ? 3 : isMobile ? 5 : 9" color="var(--gold)" @update:model-value="onPageChange"></v-pagination>
         </div>
-      </client-only>
+      </MarketTool>
     </div>
 
     <client-only>
@@ -164,10 +166,7 @@ const { t } = useI18n()
 const localePath = useLocalePath()
 const { localItemName } = useLocalizedName()
 
-const { items, meta, loadError } = await useMarketAnalytics('movers-analytics', [
-  'url_name', 'item_name', 'thumb', 'tags', 'vaulted', 'sell', 'avg_price', 'spark',
-  'volume', 'dataDays', 'change24h', 'change7d', 'change30d', 'trend'
-])
+const { items, meta, loadError, settled } = await useLateMarketAnalytics('movers')
 
 const { mobile } = useDisplay()
 const isMobile = computed(() => mobile.value)
@@ -267,7 +266,7 @@ const filtered = computed<any[]>(() => {
 // until enough daily history accumulates); volume is the one metric this
 // page's board options guarantee is always populated (same robust choice
 // index.vue's fallback makes for the home table).
-const fallbackRows = computed(() =>
+const fallbackRows = useOpeningView('movers', () => settled.value, () =>
   items.value
     .slice()
     .sort((a, b) => (b.volume || 0) - (a.volume || 0))
@@ -366,10 +365,10 @@ onMounted(() => {
   color: var(--gain);
 }
 .an-hero__deal-plat.is-down {
-  color: #e57373;
+  color: var(--loss);
 }
 .an-stat__num.is-bad {
-  color: #e57373;
+  color: var(--loss);
 }
 .an-spark {
   display: inline-flex;

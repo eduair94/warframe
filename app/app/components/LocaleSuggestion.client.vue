@@ -23,7 +23,7 @@
   >
     <span class="locale-suggest__text">{{ promptText }}</span>
     <template #actions>
-      <v-btn variant="text" color="#9aa0b4" @click="decline">{{ dismissText }}</v-btn>
+      <v-btn variant="text" color="var(--ash)" @click="decline">{{ dismissText }}</v-btn>
       <v-btn variant="flat" color="#d4af5a" class="locale-suggest__yes ml-2" @click="accept">{{ switchText }}</v-btn>
     </template>
   </v-snackbar>
@@ -125,5 +125,5 @@ function decline() {
   color: var(--ink);
 }
 /* The snackbar hands its own light text to the button: 2.1:1 on gold. */
-.locale-suggest__yes { color: #17131f !important; }
+.locale-suggest__yes { color: var(--on-accent) !important; }
 </style>

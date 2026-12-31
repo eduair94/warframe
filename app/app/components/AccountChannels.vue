@@ -33,7 +33,7 @@
         :label="t('adFree.weeklyTitle')"
         :disabled="weeklyTask.busy"
         :error-messages="weeklyTask.error"
-        color="#e7cf95"
+        color="var(--gold-ink)"
         density="compact"
         hide-details="auto"
         inset

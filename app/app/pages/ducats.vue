@@ -23,7 +23,7 @@
         </client-only>
       </header>
 
-      <client-only>
+      <MarketTool :waiting="!itemsStore.settled && !!fallbackRows.length">
         <template #fallback>
           <SeoFallbackTable
             :caption="t('ducatsPage.eyebrow')"
@@ -84,7 +84,7 @@
                 <td class="an-num an-strong up">{{ eff(row).toFixed(1) }}</td>
                 <td class="an-num">{{ fmtPlat(row.market.volume) }}</td>
                 <td>
-                  <v-btn icon="mdi-open-in-new" size="small" variant="text" color="#4fb3bf" :href="mkt(row.url_name)" target="_blank" :aria-label="t('ducatsPage.row.open', { name: localItemName(row) })" @click="onMarketOpen(row, 'row', i)"></v-btn>
+                  <v-btn icon="mdi-open-in-new" size="small" variant="text" color="var(--teal)" :href="mkt(row.url_name)" target="_blank" :aria-label="t('ducatsPage.row.open', { name: localItemName(row) })" @click="onMarketOpen(row, 'row', i)"></v-btn>
                 </td>
               </tr>
             </tbody>
@@ -99,7 +99,7 @@
                 <div class="an-card__name">{{ localItemName(row) }}<span v-if="row.url_name === topDealUrl" class="an-badge">{{ t('ducatsPage.row.best') }}</span></div>
                 <small class="an-sub">{{ t('ducatsPage.row.vol', { vol: fmtPlat(row.market.volume) }) }}</small>
               </div>
-              <v-icon color="#4fb3bf">mdi-open-in-new</v-icon>
+              <v-icon color="var(--teal)">mdi-open-in-new</v-icon>
             </div>
             <div class="an-card__blocks">
               <div class="an-block">
@@ -117,9 +117,9 @@
         </div>
 
         <div v-if="filtered.length > perPage" class="an-pager">
-          <v-pagination v-model="page" :length="pageCount" :total-visible="$vuetify.display.xs ? 3 : isMobile ? 5 : 9" color="#d4af5a" @update:model-value="onPageChange"></v-pagination>
+          <v-pagination v-model="page" :length="pageCount" :total-visible="$vuetify.display.xs ? 3 : isMobile ? 5 : 9" color="var(--gold)" @update:model-value="onPageChange"></v-pagination>
         </div>
-      </client-only>
+      </MarketTool>
     </div>
 
     <client-only>
@@ -234,7 +234,7 @@ const filtered = computed<any[]>(() => {
 // SSR-only crawlable snapshot for <SeoFallbackTable> (see that component for
 // why): top 40 of the same filtered+sorted list the live table renders
 // (default sort: ducat efficiency, descending).
-const fallbackRows = computed(() =>
+const fallbackRows = useOpeningView('ducats', () => itemsStore.settled, () =>
   filtered.value.slice(0, 40).map((row) => ({
     key: row.url_name,
     href: mkt(row.url_name),

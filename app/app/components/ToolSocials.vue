@@ -114,7 +114,7 @@ const items = computed(() => {
   width: 30px; height: 30px; border: 1px solid var(--orokin-line);
   clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
 }
-.ts--compact .ts__link:hover { color: var(--ink); border-color: var(--gold-ink); background: rgba(200, 168, 92, 0.1); }
+.ts--compact .ts__link:hover { color: var(--ink); border-color: var(--gold-ink); background: rgba(var(--orokin-rgb), 0.1); }
 
 /* Full: labelled pills (detail sidebar) */
 .ts--full { flex-direction: column; gap: 6px; }
@@ -124,7 +124,7 @@ const items = computed(() => {
   clip-path: polygon(7px 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%, 0 7px);
 }
 .ts--full .ts__icon { width: 16px; height: 16px; color: var(--ink-dim); }
-.ts--full .ts__link:hover { border-color: var(--gold-ink); background: rgba(200, 168, 92, 0.08); }
+.ts--full .ts__link:hover { border-color: var(--gold-ink); background: rgba(var(--orokin-rgb), 0.08); }
 .ts--full .ts__link:hover .ts__icon { color: var(--ink); }
 
 /* Discord is the headline channel — give it energy accent in both variants. */
