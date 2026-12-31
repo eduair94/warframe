@@ -518,7 +518,7 @@ function createAssistant() {
   return {
     engine: engine.state,
     chat, turns, busy, steps, problem, draft, pictures, announcement, fresh, waiting,
-    list, home, sync, signedIn, freeLeft, needsAccount,
+    list, home, sync, account, signedIn, freeLeft, needsAccount,
     accounts: computed(() => auth.configured),
     start, send, submit, stop, newChat, openChat, setSync,
     // Without an `await` before it: the Puter window has to open inside the click.
@@ -532,8 +532,10 @@ function createAssistant() {
     rename: async (id: string, name: string) => (await store).rename(id, name),
     remove: async (id: string) => (await store).remove(id),
     clear: async () => {
-      await (await store).clear()
-      newChat()
+      const confirmed = account.value
+      const chats = await store
+      if (confirmed !== account.value) return
+      if (await chats.clear(confirmed) && confirmed === account.value) newChat()
     },
     image: async (id: string) => (await store).image(id),
   }

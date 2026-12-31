@@ -407,21 +407,29 @@ export function createAssistantChats({
     }
   }
 
-  async function clear() {
-    if (owner) await inLine(() => api.clear(owner))
+  async function clear(account: string) {
+    // A sync can hold the queue until after sign-out or a change of account.
+    if (owner !== account) return false
+    if (account) await inLine(async () => {
+      if (owner === account) await api.clear(account)
+    })
+    if (owner !== account) return false
     remote = new Map()
     /** Marked, not deleted: a tab with one open can't write it back whole. */
-    for (const head of await store.heads())
-      if (head.owner === owner)
-        await store.update(head.id, ({ chat: _, ...current } = { ...head }) => ({
-          ...current,
-          dirty: true,
-          deletedAt: now(),
-          images: [],
-        }))
+    for (const head of await store.heads()) {
+      if (owner !== account) return false
+      if (head.owner !== account) continue
+      await store.update(head.id, (record) => {
+        if (owner !== account || record?.owner !== account) return undefined
+        const { chat: _, ...current } = record
+        return { ...current, dirty: true, deletedAt: now(), images: [] }
+      })
+    }
+    if (owner !== account) return false
     pictures.clear()
     await sweepImages(store, now())
     await changed()
+    return owner === account
   }
 
   return {

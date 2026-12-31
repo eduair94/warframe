@@ -124,6 +124,44 @@ function fakeAccount() {
 }
 const device = account => createAssistantChats({ store: memoryChatStore(), api: account.api, now })
 
+test('a clear waiting for sync cannot reach the next account', async () => {
+  const { api } = fakeAccount()
+  const cleared = []
+  api.clear = async owner => cleared.push(owner)
+  const phone = device({ api })
+  await phone.setOwner('first')
+  const pending = Promise.withResolvers()
+  api.list = async owner => owner === 'first' ? pending.promise : []
+  const syncing = phone.sync()
+  await Promise.resolve()
+  const clearing = phone.clear('first')
+  const switching = phone.setOwner('second')
+  pending.resolve([])
+  await Promise.all([syncing, clearing, switching])
+  await phone.clear('first') // a stale confirmation
+  assert.deepEqual(cleared, [])
+  await phone.clear('second')
+  assert.deepEqual(cleared, ['second'])
+})
+
+test('finishing an old account clear keeps the new local history', async () => {
+  const { api } = fakeAccount()
+  const pending = Promise.withResolvers()
+  const sent = Promise.withResolvers()
+  api.clear = async owner => { sent.resolve(owner); await pending.promise }
+  const phone = device({ api })
+  await phone.setOwner('first')
+  const clearing = phone.clear('first')
+  assert.equal(await sent.promise, 'first')
+  const switching = phone.setOwner('')
+  const saved = await phone.save(chatOf(turnOf('local', 'answer')))
+  pending.resolve()
+  await Promise.all([clearing, switching])
+  assert.equal((await phone.open(saved.id))?.id, saved.id)
+  await phone.clear('')
+  assert.equal(await phone.open(saved.id), null)
+})
+
 test('two devices with the same account show the same chats', async () => {
   const account = fakeAccount()
   const phone = device(account)

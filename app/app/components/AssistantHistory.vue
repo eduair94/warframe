@@ -93,12 +93,13 @@ import type { ChatSummary } from '~/utils/assistant/chats'
 const emit = defineEmits<{ choose: [id: string], signIn: [] }>()
 
 const { t, locale } = useI18n()
-const { list, home, sync, signedIn, accounts, chat, setSync, rename, remove, clear } = useAssistant()
+const { list, home, sync, account, signedIn, accounts, chat, setSync, rename, remove, clear } = useAssistant()
 
 const editing = ref('')
 const name = ref('')
 const failed = ref(false)
 const confirming = ref(false)
+watch(account, () => { confirming.value = false }, { flush: 'sync' })
 
 const when = (at: number) => {
   const date = new Date(at)
@@ -145,6 +146,7 @@ async function drop(id: string) {
 onBeforeUnmount(() => settle())
 
 async function clearAll() {
+  if (!confirming.value) return
   confirming.value = false
   await attempt(clear)
 }
