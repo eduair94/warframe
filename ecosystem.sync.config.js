@@ -74,7 +74,7 @@ module.exports = {
       restart_delay: 10000,
       env: {
         ...env(4.0),
-        CONCURRENCY: "18",
+        CONCURRENCY: "16",
         PRICE_HOT_MIN_INTERVAL_MIN: "5",
         PRICE_LIQUID_MAX_AGE_MIN: "30",
         PRICE_ACTIVE_MAX_AGE_MIN: "120",

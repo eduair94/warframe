@@ -119,7 +119,7 @@ export class WfmEgressPool {
 
   constructor(lanes: Array<{ id: string; url: string }>, opts: WfmEgressPoolOptions) {
     if (!lanes.length) throw new Error('WfmEgressPool needs at least one lane');
-    this.failureLimit = opts.failureLimit ?? 3;
+    this.failureLimit = opts.failureLimit ?? 5;
     this.failureQuarantineMs = opts.failureQuarantineMs ?? 600_000;
     this.challengeQuarantineMs = opts.challengeQuarantineMs ?? 900_000;
     this.now = opts.now ?? (() => Date.now());
@@ -315,7 +315,7 @@ export function createWfmEgressPool(env: NodeJS.ProcessEnv = process.env): WfmEg
     laneRps: Number.isFinite(laneRps) && laneRps > 0 ? laneRps : 0.5,
     challengeQuarantineMs: parseInt(env.WFM_LANE_CHALLENGE_QUARANTINE_MS || '900000', 10),
     failureQuarantineMs: parseInt(env.WFM_LANE_FAILURE_QUARANTINE_MS || '600000', 10),
-    failureLimit: parseInt(env.WFM_LANE_FAILURE_LIMIT || '3', 10),
+    failureLimit: parseInt(env.WFM_LANE_FAILURE_LIMIT || '5', 10),
   });
 }
 

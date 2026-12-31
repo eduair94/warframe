@@ -128,6 +128,14 @@ export class UndiciHttpService implements IHttpClient {
   /** Lane pool (WFM_LANE_PROXIES / WFM_LANE_INSTANTPROXIES), or null for one egress. */
   private readonly wfmPool = sharedWfmEgressPool();
 
+  /**
+   * One kept-alive dispatcher per lane URL. Reusing the socket matters through a
+   * proxy: InstantProxies drops a lane after a burst of fresh connections, which
+   * quarantined five lanes in one minute on 2026-12-31. A failed lane's
+   * dispatcher is dropped so the next attempt connects fresh.
+   */
+  private readonly laneDispatchers = new Map<string, Dispatcher>();
+
   /** Per-request inactivity limit for warframe.market (see wfmRequestTimeoutMs). */
   private readonly wfmTimeoutMs = wfmRequestTimeoutMs();
 
@@ -265,6 +273,24 @@ export class UndiciHttpService implements IHttpClient {
       keepAliveTimeout: this.config.keepAliveTimeout,
       keepAliveMaxTimeout: this.config.keepAliveTimeout
     });
+  }
+
+  /** Kept-alive dispatcher for a lane (created once, dropped when the lane fails). */
+  private laneDispatcher(url: string, wfm: boolean): Dispatcher {
+    let dispatcher = this.laneDispatchers.get(url);
+    if (!dispatcher) {
+      dispatcher = this.createDispatcher(url, wfm);
+      this.laneDispatchers.set(url, dispatcher);
+    }
+    return dispatcher;
+  }
+
+  /** Destroys a lane's kept-alive dispatcher so the lane reconnects from zero. */
+  private dropLaneDispatcher(url: string): void {
+    const dispatcher = this.laneDispatchers.get(url);
+    if (!dispatcher) return;
+    this.laneDispatchers.delete(url);
+    dispatcher.destroy().catch(() => {});
   }
 
   /**
@@ -413,12 +439,17 @@ export class UndiciHttpService implements IHttpClient {
     for (let attempt = 1; attempt <= maxRetries; attempt++) {
       let proxy: string | null = null;
       let dispatcher: Dispatcher | undefined;
+      /** Lane dispatchers are kept for the next request; others are destroyed. */
+      let keepDispatcher = false;
       const attemptStartedAt = Date.now();
       let lease: WfmLaneLease | null = null;
       /** Hand the lane back once, whatever way this attempt ends. */
       const settle = (result: WfmLaneResult) => {
-        lease?.release(result);
+        const lane = lease;
         lease = null;
+        if (!lane) return;
+        if (result !== 'success') this.dropLaneDispatcher(lane.lane.url);
+        lane.release(result);
       };
       try {
         // Every attempt (retries included) takes a warframe.market slot, so no
@@ -432,7 +463,12 @@ export class UndiciHttpService implements IHttpClient {
         }
 
         proxy = lease?.lane.url ?? ((wfm && this.wfmProxyUrl) || this.getUsableProxy());
-        dispatcher = this.createDispatcher(proxy, wfm);
+        if (lease) {
+          dispatcher = this.laneDispatcher(proxy!, wfm);
+          keepDispatcher = true;
+        } else {
+          dispatcher = this.createDispatcher(proxy, wfm);
+        }
         const headers = this.getRequestHeaders(options.headers, wfm);
         this.maybeLogStats(proxy);
 
@@ -540,10 +576,11 @@ export class UndiciHttpService implements IHttpClient {
       } finally {
         // A throw (transport error, parse error) still hands the lane back.
         settle('transport');
-        // Each attempt owns its Agent. Error/refusal paths may leave an unread
-        // response body: close() would wait for it, keeping the proxy channel
-        // alive indefinitely. Destroy also releases those incomplete streams.
-        await dispatcher?.destroy().catch(() => {});
+        // Non-lane attempts own their Agent and must free it. Error/refusal
+        // paths may leave an unread response body: close() would wait for it,
+        // keeping the channel alive indefinitely. Destroy also releases those
+        // incomplete streams. Lane dispatchers stay for the next request.
+        if (!keepDispatcher) await dispatcher?.destroy().catch(() => {});
       }
     }
 
@@ -605,11 +642,16 @@ export class UndiciHttpService implements IHttpClient {
     for (let attempt = 1; attempt <= maxRetries; attempt++) {
       let proxy: string | null = null;
       let dispatcher: Dispatcher | undefined;
+      /** Lane dispatchers are kept for the next request; others are destroyed. */
+      let keepDispatcher = false;
       const attemptStartedAt = Date.now();
       let lease: WfmLaneLease | null = null;
       const settle = (result: WfmLaneResult) => {
-        lease?.release(result);
+        const lane = lease;
         lease = null;
+        if (!lane) return;
+        if (result !== 'success') this.dropLaneDispatcher(lane.lane.url);
+        lane.release(result);
       };
       try {
         if (wfm) {
@@ -620,7 +662,12 @@ export class UndiciHttpService implements IHttpClient {
           }
         }
         proxy = lease?.lane.url ?? ((wfm && this.wfmProxyUrl) || this.getUsableProxy());
-        dispatcher = this.createDispatcher(proxy, wfm);
+        if (lease) {
+          dispatcher = this.laneDispatcher(proxy!, wfm);
+          keepDispatcher = true;
+        } else {
+          dispatcher = this.createDispatcher(proxy, wfm);
+        }
         const headers = this.getRequestHeaders({
           'Content-Type': 'application/json',
           ...options.headers
@@ -682,7 +729,7 @@ export class UndiciHttpService implements IHttpClient {
         }
       } finally {
         settle('transport');
-        await dispatcher?.destroy().catch(() => {});
+        if (!keepDispatcher) await dispatcher?.destroy().catch(() => {});
       }
     }
 
