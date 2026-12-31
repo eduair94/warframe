@@ -279,8 +279,10 @@ export const useAuthStore = defineStore('auth', {
     async completeMagicLink(): Promise<SignInResult | null> {
       if (!import.meta.client) return null
       if (!this.detect()) return null
+      const router = useRouter()
+      const route = router.currentRoute.value
       await this.init(true)
-      if (!sdk || !authHandle) return null
+      if (!sdk || !authHandle || router.currentRoute.value !== route) return null
       const href = window.location.href
       if (!sdk.isSignInWithEmailLink(authHandle, href)) return null
       this.busy = true
@@ -304,11 +306,17 @@ export const useAuthStore = defineStore('auth', {
         return 'error'
       } finally {
         this.busy = false
-        // Strip the (single-use) credential out of the address bar.
-        try {
-          window.history.replaceState({}, '', window.location.pathname)
-        } catch {
-          /* ignore */
+        // Vue Router uses its own copy for Back and locale links. Never clear a later visit.
+        if (router.currentRoute.value === route && window.location.href === href) {
+          // A guard can abort navigation with a return value or an exception.
+          const failure = await router.replace({ path: route.path, query: {}, hash: '' }).catch(() => true)
+          if (failure && router.currentRoute.value === route && window.location.href === href) {
+            try {
+              window.history.replaceState(window.history.state, '', route.path)
+            } catch {
+              // With history disabled the private route still prevents Analytics from starting.
+            }
+          }
         }
       }
     },

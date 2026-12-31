@@ -19,6 +19,16 @@ across 30+ tool pages — never reached GA4. The plugin now emits `page_view` on
 `page:finish`, with `send_to` pinned to the GA4 property, and the tag's own automatic view is disabled so
 the landing page is not double-counted.
 
+## Sign-in links
+
+Both tags stay off for the document if its referrer contains a sign-in code.
+Clarity also skips the entire visit that starts with a sign-in link.
+
+Analytics queues only the origin and path for that page view.
+It waits for Vue Router to remove the code from the address and history.
+If the visitor leaves the code on the Back button, Analytics stays off for that document.
+Ordinary campaign links keep their parameters.
+
 ## Global events (no per-page code)
 
 | Event | Params | Fires when |

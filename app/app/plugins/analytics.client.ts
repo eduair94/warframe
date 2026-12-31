@@ -71,20 +71,53 @@ export default defineNuxtPlugin((nuxtApp) => {
   const PASSIVE_BOOT_DELAY = 10_000
   const INTERACTION_EVENTS = ['pointerdown', 'keydown', 'touchstart', 'scroll'] as const
   let gtagBooted = false
+  let waitingForCleanup = false
+  let privateHistory = false
+  // A running tag observes pushState itself. Open a new sign-in in a fresh document.
+  router.beforeEach((to) => {
+    if (!gtagBooted && !(window as Window & { clarity?: unknown }).clarity) return
+    if (!hasPrivateQuery(to.fullPath)) return
+    const { origin, pathname, search } = window.location
+    const target = new URL(to.fullPath, origin)
+    if (target.origin !== origin) return false
+    // A fragment alone would keep the running tags. Change the path without
+    // moving a fragment credential into a request to the server.
+    if (target.hash && target.pathname === pathname && target.search === search) {
+      if (pathname === '/') target.search += '&'
+      else target.pathname = pathname.endsWith('/') ? pathname.slice(0, -1) : pathname + '/'
+    }
+    window.location.assign(target.href)
+    return false
+  })
   const bootGtag = () => {
-    // The account page clears the sign-in link asynchronously. Keep the listeners until then.
-    if (gtagBooted || hasPrivateQuery(window.location.search)) return
+    if (gtagBooted || privateHistory) return
+    waitingForCleanup = hasPrivateQuery(window.location.href) || hasPrivateQuery(router.currentRoute.value.fullPath)
+    if (waitingForCleanup) return
     try {
       // initialize() calls useHead internally, so timer/DOM callbacks must
       // restore the Nuxt context too, not only capture the composable early.
       nuxtApp.runWithContext(() => initialize())
       flushPendingEvents()
       gtagBooted = true
+      stopWaiting()
       for (const type of INTERACTION_EVENTS) window.removeEventListener(type, bootGtag, true)
     } catch {
       // A blocked or failed tag must never surface to the user.
     }
   }
+  const stopWaiting = router.afterEach((to, from, failure) => {
+    if (failure) return
+    // Leaving before the account page replaces its URL can leave the code on Back.
+    // Once started, the tag observes history changes without going through this plugin.
+    const back = router.options.history.state?.back
+    const privateBack = typeof back === 'string' && hasPrivateQuery(back)
+    if (privateBack || (from.path !== to.path && hasPrivateQuery(from.fullPath))) {
+      privateHistory = true
+      stopWaiting()
+    } else if (waitingForCleanup) {
+      bootGtag()
+    }
+  })
   for (const type of INTERACTION_EVENTS) {
     window.addEventListener(type, bootGtag, { passive: true, capture: true })
   }
@@ -108,7 +141,7 @@ export default defineNuxtPlugin((nuxtApp) => {
     trackEvent('page_view', {
       page_path: path,
       // A page view can enter the buffer before sign-in finishes.
-      page_location: hasPrivateQuery(window.location.search) ? window.location.origin + path : window.location.href,
+      page_location: hasPrivateQuery(window.location.href) ? window.location.origin + path : window.location.href,
       page_title: document.title,
       page_referrer: document.referrer || undefined,
       tool: toolFromPath(path),
@@ -163,12 +196,14 @@ export default defineNuxtPlugin((nuxtApp) => {
       if (!/^https?:/i.test(href)) return
       const url = new URL(href, window.location.href)
       if (url.host === window.location.host) return
+      const text = (anchor.textContent || anchor.getAttribute('aria-label') || '').trim()
+      if (hasPrivateQuery(url.href) || hasPrivateQuery(text)) return
       const path = router.currentRoute.value.path
       trackEvent('outbound_click', {
         link_url: url.href,
         link_domain: url.host,
         link_target: labelFor(url.host),
-        link_text: (anchor.textContent || anchor.getAttribute('aria-label') || '').trim().slice(0, 80),
+        link_text: text.slice(0, 80),
         page_path: path,
         tool: toolFromPath(path)
       })
@@ -180,7 +215,7 @@ export default defineNuxtPlugin((nuxtApp) => {
   // ---- 4. errors ------------------------------------------------------------
   const trackException = (description: string, fatal = false) =>
     trackEvent('exception', {
-      description: description.slice(0, 100),
+      description: hasPrivateQuery(description) ? 'Private URL' : description.slice(0, 100),
       fatal,
       page_path: router.currentRoute.value.path
     })

@@ -33,17 +33,20 @@ export interface ClarityVisit {
   referrer?: string
 }
 
-/** Both tags can read the current address and the referring document's address. */
+// Firebase also accepts a query after '#'. A callback can be inside two
+// encoded redirects (link and deep_link_id), with the key itself encoded.
+const PRIVATE_PARAMETER = /[?&#](?:magic|oobCode|apiKey|token|access_token|id_token|code)=/i
+
+/** Check the whole address. Do not discard ordinary referrals that wrap a public link. */
 export function hasPrivateQuery(address = ''): boolean {
-  const start = address.indexOf('?')
-  if (start < 0) return false
-  const query = new URLSearchParams(address.slice(start + 1).replaceAll('?', '&'))
-  for (const [key, value] of query) {
-    if (/^(?:magic|oobCode|apiKey|token|code)$/i.test(key)) return true
-    // Firebase can wrap an entire sign-in URL inside either of these fields.
-    if (/^(?:link|deep_link_id)$/i.test(key) && value.includes('?')) return true
+  for (let depth = 0; depth < 3; depth++) {
+    if (PRIVATE_PARAMETER.test(address)) return true
+    if (!/%[\da-f]{2}/i.test(address)) return false
+    // Only ASCII matters here. A malformed escape must not hide a later key.
+    address = address.replace(/%([\da-f]{2})/gi, (_, hex) => String.fromCharCode(parseInt(hex, 16)))
   }
-  return false
+  // Keep unusually deep redirects private instead of decoding without a bound.
+  return PRIVATE_PARAMETER.test(address) || /%[\da-f]{2}/i.test(address)
 }
 
 export function mayRecord(visit: ClarityVisit): boolean {
@@ -51,6 +54,6 @@ export function mayRecord(visit: ClarityVisit): boolean {
   if (visit.automated || visit.globalPrivacyControl === true) return false
   // E-mail sign-in links carry their one-time code in the URL, which Clarity records.
   if (hasPrivateQuery(visit.search) || hasPrivateQuery(visit.referrer)) return false
-  if (/(?:^|\/)account\/?$/.test(visit.path)) return false
+  if (/(?:^|\/)account\/?$/i.test(visit.path)) return false
   return !needsConsent(visit.timeZone)
 }
