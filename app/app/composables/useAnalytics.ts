@@ -106,7 +106,13 @@ const CLARITY_EVENTS = new Set([
  */
 export function trackEvent(name: string, params: AnalyticsParams = {}) {
   if (typeof window === 'undefined') return
-  gtag('event', name.slice(0, MAX_EVENT_NAME), sanitize(params))
+  const event = sanitize(params)
+  // Callers use source for the control that was clicked. GA4 treats it as the traffic source.
+  if (event.source !== undefined) {
+    event.placement ??= event.source
+    delete event.source
+  }
+  gtag('event', name.slice(0, MAX_EVENT_NAME), event)
   if (!CLARITY_EVENTS.has(name)) return
   try {
     (window as any).clarity?.('event', name)

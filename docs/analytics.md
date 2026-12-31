@@ -57,28 +57,30 @@ all 30+ pages instead of one event name per page.
 | Event | Key params | Meaning |
 | --- | --- | --- |
 | `search` | `search_term`, `results_count`, `has_results` | any item/guide/tool search. `has_results:false` = content gap |
-| `select_item` | `item_name`, `source` | an item was picked from a list/picker |
+| `select_item` | `item_name`, `placement` | an item was picked from a list/picker |
 | `view_item` | `item_name`, plus page context | an item's detail rendered (set ledger, relic EV) |
 | `filter_apply` | `filter_name`, `filter_value` | every filter, toggle, chip, switch, basis and refinement change |
 | `sort_change` | `sort_by`, `sort_dir` | table/list sorting |
 | `calc_run` | `calc_kind`, context | a calculator produced a result from a user change |
 | `tool_action` | `action`, context | page-specific actions (nav clicks, refresh, expand, retry, …) |
 | `dialog_open` | `dialog`, `item_name` | drop locations, order book, relic details, price history, guide |
-| **`market_open`** | `item_name`, `source`, `position` | **primary conversion** — user leaves for warframe.market |
+| **`market_open`** | `item_name`, `placement`, `position` | **primary conversion** — user leaves for warframe.market |
 | **`trade_message_copy`** | `item_name`, `side`, `price` | in-game whisper copied = intent to trade |
-| `watchlist_add` / `watchlist_remove` | `item_name`, `source`, `category` | successful local additions and removals |
+| `watchlist_add` / `watchlist_remove` | `item_name`, `placement`, `category` | successful local additions and removals |
 | `alert_create` / `alert_update` / `alert_delete` / `alert_fire` | `target`, `direction`, `item_name` | price-alert funnel |
 | `push_subscribe` / `push_unsubscribe` / `push_denied` / `push_error` | `result` | Web Push opt-in funnel |
 | `pwa_prompt` / `pwa_accepted` / `pwa_dismissed` / `pwa_ios_hint` | `platform` | install funnel |
 | `tour_start` / `tour_complete` / `tour_skip` | `tour`, `trigger` | driver.js onboarding |
-| `begin_checkout` / `purchase` | `value`, `currency`, `payment_type` (paypal, crypto; only on `begin_checkout`), `transaction_id` | supporter payment on /ad-free (GA4 recommended events). The offer is opened with `tool_action` `ad_free_open` (`source`: header, note, ad, menu). `donate_click` ended in December 2026 |
+| `begin_checkout` / `purchase` | `value`, `currency`, `payment_type` (paypal or crypto on `begin_checkout` only), `transaction_id` | supporter payment on /ad-free (GA4 recommended events). The `tool_action` event `ad_free_open` includes the `placement` (header, note, ad or footer). `donate_click` ended in December 2026 |
 | `share` | `method` | social/share links |
 | `locale_change` | `locale_from`, `locale_to` | which translations actually get used |
 | `content_engage` | `action`, `content_id`, `guide_slug`, `target_route`, `placement` | guides, FAQ, videos, creators, tool directory |
 
-Note: `market_open` and `outbound_click` both fire for a warframe.market link. That is deliberate —
-`outbound_click` gives site-wide outbound volume, `market_open` adds the item/source/position context the
-delegated listener cannot know.
+`market_open` and `outbound_click` both fire for a warframe.market link.
+`outbound_click` measures site-wide outbound volume. `market_open` adds the item, placement and position.
+
+Use `placement` for the control that triggered an event. The event layer maps older callers' `source` to `placement`.
+GA4 uses `source` for traffic attribution. Older reports can show interface labels like `table` as traffic sources.
 
 ## GA4 setup still required in the UI
 
@@ -105,7 +107,7 @@ GA4 limits enforced in `useAnalytics.ts`: event name ≤40 chars, param name ≤
 
 All of these are `tool_action` with an `action`:
 
-- `feedback_open` (`kind=suggestion|bug`, `source`) and `feedback_sent` (`kind`). Never the text or the address.
+- `feedback_open` (`kind=suggestion|bug`, `placement`) and `feedback_sent` (`kind`). Never the text or the address.
 - `developers_get_key`: the key button of `/developers`. `api_key_create` (`write`) and `api_key_delete`: keys of an account.
 - AI chat (events of their own, with `tool`): `assistant_open`, `assistant_connect` (`provider`), `assistant_question`
   (`n`: which question of the conversation), `assistant_signin_prompt` and `assistant_error` (`code`). Never the question
@@ -118,7 +120,7 @@ All of these are `tool_action` with an `action`:
   Guide links use `content_engage` with `action=guide_link_click`, the guide slug, and
   `placement=inline|related|prose`. Internal destinations omit locale, query and fragment.
   Count a click separately from the next page view. Prose coverage starts with this release.
-- `watchlist_add` identifies a first successful save per item via `source=home|set|relic|portfolio`.
+- `watchlist_add` identifies a first successful save per item via `placement=home|set|relic|portfolio|baro`.
   A second click on a saved item emits `tool_action` with `action=watchlist_alert_open`.
   The destination emits `alert_deeplink` as an action with a boolean `found`.
 - `alert_create` is the first armed condition. Changing conditions emits `alert_update`.

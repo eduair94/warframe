@@ -66,6 +66,20 @@ test('events after boot send immediately without replaying on later flushes', as
   assert.deepEqual(window.dataLayer.map((entry) => entry[1]), ['page_view', 'outbound_click'])
 })
 
+test('interface labels use placement and never override the traffic source', async () => {
+  globalThis.window = {}
+  const analytics = await freshAnalytics()
+  const params = Object.freeze({ item_name: 'Ash Prime Set', source: 'table', position: 3 })
+  analytics.trackEvent('market_open', params)
+  window.dataLayer = []
+  analytics.flushPendingEvents()
+  assert.deepEqual(window.dataLayer[0][2], { item_name: 'Ash Prime Set', placement: 'table', position: 3 })
+  analytics.trackEvent('watchlist_add', { source: 'mobile_card' })
+  assert.deepEqual(window.dataLayer[1][2], { placement: 'mobile_card' })
+  analytics.trackEvent('content_engage', { placement: 'inline', source: 'row' })
+  assert.deepEqual(window.dataLayer[2][2], { placement: 'inline' })
+})
+
 test('resource hints keep required scripts, styles and external prefetches', async () => {
   globalThis.defineNitroPlugin = (plugin) => plugin
   const { removeSpeculativeScripts } = await import('../server/plugins/resource-hints.ts')
