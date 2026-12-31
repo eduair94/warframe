@@ -242,7 +242,7 @@
                   <v-text-field
                     :model-value="qtyValue(row)"
                     type="number"
-                    min="0"
+                    min="1"
                     density="compact"
                     hide-details
                     variant="plain"
@@ -338,7 +338,7 @@
               <v-text-field
                 :model-value="qtyValue(row)"
                 type="number"
-                min="0"
+                min="1"
                 density="compact"
                 hide-details
                 :label="t('vault.table.qty')"
@@ -678,10 +678,9 @@ function commitQty(row: VaultViewRow) {
   const next = { ...qtyDraft.value }
   delete next[row.url_name]
   qtyDraft.value = next
-  // A blank or impossible number is a no-op, not a delete — deleting is the trash button's job.
-  if (raw.trim() === '' || !(Number(raw) >= 0 && Number(raw) <= MAX_UNITS)) return
-  const qty = Math.round(Number(raw))
-  if (qty === row.qty) return
+  // Less than one unit is not saved: a row at zero disappears with its cost and note, and only the bin does that.
+  const qty = countUpTo(raw, MAX_UNITS)
+  if (!qty || qty === row.qty) return
   ud.setVaultQty({ url_name: row.url_name, item_name: row.item_name }, qty)
   trackAction('vault_qty', { url_name: row.url_name, qty })
 }
