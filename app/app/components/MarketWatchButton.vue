@@ -1,18 +1,19 @@
 <template>
-  <v-btn
+  <!-- In every row of the home: a plain element with Vuetify's classes, as the other cells (see index.vue). -->
+  <button
     v-if="urlName"
     v-bind="$attrs"
-    class="market-watch"
+    type="button"
+    class="v-btn v-btn--density-default v-btn--size-small v-btn--variant-tonal market-watch"
     :class="{ 'market-watch--saved': entry }"
-    size="small"
-    variant="tonal"
     :aria-label="label + ' · ' + displayName"
     :title="entry ? label : t('portfolio.addLabel')"
-    :prepend-icon="entry ? 'mdi-star' : 'mdi-star-outline'"
     @click.stop="select"
   >
-    {{ label }}
-  </v-btn>
+    <span class="v-btn__overlay" /><span class="v-btn__underlay" />
+    <span class="v-btn__prepend"><i class="mdi v-icon v-icon--size-default notranslate" :class="entry ? 'mdi-star' : 'mdi-star-outline'" aria-hidden="true" /></span>
+    <span class="v-btn__content">{{ label }}</span>
+  </button>
   <span v-if="failed" role="alert" class="text-error text-caption">{{ t('account.sync.error') }}</span>
 </template>
 

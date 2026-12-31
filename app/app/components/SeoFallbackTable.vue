@@ -1,6 +1,6 @@
 <!--
-  Plain, semantic HTML table rendered ONLY inside a <client-only> `#fallback`
-  slot. The interactive Vuetify data-tables on the market pages are wrapped in
+  Plain, semantic HTML table rendered ONLY inside the `#fallback` slot of a
+  <client-only> or a <MarketTool>. The interactive Vuetify data-tables on the market pages are wrapped in
   <client-only> (Vuetify's v-data-table reads the viewport via useDisplay() for
   its mobile-card breakpoint, which differs between SSR and client hydration
   and would otherwise cause a hydration mismatch / full remount), which means
@@ -10,7 +10,7 @@
   crawlers robots.txt explicitly welcomes). This component fills that gap with
   a real <table> built from data already fetched during SSR, so the page's
   actual content exists in the HTML from the first byte. It's swapped out for
-  the interactive table the instant client-side JS mounts.
+  the interactive table once its data is in the browser.
 -->
 <template>
   <table class="seo-fallback-table">

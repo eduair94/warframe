@@ -361,6 +361,8 @@
 .market-item img { flex: none; }
 .market-item__body { min-width: 0; }
 .market-item .no_link { font-size: 0.975rem; line-height: 1.25; }
+/* Vuetify marks the focus of its check with a class of its own: this one is plain. */
+.row-check:has(:focus-visible) .v-selection-control__input::before { opacity: calc(var(--v-focus-opacity) * var(--v-theme-overlay-multiplier)); }
 .market-item .detail-toggle { display: none; }
 .item-actions {
   --control-size: 36px;

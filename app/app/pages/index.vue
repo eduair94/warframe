@@ -140,11 +140,17 @@
             </thead>
           </template>
           <template #item.data-table-select="{ internalItem, isSelected, toggleSelect }">
-            <v-checkbox-btn
-              :model-value="isSelected(internalItem)"
-              :aria-label="t('home.a11y.selectRow')"
-              @update:model-value="toggleSelect(internalItem)"
-            />
+            <div
+              class="v-selection-control v-selection-control--density-default v-checkbox-btn row-check"
+              :class="{ 'v-selection-control--dirty': isSelected(internalItem) }"
+            >
+              <div class="v-selection-control__wrapper">
+                <div class="v-selection-control__input">
+                  <i class="mdi v-icon v-icon--size-default notranslate" :class="isSelected(internalItem) ? 'mdi-checkbox-marked' : 'mdi-checkbox-blank-outline'" aria-hidden="true" />
+                  <input type="checkbox" :checked="isSelected(internalItem)" :aria-label="t('home.a11y.selectRow')" @change="toggleSelect(internalItem)" />
+                </div>
+              </div>
+            </div>
           </template>
           <template #top>
             <div>
@@ -395,33 +401,35 @@
                 </span>
                 <div class="item-actions">
                   <MarketWatchButton :url-name="item.url_name" :item-name="item.item_name" source="home" />
-                  <v-btn
+                  <button
                     v-if="isRankableItem(item)"
-                    class="rank-toggle"
-                    size="small"
-                    variant="outlined"
+                    type="button"
+                    class="v-btn v-btn--density-default v-btn--size-small v-btn--variant-outlined rank-toggle"
                     :aria-expanded="isRankExpanded(item)"
                     :aria-label="rankToggleAria(item)"
                     @click.stop="toggleRankRow(item)"
                   >
-                    <v-icon size="small">{{ isRankExpanded(item) ? 'mdi-chevron-up' : 'mdi-chevron-down' }}</v-icon>
-                    <span class="rank-toggle__label">{{ rankToggleText(item) }}</span>
-                  </v-btn>
-                  <v-btn
+                    <span class="v-btn__overlay" />
+                    <span class="v-btn__content">
+                      <i class="mdi v-icon v-icon--size-small notranslate" :class="isRankExpanded(item) ? 'mdi-chevron-up' : 'mdi-chevron-down'" aria-hidden="true" />
+                      <span class="rank-toggle__label">{{ rankToggleText(item) }}</span>
+                    </span>
+                  </button>
+                  <NuxtLink
                     v-if="item.item_name.endsWith(' Set')"
-                    size="small"
-                    variant="outlined"
+                    no-prefetch
+                    class="v-btn v-btn--density-default v-btn--size-small v-btn--variant-outlined"
                     :to="localePath('/set/' + item.url_name)"
                     @click="trackAction('set_page_nav', { item_name: item.item_name })"
-                    >{{ t('nav.items.setVsParts') }}</v-btn
+                    ><span class="v-btn__overlay" /><span class="v-btn__content">{{ t('nav.items.setVsParts') }}</span></NuxtLink
                   >
-                  <v-btn
+                  <NuxtLink
                     v-if="item.tags.includes('relic')"
-                    size="small"
-                    variant="outlined"
+                    no-prefetch
+                    class="v-btn v-btn--density-default v-btn--size-small v-btn--variant-outlined"
                     :to="localePath('/relic/' + item.url_name)"
                     @click="trackAction('relic_page_nav', { item_name: item.item_name })"
-                    >{{ t('home.row.relicCalculator') }}</v-btn
+                    ><span class="v-btn__overlay" /><span class="v-btn__content">{{ t('home.row.relicCalculator') }}</span></NuxtLink
                   >
                 </div>
               </div>
@@ -440,7 +448,7 @@
 
           <!-- Live buy/sell open the order-book dialog (5 best buyers/sellers +
                whisper). Clicking the number shows the depth behind it. What
-               repeats in every row (these icons, the tags, Drops, the arrow) is a plain
+               repeats in every row (these icons, the check, the buttons, the tags, Drops, the arrow) is a plain
                element with Vuetify's classes: 50 rows of components hold a phone for seconds. -->
           <template #item.market.buy="{ item }">
             <button type="button" class="price-open" :aria-label="t('components.orderBook.openBuyAria', { price: fixPrice(item.market.buy) })" @click.stop="openOrderBook(item)">
