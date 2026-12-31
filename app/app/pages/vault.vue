@@ -308,7 +308,7 @@
                 <small class="an-sub">{{ row.category }}</small>
               </div>
               <nuxt-link class="va-iconbtn" :to="localePath(marketDestination(row))" :title="t('vault.row.open')">
-                <v-icon size="20" color="var(--teal)">mdi-chevron-right</v-icon>
+                <i class="mdi mdi-chevron-right v-icon notranslate" style="font-size: 20px; color: var(--teal)" aria-hidden="true" />
               </nuxt-link>
             </div>
 
@@ -363,10 +363,10 @@
                 @blur="commitCost(row)"
               ></v-text-field>
               <button class="va-iconbtn" :title="t('vault.row.dropsTip')" @click="openDrops(row)">
-                <v-icon size="20">mdi-map-marker-radius-outline</v-icon>
+                <i class="mdi mdi-map-marker-radius-outline v-icon notranslate" style="font-size: 20px" aria-hidden="true" />
               </button>
               <button class="va-iconbtn va-iconbtn--danger" :title="t('vault.row.removeTip')" @click="removeRow(row)">
-                <v-icon size="20">mdi-trash-can-outline</v-icon>
+                <i class="mdi mdi-trash-can-outline v-icon notranslate" style="font-size: 20px" aria-hidden="true" />
               </button>
             </div>
           </div>
