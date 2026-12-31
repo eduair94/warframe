@@ -65,19 +65,19 @@ module.exports = {
       autorestart: true,
       restart_delay: 5000,
     },
-    // With the statistics reused (services/StatisticsStore.ts) this is 30 to 40 prices a minute. The targets are what that
+    // With the statistics reused (services/StatisticsStore.ts) this budget keeps about 130 prices a minute. The targets are what that
     // speed can keep; the site promises less (2 h and 6 h, app/app/utils/market-freshness.ts). A 429 halves the rate.
-    // 4.0 req/s = eight 0.5 req/s lanes: the sync spreads over the egress lanes in .env (WFM_LANE_*,
+    // 6.0 req/s = twelve 0.5 req/s lanes: the sync spreads over the egress lanes in .env (WFM_LANE_*,
     // services/WfmEgressPool.ts), each address well under 3 req/s. Without lanes the ceiling still holds the host under 3.
-    app("sync-prices", "dist/sync_prices.js", 4.0, {
+    app("sync-prices", "dist/sync_prices.js", 6.0, {
       autorestart: true,
       restart_delay: 10000,
       env: {
-        ...env(4.0),
-        CONCURRENCY: "16",
+        ...env(6.0),
+        CONCURRENCY: "20",
         PRICE_HOT_MIN_INTERVAL_MIN: "5",
-        PRICE_LIQUID_MAX_AGE_MIN: "20",
-        PRICE_ACTIVE_MAX_AGE_MIN: "60",
+        PRICE_LIQUID_MAX_AGE_MIN: "10",
+        PRICE_ACTIVE_MAX_AGE_MIN: "30",
       },
     }),
     app("sync-auctions", "dist/sync_auctions.js", 0.1, { autorestart: true, restart_delay: 10000 }),

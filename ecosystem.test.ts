@@ -13,7 +13,7 @@ describe('production WFM request budgets', () => {
     // (services/WfmEgressPool.ts, WFM_LANE_RPS per lane), so the old host-wide
     // cap of 3 no longer applies: the limit is 3 req/s per client address and
     // every process here stays under it. Total = lanes x WFM_LANE_RPS, so the
-    // eight-lane sync must not exceed 8 x 0.5 = 4.0. Details: docs/runbook-outage.md.
+    // twelve-lane sync must not exceed 12 x 0.5 = 6.0. Details: docs/runbook-outage.md.
     delete process.env.WFM_EGRESS_SSH_TARGET;
     const main = require('./ecosystem.config.js').apps;
     const sync = require('./ecosystem.sync.config.js').apps;
@@ -25,10 +25,10 @@ describe('production WFM request budgets', () => {
     const others = callers.filter((app: any) => app.name !== 'warframe-offbox-sync-prices');
     expect(others.every((app: any) => Number(app.env.WFM_MAX_RPS) < 3)).toBe(true);
     const prices = callers.find((app: any) => app.name === 'warframe-offbox-sync-prices');
-    expect(Number(prices.env.WFM_MAX_RPS)).toBeLessThanOrEqual(4);
+    expect(Number(prices.env.WFM_MAX_RPS)).toBeLessThanOrEqual(6);
     const budget = callers.reduce((total: number, app: any) => total + Number(app.env.WFM_MAX_RPS), 0);
     expect(budget).toBeGreaterThan(0);
-    expect(budget).toBeLessThan(5);
+    expect(budget).toBeLessThan(7);
     expect(callers.every((app: any) => app.env.PROXY_LESS === 'true')).toBe(true);
   });
 
