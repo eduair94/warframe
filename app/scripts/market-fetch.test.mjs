@@ -6,7 +6,8 @@ import { ofetch } from 'ofetch'
 import ts from 'typescript'
 import { parse } from '@vue/compiler-sfc'
 import { computed, reactive, shallowRef, ref, watch } from 'vue'
-import { catalogueAddress, opensWithFirstRows, packCatalogue, unpackCatalogue, routeNeedsCatalogue, routeNeedsItemNames } from '../app/utils/catalogue.ts'
+import { catalogueAddress, opensWithFirstRows, opensWithOwnRows, packCatalogue, unpackCatalogue, routeNeedsCatalogue, routeNeedsItemNames } from '../app/utils/catalogue.ts'
+import { packAnalytics } from '../app/utils/analytics-rows.ts'
 import { mostTraded, openingItems, popularPrimeSets } from '../app/utils/first-rows.ts'
 import { freshnessAt } from '../app/utils/market-freshness.ts'
 import { fetchMarketData } from '../app/utils/market-fetch.ts'
@@ -97,7 +98,7 @@ async function loadAsyncDataHandler(relativePath, key, extra) {
     base: 'https://warframe.digitalshopuy.com',
     catalogueUrl: 'https://warframe.digitalshopuy.com/?schema=rank-prices-v1',
     needsCatalogue: true, CATALOGUE_FETCH: { retry: 2, retryDelay: 400, timeout: 25000 },
-    packCatalogue: (rows) => rows, packAnalytics: (rows) => rows, fields: [], keep: undefined, firstRowsOnly: false, ...extra,
+    packCatalogue: (rows) => rows, packAnalytics: (rows) => rows, fields: [], keep: undefined, firstRowsOnly: false, ownRowsOnly: false, ...extra,
   }
   runInNewContext(compiled, context)
   return context.exports.load
@@ -168,7 +169,7 @@ async function mountCatalogue(name, initial = [], { summary, translations, ready
     useItemsStore: () => store, useRoute: () => route, useI18n: () => ({ locale: ref('es') }),
     useAnalytics: () => ({ trackAction: action => actions.push(action) }), useHead: () => {},
     useTranslationsStore: () => translations ?? { ensureScope: (...args) => scopes.push(args) },
-    useAsyncData: () => ({ data: ref({ ...packCatalogue(initial), summary }) }), opensWithFirstRows, onNuxtReady: ready,
+    useAsyncData: () => ({ data: ref({ ...packCatalogue(initial), summary }) }), opensWithFirstRows, opensWithOwnRows, onNuxtReady: ready,
     Date: class extends Date { static now() { return now } },
     useMarketClock: () => { events.clock = true },
     setInterval: fn => { events.poll = fn }, onMounted: fn => fn(), onBeforeUnmount: () => {},
@@ -239,8 +240,8 @@ test('the home carries only what it opens with, in the order of the catalogue', 
 test('the document of the home has the names of its rows, not the whole dictionary', async () => {
   const source = await readFile(new URL('../app/plugins/pinia-payload-trim.server.ts', import.meta.url), 'utf8')
   const code = ts.transpileModule(source, { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS } }).outputText
-  const trim = pinia => {
-    const nuxtApp = { payload: { pinia } }
+  const trim = (pinia, data) => {
+    const nuxtApp = { payload: { pinia, data } }
     runInNewContext(code, { exports: {}, defineNuxtPlugin: plugin => plugin.hooks['app:rendered'](), useNuxtApp: () => nuxtApp })
     return JSON.parse(JSON.stringify(nuxtApp.payload.pinia))
   }
@@ -251,6 +252,46 @@ test('the document of the home has the names of its rows, not the whole dictiona
   assert.deepEqual(first.items, { items: [], opening: null })
   assert.deepEqual(first.translations, { maps: { 'items:es': { ash: 'Ceniza' }, 'weapons:es': { braton: 'Fusil' } }, loaded: { 'weapons:es': true } })
   assert.deepEqual(trim({ items: { items: rows, opening: null }, translations: { maps, loaded } }), { items: { items: [], opening: null }, translations: { maps, loaded } })
+
+  // A page with rows of its own: the names are those of its answers, nested, or packed by packAnalytics.
+  const big = { 'items:es': Object.fromEntries(Array.from({ length: 10 }, (_, i) => [`item_${i}`, `Objeto ${i}`])) }
+  const own = data => trim({ items: { items: [], opening: { total: 300, items: [] } }, translations: { maps: big, loaded: { 'items:es': true } } }, data).translations
+  const relics = { 'app-items': packCatalogue([]), ev: { relics: [{ url_name: 'item_1', rewards: [{ url_name: 'item_2' }, null, { url_name: 'gone' }] }] } }
+  assert.deepEqual(own(relics), { maps: { 'items:es': { item_1: 'Objeto 1', item_2: 'Objeto 2' } }, loaded: {} })
+  const analytics = count => ({ a: packAnalytics({ items: Array.from({ length: count }, (_, i) => ({ url_name: `item_${i}`, tags: [] })) }, ['tags', 'url_name']) })
+  assert.deepEqual(own(analytics(1)), { maps: { 'items:es': { item_0: 'Objeto 0' } }, loaded: {} })
+  assert.deepEqual(own(analytics(9)), { maps: big, loaded: { 'items:es': true } }, 'most of the market: the dictionary travels whole, once')
+})
+
+test('a page with rows of its own ships without the catalogue, and the browser brings it once the page is up', async () => {
+  globalThis.window = {}
+  useFetchAdapter(() => market)
+  const load = await loadAsyncDataHandler('../app/app.vue', 'app-items', { ownRowsOnly: true, openingItems, packCatalogue, catalogueFreshness: list => ({ status: 'seen ' + list.length }) })
+  const sent = await load()
+  assert.deepEqual([sent.rows.length, sent.summary.total, sent.summary.freshness.status], [0, 300, 'seen 300'])
+  let idle
+  const f = await mountCatalogue('comparison___es', [], { summary: sent.summary, ready: fn => { idle = fn } })
+  assert.deepEqual([f.store.allItems.length, f.store.opening.items.length, f.store.opening.freshness.status], [0, 0, 'seen 300'])
+  assert.deepEqual([f.pending.length, f.actions], [0, []], 'the page does not wait, and it is not an outage')
+  idle()
+  assert.equal(f.pending.length, 1)
+  await f.answer(market)
+  assert.deepEqual([f.store.allItems.length, f.store.opening], [300, null])
+})
+
+test('every page that ships without the catalogue brings its own rows, and draws none from the store before it is up', async () => {
+  const pages = ['comparison', 'forma-relics', 'movers', 'relic-farming', 'relics-value', 'riven-value', 'timing', 'vault-spikes', 'vaulted-worth', 'volatility']
+  assert.deepEqual(pages.filter(page => !opensWithOwnRows(`${page}___ru`)), [])
+  for (const page of pages) {
+    const { template, scriptSetup } = parse(await readFile(new URL(`../app/pages/${page}.vue`, import.meta.url), 'utf8')).descriptor
+    assert.match(scriptSetup.content, /await useAsyncData\(|await useMarketAnalytics\(|await useFormaRelics\(|useFormaRelics\(/, page)
+    assert.doesNotMatch(scriptSetup.content, /useItemsStore|allItems|useDropMap/, page)
+    // Pictures come from the store when it is there: outside <client-only> the two renders would differ.
+    const server = template.content.replace(/<client-only>[\s\S]*?<\/client-only>/g, '')
+    assert.doesNotMatch(server, /thumb/i, page)
+    assert.equal(routeNeedsCatalogue(`${page}___ru`), true, `${page}: the freshness notice and the dialogs still get it`)
+  }
+  for (const page of ['index', 'live', 'screener', 'flip', 'ducats', 'vaulted', 'endo', 'vault', 'set-set']) assert.equal(opensWithOwnRows(`${page}___ru`), false, page)
 })
 
 /** The store itself, holding what the document of the Spanish home brought, with an API that waits to be answered. */

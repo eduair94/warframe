@@ -129,16 +129,17 @@ const currentNeedsCatalogue = computed(() => routeNeedsCatalogue(route.name, rou
 // Bootstrap belongs to the initial route. Refreshes follow the current one.
 const needsCatalogue = currentNeedsCatalogue.value
 const firstRowsOnly = opensWithFirstRows(route.name, route.query)
+const ownRowsOnly = opensWithOwnRows(route.name)
 const { data } = await useAsyncData('app-items', async (): Promise<PackedCatalogue | null> => {
   if (!needsCatalogue) return null
   const list = await fetchMarketData<WarframeItem[]>(catalogueUrl, CATALOGUE_FETCH).catch(() => null)
   if (!list?.length) return null
-  if (!firstRowsOnly) return packCatalogue(list)
-  return { ...packCatalogue(openingItems(list)), summary: { total: list.length, freshness: catalogueFreshness(list, Date.now()) } }
+  if (!firstRowsOnly && !ownRowsOnly) return packCatalogue(list)
+  return { ...packCatalogue(ownRowsOnly ? [] : openingItems(list)), summary: { total: list.length, freshness: catalogueFreshness(list, Date.now()) } }
 })
 const catalogue = unpackCatalogue(data.value)
 const summary = data.value?.summary
-if (catalogue.length && summary) {
+if (summary) {
   items.setOpening(catalogue, summary)
 } else if (catalogue.length) {
   items.setItems(catalogue)
@@ -159,7 +160,7 @@ if (catalogue.length && summary) {
 const loadItemNames = async () => {
   if (routeNeedsItemNames(route.name)) await translations.ensureScope('items', locale.value)
 }
-// The home brings the names of the rows it opens with: the page does not wait for the others.
+// Such a page brings the names of the rows it opens with: it does not wait for the others.
 if (import.meta.server || !summary) await loadItemNames()
 
 // ---- Near-realtime catalogue refresh ---------------------------------------

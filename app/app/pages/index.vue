@@ -670,7 +670,7 @@ const { t: vuetifyText } = useLocale()
 const { trackAction, trackDialog, trackFilter, trackMarketOpen, trackSearch, trackSort } = useAnalytics()
 
 const items = useItemsStore()
-const opening = computed(() => (items.allItems.length ? null : items.opening))
+const opening = computed(() => (items.allItems.length || !items.opening?.items.length ? null : items.opening))
 const allItems = computed<any[]>(() => opening.value?.items ?? items.allItems)
 const { watchlist } = useUserData()
 const watchedCount = computed(() => Object.keys(watchlist.value).length)

@@ -263,6 +263,28 @@ export function opensWithFirstRows(routeName: unknown, query: Record<string, unk
   return baseRouteName(String(routeName)) === 'index' && !query.q
 }
 
+/**
+ * Pages that bring their own rows and read the catalogue for one thing only: how fresh the prices are. The server
+ * says that much, and the browser brings the catalogue for the dialogs once the page is up. Inside the document it
+ * was 250 of the 284 KB of /comparison, all of them ahead of the first paint on a slow line.
+ */
+const OWN_ROWS_ROUTES = new Set([
+  'comparison',
+  'forma-relics',
+  'movers',
+  'relic-farming',
+  'relics-value',
+  'riven-value',
+  'timing',
+  'vault-spikes',
+  'vaulted-worth',
+  'volatility',
+])
+
+export function opensWithOwnRows(routeName: unknown): boolean {
+  return OWN_ROWS_ROUTES.has(baseRouteName(String(routeName)))
+}
+
 export function routeNeedsCatalogue(routeName: unknown, params: Record<string, unknown> = {}): boolean {
   if (typeof routeName !== 'string') return true
   const base = baseRouteName(routeName)
