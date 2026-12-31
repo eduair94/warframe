@@ -42,31 +42,36 @@ test('loaded messages keep the visitor language', async () => {
 
 /** Asks the real middleware, below the real h3: it decodes `event.path` before a middleware sees it. */
 async function askMiddleware(t) {
-  const { createApp, createError, defineEventHandler, sendRedirect, toNodeListener } = await import('h3')
-  Object.assign(globalThis, { createError, defineEventHandler, sendRedirect })
+  const { createApp, createError, defineEventHandler, send, sendRedirect, setResponseStatus, toNodeListener } = await import('h3')
+  Object.assign(globalThis, { createError, defineEventHandler, send, sendRedirect, setResponseStatus })
   globalThis.tidyAddress = (await tsImport('../server/utils/tidy-address.ts', import.meta.url)).tidyAddress
   const { default: handler } = await import('../server/middleware/bad-address.ts')
-  const app = createApp({ onError: () => {} })
+  // What reaches onError is drawn by Nuxt as a whole page.
+  let drawn = 0
+  const app = createApp({ onError: () => { drawn++ } })
   app.use(handler)
   app.use(defineEventHandler(() => 'page'))
   const server = createServer(toNodeListener(app)).listen(0, '127.0.0.1')
   await once(server, 'listening')
   t.after(() => server.close())
   // http.request sends the path as written; fetch would tidy it first.
-  return async (path, method = 'GET') => {
+  const ask = async (path, method = 'GET') => {
     const [response] = await once(request({ port: server.address().port, host: '127.0.0.1', path, method, agent: false }).end(), 'response')
     response.resume()
     return [response.statusCode, response.headers.location].filter(Boolean).join(' ')
   }
+  return Object.assign(ask, { drawn: () => drawn })
 }
 
 test('an address that is no text, or the path of a picture, is a 404 at once; every readable one passes', async (t) => {
   const ask = await askMiddleware(t)
   for (const path of ['/set/%FF', '/%E0%A4%A']) assert.equal(await ask(path), '404', path)
   // The path of a picture of warframe.market is no page of ours, below whatever page a crawler found it.
+  const drawnBefore = ask.drawn()
   for (const path of ['/ja/items/images/en/thumbs/heat.49a8.128x128.png', '/set/sub_icons/weapon/prime_head_128x128.png']) {
     assert.equal(await ask(path), '404', path)
   }
+  assert.equal(ask.drawn(), drawnBefore, 'a crawler of pictures costs no page')
   for (const path of ['/set/saryn_prime_set', '/es/gu%C3%ADa?q=%FF', '/', '/zh-hans/set/https:%2F%2Fwarframe.market%2Fitems%2FAsh', '/_ipx/w_200/https://warframe.market/a.png', '/Circuit', '/?next=//ES/x', '/%09/evil.test', '/%5Cevil.test', '/%2Fevil.test']) {
     assert.equal(await ask(path), '200', path)
   }

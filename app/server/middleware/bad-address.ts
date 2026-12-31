@@ -11,7 +11,11 @@ export default defineEventHandler((event) => {
   } catch {
     throw createError({ statusCode: 404, statusMessage: 'Not Found' })
   }
-  if (PICTURE_PATH.test(path)) throw createError({ statusCode: 404, statusMessage: 'Not Found' })
+  if (PICTURE_PATH.test(path)) {
+    // Not createError: for a client that accepts HTML, as this crawler does, that draws the whole error page.
+    setResponseStatus(event, 404)
+    return send(event, 'Not Found', 'text/plain')
+  }
 
   // `event.path` comes decoded; a redirect needs the address as the browser sent it.
   const address = event.node.req.url || '/'
