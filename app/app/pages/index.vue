@@ -66,7 +66,6 @@
         <v-data-table
           hide-default-header
           :mobile="false"
-          :cell-props="marketCellProps"
           show-select
           return-object
           item-value="url_name"
@@ -75,7 +74,6 @@
           :multi-sort="multiSort"
           v-model:sort-by="sortBy"
           v-model:page="marketPage"
-          :row-props="rowProps"
           :headers="headers"
           :items="tableItems"
           v-model:items-per-page="perPage"
@@ -138,19 +136,6 @@
                 </template>
               </VDataTableHeaders>
             </thead>
-          </template>
-          <template #item.data-table-select="{ internalItem, isSelected, toggleSelect }">
-            <div
-              class="v-selection-control v-selection-control--density-default v-checkbox-btn row-check"
-              :class="{ 'v-selection-control--dirty': isSelected(internalItem) }"
-            >
-              <div class="v-selection-control__wrapper">
-                <div class="v-selection-control__input">
-                  <i class="mdi v-icon v-icon--size-default notranslate" :class="isSelected(internalItem) ? 'mdi-checkbox-marked' : 'mdi-checkbox-blank-outline'" aria-hidden="true" />
-                  <input type="checkbox" :checked="isSelected(internalItem)" :aria-label="t('home.a11y.selectRow')" @change="toggleSelect(internalItem)" />
-                </div>
-              </div>
-            </div>
           </template>
           <template #top>
             <div>
@@ -380,142 +365,168 @@
               </td>
             </tr>
           </template>
-          <template #item.item_name="{ item, index }">
-            <div class="market-item" @click="onCardTap($event, item)">
-              <img
-                width="50"
-                height="50"
-                loading="lazy"
-                style="object-fit: contain"
-                alt=""
-                :src="'https://warframe.market/static/assets/' + item.thumb"
-              />
-              <div class="market-item__body">
-                <span class="item-name-line">
-                  <a
-                    class="no_link"
-                    target="_blank"
-                    :href="'https://warframe.market/items/' + item.url_name"
-                    @click="onMarketLink(item, index)"
-                  >{{ localItemName(item) }}</a>
-                </span>
-                <div class="item-actions">
-                  <MarketWatchButton :url-name="item.url_name" :item-name="item.item_name" source="home" />
-                  <button
-                    v-if="isRankableItem(item)"
-                    type="button"
-                    class="v-btn v-btn--density-default v-btn--size-small v-btn--variant-outlined rank-toggle"
-                    :aria-expanded="isRankExpanded(item)"
-                    :aria-label="rankToggleAria(item)"
-                    @click.stop="toggleRankRow(item)"
-                  >
-                    <span class="v-btn__overlay" />
-                    <span class="v-btn__content">
-                      <i class="mdi v-icon v-icon--size-small notranslate" :class="isRankExpanded(item) ? 'mdi-chevron-up' : 'mdi-chevron-down'" aria-hidden="true" />
-                      <span class="rank-toggle__label">{{ rankToggleText(item) }}</span>
-                    </span>
-                  </button>
-                  <NuxtLink
-                    v-if="item.item_name.endsWith(' Set')"
-                    no-prefetch
-                    class="v-btn v-btn--density-default v-btn--size-small v-btn--variant-outlined"
-                    :to="localePath('/set/' + item.url_name)"
-                    @click="trackAction('set_page_nav', { item_name: item.item_name })"
-                    ><span class="v-btn__overlay" /><span class="v-btn__content">{{ t('nav.items.setVsParts') }}</span></NuxtLink
-                  >
-                  <NuxtLink
-                    v-if="item.tags.includes('relic')"
-                    no-prefetch
-                    class="v-btn v-btn--density-default v-btn--size-small v-btn--variant-outlined"
-                    :to="localePath('/relic/' + item.url_name)"
-                    @click="trackAction('relic_page_nav', { item_name: item.item_name })"
-                    ><span class="v-btn__overlay" /><span class="v-btn__content">{{ t('home.row.relicCalculator') }}</span></NuxtLink
-                  >
-                </div>
-              </div>
-              <button
-                type="button"
-                class="v-btn v-btn--icon v-btn--density-default v-btn--size-default v-btn--variant-outlined detail-toggle market-icon"
-                :aria-label="t(hasDetails(item) ? 'home.landing.hide' : 'home.landing.details') + ' · ' + localItemName(item)"
-                :aria-expanded="hasDetails(item)"
-                @click="toggleDetails(item)"
+          <!-- What repeats in every row (the row, its cells, the check, the buttons, the tags) is a plain element with
+               Vuetify's classes: 50 rows of components hold a phone for seconds. -->
+          <template #item="{ item, internalItem, index, columns, isSelected, toggleSelect }">
+            <tr class="v-data-table__tr" :class="rowClass(item)">
+              <td
+                v-for="column in columns"
+                :key="column.key"
+                class="v-data-table__td v-data-table-column--align-start"
+                :class="{ 'v-data-table-column--no-padding v-data-table__td--select-row': column.key === 'data-table-select' }"
+                :style="{ width: typeof column.width === 'number' ? `${column.width}px` : column.width }"
+                v-bind="marketCellProps({ column })"
               >
-                <span class="v-btn__overlay" />
-                <span class="v-btn__content"><i class="mdi v-icon v-icon--size-default notranslate" :class="hasDetails(item) ? 'mdi-chevron-up' : 'mdi-chevron-down'" aria-hidden="true" /></span>
-              </button>
-            </div>
+                <template v-if="column.key === 'data-table-select'">
+                  <div
+                    class="v-selection-control v-selection-control--density-default v-checkbox-btn row-check"
+                    :class="{ 'v-selection-control--dirty': isSelected(internalItem) }"
+                  >
+                    <div class="v-selection-control__wrapper">
+                      <div class="v-selection-control__input">
+                        <i class="mdi v-icon v-icon--size-default notranslate" :class="isSelected(internalItem) ? 'mdi-checkbox-marked' : 'mdi-checkbox-blank-outline'" aria-hidden="true" />
+                        <input type="checkbox" :checked="isSelected(internalItem)" :aria-label="t('home.a11y.selectRow')" @change="toggleSelect(internalItem)" />
+                      </div>
+                    </div>
+                  </div>
+                </template>
+                <template v-else-if="column.key === 'item_name'">
+                  <div class="market-item" @click="onCardTap($event, item)">
+                    <img
+                      width="50"
+                      height="50"
+                      loading="lazy"
+                      style="object-fit: contain"
+                      alt=""
+                      :src="'https://warframe.market/static/assets/' + item.thumb"
+                    />
+                    <div class="market-item__body">
+                      <span class="item-name-line">
+                        <a
+                          class="no_link"
+                          target="_blank"
+                          :href="'https://warframe.market/items/' + item.url_name"
+                          @click="onMarketLink(item, index)"
+                        >{{ localItemName(item) }}</a>
+                      </span>
+                      <div class="item-actions">
+                        <MarketWatchButton :url-name="item.url_name" :item-name="item.item_name" source="home" />
+                        <button
+                          v-if="isRankableItem(item)"
+                          type="button"
+                          class="v-btn v-btn--density-default v-btn--size-small v-btn--variant-outlined rank-toggle"
+                          :aria-expanded="isRankExpanded(item)"
+                          :aria-label="rankToggleAria(item)"
+                          @click.stop="toggleRankRow(item)"
+                        >
+                          <span class="v-btn__overlay" />
+                          <span class="v-btn__content">
+                            <i class="mdi v-icon v-icon--size-small notranslate" :class="isRankExpanded(item) ? 'mdi-chevron-up' : 'mdi-chevron-down'" aria-hidden="true" />
+                            <span class="rank-toggle__label">{{ rankToggleText(item) }}</span>
+                          </span>
+                        </button>
+                        <NuxtLink
+                          v-if="item.item_name.endsWith(' Set')"
+                          no-prefetch
+                          class="v-btn v-btn--density-default v-btn--size-small v-btn--variant-outlined"
+                          :to="localePath('/set/' + item.url_name)"
+                          @click="trackAction('set_page_nav', { item_name: item.item_name })"
+                          ><span class="v-btn__overlay" /><span class="v-btn__content">{{ t('nav.items.setVsParts') }}</span></NuxtLink
+                        >
+                        <NuxtLink
+                          v-if="item.tags.includes('relic')"
+                          no-prefetch
+                          class="v-btn v-btn--density-default v-btn--size-small v-btn--variant-outlined"
+                          :to="localePath('/relic/' + item.url_name)"
+                          @click="trackAction('relic_page_nav', { item_name: item.item_name })"
+                          ><span class="v-btn__overlay" /><span class="v-btn__content">{{ t('home.row.relicCalculator') }}</span></NuxtLink
+                        >
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      class="v-btn v-btn--icon v-btn--density-default v-btn--size-default v-btn--variant-outlined detail-toggle market-icon"
+                      :aria-label="t(hasDetails(item) ? 'home.landing.hide' : 'home.landing.details') + ' · ' + localItemName(item)"
+                      :aria-expanded="hasDetails(item)"
+                      @click="toggleDetails(item)"
+                    >
+                      <span class="v-btn__overlay" />
+                      <span class="v-btn__content"><i class="mdi v-icon v-icon--size-default notranslate" :class="hasDetails(item) ? 'mdi-chevron-up' : 'mdi-chevron-down'" aria-hidden="true" /></span>
+                    </button>
+                  </div>
+                </template>
+                <!-- Live buy/sell open the order-book dialog (5 best buyers/sellers +
+                     whisper). Clicking the number shows the depth behind it. -->
+                <template v-else-if="column.key === 'market.buy'">
+                  <button type="button" class="price-open" :aria-label="t('components.orderBook.openBuyAria', { price: fixPrice(item.market.buy) })" @click.stop="openOrderBook(item)">
+                    {{ fixPrice(item.market.buy) }}
+                    <i class="mdi mdi-book-open-variant v-icon v-icon--size-x-small text-primary notranslate" aria-hidden="true" />
+                  </button>
+                </template>
+                <template v-else-if="column.key === 'market.sell'">
+                  <button type="button" class="price-open" :aria-label="t('components.orderBook.openSellAria', { price: fixPrice(item.market.sell) })" @click.stop="openOrderBook(item)">
+                    {{ fixPrice(item.market.sell) }}
+                    <i class="mdi mdi-book-open-variant v-icon v-icon--size-x-small text-primary notranslate" aria-hidden="true" />
+                  </button>
+                </template>
+                <template v-else-if="column.key === 'market.buyAvg'">
+                  <button type="button" class="price-open" :aria-label="t('components.orderBook.openBuyAria', { price: fixPrice(item.market.buyAvg) })" @click.stop="openOrderBook(item)">
+                    {{ fixPrice(item.market.buyAvg) }}
+                    <i class="mdi mdi-book-open-variant v-icon v-icon--size-x-small text-primary notranslate" aria-hidden="true" />
+                  </button>
+                </template>
+                <template v-else-if="column.key === 'market.sellAvg'">
+                  <button type="button" class="price-open" :aria-label="t('components.orderBook.openSellAria', { price: fixPrice(item.market.sellAvg) })" @click.stop="openOrderBook(item)">
+                    {{ fixPrice(item.market.sellAvg) }}
+                    <i class="mdi mdi-book-open-variant v-icon v-icon--size-x-small text-primary notranslate" aria-hidden="true" />
+                  </button>
+                </template>
+                <template v-else-if="column.key === 'market.avg_price'">
+                   {{ fixPrice(item.market.avg_price) }}
+                </template>
+                <template v-else-if="column.key === 'market.diff'">
+                  {{ spreadOf(item.market) ?? '—' }}
+                </template>
+                <template v-else-if="column.key === 'market.last_completed'">
+                  <LastTransactionCell
+                    :last-completed="item.market.last_completed"
+                    :show-icon="true"
+                    @click="openTransactionDetails(item)"
+                  />
+                </template>
+                <template v-else-if="column.key === 'priceUpdate'">
+                  {{ fixDate(item.priceUpdate) }}
+                </template>
+                <template v-else-if="column.key === 'tags'">
+                  <div class="d-flex flex-wrap tag-cell">
+                    <button
+                      v-for="(tag, index) in item.tags"
+                      :key="index"
+                      type="button"
+                      class="v-chip v-chip--link v-chip--density-default v-chip--size-small v-chip--variant-tonal"
+                      :class="{ 'text-primary': includedTags.includes(tag) }"
+                      :aria-pressed="includedTags.includes(tag)"
+                      @click.stop="addTagToFilter(tag)"
+                    >
+                      <span class="v-chip__overlay" /><span class="v-chip__underlay" />
+                      <span class="v-chip__content">{{ tagName(tag) }}</span>
+                    </button>
+                  </div>
+                </template>
+                <template v-else-if="column.key === 'drops'">
+                  <button
+                    type="button"
+                    class="v-btn v-btn--density-default v-btn--size-small v-btn--variant-outlined market-drops"
+                    @click="openDrops(item)"
+                  >
+                    <span class="v-btn__overlay" /><span class="v-btn__content">{{ t('col_drops') }}</span>
+                  </button>
+                </template>
+                <template v-else>{{ internalItem.columns[column.key!] }}</template>
+              </td>
+            </tr>
           </template>
 
-          <!-- Live buy/sell open the order-book dialog (5 best buyers/sellers +
-               whisper). Clicking the number shows the depth behind it. What
-               repeats in every row (these icons, the check, the buttons, the tags, Drops, the arrow) is a plain
-               element with Vuetify's classes: 50 rows of components hold a phone for seconds. -->
-          <template #item.market.buy="{ item }">
-            <button type="button" class="price-open" :aria-label="t('components.orderBook.openBuyAria', { price: fixPrice(item.market.buy) })" @click.stop="openOrderBook(item)">
-              {{ fixPrice(item.market.buy) }}
-              <i class="mdi mdi-book-open-variant v-icon v-icon--size-x-small text-primary notranslate" aria-hidden="true" />
-            </button>
-          </template>
-          <template #item.market.sell="{ item }">
-            <button type="button" class="price-open" :aria-label="t('components.orderBook.openSellAria', { price: fixPrice(item.market.sell) })" @click.stop="openOrderBook(item)">
-              {{ fixPrice(item.market.sell) }}
-              <i class="mdi mdi-book-open-variant v-icon v-icon--size-x-small text-primary notranslate" aria-hidden="true" />
-            </button>
-          </template>
-          <template #item.market.buyAvg="{ item }">
-            <button type="button" class="price-open" :aria-label="t('components.orderBook.openBuyAria', { price: fixPrice(item.market.buyAvg) })" @click.stop="openOrderBook(item)">
-              {{ fixPrice(item.market.buyAvg) }}
-              <i class="mdi mdi-book-open-variant v-icon v-icon--size-x-small text-primary notranslate" aria-hidden="true" />
-            </button>
-          </template>
-          <template #item.market.sellAvg="{ item }">
-            <button type="button" class="price-open" :aria-label="t('components.orderBook.openSellAria', { price: fixPrice(item.market.sellAvg) })" @click.stop="openOrderBook(item)">
-              {{ fixPrice(item.market.sellAvg) }}
-              <i class="mdi mdi-book-open-variant v-icon v-icon--size-x-small text-primary notranslate" aria-hidden="true" />
-            </button>
-          </template>
-          <!-- New Column Template -->
-          <template #item.market.avg_price="{ item }">
-             {{ fixPrice(item.market.avg_price) }}
-          </template>
-          <template #item.market.diff="{ item }">
-            {{ spreadOf(item.market) ?? '—' }}
-          </template>
-          <template #item.market.last_completed="{ item }">
-            <LastTransactionCell
-              :last-completed="item.market.last_completed"
-              :show-icon="true"
-              @click="openTransactionDetails(item)"
-            />
-          </template>
-          <template #item.priceUpdate="{ item }">
-            {{ fixDate(item.priceUpdate) }}
-          </template>
-          <template #item.tags="{ item }">
-            <div class="d-flex flex-wrap tag-cell">
-              <button
-                v-for="(tag, index) in item.tags"
-                :key="index"
-                type="button"
-                class="v-chip v-chip--link v-chip--density-default v-chip--size-small v-chip--variant-tonal"
-                :class="{ 'text-primary': includedTags.includes(tag) }"
-                :aria-pressed="includedTags.includes(tag)"
-                @click.stop="addTagToFilter(tag)"
-              >
-                <span class="v-chip__overlay" /><span class="v-chip__underlay" />
-                <span class="v-chip__content">{{ tagName(tag) }}</span>
-              </button>
-            </div>
-          </template>
-          <template #item.drops="{ item }">
-            <button
-              type="button"
-              class="v-btn v-btn--density-default v-btn--size-small v-btn--variant-outlined market-drops"
-              @click="openDrops(item)"
-            >
-              <span class="v-btn__overlay" /><span class="v-btn__content">{{ t('col_drops') }}</span>
-            </button>
-          </template>
         </v-data-table>
       </section>
 
@@ -1270,9 +1281,8 @@ function row_classes(item: any) {
   return ''
 }
 
-// Vuetify 3 replaces :item-class with :row-props
-function rowProps({ item }: { item: any }) {
-  return { class: [row_classes(item), { 'market-row--open': hasDetails(item) }] }
+function rowClass(item: any) {
+  return [row_classes(item), { 'market-row--open': hasDetails(item) }]
 }
 
 // Debounced: paging through a 4k-row table fires update:page on every click,
