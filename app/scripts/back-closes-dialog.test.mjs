@@ -31,13 +31,14 @@ function browser(entries) {
         if (entries[at].outside) { tab.left = true; return }
         let stopped = false
         const event = { state: entries[at].state, stopImmediatePropagation: () => { stopped = true } }
-        for (const { fn } of listeners.filter(l => l.capture).concat(listeners.filter(l => !l.capture))) if (!stopped) fn(event)
+        // In the order they were added: Chrome 158 has no turn of its own for the capture phase here.
+        for (const fn of listeners) if (!stopped) fn(event)
       })
     },
   }
   const window = {
     history, location, scrollX: 0, scrollY: 0, removeEventListener() {},
-    addEventListener: (type, fn, capture) => { if (type === 'popstate') listeners.push({ fn, capture: capture === true }) },
+    addEventListener: (type, fn) => { if (type === 'popstate') listeners.push(fn) },
   }
   return { tab, window, history, location }
 }
@@ -56,20 +57,27 @@ async function visit(entries, ...paths) {
     activeElement: { dispatchEvent: (event) => { if (event.key === 'Escape' && !stays) page.close() } },
   }
   Object.assign(globalThis, { window, document, history, location })
+  let plugin, ready
+  runInNewContext(code, {
+    exports: {}, defineNuxtPlugin: (definition) => { plugin = definition },
+    window, document, setTimeout, clearTimeout, MutationObserver: class { constructor(fn) { seen = fn } observe() {} },
+    KeyboardEvent: class { constructor(type, init) { Object.assign(this, { type, ...init }) } },
+  })
+  const nuxtApp = { hooks: { hookOnce: (name, fn) => {
+    // Only this moment: to wait for an idle browser lost the first touch on a phone.
+    assert.equal(name, 'app:suspense:resolve')
+    ready = fn
+  } } }
+  // Nuxt starts the plugins by their order, and its router has -20.
+  const first = plugin.order < -20
+  if (first) plugin.setup(nuxtApp)
   ;({ createWebHistory, createRouter } = await import('vue-router'))
-  const router = createRouter({ history: createWebHistory(), routes: [{ path: '/:page*', component: {} }] })
+  const router = nuxtApp.$router = createRouter({ history: createWebHistory(), routes: [{ path: '/:page*', component: {} }] })
+  if (!first) plugin.setup(nuxtApp)
   const visits = []
   router.afterEach(to => { visits.push(to.fullPath) })
   router.install({ component() {}, config: { globalProperties: {} }, provide() {}, unmount() {} })
   await settle()
-  let ready
-  runInNewContext(code, {
-    exports: {}, useRouter: () => router,
-    // Only this moment: to wait for an idle browser lost the first touch on a phone.
-    defineNuxtPlugin: run => run({ hooks: { hookOnce: (name, fn) => { if (name === 'app:suspense:resolve') ready = fn } } }),
-    window, document, setTimeout, clearTimeout, MutationObserver: class { constructor(fn) { seen = fn } observe() {} },
-    KeyboardEvent: class { constructor(type, init) { Object.assign(this, { type, ...init }) } },
-  })
   ready()
   const page = {
     tab, visits, open() { layers++; seen() }, close() { layers--; seen() }, keep() { stays = true },
