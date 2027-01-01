@@ -65,10 +65,12 @@ async function askMiddleware(t) {
 
 test('an address that is no text, or the path of a picture, is a 404 at once; every readable one passes', async (t) => {
   const ask = await askMiddleware(t)
+  // Drawn as a page, a half escape broke the answer itself: Cloudflare showed its own 520.
   for (const path of ['/set/%FF', '/%E0%A4%A']) assert.equal(await ask(path), '404', path)
+  assert.equal(ask.drawn(), 0)
   // The path of a picture of warframe.market is no page of ours, below whatever page a crawler found it.
   const drawnBefore = ask.drawn()
-  for (const path of ['/ja/items/images/en/thumbs/heat.49a8.128x128.png', '/set/sub_icons/weapon/prime_head_128x128.png']) {
+  for (const path of ['/ja/items/images/en/thumbs/heat.49a8.128x128.png', '/set/sub_icons/weapon/prime_head_128x128.png', '/zh-hans/riven_item/images/venato.b926.png', '/relic/items/unknown.thumb.png']) {
     assert.equal(await ask(path), '404', path)
   }
   assert.equal(ask.drawn(), drawnBefore, 'a crawler of pictures costs no page')
@@ -92,4 +94,17 @@ test('an address with only its form wrong moves to the right one, and never to a
   }
   assert.equal(await ask('//circuit', 'POST'), '200')
   for (const raw of ['//\t/evil.test', '//\u4f60']) assert.equal(tidyAddress(raw), raw, 'left alone')
+})
+
+test('the usual other name of a language or a page reaches it, and the names of ours stay', async (t) => {
+  const ask = await askMiddleware(t)
+  const moves = {
+    '/missions': '/mission', '/zh-cn': '/zh-hans', '/zh/circuit?a=1': '/zh-hans/circuit?a=1', '/ZH-TW/missions': '/zh-hant/mission',
+    '/pt-br/set/ash_prime_set': '/pt/set/ash_prime_set', '/relics/lith_c7_relic': '/relic/lith_c7_relic', '/guide': '/guides',
+    '/rivens': '/riven-value', '/prices': '/', '/zh-hans/market': '/zh-hans', '/es/price?x=1': '/es?x=1', '//missions': '/mission',
+  }
+  for (const [from, to] of Object.entries(moves)) assert.equal(await ask(from), `301 ${to}`, from)
+  for (const path of ['/mission', '/zh-hans', '/pt/relic', '/set/missions', '/guides/relics', '/prices/x', '/constructor', '/__proto__/missions', '/toString', '/?to=/missions', '/es']) {
+    assert.equal(await ask(path), '200', path)
+  }
 })
