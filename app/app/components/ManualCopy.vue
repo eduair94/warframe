@@ -1,9 +1,9 @@
 <template>
-  <input ref="field" class="manual-copy" readonly :value="value" :aria-label="label" @focus="field?.select()" @click.stop />
+  <input ref="field" class="manual-copy" readonly :value="value" :aria-label="label" @focus="field?.setSelectionRange(0, value.length, 'backward')" @click.stop />
 </template>
 
 <script setup lang="ts">
-/** The browser refused the clipboard: the message, already selected, to copy by hand. */
+/** The browser refused the clipboard: the message, already selected, to copy by hand. Selected backward, so its start is what shows. */
 defineProps<{ value: string, label: string }>()
 const field = ref<HTMLInputElement>()
 onMounted(() => field.value?.focus())

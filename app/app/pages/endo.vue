@@ -1350,11 +1350,20 @@ onMounted(() => {
   margin-top: 2px;
 }
 /* Mobile card action row: wiki + drops icons beside the full-width copy button. */
+/* A refused copy gets its own line, below the buttons. */
+.col-act .manual-copy {
+  display: block;
+  margin-top: 6px;
+}
+.an-card__acts .manual-copy {
+  flex: 1 0 100%;
+}
 .an-card__acts {
   display: flex;
   align-items: stretch;
   gap: 8px;
   margin-top: 8px;
+  flex-wrap: wrap;
 }
 .an-card__acts .an-copy {
   width: 40px;
@@ -1362,7 +1371,7 @@ onMounted(() => {
 }
 .an-card__acts .an-copybtn {
   margin-top: 0;
-  flex: 1 1 auto;
+  flex: 1 1 0; /* not `auto`: with the wrap, a long label would go to its own line */
 }
 .an-copybtn {
   display: inline-flex;
