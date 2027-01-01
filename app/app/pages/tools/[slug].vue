@@ -6,7 +6,7 @@
       <nav class="td-crumb" :aria-label="t('communityTools.hero.title')">
         <NuxtLink :to="localePath('/tools')">{{ t('toolDetail.back') }}</NuxtLink>
         <span class="td-crumb__sep">/</span>
-        <span class="td-crumb__cat">{{ t('communityTools.sections.' + tool.category) }}</span>
+        <NuxtLink class="td-crumb__cat" :to="localePath({ path: '/tools', hash: '#tools-' + tool.category })">{{ t('communityTools.sections.' + tool.category) }}</NuxtLink>
       </nav>
 
       <!-- Hero -->
@@ -43,7 +43,7 @@
           {{ selfRel.type === 'enhancer' ? t('toolDetail.self.enhancerLabel') : t('toolDetail.self.altLabel') }}
         </div>
         <div class="td-selfref__body">
-          <strong>Tenno Ledger</strong> — {{ selfRel.reason }}
+          <strong>Tenno Ledger</strong> — {{ t('toolDetail.self.reasons.' + selfRel.reason) }}
         </div>
         <NuxtLink class="td-selfref__cta" :to="localePath(selfRel.href)">{{ t('toolDetail.self.cta') }} →</NuxtLink>
       </aside>

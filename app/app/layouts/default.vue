@@ -14,8 +14,8 @@
           <v-icon>mdi-menu</v-icon>
           <span class="app-bar-label">{{ t('nav.menu') }}</span>
         </v-btn>
-        <button
-          type="button"
+        <NuxtLink
+          :to="localePath('/')"
           class="app-brand"
           aria-label="Tenno Ledger"
           title="Tenno Ledger"
@@ -23,7 +23,7 @@
         >
           <img src="/favicon.svg" alt="" width="34" height="34" />
           <span class="app-brand__name">Tenno <span>Ledger</span></span>
-        </button>
+        </NuxtLink>
         <div class="app-bar-tools">
           <!-- Install availability is browser-only. Let its button grow into
                the free space on the left, keeping every other action fixed. -->
@@ -235,6 +235,7 @@ const drawerSections = computed(() => {
 function skipToContent() {
   document.getElementById('content')?.focus()
 }
+/** The router does nothing on the page it is already on, so there the logo goes to the top. */
 function scrollTop() {
   window.scrollTo(0, 0)
 }
@@ -447,16 +448,13 @@ async function startTour() {
   transform: none;
 }
 .app-brand {
-  background: transparent;
-  border: 0;
-  padding: 0;
-  cursor: pointer;
   flex: none;
   display: flex;
   align-items: center;
   gap: 8px;
   min-height: 44px;
   color: var(--gold-ink);
+  text-decoration: none;
   font: 700 1.2rem/1 var(--font-hud);
   letter-spacing: 0.04em;
   white-space: nowrap;

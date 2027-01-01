@@ -89,7 +89,7 @@ export interface SelfRelation {
   type: 'enhancer' | 'alternative'
   /** The most relevant page of THIS site to send the reader to (locale-prefixed at render). */
   href: string
-  /** Short English reason shown in the cross-reference callout. */
+  /** Key of the sentence in `toolDetail.self.reasons`. */
   reason: string
 }
 
@@ -102,73 +102,72 @@ export const SELF_RELATIONS: Record<string, SelfRelation> = {
   'warframe-market': {
     type: 'enhancer',
     href: '/',
-    reason:
-      "Built on Warframe.market's own data — adds set-vs-parts, ducat/relic/riven value, flip signals and vaulted tracking on top of the raw order board.",
+    reason: 'market',
   },
   'wfm-price-history': {
     type: 'alternative',
     href: '/',
-    reason: 'Also charts Warframe.market price history, plus set, relic, ducat and riven analytics in one place.',
+    reason: 'history',
   },
   'quantframe': {
     type: 'alternative',
     href: '/flip',
-    reason: 'Web-based flip finder and price analytics over the same market data — no install required.',
+    reason: 'flip',
   },
   'warframe-appraiser': {
     type: 'alternative',
     href: '/comparison',
-    reason: 'Values sets and parts from live Warframe.market prices, with set-vs-parts and 48h volume.',
+    reason: 'sets',
   },
   'tenno-market': {
     type: 'alternative',
     href: '/relics-value',
-    reason: 'Also ranks relics by expected platinum and compares market value against ducats, alongside broader market tools.',
+    reason: 'relicsDucats',
   },
   'semlar-rivencalc': {
     type: 'alternative',
     href: '/riven-value',
-    reason: 'Estimates riven platinum fair value from live auction data.',
+    reason: 'riven',
   },
   'rivenradar': {
     type: 'alternative',
     href: '/riven-value',
-    reason: 'Estimates riven platinum fair value from live auction data.',
+    reason: 'riven',
   },
   'morrowshore-riven': {
     type: 'alternative',
     href: '/riven-value',
-    reason: 'Estimates riven platinum fair value from live auction data.',
+    reason: 'riven',
   },
   'webutilitykit-riven': {
     type: 'alternative',
     href: '/riven-value',
-    reason: 'Tracks riven prices and estimates fair value from live auction data.',
+    reason: 'riven',
   },
   'relic-finder': {
     type: 'alternative',
     href: '/relics-value',
-    reason: 'Ranks relics by expected platinum payout (crack vs sell) and where to farm them.',
+    reason: 'relics',
   },
   'wf-relic-tracker': {
     type: 'alternative',
     href: '/relic-farming',
-    reason: 'Ranks relics by realizable platinum value per run, weighted by market liquidity.',
+    reason: 'relicRuns',
   },
   'relicarium': {
     type: 'alternative',
     href: '/relics-value',
-    reason: 'Expected platinum payout of every relic, Intact and Radiant.',
+    reason: 'relicPayout',
   },
   'droptable-wf': {
     type: 'alternative',
     href: '/star-chart',
-    reason: 'Interactive drop map joining WFCD drop chances with live market prices.',
+    reason: 'dropMap',
   },
   'warframe-drop-optimizer': {
     type: 'alternative',
     href: '/star-chart',
-    reason: 'Ranks mission nodes by expected platinum per run from drop chances + live prices.',
+    reason: 'missions',
   },
 }
 
