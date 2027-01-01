@@ -1,4 +1,6 @@
 # Tenno Ledger
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-eduair94-warframe-05750c99/badge.svg)](https://www.tensorblock.co/mcp/servers/github-eduair94-warframe-05750c99)
+
 
 Warframe trading analytics for Claude, from [tennoledger.com](https://tennoledger.com): how prices move, what relics and
 sets are worth, what rivens of a weapon cost, where things drop, and price alerts.
