@@ -229,6 +229,7 @@ One-shot data importers run via `npm run <name>` / cron. They populate Mongo.
 | `app/i18n/messages/terms.ts` | 52 KB |
 | `app/i18n/messages/vault.ts` | 52 KB |
 | `app/i18n/messages/flip.ts` | 52 KB |
+| `app/i18n/messages/toolDetail.ts` | 51 KB |
 | `app/i18n/messages/goals.ts` | 50 KB |
 | `app/i18n/messages/componentsMisc.ts` | 50 KB |
 | `app/i18n/messages/ledger.ts` | 48 KB |
@@ -250,6 +251,5 @@ One-shot data importers run via `npm run <name>` / cron. They populate Mongo.
 | `app/i18n/messages/screener.ts` | 34 KB |
 | `app/i18n/messages/vaultSpikes.ts` | 33 KB |
 | `app/i18n/messages/movers.ts` | 33 KB |
-| `app/i18n/messages/toolDetail.ts` | 31 KB |
 
 _15 smaller modules omitted. See `app/i18n/CLAUDE.md`._

@@ -75,7 +75,7 @@ all 30+ pages instead of one event name per page.
 | `tool_action` | `action`, context | page-specific actions (nav clicks, refresh, expand, retry, …) |
 | `dialog_open` | `dialog`, `item_name` | drop locations, order book, relic details, price history, guide |
 | **`market_open`** | `item_name`, `placement`, `position` | **primary conversion** — user leaves for warframe.market |
-| **`trade_message_copy`** | `item_name`, `side`, `price` | in-game whisper copied = intent to trade |
+| **`trade_message_copy`** | `item_name`, `side`, `price` | in-game whisper copied = intent to trade. Counted only when the copy worked (since 2027-01-01); a refusal is the `tool_action` event `copy_refused` |
 | `watchlist_add` / `watchlist_remove` | `item_name`, `placement`, `category` | successful local additions and removals |
 | `alert_create` / `alert_update` / `alert_delete` / `alert_fire` | `target`, `direction`, `item_name` | price-alert funnel |
 | `push_subscribe` / `push_unsubscribe` / `push_denied` / `push_error` | `result` | Web Push opt-in funnel |

@@ -12,8 +12,9 @@
         <v-icon start size="small">mdi-content-copy</v-icon>
         {{ $t('components.trade.copyWtb') }}
       </v-btn>
-      <span v-if="copied" role="status" class="text-caption text-green align-self-center">{{ $t('components.trade.copied') }}</span>
+      <span v-if="copiedKey" role="status" class="text-caption text-green align-self-center">{{ $t('components.trade.copied') }}</span>
     </div>
+    <ManualCopy v-if="refused" class="mt-2" :value="refused.text" :label="$t(refused.key === 'sell' ? 'components.trade.copyWts' : 'components.trade.copyWtb')" />
   </div>
 </template>
 
@@ -31,10 +32,7 @@ export default defineComponent({
   // on the instance - useAnalytics() reads the route and cannot run from a method.
   setup() {
     const { trackTradeCopy } = useAnalytics();
-    return { trackTradeCopy };
-  },
-  data() {
-    return { copied: false };
+    return { trackTradeCopy, ...useCopyMessage() };
   },
   methods: {
     buildMessage(direction: 'sell' | 'buy'): string {
@@ -45,32 +43,11 @@ export default defineComponent({
       return `${verb} ${this.itemName} :platinum: ${price} (price check warframe.market)`;
     },
     async copy(direction: 'sell' | 'buy') {
-      const message = this.buildMessage(direction);
-      try {
-        if (navigator.clipboard) {
-          await navigator.clipboard.writeText(message);
-        } else {
-          // Fallback for browsers without the async Clipboard API
-          const el = document.createElement('textarea');
-          el.value = message;
-          el.style.position = 'fixed';
-          el.style.opacity = '0';
-          document.body.appendChild(el);
-          el.select();
-          document.execCommand('copy');
-          document.body.removeChild(el);
-        }
-        this.trackTradeCopy(this.itemName, {
-          side: direction === 'sell' ? 'wts' : 'wtb',
-          price: direction === 'sell' ? this.sellPrice : this.buyPrice,
-        });
-        this.copied = true;
-        setTimeout(() => {
-          this.copied = false;
-        }, 2000);
-      } catch (e) {
-        // Clipboard permission denied or unavailable - nothing else to do
-      }
+      if (!await this.copyMessage(direction, this.buildMessage(direction))) return;
+      this.trackTradeCopy(this.itemName, {
+        side: direction === 'sell' ? 'wts' : 'wtb',
+        price: direction === 'sell' ? this.sellPrice : this.buyPrice,
+      });
     },
   },
 });

@@ -476,6 +476,7 @@ for (const locale of Object.keys(messages)) {
     const interactive = new Set([...page.template.content.matchAll(/<(v-[a-z-]+)/g)].map(match => match[1]))
     interactive.add('MarketVerdictBadge')
     interactive.add('CatalogueEmpty')
+    interactive.add('ManualCopy')
     for (const tag of interactive) app.component(tag, { setup: () => () => { throw new Error(`${tag} escaped ClientOnly`) } })
     const warnings = []
     app.config.warnHandler = warning => warnings.push(warning)

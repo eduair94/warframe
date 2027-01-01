@@ -282,7 +282,8 @@
                 v-for="(o, i) in detail.book.sellOrders"
                 :key="'s' + i"
                 class="ob-order"
-                :class="{ 'is-best': i === 0 }"
+                :class="{ 'is-best': i === 0, 'is-pressable': o.ingame_name }"
+                @click="pressOrder('buy', o, 's' + i)"
               >
                 <span class="ob-status" :class="o.status" :title="o.status" />
                 <span class="ob-name">{{ o.ingame_name || '—' }}</span>
@@ -292,13 +293,15 @@
                 <button
                   class="ob-copy"
                   :title="t('live.ob.copyBuy')"
-                  @click.stop="
-                    copyMsg('s' + i, whisper(o.ingame_name, detailRow.item_name, o.platinum, o.rank, 'buy'));
-                    trackWhisperCopy('buy', o.platinum)
-                  "
+                  @click.stop="copyOrder('buy', o, 's' + i)"
                 >
                   {{ copiedKey === 's' + i ? '✓' : '⧉' }}
                 </button>
+                <ManualCopy
+                  v-if="refused?.key === 's' + i"
+                  :value="refused.text"
+                  :label="t('live.ob.copyBuy')"
+                />
               </div>
               <div v-if="!detail.book.sellOrders.length" class="ob-empty">{{ t('live.ob.noSellers') }}</div>
             </div>
@@ -308,7 +311,8 @@
                 v-for="(o, i) in detail.book.buyOrders"
                 :key="'b' + i"
                 class="ob-order"
-                :class="{ 'is-best': i === 0 }"
+                :class="{ 'is-best': i === 0, 'is-pressable': o.ingame_name }"
+                @click="pressOrder('sell', o, 'b' + i)"
               >
                 <span class="ob-status" :class="o.status" :title="o.status" />
                 <span class="ob-name">{{ o.ingame_name || '—' }}</span>
@@ -318,13 +322,15 @@
                 <button
                   class="ob-copy"
                   :title="t('live.ob.copySell')"
-                  @click.stop="
-                    copyMsg('b' + i, whisper(o.ingame_name, detailRow.item_name, o.platinum, o.rank, 'sell'));
-                    trackWhisperCopy('sell', o.platinum)
-                  "
+                  @click.stop="copyOrder('sell', o, 'b' + i)"
                 >
                   {{ copiedKey === 'b' + i ? '✓' : '⧉' }}
                 </button>
+                <ManualCopy
+                  v-if="refused?.key === 'b' + i"
+                  :value="refused.text"
+                  :label="t('live.ob.copySell')"
+                />
               </div>
               <div v-if="!detail.book.buyOrders.length" class="ob-empty">{{ t('live.ob.noBuyers') }}</div>
             </div>
@@ -341,7 +347,8 @@
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vue'
 import { useDisplay } from 'vuetify'
 import { useItemsStore } from '~/stores/items'
-import type { LiveUpdate } from '~/utils/liveTypes'
+import { isSelectingText } from '~/utils/copy-text'
+import type { LiveUpdate, OrderRow } from '~/utils/liveTypes'
 
 const { t } = useI18n()
 const store = useItemsStore()
@@ -644,36 +651,28 @@ const detail = computed<LiveUpdate | null>(() =>
   detailRow.value ? live.value[detailRow.value.url_name] || null : null,
 )
 function openDetail(row: any) {
+  resetCopy()
   detailRow.value = row
   showDetail.value = true
   trackDialog('order_book', { item_name: row.item_name })
 }
 
 // Copy-paste-ready wf.market in-game whisper for a specific order.
-const copiedKey = ref<string | null>(null)
+const { copiedKey, refused, copyMessage, resetCopy } = useCopyMessage()
 function whisper(name: string, item: string, platinum: number, rank: number | undefined, kind: 'buy' | 'sell'): string {
   const r = rank != null ? t('live.whisper.rank', { rank }) : ''
   return t(`live.whisper.${kind}`, { name, item, rank: r, platinum })
 }
-async function copyMsg(key: string, text: string) {
-  try {
-    await navigator.clipboard.writeText(text)
-    copiedKey.value = key
-    setTimeout(() => {
-      if (copiedKey.value === key) copiedKey.value = null
-    }, 1200)
-  } catch {
-    /* clipboard unavailable */
-  }
+/** `side` is what the visitor does: buy from a seller, or sell to a buyer. */
+async function copyOrder(side: 'buy' | 'sell', order: OrderRow, key: string) {
+  const row = detailRow.value
+  if (!row || !order.ingame_name) return
+  if (!await copyMessage(key, whisper(order.ingame_name, row.item_name, order.platinum, order.rank, side))) return
+  // Every other trade_message_copy says WTB/WTS, so this one does too.
+  trackTradeCopy(row.item_name, { side: side === 'buy' ? 'wtb' : 'wts', price: order.platinum })
 }
-// Reported next to the copy rather than inside copyMsg(): which side of the book
-// was whispered, and at what price, only exists at the call site.
-function trackWhisperCopy(side: 'buy' | 'sell', price: number) {
-  if (!detailRow.value) return
-  // `side` is the user's intent here (buy from a seller / sell to a buyer), but the
-  // GA4 `side` dimension is WTB/WTS on every other trade_message_copy call site —
-  // report the same vocabulary so the dimension is not split in two.
-  trackTradeCopy(detailRow.value.item_name, { side: side === 'buy' ? 'wtb' : 'wts', price })
+function pressOrder(side: 'buy' | 'sell', order: OrderRow, key: string) {
+  if (!isSelectingText()) copyOrder(side, order, key)
 }
 function buyAdvice(u: LiveUpdate): string {
   const b = u.book
@@ -964,6 +963,15 @@ function finishLoading(attempt = 0) {
   padding: 4px 6px;
   border-radius: 5px;
   font-size: 13px;
+}
+.ob-order.is-pressable {
+  cursor: pointer;
+}
+.ob-order:has(.manual-copy) {
+  flex-wrap: wrap;
+}
+.ob-order.is-pressable:hover {
+  background: rgba(var(--teal-rgb), 0.12);
 }
 .ob-order.is-best {
   background: rgba(255, 255, 255, 0.05);

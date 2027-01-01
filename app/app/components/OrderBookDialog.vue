@@ -66,7 +66,13 @@
               <span class="obk__side-hint">{{ t('components.orderBook.sellers.hint') }}</span>
             </div>
             <ul v-if="sellRows.length" class="obk__list">
-              <li v-for="(row, i) in sellRows" :key="'s' + i" class="obk__row">
+              <li
+                v-for="(row, i) in sellRows"
+                :key="'s' + i"
+                class="obk__row"
+                :class="{ 'is-pressable': row.ingame_name }"
+                @click="pressRow('buy', row, 's' + i)"
+              >
                 <span class="obk__price">{{ fmtPlat(row.platinum) }}<small>p</small></span>
                 <span class="obk__qty">×{{ row.quantity }}</span>
                 <span class="obk__trader">
@@ -78,11 +84,17 @@
                   type="button"
                   class="obk__wbtn"
                   :aria-label="t('components.orderBook.whisperAria', { name: row.ingame_name })"
-                  @click="whisper('buy', row, 's' + i)"
+                  @click.stop="whisper('buy', row, 's' + i)"
                 >
                   <v-icon size="15">{{ copiedKey === 's' + i ? 'mdi-check' : 'mdi-message-text-outline' }}</v-icon>
                   {{ copiedKey === 's' + i ? t('components.orderBook.copied') : t('components.orderBook.whisper') }}
                 </button>
+                <ManualCopy
+                  v-if="refused?.key === 's' + i"
+                  class="obk__manual"
+                  :value="refused.text"
+                  :label="t('components.orderBook.whisperAria', { name: row.ingame_name })"
+                />
               </li>
             </ul>
             <p v-else class="obk__none">{{ t('components.orderBook.sellers.none') }}</p>
@@ -95,7 +107,13 @@
               <span class="obk__side-hint">{{ t('components.orderBook.buyers.hint') }}</span>
             </div>
             <ul v-if="buyRows.length" class="obk__list">
-              <li v-for="(row, i) in buyRows" :key="'b' + i" class="obk__row">
+              <li
+                v-for="(row, i) in buyRows"
+                :key="'b' + i"
+                class="obk__row"
+                :class="{ 'is-pressable': row.ingame_name }"
+                @click="pressRow('sell', row, 'b' + i)"
+              >
                 <span class="obk__price">{{ fmtPlat(row.platinum) }}<small>p</small></span>
                 <span class="obk__qty">×{{ row.quantity }}</span>
                 <span class="obk__trader">
@@ -107,11 +125,17 @@
                   type="button"
                   class="obk__wbtn"
                   :aria-label="t('components.orderBook.whisperAria', { name: row.ingame_name })"
-                  @click="whisper('sell', row, 'b' + i)"
+                  @click.stop="whisper('sell', row, 'b' + i)"
                 >
                   <v-icon size="15">{{ copiedKey === 'b' + i ? 'mdi-check' : 'mdi-message-text-outline' }}</v-icon>
                   {{ copiedKey === 'b' + i ? t('components.orderBook.copied') : t('components.orderBook.whisper') }}
                 </button>
+                <ManualCopy
+                  v-if="refused?.key === 'b' + i"
+                  class="obk__manual"
+                  :value="refused.text"
+                  :label="t('components.orderBook.whisperAria', { name: row.ingame_name })"
+                />
               </li>
             </ul>
             <p v-else class="obk__none">{{ t('components.orderBook.buyers.none') }}</p>
@@ -136,6 +160,7 @@
 
 <script setup lang="ts">
 import { fetchMarketData } from '~/utils/market-fetch'
+import { isSelectingText } from '~/utils/copy-text'
 /**
  * Order-book dialog opened from a home-table buy/sell price.
  *
@@ -188,9 +213,8 @@ const apiBase = useApiBase()
 const book = ref<OrderBook | null>(null)
 const loading = ref(false)
 const error = ref(false)
-const copiedKey = ref<string | null>(null)
+const { copiedKey, refused, copyMessage, resetCopy } = useCopyMessage()
 let bookFor = ''
-let copiedTimer: ReturnType<typeof setTimeout> | null = null
 
 const mkt = computed(() => props.item?.market || {})
 
@@ -234,6 +258,7 @@ watch(
   () => props.modelValue,
   (open) => {
     if (open && props.item) {
+      resetCopy()
       trackDialog('order_book', { item_name: props.item.item_name })
       load()
     }
@@ -276,27 +301,13 @@ async function whisper(intent: 'buy' | 'sell', row: TopOrder, key: string) {
     item: it.item_name,
     price: row.platinum,
   })
-  const message = `/w ${row.ingame_name} ${body}`
-  try {
-    if (navigator.clipboard) {
-      await navigator.clipboard.writeText(message)
-    } else {
-      const el = document.createElement('textarea')
-      el.value = message
-      el.style.position = 'fixed'
-      el.style.opacity = '0'
-      document.body.appendChild(el)
-      el.select()
-      document.execCommand('copy')
-      document.body.removeChild(el)
-    }
-    copiedKey.value = key
-    if (copiedTimer) clearTimeout(copiedTimer)
-    copiedTimer = setTimeout(() => (copiedKey.value = null), 2000)
-    trackTradeCopy(it.item_name, { side: intent === 'buy' ? 'wtb' : 'wts', price: row.platinum, source: 'order_book' })
-  } catch {
-    // Clipboard blocked — nothing else to do.
-  }
+  if (!await copyMessage(key, `/w ${row.ingame_name} ${body}`)) return
+  trackTradeCopy(it.item_name, { side: intent === 'buy' ? 'wtb' : 'wts', price: row.platinum, source: 'order_book' })
+}
+
+/** People press the whole order, not only its button. */
+function pressRow(intent: 'buy' | 'sell', row: TopOrder, key: string) {
+  if (!isSelectingText()) whisper(intent, row, key)
 }
 
 function statusLabel(status: string): string {
@@ -466,6 +477,9 @@ function fmtInt(n: any): string {
   border-bottom: 1px solid rgba(255, 255, 255, 0.05);
 }
 .obk__row:last-child { border-bottom: none; }
+.obk__row.is-pressable { cursor: pointer; }
+.obk__row.is-pressable:hover { background: rgba(255, 255, 255, 0.05); }
+.obk__manual { grid-column: 1 / -1; }
 .obk__price { font-variant-numeric: tabular-nums; font-weight: 700; font-size: 0.98rem; color: var(--ink); }
 .obk__price small { font-size: 0.75rem; color: var(--haze); margin-left: 1px; }
 .obk__qty {

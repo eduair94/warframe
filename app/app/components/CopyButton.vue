@@ -11,6 +11,8 @@
 </template>
 
 <script setup lang="ts">
+import { copyText } from '~/utils/copy-text'
+
 /** Copies `value`, and says so with a tick. */
 const props = defineProps<{ value: string, label: string }>()
 const { t } = useI18n()
@@ -18,8 +20,8 @@ const copied = ref(false)
 let timer: ReturnType<typeof setTimeout> | undefined
 
 async function copy() {
-  // Without permission or over http there is no clipboard. The text can still be selected by hand.
-  copied.value = await navigator.clipboard?.writeText(props.value).then(() => true, () => false) ?? false
+  // Refused: the text is beside the button and can be selected by hand.
+  copied.value = await copyText(props.value)
   clearTimeout(timer)
   timer = setTimeout(() => (copied.value = false), 2000)
 }

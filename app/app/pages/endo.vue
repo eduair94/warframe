@@ -508,8 +508,7 @@ const ready = computed(() => flipReady.value && rivensSettled.value && store.set
 const direction = ref<'flip' | 'sources'>('flip')
 const page = ref(1)
 const perPage = 25
-const copiedKey = ref('')
-let copyTimer: any = null
+const { copiedKey, copyMessage } = useCopyMessage()
 
 // Drop-locations popup (reuses the shared dialog + WFCD drop data; the dialog
 // also surfaces the mod's Warframe-wiki link).
@@ -568,35 +567,6 @@ function sortBy<T>(list: T[], acc: (r: T) => number | string, dir: Dir): T[] {
     return sign * ((va as number) - (vb as number))
   })
 }
-function copy(text: string, key: string) {
-  const done = () => {
-    copiedKey.value = key
-    if (copyTimer) clearTimeout(copyTimer)
-    copyTimer = setTimeout(() => (copiedKey.value = ''), 1600)
-  }
-  try {
-    if (navigator?.clipboard?.writeText) navigator.clipboard.writeText(text).then(done).catch(fallback)
-    else fallback()
-  } catch {
-    fallback()
-  }
-  function fallback() {
-    try {
-      const ta = document.createElement('textarea')
-      ta.value = text
-      ta.style.position = 'fixed'
-      ta.style.opacity = '0'
-      document.body.appendChild(ta)
-      ta.select()
-      document.execCommand('copy')
-      document.body.removeChild(ta)
-      done()
-    } catch {
-      /* ignore */
-    }
-  }
-}
-
 // ---- Direction A: mod flip ----
 const search = ref('')
 const minVolume = ref<number | null>(50)
@@ -1184,13 +1154,13 @@ function trackSourceOpen(row: EndoSourceRow, source: string) {
 function trackWiki(itemName: string) {
   trackAction('wiki_open', { item_name: itemName })
 }
-function copyFlipWhisper(row: FlipRowEval) {
+async function copyFlipWhisper(row: FlipRowEval) {
   const b = row.eval.best
-  copy(buyWhisper(b.askUser, row.item_name, b.ask || b.buyIn), 'f:' + row.url_name)
+  if (!await copyMessage('f:' + row.url_name, buyWhisper(b.askUser, row.item_name, b.ask || b.buyIn))) return
   trackTradeCopy(row.item_name, { side: 'wtb', price: b.ask || b.buyIn, rank: b.rank })
 }
-function copySourceWhisper(row: EndoSourceRow) {
-  copy(row.whisper, 's:' + row.kind + row.name)
+async function copySourceWhisper(row: EndoSourceRow) {
+  if (!await copyMessage('s:' + row.kind + row.name, row.whisper)) return
   trackTradeCopy(row.name, { side: 'wtb', price: row.plat, kind: row.kind })
 }
 
