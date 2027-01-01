@@ -49,15 +49,37 @@ export function isReportable(error: unknown, { server = false, path = '' } = {})
  * The live feed drops a slow visitor's half-sent request when it closes that
  * visitor's session, and the proxy in front of it reads that as a failed fetch.
  * A connection cut while it was being made (`connect ECONNRESET`) is the feed
- * restarting with a deploy. The browser reconnects by itself in both cases. A feed
- * that is down says ECONNREFUSED instead, and that one is reported.
+ * restarting with a deploy. The browser reconnects by itself in both cases.
  */
 function isAbandonedLiveRequest(error: unknown, path: string): boolean {
-  if (!path.startsWith('/live-io/')) return false
+  return path.startsWith('/live-io/') && causedBy(error, /^(?:other side closed$|connect ECONNRESET\b)/)
+}
+
+/** Nothing listens on the live feed's port: it is down, or a deploy is starting it again. */
+export function isLiveFeedRefused(error: unknown, path = ''): boolean {
+  return path.startsWith('/live-io/') && causedBy(error, /^connect ECONNREFUSED\b/)
+}
+
+function causedBy(error: unknown, message: RegExp): boolean {
   for (let e = error as { message?: unknown; cause?: unknown } | undefined, depth = 0; e && depth < 5; e = e.cause as typeof e, depth++) {
-    if (e.message === 'other side closed' || /^connect ECONNRESET\b/.test(String(e.message))) return true
+    if (message.test(String(e.message))) return true
   }
   return false
+}
+
+/**
+ * Tells a restart from an outage: true once failures have gone on for `afterMs`, with no
+ * quiet spell as long as that in between. An open page asks the live feed again every
+ * few seconds, so a feed that stays down says so within a minute or two.
+ */
+export function createOutageGate(afterMs: number) {
+  let first = 0
+  let last = -Infinity
+  return (now = Date.now()): boolean => {
+    if (now - last >= afterMs) first = now
+    last = now
+    return now - first >= afterMs
+  }
 }
 
 /** Query strings (sign-in links carry codes there), e-mails and long tokens never leave. */

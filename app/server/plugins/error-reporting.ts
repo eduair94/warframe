@@ -8,7 +8,7 @@
  */
 import { createStackParser, createTransport, dedupeIntegration, linkedErrorsIntegration, Scope } from '@sentry/core'
 import { nodeStackLineParser, ServerRuntimeClient } from '@sentry/core/server'
-import { createErrorGate, errorStatus, isReportable, NO_DATA_COLLECTION, scrubEvent } from '../../app/utils/error-report'
+import { createErrorGate, createOutageGate, errorStatus, isLiveFeedRefused, isReportable, NO_DATA_COLLECTION, scrubEvent } from '../../app/utils/error-report'
 
 export default defineNitroPlugin((nitroApp) => {
   const dsn = String(useRuntimeConfig().public.sentryDsn || '')
@@ -42,7 +42,9 @@ export default defineNitroPlugin((nitroApp) => {
   client.init()
 
   const allow = createErrorGate({ max: 20, windowMs: 3_600_000, repeatMs: 3_600_000 })
+  const liveFeedIsDown = createOutageGate(60_000)
   nitroApp.hooks.hook('error', (error, { event }) => {
+    if (isLiveFeedRefused(error, event?.path) && !liveFeedIsDown()) return
     const cause = (error as { cause?: unknown }).cause
     const original = cause instanceof Error ? cause : error
     if (!isReportable(error, { server: true, path: event?.path }) || !allow(original)) return

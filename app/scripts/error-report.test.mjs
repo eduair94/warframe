@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { createErrorGate, firstToday, isAutomatedBrowser, isReportable, scrubEvent, scrubText } from '../app/utils/error-report.ts'
+import { createErrorGate, createOutageGate, firstToday, isAutomatedBrowser, isLiveFeedRefused, isReportable, scrubEvent, scrubText } from '../app/utils/error-report.ts'
 
 test('a render loop is reported once and a page load is capped', () => {
   const allow = createErrorGate({ max: 2, windowMs: Infinity, repeatMs: Infinity })
@@ -42,6 +42,22 @@ test('a live request its visitor left half sent is not an outage, a feed that is
   assert.equal(reported('connect ECONNRESET 127.0.0.1:3529', '/api/site-reviews'), true)
   assert.equal(reported('other side closed', '/api/site-reviews'), true)
   assert.equal(reported('other side closed', undefined), true)
+})
+
+test('a live feed that a deploy restarts is not an outage, one that stays down is', () => {
+  const refused = { statusCode: 502, cause: new TypeError('fetch failed', { cause: new Error('connect ECONNREFUSED 127.0.0.1:3530') }) }
+  assert.equal(isLiveFeedRefused(refused, '/live-io/?EIO=4'), true)
+  assert.equal(isLiveFeedRefused(refused, '/api/site-reviews'), false)
+  assert.equal(isLiveFeedRefused(refused, undefined), false)
+
+  const isDown = createOutageGate(60_000)
+  // The three refusals of WARFRAME-C: one for each deploy.
+  for (const at of ['2026-12-30T15:05:01Z', '2026-12-31T17:53:39Z', '2026-12-31T18:05:33Z']) assert.equal(isDown(Date.parse(at)), false)
+  const start = Date.parse('2027-01-01T12:00:00Z')
+  for (let s = 0; s < 60; s += 5) assert.equal(isDown(start + s * 1000), false)
+  assert.equal(isDown(start + 60_000), true)
+  assert.equal(isDown(start + 65_000), true)
+  assert.equal(isDown(start + 200_000), false)
 })
 
 test('each error leaves a browser once a day, ten a day at most', () => {
