@@ -25,7 +25,7 @@ export function tidyAddress(address: string): string {
   const end = oneSlash.search(/[?#]/)
   const path = end < 0 ? oneSlash : oneSlash.slice(0, end)
   const parts = path.split('/')
-  const code = parts[1]!.toLowerCase()
+  const code = (parts[1] ?? '').toLowerCase()
   const language = Object.hasOwn(LANGUAGE_ALIASES, code) ? LANGUAGE_ALIASES[code]! : code
   const hasLanguage = PREFIXED_LOCALES.includes(language)
   if (hasLanguage) parts[1] = language

@@ -93,7 +93,7 @@ test('an address with only its form wrong moves to the right one, and never to a
     assert.equal(new URL(to, 'https://tennoledger.com').host, 'tennoledger.com', to)
   }
   assert.equal(await ask('//circuit', 'POST'), '200')
-  for (const raw of ['//\t/evil.test', '//\u4f60']) assert.equal(tidyAddress(raw), raw, 'left alone')
+  for (const raw of ['//\t/evil.test', '//\u4f60', '*']) assert.equal(tidyAddress(raw), raw, 'left alone')
 })
 
 test('the usual other name of a language or a page reaches it, and the names of ours stay', async (t) => {

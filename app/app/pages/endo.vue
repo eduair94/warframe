@@ -512,7 +512,7 @@ const ready = computed(() => flipReady.value && rivensSettled.value && store.set
 const direction = ref<'flip' | 'sources'>('flip')
 const page = ref(1)
 const perPage = 25
-const { copiedKey, refused, copyMessage } = useCopyMessage()
+const { copiedKey, refused, copyMessage, resetCopy } = useCopyMessage()
 
 // Drop-locations popup (reuses the shared dialog + WFCD drop data; the dialog
 // also surfaces the mod's Warframe-wiki link).
@@ -1008,6 +1008,8 @@ function writeQuery() {
 }
 hydrateFromQuery()
 watch(buildQuery, writeQuery, { deep: true })
+// A refused message left open takes the focus when its row is drawn again: drop it with the list it was in.
+watch([buildQuery, page], resetCopy)
 
 // ---- analytics -------------------------------------------------------------
 // Reporting only: nothing below changes what the page computes or shows.
