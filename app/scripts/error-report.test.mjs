@@ -50,14 +50,17 @@ test('a live feed that a deploy restarts is not an outage, one that stays down i
   assert.equal(isLiveFeedRefused(refused, '/api/site-reviews'), false)
   assert.equal(isLiveFeedRefused(refused, undefined), false)
 
-  const isDown = createOutageGate(60_000)
+  const isDown = createOutageGate({ afterMs: 60_000, quietMs: 300_000 })
   // The three refusals of WARFRAME-C: one for each deploy.
   for (const at of ['2026-12-30T15:05:01Z', '2026-12-31T17:53:39Z', '2026-12-31T18:05:33Z']) assert.equal(isDown(Date.parse(at)), false)
   const start = Date.parse('2027-01-01T12:00:00Z')
   for (let s = 0; s < 60; s += 5) assert.equal(isDown(start + s * 1000), false)
   assert.equal(isDown(start + 60_000), true)
   assert.equal(isDown(start + 65_000), true)
-  assert.equal(isDown(start + 200_000), false)
+  assert.equal(isDown(start + 400_000), false)
+  // A quiet hour: one short visit every three minutes still tells of a feed that is down.
+  const night = start + 3_600_000
+  assert.deepEqual([0, 180, 360].map(s => isDown(night + s * 1000)), [false, true, true])
 })
 
 test('each error leaves a browser once a day, ten a day at most', () => {

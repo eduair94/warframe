@@ -14,7 +14,7 @@
       </v-btn>
       <span v-if="copiedKey" role="status" class="text-caption text-green align-self-center">{{ $t('components.trade.copied') }}</span>
     </div>
-    <ManualCopy v-if="refused" class="mt-2" :value="refused.text" :label="$t(refused.key === 'sell' ? 'components.trade.copyWts' : 'components.trade.copyWtb')" />
+    <ManualCopy v-if="refused" :key="refused.attempt" class="mt-2" :value="refused.text" :label="$t(refused.key === 'sell' ? 'components.trade.copyWts' : 'components.trade.copyWtb')" />
   </div>
 </template>
 

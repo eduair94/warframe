@@ -68,15 +68,15 @@ function causedBy(error: unknown, message: RegExp): boolean {
 }
 
 /**
- * Tells a restart from an outage: true once failures have gone on for `afterMs`, with no
- * quiet spell as long as that in between. An open page asks the live feed again every
- * few seconds, so a feed that stays down says so within a minute or two.
+ * Tells a restart from an outage: true once failures have gone on for `afterMs`. A spell of
+ * `quietMs` without any starts the count again: longer than the gaps between the few visitors
+ * of a quiet hour, shorter than the time between two deploys.
  */
-export function createOutageGate(afterMs: number) {
+export function createOutageGate({ afterMs, quietMs }: { afterMs: number, quietMs: number }) {
   let first = 0
   let last = -Infinity
   return (now = Date.now()): boolean => {
-    if (now - last >= afterMs) first = now
+    if (now - last >= quietMs) first = now
     last = now
     return now - first >= afterMs
   }

@@ -75,7 +75,15 @@ for (const [file, rowClass] of [['components/OrderBookDialog.vue', 'obk__row'], 
       // Without `stop` a press on the button would copy and count twice.
       assert.deepEqual(copy.modifiers.map(modifier => modifier.content ?? modifier), ['stop'])
       assert.equal(press.exp.content.replace(/^press\w+/, ''), copy.exp.content.replace(/^(?:whisper|copyOrder)/, ''))
-      assert.ok(nodes(row).some(node => node.tag === 'ManualCopy'))
     }
   })
 }
+
+test('wherever a message is copied, a refusal shows it, selected again each time', async () => {
+  for (const [file, places] of [['components/OrderBookDialog.vue', 2], ['components/TradeMessageButtons.vue', 1], ['pages/live.vue', 2], ['pages/endo.vue', 4]]) {
+    const { template } = parse(await readFile(new URL('../app/' + file, import.meta.url), 'utf8')).descriptor
+    const shown = nodes(parseHtml(template.content)).filter(node => node.tag === 'ManualCopy')
+    assert.equal(shown.length, places, file)
+    for (const node of shown) assert.ok(node.props.some(prop => prop.arg?.content === 'key' && prop.exp.content === 'refused.attempt'), file)
+  }
+})

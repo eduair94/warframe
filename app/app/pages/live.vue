@@ -283,7 +283,7 @@
                 :key="'s' + i"
                 class="ob-order"
                 :class="{ 'is-best': i === 0, 'is-pressable': o.ingame_name }"
-                @click="pressOrder('buy', o, 's' + i)"
+                @click="pressOrder('buy', o, orderKey('s', o))"
               >
                 <span class="ob-status" :class="o.status" :title="o.status" />
                 <span class="ob-name">{{ o.ingame_name || '—' }}</span>
@@ -293,12 +293,13 @@
                 <button
                   class="ob-copy"
                   :title="t('live.ob.copyBuy')"
-                  @click.stop="copyOrder('buy', o, 's' + i)"
+                  @click.stop="copyOrder('buy', o, orderKey('s', o))"
                 >
-                  {{ copiedKey === 's' + i ? '✓' : '⧉' }}
+                  {{ copiedKey === orderKey('s', o) ? '✓' : '⧉' }}
                 </button>
                 <ManualCopy
-                  v-if="refused?.key === 's' + i"
+                  v-if="refused?.key === orderKey('s', o)"
+                  :key="refused.attempt"
                   :value="refused.text"
                   :label="t('live.ob.copyBuy')"
                 />
@@ -312,7 +313,7 @@
                 :key="'b' + i"
                 class="ob-order"
                 :class="{ 'is-best': i === 0, 'is-pressable': o.ingame_name }"
-                @click="pressOrder('sell', o, 'b' + i)"
+                @click="pressOrder('sell', o, orderKey('b', o))"
               >
                 <span class="ob-status" :class="o.status" :title="o.status" />
                 <span class="ob-name">{{ o.ingame_name || '—' }}</span>
@@ -322,12 +323,13 @@
                 <button
                   class="ob-copy"
                   :title="t('live.ob.copySell')"
-                  @click.stop="copyOrder('sell', o, 'b' + i)"
+                  @click.stop="copyOrder('sell', o, orderKey('b', o))"
                 >
-                  {{ copiedKey === 'b' + i ? '✓' : '⧉' }}
+                  {{ copiedKey === orderKey('b', o) ? '✓' : '⧉' }}
                 </button>
                 <ManualCopy
-                  v-if="refused?.key === 'b' + i"
+                  v-if="refused?.key === orderKey('b', o)"
+                  :key="refused.attempt"
                   :value="refused.text"
                   :label="t('live.ob.copySell')"
                 />
@@ -662,6 +664,10 @@ const { copiedKey, refused, copyMessage, resetCopy } = useCopyMessage()
 function whisper(name: string, item: string, platinum: number, rank: number | undefined, kind: 'buy' | 'sell'): string {
   const r = rank != null ? t('live.whisper.rank', { rank }) : ''
   return t(`live.whisper.${kind}`, { name, item, rank: r, platinum })
+}
+/** The book moves while it is open, so a copy belongs to the order and not to its place. */
+function orderKey(side: 's' | 'b', order: OrderRow): string {
+  return [side, order.ingame_name, order.rank, order.platinum].join(':')
 }
 /** `side` is what the visitor does: buy from a seller, or sell to a buyer. */
 async function copyOrder(side: 'buy' | 'sell', order: OrderRow, key: string) {

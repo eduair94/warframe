@@ -232,6 +232,7 @@
                     <button class="an-copy" :class="{ 'is-copied': copiedKey === 'f:' + row.url_name, 'is-warn': showInstant(row) && instantIsLoss(row) }" :title="whisperTitle(row)" @click="copyFlipWhisper(row)">
                       <i class="mdi v-icon notranslate" :class="copiedKey === 'f:' + row.url_name ? 'mdi-check' : 'mdi-content-copy'" style="font-size: 16px" aria-hidden="true" />
                     </button>
+                    <ManualCopy v-if="refused?.key === 'f:' + row.url_name" :key="refused.attempt" :value="refused.text" :label="t('endo.actions.copyWhisper')" />
                   </td>
                 </tr>
               </tbody>
@@ -278,6 +279,7 @@
                   <i class="mdi v-icon notranslate" :class="copiedKey === 'f:' + row.url_name ? 'mdi-check' : 'mdi-content-copy'" style="font-size: 16px" aria-hidden="true" />
                   {{ copiedKey === 'f:' + row.url_name ? t('endo.actions.copiedWhisper') : t('endo.actions.copyWhisper') }}
                 </button>
+                <ManualCopy v-if="refused?.key === 'f:' + row.url_name" :key="refused.attempt" :value="refused.text" :label="t('endo.actions.copyWhisper')" />
               </div>
             </div>
           </div>
@@ -360,6 +362,7 @@
                     <button class="an-copy" :class="{ 'is-copied': copiedKey === 's:' + row.kind + row.name }" :title="t('endo.actions.copyWtbShort')" @click="copySourceWhisper(row)">
                       <i class="mdi v-icon notranslate" :class="copiedKey === 's:' + row.kind + row.name ? 'mdi-check' : 'mdi-content-copy'" style="font-size: 16px" aria-hidden="true" />
                     </button>
+                    <ManualCopy v-if="refused?.key === 's:' + row.kind + row.name" :key="refused.attempt" :value="refused.text" :label="t('endo.actions.copyWhisper')" />
                   </td>
                 </tr>
               </tbody>
@@ -388,6 +391,7 @@
                 <i class="mdi v-icon notranslate" :class="copiedKey === 's:' + row.kind + row.name ? 'mdi-check' : 'mdi-content-copy'" style="font-size: 16px" aria-hidden="true" />
                 {{ copiedKey === 's:' + row.kind + row.name ? t('endo.actions.copiedWhisper') : t('endo.actions.copyWhisper') }}
               </button>
+              <ManualCopy v-if="refused?.key === 's:' + row.kind + row.name" :key="refused.attempt" :value="refused.text" :label="t('endo.actions.copyWhisper')" />
             </div>
           </div>
 
@@ -508,7 +512,7 @@ const ready = computed(() => flipReady.value && rivensSettled.value && store.set
 const direction = ref<'flip' | 'sources'>('flip')
 const page = ref(1)
 const perPage = 25
-const { copiedKey, copyMessage } = useCopyMessage()
+const { copiedKey, refused, copyMessage } = useCopyMessage()
 
 // Drop-locations popup (reuses the shared dialog + WFCD drop data; the dialog
 // also surfaces the mod's Warframe-wiki link).

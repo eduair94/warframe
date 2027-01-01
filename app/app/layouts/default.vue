@@ -19,7 +19,7 @@
           class="app-brand"
           aria-label="Tenno Ledger"
           title="Tenno Ledger"
-          @click="scrollTop"
+          @click="onLogo"
         >
           <img src="/favicon.svg" alt="" width="34" height="34" />
           <span class="app-brand__name">Tenno <span>Ledger</span></span>
@@ -235,9 +235,11 @@ const drawerSections = computed(() => {
 function skipToContent() {
   document.getElementById('content')?.focus()
 }
-/** The router does nothing on the page it is already on, so there the logo goes to the top. */
-function scrollTop() {
-  window.scrollTo(0, 0)
+/** The router does nothing on the page it is already on, so there the logo goes to the top. Anywhere else the
+ *  page keeps its place, for Back. */
+function onLogo(event: MouseEvent) {
+  const opensTab = event.ctrlKey || event.metaKey || event.shiftKey
+  if (!opensTab && route.path === localePath('/')) window.scrollTo(0, 0)
 }
 
 // The open menu covers the page, so the keyboard goes into it, stays there, and Escape closes it.

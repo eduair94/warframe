@@ -42,7 +42,7 @@ export default defineNitroPlugin((nitroApp) => {
   client.init()
 
   const allow = createErrorGate({ max: 20, windowMs: 3_600_000, repeatMs: 3_600_000 })
-  const liveFeedIsDown = createOutageGate(60_000)
+  const liveFeedIsDown = createOutageGate({ afterMs: 60_000, quietMs: 300_000 })
   nitroApp.hooks.hook('error', (error, { event }) => {
     if (isLiveFeedRefused(error, event?.path) && !liveFeedIsDown()) return
     const cause = (error as { cause?: unknown }).cause

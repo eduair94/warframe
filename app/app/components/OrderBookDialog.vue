@@ -91,6 +91,7 @@
                 </button>
                 <ManualCopy
                   v-if="refused?.key === 's' + i"
+                  :key="refused.attempt"
                   class="obk__manual"
                   :value="refused.text"
                   :label="t('components.orderBook.whisperAria', { name: row.ingame_name })"
@@ -132,6 +133,7 @@
                 </button>
                 <ManualCopy
                   v-if="refused?.key === 'b' + i"
+                  :key="refused.attempt"
                   class="obk__manual"
                   :value="refused.text"
                   :label="t('components.orderBook.whisperAria', { name: row.ingame_name })"
